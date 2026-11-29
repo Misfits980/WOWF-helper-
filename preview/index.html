@@ -3758,7 +3758,7 @@ html.pdgo,html.pdgo *{cursor:grabbing!important}
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script>var WFH_PV=1</script>
 <script src="app-data.js?v=848c5060" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v81704c @11/29 10:12 */
+<script>/* v4277a7 @11/29 10:50 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVE = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX) */
 const PVE=typeof WFH_PV!=='undefined'&&!!WFH_PV;
@@ -3766,7 +3766,7 @@ const QA=!PVE&&typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.sear
 const SBX=PVE||QA;
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
-const BUILD='11/29 10:12';
+const BUILD='11/29 10:50';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -7005,7 +7005,12 @@ function prepOrd(c,St,done0,start,ends,fast,X){const net=trvNet(c);X=X||{};
   const prod=new Map();its.filter(x=>x.it.type!=='turn').concat(its.filter(x=>x.it.type==='turn')).forEach(x=>mk(x).forEach(t=>{if(!prod.has(t))prod.set(t,x)}));
   const needs=x=>x.it.need?[].concat(x.it.need).map(t=>{if(!t.includes('|'))return t;const A=t.split('|');return A.some(y=>done0.has(y))?'':(A.find(y=>prod.has(y))||A[0])}).filter(t=>t&&!done0.has(t)):[];/* 't1|t2'(둘 중 하나)는 이미 끝낸 게 있으면 통과, 아니면 동선에 있는 갈래 */
   const dep=new Map();const depth=x=>{if(dep.has(x))return dep.get(x);dep.set(x,-1);let d=0;for(const t of needs(x)){const p=prod.get(t);if(!p||p===x){d=-1;break}const pd=depth(p);if(pd<0){d=-1;break}d=Math.max(d,pd+1)}dep.set(x,d);return d};
-  const SM=new Map();its.forEach(x=>{const d=depth(x);if(d<0)return;const k=x.si+'|'+d;if(!SM.has(k))SM.set(k,{s:x.s,items:[],xs:[]});const o=SM.get(k);o.items.push(x.it);o.xs.push(x)});
+  /* 예전 동선을 따라갈 때(X.seed)는 예전에 따로 들렀던 것끼리는 묶지 않음 — 앞 단계를 끝내면 깊이가 바뀌어 다른 때 들를 곳이 한 곳으로 합쳐져 예전 순서가 흐트러졌음 */
+  const srk=x=>{if(!X.seed)return '';const r=X.seed.get(x.it.type+x.id);return r==null?'x':r};
+  /* 묶어서 짠 동선이 퀘스트창 40칸을 넘기면(X._split) 퀘스트마다 따로 들를 곳으로 다시 짬 — 여럿을 한 곳에 묶으면 빈칸이 모자랄 때 그 곳 전체를 못 들르거나(받기 5개 · 빈칸 2개),
+     묶인 다른 퀘스트를 받아야 하기를 할 수 있어 창이 넘쳐 뒤 퀘스트가 통째로 빠졌음(빈칸 2개로 시작하면 38개 중 24개 빠짐). 같은 자리는 이동 0이라 화면에선 다시 한 단계로 합쳐짐 */
+  const tight=!!X._split;
+  const SM=new Map();its.forEach(x=>{const d=depth(x);if(d<0)return;const k=x.si+'|'+d+'|'+srk(x)+(tight?'|'+x.id:'');if(!SM.has(k))SM.set(k,{s:x.s,items:[],xs:[]});const o=SM.get(k);o.items.push(x.it);o.xs.push(x)});
   const P=[...SM.values()],n=P.length;if(!n)return [];
   const ix=new Map();P.forEach((p,i)=>p.xs.forEach(x=>ix.set(x,i)));
   const preL=P.map((p,i)=>[...new Set(p.xs.flatMap(x=>needs(x).map(t=>ix.get(prod.get(t)))))].filter(j=>j!=null&&j!==i));
@@ -7013,8 +7018,8 @@ function prepOrd(c,St,done0,start,ends,fast,X){const net=trvNet(c);X=X||{};
   const tt=(a,b,za,zb)=>{if(!a||!b)return za===zb?1:12;const g=trvGo(net,a,b);return g?g.t:30};
   /* 들를 곳끼리 시간표: 곳마다 「비행 경로 어디든 가장 빨리 닿는 시간」을 한 번 구해 두고 짝마다 그걸로 셈 — trvGo와 같은 값, 예전엔 짝마다 비행 경로 전부를 둘씩 맞춰 봐서 들를 곳 150곳(하이잘 산)이면 폰에서 1초 가까이 걸렸음 */
   const NN=net.N,NL=net.n,ND=net.D,sp=net.spd;
-  const RW=pt.map(a=>{if(!a)return null;const w=new Float64Array(NL);for(let x=0;x<NL;x++)w[x]=NN[x].r===a.r?trvWalk(a,NN[x],sp):Infinity;const r=new Float64Array(NL).fill(Infinity);
-    for(let x=0;x<NL;x++){const wx=w[x];if(wx===Infinity)continue;for(let y=0;y<NL;y++){const v=wx+ND[x*NL+y];if(v<r[y])r[y]=v}}return {w,r}});
+  const RWC=new Map();const RW=pt.map(a=>{if(!a)return null;const kk=a.z+'|'+a.x+'|'+a.y;if(RWC.has(kk))return RWC.get(kk);const w=new Float64Array(NL);for(let x=0;x<NL;x++)w[x]=NN[x].r===a.r?trvWalk(a,NN[x],sp):Infinity;const r=new Float64Array(NL).fill(Infinity);
+    for(let x=0;x<NL;x++){const wx=w[x];if(wx===Infinity)continue;for(let y=0;y<NL;y++){const v=wx+ND[x*NL+y];if(v<r[y])r[y]=v}}const o={w,r};RWC.set(kk,o);return o});
   const ttij=(i,j)=>{const a=pt[i],b=pt[j];if(!a||!b)return P[i].s.zone===P[j].s.zone?1:12;let best=a.r===b.r?trvWalk(a,b,sp):Infinity;const ri=RW[i].r,wj=RW[j].w;for(let x=0;x<NL;x++){const v=ri[x]+wj[x];if(v<best)best=v}return best===Infinity?30:best};
   const T=new Float64Array(n*n);for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(i!==j){const v=ttij(i,j);T[i*n+j]=v+(X.stop&&v>.25?X.stop:0)}
   /* 레벨업 동선: 다른 곳에 들를 때마다 X.stop분(내리고 말 걸고 다시 타기) — 마을에서 받기·반납을 한 번에 모아 하도록 */
@@ -7022,6 +7027,19 @@ function prepOrd(c,St,done0,start,ends,fast,X){const net=trvNet(c);X=X||{};
   const ql0=c.ql||{};const dl=P.map(p=>p.items.reduce((m,it)=>m+(it.type==='get'?((ql0[it.q.id]||0)>=1?0:1):it.type==='turn'?-1:0),0));const lg0=qlN(c);
   const capOk=o=>{if(!X.cap)return true;let lg=lg0;for(const j of o){if(dl[j]>0&&lg+dl[j]>QL_MAX)return false;lg+=dl[j]}return true};
   const T0=P.map((p,j)=>A0?tt(A0,pt[j],start.z,p.s.zone):0);const TE=P.map((p,i)=>EP.length?Math.min(...EP.map(x=>tt(pt[i],x.p,p.s.zone,x.e[1]))):0);
+  const cost=o=>o.reduce((s,j,k)=>s+(k?T[o[k-1]*n+j]:T0[j]),0)+(o.length?TE[o[o.length-1]]:0);
+  const valid=o=>{const pos=new Array(n);o.forEach((j,k)=>pos[j]=k);return o.every((j,k)=>preL[j].every(x=>pos[x]<k))&&capOk(o)};
+  /* rk(있으면): 예전 동선 순서 — 갈 수 있는 곳 중 예전 순서가 가장 앞인 곳부터(예전에 없던 곳은 가까운 곳) */
+  const greedy=(f,rk)=>{const used=new Array(n).fill(false);const o=[f];used[f]=true;let cur=f,lg=lg0+dl[f];for(let k=1;k<n;k++){let bj=-1,bv=Infinity,br=Infinity,fj=-1,fv=Infinity;for(let j=0;j<n;j++){if(used[j]||preL[j].some(x=>!used[x]))continue;const v=T[cur*n+j];if(X.cap&&dl[j]>0&&lg+dl[j]>QL_MAX){if(v<fv){fv=v;fj=j}continue}const r=rk?rk[j]:Infinity;if(r<br||(r===br&&v<bv)){br=r;bv=v;bj=j}}
+    if(bj<0)bj=fj;/* 꽉 차서 갈 곳이 받기뿐이면 그대로(recStages가 그 받기를 빼고 몇 개 뺐는지 알려 줌) */if(bj<0)break;used[bj]=true;o.push(bj);cur=bj;lg+=dl[bj]}return o};
+  /* 1~5곳 묶음 옮기기: 바뀌는 길(앞뒤 이음 3개)만 셈해 줄어드는 것만 끝까지 확인 — 예전엔 옮길 때마다 전체를 다시 세서 단계 150곳(하이잘 산)이면 1초 가까이 걸렸음 */
+  const cc=(u,v)=>u<0?(v<0?0:T0[v]):v<0?TE[u]:T[u*n+v];
+  const polish=o=>{for(let pass=0;pass<(fast?4:8);pass++){let imp=false;
+    for(let a=0;a<o.length;a++)for(let len=1;len<=5&&a+len<=o.length;len++){const s0=o[a],s1=o[a+len-1],pv=a?o[a-1]:-1,nx=a+len<o.length?o[a+len]:-1;const save=cc(pv,s0)+cc(s1,nx)-cc(pv,nx);
+      const rest=o.slice(0,a).concat(o.slice(a+len));let done=false;
+      for(let b=0;b<=rest.length&&!done;b++){if(b===a)continue;const u=b?rest[b-1]:-1,v=b<rest.length?rest[b]:-1;const d=cc(u,s0)+cc(s1,v)-cc(u,v)-save;if(d>=-1e-6)continue;
+        const t=rest.slice(0,b).concat(o.slice(a,a+len),rest.slice(b));if(valid(t)){o=t;imp=true;done=true}}
+      if(done)break}if(!imp)break}return [o,cost(o)]};
   let ord=null;
   if(n<=15){const F=1<<n;const dp=new Float64Array(F*n).fill(Infinity),par=new Int8Array(F*n).fill(-1);const pm=preL.map(l=>l.reduce((m,j)=>m|(1<<j),0));
     for(let j=0;j<n;j++)if(!pm[j])dp[(1<<j)*n+j]=T0[j];
@@ -7029,21 +7047,14 @@ function prepOrd(c,St,done0,start,ends,fast,X){const net=trvNet(c);X=X||{};
     let bl=-1,bv=Infinity;for(let l=0;l<n;l++){const v=dp[(F-1)*n+l]+TE[l];if(v<bv){bv=v;bl=l}}
     if(bl>=0){ord=[];let m=F-1,l=bl;while(l>=0){ord.push(l);const pl=par[m*n+l];m&=~(1<<l);l=pl}ord.reverse();if(!capOk(ord))ord=null}}
   if(!ord){/* 시작점을 여러 곳으로 바꿔 가며 가까운 곳부터 → 1~5곳 묶음을 다른 자리로 옮겨 보며 줄임 → 가장 짧은 것 */
-    const cost=o=>o.reduce((s,j,k)=>s+(k?T[o[k-1]*n+j]:T0[j]),0)+(o.length?TE[o[o.length-1]]:0);
-    const valid=o=>{const pos=new Array(n);o.forEach((j,k)=>pos[j]=k);return o.every((j,k)=>preL[j].every(x=>pos[x]<k))&&capOk(o)};
-    const greedy=f=>{const used=new Array(n).fill(false);const o=[f];used[f]=true;let cur=f,lg=lg0+dl[f];for(let k=1;k<n;k++){let bj=-1,bv=Infinity,fj=-1,fv=Infinity;for(let j=0;j<n;j++){if(used[j]||preL[j].some(x=>!used[x]))continue;const v=T[cur*n+j];if(X.cap&&dl[j]>0&&lg+dl[j]>QL_MAX){if(v<fv){fv=v;fj=j}continue}if(v<bv){bv=v;bj=j}}
-      if(bj<0)bj=fj;/* 꽉 차서 갈 곳이 받기뿐이면 그대로(recStages가 그 받기를 빼고 몇 개 뺐는지 알려 줌) */if(bj<0)break;used[bj]=true;o.push(bj);cur=bj;lg+=dl[bj]}return o};
-    /* 1~5곳 묶음 옮기기: 바뀌는 길(앞뒤 이음 3개)만 셈해 줄어드는 것만 끝까지 확인 — 예전엔 옮길 때마다 전체를 다시 세서 단계 150곳(하이잘 산)이면 1초 가까이 걸렸음 */
-    const cc=(u,v)=>u<0?(v<0?0:T0[v]):v<0?TE[u]:T[u*n+v];
-    const polish=o=>{let bc=cost(o);for(let pass=0;pass<(fast?4:8);pass++){let imp=false;
-      for(let a=0;a<o.length;a++)for(let len=1;len<=5&&a+len<=o.length;len++){const s0=o[a],s1=o[a+len-1],pv=a?o[a-1]:-1,nx=a+len<o.length?o[a+len]:-1;const save=cc(pv,s0)+cc(s1,nx)-cc(pv,nx);
-        const rest=o.slice(0,a).concat(o.slice(a+len));let done=false;
-        for(let b=0;b<=rest.length&&!done;b++){if(b===a)continue;const u=b?rest[b-1]:-1,v=b<rest.length?rest[b]:-1;const d=cc(u,s0)+cc(s1,v)-cc(u,v)-save;if(d>=-1e-6)continue;
-          const t=rest.slice(0,b).concat(o.slice(a,a+len),rest.slice(b));if(valid(t)){o=t;bc+=d;imp=true;done=true}}
-        if(done)break}if(!imp)break}return [o,cost(o)]};
     const firsts=[...Array(n).keys()].filter(j=>!preL[j].length).sort((a,b)=>T0[a]-T0[b]).slice(0,fast?2:n>40?4:n>25?6:10);let bc=Infinity;
     for(const f of firsts){const g=greedy(f);if(g.length<n)continue;const [o,v]=valid(g)?polish(g):[g,cost(g)+1e4];if(v<bc){bc=v;ord=o}}
     if(!ord)ord=greedy(firsts[0]||0)}
+  /* 예전 동선(X.seed: 「다 했어요」 때 남긴 다음 단계 순서)을 따라가도 많이 안 늘면(3분·5% 안) 예전 순서 그대로 — 다 했어요마다 새로 짜면 예고했던 2단계와 다른 곳이 1단계로 나오곤 했음(10~27%) */
+  if(X.seed&&ord){const rk=P.map(p=>Math.min(...p.items.map(it=>{const r=X.seed.get(it.type+it.q.id);return r==null?Infinity:r})));
+    if(rk.some(r=>r<Infinity)){const av=[...Array(n).keys()].filter(j=>!preL[j].length&&(!X.cap||dl[j]<=0||lg0+dl[j]<=QL_MAX));const f=av.sort((a,b)=>(rk[a]-rk[b])||(T0[a]-T0[b]))[0];
+      if(f!=null){const g=greedy(f,rk);if(g.length===n&&valid(g)){const bc=cost(ord),tol=Math.max(3,bc*.05);if(cost(g)<=bc+tol)ord=g;else{const [o,v]=polish(g);if(v<=bc+tol)ord=o}}}}}
+  if(X.cap&&!X._split&&!capOk(ord))return prepOrd(c,St,done0,start,ends,fast,Object.assign({},X,{_split:1}));
   let prev=A0;return ord.map(j=>{const p=P[j];const g=prev&&pt[j]?trvGo(net,prev,pt[j]):null;prev=pt[j]||prev;return Object.assign({},p.s,{items:p.items,trv:g})})}
 /* 할 일 시간(분): 받기·반납 0.4분 · 하기는 목표 수만큼 (recTime과 같은 어림) */
 const prepWork=s=>s.items.reduce((m,it)=>{if(it.type!=='do')return m+.4;const C=it.q.cnt||[];return m+(C.length?C.reduce((a,o)=>a+Math.min(12,Math.min(30,+o[1]||1)*.45)+.5,0):3)},0);
@@ -7105,11 +7116,13 @@ function rsSkipF(c,list){const S=c.rsSkip;if(!S||!QDB)return {list,sk:[]};const 
   return {list:list.filter(q=>!out.has(q.id)),sk:list.filter(q=>out.has(q.id))}}
 const _LVR=new Map();
 function lvRoute(c,list,start){if(!WLD){wldLoad();return recStages(c,list,start)}const ql=c.ql||{};
-  const key=[c.id,c.lv,trvNet(c).key,start&&start.z?start.z+String(start.xy):'',list.map(q=>q.id+':'+(ql[q.id]||0)+(q.go?'g':'')).join(','),qlN(c),Object.keys(c.mq||{}).length].join('|');
+  const key=[c.id,c.lv,trvNet(c).key,start&&start.z?start.z+String(start.xy):'',list.map(q=>q.id+':'+(ql[q.id]||0)+(q.go?'g':'')).join(','),qlN(c),Object.keys(c.mq||{}).length,c.rsPlan?c.rsPlan.o.length+':'+c.rsPlan.o.slice(0,3).join(','):''].join('|');
   if(_LVR.has(key))return _LVR.get(key);
   /* 지금 자리를 모르면(새 캐릭터·게임 기록 없음) 이 구간 첫 퀘스트 받는 곳에서 시작 — 예전 방식과 같은 출발점 */
   const q0=start&&start.z?null:list.find(q=>q.g&&q.g[1]&&q.g[2]&&!((ql[q.id]||0)>=1));const st0=start&&start.z?start:q0?{z:q0.g[1],xy:q0.g[2]}:null;
-  const ST=recStages(c,list,start,{ord:(St,done)=>prepOrd(c,St,done,st0,[],false,{cap:1,stop:.7}),vis:1});
+  const sd=c.rsPlan&&Array.isArray(c.rsPlan.o)?new Map(c.rsPlan.o.flatMap((g,i)=>String(g).split(',').map(k=>[k,i]))):null;
+  const ST=recStages(c,list,start,{ord:(St,done)=>prepOrd(c,St,done,st0,[],false,{cap:1,stop:.7,seed:sd}),vis:1});
+  if(!(start&&start.z)&&ST[0]&&ST[0].trv)ST[0]=Object.assign({},ST[0],{trv:null});/* 지금 자리를 모르면 1단계 「가는 법」은 안 보여 줌(어림 출발점에서 잰 거라) */
   if(_LVR.size>30)_LVR.clear();_LVR.set(key,ST);return ST}
 function recStages(c,list,start,O){const ql=c.ql||{};const St=[];const near=(a,b)=>a&&b&&Math.hypot(a[0]-b[0],a[1]-b[1])<6;
   const add=(type,zone,xy,place,q,need)=>{let s0=St.find(s=>s.type===type&&s.zone===zone&&((xy&&near(s.xy,xy))||(!xy&&!s.xy&&s.place===place)));if(!s0){s0={type,zone,xy,place,items:[],need:new Set()};St.push(s0)}if(place&&!s0.place.split(' · ').includes(place)&&s0.place.split(' · ').length<2)s0.place+=' · '+place;s0.items.push({q,type,need});if(need)[].concat(need).forEach(x=>s0.need.add(x));return s0};
@@ -9226,15 +9239,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='rsback'){const B=c.rsBack||[];const bk=B.pop();if(!bk){rerender(true);return}c.ql=c.ql||{};c.mq=c.mq||{};let n=0;
     /* 그 뒤에 게임 파일·퀘스트 목록에서 따로 바뀐 퀘스트는 건드리지 않음 — 「다 했어요」가 넣은 값 그대로일 때만 되돌림 */
     for(const id in bk.ql){if((c.ql[id]??null)!==bk.nq[id]||(c.mq[id]??null)!==bk.nm[id])continue;if(bk.ql[id]==null)delete c.ql[id];else c.ql[id]=bk.ql[id];if(bk.mq[id]==null)delete c.mq[id];else c.mq[id]=bk.mq[id];n++}
-    if(bk.lp)c.lpos=bk.lp;else delete c.lpos;if(!B.length)delete c.rsBack;else c.rsBack=B;save();toast(n||!Object.keys(bk.ql).length?'↩ 이전 단계로 돌아왔어요 · '+bk.s:'그 뒤에 게임에서 바뀌어서 위치만 되돌렸어요');rerender(true);return}
+    if(bk.lp)c.lpos=bk.lp;else delete c.lpos;if(bk.pl)c.rsPlan=bk.pl;else delete c.rsPlan;if(!B.length)delete c.rsBack;else c.rsBack=B;save();toast(n||!Object.keys(bk.ql).length?'↩ 이전 단계로 돌아왔어요 · '+bk.s:'그 뒤에 게임에서 바뀌어서 위치만 되돌렸어요');rerender(true);return}
   if(a==='rsdone'){const P=recPlans(c);const pk=P.find(p=>p.k===c.plan)||P[0];if(!pk)return;/* 지금 단계 다시 계산해서 적용 */
     const html=recView(c);const ST=ui._st;if(!ST||!ST[0])return;c.ql=c.ql||{};c.mq=c.mq||{};
     /* 반납 먼저(자리 비움) → 받기는 퀘스트창 남은 칸만큼, 넘치면 안 받은 채로 남겨 둠 (예전엔 40개에서 5개를 더 받아 45개로 저장됐음) */const its=ST[0].items.slice().sort((x,y)=>(x.type==='get')-(y.type==='get'));let left=0;
     /* 「이전 단계」로 되돌리려고 바꾸기 전 값을 남김 (사용자 2026-11-28: 다 했어요를 누르면 이전 단계로 못 돌아갔음) */
-    const bk={s:stLbl(ST[0])+' · '+ST[0].place,ql:{},mq:{},nq:{},nm:{},lp:c.lpos||null};const mk=id=>{if(!(id in bk.ql)){bk.ql[id]=c.ql[id]??null;bk.mq[id]=c.mq[id]??null}};
+    const bk={s:stLbl(ST[0])+' · '+ST[0].place,ql:{},mq:{},nq:{},nm:{},lp:c.lpos||null,pl:c.rsPlan||null};const mk=id=>{if(!(id in bk.ql)){bk.ql[id]=c.ql[id]??null;bk.mq[id]=c.mq[id]??null}};
     its.forEach(it=>{const id=it.q.id;if(it.type==='get'){if((c.ql[id]||0)>=1)return;if(qlN(c)>=QL_MAX){left++;return}mk(id);c.ql[id]=1}else if(it.type==='do'){mk(id);c.ql[id]=2}else{mk(id);c.mq[id]=1;delete c.ql[id]}});
     if(ST[0].xy)c.lpos={z:ST[0].zone,xy:ST[0].xy};
     for(const id in bk.ql){bk.nq[id]=c.ql[id]??null;bk.nm[id]=c.mq[id]??null}
+    /* 다음에 다시 짤 때 지금 예고한 순서(2단계부터)를 따라가게 남김 — 폰·PC가 같은 순서를 봄 · 단계마다 「종류+번호」를 쉼표로 */c.rsPlan={o:ST.slice(1,81).map(s=>s.items.map(it=>it.type+it.q.id).join(','))};
     if(Object.keys(bk.ql).length||bk.lp!==c.lpos)c.rsBack=(c.rsBack||[]).concat([bk]).slice(-30);    save();toast(left?'퀘스트창이 꽉 차서 '+left+'개는 안 받았어요 ('+qlN(c)+'/'+QL_MAX+') · 반납하거나 포기하면 다시 나와요':'✓ '+stLbl(ST[0])+' 끝 · 다음 단계로');rerender(true);return}
   if(a==='mapst'&&b.dataset.f==='mini'){c.miniStyle=k;save();rerender(true);return}
   if(a==='mapst'){c.mapStyle=k;save();rerender(true);if(ui.qmode==='atlas'&&k==='atlas')setTimeout(()=>{try{amInit()}catch(e){}},30);return}
