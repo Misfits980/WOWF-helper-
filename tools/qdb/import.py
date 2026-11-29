@@ -720,6 +720,14 @@ for qid, q in sorted(QUEST.items()):
     rp = arr(G('requiredMinRep')) or []
     if len(rp) >= 2 and isinstance(rp[0], int) and rp[0]:
         rec['rq'] = [rp[0], rp[1] if isinstance(rp[1], int) else 0]
+    # 끝내면 받는 평판 [[세력 번호, 평판], …] — 앱 「🏅 평판작 추천」이 세력마다 퀘스트·반복 반납을 모음
+    rw = []
+    for e in arr(G('reputationReward')) or []:
+        e = arr(e)
+        if e and len(e) >= 2 and isinstance(e[0], int) and e[0] and isinstance(e[1], (int, float)) and e[1]:
+            rw.append([e[0], int(e[1])])
+    if rw:
+        rec['rw'] = rw
     bc = G('breadcrumbForQuestId')
     if isinstance(bc, int) and bc:
         rec['bc'] = bc

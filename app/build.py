@@ -2098,12 +2098,23 @@ if (Q / 'items-addon.jsonl').exists():
                 ITEM_UNIQ[_o['id']] = _m.group(1).strip()
                 break
 print('고유 장착 묶음 템', len(ITEM_UNIQ))
+# 세력 평판으로 사는 것 (게임 ItemSparse MinFactionID·MinReputation, tools/itemcache/rep_items.py) → 세력 번호 → [[번호, 단계, 종류, 하위 종류, 요구 레벨], …]
+#  앱 「🏅 평판작 추천」: 「약간 우호적 → 반지 2 · 도안 8」처럼 다음 단계에 열리는 것 (장비 이름은 앱 장비 자료, 도안은 내 전문기술과 맞춰 봄)
+REP_ITEMS = {}
+if (Q / 'rep-items.txt').exists():
+    for _l in rd(Q / 'rep-items.txt').splitlines():
+        if not _l or _l.startswith('#'):
+            continue
+        _a = [int(x) for x in _l.split('|')[:6]]
+        REP_ITEMS.setdefault(str(_a[1]), []).append([_a[0]] + _a[2:6])
+print('평판 아이템', sum(len(v) for v in REP_ITEMS.values()), '세력', len(REP_ITEMS))
 data = '\n'.join([
     'const D_VER=' + json.dumps(DVER) + ';',
     'const D_SRCREP=' + json.dumps(SRC_REP, ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_IREP=' + json.dumps(ITEM_REP, ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_FST=' + json.dumps(sorted(set(globals().get('_FST', []))), separators=(',', ':')) + ';',
     'const D_UNIQ=' + json.dumps(ITEM_UNIQ, ensure_ascii=False, separators=(',', ':')) + ';',
+    'const D_REPI=' + json.dumps(REP_ITEMS, separators=(',', ':')) + ';',
     '/* 와포 도우미 자료 — forg.gg 공개 페이지에서 GitHub Actions로 모은 것 (tools/forg-*.mjs) */',
     'const D_ITEMS=' + js_str(ITEMS_TXT) + ';',
     'const D_SRC=' + js_str(SRC_TXT) + ';',
