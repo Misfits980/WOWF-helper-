@@ -853,3 +853,25 @@ html.pdgo,html.pdgo *{cursor:grabbing!important}
 .mapw.noimg3>img{visibility:hidden}
 .mapw.noimg3::before{content:'지도 그림을 못 받았어요 · 몹 자리는 그대로예요';position:absolute;left:50%;bottom:8px;transform:translateX(-50%);max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:4;padding:4px 8px;border-radius:6px;background:rgba(0,0,0,.65);color:#cfc6b3;font-size:12px;pointer-events:none}
 .dgerr{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.dgerr p{margin:0;flex:1 1 220px}
+/* 🆕 레벨 오르면 할 일 · 막혔어요 · 장비 한 마디 (초보·고수 같이, 미리보기 2026-11-30) */
+.lvt .trow .m>span{white-space:normal;line-height:1.4}
+.lvt .hd h3{font-size:16px}
+.lvt .lvb{flex:none}
+.htiles.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stkb{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;width:100%;margin-top:6px;padding:9px 12px;border-radius:10px;border:1px dashed #6a5a3a;background:rgba(0,0,0,.18);color:var(--gold);font-weight:700;font-size:14px;text-align:left;cursor:pointer}
+.stkb span{font-weight:400;font-size:12.5px;color:var(--mute)}
+.stkc{margin:4px 0 6px}
+.stka .stl{margin:8px 0 10px;padding-left:18px}
+.stka .stl li{margin:6px 0;line-height:1.55;font-size:14.5px}
+.stka .stbt{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.stdg{margin:6px 0 4px}
+.stdg .trow{width:100%;background:none;border-left:0;border-right:0;border-top:0;color:inherit;text-align:left;font:inherit}
+.gvd{display:flex;flex-direction:column;gap:2px;margin:2px 0 10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.2)}
+.gvd b{font-size:19px;line-height:1.25}
+.gvd span{font-size:13px;color:#d8ccb0;line-height:1.45}
+.gvd.wear,.gvd.wear2{border-color:#4f7a3c;background:#1e2d18}.gvd.wear b,.gvd.wear2 b{color:#b9e59d}
+.gvd.later{border-color:var(--gold2);background:#2c2414}.gvd.later b{color:var(--gold)}
+.gvd.sell b{color:#e6d6b0}
+.gvd.on{border-color:#3d5a78;background:#18222e}.gvd.on b{color:#a9cdf0}
+.gvt{flex:none;font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;border:1px solid var(--line);color:var(--mute)}
+.gvt.wear,.gvt.wear2{color:#b9e59d;border-color:#4f7a3c}.gvt.later{color:var(--gold);border-color:var(--gold2)}.gvt.on{color:#a9cdf0;border-color:#3d5a78}
