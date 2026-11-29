@@ -713,7 +713,7 @@
 271216|3~드랍 · The Abandoned (로데론의 폐허)~wh:npc=250631
 271217|3~드랍 · Bjork (로데론의 폐허)~wh:npc=256097
 271218|3~드랍 · Viktor the Vile (로데론의 폐허)~wh:npc=256035
-271718|3~드랍 · Zul'Alai 외 8종~
+271718|3~드랍 · Zul'Alai 외 8종 (가라앉은 도시)~
 272393|5~상인 · 픽스 시직스~
 272394|5~상인 · 픽스 시직스~
 272395|5~상인 · 픽스 시직스~
@@ -776,9 +776,9 @@
 273040|3~드랍 · Mana Devourer (알터랙 산맥)~wh:npc=246008
 273041|3~드랍 · Mana Devourer (알터랙 산맥)~wh:npc=246008
 273042|3~드랍 · Mana Devourer (알터랙 산맥)~wh:npc=246008
-273043|3~드랍 · Arcanic Enigma (알터랙 산맥)~wh:npc=246016
-273044|3~드랍 · Arcanic Enigma (알터랙 산맥)~wh:npc=246016
-273045|3~드랍 · Arcanic Enigma (알터랙 산맥)~wh:npc=246016
+273043|3~드랍 · Arcanic Enigma (달라란)~wh:npc=246016
+273044|3~드랍 · Arcanic Enigma (달라란)~wh:npc=246016
+273045|3~드랍 · Arcanic Enigma (달라란)~wh:npc=246016
 273046|3~드랍 · Unstable Sentinel (달라란)~wh:npc=246017
 273047|3~드랍 · Unstable Sentinel (달라란)~wh:npc=246017
 273048|3~드랍 · Unstable Sentinel (달라란)~wh:npc=246017
@@ -868,20 +868,20 @@
 274598|3~드랍 · Zul'Alai~wh:npc=258905
 274599|3~드랍 · Zul'Alai~wh:npc=258905
 274600|3~드랍 · Zul'Alai~wh:npc=258905
-274601|3~드랍 · Var'Taka~wh:npc=258924
-274602|3~드랍 · Var'Taka~wh:npc=258924
-274603|3~드랍 · Captain Dreadrise~wh:npc=260042
-274604|3~드랍 · Captain Dreadrise~wh:npc=260042
-274605|3~드랍 · Captain Dreadrise~wh:npc=260042
-274606|3~드랍 · Deathless Marrow~wh:npc=260202
-274607|3~드랍 · Deathless Marrow~wh:npc=260202
+274601|3~드랍 · Var'Taka (가라앉은 도시)~wh:npc=258924
+274602|3~드랍 · Var'Taka (가라앉은 도시)~wh:npc=258924
+274603|3~드랍 · Captain Dreadrise (가라앉은 도시)~wh:npc=260042
+274604|3~드랍 · Captain Dreadrise (가라앉은 도시)~wh:npc=260042
+274605|3~드랍 · Captain Dreadrise (가라앉은 도시)~wh:npc=260042
+274606|3~드랍 · Deathless Marrow (가라앉은 도시)~wh:npc=260202
+274607|3~드랍 · Deathless Marrow (가라앉은 도시)~wh:npc=260202
 274608|3~드랍 · Min'loth the Serpent~wh:npc=260243
 274609|3~드랍 · Min'loth the Serpent~wh:npc=260243
 274610|3~드랍 · Min'loth the Serpent~wh:npc=260243
 274611|3~드랍 · Primeval Elemental~wh:npc=263886
 274612|3~드랍 · Primeval Elemental~wh:npc=263886
-274613|3~드랍 · Var'Taka~wh:npc=258924
-274614|3~드랍 · Deathless Marrow~wh:npc=260202
+274613|3~드랍 · Var'Taka (가라앉은 도시)~wh:npc=258924
+274614|3~드랍 · Deathless Marrow (가라앉은 도시)~wh:npc=260202
 274615|3~드랍 · Primeval Elemental~wh:npc=263886
 274638|3~드랍 · 순교자 데카 (줄파락)~wh:npc=7272
 274639|3~드랍 · 순교자 데카 (줄파락)~wh:npc=7272
@@ -927,19 +927,19 @@
 274995|3~드랍 · Slavecrusher Grox~wh:npc=258966
 274996|3~드랍 · Slavecrusher Grox~wh:npc=258966
 274997|3~드랍 · Slavecrusher Grox~wh:npc=258966
-274998|3~드랍 · Twilight Commander Zarmok~wh:npc=258972
-274999|3~드랍 · Twilight Commander Zarmok~wh:npc=258972
-275000|3~드랍 · Twilight Commander Zarmok~wh:npc=258972
+274998|3~드랍 · Twilight Commander Zarmok (크롤도크 보루)~wh:npc=258972
+274999|3~드랍 · Twilight Commander Zarmok (크롤도크 보루)~wh:npc=258972
+275000|3~드랍 · Twilight Commander Zarmok (크롤도크 보루)~wh:npc=258972
 275001|3~드랍 · War Handler Ashka~wh:npc=259281
 275002|3~드랍 · War Handler Ashka~wh:npc=259281
 275003|3~드랍 · War Handler Ashka~wh:npc=259281
-275004|3~드랍 · Nar'gurk~wh:npc=258964
-275005|3~드랍 · Nar'gurk~wh:npc=258964
-275006|3~드랍 · Nar'gurk~wh:npc=258964
-275007|3~드랍 · Overlord Mugg~wh:npc=258968
-275008|3~드랍 · Overlord Mugg~wh:npc=258968
-275009|3~드랍 · Overlord Mugg~wh:npc=258968
-275010|3~드랍 · Overlord Mugg~wh:npc=258968
+275004|3~드랍 · Nar'gurk (크롤도크 보루)~wh:npc=258964
+275005|3~드랍 · Nar'gurk (크롤도크 보루)~wh:npc=258964
+275006|3~드랍 · Nar'gurk (크롤도크 보루)~wh:npc=258964
+275007|3~드랍 · Overlord Mugg (크롤도크 보루)~wh:npc=258968
+275008|3~드랍 · Overlord Mugg (크롤도크 보루)~wh:npc=258968
+275009|3~드랍 · Overlord Mugg (크롤도크 보루)~wh:npc=258968
+275010|3~드랍 · Overlord Mugg (크롤도크 보루)~wh:npc=258968
 275864|3~드랍 · 군주 바일텅 (마라우돈)~wh:npc=12236
 276069|3~드랍 · 마르두크 블랙풀 (스칼로맨스)~wh:npc=10433
 276071|3~드랍 · 마르두크 블랙풀 (스칼로맨스)~wh:npc=10433
@@ -966,21 +966,21 @@
 276434|3~드랍 · 검은호위대 검제작자 (스트라솔룸)~wh:npc=11121
 276455|3~드랍 · 검은호위대 검제작자 (스트라솔룸)~wh:npc=11121
 276456|3~드랍 · 검은호위대 검제작자 (스트라솔룸)~wh:npc=11121
-276732|3~드랍 · Overseer Wrex~wh:npc=255391
-276733|3~드랍 · Overseer Wrex~wh:npc=255391
-276734|3~드랍 · Overseer Wrex~wh:npc=255391
-276735|3~드랍 · Tidemistress Ca'zass~wh:npc=255997
-276736|3~드랍 · Tidemistress Ca'zass~wh:npc=255997
-276737|3~드랍 · Tidemistress Ca'zass~wh:npc=255997
-276738|3~드랍 · Katerina the Cleaner~wh:npc=257016
-276739|3~드랍 · Katerina the Cleaner~wh:npc=257016
-276740|3~드랍 · Katerina the Cleaner~wh:npc=257016
-276741|3~드랍 · The Questioner~wh:npc=256236
-276742|3~드랍 · The Questioner~wh:npc=256236
-276743|3~드랍 · The Questioner~wh:npc=256236
-276744|3~드랍 · Blazeroar~wh:npc=255702
-276745|3~드랍 · Blazeroar~wh:npc=255702
-276746|3~드랍 · Blazeroar~wh:npc=255702
+276732|3~드랍 · Overseer Wrex (알카즈 감옥)~wh:npc=255391
+276733|3~드랍 · Overseer Wrex (알카즈 감옥)~wh:npc=255391
+276734|3~드랍 · Overseer Wrex (알카즈 감옥)~wh:npc=255391
+276735|3~드랍 · Tidemistress Ca'zass (알카즈 감옥)~wh:npc=255997
+276736|3~드랍 · Tidemistress Ca'zass (알카즈 감옥)~wh:npc=255997
+276737|3~드랍 · Tidemistress Ca'zass (알카즈 감옥)~wh:npc=255997
+276738|3~드랍 · Katerina the Cleaner (알카즈 감옥)~wh:npc=257016
+276739|3~드랍 · Katerina the Cleaner (알카즈 감옥)~wh:npc=257016
+276740|3~드랍 · Katerina the Cleaner (알카즈 감옥)~wh:npc=257016
+276741|3~드랍 · The Questioner (알카즈 감옥)~wh:npc=256236
+276742|3~드랍 · The Questioner (알카즈 감옥)~wh:npc=256236
+276743|3~드랍 · The Questioner (알카즈 감옥)~wh:npc=256236
+276744|3~드랍 · Blazeroar (알카즈 감옥)~wh:npc=255702
+276745|3~드랍 · Blazeroar (알카즈 감옥)~wh:npc=255702
+276746|3~드랍 · Blazeroar (알카즈 감옥)~wh:npc=255702
 276877|3~드랍 · 플러거 스파즈링 (검은바위 나락)~wh:npc=9499
 276879|3~드랍 · 팔란스 (검은바위 나락)~wh:npc=9502
 276884|3~드랍 · 베레크 (검은바위 나락)~wh:npc=9042
@@ -1073,37 +1073,37 @@
 280031|3~드랍 · Bolt~wh:npc=262081^3~드랍 · Vitrix~wh:npc=272561
 280032|3~드랍 · Bolt~wh:npc=262081^3~드랍 · Vitrix~wh:npc=272561
 280045|3~드랍 · Direhorn Matriarch~wh:npc=262127
-280056|3~드랍 · Impaan the Imprisoner~wh:npc=247206
-280057|3~드랍 · Impaan the Imprisoner~wh:npc=247206
-280058|3~드랍 · Impaan the Imprisoner~wh:npc=247206
-280059|3~드랍 · Bonesnout the Unbroken~wh:npc=247198
-280060|3~드랍 · Bonesnout the Unbroken~wh:npc=247198
-280061|3~드랍 · Bonesnout the Unbroken~wh:npc=247198
-280062|3~드랍 · Withermaw~wh:npc=247195
-280063|3~드랍 · Withermaw~wh:npc=247195
-280064|3~드랍 · Withermaw~wh:npc=247195
-280065|3~드랍 · Blackmaw Behemoth~wh:npc=247207
-280066|3~드랍 · Blackmaw Behemoth~wh:npc=247207
-280067|3~드랍 · Blackmaw Behemoth~wh:npc=247207
-280068|3~드랍 · Elder Shaman Bloodmane~wh:npc=247209
-280069|3~드랍 · Elder Shaman Bloodmane~wh:npc=247209
-280070|3~드랍 · Elder Shaman Bloodmane~wh:npc=247209
-280071|3~드랍 · Unbound Spirit~wh:npc=247231
-280072|3~드랍 · Unbound Spirit~wh:npc=247231
-280073|3~드랍 · Unbound Spirit~wh:npc=247231
-280074|3~드랍 · Varrox Bleakhoof~wh:npc=247234
-280075|3~드랍 · Varrox Bleakhoof~wh:npc=247234
-280076|3~드랍 · Varrox Bleakhoof~wh:npc=247234
-280077|3~드랍 · Gortek the Apprentice~wh:npc=269111
-280078|3~드랍 · Gortek the Apprentice~wh:npc=269111
-280079|3~드랍 · Moontouched Wanderer~wh:npc=269104
-280080|3~드랍 · Moontouched Wanderer~wh:npc=269104
-280081|3~드랍 · Mopes~wh:npc=247412
-280082|3~드랍 · Mopes~wh:npc=247412
-280083|3~드랍 · Sabella No-Eyes~wh:npc=269151
-280084|3~드랍 · Sabella No-Eyes~wh:npc=269151
-280085|3~드랍 · Tunnelweb Matriarch~wh:npc=250034
-280086|3~드랍 · Tunnelweb Matriarch~wh:npc=250034
+280056|3~드랍 · Impaan the Imprisoner (검은아귀 요새)~wh:npc=247206
+280057|3~드랍 · Impaan the Imprisoner (검은아귀 요새)~wh:npc=247206
+280058|3~드랍 · Impaan the Imprisoner (검은아귀 요새)~wh:npc=247206
+280059|3~드랍 · Bonesnout the Unbroken (검은아귀 요새)~wh:npc=247198
+280060|3~드랍 · Bonesnout the Unbroken (검은아귀 요새)~wh:npc=247198
+280061|3~드랍 · Bonesnout the Unbroken (검은아귀 요새)~wh:npc=247198
+280062|3~드랍 · Withermaw (검은아귀 요새)~wh:npc=247195
+280063|3~드랍 · Withermaw (검은아귀 요새)~wh:npc=247195
+280064|3~드랍 · Withermaw (검은아귀 요새)~wh:npc=247195
+280065|3~드랍 · Blackmaw Behemoth (검은아귀 요새)~wh:npc=247207
+280066|3~드랍 · Blackmaw Behemoth (검은아귀 요새)~wh:npc=247207
+280067|3~드랍 · Blackmaw Behemoth (검은아귀 요새)~wh:npc=247207
+280068|3~드랍 · Elder Shaman Bloodmane (검은아귀 요새)~wh:npc=247209
+280069|3~드랍 · Elder Shaman Bloodmane (검은아귀 요새)~wh:npc=247209
+280070|3~드랍 · Elder Shaman Bloodmane (검은아귀 요새)~wh:npc=247209
+280071|3~드랍 · Unbound Spirit (검은아귀 요새)~wh:npc=247231
+280072|3~드랍 · Unbound Spirit (검은아귀 요새)~wh:npc=247231
+280073|3~드랍 · Unbound Spirit (검은아귀 요새)~wh:npc=247231
+280074|3~드랍 · Varrox Bleakhoof (검은아귀 요새)~wh:npc=247234
+280075|3~드랍 · Varrox Bleakhoof (검은아귀 요새)~wh:npc=247234
+280076|3~드랍 · Varrox Bleakhoof (검은아귀 요새)~wh:npc=247234
+280077|3~드랍 · Gortek the Apprentice (검은아귀 요새)~wh:npc=269111
+280078|3~드랍 · Gortek the Apprentice (검은아귀 요새)~wh:npc=269111
+280079|3~드랍 · Moontouched Wanderer (검은아귀 요새)~wh:npc=269104
+280080|3~드랍 · Moontouched Wanderer (검은아귀 요새)~wh:npc=269104
+280081|3~드랍 · Mopes (검은아귀 요새)~wh:npc=247412
+280082|3~드랍 · Mopes (검은아귀 요새)~wh:npc=247412
+280083|3~드랍 · Sabella No-Eyes (검은아귀 요새)~wh:npc=269151
+280084|3~드랍 · Sabella No-Eyes (검은아귀 요새)~wh:npc=269151
+280085|3~드랍 · Tunnelweb Matriarch (검은아귀 요새)~wh:npc=250034
+280086|3~드랍 · Tunnelweb Matriarch (검은아귀 요새)~wh:npc=250034
 280363|5~상인 · 베인 문게이즈~
 281598|3~드랍 · Old Rusthowl (하이잘 산)~wh:npc=263935
 281600|3~드랍 · 죽음의 통곡자 (하이잘 산)~wh:npc=249226
@@ -1377,55 +1377,55 @@
 286984|3~드랍 · 습지악어 외 11종~
 286985|3~드랍 · 습지악어 외 12종~
 286986|3~드랍 · 습지악어 외 13종~
-286987|3~드랍 · 해골 문지기 외 13종 (알터랙 산맥)~
-286988|3~드랍 · 암흑의 마술사 외 13종 (알터랙 산맥)~
-286989|3~드랍 · 해골 문지기 외 13종 (알터랙 산맥)~
-286990|3~드랍 · 해골 문지기 외 13종 (알터랙 산맥)~
-286991|3~드랍 · 해골 문지기 외 13종 (알터랙 산맥)~
-286992|3~드랍 · Fragmented Sentry~wh:npc=246664
-286993|3~드랍 · 해골 문지기 외 13종 (알터랙 산맥)~
-286994|3~드랍 · 해골 문지기 외 13종 (알터랙 산맥)~
-286995|3~드랍 · 해골 문지기 외 13종 (알터랙 산맥)~
-286996|3~드랍 · 해골 문지기 외 13종 (알터랙 산맥)~
-286997|3~드랍 · 소금선견자 인간사냥꾼 외 13종~
-286998|3~드랍 · 소금선견자 인간사냥꾼 외 14종~
-286999|3~드랍 · 소금선견자 인간사냥꾼 외 13종~
-287000|3~드랍 · 소금선견자 인간사냥꾼 외 14종~
-287001|3~드랍 · 소금선견자 인간사냥꾼 외 14종~
-287002|3~드랍 · Risen Sentry~wh:npc=258792
-287003|3~드랍 · 소금선견자 인간사냥꾼 외 13종~
-287004|3~드랍 · 소금선견자 인간사냥꾼 외 13종~
-287005|3~드랍 · 소금선견자 인간사냥꾼 외 14종~
-287006|3~드랍 · 소금선견자 인간사냥꾼 외 14종~
-287007|3~드랍 · 길들인 늑대 외 11종~
-287008|3~드랍 · 길들인 늑대 외 12종~
-287009|3~드랍 · 길들인 늑대 외 12종~
-287010|3~드랍 · Twilight Outrider~wh:npc=258102
-287011|3~드랍 · 길들인 늑대 외 12종~
-287012|3~드랍 · 길들인 늑대 외 13종~
-287013|3~드랍 · 길들인 늑대 외 13종~
-287014|3~드랍 · 길들인 늑대 외 12종~
-287015|3~드랍 · Twilight Grunt 외 11종~
-287016|3~드랍 · 길들인 늑대 외 12종~
-287017|3~드랍 · Alcaz Chaplain 외 10종~
-287018|3~드랍 · Defias Truthfinder 외 9종~
-287019|3~드랍 · Alcaz Chaplain 외 10종~
-287020|3~드랍 · Alcaz Chaplain 외 10종~
-287021|3~드랍 · Alcaz Chaplain 외 10종~
-287022|3~드랍 · Alcaz Chaplain 외 10종~
-287023|3~드랍 · Alcaz Chaplain 외 10종~
-287024|3~드랍 · Alcaz Chaplain 외 10종~
-287025|3~드랍 · Strashaz Enchantress~wh:npc=255373
-287026|3~드랍 · Slavering Hound 외 9종~
-287028|3~드랍 · 검은아귀 광전사 외 12종 (아즈샤라)~
-287029|3~드랍 · 검은아귀 광전사 외 4종 (아즈샤라)~
-287030|3~드랍 · 검은아귀 광전사 외 11종 (아즈샤라)~
-287031|3~드랍 · 검은아귀 광전사 외 14종 (아즈샤라)~
-287032|3~드랍 · 검은아귀 광전사 외 7종 (아즈샤라)~
-287033|3~드랍 · 검은아귀 광전사 외 7종 (아즈샤라)~
-287034|3~드랍 · 몰려드는 임프 외 6종 (아즈샤라)~
-287035|3~드랍 · 검은아귀 광전사 외 7종 (아즈샤라)~
-287036|3~드랍 · 몰려드는 임프 외 6종 (아즈샤라)~
+286987|3~드랍 · 해골 문지기 외 13종 (달라란)~
+286988|3~드랍 · 암흑의 마술사 외 13종 (달라란)~
+286989|3~드랍 · 해골 문지기 외 13종 (달라란)~
+286990|3~드랍 · 해골 문지기 외 13종 (달라란)~
+286991|3~드랍 · 해골 문지기 외 13종 (달라란)~
+286992|3~드랍 · Fragmented Sentry (달라란)~wh:npc=246664
+286993|3~드랍 · 해골 문지기 외 13종 (달라란)~
+286994|3~드랍 · 해골 문지기 외 13종 (달라란)~
+286995|3~드랍 · 해골 문지기 외 13종 (달라란)~
+286996|3~드랍 · 해골 문지기 외 13종 (달라란)~
+286997|3~드랍 · 소금선견자 인간사냥꾼 외 13종 (가라앉은 도시)~
+286998|3~드랍 · 소금선견자 인간사냥꾼 외 14종 (가라앉은 도시)~
+286999|3~드랍 · 소금선견자 인간사냥꾼 외 13종 (가라앉은 도시)~
+287000|3~드랍 · 소금선견자 인간사냥꾼 외 14종 (가라앉은 도시)~
+287001|3~드랍 · 소금선견자 인간사냥꾼 외 14종 (가라앉은 도시)~
+287002|3~드랍 · Risen Sentry (가라앉은 도시)~wh:npc=258792
+287003|3~드랍 · 소금선견자 인간사냥꾼 외 13종 (가라앉은 도시)~
+287004|3~드랍 · 소금선견자 인간사냥꾼 외 13종 (가라앉은 도시)~
+287005|3~드랍 · 소금선견자 인간사냥꾼 외 14종 (가라앉은 도시)~
+287006|3~드랍 · 소금선견자 인간사냥꾼 외 14종 (가라앉은 도시)~
+287007|3~드랍 · 길들인 늑대 외 11종 (크롤도크 보루)~
+287008|3~드랍 · 길들인 늑대 외 12종 (크롤도크 보루)~
+287009|3~드랍 · 길들인 늑대 외 12종 (크롤도크 보루)~
+287010|3~드랍 · Twilight Outrider (크롤도크 보루)~wh:npc=258102
+287011|3~드랍 · 길들인 늑대 외 12종 (크롤도크 보루)~
+287012|3~드랍 · 길들인 늑대 외 13종 (크롤도크 보루)~
+287013|3~드랍 · 길들인 늑대 외 13종 (크롤도크 보루)~
+287014|3~드랍 · 길들인 늑대 외 12종 (크롤도크 보루)~
+287015|3~드랍 · Twilight Grunt 외 11종 (크롤도크 보루)~
+287016|3~드랍 · 길들인 늑대 외 12종 (크롤도크 보루)~
+287017|3~드랍 · Alcaz Chaplain 외 10종 (알카즈 감옥)~
+287018|3~드랍 · Defias Truthfinder 외 9종 (알카즈 감옥)~
+287019|3~드랍 · Alcaz Chaplain 외 10종 (알카즈 감옥)~
+287020|3~드랍 · Alcaz Chaplain 외 10종 (알카즈 감옥)~
+287021|3~드랍 · Alcaz Chaplain 외 10종 (알카즈 감옥)~
+287022|3~드랍 · Alcaz Chaplain 외 10종 (알카즈 감옥)~
+287023|3~드랍 · Alcaz Chaplain 외 10종 (알카즈 감옥)~
+287024|3~드랍 · Alcaz Chaplain 외 10종 (알카즈 감옥)~
+287025|3~드랍 · Strashaz Enchantress (알카즈 감옥)~wh:npc=255373
+287026|3~드랍 · Slavering Hound 외 9종 (알카즈 감옥)~
+287028|3~드랍 · 검은아귀 광전사 외 12종 (검은아귀 요새)~
+287029|3~드랍 · 검은아귀 광전사 외 4종 (검은아귀 요새)~
+287030|3~드랍 · 검은아귀 광전사 외 11종 (검은아귀 요새)~
+287031|3~드랍 · 검은아귀 광전사 외 14종~
+287032|3~드랍 · 검은아귀 광전사 외 7종 (검은아귀 요새)~
+287033|3~드랍 · 검은아귀 광전사 외 7종 (검은아귀 요새)~
+287034|3~드랍 · 몰려드는 임프 외 6종~
+287035|3~드랍 · 검은아귀 광전사 외 7종 (검은아귀 요새)~
+287036|3~드랍 · 몰려드는 임프 외 6종~
 287037|3~드랍 · 우두머리 라바사우루스 외 6종~
 287038|3~드랍 · 장갑 스테고돈~wh:npc=261785^3~드랍 · Seeping Slime~wh:npc=262684^3~드랍 · Ravasaur Juvenile~wh:npc=262696
 287039|3~드랍 · 갈퀴발톱 라바사우루스 외 3종~

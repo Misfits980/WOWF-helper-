@@ -10513,8 +10513,8 @@ Sulhasa|술하사
 Cyriden Farseeker|시리든 파시커
 Relathor Moonsong|렐라토르 문송
 Kroog|크루그
-Mopes|모페스
-Sabella No-Eyes|눈 없는 사벨라
-Tunnelweb Matriarch|땅굴그물 어미
+Mopes (검은아귀 요새)|모페스
+Sabella No-Eyes (검은아귀 요새)|눈 없는 사벨라
+Tunnelweb Matriarch (검은아귀 요새)|땅굴그물 어미
 Old Rusthowl (하이잘 산)|늙은 녹슨울음
-Strashaz Enchantress|스트라샤즈 요술사
+Strashaz Enchantress (알카즈 감옥)|스트라샤즈 요술사
