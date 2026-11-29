@@ -2527,6 +2527,8 @@ h4.pfg{margin:12px 0 4px;font-size:calc(13px*var(--fs,1));color:#e8c06a}h4.pfg s
 .qf .qn .t2.gv.fs{color:#d6bf86}/* 연계 첫 단계 「먼저 …」 줄은 조금 밝게 */
 .lnk.rsk{font-size:calc(11px*var(--fs,1));color:#a8946a;text-decoration:underline;text-underline-offset:2px;padding:2px 2px;margin-left:2px;min-height:0}
 .skq ul{margin:6px 0 4px;padding-left:16px}.skq li{margin:4px 0;line-height:1.5}.skq .btn.sm{padding:2px 8px;font-size:calc(12px*var(--fs,1));margin-left:4px}
+.isl.dgst{background:rgba(120,70,30,.18);border-color:#7a5a2a}.isl.dgst .lnk{margin-left:4px}
+.bdg .dgtg{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 
 /* ===================================================================
    와포 도우미 — 와우 게임 창 테마 (2026-11 대격변)
@@ -3758,7 +3760,7 @@ html.pdgo,html.pdgo *{cursor:grabbing!important}
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script>var WFH_PV=1</script>
 <script src="app-data.js?v=848c5060" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v4277a7 @11/29 10:50 */
+<script>/* v412149 @11/29 14:48 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVE = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX) */
 const PVE=typeof WFH_PV!=='undefined'&&!!WFH_PV;
@@ -3766,7 +3768,7 @@ const QA=!PVE&&typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.sear
 const SBX=PVE||QA;
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
-const BUILD='11/29 10:50';
+const BUILD='11/29 14:48';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -6992,6 +6994,30 @@ const PREP_ENT={'붉은십자군 수도원':['티리스팔 숲','82.6,33.8'],'�
 function prepEnt(dg){const d=DGS.find(x=>x.ko.replace(/^붉은십자군 수도원: /,'붉은십자군 ')===dg);const ko=d?d.ko:dg;const base=ko.split(/:| \(/)[0].trim();
   const E=DGENT[ko]||DGENT[dg]||DGENT[base]||PREP_ENT[base]||(Object.entries(DGENT).find(([k])=>ko.startsWith(k))||[])[1];if(E)return [dg,E[0],E[1]];return d&&MAPZ[d.loc]?[dg,d.loc,'50,50']:null}
 const prepEnds=dgs=>dgs.map(prepEnt).filter(Boolean);
+/* 레벨업 동선에 던전 퀘스트 버무리기 (사용자 2026-11-29: 「던전 퀘스트 동선도 같이 잘 정리해서 버무려 봐」 → 「지금 구간 동선에 다 섞기」)
+   지금 구간 동선 하나에: 다른 마을 던전 준비(던전 퀘스트 받기 · 앞 퀘스트) + 🏰 던전(입구 한 단계 = 안에서 할 퀘스트 모두) + 끝나고 반납.
+   예전엔 같은 지역 준비만 섞고, 다른 마을은 여정 줄 「던전 준비」 칸에 따로, 던전 들어가기·끝나고 반납은 동선에 없었음. 언제 다녀올지는 이동 시간으로 정함(lvRoute) */
+const dgKo=d=>d.ko.replace(/^붉은십자군 수도원: /,'붉은십자군 ');
+/* 지금 구간에 섞은 던전: 켜고 끄기(c.prepOff — 예전 미리보기 던전 준비와 같은 값) · 던전 단계가 몇 번째인지 */
+function bdgCard(c,BL,ST){const off=c.prepOff||{};
+  const rows=BL.dgs.map(dg=>{const d=DGS.find(x=>dgKo(x)===dg);const qs=BL.all.filter(q=>q.dg===dg);const dq=d?qs.filter(q=>dqOf(c,d).some(x=>+x.id===q.id)):[];const on=!off[dg];
+    const k=d?ST.findIndex(s=>s.dgq===d.slug):-1;const gl=d?ST.findIndex(s=>s.items.some(it=>it.q.dg===dg)):-1;
+    return '<button class="dgtr'+(on?' on':'')+'" data-a="bdg" data-k="'+esc(dg)+'" aria-pressed="'+on+'"><span class="dgck">'+MKS.check+'</span><span class="m"><b>'+esc(dg)+'</b><small>던전 퀘스트 '+dq.length+'개'+(qs.length>dq.length?' · 앞 퀘스트 '+(qs.length-dq.length)+'개':'')+'</small></span><span class="dt">'+(!on?'뺐어요':k>=0?'🏰 '+(k+1)+'단계':gl>=0?(gl+1)+'단계부터':'')+'</span></button>'}).join('');
+  return '<div class="card prep2 bdg"><div class="hd"><b>🏰 이 동선에 넣은 던전</b></div><div class="psub">받으러 들르기 → 던전 → 끝나고 반납까지 넣었어요 · 언제 다녀올지는 이동 시간으로 정했어요 · 눌러서 빼기</div><div class="dgtg">'+rows+'</div></div>'}
+function dgStepLine(c,s){const d=DG[s.dgq];if(!d)return '';const inN=dqOf(c,d).filter(q=>dqIn(q)&&!dqIsDone(c,q)&&!((c.ql||{})[q.id]>=1)).length;
+  return '<div class="isl dgst">👥 파티를 모아 들어가요 · 안에서 끝낼 퀘스트 '+s.items.length+'개'+(inN?' · 안에서 받는 퀘스트 '+inN+'개':'')+' <button class="lnk" data-a="dgo" data-k="'+esc(d.slug)+'">던전 공략 ›</button></div>'}
+function dgBlend(c){const L=c.lv,ql=c.ql||{};if(!QDB)return {items:[],dgs:[],on:[]};const PR=dgPrepQ(c);const off=c.prepOff||{};
+  const S=new Set(),A=[];[...PR.values()].forEach(p=>p.items.forEach(q=>{if(!S.has(q.id)){S.add(q.id);A.push(q)}}));
+  /* 이미 받은 던전 퀘스트(퀘스트창): 던전 단계 + 반납 */
+  for(const d of DGS){if(d.soon||d.lo>L+3)continue;for(const q of dqOf(c,d)){const id=+q.id,st=ql[id]||0;if(st<1||st>=3||S.has(id)||dqIsDone(c,q))continue;const r=recQ(id);if(!r||!r.r)continue;S.add(id);A.push(Object.assign({},r,{dg:dgKo(d)}))}}
+  const dgs=[...new Set(A.map(q=>q.dg).filter(Boolean))];const on=dgs.filter(d=>!off[d]);
+  const items=prepKeep(A,on).map(q=>{const o=Object.assign({},q,{bl:1});const d=DGS.find(x=>dgKo(x)===q.dg);const dq=d&&dqOf(c,d).find(x=>+x.id===q.id);if(!dq)return o;/* 앞 퀘스트(던전 퀘스트 아님)는 그대로 */
+    const E=prepEnt(q.dg);if(!E)return o;/* 입구를 모르면 예전처럼 받기만 */const xy=String(E[2]).split(',').map(Number);
+    if(dq.ind)o.o={nm:q.dg+' 입구',z:E[1],xy,dg:1};delete o.go;o.dgq=d.slug;/* 던전 안에서 해야 하는 것만(q.ind) 던전 단계 — 목표가 밖이면(멸망의 파이론) 보통 「하기」, 목표 없는 전달 퀘스트(클락몰트에게 꼭 필요한 것)는 받기 → 반납 */
+    /* 반납 NPC가 던전 안이면(받는 곳 자료가 던전 이름이거나 좌표 없음) 던전 단계 바로 뒤 입구에서 */
+    const r=o.r;if(dq.ind&&(!r||!r[1]||!r[2]||zEq(r[1],d.ko)||zEq(r[1],q.dg)||(d.loc&&!zEq(r[1],d.loc)&&!MAPZ[r[1]])))o.r=[(r&&r[0]?r[0]+' (던전 안)':'던전 안에서 반납'),E[1],xy];
+    return o});
+  return {items,dgs,on,all:A}}
 /* 끈 던전 빼기 — 켠 던전에 필요한 앞 퀘스트는 남김(두 던전이 같이 쓰는 앞 퀘스트) */
 function prepKeep(items,on){const ids=new Set(items.map(q=>q.id));const keep=new Set(items.filter(q=>on.includes(q.dg)).map(q=>q.id));
   const pres=id=>{const o=QDB&&QDB.get(id);if(!o)return [];const P=new Set(o.pre||[]);(o.pre1||[]).forEach(x=>P.add(x));if(QPAR[id]!=null)P.add(QPAR[id]);return [...P]};
@@ -7010,10 +7036,16 @@ function prepOrd(c,St,done0,start,ends,fast,X){const net=trvNet(c);X=X||{};
   /* 묶어서 짠 동선이 퀘스트창 40칸을 넘기면(X._split) 퀘스트마다 따로 들를 곳으로 다시 짬 — 여럿을 한 곳에 묶으면 빈칸이 모자랄 때 그 곳 전체를 못 들르거나(받기 5개 · 빈칸 2개),
      묶인 다른 퀘스트를 받아야 하기를 할 수 있어 창이 넘쳐 뒤 퀘스트가 통째로 빠졌음(빈칸 2개로 시작하면 38개 중 24개 빠짐). 같은 자리는 이동 0이라 화면에선 다시 한 단계로 합쳐짐 */
   const tight=!!X._split;
-  const SM=new Map();its.forEach(x=>{const d=depth(x);if(d<0)return;const k=x.si+'|'+d+'|'+srk(x)+(tight?'|'+x.id:'');if(!SM.has(k))SM.set(k,{s:x.s,items:[],xs:[]});const o=SM.get(k);o.items.push(x.it);o.xs.push(x)});
+  /* 🏰 던전 단계는 던전마다 한 번에 — 깊이(앞 퀘스트 몇 단계)로 나누면 같은 던전을 두세 번 들어가게 짰음(죽음의 폐광 32·37단계). 같은 던전을 먼저 끝내야 받는 퀘스트만 다음 번(rnd) */
+  const RN=new Map();const rnd=(x,g)=>{const k=x;if(!RN.has(g))RN.set(g,new Map());const M=RN.get(g);if(M.has(k))return M.get(k);M.set(k,0);let r=0;for(const t of needs(x)){const p=prod.get(t);if(!p||p===x)continue;r=Math.max(r,rnd(p,g)+(p.it.type==='do'&&p.s.dgq===g?1:0))}M.set(k,r);return r};
+  /* 다른 퀘스트도 「던전을 몇 번 끝낸 뒤인지」가 다르면 같은 곳에 묶지 않음 — 묶으면 1번째 던전 전에 받을 것과 1번째 던전 뒤에 받을 것이 한 곳이 돼 고리가 생겨 그 던전이 통째로 빠졌음(검은바위 나락) */
+  const DGG=[...new Set(St.filter(s=>s.type==='do'&&s.dgq).map(s=>s.dgq))];const rr=x=>DGG.map(g=>rnd(x,g)).join('');
+  const SM=new Map();its.forEach(x=>{const d=depth(x);if(d<0)return;const dgk=x.it.type==='do'&&x.s.dgq;const k=dgk?'dg|'+dgk+'|'+rnd(x,dgk)+'|'+srk(x):x.si+'|'+d+'|'+srk(x)+'|'+rr(x)+(tight?'|'+x.id:'');if(!SM.has(k))SM.set(k,{s:x.s,items:[],xs:[]});const o=SM.get(k);o.items.push(x.it);o.xs.push(x)});
   const P=[...SM.values()],n=P.length;if(!n)return [];
   const ix=new Map();P.forEach((p,i)=>p.xs.forEach(x=>ix.set(x,i)));
   const preL=P.map((p,i)=>[...new Set(p.xs.flatMap(x=>needs(x).map(t=>ix.get(prod.get(t)))))].filter(j=>j!=null&&j!==i));
+  /* 🏰 던전 단계는 그 던전 퀘스트를 다 받은 뒤 — 깊이가 더 얕은 받기만(그 던전을 끝내야 받을 수 있는 퀘스트와 고리가 안 생기게) */
+  P.forEach((p,i)=>{const g=p.s.type==='do'&&p.s.dgq;if(!g)return;const ri=rnd(p.xs[0],g);P.forEach((p2,j)=>{if(j!==i&&p2.s.type==='get'&&p2.items.some(it=>it.q.dgq===g)&&p2.xs.every(x=>rnd(x,g)<=ri)&&!preL[i].includes(j))preL[i].push(j)})});
   const pt=P.map(p=>trvPt(p.s.zone,p.s.sxy||p.s.xy));const A0=start?trvPt(start.z,start.xy):null;const EP=(ends||[]).map(e=>({e,p:trvPt(e[1],e[2])})).filter(x=>x.p);
   const tt=(a,b,za,zb)=>{if(!a||!b)return za===zb?1:12;const g=trvGo(net,a,b);return g?g.t:30};
   /* 들를 곳끼리 시간표: 곳마다 「비행 경로 어디든 가장 빨리 닿는 시간」을 한 번 구해 두고 짝마다 그걸로 셈 — trvGo와 같은 값, 예전엔 짝마다 비행 경로 전부를 둘씩 맞춰 봐서 들를 곳 150곳(하이잘 산)이면 폰에서 1초 가까이 걸렸음 */
@@ -7125,7 +7157,7 @@ function lvRoute(c,list,start){if(!WLD){wldLoad();return recStages(c,list,start)
   if(!(start&&start.z)&&ST[0]&&ST[0].trv)ST[0]=Object.assign({},ST[0],{trv:null});/* 지금 자리를 모르면 1단계 「가는 법」은 안 보여 줌(어림 출발점에서 잰 거라) */
   if(_LVR.size>30)_LVR.clear();_LVR.set(key,ST);return ST}
 function recStages(c,list,start,O){const ql=c.ql||{};const St=[];const near=(a,b)=>a&&b&&Math.hypot(a[0]-b[0],a[1]-b[1])<6;
-  const add=(type,zone,xy,place,q,need)=>{let s0=St.find(s=>s.type===type&&s.zone===zone&&((xy&&near(s.xy,xy))||(!xy&&!s.xy&&s.place===place)));if(!s0){s0={type,zone,xy,place,items:[],need:new Set()};St.push(s0)}if(place&&!s0.place.split(' · ').includes(place)&&s0.place.split(' · ').length<2)s0.place+=' · '+place;s0.items.push({q,type,need});if(need)[].concat(need).forEach(x=>s0.need.add(x));return s0};
+  const add=(type,zone,xy,place,q,need)=>{const dk=type==='do'&&q.dgq&&q.o&&q.o.dg?q.dgq:null;/* 🏰 던전 단계는 던전마다 하나(검은바위 나락·첨탑은 입구가 같아도 따로) */let s0=St.find(s=>s.type===type&&(s.dgq||null)===dk&&s.zone===zone&&((xy&&near(s.xy,xy))||(!xy&&!s.xy&&s.place===place)));if(!s0){s0={type,zone,xy,place,items:[],need:new Set(),dgq:dk};St.push(s0)}if(place&&!s0.place.split(' · ').includes(place)&&s0.place.split(' · ').length<2)s0.place+=' · '+place;s0.items.push({q,type,need});if(need)[].concat(need).forEach(x=>s0.need.add(x));return s0};
   /* 선행 퀘스트가 같은 목록에 있으면 그걸 반납한 뒤에 받기 (예: 은둔자 → 다크샤이어로부터의 보급품) */
   /* 던전 준비 퀘스트(go: 받기만, 반납은 던전 뒤)는 앞 퀘스트로 치지 않음 — 반납 단계가 없어 뒤 퀘스트가 영영 안 나왔음(길잡이 「수석땜장이 오버스파크」 → 「고장난 첨단로봇 수리」) */
   const inL=new Set(list.filter(q=>!q.go).map(q=>q.id));const preOf=id=>{const o=QDB&&QDB.get(id);if(!o)return [];const P=new Set(o.pre||[]);if(o.pre1&&o.pre1.length===1)P.add(o.pre1[0]);if(QPAR[id]!=null)P.add(QPAR[id]);
@@ -7166,12 +7198,17 @@ function recStages(c,list,start,O){const ql=c.ql||{};const St=[];const near=(a,b
   /* 붙어 있는 같은 곳·같은 종류는 하나로 */
   /* 레벨업 동선(O.vis): 같은 마을에서 이어지는 반납·받기는 한 번 들르기로 묶음 — 「골드샤이어 · 반납 2 · 받기 3」 (순서는 그대로라 반납해야 열리는 받기도 맞음) */
   const twn=s=>s.xy?townOf(s.zone,s.xy):null;
-  const M=[];out.forEach(s=>{const p=M[M.length-1];if(p&&p.type===s.type&&p.zone===s.zone&&(near(p.xy,s.xy)||(!p.xy&&!s.xy&&p.place===s.place)))p.items=p.items.concat(s.items);
+  const M=[];out.forEach(s=>{const p=M[M.length-1];if(p&&p.type===s.type&&(p.dgq||null)===(s.dgq||null)&&p.zone===s.zone&&(near(p.xy,s.xy)||(!p.xy&&!s.xy&&p.place===s.place)))p.items=p.items.concat(s.items);
     else if(O&&O.vis&&p&&p.type!=='do'&&s.type!=='do'&&p.zone===s.zone&&(near(p.xy,s.xy)||(twn(p)&&twn(p)===twn(s)))){p.items=p.items.concat(s.items);p.mix=1;if(s.place&&!p.place.split(' · ').includes(s.place)&&p.place.split(' · ').length<2)p.place+=' · '+s.place}
     else M.push(s)});if(qcut)M.qcut=qcut;return M}
 /* 단계 이름: 받기 · 하기 · 반납, 마을에서 묶은 단계는 「반납 2 · 받기 3」 */
 const rsSkipB=q=>' <button class="lnk rsk" data-a="rskip" data-k="'+q.id+'" aria-label="「'+esc(q.nm)+'」 동선에서 건너뛰기">건너뛰기</button>';
-function stLbl(s){if(!s.mix)return RST[s.type][0];const o=[];s.items.forEach(it=>{const l=o.find(x=>x[0]===it.type);if(l)l[1]++;else o.push([it.type,1])});return o.map(x=>RST[x[0]][0]+' '+x[1]).join(' · ')}
+/* 단계 처리 순서: 퀘스트창에 이미 있는 퀘스트 반납 먼저(칸 비움) → 나머지는 동선 순서 그대로.
+   예전엔 반납을 다 먼저 했는데, 마을에서 묶은 단계(받기 → 바로 반납하는 전달 퀘스트)는 받기 전에 반납돼 끝낸 퀘스트를 다시 받고 칸이 모자랐음 */
+function stOrd(c,s){const ql=c.ql||{};const a=s.items.filter(it=>it.type==='turn'&&(ql[it.q.id]||0)>=1),b=s.items.filter(it=>!a.includes(it));return a.concat(b)}
+/* 이 단계에서 받을 수 있는 받기 수(퀘스트창 40칸) — 「다 했어요」와 같은 순서로 셈 */
+function stTake(c,s){const ql=c.ql||{};let lg=qlN(c),take=0,skip=0;const got=new Set();for(const it of stOrd(c,s)){const id=it.q.id;if(it.type==='get'){if((ql[id]||0)>=1)continue;if(lg>=QL_MAX){skip++;continue}lg++;take++;got.add(id)}else if(it.type==='turn'&&((ql[id]||0)>=1||got.has(id)))lg--}return {take,skip}}
+function stLbl(s){if(s.dgq&&s.type==='do')return '🏰 던전';if(!s.mix)return RST[s.type][0];const o=[];s.items.forEach(it=>{const l=o.find(x=>x[0]===it.type);if(l)l[1]++;else o.push([it.type,1])});return o.map(x=>RST[x[0]][0]+' '+x[1]).join(' · ')}
 /* 퀘스트창 한도: 와우 포에버는 40개 (일반 클래식 20개의 두 배) — 표시·「다 했어요」가 같은 값을 씀 */
 const QL_MAX=40;const qlN=c=>Object.values(c.ql||{}).filter(v=>v>=1&&v<3).length;
 const RST={get:['받기','g'],do:['하기','o'],turn:['반납','r']};
@@ -7197,7 +7234,7 @@ function sideView(c){if(!QDB){qdbLoad();return '<div class="sdh"><b>📱 옆 화
     else if(it.type==='get')o='<span>'+esc(q.g&&q.g[0]||'')+'</span>';
     return '<li><b>'+esc(q.nm)+'</b>'+(o?'<div class="so">'+o+'</div>':'')+qnTag(c,q.id)+'</li>'}).join('');
   const sx=s0.items.filter(i=>i.type==='turn').reduce((n,i)=>n+((RWD.get(i.q.id)||{}).xp||0),0);
-  h+='<div class="sdc t-'+s0.type+(flash?' flash':'')+'"><div class="sk">1단계 · '+stLbl(s0)+'</div><h1>'+esc(s0.place)+'</h1><div class="sz">'+esc(s0.zone)+(s0.xy?' <b>'+s0.xy[0].toFixed(0)+', '+s0.xy[1].toFixed(0)+'</b>':'')+'</div><ul>'+li+'</ul>'+(sx?'<div class="sxp">이 단계 경험치 <b>+'+sx.toLocaleString()+'</b></div>':'')+(()=>{const g=s0.items.filter(i=>i.type==='get'&&!((c.ql||{})[i.q.id]>=1)).length;const fr=QL_MAX-qlN(c)+s0.items.filter(i=>i.type==='turn'&&(c.ql||{})[i.q.id]>=1).length;return g>fr?'<div class="sxp qlfull">퀘스트창 <b>'+qlN(c)+'/'+QL_MAX+'</b> · '+(fr>0?'앞의 '+fr+'개만 받아요':'꽉 차서 못 받아요 — 반납하거나 포기하세요')+'</div>':''})()+'</div>';
+  h+='<div class="sdc t-'+s0.type+(flash?' flash':'')+'"><div class="sk">1단계 · '+stLbl(s0)+'</div><h1>'+esc(s0.place)+'</h1><div class="sz">'+esc(s0.zone)+(s0.xy?' <b>'+s0.xy[0].toFixed(0)+', '+s0.xy[1].toFixed(0)+'</b>':'')+'</div><ul>'+li+'</ul>'+(sx?'<div class="sxp">이 단계 경험치 <b>+'+sx.toLocaleString()+'</b></div>':'')+(()=>{const tk=stTake(c,s0);return tk.skip?'<div class="sxp qlfull">퀘스트창 <b>'+qlN(c)+'/'+QL_MAX+'</b> · '+(tk.take>0?'앞의 '+tk.take+'개만 받아요':'꽉 차서 못 받아요 — 반납하거나 포기하세요')+'</div>':''})()+'</div>';
   h+='<div class="sdb">'+rsBackBtn(c,'btn ghost bk')+'<button class="btn sdgo" data-a="rsdone">다 했어요 · 다음 단계</button><button class="btn ghost" data-a="mmgo" data-k="'+s0.items[0].q.id+'">지도</button></div>';
   h+='<div class="sdn">'+ST.slice(1,4).map((s,i)=>'<div><span class="n t-'+s.type+'">'+(i+2)+'</span><b>'+stLbl(s)+'</b> '+esc(s.place)+'</div>').join('')+'</div>';
   h+=syOn()?'<p class="sdf">PC에서 게임 파일을 맞추면 30초 안에 이 화면도 저절로 바뀌어요.</p>':'<p class="sdf">PC와 연동하면 PC에서 맞춘 내용이 30초마다 저절로 들어와요 · <button class="lnk" data-a="side" data-k="chars">연동하러 가기</button></p>';
@@ -7235,7 +7272,9 @@ function recView(c){const L=c.lv;if(!QDB){qdbLoad();return ldNote('qdb','퀘스�
   /* 고른 구간: 같은 지역이 여정 줄에 두 번 나올 수 있어서(어둠의 해안 12–17 · 18–22) 지역+시작 레벨로 찾음 */
   const nKey=n=>n.z+'|'+(n.prep?'p':n.a);
   /* 던전 준비 퀘스트: 루트에 있는 지역이면 그 지역 단계에 섞고, 없는 지역이면 여정 줄에 「던전 준비」 칸으로 */
-  const PR=dgPrepQ(c);const prepN=[...PR.values()].filter(p=>!pk.nodes.some(n=>zEq(n.z,p.z))).sort((a,b)=>b.items.length-a.items.length).slice(0,6);/* 여정 줄엔 「던전 준비」 칸 하나, 누르면 지역 고르기 */const prepOf=n=>n.prep?n.items:(([...PR.values()].find(p=>zEq(p.z,n.z))||{}).items||[]);
+  const PR=dgPrepQ(c);/* 다른 마을 던전 준비는 이제 지금 구간 동선에 섞여서(BL) 여정 줄 「던전 준비」 칸은 안 만듦 */const prepN=[];
+  const BL=dgBlend(c);let blendN=curN;/* 던전 준비·던전·반납을 섞을 구간 — 지금 구간 퀘스트를 다 하면 다음 구간으로 옮겨 감 */
+  const prepOf=n=>n.prep?n.items:n===blendN?BL.items:(([...PR.values()].find(p=>zEq(p.z,n.z))||{}).items||[]);
   const selN0=ui.pz!=null?(pk.nodes.find(n=>nKey(n)===ui.pz)||prepN.find(n=>nKey(n)===ui.pz)||(ui.pz==='prep|p'?prepN[0]:null)||pk.nodes.find(n=>n.z===ui.pz)||null):null;
   /* 미리보기: 「던전 준비」는 들를 마을 전부를 한 동선으로(ALLP) — 예전엔 마을 칩을 하나씩 눌러야 했고, 다른 마을 앞 퀘스트를 반납해야 열리는 퀘스트는 빠졌음 */
   const ALLP=PVE&&prepN.length?{z:'던전 준비',prep:true,all:true,a:L,b:L,items:(()=>{const S=new Set();return [].concat(...prepN.map(n=>n.items)).filter(q=>!S.has(q.id)&&S.add(q.id))})(),dgs:[...new Set([].concat(...prepN.map(n=>n.dgs)))],d0:prepN[0].d0}:null;
@@ -7285,7 +7324,7 @@ function recView(c){const L=c.lv;if(!QDB){qdbLoad();return ldNote('qdb','퀘스�
       if((ql[q.id]||0)>=1){kept.add(q.id);return true}if(P.some(i=>(ql[i]||0)>=1||mqDone(c,QDB.get(i))||kept.has(i)))return false;kept.add(q.id);return true})};
   const baseOf=n=>exOne(qsOf(n).filter(q=>q.lv<=Math.max(L,n.a)+3&&minLv(q)<=L&&(!QDB||QDB.has(q.id)||RQ.has(q.id))&&!prof(q)));/* RQ: 동선 자료로 채운 새 퀘스트(하이잘·강물터 등) — 예전엔 여기서 빠져 단계에 안 나왔음 */
   /* 일반 목록 + 던전 준비 목록을 합친 뒤 앞 퀘스트를 맞춤 — 예전엔 일반 목록만 맞추고 던전 준비는 그 뒤에 그냥 붙여서, 다른 지역 앞 퀘스트를 안 끝낸 받기가 나왔음 */
-  const PF=new Map();const pfOf=n=>{if(!PF.has(n)){const b=n.prep?[]:baseOf(n);const ids=new Set(b.map(q=>q.id));const r=preFix(n,b.concat(prepOf(n).filter(q=>!ids.has(q.id))));const f=rsSkipF(c,r.list);PF.set(n,Object.assign(r,{list:f.list,skp:f.sk}))}return PF.get(n)};
+  const PF=new Map();const pfOf=n=>{if(!PF.has(n)){const dq=new Set(n===blendN?BL.items.filter(q=>q.dgq).map(q=>q.id):[]);/* 던전 퀘스트는 던전 단계로 짠 쪽을 씀 */const b=(n.prep?[]:baseOf(n)).filter(q=>!dq.has(q.id));const ids=new Set(b.map(q=>q.id));const r=preFix(n,b.concat(prepOf(n).filter(q=>!ids.has(q.id))));const f=rsSkipF(c,r.list);PF.set(n,Object.assign(r,{list:f.list,skp:f.sk}))}return PF.get(n)};
   const blkOf=n=>n.all?[]:pfOf(n).blk;const unkOf=n=>n.all?[]:pfOf(n).unk;
   let PST=null;const stOf=n=>{if(n.all){PST=prepStats(c,n,c.lpos&&c.lpos.xy?c.lpos:{z:curN.z,xy:[50,50]});return PST.base}return lvRoute(c,pfOf(n).list,c.lpos)};
   const blkCard=n=>{const bk=blkOf(n);return bk.length?'<div class="card blkq"><p class="note">🔒 <b>앞 퀘스트를 먼저 끝내야 받을 수 있는 퀘스트 '+bk.length+'개</b> — 단계에서 뺐어요.</p><ul>'+bk.slice(0,6).map(x=>'<li><button class="lnk" data-a="qopen" data-k="'+x.q.id+'">「'+esc(x.q.nm)+'」</button>'+(x.need?' ← 먼저 <button class="lnk" data-a="qopen" data-k="'+x.need.id+'">「'+esc(x.need.n)+'」</button> <small class="mute">'+esc(x.need.z||'')+' · '+mTxt(x.need)+'</small>':'')+'</li>').join('')+'</ul></div>':''};
@@ -7304,7 +7343,9 @@ function recView(c){const L=c.lv;if(!QDB){qdbLoad();return ldNote('qdb','퀘스�
   const lockOf=n=>qsOf(n).filter(q=>q.lv<=Math.max(L,n.a)+3&&minLv(q)>L&&(c.ql||{})[q.id]==null);
   let node=selN||curN,ST=stOf(node),moved=null;
   /* 이 구간 퀘스트를 다 했으면 다음 구간으로 자동으로 넘어감 (레벨을 안 올렸어도) */
-  if(!ST.length&&(!selN||selN===curN))for(const n of pk.nodes.slice(pk.nodes.indexOf(curN)+1)){const st=stOf(n);if(st.length){moved=node;node=n;ST=st;break}}
+  /* 이 구간 퀘스트를 다 했으면(던전 준비·던전·반납만 남아도) 다음 구간으로 — 섞은 던전 일은 그 구간으로 같이 옮김 */
+  const zLeft=S=>S.some(s=>s.items.some(it=>!it.q.bl));
+  if(!zLeft(ST)&&(!selN||selN===curN)){for(const n of pk.nodes.slice(pk.nodes.indexOf(curN)+1)){blendN=n;PF.delete(n);const st=stOf(n);if(zLeft(st)){moved=node;node=n;ST=st;break}}if(!moved){blendN=curN;if(!ST.length)for(const n of pk.nodes.slice(pk.nodes.indexOf(curN)+1)){PF.delete(n);const st=stOf(n);if(st.length){moved=node;node=n;ST=st;break}}}}
   const z=node.z;ui._st=ST;
   if(moved){const kk=esc(nKey(node));h=h.replace('class="jn2" data-a="pnode" data-k="'+kk+'"','class="jn2 sel" data-a="pnode" data-k="'+kk+'"')}
   /* 레벨이 모자라 아직 못 받는 퀘스트: 「다 했어요」 대신 몇 레벨부터인지 알려 줌 */
@@ -7315,7 +7356,8 @@ function recView(c){const L=c.lv;if(!QDB){qdbLoad();return ldNote('qdb','퀘스�
     return h+'<div class="card"><p class="note">'+esc(z)+' '+node.a+'–'+node.b+(lk.length||held?' 지금 받을 수 있는 퀘스트를 다 했어요'+lkMsg+'. ':' 퀘스트를 다 했어요 🎉 ')+(soon?nl+'레벨이 되면 여기서 이어서 해요.':pk.nodes.indexOf(node)<pk.nodes.length-1?'여정 줄에서 다음 구간을 눌러 보세요.':'이 루트 끝까지 왔어요.')+'</p>'
       +(soon?'<p class="note">⚔️ <b>'+nl+'레벨까지 근처에서 사냥</b>'+(M.length?' · '+M.map(m=>esc(m[0])+' Lv '+(m[1]===m[2]?m[1]:m[1]+'–'+m[2])+' ('+m[4]+', '+m[5]+')').join(' · '):'')+'</p>':'')+'</div>'+unkCard(node)+blkCard(node)}
   if(moved)h+='<p class="note mvn">✓ '+esc(moved.z)+' '+moved.a+'–'+moved.b+(lk.length?' 지금 받을 수 있는 퀘스트를 다 했어요'+lkMsg:' 퀘스트를 다 했어요')+' · 다음 구간으로 넘어갔어요: <b>'+esc(node.z)+' '+node.a+'–'+node.b+'</b>'+(node.a>L+2?' · 몹 레벨이 조금 높으니 조심하세요':'')+'</p>';
-  {const pq=prepOf(node).filter(q=>(c.ql||{})[q.id]==null||((c.ql||{})[q.id]||0)<3);if(pq.length){const dn=[...new Set(pq.map(q=>q.dg))];if(node.all)h+=prepSum(c,node,ST,PST);else h+='<div class="card blkq prepn"><p class="note">🏰 <b>'+(node.prep?esc(node.z)+' · 던전 준비':'던전 준비 퀘스트 '+pq.length+'개를 이 지역 단계에 넣었어요')+'</b> — '+esc(dn.join(' · '))+(node.prep?' 퀘스트를 받으러 들르는 곳이에요. 받기만 하고 하기·반납은 던전에서 해요.':'')+(pq.some(q=>!q.go)?' 먼저 해야 하는 앞 퀘스트도 같이 넣었어요.':'')+'</p></div>'}}
+  if(node===blendN&&BL.dgs.length)h+=bdgCard(c,BL,ST);
+  if(node!==blendN){const pq=prepOf(node).filter(q=>(c.ql||{})[q.id]==null||((c.ql||{})[q.id]||0)<3);if(pq.length){const dn=[...new Set(pq.map(q=>q.dg))];if(node.all)h+=prepSum(c,node,ST,PST);else h+='<div class="card blkq prepn"><p class="note">🏰 <b>'+(node.prep?esc(node.z)+' · 던전 준비':'던전 준비 퀘스트 '+pq.length+'개를 이 지역 단계에 넣었어요')+'</b> — '+esc(dn.join(' · '))+(node.prep?' 퀘스트를 받으러 들르는 곳이에요. 받기만 하고 하기·반납은 던전에서 해요.':'')+(pq.some(q=>!q.go)?' 먼저 해야 하는 앞 퀘스트도 같이 넣었어요.':'')+'</p></div>'}}
   h+=unkCard(moved||node);
   h+=blkCard(moved||node);
   h+=skpCard(moved||node);
@@ -7335,6 +7377,7 @@ function recView(c){const L=c.lv;if(!QDB){qdbLoad();return ldNote('qdb','퀘스�
     h+='<div class="rmap">'+m+'<div class="rmapf"><span><i style="background:#ffd65a"></i>받기</span><span><i style="background:#ff9a4a"></i>하기</span><span><i style="background:#7ec8ff"></i>반납</span><button class="btn sm ghost" data-a="mmgo" data-k="'+ST[0].items[0].q.id+'">진짜 지도에서 크게 ›</button></div></div>'}
   if(recMapOn(c))h+='<!--/RM-->';
   h+='<div class="scroll2'+(PVE?' qw':'')+'">'+(PVE?'<span class="qwm t-'+s0.type+'"'+(s0.type==='do'?' style="background-image:url('+ICO('inv_sword_04')+')"':'')+'></span>':'')+'<div class="k">1단계 · 지금 할 일 · '+stLbl(s0)+'</div><h3>'+esc(s0.place)+'</h3><div class="wh">'+esc(s0.zone)+xy(s0)+' · '+s0.items.length+'개</div>';
+  if(s0.dgq)h+=dgStepLine(c,s0);
   {/* 섬(배로 건너가는 곳) ↔ 뭍 사이를 오갈 때만 알려 주기 — 뭍 선착장은 잊혀진 해안 43, 43(조브린 팬대즐 옆) · 섬 선착장은 31, 39.5(QA 시트 11-25, 지도 자료 31.0, 39.5 ↔ 43.1, 42.8). 예전엔 섬 선착장 좌표를 뭍 것으로 적었고 섬 안에서도 매 단계 떴음 */
    /* 섬(사도르 섬: 페더문 요새·솔라살 폐허)은 좌표로 가림 — 반납 단계는 이름이 NPC라서 이름만으론 못 가림 */const fmXY=xy=>xy[0]<36&&xy[1]>33&&xy[1]<60;
    const fmi=s=>!!(s&&s.zone==='페랄라스'&&(s.xy?fmXY(s.xy):/페더문/.test(s.place||'')));const lp=c.lpos&&c.lpos.z==='페랄라스'&&c.lpos.xy?{zone:'페랄라스',xy:c.lpos.xy}:null;
@@ -7343,12 +7386,12 @@ function recView(c){const L=c.lv;if(!QDB){qdbLoad();return ldNote('qdb','퀘스�
    else if(s0.trv&&(PVE?s0.trv.t>=.5:s0.trv.t>=3||trvMain(s0.trv)!=='walk'))h+='<div class="isl trvl">'+trvIco(trvMain(s0.trv))+'<span>가는 법 · '+esc(trvTxt(s0.trv,c))+'</span></div>';
    else{const bt=PVE?(c.lpos&&c.lpos.z&&c.lpos.z!==s0.zone?hopTip(c.lpos.z,s0.zone):'')||hopTip(s0.zone,ST[1]&&ST[1].zone):boatTip(s0.zone,ST[1]&&ST[1].zone);if(bt)h+='<div class="isl">⛵ '+esc(bt)+'</div>'}}
   /* 퀘스트창이 모자라 이 단계에서 다 못 받을 때(다른 지역 퀘스트로 찬 경우) — 옆 화면과 같은 안내 */
-  {const gN=s0.items.filter(i=>i.type==='get'&&!((c.ql||{})[i.q.id]>=1)).length;const fr=QL_MAX-qlN(c);if(gN&&gN>fr)h+='<div class="isl">퀘스트창 <b>'+qlN(c)+'/'+QL_MAX+'</b> · '+(fr>0?'앞의 '+fr+'개만 받아요':'꽉 찼어요 — 반납하거나 포기하면 받을 수 있어요')+'</div>'}
+  {const tk=stTake(c,s0);if(tk.skip)h+='<div class="isl">퀘스트창 <b>'+qlN(c)+'/'+QL_MAX+'</b> · '+(tk.take>0?'앞의 '+tk.take+'개만 받아요':'꽉 찼어요 — 반납하거나 포기하면 받을 수 있어요')+'</div>'}
   /* 하기 단계인데 지도 위치 자료가 없으면(강물터·셴드랄라스 새 퀘스트, 악령의 숲 오염된 식물 등 62곳) 퀘스트 목표 글로 어디인지 힌트 */
   if(s0.type==='do'&&!s0.xy&&QDB){const o=s0.items.map(it=>(QDB.get(it.q.id)||rqAsQ(it.q.id)||{}).o).find(t=>typeof t==='string'&&t.trim());if(o)h+='<div class="isl">지도 위치 자료가 없어요 · 퀘스트 목표: 「'+esc(o.length>90?o.slice(0,88)+'…':o)+'」</div>'}
   const skS=new Set();const rsSkipB1=q=>skS.has(q.id)?'':(skS.add(q.id),rsSkipB(q));
   h+=s0.items.map(it=>{const q=it.q;const O=it.type==='do'?qObjs(c,q):[];if(O.length)return O.map((o,i)=>{const k=q.id+'|'+i;return '<div class="ob4'+(o[2]&&o[1]>=o[2]?' dn':'')+'"><span class="m">'+esc(o[0])+'<small>'+esc(q.nm)+(o[3]?' · 게임 진행도':'')+(i===0?rsSkipB1(q):'')+'</small>'+(i===0?qnTag(c,q.id):'')+'</span><span class="cn"><button data-a="qcn" data-k="'+k+'" data-d="-1">−</button><b>'+o[1]+(o[2]?'/'+o[2]:'')+'</b><button data-a="qcn" data-k="'+k+'" data-d="1">＋</button></span></div>'}).join('');
-    return '<div class="ob4"><span class="m">'+esc(q.nm)+'<small>'+(it.type==='get'?esc(q.g[0]||'')+(q.lv>0?' · Lv '+q.lv:'')+(q.dg?' · 🏰 '+esc(q.dg)+(q.go?' 퀘스트':' 앞 퀘스트'):'')+preHint(c,q.id):it.type==='turn'?'반납 · '+esc(q.r[0]||''):esc(q.o?q.o.nm:'평판 올리기'))+rsSkipB1(q)+'</small>'+qnTag(c,q.id)+'</span>'+(it.type==='turn'&&(RWD.get(q.id)||{}).xp?'<span class="xp">+'+((RWD.get(q.id)||{}).xp).toLocaleString()+'</span>':'')+'</div>'}).join('');
+    return '<div class="ob4"><span class="m">'+esc(q.nm)+'<small>'+(it.type==='get'?esc(q.g[0]||'')+(q.lv>0?' · Lv '+q.lv:'')+(q.dg?' · 🏰 '+esc(q.dg)+(q.go||q.dgq?' 퀘스트':' 앞 퀘스트'):'')+preHint(c,q.id):it.type==='turn'?'반납 · '+esc(q.r[0]||'')+(q.dgq?' · 🏰 '+esc(q.dg):''):esc(q.o?q.o.nm:'평판 올리기'))+rsSkipB1(q)+'</small>'+qnTag(c,q.id)+'</span>'+(it.type==='turn'&&(RWD.get(q.id)||{}).xp?'<span class="xp">+'+((RWD.get(q.id)||{}).xp).toLocaleString()+'</span>':'')+'</div>'}).join('');
   const sx=xpOf(s0);if(sx)h+='<div class="xpl">이 단계 경험치 <b>+'+sx.toLocaleString()+'</b></div>';
   h+='<div class="ft">'+rsBackBtn(c,'q bk')+'<button class="q" data-a="mmgo" data-k="'+s0.items[0].q.id+'">지도</button><button class="p" data-a="rsdone">다 했어요 · 다음 단계</button></div></div>';
   const more=ui.rsall?ST.slice(1):ST.slice(1,5);
@@ -9242,7 +9285,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
     if(bk.lp)c.lpos=bk.lp;else delete c.lpos;if(bk.pl)c.rsPlan=bk.pl;else delete c.rsPlan;if(!B.length)delete c.rsBack;else c.rsBack=B;save();toast(n||!Object.keys(bk.ql).length?'↩ 이전 단계로 돌아왔어요 · '+bk.s:'그 뒤에 게임에서 바뀌어서 위치만 되돌렸어요');rerender(true);return}
   if(a==='rsdone'){const P=recPlans(c);const pk=P.find(p=>p.k===c.plan)||P[0];if(!pk)return;/* 지금 단계 다시 계산해서 적용 */
     const html=recView(c);const ST=ui._st;if(!ST||!ST[0])return;c.ql=c.ql||{};c.mq=c.mq||{};
-    /* 반납 먼저(자리 비움) → 받기는 퀘스트창 남은 칸만큼, 넘치면 안 받은 채로 남겨 둠 (예전엔 40개에서 5개를 더 받아 45개로 저장됐음) */const its=ST[0].items.slice().sort((x,y)=>(x.type==='get')-(y.type==='get'));let left=0;
+    /* 반납 먼저(자리 비움) → 받기는 퀘스트창 남은 칸만큼, 넘치면 안 받은 채로 남겨 둠 (예전엔 40개에서 5개를 더 받아 45개로 저장됐음) */const its=stOrd(c,ST[0]);let left=0;
     /* 「이전 단계」로 되돌리려고 바꾸기 전 값을 남김 (사용자 2026-11-28: 다 했어요를 누르면 이전 단계로 못 돌아갔음) */
     const bk={s:stLbl(ST[0])+' · '+ST[0].place,ql:{},mq:{},nq:{},nm:{},lp:c.lpos||null,pl:c.rsPlan||null};const mk=id=>{if(!(id in bk.ql)){bk.ql[id]=c.ql[id]??null;bk.mq[id]=c.mq[id]??null}};
     its.forEach(it=>{const id=it.q.id;if(it.type==='get'){if((c.ql[id]||0)>=1)return;if(qlN(c)>=QL_MAX){left++;return}mk(id);c.ql[id]=1}else if(it.type==='do'){mk(id);c.ql[id]=2}else{mk(id);c.mq[id]=1;delete c.ql[id]}});
@@ -9410,6 +9453,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='pfall'){ui.pfall=1;rerender(true);return}
   if(a==='pfcopy'){(navigator.clipboard?navigator.clipboard.writeText(k):Promise.reject()).then(()=>toast('장보기 목록을 복사했어요'),()=>toast('복사를 못 했어요'));return}
   if(a==='pfsk'){const P=PROFS.find(p=>p.id===ui.pf)||PROFS.find(p=>(c.profs||[]).includes(p.ko))||PROFS[0];const v=Math.max(0,Math.min(300,(pfSk(c,P).v||0)+(+k||0)));c.pfSk=c.pfSk||{};c.pfSk[P.ko]=v;save();rerender(true);return}
+  if(a==='bdg'){const O=c.prepOff=c.prepOff||{};const was=!!O[k];if(was)delete O[k];else O[k]=1;if(!Object.keys(O).length)delete c.prepOff;save();toast(was?'🏰 '+k+' 던전을 동선에 다시 넣었어요':'🏰 '+k+' 던전을 동선에서 뺐어요 · 다시 누르면 넣어요');rerender(true);return}
   if(a==='prepdg'){const O=c.prepOff=c.prepOff||{};if(O[k])delete O[k];else{if(!(ui._pdgs||[]).some(d=>d!==k&&!O[d])){toast('던전 하나는 남겨 두세요');return}O[k]=1}save();rerender(true);return}
   if(a==='rtgm'){ui.rtgm=1;rerender(true);return}
   if(a==='gsub'){ui.gsub=k;ui.gslot=null;ui.gmore=0;rerender(true);return}
