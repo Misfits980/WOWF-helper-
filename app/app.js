@@ -3271,8 +3271,8 @@ const dgKo=d=>d.ko.replace(/^붉은십자군 수도원: /,'붉은십자군 ');
 function bdgCard(c,BL,ST){const off=c.prepOff||{};
   const rows=BL.dgs.map(dg=>{const d=DGS.find(x=>dgKo(x)===dg);const qs=BL.all.filter(q=>q.dg===dg);const dq=d?qs.filter(q=>dqOf(c,d).some(x=>+x.id===q.id)):[];const on=!off[dg];
     const k=d?ST.findIndex(s=>s.dgq===d.slug):-1;const gl=d?ST.findIndex(s=>s.items.some(it=>it.q.dg===dg)):-1;
-    return '<button class="dgtr'+(on?' on':'')+'" data-a="bdg" data-k="'+esc(dg)+'" aria-pressed="'+on+'"><span class="dgck">'+MKS.check+'</span><span class="m"><b>'+esc(dg)+'</b><small>던전 퀘스트 '+dq.length+'개'+(qs.length>dq.length?' · 앞 퀘스트 '+(qs.length-dq.length)+'개':'')+'</small></span><span class="dt">'+(!on?'뺐어요':k>=0?'🏰 '+(k+1)+'단계':gl>=0?(gl+1)+'단계부터':'')+'</span></button>'}).join('');
-  return '<div class="card prep2 bdg"><div class="hd"><b>🏰 이 동선에 넣은 던전</b></div><div class="psub">받으러 들르기 → 던전 → 끝나고 반납까지 넣었어요 · 언제 다녀올지는 이동 시간으로 정했어요 · 눌러서 빼기</div><div class="dgtg">'+rows+'</div></div>'}
+    /* 한 줄 표: 던전 · 퀘스트 수 · 몇 단계에 (예전: 두 줄 + 🏰) */return '<button class="dgtr bdr'+(on?' on':'')+'" data-a="bdg" data-k="'+esc(dg)+'" aria-pressed="'+on+'"><span class="dgck">'+MKS.check+'</span><b class="bn">'+esc(dg)+'</b><span class="bq">퀘스트 '+dq.length+(qs.length>dq.length?' · 앞 '+(qs.length-dq.length):'')+'</span><span class="dt">'+(!on?'뺐어요':k>=0?(k+1)+'단계':gl>=0?(gl+1)+'단계부터':'')+'</span></button>'}).join('');
+  return '<div class="card prep2 bdg"><div class="hd"><b>🏰 이 동선에 넣은 던전</b><small>받기 → 던전 → 반납까지 · 누르면 빼기</small></div><div class="bdgt">'+rows+'</div></div>'}
 function dgStepLine(c,s){const d=DG[s.dgq];if(!d)return '';const inN=dqOf(c,d).filter(q=>dqIn(q)&&!dqIsDone(c,q)&&!((c.ql||{})[q.id]>=1)).length;
   return '<div class="isl dgst">👥 파티를 모아 들어가요 · 안에서 끝낼 퀘스트 '+s.items.length+'개'+(inN?' · 안에서 받는 퀘스트 '+inN+'개':'')+' <button class="lnk" data-a="dgo" data-k="'+esc(d.slug)+'">던전 공략 ›</button></div>'}
 function dgBlend(c){const L=c.lv,ql=c.ql||{};if(!QDB)return {items:[],dgs:[],on:[]};const PR=dgPrepQ(c);const off=c.prepOff||{};
@@ -3389,38 +3389,37 @@ function rpBlend(c,skip){const on=c.repOn||{};if(!QDB||!Object.keys(on).length)r
   return out}
 /* 단계 줄: 이 퀘스트를 반납하면 오르는 평판(추천 카드에 나온 세력 · 동선에 넣은 세력만) */
 function rpTag(c,q){const T=ui._rpT;if(!T||!q)return '';const X=QDB&&QDB.get(q.id);const r=((X&&X.rw)||[]).find(x=>x[1]>0&&T.has(x[0]));return r?' · 🏅 '+esc(facNm(r[0],c))+' +'+r[1].toLocaleString():''}
+/* 🏅 평판작 추천 카드 — 세력마다 왼쪽 이름표(받는 것·이 동선·더 하기·던전·반복·나중) + 오른쪽 값의 표 (2026-11-29 용현 「가시성이 떨어진다」: 예전엔 줄마다 이모지+긴 문장) */
 function rprCard(c,RP){if(!RP.length)return '';const top=RP.filter(r=>!r.F.pvp).slice(0,3),rest=RP.filter(r=>!top.includes(r));const n=v=>(+v).toLocaleString();
   const stNm=s=>repNm(s)||'';
   const row=r=>{const F=r.F,cur=r.cur;let h='<div class="rpw"><div class="rph"><b>'+esc(F.nm)+'</b>';
     if(cur){const T=REP_ST.find(x=>x[0]===cur.st)||REP_ST[3];const p=Math.max(0,Math.min(1,(cur.val-T[2])/(T[3]-T[2])));h+='<span class="rps">'+esc(T[1])+(cur.st<8?' '+n(Math.max(0,cur.val-T[2]))+'/'+n(T[3]-T[2]):'')+'</span></div><span class="rpb"><i style="width:'+Math.round(p*100)+'%"></i></span>'}
     else h+='<span class="rps mute">지금 평판 모름</span></div>';
-    const L2=[];
-    if(r.rt.length){let t='🧭 이 동선 퀘스트 '+r.rt.length+'개 → <b>+'+n(r.rtR)+'</b>';if(cur){const a=repAt(cur.val+r.rtR);if(a[0]>cur.st)t+=' · 끝내면 <b>'+esc(a[1])+'</b>'}L2.push(t)}
-    /* 넣은 뒤에도 동선 밖에 남은 것 = 앞 퀘스트를 아직 못 하거나 위치 자료가 없어 못 넣은 것 */
-    if(r.on)L2.push('✅ 이 세력 퀘스트를 동선에 넣었어요'+(r.ex.length?' <small class="mute">· 못 넣은 '+r.ex.length+'개(위치 자료 없음 등)</small>':'')+' <button class="btn sm ghost" data-a="rpon" data-k="'+r.fid+'">빼기</button>');
-    else if(r.ex.length&&!F.pvp)L2.push('➕ 동선 밖 퀘스트 '+r.ex.length+'개 <b>+'+n(r.exR)+'</b> <button class="btn sm" data-a="rpon" data-k="'+r.fid+'">동선에 넣기</button>');
-    if(r.dg.length)L2.push('🏰 던전 퀘스트 '+r.dg.length+'개 <b>+'+n(r.dgR)+'</b> <small class="mute">'+esc([...new Set(r.dg.map(q=>{const d=dgOfQ(q.id)||dgOfQ(String(q.id));return d?d.ko.replace(/^붉은십자군 수도원: /,'붉은십자군 '):q.z}))].slice(0,3).join(' · '))+'</small>');
-    /* 반복 반납: 한 번에 얼마 · 목표 단계까지 몇 번 */
-    /* 반복 횟수는 바로 다음 단계까지(먼 목표 — 확고한 동맹 600번 — 는 쓸모가 없음) · 이 동선 퀘스트로 얻는 만큼은 빼고 */
+    const G=[];const add=(k,v)=>G.push('<dt>'+k+'</dt><dd>'+v+'</dd>');
+    /* 받는 것 (두 단계까지, 단계마다 한 줄) */
+    const nx=r.sts.filter(s=>{const o=r.RW[s];return r.gq[s]||o&&(o.gear.length||o.recM.length||o.misc)}).slice(0,2);
+    if(nx.length)add('받는 것',nx.map(s=>{const o=r.RW[s]||{gear:[],recM:[],misc:0,rec:0,mk:{}};const p=[];
+      o.gear.slice(0,2).forEach(x=>p.push('<button class="lnk" data-a="info" data-k="'+x.it.id+'">'+itName(x.it)+'</button>'+(x.g>.3?' <span class="gup">+'+(x.g>=10?Math.round(x.g):x.g.toFixed(1))+'</span>':'')));
+      if(o.gear.length>2)p.push('장비 '+(o.gear.length-2)+'개 더');if(o.recM.length)p.push('도안 '+o.recM.length+'('+[...new Set(o.recM)].join('·')+')');Object.entries(o.mk).forEach(([k,v])=>p.push(k+(v>1?' '+v:'')));if(r.gq[s])p.push('퀘스트 '+r.gq[s]+'개');
+      const left=cur&&cur.st<s?REP_ST.find(x=>x[0]===s)[2]-cur.val:0;return '<div class="rpl1"><b class="rst">'+esc(stNm(s))+'</b> '+p.join(' · ')+(left>0?' <span class="mute nw">'+n(left)+' 남음</span>':'')+'</div>'}).join(''));
+    if(r.rt.length){let t='퀘스트 '+r.rt.length+'개 <b>+'+n(r.rtR)+'</b>';if(cur){const a=repAt(cur.val+r.rtR);if(a[0]>cur.st)t+=' · 끝내면 <b>'+esc(a[1])+'</b>'}add('이 동선',t)}
+    /* 넣은 뒤에도 동선 밖에 남은 것 = 위치 자료가 없어 못 넣은 것 */
+    if(r.on)add('더 하기','동선에 넣었어요'+(r.ex.length?' <span class="mute">· 못 넣은 '+r.ex.length+'개(위치 자료 없음 등)</span>':'')+' <button class="btn sm ghost" data-a="rpon" data-k="'+r.fid+'">빼기</button>');
+    else if(r.ex.length&&!F.pvp)add('더 하기','동선 밖 퀘스트 '+r.ex.length+'개 <b>+'+n(r.exR)+'</b> <button class="btn sm" data-a="rpon" data-k="'+r.fid+'">동선에 넣기</button>');
+    if(r.dg.length)add('던전',esc([...new Set(r.dg.map(q=>{const d=dgOfQ(q.id)||dgOfQ(String(q.id));return d?d.ko.replace(/^붉은십자군 수도원: /,'붉은십자군 '):q.z}))].slice(0,3).join(' · '))+' '+r.dg.length+'개 <b>+'+n(r.dgR)+'</b>');
+    /* 반복 반납: 한 번에 얼마 · 바로 다음 단계까지 몇 번(이 동선 퀘스트로 얻는 만큼 빼고) · 가방 */
     const gl=cur&&cur.st<8?cur.st+1:null;const need=gl?Math.max(0,REP_ST.find(x=>x[0]===gl)[2]-cur.val-r.rtR):0;
     const BG=new Map(r.rpt.map(q=>[q.id,rpBag(c,q)]));const bs=q=>{const B=BG.get(q.id);return B?(B.times?2:B.have?1:0):0};
-    const RPS=r.rpt.slice().sort((a,b)=>bs(b)-bs(a)||(!!preFirst(c,a.id)-!!preFirst(c,b.id))||rwOf(b,r.fid)-rwOf(a,r.fid));/* 가방에 낼 게 있는 것 · 바로 할 수 있는 것 · 한 번에 많이 주는 것 먼저, 한 줄만 */
-    RPS.slice(0,1).forEach(q=>{const v=rwOf(q,r.fid);const B=BG.get(q.id);const it=q.t&&q.t[0]&&q.t[0][0]==='수집'?q.t[0][1]:'';const pf=preFirst(c,q.id);L2.push('🔁 반복 <button class="lnk" data-a="qopen" data-k="'+q.id+'">「'+esc(q.n)+'」</button>'+(it&&!q.n.includes(it)?' · '+esc(it):'')+' → 한 번 <b>+'+n(v)+'</b>'+(need>0&&v>0?' · '+esc(stNm(gl))+'까지 약 '+Math.ceil(need/v)+'번':'')+(pf?' <small class="mute">먼저 「'+esc(pf.n)+'」</small>':'')
-      +(B&&B.have?'<br>🎒 가방에 '+B.have+'개'+(B.need?(B.times?' → 지금 <b>'+B.times+'번</b> 낼 수 있어요 <b>+'+n(B.times*v)+'</b>'+(r.inR.has(q.id)?' · 동선에 반납 넣었어요':''):' · 한 번에 '+B.need+'개라 아직 모자라요'):' <small class="mute">(한 번에 몇 개인지 자료가 없어요)</small>'):'')
-      +(RPS.length>1?' <small class="mute">· 반복 '+(RPS.length-1)+'개 더</small>':''))});
-    /* 다음에 열리는 것 (두 단계까지) */
-    const nx=r.sts.filter(s=>{const o=r.RW[s];return r.gq[s]||o&&(o.gear.length||o.recM.length||o.misc)}).slice(0,2);
-    if(nx.length)L2.push('🎁 '+nx.map(s=>{const o=r.RW[s]||{gear:[],recM:[],misc:0,rec:0,mk:{}};const p=[];
-      o.gear.slice(0,2).forEach(x=>p.push('<button class="lnk" data-a="info" data-k="'+x.it.id+'">'+itName(x.it)+'</button>'+(x.g>.3?' <small class="gup">+'+(x.g>=10?Math.round(x.g):x.g.toFixed(1))+'</small>':'')));
-      if(o.gear.length>2)p.push('장비 '+(o.gear.length-2)+'개 더');if(o.recM.length)p.push('도안 '+o.recM.length+'('+[...new Set(o.recM)].join('·')+')');Object.entries(o.mk).forEach(([k,v])=>p.push(k+(v>1?' '+v:'')));if(r.gq[s])p.push('퀘스트 '+r.gq[s]+'개');
-      const left=cur&&cur.st<s?REP_ST.find(x=>x[0]===s)[2]-cur.val:0;return '<b>'+esc(stNm(s))+'</b>'+(left>0?' <small class="mute">('+n(left)+' 남음)</small>':'')+' '+p.join(' · ')}).join(' / '));
-    {const gi=L2.findIndex(t=>t.startsWith('🎁'));if(gi>0)L2.unshift(L2.splice(gi,1)[0])}/* 받는 것(왜 하는지)을 맨 위에 */
-    if(r.soon.length&&!F.pvp)L2.push('⏳ 레벨 오르면(앞 퀘스트 포함) 퀘스트 '+r.soon.length+'개 더 +'+n(r.soonR));
-    h+='<ul class="rpl">'+L2.map(t=>'<li>'+t+'</li>').join('')+'</ul><p class="rpt">💡 '+esc(F.how)+'</p></div>';return h};
-  return '<div class="card prep2 rpr2"><div class="hd"><b>🏅 평판작 추천</b><small>'+(c.rep&&c.rep.length?'내 평판 기준':'애드온으로 불러오면 내 평판에 맞춰요')+'</small></div><div class="psub">지금 레벨에 할 만한 평판 · 이 동선에서 얼마나 오르는지 · 더 하는 법</div>'
+    const RPS=r.rpt.slice().sort((a,b)=>bs(b)-bs(a)||(!!preFirst(c,a.id)-!!preFirst(c,b.id))||rwOf(b,r.fid)-rwOf(a,r.fid));/* 가방에 낼 게 있는 것 · 바로 할 수 있는 것 · 한 번에 많이 주는 것 먼저, 하나만 */
+    RPS.slice(0,1).forEach(q=>{const v=rwOf(q,r.fid);const B=BG.get(q.id);const it=q.t&&q.t[0]&&q.t[0][0]==='수집'?q.t[0][1]:'';const pf=preFirst(c,q.id);
+      add('반복','<div class="rpl1"><button class="lnk" data-a="qopen" data-k="'+q.id+'">'+esc(q.n)+'</button>'+(it&&!q.n.includes(it)?' <span class="mute">'+esc(it)+'</span>':'')+' · 한 번 <b>+'+n(v)+'</b>'+(need>0&&v>0?' · '+esc(stNm(gl))+'까지 약 '+Math.ceil(need/v)+'번':'')+'</div>'
+        +(B&&B.have?'<div class="rpl1">가방 '+B.have+'개'+(B.need?(B.times?' → 지금 <b>'+B.times+'번 +'+n(B.times*v)+'</b>'+(r.inR.has(q.id)?' · 동선에 반납 넣었어요':''):' · 한 번에 '+B.need+'개라 모자라요'):' <span class="mute">· 한 번에 몇 개인지 자료 없음</span>')+'</div>':'')
+        +(pf||RPS.length>1?'<div class="rpl1 mute">'+(pf?'먼저 「'+esc(pf.n)+'」':'')+(pf&&RPS.length>1?' · ':'')+(RPS.length>1?'반복 '+(RPS.length-1)+'개 더':'')+'</div>':''))});
+    if(r.soon.length&&!F.pvp)add('나중','레벨 오르면 퀘스트 '+r.soon.length+'개 <b>+'+n(r.soonR)+'</b>');
+    G.push('<dt>하는 법</dt><dd class="rpt">'+esc(F.how)+'</dd>');h+='<dl class="rpg">'+G.join('')+'</dl></div>';return h};
+  return '<div class="card prep2 rpr2"><div class="hd"><b>🏅 평판작 추천</b><small>'+(c.rep&&c.rep.length?'내 평판 기준':'애드온으로 불러오면 내 평판에 맞춰요')+'</small></div>'
     +top.map(row).join('')
     +(rest.length?'<details class="rpo" data-tg="rpo"'+(ui.rpo?' open':'')+'><summary>다른 평판 '+rest.length+'개 <small class="mute">'+esc(rest.slice(0,4).map(r=>r.F.nm).join(' · '))+'</small></summary>'+rest.map(row).join('')+'</details>':'')+'</div>'}
-/* 끈 던전 빼기 — 켠 던전에 필요한 앞 퀘스트는 남김(두 던전이 같이 쓰는 앞 퀘스트) */
 function prepKeep(items,on){const ids=new Set(items.map(q=>q.id));const keep=new Set(items.filter(q=>on.includes(q.dg)).map(q=>q.id));
   const pres=id=>{const o=QDB&&QDB.get(id);if(!o)return [];const P=new Set(o.pre||[]);(o.pre1||[]).forEach(x=>P.add(x));if(QPAR[id]!=null)P.add(QPAR[id]);return [...P]};
   const st=[...keep];while(st.length){const id=st.pop();for(const p of pres(id))if(ids.has(p)&&!keep.has(p)){keep.add(p);st.push(p)}}
@@ -3759,12 +3758,13 @@ function recView(c){const L=c.lv;if(!QDB){qdbLoad();return ldNote('qdb','퀘스�
     return h+'<div class="card"><p class="note">'+esc(z)+' '+node.a+'–'+node.b+(lk.length||held?' 지금 받을 수 있는 퀘스트를 다 했어요'+lkMsg+'. ':' 퀘스트를 다 했어요 🎉 ')+(soon?nl+'레벨이 되면 여기서 이어서 해요.':pk.nodes.indexOf(node)<pk.nodes.length-1?'여정 줄에서 다음 구간을 눌러 보세요.':'이 루트 끝까지 왔어요.')+'</p>'
       +(soon?'<p class="note">⚔️ <b>'+nl+'레벨까지 근처에서 사냥</b>'+(M.length?' · '+M.map(m=>esc(m[0])+' Lv '+(m[1]===m[2]?m[1]:m[1]+'–'+m[2])+' ('+m[4]+', '+m[5]+')').join(' · '):'')+'</p>':'')+'</div>'+unkCard(node)+blkCard(node)}
   if(moved)h+='<p class="note mvn">✓ '+esc(moved.z)+' '+moved.a+'–'+moved.b+(lk.length?' 지금 받을 수 있는 퀘스트를 다 했어요'+lkMsg:' 퀘스트를 다 했어요')+' · 다음 구간으로 넘어갔어요: <b>'+esc(node.z)+' '+node.a+'–'+node.b+'</b>'+(node.a>L+2?' · 몹 레벨이 조금 높으니 조심하세요':'')+'</p>';
-  if(node===blendN&&BL.dgs.length)h+=bdgCard(c,BL,ST);
+  /* 1단계(지금 할 일)를 여정 줄 바로 아래에 — 던전·평판·막힌 퀘스트 카드는 그 밑(after) (2026-11-29 용현: 첫 화면에 지금 할 일이 안 보였음) */let after='',afterB='';
+  if(node===blendN&&BL.dgs.length)after+=bdgCard(c,BL,ST);
   /* 🏅 평판작 추천: 카드는 1단계 아래, 단계 줄에는 카드에 나온 세력·넣은 세력 평판만 */const RP=node===blendN?rpPlan(c,ST):[];ui._rpT=RP.length||c.repOn?new Set(RP.filter(r=>!r.F.pvp).slice(0,3).map(r=>r.fid).concat(Object.keys(c.repOn||{}).map(Number))):null;
-  if(node!==blendN){const pq=prepOf(node).filter(q=>(c.ql||{})[q.id]==null||((c.ql||{})[q.id]||0)<3);if(pq.length){const dn=[...new Set(pq.map(q=>q.dg))];if(node.all)h+=prepSum(c,node,ST,PST);else h+='<div class="card blkq prepn"><p class="note">🏰 <b>'+(node.prep?esc(node.z)+' · 던전 준비':'던전 준비 퀘스트 '+pq.length+'개를 이 지역 단계에 넣었어요')+'</b> — '+esc(dn.join(' · '))+(node.prep?' 퀘스트를 받으러 들르는 곳이에요. 받기만 하고 하기·반납은 던전에서 해요.':'')+(pq.some(q=>!q.go)?' 먼저 해야 하는 앞 퀘스트도 같이 넣었어요.':'')+'</p></div>'}}
-  h+=unkCard(moved||node);
-  h+=blkCard(moved||node);
-  h+=skpCard(moved||node);
+  if(node!==blendN){const pq=prepOf(node).filter(q=>(c.ql||{})[q.id]==null||((c.ql||{})[q.id]||0)<3);if(pq.length){const dn=[...new Set(pq.map(q=>q.dg))];if(node.all)afterB+=prepSum(c,node,ST,PST);else afterB+='<div class="card blkq prepn"><p class="note">🏰 <b>'+(node.prep?esc(node.z)+' · 던전 준비':'던전 준비 퀘스트 '+pq.length+'개를 이 지역 단계에 넣었어요')+'</b> — '+esc(dn.join(' · '))+(node.prep?' 퀘스트를 받으러 들르는 곳이에요. 받기만 하고 하기·반납은 던전에서 해요.':'')+(pq.some(q=>!q.go)?' 먼저 해야 하는 앞 퀘스트도 같이 넣었어요.':'')+'</p></div>'}}
+  afterB+=unkCard(moved||node);
+  afterB+=blkCard(moved||node);
+  afterB+=skpCard(moved||node);
   const s0=ST[0];const xpOf=s=>s.items.filter(i=>i.type==='turn').reduce((n,i)=>n+((RWD.get(i.q.id)||{}).xp||0),0);
   const xy=s=>s.xy?' '+s.xy[0].toFixed(0)+', '+s.xy[1].toFixed(0):'';
   h+='<button class="swrow" data-a="rmap"><span class="sw'+(recMapOn(c)?' on':'')+'"></span><b>지도 같이 보기</b><small>단계 순서를 지도에 길 따라</small></button>';
@@ -3798,11 +3798,11 @@ function recView(c){const L=c.lv;if(!QDB){qdbLoad();return ldNote('qdb','퀘스�
     return '<div class="ob4"><span class="m">'+esc(q.nm)+'<small>'+(it.type==='get'?esc(q.g[0]||'')+(q.lv>0?' · Lv '+q.lv:'')+(q.dg?' · 🏰 '+esc(q.dg)+(q.go||q.dgq?' 퀘스트':' 앞 퀘스트'):'')+(q.rpf?' · 🏅 '+esc(facNm(q.rpf,c))+(q.rpb?' 반복 반납'+(q.rpb>1?' ×'+q.rpb:''):' 평판 퀘스트'):'')+preHint(c,q.id):it.type==='turn'?'반납 · '+esc(q.r[0]||'')+(q.dgq?' · 🏰 '+esc(q.dg):'')+rpTag(c,q):esc(q.o?q.o.nm:'평판 올리기'))+rsSkipB1(q)+'</small>'+qnTag(c,q.id)+'</span>'+(it.type==='turn'&&(RWD.get(q.id)||{}).xp?'<span class="xp">+'+((RWD.get(q.id)||{}).xp).toLocaleString()+'</span>':'')+'</div>'}).join('');
   const sx=xpOf(s0);if(sx)h+='<div class="xpl">이 단계 경험치 <b>+'+sx.toLocaleString()+'</b></div>';
   h+='<div class="ft">'+rsBackBtn(c,'q bk')+'<button class="q" data-a="mmgo" data-k="'+s0.items[0].q.id+'">지도</button><button class="p" data-a="rsdone">다 했어요 · 다음 단계</button></div></div>';
-  h+=rprCard(c,RP);
   const more=ui.rsall?ST.slice(1):ST.slice(1,5);
   if(PVE)h+='<!--Q:tools-->';const TC=recTimeCard(c,ST);h+=TC.h;h+='<button class="btn sm ghost full navgo" data-a="side" data-k="1">📱 옆 화면 모드 <small>게임하면서 폰 세워 두기 · 화면 안 꺼짐</small></button>';if(isPC()||FSA)h+='<button class="btn sm ghost full navgo" data-a="wfr">🧭 게임 화면에 이 단계 길 안내 띄우기 <small>애드온 /wfh 추천</small></button>';if(PVE)h+='<!--/Q:tools-->';const h0=h.length;
   h+=(PVE?'<!--Q:next-->':'')+'<div class="nxl3"><div class="hd"><b>다음 단계</b><small>'+(ST.length-1)+'개</small></div>'+more.map((s,i)=>((PVE||s.trv)&&(s.zone!==(i?more[i-1]:s0).zone||(s.trv&&trvMain(s.trv)!=='walk'))?'<div class="nxz"><b>'+esc(s.zone)+'</b>'+(s.trv?'<small class="trv">'+trvIco(trvMain(s.trv))+esc(trvTxt(s.trv,c))+'</small>':(t=>t?'<small>'+esc(t)+'</small>':'')(hopTip((i?more[i-1]:s0).zone,s.zone)))+'</div>':'')+'<div class="nxr3" data-st="'+(i+2)+'"><span class="n t-'+s.type+'">'+(i+2)+'</span><span class="m"><b>'+stLbl(s)+' · '+esc(s.place)+'</b><small>'+esc(s.items.map(it=>it.q.nm).filter((v,j,a)=>a.indexOf(v)===j).slice(0,3).join(' · '))+(s.items.length>3?' 외 '+(s.items.length-3):'')+'</small>'+(PVE&&s.type==='do'?stProg(c,s):'')+'</span>'+(xpOf(s)?'<span class="xv">+'+xpOf(s).toLocaleString()+'</span>':'')+'</div>').join('')
    +(ST.length>5?'<button class="btn ghost sm full" data-a="rsall">'+(ui.rsall?'접기':'모든 단계 보기 ('+(ST.length-1)+')')+'</button>':'')+'</div>'+(PVE?'<!--/Q:next-->':'');
+  /* 순서: 1단계 → 시간 계획·도구 → 다음 단계 → 던전 → 평판 → 막힌·모르는·건너뛴 퀘스트 */h+=after+rprCard(c,RP)+afterB;
   {const mk=(k,t)=>{const a='<div class="nxr3" data-st="'+(k+2)+'"';const p=h.indexOf(a,h0);if(p>0)h=h.slice(0,p)+t+h.slice(p)};
    if(TC.cut>=0)mk(TC.cut,'<div class="tcut">⏱ '+TC.mm(c.tbud)+'이면 여기까지</div>');
    if(TC.lvI>=0&&TC.lvI<ST.length-1)mk(TC.lvI,'<div class="tcut lv">⬆ 여기서 '+(c.lv+1)+'레벨 · 약 '+TC.mm(TC.cum[TC.lvI])+'</div>')}

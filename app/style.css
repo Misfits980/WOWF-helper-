@@ -2519,14 +2519,19 @@ h4.pfg{margin:12px 0 4px;font-size:13px;color:#e8c06a}h4.pfg small{font-weight:4
 .skq ul{margin:6px 0 4px;padding-left:16px}.skq li{margin:4px 0;line-height:1.5}.skq .btn.sm{padding:2px 8px;font-size:12px;margin-left:4px}
 .isl.dgst{background:rgba(120,70,30,.18);border-color:#7a5a2a}.isl.dgst .lnk{margin-left:4px}
 .bdg .dgtg{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-/* 🏅 평판작 추천 (레벨업 탭 1단계 아래) */
-.rpr2 .rpw{padding:10px 0 8px;border-top:1px solid #3a2e1a}.rpr2 .rpw:first-of-type{margin-top:8px}
-.rpr2 .rph{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.rpr2 .rph b{font-size:14px;color:#f1e6cf}.rpr2 .rps{font-size:12px;color:#e8c06a;font-variant-numeric:tabular-nums;white-space:nowrap}.rpr2 .rps.mute{color:var(--mute)}
-.rpr2 .rpb{width:100%;margin-top:5px;height:6px}
-.rpr2 .rpl{list-style:none;margin:6px 0 0;padding:0}.rpr2 .rpl li{font-size:12.5px;line-height:1.55;margin:3px 0;color:#d8cdb4}.rpr2 .rpl li b{color:#ffd65a}.rpr2 .rpl .btn.sm{padding:2px 10px;font-size:12px;margin-left:6px;vertical-align:baseline}
-.rpr2 .rpl .gup{color:#7bd987;font-weight:700}
-.rpr2 .rpt{font-size:11.5px;color:var(--mute);margin:5px 0 0;line-height:1.5}
-.rpr2 .rpo{margin-top:8px;border-top:1px solid #3a2e1a;padding-top:8px}.rpr2 .rpo>summary{cursor:pointer;font-size:13px;font-weight:700;color:#e8c06a;min-height:32px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.rpr2 .rpo>summary small{font-weight:500}
+/* 🏅 평판작 추천 — 세력마다 이름표(왼쪽) · 값(오른쪽) 표 (2026-11-29 가시성: 줄마다 이모지·긴 문장 → 표) */
+.rpr2 .hd small{font-size:12px}
+.rpr2 .rpw{padding:12px 0 10px;border-top:1px solid #3a2e1a}.rpr2 .rpw:first-of-type{margin-top:10px}
+.rpr2 .rph{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.rpr2 .rph b{font-size:15px;color:#f6ecd6}.rpr2 .rps{font-size:13px;font-weight:700;color:#e8c06a;font-variant-numeric:tabular-nums;white-space:nowrap}.rpr2 .rps.mute{color:#b8ad96;font-weight:500}
+.rpr2 .rpb{width:100%;margin-top:6px;height:6px}
+.rpr2 .rpg{display:grid;grid-template-columns:4.6em 1fr;column-gap:10px;row-gap:7px;margin:10px 0 0;font-size:13px;line-height:1.5}
+.rpr2 .rpg dt{color:#c9a95c;font-size:12.5px;font-weight:700;padding-top:1px;white-space:nowrap}
+.rpr2 .rpg dd{margin:0;color:#e9dfca;min-width:0}.rpr2 .rpg dd b{color:#ffd65a;font-weight:800}.rpr2 .rpg .mute{color:#b8ad96}
+.rpr2 .rpg .rpl1+.rpl1{margin-top:2px}.rpr2 .rpg .rst{color:#f6ecd6;font-weight:800}
+.rpr2 .rpg .gup{color:#7bd987;font-weight:800}
+.rpr2 .rpg .btn.sm{padding:3px 12px;font-size:12.5px;margin-left:6px;vertical-align:baseline;min-height:28px}
+.rpr2 .rpg dd.rpt{font-size:12.5px;color:#b8ad96;line-height:1.55}.rpr2 .rpg .nw{white-space:nowrap}
+.rpr2 .rpo{margin-top:8px;border-top:1px solid #3a2e1a;padding-top:8px}.rpr2 .rpo>summary{cursor:pointer;font-size:13.5px;font-weight:700;color:#e8c06a;min-height:36px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.rpr2 .rpo>summary small{font-weight:500;color:#b8ad96}
 /* 큰 지도 🔗 연계(.amchn — .chn은 다른 곳 이름이라 겹쳤음): 안내 상자는 두 줄까지 줄바꿈(폰에서 넘치지 않게) · 같은 곳 단계 묶음 표 */
 .amnvi.amchn{white-space:normal;max-width:min(92%,600px);width:max-content;text-align:center;border-radius:14px;line-height:1.45;padding:5px 12px}
 .amnvi.amchn b{display:inline;font-size:inherit}.amnvi.amchn small{display:block;color:#a9dcec;font-size:11.5px}
@@ -2539,3 +2544,8 @@ h4.pfg{margin:12px 0 4px;font-size:13px;color:#e8c06a}h4.pfg small{font-weight:4
 .amoff.oc{max-width:min(72%,320px)}
 .amnvi img.qmk{width:15px;height:15px;vertical-align:-3px;margin:0 1px}
 .amnvi.amchn.one{border-radius:999px}
+/* 🏰 이 동선에 넣은 던전 — 한 줄 표: 체크 · 던전 · 퀘스트 수 · 몇 단계 */
+.bdg .hd small{font-size:12px;color:#b8ad96}
+.bdgt{display:grid;gap:6px;margin:10px 0 2px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.dgtr.bdr{padding:9px 12px;min-height:44px}.dgtr.bdr .bn{flex:1;min-width:0;font-size:14px;color:#f1e6cf;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dgtr.bdr:not(.on) .bn{color:#a59d8c;text-decoration:line-through;text-decoration-color:#6b5a3a}
+.dgtr.bdr .bq{flex:none;font-size:12.5px;color:#c8bda6;font-variant-numeric:tabular-nums}.dgtr.bdr .dt{font-size:13px;min-width:4.2em;text-align:right}
