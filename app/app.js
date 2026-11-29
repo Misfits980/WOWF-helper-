@@ -3357,7 +3357,8 @@ function rprCard(c,RP){if(!RP.length)return '';const top=RP.filter(r=>!r.F.pvp).
     else if(r.ex.length&&!F.pvp)L2.push('➕ 동선 밖 퀘스트 '+r.ex.length+'개 <b>+'+n(r.exR)+'</b> <button class="btn sm" data-a="rpon" data-k="'+r.fid+'">동선에 넣기</button>');
     if(r.dg.length)L2.push('🏰 던전 퀘스트 '+r.dg.length+'개 <b>+'+n(r.dgR)+'</b> <small class="mute">'+esc([...new Set(r.dg.map(q=>{const d=dgOfQ(q.id)||dgOfQ(String(q.id));return d?d.ko.replace(/^붉은십자군 수도원: /,'붉은십자군 '):q.z}))].slice(0,3).join(' · '))+'</small>');
     /* 반복 반납: 한 번에 얼마 · 목표 단계까지 몇 번 */
-    const gl=r.goal&&cur&&r.goal>cur.st?r.goal:cur&&cur.st<8?cur.st+1:null;const need=gl?Math.max(0,REP_ST.find(x=>x[0]===gl)[2]-cur.val-r.rtR):0;
+    /* 반복 횟수는 바로 다음 단계까지(먼 목표 — 확고한 동맹 600번 — 는 쓸모가 없음) · 이 동선 퀘스트로 얻는 만큼은 빼고 */
+    const gl=cur&&cur.st<8?cur.st+1:null;const need=gl?Math.max(0,REP_ST.find(x=>x[0]===gl)[2]-cur.val-r.rtR):0;
     const RPS=r.rpt.slice().sort((a,b)=>(!!preFirst(c,a.id)-!!preFirst(c,b.id))||rwOf(b,r.fid)-rwOf(a,r.fid));/* 바로 할 수 있는 것 · 한 번에 많이 주는 것 먼저, 한 줄만 */
     RPS.slice(0,1).forEach(q=>{const v=rwOf(q,r.fid);const it=q.t&&q.t[0]&&q.t[0][0]==='수집'?q.t[0][1]:'';const pf=preFirst(c,q.id);L2.push('🔁 반복 <button class="lnk" data-a="qopen" data-k="'+q.id+'">「'+esc(q.n)+'」</button>'+(it&&!q.n.includes(it)?' · '+esc(it):'')+' → 한 번 <b>+'+n(v)+'</b>'+(need>0&&v>0?' · '+esc(stNm(gl))+'까지 약 '+Math.ceil(need/v)+'번':'')+(pf?' <small class="mute">먼저 「'+esc(pf.n)+'」</small>':'')+(RPS.length>1?' <small class="mute">· 반복 '+(RPS.length-1)+'개 더</small>':''))});
     /* 다음에 열리는 것 (두 단계까지) */
