@@ -3788,7 +3788,7 @@ html.pdgo,html.pdgo *{cursor:grabbing!important}
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=bf0da8a9" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* va7d1c0 @11/29 22:35 */
+<script>/* v3e4032 @11/30 07:37 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVE = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX) */
 const PVE=typeof WFH_PV!=='undefined'&&!!WFH_PV;
@@ -3796,7 +3796,7 @@ const QA=!PVE&&typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.sear
 const SBX=PVE||QA;
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
-const BUILD='11/29 22:35';
+const BUILD='11/30 07:37';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -4092,12 +4092,12 @@ async function syPut(){if(SY.bid&&isTD()){const r=await fetch(TD+'wfh-'+SY.bid,{
   await syGh('/gists/'+SY.gid,{method:'PATCH',body:JSON.stringify({files:{[SYNC_F]:{content:syBody()}}})})}
 async function syPull(quiet,join){if(!syOn()||syBusy)return;syBusy=true;
   try{const R=await syGet();const m=syMerge(R||{list:[]},join);SY.at=Date.now();SY.err=null;sySave();
-    if(m.local){saveRaw();if(!quiet)toast('다른 기기의 기록을 가져왔어요');if(DB.list.length&&ui.onb){ui.onb=null;render()}else rerender(true)}
+    if(m.local){/* 합친 기록이 이 기기가 받은 전투정보실 자료보다 오래됐으면 달라진 칸만 다시 맞춤 */if(ARM_OK)armAuto();saveRaw();if(!quiet)toast('다른 기기의 기록을 가져왔어요');if(DB.list.length&&ui.onb){ui.onb=null;render()}else rerender(true)}
     syBusy=false;if(m.remote||!R)await syPush(true)}
   catch(e){syBusy=false;SY.err=syErr(e);sySave()}}
 async function syPush(fresh){if(!syOn()||syBusy)return;if(Date.now()<syHold){clearTimeout(syT);syT=setTimeout(()=>syPush(),syHold-Date.now()+300);return}syBusy=true;
   /* 올리기 전에 서버 기록을 먼저 받아 합침: 그 사이 다른 기기가 올린 것(예: PC 자동 맞춤)을 덮어쓰지 않게. 방금 받았으면(fresh) 건너뜀 */
-  try{if(!fresh){const R=await syGet();if(R&&Array.isArray(R.list)){const m=syMerge(R);if(m.local){saveRaw();if(!document.querySelector('input:focus,textarea:focus'))rerender(true)}}}
+  try{if(!fresh){const R=await syGet();if(R&&Array.isArray(R.list)){const m=syMerge(R);if(m.local){if(ARM_OK)armAuto();saveRaw();if(!document.querySelector('input:focus,textarea:focus'))rerender(true)}}}
     await syPut();SY.at=Date.now();SY.err=null}catch(e){SY.err=e&&e.status===404?syErr(e):'올리지 못했어요 · 다음에 다시 해요'}
   syBusy=false;sySave()}
 /* 새 연동 코드 만들기 (이 기기 기록을 올리고 코드 받기) */
@@ -4294,28 +4294,46 @@ function armTalM(A){const C=D_CLS[A.cls];const M={};if(!C||!A.tal)return M;const
 /* 지금 종족·직업이 있을 수 없는 조합이고, 전투정보실 종족으로 바꾸면 맞게 될 때만 true */
 function armFixable(c,A){if((RACE_CLS[c.race]||[]).includes(c.cls))return false;const ar=(A.race||A.raceName)?armRace(A.race||A.raceName):null;return !!ar&&(RACE_CLS[ar]||[]).includes(A.cls||c.cls)}
 const talTreePts=(C,M)=>C.trees.map(n=>Object.keys(M).reduce((s,k)=>s+(C.talents[k][1]===n?M[k]:0),0));
-function armApply(c,silent,link){const A=ARM[c.arm];if(!A||!A.gear)return false;c.eq={};c.eqv={};
-  /* 「산적의 ○○」처럼 붙는 능력치가 다른 템은 전투정보실의 실제 능력치를 같이 저장 (친구 화면과 같은 규칙 · 예전엔 기본 능력치(없음)로 계산돼 빈 칸처럼 추천됨) */
-  for(const g of Object.values(A.gear)){const s=ARM_SLOT[g.slot];if(!s)continue;const base=IT.get(g.id);armItem(g);c.eq[s]=g.id;if(base){const gs=armSt(g);if(varDiff(base,g.nm,gs))c.eqv[s]={id:g.id,nm:g.nm,st:gs}}}
-  const nc=A.cls&&CL.includes(A.cls)&&c.cls!==A.cls;
-  if(A.level)c.lv=+A.level||c.lv;if(nc){c.cls=A.cls;c.spec=D_CLS[A.cls].specs[0].id}
+/* 전투정보실 한 벌 {칸: 번호} · 특성 모양(바뀌었는지 보려고) */
+const armGear=A=>{const o={};for(const g of Object.values(A.gear||{})){const s=ARM_SLOT[g.slot];if(s)o[s]=g.id}return o};
+const armTalSig=A=>JSON.stringify((A.tal||[]).map(t=>[t.name,(t.t||[]).filter(x=>x[1]>0).map(x=>x[0]+'/'+x[1])]));
+/* full(연결할 때 · 「지금 자료로 다시 맞추기」): 장비·레벨을 전투정보실 그대로.
+   자동(auto, 새 자료가 올 때): 깃허브는 20분마다 다시 읽어 「확인 시각」만 바뀌어도 새 자료로 보였음 → 예전엔 그때마다 장비를 통째로 바꾸고 레벨을 되돌려
+   앱에서 고친 레벨·장비가 풀리고, 고친 시각(_t)까지 새로 찍어 기기 연동에서 오래된 기록이 이겼음 (사용자 2026-11-30 「전투정보실이 로딩되면 싹 풀려」).
+   이제 자동은 지난번 받은 것과 달라진 칸만 바꾸고, 레벨은 올리기만 하고, 고친 시각은 그대로 둠 */
+function armApply(c,silent,link,auto){const A=ARM[c.arm];if(!A||!A.gear)return false;
+  const nc=A.cls&&CL.includes(A.cls)&&c.cls!==A.cls;const full=!auto||nc||!c.armAt;/* 한 번도 안 받은 캐릭터는 통째로 */const G=armGear(A);const P=c.armG;let chg=false;
+  const put=(s,g)=>{const base=IT.get(g.id);armItem(g);c.eq[s]=g.id;delete c.eqv[s];if(base){const gs=armSt(g);if(varDiff(base,g.nm,gs))c.eqv[s]={id:g.id,nm:g.nm,st:gs}}};
+  const byS={};for(const g of Object.values(A.gear)){const s=ARM_SLOT[g.slot];if(s)byS[s]=g}
+  if(full){c.eq={};c.eqv={};for(const s in byS)put(s,byS[s]);chg=true}
+  else{c.eq=c.eq||{};c.eqv=c.eqv||{};
+    /* 예전 기록(지난번 받은 한 벌이 없음)은 이번 것을 기준으로만 삼음 · 게임 애드온으로 이 자료보다 늦게 불러왔으면 장비는 그대로 */
+    if(P&&!(impT(c)>(Date.parse(A.checked)||0)))for(const s of new Set([...Object.keys(G),...Object.keys(P)])){if(G[s]===P[s])continue;
+      if(byS[s]){if(c.eq[s]!==G[s]){put(s,byS[s]);chg=true}}else if(c.eq[s]===P[s]){delete c.eq[s];delete c.eqv[s];chg=true}}}
+  c.armG=G;
+  if(A.level){const L=+A.level||c.lv;if(full?c.lv!==L:L>c.lv){c.lv=L;chg=true}}
+  if(nc){c.cls=A.cls;c.spec=D_CLS[A.cls].specs[0].id}
   /* 처음 연결하거나 직업이 바뀔 때: 종족은 전투정보실 그대로, 전문화는 특성 점수가 가장 많은 쪽
      · 있을 수 없는 종족·직업 조합(예전 연결 때 생긴 노움 드루이드 등)은 다음 갱신 때 둘 다 바로잡음 */
   const bad=armFixable(c,A);
-  {const ar=(A.race||A.raceName)?armRace(A.race||A.raceName):null;if(ar&&(RACE_CLS[ar]||[]).includes(c.cls)&&(nc||link||bad))c.race=ar}
-  /* 전투정보실 특성 → 「내 특성」 (게임 애드온으로 더 최근에 불러온 게 있으면 그대로 둠) */
-  if(A.tal&&A.tal.length&&c.cls===A.cls){const C=D_CLS[c.cls];const M=armTalM(A);
+  {const ar=(A.race||A.raceName)?armRace(A.race||A.raceName):null;if(ar&&(RACE_CLS[ar]||[]).includes(c.cls)&&(nc||link||bad)&&c.race!==ar){c.race=ar;chg=true}}
+  /* 전투정보실 특성 → 「내 특성」 (게임 애드온으로 더 최근에 불러온 게 있으면 그대로 둠 · 자동일 땐 전투정보실 특성이 바뀌었을 때만 — 앱에서 고친 칸이 안 풀리게) */
+  const ts=armTalSig(A);
+  if(A.tal&&A.tal.length&&c.cls===A.cls&&(full||link||bad||ts!==c.armTs)){const C=D_CLS[c.cls];const M=armTalM(A);
     const asp=impSpec(c,{tl:talTreePts(C,M)});const p2=!nc&&(c.lv||1)>=40&&asp&&c.spec2&&asp===c.spec2&&asp!==c.spec;/* 이중 특성: 전투정보실이 둘째 특성을 보여 주면 둘째 칸에 */
     if((nc||link||bad)&&!p2){if(asp)c.spec=asp}
-    const at=Date.parse(A.checked)||Date.now();const TK=p2?'tal2':'tal';if(Object.keys(M).length&&!(c[TK]&&c[TK].src==='game'&&c[TK].at>at))c[TK]={cls:c.cls,r:M,src:'armory',at}}
-  c.armAt=A.checked;save();if(!silent)toast('전투정보실에서 불러왔어요');return true}
+    const at=Date.parse(A.checked)||Date.now();const TK=p2?'tal2':'tal';if(Object.keys(M).length&&!(c[TK]&&c[TK].src==='game'&&c[TK].at>at)){c[TK]={cls:c.cls,r:M,src:'armory',at};chg=true}}
+  c.armTs=ts;c.armAt=A.checked;
+  if(auto){saveRaw();syQueue()}else save();if(!silent)toast('전투정보실에서 불러왔어요');return auto?chg:true}
+/* 새 자료가 왔거나 다른 기기 기록을 합친 뒤: 연결된 캐릭터마다 자동으로 맞춤 → 실제로 바뀐 캐릭터 수 */
+function armAuto(){let ch=0;DB.list.forEach(c=>{const A=c&&ARM[c.arm];if(A&&A.checked&&A.gear&&(A.checked!==c.armAt||!c.armG||armFixable(c,A))&&armApply(c,true,false,true))ch++});return ch}
 function armAgo(t){if(!t)return '';const m=Math.round((Date.now()-new Date(t))/60000);return m<1?'방금':m<60?m+'분 전':m<1440?Math.round(m/60)+'시간 전':Math.round(m/1440)+'일 전'}
 /* 전투정보실 자료 받기: 앱 열 때 · 10분마다 · 다시 볼 때 · 「새로 고침」 버튼 */
 let ARM_AT=0;
 function armFetch(manual){ARM_AT=Date.now();
   return fetch('data/armory/chars.json?t='+(manual?Date.now():Math.floor(Date.now()/300000)),{cache:manual?'no-store':'default'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{ARM=j||{};ARM_OK=true;ARM_ERR=0;
   /* 이미 연결된 캐릭터는 새 자료가 오면 자동으로 맞춤 */
-  let ch=0;DB.list.forEach(c=>{const A=ARM[c.arm];if(A&&A.checked&&(A.checked!==c.armAt||armFixable(c,A))&&A.gear){armApply(c,true);ch++}});
+  const ch=armAuto();
   DB.list.forEach(c=>{const A=ARM[c.arm];if(A&&A.gear)Object.values(A.gear).forEach(armItem)});
   if(manual||ch)render();return ch}).catch(()=>{/* 서버 오류면 받아 둔 명단은 그대로(예전엔 빈 명단으로 바뀌어 「아직 명단에 캐릭터가 없어요」) */ARM_OK=true;ARM_ERR=1;return -1})}
 let ARM_ERR=0;
