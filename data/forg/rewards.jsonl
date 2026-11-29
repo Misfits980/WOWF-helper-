@@ -3943,6 +3943,7 @@
 {"id":95198,"xp":1300,"rep":[["스톰윈드","+100"]]}
 {"id":95214,"xp":850,"rep":[["아이언포지","+75"]]}
 {"id":95217,"xp":625,"money":175,"fx":[[277673,"도면: 조잡한 구리 사슬 장화","inv_scroll_06","u",1]],"rep":[["아이언포지","+75"]]}
+{"id":95263,"xp":2850,"rep":[["스톰윈드","+75"]]}
 {"id":95288,"xp":3600,"rep":[["화약심지","+100"]]}
 {"id":95296,"xp":320,"rep":[["화약심지","+10"]]}
 {"id":95312,"xp":320}
@@ -4128,6 +4129,7 @@
 {"id":99207,"rep":[["놈리건","+25"]]}
 {"id":99209,"rep":[["아이언포지","+25"]]}
 {"id":99210,"xp":370,"ch":[[18785,"날쌘 흰색 산양","ability_mount_mountainram","e",1],[18786,"날쌘 갈색 산양","ability_mount_mountainram","e",1],[18787,"날쌘 회색 산양","ability_mount_mountainram","e",1]],"rep":[["아이언포지","+25"]]}
+{"id":99212,"xp":370,"ch":[[18772,"날쌘 녹색 기계타조","ability_mount_mechastrider","e",1],[18773,"날쌘 흰색 기계타조","ability_mount_mechastrider","e",1],[18774,"날쌘 노란색 기계타조","ability_mount_mechastrider","e",1]],"rep":[["놈리건","+25"]]}
 {"id":99213,"ch":[[18776,"날쌘 황토마","ability_mount_ridinghorse","e",1],[18777,"날쌘 갈색마","ability_mount_ridinghorse","e",1],[18778,"날쌘 백마","ability_mount_ridinghorse","e",1]],"rep":[["스톰윈드","+25"]]}
 {"id":99214,"xp":370,"ch":[[18902,"날쌘 폭풍호랑이 고삐","ability_mount_whitetiger","e",1],[18767,"날쌘 안개호랑이 고삐","ability_mount_whitetiger","e",1],[18766,"날쌘 눈호랑이 고삐","ability_mount_whitetiger","e",1]],"rep":[["다르나서스","+25"]]}
 {"id":99216,"xp":725,"ch":[[269671,"날쌘 창공 돌풍타조","inv_craneskyborneswiftmount_c60_white","e",1],[274933,"날쌘 암갈색 돌풍타조","inv_craneskyborneswiftmount_c60_blue","e",1],[269678,"날쌘 폭풍 돌풍타조","inv_craneskyborneswiftmount_c60_blue","e",1]],"rep":[["고등 마법원","+25"],["바람구체자","+25"]]}
