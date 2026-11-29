@@ -2705,20 +2705,26 @@ function amInit(){const el=document.getElementById('amap');if(!el)return;const c
       const RG=[];R.forEach(r=>{const x=X(r),y=Y(r);const g=STEP?null:RG.find(o=>Math.hypot(o.x-x,o.y-y)<26);if(g){g.m.push(r);r.grp=g.m}else{const m=[r];r.grp=m;RG.push({x,y,m})}});
       RG.forEach(o=>{if(!inV(o.x,o.y,30))return;const nos=o.m.map(r=>r.no);const cu=STEP&&o.m[0]===RA[si];pins+='<button class="amh'+(nos.length>1?' multi':'')+role(o.m[0])+(!STEP&&nos.includes(ui.amhub)?' sel':'')+'" data-amh="'+nos[0]+'" style="left:'+o.x+'px;top:'+o.y+'px">'+nos.join('·')+'</button>'+(cu?'<span class="amhl" style="left:'+o.x+'px;top:'+(o.y+22)+'px">'+esc(o.m[0].nm)+'</span>':'')})}
     /* 고른 퀘스트 */
-    const FO=ui.amq&&amFocus(ui.amq);let chainTot=0,chainN=0;
+    const FO=ui.amq&&amFocus(ui.amq);let chainTot=0,chainN=0;const chainAll=FO?(amChainSteps(FO.q.id)||[]).length:0;
     /* 🔗 연계 전체 동선: 다른 단계는 흐린 선, 단계 번호 동그라미(누르면 그 단계로) */
-    if(FO){const CS=amChainSteps(FO.q.id);if(CS){const cur=CS.findIndex(x=>x.id===FO.q.id);let prev=null;const BADG=[];
+    let chainCur=0;if(FO){const CS=amChainSteps(FO.q.id);if(CS){const cur=CS.findIndex(x=>x.id===FO.q.id);chainCur=cur>=0?CS[cur].no:0;let prev=null;const BADG=[];
       CS.forEach((st2,j)=>{const P=st2.P.filter(p=>p.c===A.c);if(!P.length){prev=null;return}const done=mqDone(c,st2.q);
         const seq=(prev?[prev]:[]).concat(P);if(j!==cur){for(const g of amNavLegs(seq,A.c)){if(!g.far){chainTot+=g.L}const pl=g.pts.map(p=>X(p).toFixed(1)+','+Y(p).toFixed(1)).join(' ');
             svg+='<polyline points="'+pl+'" class="amch'+(done?' done':'')+(g.far?' far':'')+'"/>'}}
         else if(prev){for(const g of amNavLegs([prev,P[0]],A.c)){if(!g.far)chainTot+=g.L;svg+='<polyline points="'+g.pts.map(p=>X(p).toFixed(1)+','+Y(p).toFixed(1)).join(' ')+'" class="amch'+(g.far?' far':'')+'"/>'}}
-        chainN++;const g0=P[0];let x=X(g0);const y=Y(g0);/* 같은 NPC에서 시작하는 단계가 여럿이면 번호를 옆으로 나란히 */while(BADG.some(b=>Math.abs(b[0]-x)<22&&Math.abs(b[1]-y)<18))x+=24;BADG.push([x,y]);if(inV(x,y,20))pins+='<button class="amcs'+(j===cur?' on':'')+(done?' fin':'')+'" data-amst="'+st2.id+'" style="left:'+x+'px;top:'+y+'px" title="'+esc(st2.q.n)+'">'+(done&&j!==cur?'✓':st2.no)+'</button>';
-        prev=P[P.length-1]})}}
+        chainN++;const g0=P[0];const x=X(g0),y=Y(g0);/* 같은 곳(같은 NPC)에서 받는 단계는 한 표로 묶음 — 예전엔 번호 동그라미를 옆으로 줄줄이 놓아(1 2 3 4 5 6 8 9 10) 무슨 뜻인지 알 수 없었음 */
+        let g=BADG.find(b=>Math.abs(b.x-x)<22&&Math.abs(b.y-y)<18);if(!g){g={x,y,S:[]};BADG.push(g)}g.S.push({no:st2.no,id:st2.id,n:st2.q.n,on:j===cur,done});
+        prev=P[P.length-1]});
+      /* 1,2,3,5 → 「1~3·5」 */const rng=a=>{const o=[];a.forEach(v=>{const l=o[o.length-1];if(l&&v===l[1]+1)l[1]=v;else o.push([v,v])});return o.map(r=>r[0]===r[1]?r[0]:r[0]+'~'+r[1]).join('·')};
+      BADG.forEach(g=>{if(!inV(g.x,g.y,20))return;const on=g.S.find(t=>t.on),left=g.S.filter(t=>!t.done||t.on),dn=g.S.filter(t=>t.done&&!t.on);
+        /* 누르면: 이 묶음에서 지금 단계 다음(없으면 첫) 단계로 */const ci=g.S.findIndex(t=>t.on);const go=(ci>=0?g.S[ci+1]:null)||g.S.find(t=>!t.on)||g.S[0];
+        const txt=g.S.length===1?(dn.length?'✓':String(g.S[0].no)):(left.length?rng(left.map(t=>t.no)):'')+(dn.length?(left.length?' · ':'')+'✓'+rng(dn.map(t=>t.no)):'');
+        pins+='<button class="amcs'+(on?' on':'')+(!left.length?' fin':'')+(g.S.length>1?' grp':'')+'" data-amst="'+go.id+'" style="left:'+g.x+'px;top:'+g.y+'px" title="'+esc(g.S.map(t=>t.no+'단계 「'+t.n+'」'+(t.done?' ✓':'')).join('\n'))+'">'+(g.S.length>1?'🔗 ':'')+txt+(g.S.length>1?'단계':'')+'</button>'})}}
     if(FO){const fp=FO.P.filter(p=>p.c===A.c);
       /* 할 일 구역: 노란 점선 동그라미 (wythic처럼) */const rr=Math.max(16,Math.min(70,11*2**(A.z-2)));fp.filter(p=>p.kind==='ob').forEach(p=>{const ex=p.rx?Math.max(14,p.rx*s):rr*1.35,ey=p.ry?Math.max(12,p.ry*s):rr;svg+='<ellipse cx="'+X(p)+'" cy="'+Y(p)+'" rx="'+ex+'" ry="'+ey+'" class="amob"/>'});
       /* 🧭 길 안내(내비처럼): 같은 지역 안이면 실제 길·지형 격자로 경로를 그리고, 가운데에 방향 화살표, 위에 거리·시간 */
-      if(fp.length>1){let tot=0,est=false;const AR=[];
-        for(const g of amNavLegs(fp,A.c)){const pts=g.pts,far=g.far,L=g.L;if(!far)tot+=L;if(g.est)est=true;
+      if(fp.length>1){let tot=0,est=false,anyFar=false;const AR=[];
+        for(const g of amNavLegs(fp,A.c)){const pts=g.pts,far=g.far,L=g.L;if(!far)tot+=L;else anyFar=true;if(g.est)est=true;
           const pl=pts.map(p=>X(p).toFixed(1)+','+Y(p).toFixed(1)).join(' ');
           if(far)svg+='<polyline points="'+pl+'" class="amfq far"/>';
           else if(pts.length>2)svg+='<polyline points="'+pl+'" class="amnv0"/><polyline points="'+pl+'" class="amnv"/>';
@@ -2728,7 +2734,10 @@ function amInit(){const el=document.getElementById('amap');if(!el)return;const c
         /* 거리·시간: 우리 지도 0.48칸 = 1야드, 달리기 7야드/초, 40레벨 탈것(60%) 11.2야드/초 */
         const yd=tot/0.48;if(yd>=60||chainTot){const mn=v=>Math.max(1,Math.round(yd/v/60));const cy=(tot+chainTot)/0.48,cm=v=>Math.max(1,Math.round(cy/v/60));
           if(chainTot&&chainN>1){const tb=el.querySelector('.amtop');const nTop=tb?Math.max(8,Math.round(tb.getBoundingClientRect().bottom-el.getBoundingClientRect().top)-14):10;
-            pins+='<div class="amnvi" style="top:'+nTop+'px;left:'+amVisCx(el)+'px">🔗 연계 '+chainN+'단계 전체 · <b>약 '+Math.round(cy/10)*10+'야드</b> · 걸어서 '+cm(7)+'분'+(c.lv>=40?' · 탈것 '+cm(11.2)+'분':'')+'<br><small>이번 단계 '+Math.round(yd/10)*10+'야드 · 걸어서 '+mn(7)+'분</small></div>'}else{
+            /* 예전: 「🔗 연계 11단계 전체 · 약 76510야드 · 걸어서 182분 · 탈것 114분 / 이번 단계 1600야드」 — 연계 합계가 먼저 크게 나와 무슨 뜻인지 몰랐음.
+               지금 할 일까지가 먼저, 번호·점선 뜻, 연계 전체 이동은 작게(배·비행은 빼고 셈) */const yy=v=>(Math.round(v/10)*10).toLocaleString(),hm=m=>m>=60?Math.floor(m/60)+'시간'+(m%60?' '+m%60+'분':''):m+'분';
+            pins+='<div class="amnvi amchn" style="top:'+nTop+'px;left:'+amVisCx(el)+'px">🔗 연계 퀘스트 <b>'+(chainCur||1)+'/'+(chainAll||chainN)+'단계</b> · '+(yd>=60?'이번 퀘스트(받기→할 일→반납) <b>'+yy(yd)+'야드</b> · 걸어서 '+mn(7)+'분':FO.P.some(p=>p.c!==A.c)?'이번 퀘스트는 다른 대륙까지 가요':anyFar?'이번 퀘스트는 배·비행으로 먼 곳까지 가요':'이번 퀘스트는 한자리에서 끝나요')
+              +'<small>번호 = 연계 단계(같은 곳은 묶음) · 하늘색 점선 = 다른 단계 길 · 다 하면 이동 약 '+hm(c.lv>=40?cm(11.2):cm(7))+'('+(c.lv>=40?'탈것':'걸어서')+', 배·비행 빼고)</small></div>'}else{
           /* 위쪽 조작 줄(동부 왕국/칼림도어·표시)에 가리지 않게 그 바로 아래에 */const tb=el.querySelector('.amtop');const nTop=tb?Math.max(8,Math.round(tb.getBoundingClientRect().bottom-el.getBoundingClientRect().top)-14):10;
           pins+='<div class="amnvi" style="top:'+nTop+'px;left:'+amVisCx(el)+'px">🧭 '+(fp.length>2?'받기 → 할 일 → 반납':'다음 곳까지')+' · <b>'+(est?'약 ':'')+Math.round(yd/10)*10+'야드</b> · 걸어서 '+mn(7)+'분'+(c.lv>=40?' · 탈것 '+mn(11.2)+'분':'')+'</div>'}}}
       const put=[];fp.forEach(p=>{let x=X(p),y=Y(p);const x0=x,y0=y;let k=0;while(put.some(q=>Math.abs(q[0]-x)<30&&Math.abs(q[1]-y)<30)&&k<6){x+=(k%2?-1:1)*(34+17*k);k++}
