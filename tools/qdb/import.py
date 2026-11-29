@@ -652,6 +652,7 @@ for qid, q in sorted(QUEST.items()):
     if r and lat(r[0]) and (qid, 'r') in FN:
         r[0] = FN[(qid, 'r')]
     tasks = []
+    tids = []  # 모으는 아이템 번호 (평판 반복 반납: 앱이 가방 개수와 맞춰 봄)
     ob = arr(G('objectives')) or []
     zq = G('zoneOrSort')
     zpref = [z for z in (zq if isinstance(zq, int) and zq > 0 else None, gz) if isinstance(z, int)]
@@ -668,6 +669,7 @@ for qid, q in sorted(QUEST.items()):
                 t = [label, ko_obj(e[0]), None, task_places(obj_sp(e[0]), zpref, anyc)]
             else:
                 t = [label, ko_item(e[0]), droppers(e[0], gz), task_places(drop_spawns(e[0]), zpref, anyc)]
+                tids.append(e[0])
             if t[3] is None:
                 t.pop()
             tasks.append(t)
@@ -728,6 +730,8 @@ for qid, q in sorted(QUEST.items()):
             rw.append([e[0], int(e[1])])
     if rw:
         rec['rw'] = rw
+        if tids:
+            rec['ti'] = tids
     bc = G('breadcrumbForQuestId')
     if isinstance(bc, int) and bc:
         rec['bc'] = bc
