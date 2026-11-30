@@ -882,3 +882,28 @@ details.hlp>summary{cursor:pointer;padding:7px 0;font-size:13px;color:var(--mute
 details.hlp>summary::-webkit-details-marker{display:none}
 details.hlp>summary::before{content:'▸ ';color:var(--gold)}details.hlp[open]>summary::before{content:'▾ '}
 .hlpoff{margin:8px 0}.hlpoff .lnk{background:none;border:0;padding:0;color:var(--gold);text-decoration:underline;font:inherit;cursor:pointer}
+/* 🗺 장비 로드맵 (미리보기 2026-12-01) */
+.gsub.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.grmh h3{margin:0 0 2px}.grmh .note{margin:0}
+.grmw{display:grid;gap:10px}
+.grmb{margin:0}
+.grmbh{display:flex;flex-direction:column;gap:1px;padding:2px 0 6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+details.grmb>summary.grmbh{cursor:pointer;list-style:none;border-bottom:0;margin:0;padding:2px 0}
+details.grmb>summary.grmbh::-webkit-details-marker{display:none}
+details.grmb[open]>summary.grmbh{border-bottom:1px solid var(--line);margin-bottom:4px;padding-bottom:6px}
+.grmbh b{color:var(--gold);font-size:15px}.grmbh small{color:var(--mute);font-size:12.5px}
+.grmr{display:flex;align-items:center;gap:8px;width:100%;padding:6px 2px;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.05);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.grmr:last-child{border-bottom:0}
+.grmr .ic{flex:none;width:30px;height:30px}
+.grmr .m{flex:1;min-width:0;display:flex;flex-direction:column}
+.grmr .m b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grmr .m>span{font-size:12px;color:var(--mute);line-height:1.35}
+.grmr em{flex:none;font-style:normal;font-size:12px;color:var(--mute);min-width:18px;text-align:right}
+.grmr.own em{color:var(--good,#8fd16a);font-size:15px}
+.grmset h3{margin:0 0 6px}
+.grmsc{padding:6px 0 8px;border-top:1px solid var(--line)}.grmsc:first-of-type{border-top:0}
+.grmsh{display:flex;justify-content:space-between;align-items:baseline}.grmsh b{color:var(--gold)}.grmsh em{font-style:normal;color:var(--mute)}
+.grmsc>.note{margin:2px 0 4px}
+.grmbon>summary{cursor:pointer;font-size:12.5px;color:var(--mute);padding:4px 0}
+.grmbon p{margin:3px 0;font-size:12.5px;color:var(--mute)}.grmbon p.on{color:var(--good,#8fd16a)}
+.grmfin>summary{cursor:pointer}
