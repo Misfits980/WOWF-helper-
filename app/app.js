@@ -2243,7 +2243,9 @@ function rmSrc(it){const u=rmUpQ().get(it.id);
 /* 바꾸는 퀘스트를 이 직업이 받을 수 있는지 (직업 표시 없으면 받을 수 있음으로) */
 const rmCls=(u,c)=>!u||!u.cls||!!(u.cls&(CLS_BIT[c.cls]||0));
 let RMP=null;
-function rmPlan(c,mode){const key=JSON.stringify([c,mode,!!QDB,ITEMS.length,RWD.size,QD.size]);if(RMP&&RMP[0]===key)return RMP[1];
+const RM_SKIP=new Set(['ql','mq','dq','fq','lpos','notes','dgp','qp','dk','trn','xp','rsSkip','pdg','dgpOld','rsPlan','taxi','prepOff','repOn','pfSk','legDg','gmode','dgRuns','unkL','seenLv','qc','legP','fpk','dgrs','sess','rsBack','rpbd','ms','lib','hitT','legC','jl','fsT','fsName','fav','ahH','_dsp','tbud','recMap','plan','lgRoute','frsp','miniStyle','mapStyle','dsAct','amst','_t','gearOn','imported','armAt','armTs','gold','cmp']);
+const rmKey=(c,mode)=>JSON.stringify([Object.keys(c).filter(k=>!RM_SKIP.has(k)).sort().map(k=>[k,c[k]]),mode,!!QDB,ITEMS.length,RWD.size,QD.size]);
+function rmPlan(c,mode){const key=rmKey(c,mode);if(RMP&&RMP[0]===key)return RMP[1];
   const UQ=rmUpQ();const byNm=new Map();ITEMS.forEach(i=>{if(i.sl&&!byNm.has(i.nm))byNm.set(i.nm,i)});
   const eff=new Map();UQ.forEach((u,id)=>{let lv=u.lv||60;for(const n of u.need){const x=byNm.get(n);if(x)lv=Math.max(lv,obOf(x,'all')||0)}eff.set(id,Math.min(60,lv))});
   const t=Object.assign({},c,{eq:Object.assign({},c.eq||{})});const bands=[];
@@ -2288,12 +2290,35 @@ function rmRep(c,R,mode){const t=Object.assign({},c,{eq:Object.assign({},R.final
     return {fac:o.fac,fid,F,cur,st,val,need,target:o.st,items:[...o.items.values()],qs,rp}}).sort((a,b)=>b.items.length-a.items.length).slice(0,4)}
 
 const slOf2=it=>{const x=SLOTS.find(s=>s[2].includes(it.sl));return x?x[0]:''};
+/* 🎯 로드맵 템 퀘스트를 레벨업 동선에 (사용자 2026-12-01 「퀘스트랑 엮어서 라인업 — 레이드 가기 전까지 얻기 좋은 템을 하면서 퀘스트 동선」)
+   로드맵(구간 모을 것 · 60 목표 · 세트 부위 · 세트 대신 템) 중 퀘스트 보상인 것 → 그 퀘스트 연계에서 아직 안 한 첫 단계를 지금 구간 동선에 섞음(평판·던전 섞기와 같은 bl) */
+let _QIT=null;function rmQIT(){if(_QIT)return _QIT;const M=new Map();for(const it of ITEMS){if(!it.sl||!it.src)continue;for(const i of it.src){const s=SRC[i];const m=s&&s.k===1&&/quest[=\/](\d+)/.exec(s.href||'');if(m){const q=+m[1];(M.get(q)||M.set(q,[]).get(q)).push(it.id)}}}return _QIT=M}
+function rmTargets(c){if(!QDB)return new Set();const R=rmPlan(c,ui.ifil||'ok');const T=new Set(Object.values(R.final));R.bands.forEach(b=>b.picks.forEach(p=>T.add(p.it.id)));R.SO.forEach(so=>{so.use.forEach(p=>T.add(p.it.id));so.skip.forEach(p=>p.alt&&T.add(p.alt.id))});
+  const have=id=>Object.values(c.eq||{}).includes(id)||!!ownedOf(c,id);return new Set([...T].filter(id=>!have(id)))}
+/* 목표 템 → 연계 다음 단계 퀘스트 [{q, it, step, n}] */
+function rmQuestLine(c){if(!QDB)return [];const T=rmTargets(c);const Q=rmQIT();const L=c.lv;const out=[];const seen=new Set();const CM=new Map();
+  Q.forEach((ids,qid)=>{const it=ids.map(i=>IT.get(i)).find(i=>i&&T.has(i.id));if(!it)return;const q=QDB.get(qid);if(!q||!qdbOk(c,q)||mqDone(c,q))return;
+    const ch=q._ch&&q._ch.length?q._ch.map(x=>x[6]).filter(Boolean):[qid];const k=ch.findIndex(id=>{const x=QDB.get(id);return x&&!mqDone(c,x)});if(k<0)return;const cq=QDB.get(ch[k]);if(!cq||seen.has(cq.id))return;
+    if(q.rq&&!((repCur(c,q.rq[0])||{}).val>=q.rq[1]))return;/* 평판이 모자란 보상 퀘스트는 평판 카드에서 */
+    seen.add(cq.id);out.push({q:cq,it,step:k+1,n:ch.length,last:q,ok:(cq.m||0)<=L&&(cq.lv||cq.m||0)<=L+4&&rpChainOk(c,cq.id,L,CM)})});
+  return out.sort((a,b)=>(b.ok-a.ok)||((a.q.lv||a.q.m||0)-(b.q.lv||b.q.m||0)))}
+function gqBlend(c,skip){if(!PVE||!c.gearOn||!QDB)return [];const S=new Set(skip||[]);const out=[];
+  for(const x of rmQuestLine(c)){const q=x.q;if(!x.ok||S.has(q.id)||(c.ql||{})[q.id]>=3||skOut(c,q)||RAIDZ.test(q.z||'')||dgZone(q.z)||dgOfQ(q.id)||dgOfQ(String(q.id)))continue;const r=recQ(q.id);if(!r||!r.g||!r.g[1])continue;S.add(q.id);out.push(Object.assign({},r,{bl:1,gqi:x.it.id}))}
+  return out}
+/* 이 퀘스트(또는 그 연계 끝)가 로드맵 템을 주면 그 템 이름 */
+function gqTag(c,q){if(!PVE||!q||!QDB)return '';const T=ui._gqT;if(!T)return '';const X=QDB.get(q.id);const ch=X&&X._ch?X._ch.map(x=>x[6]):[q.id];const Q=rmQIT();
+  for(const id of ch){const it=(Q.get(id)||[]).map(i=>IT.get(i)).find(i=>i&&T.has(i.id));if(it)return ' · 🎯 '+esc(it.nm)}return ''}
+/* 🎯 장비 퀘스트 카드 (퀘스트 탭 · 로드맵): 로드맵 템을 주는 퀘스트 연계 · 지금 어디까지 · 동선에 넣기 */
+function gqCard(c,full){if(!PVE||!QDB)return '';const X=rmQuestLine(c);if(!X.length)return '';const on=!!c.gearOn;const nOk=X.filter(x=>x.ok).length;const M=full?8:4;
+  const rows=X.slice(0,M).map(x=>{const q=x.q;const lv=q.lv||q.m||0;return '<button class="grmr" data-a="qopen" data-k="'+q.id+'">'+itIcon(x.it)+'<span class="m"><b>'+itName(x.it)+'</b><span>'+esc((SLOT_KO[slOf2(x.it)]||'').replace(/ \d$/,''))+' · 「'+esc(q.n)+'」'+(x.n>1?' '+x.step+'/'+x.n+'단계':'')+' · '+esc(q.z||'')+'</span></span><em>'+(x.ok?'':lv)+'</em></button>'}).join('');
+  return '<div class="card grmq"><div class="grmsh"><b>🎯 로드맵 템 퀘스트</b>'+(nOk||on?'<button class="btn sm'+(on?' ghost':'')+'" data-a="gqon">'+(on?'동선에서 빼기':'동선에 넣기 ('+nOk+')')+'</button>':'')+'</div><p class="note">'+(on?'지금 할 수 있는 '+nOk+'개를 이 구간 동선에 넣었어요':'퀘스트로 얻는 로드맵 템 '+X.length+'개 · 숫자 = 받을 수 있는 레벨')+'</p>'+rows+(X.length>M?'<p class="note grmx">'+(X.length-M)+'개 더 · 장비 탭 로드맵에서</p>':'')+'</div>'}
 function rmView(c){if(!QDB){qdbLoad();return '<div class="card"><p class="note">퀘스트 자료를 불러오는 중이에요…</p></div>'}
   const mode=ui.ifil||'ok';const R=rmPlan(c,mode);const have=id=>Object.values(c.eq||{}).includes(id)||!!ownedOf(c,id);const sp=specOf(c);
   const row=(slot,it)=>{const r=rmSrc(it);const h=have(it.id);const lv=R.eff.get(it.id)||obOf(it,mode)||it.lv;
     return '<button class="grmr'+(h?' own':'')+'" data-a="info" data-k="'+it.id+'">'+itIcon(it)+'<span class="m"><b>'+itName(it)+'</b><span>'+esc((SLOT_KO[slot]||'').replace(/ \d$/,''))+' · '+esc(r.t)+'</span></span><em>'+(h?'✓':lv>c.lv?lv:'')+'</em></button>'};
   let h='<div class="card grmh"><h3>🗺 60까지 장비 로드맵</h3><p class="note">'+esc((sp?sp.name+' ':'')+(CINFO[c.cls]||[])[0])+' · 구간마다 모을 것 · ✓ 있음 · 숫자 = 얻는 레벨</p></div>';
   if(!R.bands.length)h+='<div class="card"><p class="note">지금 장비보다 좋은 게 없어요.</p></div>';
+  h+=gqCard(c,1);
   h+='<div class="grmw">'+R.bands.map((b,i)=>{const pl={};b.picks.forEach(p=>{const x=rmSrc(p.it).p;if(x)pl[x]=(pl[x]||0)+1});const P=Object.entries(pl).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
       const got=b.picks.filter(p=>have(p.it.id)).length;const lv=b.a===b.e?b.e+'레벨':b.a+'–'+b.e+'레벨';
       const hd='<b>'+(i+1)+'단계 · '+lv+'</b><small>'+esc(P.join(' · '))+(got?' · '+got+'/'+b.picks.length+' 있음':' · '+b.picks.length+'칸')+'</small>';
@@ -2322,8 +2347,11 @@ function rmView(c){if(!QDB){qdbLoad();return '<div class="card"><p class="note">
       if(f.qs.length)lines.push('<div class="grml"><span>많이 주는 퀘스트</span>'+f.qs.map(q=>'<button class="lnk" data-a="qopen" data-k="'+q.id+'">'+esc(q.n)+'</button> +'+nf(rwOf(q,f.fid))).join(' · ')+'</div>');
       if(f.rp){const v=rwOf(f.rp,f.fid);lines.push('<div class="grml"><span>반복</span><button class="lnk" data-a="qopen" data-k="'+f.rp.id+'">'+esc(f.rp.n)+'</button> 한 번 +'+nf(v)+(f.need>0&&v>0?' · '+esc(repNm(f.target))+'까지 약 '+Math.ceil(f.need/v)+'번':'')+'</div>')}
       if(!lines.length&&f.F&&f.F.how)lines.push('<div class="grml"><span>하는 법</span>'+esc(f.F.how)+'</div>');
+      /* 받는 퀘스트에 평판 말고 더 내야 하는 것(여명회 휘장·십자군 휘장 110개씩 등) */
+      {const nd=new Set();f.items.forEach(x=>(x.it.src||[]).forEach(i=>{const s0=SRC[i];const m=s0&&s0.k===1&&s0.rp&&s0.rp[1]===x.st&&/quest[=\/](\d+)/.exec(s0.href||'');const q=m&&QDB&&QDB.get(+m[1]);if(!q||!q.t)return;const n=/(\d+)개/.exec(q.o||'');const ts=q.t.filter(t=>t[0]==='수집').map(t=>t[1]);if(ts.length)nd.add(ts.join('·')+(n?' '+n[1]+'개'+(ts.length>1?'씩':''):''))}));if(nd.size)lines.unshift('<div class="grml"><span>내야 하는 것</span>'+esc([...nd].join(' / '))+'</div>')}
+      const canOn=f.fid&&f.F&&!f.F.pvp&&!f.F.craft;const onF=!!(c.repOn||{})[f.fid];
       return '<div class="grmsc"><div class="grmsh"><b>'+esc(f.fac)+'</b><em>'+esc(repNm(f.target))+' 필요</em></div><p class="note">'+esc(nowT)+(f.need>0&&f.cur?' · '+nf(f.need)+' 남음':'')+'</p>'
-        +f.items.map(x=>row(Object.keys(R.final).find(k=>R.final[k]===x.it.id)||slOf2(x.it),x.it)).join('')+lines.join('')+'</div>'}).join('')+'</div>'}
+        +f.items.map(x=>row(Object.keys(R.final).find(k=>R.final[k]===x.it.id)||slOf2(x.it),x.it)).join('')+lines.join('')+(canOn?'<button class="btn sm'+(onF?' ghost':'')+' grmon" data-a="rpon" data-k="'+f.fid+'">'+(onF?'평판 퀘스트 동선에서 빼기':'평판 퀘스트 동선에 넣기')+'</button>':'')+'</div>'}).join('')+'</div>'}
   /* 부위별 최종 목표 (60) */
   {const F=SLOTS.filter(([sl])=>R.final[sl]&&IT.get(R.final[sl]));const n=F.filter(([sl])=>have(R.final[sl])).length;
     if(F.length)h+='<details class="card grmfin fold"'+(ui.grmfin?' open':'')+' data-tg="grmfin"><summary><b>✅ 60레벨 최종 목표</b> <small class="mute">'+n+'/'+F.length+' 모음</small></summary>'+F.map(([sl])=>row(sl,IT.get(R.final[sl]))).join('')+'</details>'}
@@ -3905,7 +3933,7 @@ function recView(c){const L=c.lv;if(!QDB){qdbLoad();return ldNote('qdb','퀘스�
   /* 던전 준비 퀘스트: 루트에 있는 지역이면 그 지역 단계에 섞고, 없는 지역이면 여정 줄에 「던전 준비」 칸으로 */
   const PR=dgPrepQ(c);/* 다른 마을 던전 준비는 이제 지금 구간 동선에 섞여서(BL) 여정 줄 「던전 준비」 칸은 안 만듦 */const prepN=[];
   const BL=dgBlend(c);let blendN=curN;/* 던전 준비·던전·반납을 섞을 구간 — 지금 구간 퀘스트를 다 하면 다음 구간으로 옮겨 감 */
-  /* 🏅 「동선에 넣기」 한 세력 퀘스트도 같은 구간에 섞음(던전 퀘스트와 겹치면 던전 쪽) */const RB=rpBlend(c,BL.items.map(q=>q.id));const BLI=RB.length?BL.items.concat(RB):BL.items;
+  /* 🏅 「동선에 넣기」 한 세력 퀘스트도 같은 구간에 섞음(던전 퀘스트와 겹치면 던전 쪽) */const RB=rpBlend(c,BL.items.map(q=>q.id));/* 🎯 로드맵 템 퀘스트(미리보기) */const GB=gqBlend(c,BL.items.map(q=>q.id).concat(RB.map(q=>q.id)));ui._gqT=PVE&&QDB?rmTargets(c):null;const BLI=RB.length||GB.length?BL.items.concat(RB,GB):BL.items;
   const prepOf=n=>n.prep?n.items:n===blendN?BLI:(([...PR.values()].find(p=>zEq(p.z,n.z))||{}).items||[]);
   const selN0=ui.pz!=null?(pk.nodes.find(n=>nKey(n)===ui.pz)||prepN.find(n=>nKey(n)===ui.pz)||(ui.pz==='prep|p'?prepN[0]:null)||pk.nodes.find(n=>n.z===ui.pz)||null):null;
   /* 미리보기: 「던전 준비」는 들를 마을 전부를 한 동선으로(ALLP) — 예전엔 마을 칩을 하나씩 눌러야 했고, 다른 마을 앞 퀘스트를 반납해야 열리는 퀘스트는 빠졌음 */
@@ -4025,14 +4053,14 @@ function recView(c){const L=c.lv;if(!QDB){qdbLoad();return ldNote('qdb','퀘스�
   if(s0.type==='do'&&!s0.xy&&QDB){const o=s0.items.map(it=>(QDB.get(it.q.id)||rqAsQ(it.q.id)||{}).o).find(t=>typeof t==='string'&&t.trim());if(o)h+='<div class="isl">지도 위치 자료가 없어요 · 퀘스트 목표: 「'+esc(o.length>90?o.slice(0,88)+'…':o)+'」</div>'}
   const skS=new Set();const rsSkipB1=q=>skS.has(q.id)?'':(skS.add(q.id),rsSkipB(q));
   h+=s0.items.map(it=>{const q=it.q;const O=it.type==='do'?qObjs(c,q):[];if(O.length)return O.map((o,i)=>{const k=q.id+'|'+i;return '<div class="ob4'+(o[2]&&o[1]>=o[2]?' dn':'')+'"><span class="m">'+esc(o[0])+'<small>'+esc(q.nm)+(o[3]?' · 게임 진행도':'')+(i===0?rsSkipB1(q):'')+'</small>'+(i===0?qnTag(c,q.id):'')+'</span><span class="cn"><button data-a="qcn" data-k="'+k+'" data-d="-1">−</button><b>'+o[1]+(o[2]?'/'+o[2]:'')+'</b><button data-a="qcn" data-k="'+k+'" data-d="1">＋</button></span></div>'}).join('');
-    return '<div class="ob4"><span class="m">'+esc(q.nm)+'<small>'+(it.type==='get'?esc(q.g[0]||'')+(q.lv>0?' · Lv '+q.lv:'')+(q.dg?' · 🏰 '+esc(q.dg)+(q.go||q.dgq?' 퀘스트':' 앞 퀘스트'):'')+(q.rpf?' · 🏅 '+esc(facNm(q.rpf,c))+(q.rpb?' 반복 반납'+(q.rpb>1?' ×'+q.rpb:''):' 평판 퀘스트'):'')+preHint(c,q.id):it.type==='turn'?'반납 · '+esc(q.r[0]||'')+(q.dgq?' · 🏰 '+esc(q.dg):'')+rpTag(c,q):esc(q.o?q.o.nm:'평판 올리기'))+rsSkipB1(q)+'</small>'+qnTag(c,q.id)+'</span>'+(it.type==='turn'&&(RWD.get(q.id)||{}).xp?'<span class="xp">+'+((RWD.get(q.id)||{}).xp).toLocaleString()+'</span>':'')+'</div>'}).join('');
+    return '<div class="ob4"><span class="m">'+esc(q.nm)+'<small>'+(it.type==='get'?esc(q.g[0]||'')+(q.lv>0?' · Lv '+q.lv:'')+(q.dg?' · 🏰 '+esc(q.dg)+(q.go||q.dgq?' 퀘스트':' 앞 퀘스트'):'')+(q.rpf?' · 🏅 '+esc(facNm(q.rpf,c))+(q.rpb?' 반복 반납'+(q.rpb>1?' ×'+q.rpb:''):' 평판 퀘스트'):'')+gqTag(c,q)+preHint(c,q.id):it.type==='turn'?'반납 · '+esc(q.r[0]||'')+(q.dgq?' · 🏰 '+esc(q.dg):'')+rpTag(c,q)+gqTag(c,q):esc(q.o?q.o.nm:'평판 올리기'))+rsSkipB1(q)+'</small>'+qnTag(c,q.id)+'</span>'+(it.type==='turn'&&(RWD.get(q.id)||{}).xp?'<span class="xp">+'+((RWD.get(q.id)||{}).xp).toLocaleString()+'</span>':'')+'</div>'}).join('');
   const sx=xpOf(s0);if(sx)h+='<div class="xpl">이 단계 경험치 <b>+'+sx.toLocaleString()+'</b></div>';
   h+='<div class="ft">'+rsBackBtn(c,'q bk')+'<button class="q" data-a="mmgo" data-k="'+s0.items[0].q.id+'">지도</button><button class="p" data-a="rsdone">다 했어요 · 다음 단계</button></div></div>';
   const more=ui.rsall?ST.slice(1):ST.slice(1,5);
   if(PVE)h+='<!--Q:tools-->';const TC=recTimeCard(c,ST);h+=TC.h;h+='<button class="btn sm ghost full navgo" data-a="side" data-k="1">📱 옆 화면 모드 <small>게임하면서 폰 세워 두기 · 화면 안 꺼짐</small></button>';if(isPC()||FSA)h+='<button class="btn sm ghost full navgo" data-a="wfr">🧭 게임 화면에 이 단계 길 안내 띄우기 <small>애드온 /wfh 추천</small></button>';if(PVE)h+='<!--/Q:tools-->';const h0=h.length;
-  h+=(PVE?'<!--Q:next-->':'')+'<div class="nxl3"><div class="hd"><b>다음 단계</b><small>'+(ST.length-1)+'개</small></div>'+more.map((s,i)=>((PVE||s.trv)&&(s.zone!==(i?more[i-1]:s0).zone||(s.trv&&trvMain(s.trv)!=='walk'))?'<div class="nxz"><b>'+esc(s.zone)+'</b>'+(s.trv?'<small class="trv">'+trvIco(trvMain(s.trv))+esc(trvTxt(s.trv,c))+'</small>':(t=>t?'<small>'+esc(t)+'</small>':'')(hopTip((i?more[i-1]:s0).zone,s.zone)))+'</div>':'')+'<div class="nxr3" data-st="'+(i+2)+'"><span class="n t-'+s.type+'">'+(i+2)+'</span><span class="m"><b>'+stLbl(s)+' · '+esc(s.place)+'</b><small>'+esc(s.items.map(it=>it.q.nm).filter((v,j,a)=>a.indexOf(v)===j).slice(0,3).join(' · '))+(s.items.length>3?' 외 '+(s.items.length-3):'')+'</small>'+(PVE&&s.type==='do'?stProg(c,s):'')+'</span>'+(xpOf(s)?'<span class="xv">+'+xpOf(s).toLocaleString()+'</span>':'')+'</div>').join('')
+  h+=(PVE?'<!--Q:next-->':'')+'<div class="nxl3"><div class="hd"><b>다음 단계</b><small>'+(ST.length-1)+'개</small></div>'+more.map((s,i)=>((PVE||s.trv)&&(s.zone!==(i?more[i-1]:s0).zone||(s.trv&&trvMain(s.trv)!=='walk'))?'<div class="nxz"><b>'+esc(s.zone)+'</b>'+(s.trv?'<small class="trv">'+trvIco(trvMain(s.trv))+esc(trvTxt(s.trv,c))+'</small>':(t=>t?'<small>'+esc(t)+'</small>':'')(hopTip((i?more[i-1]:s0).zone,s.zone)))+'</div>':'')+'<div class="nxr3" data-st="'+(i+2)+'"><span class="n t-'+s.type+'">'+(i+2)+'</span><span class="m"><b>'+stLbl(s)+' · '+esc(s.place)+'</b><small>'+esc(s.items.map(it=>it.q.nm).filter((v,j,a)=>a.indexOf(v)===j).slice(0,3).join(' · '))+(s.items.length>3?' 외 '+(s.items.length-3):'')+(PVE?(s.items.map(it=>gqTag(c,it.q)).find(Boolean)||''):'')+'</small>'+(PVE&&s.type==='do'?stProg(c,s):'')+'</span>'+(xpOf(s)?'<span class="xv">+'+xpOf(s).toLocaleString()+'</span>':'')+'</div>').join('')
    +(ST.length>5?'<button class="btn ghost sm full" data-a="rsall">'+(ui.rsall?'접기':'모든 단계 보기 ('+(ST.length-1)+')')+'</button>':'')+'</div>'+(PVE?'<!--/Q:next-->':'');
-  /* 순서: 1단계 → 시간 계획·도구 → 다음 단계 → 던전 → 평판 → 막힌·모르는·건너뛴 퀘스트 */h+=after+rprCard(c,RP)+afterB;
+  /* 순서: 1단계 → 시간 계획·도구 → 다음 단계 → 던전 → 평판 → 막힌·모르는·건너뛴 퀘스트 */h+=after+gqCard(c)+rprCard(c,RP)+afterB;
   {const mk=(k,t)=>{const a='<div class="nxr3" data-st="'+(k+2)+'"';const p=h.indexOf(a,h0);if(p>0)h=h.slice(0,p)+t+h.slice(p)};
    if(TC.cut>=0)mk(TC.cut,'<div class="tcut">⏱ '+TC.mm(c.tbud)+'이면 여기까지</div>');
    if(TC.lvI>=0&&TC.lvI<ST.length-1)mk(TC.lvI,'<div class="tcut lv">⬆ 여기서 '+(c.lv+1)+'레벨 · 약 '+TC.mm(TC.cum[TC.lvI])+'</div>')}
@@ -6096,6 +6124,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='pfall'){ui.pfall=1;rerender(true);return}
   if(a==='pfcopy'){(navigator.clipboard?navigator.clipboard.writeText(k):Promise.reject()).then(()=>toast('장보기 목록을 복사했어요'),()=>toast('복사를 못 했어요'));return}
   if(a==='pfsk'){const P=PROFS.find(p=>p.id===ui.pf)||PROFS.find(p=>(c.profs||[]).includes(p.ko))||PROFS[0];const v=Math.max(0,Math.min(300,(pfSk(c,P).v||0)+(+k||0)));c.pfSk=c.pfSk||{};c.pfSk[P.ko]=v;save();rerender(true);return}
+  if(a==='gqon'){if(c.gearOn)delete c.gearOn;else c.gearOn=1;save();toast(c.gearOn?'🎯 로드맵 템 퀘스트를 지금 구간 동선에 넣었어요':'🎯 로드맵 템 퀘스트를 동선에서 뺐어요');rerender(true);return}
   if(a==='rpon'){const O=c.repOn=c.repOn||{};const was=!!O[k];if(was)delete O[k];else O[k]=1;if(!Object.keys(O).length)delete c.repOn;save();toast(was?'🏅 '+facNm(+k,c)+' 퀘스트를 동선에서 뺐어요':'🏅 '+facNm(+k,c)+' 퀘스트를 지금 구간 동선에 넣었어요 · 이동 시간으로 순서를 다시 짰어요');rerender(true);return}
   if(a==='bdg'){const O=c.prepOff=c.prepOff||{};const was=!!O[k];if(was)delete O[k];else O[k]=1;if(!Object.keys(O).length)delete c.prepOff;save();toast(was?'🏰 '+k+' 던전을 동선에 다시 넣었어요':'🏰 '+k+' 던전을 동선에서 뺐어요 · 다시 누르면 넣어요');rerender(true);return}
   if(a==='prepdg'){const O=c.prepOff=c.prepOff||{};if(O[k])delete O[k];else{if(!(ui._pdgs||[]).some(d=>d!==k&&!O[d])){toast('던전 하나는 남겨 두세요');return}O[k]=1}save();rerender(true);return}

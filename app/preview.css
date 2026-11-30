@@ -912,3 +912,6 @@ details.grmb[open]>summary.grmbh{border-bottom:1px solid var(--line);margin-bott
 .grml{font-size:12.5px;line-height:1.5;padding:4px 0;color:#d8ccb0}.grml>span{color:var(--mute);margin-right:6px}
 .grml .lnk{background:none;border:0;padding:0;color:var(--gold);font:inherit;text-decoration:underline;cursor:pointer}
 .grmrep h3{margin:0 0 6px}
+.grmq .grmsh{align-items:center;gap:8px}.grmq .grmsh .btn{flex:none}
+.grmq>.note{margin:2px 0 4px}
+.grmon{margin-top:6px}
