@@ -1170,14 +1170,14 @@ Deathguard Morris|죽음경비병 모리스
 Deathguard Cyrus|죽음경비병 키루스
 Anduin Wrynn|안두인 린
 Highlord Bolvar Fordragon|대영주 볼바르 폴드라곤
-Lady Katrana Prestor|여군주 오닉시아
+Lady Katrana Prestor|여군주 카트라나 프레스톨
 Grand Admiral Jes-Tereth|총사령관 제스테레스
 Mithras Ironhill|미트라 아이언힐
 Caledra Dawnbreeze|칼레드라 다운브리즈
 Maggot Eye|구더기눈
 Lord Gregor Lescovar|그레골 라스코발 경
 Marzon the Silent Blade|소리없는검객 마르존
-Stormwind Royal Guard|오닉시아의 정예경비병
+Stormwind Royal Guard|스톰윈드 왕실근위병
 Gilnid|길니드
 Greater Feral Spirit|상급 야수 정령
 Worg|검은늑대
@@ -1273,7 +1273,7 @@ Pyrewood Watcher|장작나무 마을 파수병
 Moonrage Watcher|달의분노일족 정찰꾼
 Moonrage Sentry|달의분노일족 보초
 Pyrewood Sentry|장작나무 마을 보초
-Pyrewood Elder|달의분노일족 장로
+Pyrewood Elder|장작나무 마을 장로
 Moonrage Elder|달의분노일족 장로
 Kelstrum Stonebreaker|켈스트럼 스톤브레이커
 Naga Explorer|나가 탐험가
@@ -2052,7 +2052,7 @@ Glyx Brewright|글릭스 브루라이트
 Qixdi Goodstitch|킥스디 굿스티치
 Broken Tooth|부러진 송곳니
 Urda|우르다
-Enslaved Druid of the Talon|사로잡힌 갈퀴발톱의 드루이드
+Enslaved Druid of the Talon|풀려난 갈퀴발톱의 드루이드
 Freed Druid of the Talon|풀려난 갈퀴발톱의 드루이드
 Snang|스낭
 Angrun|앵그런
@@ -4807,7 +4807,7 @@ Innkeeper Skindle|여관주인 스킨들
 Talvash del Kissel|탈바쉬 델 키젤
 Defias Dockmaster|데피아즈단 부두주임
 Defias Bodyguard|데피아즈단 경호원
-Tracking Hound|추적용 사냥개
+Tracking Hound|무엇인가
 Jarkal Mossmeld|자칼 모스멜드
 Onin MacHammar|오닌 맥해머
 Yalda|얄다
@@ -5098,7 +5098,7 @@ Magma Totem II|용암 토템 II
 Magma Totem IV|용암 토템 IV
 Nature Resistance Totem|자연 저항 토템
 Nature Resistance Totem II|자연 저항 토템 II
-Windfury Totem II|질풍의 토템 II
+Windfury Totem II|무엇인가
 Nargatt|나르가트
 Grace of Air Totem|은총의 토템
 Grace of Air Totem II|은총의 토템 II
@@ -9014,6 +9014,7 @@ Archivist Betha|기록관 베타
 Blazik Fireclaw|블라지크 파이어클로
 Archmage Timear|대마법사 티미어
 Archmage Alvareaux|대마법사 알바로
+Minzi the Minx|말괄량이 민지
 "Dapper" Danik Blackshaft|"공병" 다니크 블랙섀프트
 Nixi Fireclaw|닉시 파이어클로
 Christi Stockton|크리스티 스톡톤
@@ -9024,12 +9025,15 @@ Galkara the Assassin|암살자 갈카라
 Dalaran Citizen|달라란 시민
 Alfred Copperworth|알프레드 코퍼워스
 Archmage Tenaj|대마법사 테나즈
+Illusionist Karina|환영술사 카리나
 Alchemist Burroughs|연금술사 버로스
 Archmage John Nicholas|대마법사 존 니콜라스
 Kat Sunflower|카트 선플라워
 Conjurer Weinhaus|창조술사 바인하우스
+Bakor the Gangly|호리호리한 바코르
 Geffon the Unruly|말썽꾼 지폰
 Orphan Matron Aria|보육원 원장님 아리아
+Shandy Glossgleam|섄디 글로스글림
 Tiala Whitemane|티알라 화이트메인
 Fayran Elthas|페이란 엘서스
 Aili Greenwillow|아일리 그린윌로우
@@ -9045,6 +9049,8 @@ Kackle|캐클
 Jixo Madrocket|지소 매드로켓
 Owen Thadd|오웬 사드
 Garion Wendell|가리온 웬델
+Bulky Protective Ironweave|육중한 보호성 강철직조물
+Auxiliary Anti-Tamper Mechanism|보조 조작 방지 기계장치
 Carrodin|카로딘
 Harvest Golem V000-A|허수아비골렘 V000-A
 Tortured Soul|괴로워하는 영혼
@@ -9094,6 +9100,7 @@ Child of Apa'ro|아파로의 자식
 Whisperwing|속삭임날개
 Sagefeather|현자깃털
 Blightbark|역병껍질
+Simmering Elemental|일렁이는 정령
 Odd Totem|특이한 토템
 Pix Xizzix|픽스 시직스
 Sebastian Jurgens|세바스찬 유르겐스
@@ -9829,6 +9836,7 @@ Sentry Olgan|보초병 올간
 Sentry Shaw|보초병 쇼
 Sentry Rigley|보초병 리글리
 Sentry Brennan|보초병 브레넌
+Sentry Jacobs|보초병 제이콥스
 Sentry Price|보초병 프라이스
 Lieutenant Maclan|부관 맥클란
 Lieutenant Shelby|부관 셸비
@@ -10070,6 +10078,7 @@ Pexmit|펙스미트
 Turroc|투로크
 Paige|페이지
 Cody|코디
+Luna|루나
 Dark Neophyte|암흑 수련사
 Stormwind Harbor Guard|스톰윈드 항구 경비병
 Hadric Harlson|헨드릭 할슨
@@ -10183,7 +10192,6 @@ Elizabeth|엘리자베스
 Sentry Dallon|보초병 달론
 Sentry Munch|보초병 먼치
 Cady Lloydriel|케이디 로이드리엘
-Luna|루나
 Aedamas|에이다마스
 Thaddeus Brillyard|태디어스 브릴야드
 Risen Warhorse|되살아난 전투마
@@ -10211,6 +10219,7 @@ Alfina Nightgaze|알피나 나이트게이즈
 Spellweaver Thaldris|주문술사 탈드리스
 Kenneth "Kirby" Millstead|"커비" 케네스 밀스테드
 Justine Kai|저스틴 카이
+Donald Armstrong|도널드 암스트롱
 Emily|에밀리
 Fyrenz Vishonar|피렌즈 비쇼나르
 Mon'ye|몬예
@@ -10233,6 +10242,7 @@ Interrogator Ravenwing|심문관 레이븐윙
 Rog'mar Shaman Initiate|로그마 주술사 수습생
 Bassbeak|배스비크
 Gragtharr|그라그타르
+Nalrekk Fizzlewrench|날레크 피즐렌치
 Rorschak|로르샤크
 Blightsculler|역병노잡이
 Guard Jameson|경비병 제임슨
@@ -10244,13 +10254,14 @@ Dragonmaw Infiltrator|용아귀부족 침투요원
 Dragonmaw Soulbinder|용아귀부족 영혼술사
 Dragonmaw Reclaimer|용아귀부족 재생자
 Subdued Dragonspawn|제압된 용혈족
+Red Drake|붉은 비룡
 Neru|네루
 Modr|모드르
 Golm|골름
 Falfaan Halfwind|팔판 하프윈드
 Elaria Anvilwind|엘라리아 앤빌윈드
 Taliaa Brightsky|탈리아 브라이트스카이
-Captive Fire Elemental|사로잡힌 불의 정령
+Captive Fire Elemental|변절한 불의 정령
 Ergaan Eastwind|에르간 이스트윈드
 Wendigo Shaman|웬디고 주술사
 Elder Wendigo|장로 웬디고
@@ -10277,6 +10288,7 @@ Witchmother Arysa|마녀대모 아리사
 Avatar of Saeyleenan|세일리난의 화신
 Befouled Webwood|더럽혀진 나무그물 거미
 Deathguard Lizabetha|죽음경비병 리자베사
+Kurothel|쿠로델
 Xethorr the Wicked|사악한 제소르
 Venture Co. Clearclutter|투자개발회사 개벌꾼
 Perith Stormhoof|페리스 스톰후프
@@ -10339,10 +10351,13 @@ Maximus Warwick|막시무스 워윅
 Culli Springwind|쿨리 스프링윈드
 Pallwick Boneset|폴윅 본셋
 Barrelmaker Ishtar|통 제작자 이슈타르
+Bub|버브
+Nyx|닉스
+Poe|포
 Gabbel Shattergale|개블 섀터게일
 Rosie|로지
 Battlesmith Vaelgrim|전투대장장이 밸그림
-Stormwind City Defender|스톰윈드 파수병
+Elyquen Starwatch|엘리퀜 스타워치
 Belarysa Moonveil|벨라리사 문베일
 Eviatar Achitov|에비아타르 아치토브
 Eshka P'ari|에쉬카
@@ -10363,6 +10378,7 @@ Bob McNaught|밥 맥노트
 Cordy|코디
 Xaya|자야
 Elderwild Alliance Defender|세월숲 얼라이언스 파수병
+Enraged Orgrimmar Grunt|격노한 오그리마 그런트
 Vengeful Guard|복수심에 불타는 경비병
 Ysa'bel Brightwind|이사벨 브라이트윈드
 La'tanja Brightgale|라탄자 브라이트게일
@@ -10388,6 +10404,7 @@ Blackthorne Outrunner|검은가시 길잡이
 Blackthorne Priest|검은가시 사제
 Teller Rames|출납원 람스
 Teller Hanners|출납원 한너스
+Teller Althiellis|출납원 알시엘리스
 Teller Gee|출납원 지
 Paymaster Chang|경리 창
 High Order Dockmaster|고등 마법원 부두주임
