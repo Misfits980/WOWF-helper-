@@ -3839,10 +3839,15 @@ details.grmb[open]>summary.grmbh{border-bottom:1px solid var(--line);margin-bott
 .grmbon>summary{cursor:pointer;font-size:calc(12.5px*var(--fs,1));color:var(--mute);padding:4px 0}
 .grmbon p{margin:3px 0;font-size:calc(12.5px*var(--fs,1));color:var(--mute)}.grmbon p.on{color:var(--good,#8fd16a)}
 .grmfin>summary{cursor:pointer}
+.grmsub{margin:8px 0 2px;font-size:calc(12.5px*var(--fs,1));color:var(--gold);font-weight:700}
+.grmx{margin:4px 0 2px}
+.grml{font-size:calc(12.5px*var(--fs,1));line-height:1.5;padding:4px 0;color:#d8ccb0}.grml>span{color:var(--mute);margin-right:6px}
+.grml .lnk{background:none;border:0;padding:0;color:var(--gold);font:inherit;text-decoration:underline;cursor:pointer}
+.grmrep h3{margin:0 0 6px}
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=1df04283" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* vdc2200 @12/01 00:52 */
+<script>/* vfc1758 @12/01 01:25 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVE = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX) */
 const PVE=typeof WFH_PV!=='undefined'&&!!WFH_PV;
@@ -3851,7 +3856,7 @@ const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
 const SBX=PVE||QA;
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
-const BUILD='12/01 00:52';
+const BUILD='12/01 01:25';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -6067,35 +6072,72 @@ let _RMQ=null;
 /* 장비를 내고 받는 퀘스트 보상 → {need 낼 장비 이름, lv 받는 레벨, who 주는 사람 · 곳, q 퀘스트} */
 function rmUpQ(){if(_RMQ)return _RMQ;const M=new Map();if(!QDB)return M;const gear=new Set(ITEMS.filter(i=>i.sl).map(i=>i.nm));
   for(const it of ITEMS){if(!it.sl||!it.src||!it.src.length)continue;const S=it.src.map(i=>SRC[i]).filter(Boolean);if(!S.length||S.some(s=>s.k!==1))continue;
-    for(const s of S){const m=/quest=(\d+)/.exec(s.href||'');const q=m&&QDB.get(+m[1]);if(!q||!q.t)continue;const need=q.t.filter(t=>t[0]==='수집'&&gear.has(t[1])).map(t=>t[1]);
-      if(need.length){const R0=q.r||q.g;/* 「내기 →」는 받는 사람(반납) */M.set(it.id,{need,lv:Math.max(q.m||0,q.lv?q.lv-2:0),who:R0?R0[0]+(R0[1]?' · '+R0[1]:''):'',q:q.id});break}}}
+    for(const s of S){const m=/quest[=\/](\d+)/.exec(s.href||'');const q=m&&QDB.get(+m[1]);if(!q||!q.t)continue;const need=q.t.filter(t=>t[0]==='수집'&&gear.has(t[1])).map(t=>t[1]);
+      if(need.length){const R0=q.r||q.g;/* 「내기 →」는 받는 사람(반납) · cls = 퀘스트를 받을 수 있는 직업(비트) */M.set(it.id,{need,lv:Math.max(q.m||0,q.lv?q.lv-2:0),who:R0?R0[0]+(R0[1]?' · '+R0[1]:''):'',q:q.id,cls:q.cls||0});break}}}
   /* 포에버 새 부위(「Deliana의 퀘스트」·「모크바르의 퀘스트」처럼 퀘스트 번호 없음): 위에서 찾은 바꾸는 퀘스트를 주는 사람이면 같은 줄기 · 58레벨부터
      (호드 쪽 이름은 모크바르 — 얼라이언스는 델리아나) */
   {const G=new Set([...M.values()].map(u=>(u.who||'').split(' · ')[0]).filter(Boolean));const dl=[...M.values()].find(u=>/^델리아나/.test(u.who||''));if(dl)['Deliana','모크바르','Mokvar'].forEach(n=>G.add(n));
     for(const it of ITEMS){if(!it.sl||M.has(it.id)||!it.src||!it.src.length)continue;const S=it.src.map(i=>SRC[i]);if(S.some(x=>!x||x.k!==1))continue;
-      if(S.every(x=>{const m=/^(.+)의 퀘스트$/.exec(x.label||x.qn||'');return m&&G.has(m[1])}))M.set(it.id,{need:[],lv:58,who:dl?dl.who:'',q:0})}}
+      if(S.every(x=>{const m=/^(.+)의 퀘스트$/.exec(x.label||x.qn||'');return m&&G.has(m[1])})){/* 직업은 이름 앞말(고결의 · 용맹의 …)이 같은 퀘스트 보상에서 */const w0=it.nm.split(' ')[0];const sib=[...M.entries()].find(([id,u])=>u.cls&&IT.get(id)&&IT.get(id).nm.split(' ')[0]===w0);M.set(it.id,{need:[],lv:58,who:dl?dl.who:'',q:0,cls:sib?sib[1].cls:0})}}}
   /* 같은 세트의 나머지 부위(퀘스트 자료 없는 포에버 새 부위): 같은 사람 퀘스트 · 60레벨 */
-  for(const o of setsIdx().S){const k=o.ps.find(it=>it&&M.has(it.id));if(!k)continue;const u=M.get(k.id);for(const it of o.ps)if(it&&!M.has(it.id)&&(it.src||[]).every(i=>SRC[i]&&SRC[i].k===1))M.set(it.id,{need:[],lv:60,who:u.who,q:0})}
+  for(const o of setsIdx().S){const k=o.ps.find(it=>it&&M.has(it.id));if(!k)continue;const u=M.get(k.id);for(const it of o.ps)if(it&&!M.has(it.id)&&(it.src||[]).every(i=>SRC[i]&&SRC[i].k===1))M.set(it.id,{need:[],lv:60,who:u.who,q:0,cls:u.cls||0})}
   return _RMQ=M}
 /* 얻는 곳 한 줄 + 곳 이름(구간 머리에 모아 보여 줌) */
 function rmSrc(it){const u=rmUpQ().get(it.id);
   if(u){const nm=u.need;const pre=nm.length>1&&nm.every(n=>n.split(' ')[0]===nm[0].split(' ')[0])?nm[0].split(' ')[0]+' ':'';const who=(u.who||'').split(' · ');
     return {t:(nm.length?(pre?pre+nm.map(n=>n.slice(pre.length)).join('·'):nm.join('·'))+' 내기 → ':'')+(who[0]||'퀘스트')+(nm.length?'':' 퀘스트'),p:who[1]||''}}
-  const S=(it.src||[]).map(i=>SRC[i]);const pick=S.findIndex(s=>s&&s.k===0);const j=pick>=0?pick:S.findIndex(s=>s&&s.k===1&&/quest=/.test(s.href||''));const i0=j>=0?j:S.findIndex(Boolean);
+  const S=(it.src||[]).map(i=>SRC[i]);const pick=S.findIndex(s=>s&&s.k===0);const j=pick>=0?pick:S.findIndex(s=>s&&s.k===1&&/quest[=\/]\d/.test(s.href||''));const i0=j>=0?j:S.findIndex(Boolean);
   if(i0<0)return {t:'얻는 곳 몰라요',p:''};const s=S[i0];const t=srcTxt(Object.assign({},it,{src:[it.src[i0]]}),1);
-  let p='';if(s.k===0)p=DG[s.dg]?DG[s.dg].ko:s.dn||'';else if(s.k===1){const m=/quest=(\d+)/.exec(s.href||'');const q=m&&QDB&&QDB.get(+m[1]);p=q&&q.z||''}else if(s.k===2)p='경매장';else if(s.k===4)p='제작';else if(s.k===5)p='상인';
+  let p='';if(s.k===0)p=DG[s.dg]?DG[s.dg].ko:s.dn||'';else if(s.k===1){const m=/quest[=\/](\d+)/.exec(s.href||'');const q=m&&QDB&&QDB.get(+m[1]);p=q&&q.z||''}else if(s.k===2)p='경매장';else if(s.k===4)p='제작';else if(s.k===5)p='상인';
   return {t,p}}
+/* 바꾸는 퀘스트를 이 직업이 받을 수 있는지 (직업 표시 없으면 받을 수 있음으로) */
+const rmCls=(u,c)=>!u||!u.cls||!!(u.cls&(CLS_BIT[c.cls]||0));
 let RMP=null;
 function rmPlan(c,mode){const key=JSON.stringify([c,mode,!!QDB,ITEMS.length,RWD.size,QD.size]);if(RMP&&RMP[0]===key)return RMP[1];
   const UQ=rmUpQ();const byNm=new Map();ITEMS.forEach(i=>{if(i.sl&&!byNm.has(i.nm))byNm.set(i.nm,i)});
   const eff=new Map();UQ.forEach((u,id)=>{let lv=u.lv||60;for(const n of u.need){const x=byNm.get(n);if(x)lv=Math.max(lv,obOf(x,'all')||0)}eff.set(id,Math.min(60,lv))});
   const t=Object.assign({},c,{eq:Object.assign({},c.eq||{})});const bands=[];
-  for(const [a,e] of rmBands(c.lv)){t.lv=e;const ex=[...eff].filter(([,lv])=>lv>e).map(([id])=>id);const picks=new Map();
+  for(const [a,e] of rmBands(c.lv)){const pre=Object.assign({},t.eq);t.lv=e;/* 받을 수 없는 직업 퀘스트 보상(다른 직업 0.5티어)은 늘 뺌 */const ex=[...eff].filter(([id,lv])=>lv>e||!rmCls(UQ.get(id),c)).map(([id])=>id);const picks=new Map();
     for(let i=0;i<4;i++){const U=upgrades(t,e,mode,null,ex).filter(x=>x.g>=.5);if(!U.length)break;
       for(const x of U){if(x.slot==='main'&&x.it.sl==='2h'){delete t.eq.off;picks.delete('off')}t.eq[x.slot]=x.it.id;picks.set(x.slot,x.it)}}
     const P=SLOTS.map(([sl])=>sl).filter(sl=>picks.has(sl)).map(sl=>({slot:sl,it:picks.get(sl)}));
-    bands.push({a,e,picks:P})}
-  const r={bands:bands.filter(b=>b.picks.length),final:Object.assign({},t.eq),eff};RMP=[key,r];return r}
+    bands.push({a,e,picks:P,pre})}
+  /* 세트 몇 부위를 낄지 (사용자 「세트가 있으니 어떤 부위를 빼면 다른 부위에서 좋은 걸 먹어야지」): 60 목표에서 세트마다
+     부위별로 「세트 부위 − 그 칸 세트 밖 최고 템」 차이가 큰 순으로 k부위를 끼워 보고(효과 포함 전체 점수) 가장 좋은 k. 더 좋으면 60 목표를 그걸로 */
+  const SO=new Map();{t.lv=60;const w=wOf(t);const {S}=setsIdx();const slOf=it=>{const x=SLOTS.find(s=>s[2].includes(it.sl));return x?x[0]:null};const ARM=new Set(['head','shoulder','back','chest','wrist','hands','waist','legs','feet','neck']);
+    const nmIt=new Map();ITEMS.forEach(i=>{if(i.sl)(nmIt.get(i.nm)||nmIt.set(i.nm,[]).get(i.nm)).push(i)});
+    const inNm=new Set(Object.values(t.eq).map(id=>IT.get(id)&&IT.get(id).nm).concat(bands.flatMap(b=>b.picks.map(p=>p.it.nm))));
+    const okIt=i=>usable(i,t,60)&&rmCls(UQ.get(i.id),c)&&(srcOk(i,mode,t)||eff.has(i.id)||ownedOf(t,i.id))&&(eff.get(i.id)||obOf(i,mode)||0)<=60&&i.ph!=='x';
+    for(const o of S){if(o.ps.some(it=>it&&UQ.has(it.id)&&!rmCls(UQ.get(it.id),c)))continue;if(!o.parts.some(pn=>inNm.has(pn))&&!o.ps.some(it=>it&&eff.has(it.id)&&usable(it,t,60)))continue;const P=[];/* 로드맵에 든 세트 + 내 직업이 낄 수 있는 바꾸는 세트(0.5티어) */
+      for(const pn of o.parts){const its=(nmIt.get(pn)||[]).filter(okIt);if(!its.length)continue;const sl=slOf(its[0]);if(!sl||!ARM.has(sl))continue;
+        const it=its.find(i=>t.eq[sl]===i.id)||its.sort((x,y)=>sc(y,sl,w,null)-sc(x,sl,w,null))[0];if(P.some(p=>p.sl===sl))continue;
+        const alt=cands(t,sl,60,mode).find(x=>!o.parts.includes(x.it.nm)&&!(eff.get(x.it.id)>60)&&rmCls(UQ.get(x.it.id),c));P.push({sl,it,alt:alt?alt.it:null,d:sc(it,sl,w,null)-(alt?sc(alt.it,sl,w,null):0)})}
+      if(P.length<2)continue;P.sort((x,y)=>(y.alt?y.d:1e9)-(x.alt?x.d:1e9));const base=Object.assign({},t.eq);P.forEach(p=>{if(p.alt)base[p.sl]=p.alt.id;else delete base[p.sl]});
+      let best=null;for(let k=0;k<=P.length;k++){const eq=Object.assign({},base);P.slice(0,k).forEach(p=>{eq[p.sl]=p.it.id});const v=eqScore(Object.assign({},t,{eq}));if(!best||v>best.v+.01)best={k,v,eq}}
+      const cur=eqScore(t);const use=P.slice(0,best.k),skip=P.slice(best.k).filter(p=>p.alt);
+      SO.set(o.n,{o,k:best.k,n:P.length,use,skip,adopt:best.v>cur+.5});
+      if(best.v>cur+.5)Object.assign(t.eq,best.eq)}
+    /* 60 목표가 바뀌었으면 60 구간 모을 것을 다시 (그 전 구간까지 모은 것과 다른 칸) */
+    const b60=bands[bands.length-1];if(b60&&b60.e===60)b60.picks=SLOTS.map(([sl])=>sl).filter(sl=>t.eq[sl]&&t.eq[sl]!==b60.pre[sl]&&IT.get(t.eq[sl])).map(sl=>({slot:sl,it:IT.get(t.eq[sl])}))}
+  const r={bands:bands.filter(b=>b.picks.length),final:Object.assign({},t.eq),eff,SO};RMP=[key,r];return r}
+/* 🏅 평판으로 얻는 것 (사용자 「어떤 평판을 하면 최종템을 먹는지, 어떤 퀘스트가 효율이 좋은지」):
+   로드맵·60 목표·세트 대신 끼는 템 중 평판이 모자란 것 + 60 목표보다 좋은 평판템 → 세력마다 지금 평판 · 받는 것 · 평판 많이 주는 퀘스트 · 반복 반납 */
+function rmRep(c,R,mode){const t=Object.assign({},c,{eq:Object.assign({},R.final),lv:60});const s0=eqScore(t);const byF=new Map();
+  const add=(it,why)=>{const g=repGate(it,c);if(!g||g.ok)return;const k=g.fac;const o=byF.get(k)||byF.set(k,{fac:k,items:new Map(),st:0}).get(k);if(!o.items.has(it.id))o.items.set(it.id,{it,st:g.st,why});o.st=Math.max(o.st,g.st)};
+  R.bands.forEach(b=>b.picks.forEach(p=>add(p.it,b.a===b.e?b.e+'':b.a+'–'+b.e)));Object.values(R.final).forEach(id=>{const it=IT.get(id);if(it)add(it,'60')});
+  /* 60 목표보다 좋은 평판템(장기 목표) — 칸마다 위 후보 몇 개만 */
+  for(const [sl] of SLOTS){if(sl==='ring2'||sl==='trink2')continue;const L0=cands(t,sl,60,mode).slice(0,12);for(const x of L0){const g=repGate(x.it,c);if(!g||g.ok||Object.values(t.eq).includes(x.it.id))continue;
+      const e=t.eq;const sv=Object.assign({},e);const tg=sl==='ring1'?(sc(eqIt(t,'ring1'),'ring1',wOf(t),t)<=sc(eqIt(t,'ring2'),'ring2',wOf(t),t)?'ring1':'ring2'):sl==='trink1'?(sc(eqIt(t,'trink1'),'trink1',wOf(t),t)<=sc(eqIt(t,'trink2'),'trink2',wOf(t),t)?'trink1':'trink2'):sl;
+      e[tg]=x.it.id;const gv=eqScore(t)-s0;for(const k of Object.keys(e))delete e[k];Object.assign(e,sv);if(gv>.5){add(x.it,'장기');break}}}
+  const fidOf=nm=>{const k=Object.keys(FAC).find(k=>FAC[k].nm===nm);if(k)return +k;const r=(c.rep||[]).find(x=>x.nm===nm);return r?+r.id:0};const L=c.lv;
+  return [...byF.values()].map(o=>{const fid=fidOf(o.fac);const F=FAC[fid];const cur=fid?repCur(c,fid):null;const val=cur?cur.val:(F&&F.v0)||0;const st=cur?cur.st:repAt(val)[0];
+    const lo=(REP_ST.find(x=>x[0]===o.st)||[0,'',0])[2];const need=Math.max(0,lo-val);let qs=[],rp=null;
+    if(fid&&QDB){const Q=facQ(fid).filter(q=>qdbOk(c,q)&&!mqDone(c,q)&&rwOf(q,fid)>0&&!/^장인의 계약서/.test(q.n||'')&&!RAIDZ.test(q.z||''));
+      qs=Q.filter(q=>!rpIsRep(q)&&(q.m||0)<=L&&(q.lv||q.m||0)>=L-8).sort((a,b)=>rwOf(b,fid)-rwOf(a,fid)).slice(0,2);
+      rp=Q.filter(q=>rpIsRep(q)&&(q.m||0)<=Math.max(L,58)&&!(q.rw||[]).some(x=>x[1]<0)).sort((a,b)=>rwOf(b,fid)-rwOf(a,fid))[0]||null}
+    return {fac:o.fac,fid,F,cur,st,val,need,target:o.st,items:[...o.items.values()],qs,rp}}).sort((a,b)=>b.items.length-a.items.length).slice(0,4)}
+
+const slOf2=it=>{const x=SLOTS.find(s=>s[2].includes(it.sl));return x?x[0]:''};
 function rmView(c){if(!QDB){qdbLoad();return '<div class="card"><p class="note">퀘스트 자료를 불러오는 중이에요…</p></div>'}
   const mode=ui.ifil||'ok';const R=rmPlan(c,mode);const have=id=>Object.values(c.eq||{}).includes(id)||!!ownedOf(c,id);const sp=specOf(c);
   const row=(slot,it)=>{const r=rmSrc(it);const h=have(it.id);const lv=R.eff.get(it.id)||obOf(it,mode)||it.lv;
@@ -6109,14 +6151,29 @@ function rmView(c){if(!QDB){qdbLoad();return '<div class="card"><p class="note">
       return i<2?'<div class="card grmb"><div class="grmbh">'+hd+'</div>'+body+'</div>':'<details class="card grmb fold"><summary class="grmbh">'+hd+'</summary>'+body+'</details>'}).join('')+'</div>';
   /* 티어 세트: 로드맵·마지막 목표에 들어간 세트 + 그 세트로 바꾸는 바탕 세트 + 이미 모으는 세트 */
   {const {S}=setsIdx();const fin=new Set(Object.values(R.final));const inPlan=new Set(R.bands.flatMap(b=>b.picks.map(p=>p.it.id)).concat([...fin]));const UQ=rmUpQ();
-    /* 세트는 부위 이름으로 묶임(같은 이름 다른 번호 — 포에버 새 부위) */const inNm=new Set([...inPlan].map(id=>IT.get(id)&&IT.get(id).nm).filter(Boolean));let sets=S.filter(o=>o.parts.some(pn=>inNm.has(pn))||o.ps.some(it=>it&&have(it.id)));
-    const base=new Set();sets.forEach(o=>o.ps.forEach(it=>{const u=it&&UQ.get(it.id);if(u)u.need.forEach(n=>{const b=setsIdx().ofn[n];if(b)base.add(b)})}));base.forEach(b=>{if(!sets.includes(b))sets.push(b)});
+    /* 세트는 부위 이름으로 묶임(같은 이름 다른 번호 — 포에버 새 부위) */const inNm=new Set([...inPlan].map(id=>IT.get(id)&&IT.get(id).nm).filter(Boolean));const c60=Object.assign({},c,{lv:60});const bonOn=so=>so&&so.k>0&&so.o.bon.some(([n])=>n<=so.k);
+    /* 보여 줄 세트: 바꾸는 세트(0.5티어, 내 직업) · 효과가 켜지는 세트 · 이미 모으는 세트 — 부위 하나만 좋은 세트는 그냥 템으로(위 단계에 있음) */
+    const mine=o=>!o.ps.some(it=>it&&UQ.has(it.id)&&!rmCls(UQ.get(it.id),c));let sets=S.filter(o=>mine(o)&&(o.ps.some(it=>it&&UQ.has(it.id)&&usable(it,c60,60))||o.parts.some(pn=>inNm.has(pn))&&bonOn(R.SO.get(o.n))||o.ps.some(it=>it&&have(it.id))));
+    const base=new Set();const needNm=new Set();sets.forEach(o=>{if(!mine(o))return;const so=R.SO.get(o.n);/* 재료는 추천 부위를 바꾸는 데 드는 것만 — 이 세트를 안 맞추면(0부위) 재료도 없음 */if(!so||!so.k)return;const useNm=new Set(so.use.map(p=>p.it.nm));o.ps.forEach(it=>{const u=it&&UQ.get(it.id);if(u&&useNm.has(it.nm))u.need.forEach(n=>{const b=setsIdx().ofn[n];if(b){base.add(b);needNm.add(n)}})})});base.forEach(b=>{if(!sets.includes(b)&&b.parts.some(pn=>needNm.has(pn)))sets.push(b)});
     const sLv=o=>Math.min(...o.ps.filter(Boolean).map(x=>R.eff.get(x.id)||obOf(x,'all')||x.lv));sets=sets.filter(o=>o.ps.filter(Boolean).length>=3).sort((a,b)=>sLv(a)-sLv(b)).slice(0,3);
-    if(sets.length)h+='<div class="card grmset"><h3>🧩 티어 세트 맞추기</h3>'+sets.map(o=>{const n=o.ps.filter(it=>it&&have(it.id)).length;const up=o.ps.some(it=>it&&UQ.has(it.id));const isBase=base.has(o);
-      const lab=up?'장비를 내고 바꾸는 세트':isBase?'던전에서 모으는 세트 → 다음 세트 재료':'';
-      return '<div class="grmsc"><div class="grmsh"><b>'+esc(o.n)+'</b><em>'+n+'/'+o.N+'</em></div>'+(lab?'<p class="note">'+lab+'</p>':'')
-        +o.ps.map(it=>it?row(SLOTS.find(s=>s[2].includes(it.sl))?SLOTS.find(s=>s[2].includes(it.sl))[0]:'',it):'').join('')
+    const slOf=it=>{const x=SLOTS.find(s=>s[2].includes(it.sl));return x?x[0]:''};const bonK=(o,k)=>o.bon.filter(([n])=>n<=k).map(([n])=>'('+n+')').join('');
+    if(sets.length)h+='<div class="card grmset"><h3>🧩 티어 세트 맞추기</h3>'+sets.map(o=>{const n=o.ps.filter(it=>it&&have(it.id)).length;const up=o.ps.some(it=>it&&UQ.has(it.id));const isBase=base.has(o)&&!up;const so=R.SO.get(o.n);
+      let body='',note='';
+      if(isBase&&needNm.size){const nd=o.ps.filter(it=>it&&needNm.has(it.nm));note='다음 세트 재료 · '+nd.length+'부위만 모으면 돼요';body=nd.map(it=>row(slOf(it),it)).join('')+(o.ps.filter(Boolean).length>nd.length?'<p class="note grmx">나머지 '+(o.ps.filter(Boolean).length-nd.length)+'부위는 안 모아도 돼요</p>':'')}
+      else if(so&&!isBase){note=bonOn(so)?'추천 '+so.k+'부위 · '+bonK(o,so.k)+' 효과':so.k?'세트 효과는 안 켜져요 · 좋은 부위 '+so.k+'개만':'세트보다 다른 템이 좋아요';
+        /* 안 맞추는 세트는 한 줄만 (다른 칸 템은 위 단계·최종 목표에 있음) */body=so.k?so.use.map(p=>row(p.sl,p.it)).join('')+(so.skip.length?'<p class="grmsub">세트 대신 '+so.skip.length+'칸</p>'+so.skip.map(p=>row(p.sl,p.alt)).join(''):''):''}
+      else{note=up?'장비를 내고 바꾸는 세트':isBase?'던전에서 모으는 세트':'';body=o.ps.map(it=>it?row(slOf(it),it):'').join('')}
+      return '<div class="grmsc"><div class="grmsh"><b>'+esc(o.n)+'</b><em>'+n+'/'+o.N+'</em></div>'+(note?'<p class="note">'+esc(note)+'</p>':'')+body
         +'<details class="grmbon"><summary>세트 효과</summary>'+o.bon.map(([k,t2])=>'<p class="'+(n>=k?'on':'')+'"><b>('+k+')</b> '+esc(t2)+'</p>').join('')+'</details></div>'}).join('')+'</div>'}
+  /* 🏅 평판으로 얻는 것 */
+  {const RP=rmRep(c,R,mode);const nf=x=>Math.round(x).toLocaleString();
+    if(RP.length)h+='<div class="card grmrep"><h3>🏅 평판으로 얻는 것</h3>'+RP.map(f=>{const nowT=f.cur?repNm(f.st)+' '+nf(f.val-(REP_ST.find(x=>x[0]===f.st)||[0,'',0])[2])+'/'+nf((REP_ST.find(x=>x[0]===f.st)||[0,'',0,1])[3]-(REP_ST.find(x=>x[0]===f.st)||[0,'',0])[2]):'지금 평판 모름';
+      const lines=[];
+      if(f.qs.length)lines.push('<div class="grml"><span>많이 주는 퀘스트</span>'+f.qs.map(q=>'<button class="lnk" data-a="qopen" data-k="'+q.id+'">'+esc(q.n)+'</button> +'+nf(rwOf(q,f.fid))).join(' · ')+'</div>');
+      if(f.rp){const v=rwOf(f.rp,f.fid);lines.push('<div class="grml"><span>반복</span><button class="lnk" data-a="qopen" data-k="'+f.rp.id+'">'+esc(f.rp.n)+'</button> 한 번 +'+nf(v)+(f.need>0&&v>0?' · '+esc(repNm(f.target))+'까지 약 '+Math.ceil(f.need/v)+'번':'')+'</div>')}
+      if(!lines.length&&f.F&&f.F.how)lines.push('<div class="grml"><span>하는 법</span>'+esc(f.F.how)+'</div>');
+      return '<div class="grmsc"><div class="grmsh"><b>'+esc(f.fac)+'</b><em>'+esc(repNm(f.target))+' 필요</em></div><p class="note">'+esc(nowT)+(f.need>0&&f.cur?' · '+nf(f.need)+' 남음':'')+'</p>'
+        +f.items.map(x=>row(Object.keys(R.final).find(k=>R.final[k]===x.it.id)||slOf2(x.it),x.it)).join('')+lines.join('')+'</div>'}).join('')+'</div>'}
   /* 부위별 최종 목표 (60) */
   {const F=SLOTS.filter(([sl])=>R.final[sl]&&IT.get(R.final[sl]));const n=F.filter(([sl])=>have(R.final[sl])).length;
     if(F.length)h+='<details class="card grmfin fold"'+(ui.grmfin?' open':'')+' data-tg="grmfin"><summary><b>✅ 60레벨 최종 목표</b> <small class="mute">'+n+'/'+F.length+' 모음</small></summary>'+F.map(([sl])=>row(sl,IT.get(R.final[sl]))).join('')+'</details>'}
