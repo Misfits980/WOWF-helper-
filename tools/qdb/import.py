@@ -715,6 +715,16 @@ for qid, q in sorted(QUEST.items()):
     sf = G('specialFlags') or 0
     if sf & 1:
         rec['rep'] = 1
+    # 공유: questFlags 8 = 공유 가능(sh) · 2 = 파티 같이 받기(pa, 한 명이 시작하면 파티원에게 받을지 물어봄 — 호위 등) · 둘 다 없으면 ns(공유 안 됨)
+    # questFlags가 없는 퀘스트(포에버 새 퀘스트 전부 등)는 모름 → 아무것도 안 적음
+    qf = G('questFlags')
+    if isinstance(qf, int):
+        if qf & 2:
+            rec['pa'] = 1
+        elif qf & 8:
+            rec['sh'] = 1
+        else:
+            rec['ns'] = 1
     # 받으려면 필요한 전문기술 [기술 번호, 숙련도] (예: 가죽세공 225) — 없는 캐릭터에게는 추천하지 않으려고
     sk = arr(G('requiredSkill')) or []
     if len(sk) >= 2 and isinstance(sk[0], int) and sk[0]:
