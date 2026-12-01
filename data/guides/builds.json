@@ -1,0 +1,14 @@
+{
+  "_": "가이드 빌드로 덮어쓰기 — 60레벨 최종 특성(점수)만 적음. forg 레벨 순서는 그대로 두고, 목표에 없거나 넘치는 점은 같은 트리에서 그때 찍을 수 있는 목표 특성(줄·칸 순)으로 바꿈 (app/build.py _build_fix)",
+  "rogue/combat": {
+    "src": "Method 전투 도적 「Sinister Strike Focused」 16/35/0 (method.gg, 2026-12-01 읽음)",
+    "final": {
+      "assassination-malice": 5, "assassination-ruthlessness": 2, "assassination-improved-slice-and-dice": 3,
+      "assassination-vigor": 2, "assassination-blood-splatter": 1, "assassination-lethality": 2, "assassination-cold-blood": 1,
+      "combat-coup-de-grace": 3, "combat-efficient-strikes": 2, "combat-deflection": 1, "combat-precision": 3,
+      "combat-improved-sprint": 2, "combat-endurance": 2, "combat-composure": 2, "combat-restless-blades": 1,
+      "combat-weapon-expertise": 2, "combat-aggression": 3, "combat-dual-wield-specialization": 2, "combat-blade-flurry": 1,
+      "combat-hack-and-slash": 5, "combat-flash-of-steel": 5, "combat-adrenaline-rush": 1
+    }
+  }
+}

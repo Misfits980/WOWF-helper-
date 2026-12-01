@@ -49,6 +49,38 @@ def _fill60(c, steps):
 for cid, c in cls.items():
     for s_ in c['specs']:
         _fill60(c, s_['steps'])
+# 가이드 빌드로 덮어쓰기(data/guides/builds.json): 레벨 순서는 forg 그대로, 60 최종 특성만 가이드에 맞춤
+_BFIX = {k: v for k, v in json.loads(rd(ROOT / 'data/guides/builds.json')).items() if not k.startswith('_')} if (ROOT / 'data/guides/builds.json').exists() else {}
+def _build_fix(c, steps, final):
+    T = c['talents']; rank = {}; spent = {}; out = []
+    def ok(tid):
+        v = T.get(tid)
+        if not v or rank.get(tid, 0) >= min(v['max'], final.get(tid, 0)): return False
+        if spent.get(v['t'], 0) < (v.get('tier', 1) - 1) * 5: return False
+        q = v.get('req')
+        return not (q and rank.get(q[0], 0) < q[1])
+    for lv, tid, _r in steps:
+        pick = tid if ok(tid) else None
+        if not pick:
+            tr = T[tid]['t'] if tid in T else None
+            C = sorted((k for k, v in T.items() if v['t'] == tr and ok(k)), key=lambda k: (T[k].get('tier', 0), T[k].get('col', 0)))
+            pick = C[0] if C else None
+        if not pick:
+            return None
+        rank[pick] = rank.get(pick, 0) + 1; spent[T[pick]['t']] = spent.get(T[pick]['t'], 0) + 1
+        out.append([lv, pick, rank[pick]])
+    return out if rank == {k: v for k, v in final.items() if v} else None
+for key, fx in _BFIX.items():
+    cid_, sid_ = key.split('/')
+    c = cls.get(cid_)
+    s_ = next((s for s in (c or {}).get('specs', []) if s['id'] == sid_), None)
+    if not s_:
+        print('가이드 빌드: 전문화 없음', key); continue
+    nw = _build_fix(c, s_['steps'], fx['final'])
+    if nw is None:
+        print('가이드 빌드: 맞출 수 없어 forg 그대로', key)
+    else:
+        s_['steps'] = nw; s_['bsrc'] = fx.get('src', '')
 # 클래스 기술 목록 손질 (forg.gg 자료)
 _LRACE = {'노움': 'gnome', '드워프': 'dwarf', '인간': 'human', '나이트 엘프': 'nightelf', '트롤': 'troll', '언데드': 'undead'}
 # 포에버에서 없어진 특성 기술(블리자드 사제 직업 소개: 신성 특성 「빛샘」 삭제)
@@ -92,10 +124,20 @@ _OPN_RAW = json.loads(rd(ROOT / 'data/guides/openers.json')) if (ROOT / 'data/gu
 _OPN_MISS = []
 # 전문화별 「포에버에서 달라진 점·레벨업 팁」(data/guides/spec-tips.json, 우리 말로 정리)
 _STIP = {k: v for k, v in json.loads(rd(ROOT / 'data/guides/spec-tips.json')).items() if not k.startswith('_')} if (ROOT / 'data/guides/spec-tips.json').exists() else {}
+def _late(cid, c, s):
+    """「후반(60·레이드)」 운영: openers.json 에 late 가 있으면 그것(가이드 출처), 없으면 forg"""
+    o = _OPN_RAW.get(cid + '/' + s['id']) or {}
+    if not o.get('late'):
+        return [[_enko(r['when']), _enko(r['txt'])] for r in s['late']]
+    R = _resolver(cid, c, s)
+    return [[w, R(t)] for w, t in o['late']]
 def _opener(cid, c, s):
     o = _OPN_RAW.get(cid + '/' + s['id'])
     if not o:
         return None
+    R = _resolver(cid, c, s)
+    return {'pre': R(o.get('pre')), 'open': [R(x) for x in o.get('open') or []], 'cd': R(o.get('cd')), 'src': o.get('src') or ''}
+def _resolver(cid, c, s):
     lv = {}
     for l in c['learns']:
         if l[4] in ('', 'alliance', None):
@@ -113,8 +155,7 @@ def _opener(cid, c, s):
             return '[%s@%d*]' % (n, min(st)) if st else '[%s*]' % n
         _OPN_MISS.append(cid + '/' + s['id'] + ': ' + n)
         return n
-    R = lambda t: re.sub(r'\[([^\]@*]+)\]', tok, t or '')
-    return {'pre': R(o.get('pre')), 'open': [R(x) for x in o.get('open') or []], 'cd': R(o.get('cd')), 'src': o.get('src') or ''}
+    return lambda t: re.sub(r'\[([^\]@*]+)\]', tok, t or '')
 for cid, c in cls.items():
     used = set(x[1] for s in c['specs'] for x in s['steps'])
     slim[cid] = {
@@ -127,7 +168,7 @@ for cid, c in cls.items():
         'specs': [{'id': s['id'], 'name': s['name'], 'icon': s['icon'], 'steps': s['steps'],
                    'rot': [[_enko(r['when']), _enko(r['txt'])] for r in s['rotation']],
                    'early': [[_enko(r['when']), _enko(r['txt'])] for r in s['early']],
-                   'late': [[_enko(r['when']), _enko(r['txt'])] for r in s['late']], 'open': _opener(cid, c, s), 'tips': _STIP.get(cid + '/' + s['id'])} for s in c['specs']],
+                   'late': _late(cid, c, s), 'open': _opener(cid, c, s), 'tips': _STIP.get(cid + '/' + s['id']), 'bsrc': s.get('bsrc', '')} for s in c['specs']],
     }
 if _OPN_MISS:
     print('딜 사이클: 기술·특성 목록에 없는 이름', len(_OPN_MISS), _OPN_MISS[:30])
