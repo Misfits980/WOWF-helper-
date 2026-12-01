@@ -2190,17 +2190,19 @@ if (A / 'preview.css').exists():
 (ROOT / 'index.html').write_text(html, encoding='utf-8')
 print('index.html', len(html), 'app-data.js', len(data))
 
-# 🧪 새 화면 미리보기 (preview/index.html): 같은 앱 + WFH_PV 표시 + app/preview.css
-#    자료·그림은 한 단계 위(<base href="../">)에서 · 서비스 워커 안 씀 · 기록은 따로 저장(실제 앱 기록은 읽기만)
-if pcss:
-    ph = html.replace('<head><meta charset="utf-8">', '<head><meta charset="utf-8">\n<base href="../"><meta name="robots" content="noindex">', 1)
-    ph = ph.replace('<title>와포 도우미</title>', '<title>와포 도우미 · 새 화면 미리보기</title>', 1)
-    ph = ph.replace('<script src="app-data.js', '<script>var WFH_PV=1</script>\n<script src="app-data.js', 1)
-    ph = re.sub(r"<script>if\('serviceWorker'[^\n]*</script>\n", '', ph)
-    assert 'WFH_PV' in ph and pcss[:40] in ph and 'serviceWorker' not in ph
-    (ROOT / 'preview').mkdir(exist_ok=True)
-    (ROOT / 'preview' / 'index.html').write_text(ph, encoding='utf-8')
-    print('preview/index.html', len(ph))
+# 🧪 미리보기 주소(preview/): 2026-12-01 새 화면을 실제 앱에 다 넣어서 없앰 — 예전 주소로 오면 실제 앱으로 보냄(?qa·#링크 그대로)
+#    (미리보기는 기록이 따로라 실제로 써 볼 수가 없었음 — 사용자 「미리보기인데 써보는게 똑바로될까?」) · 예전 미리보기 기록(wowf2_pv)은 안 건드림
+(ROOT / 'preview').mkdir(exist_ok=True)
+(ROOT / 'preview' / 'index.html').write_text('''<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0;url=../">
+<title>와포 도우미</title>
+<script>location.replace('../'+location.search+location.hash)</script>
+</head><body style="background:#15130f;color:#ece6d8;font-family:sans-serif;padding:30px">
+<p>새 화면은 이제 실제 앱에 다 들어갔어요. <a href="../" style="color:#e8c06a">와포 도우미로 가기</a></p>
+</body></html>
+''', encoding='utf-8')
+print('preview/index.html → 실제 앱으로 보냄')
 
 # 애드온용 보스 공략 (abilities.txt → BossTips.lua): 한글·영어 보스 이름 둘 다로 찾기
 def _boss_lua():
