@@ -96,7 +96,14 @@ for(const c in FS)for(const s in FS[c]){if(!W[c]||!W[c][s])continue;const [b,ex]
 function dpsW(it,slot,w){if(slot==='ranged')return it.cs==='2.19'?(w.dpsWand??0):(w.dpsRanged??0);
   if(slot==='off')return w.dpsOff??((w.dpsMain??w.dps1h??0)*.35);
   if(it.sl==='2h')return w.dps2h??w.dpsMain??w.dps1h??0;
-  return w.dpsMain??w.dps1h??(w.dps2h!=null?w.dps2h*.6:0)}
+  return (w.dpsMain??w.dps1h??(w.dps2h!=null?w.dps2h*.6:0))*mhSpdF(it,w)}
+/* 도적 주무기 속도 (2026-12-01 사용자 「전투 도적 가이드」 → 「그래 그렇게 해줘」): 사악한 일격·과다출혈은 정규화(한손 2.4) — 무기 몫은 1회 공격력 W = DPS × 속도.
+   시뮬 가중치(dpsMain)는 주무기 2.8초(강권의 망치, wowsims 「Combat SS」·「Slow Main Hand」 장비)로 잰 값이라, 같은 DPS면 느린 무기일수록 기술 1회가 셈.
+   주무기 무기 몫 = 평타(DPS) + 기술(W ÷ 기술 간격 T) → 배율 (1 + 속도/T) ÷ (1 + 2.8/T). T = 기술 간격 어림 3.5초(기력 초당 약 13, 사악한 일격 40 + 마무리 몫) */
+/* 속도 자료가 없는 무기(226개)는 같은 종류 한손 무기 속도의 가운데 값으로 어림 — 자료 없는 무기가 손해를 안 보고 1등이 되던 것(폭군 모쉬의 이빨) */
+let _wspdM=null;function wSpdMed(cs){if(!_wspdM){const A={};WDM.forEach((d,id)=>{const it=IT.get(id);if(it&&/^(1h|mh|oh)$/.test(it.sl)&&d.spd>0)(A[it.cs]=A[it.cs]||[]).push(d.spd)});_wspdM={};for(const k in A){const a=A[k].sort((x,y)=>x-y);_wspdM[k]=a[Math.floor(a.length/2)]}}return _wspdM[cs]||0}
+function mhSpd(it){const d=WDM.get(it.id);return d&&d.spd>0?d.spd:wSpdMed(it.cs)}
+function mhSpdF(it,w){const ref=w&&w.mhRef;if(!ref||!it)return 1;const sp=mhSpd(it);if(!(sp>0))return 1;const T=w.mhT||3.5;return (1+sp/T)/(1+ref/T)}
 function whyOf(c){if(gmEff(c)==='solo')return {priest:'사냥용: 마법봉 DPS와 주문력·지능·정신력을 봐요. 힐 템보다 딜 템이 위로 와요.',paladin:'사냥용: 양손 무기 DPS와 힘을 봐요. 신성 성기사도 레벨업은 근접으로 해요.',shaman:'사냥용: 무기 DPS·힘과 주문력을 함께 봐요.',druid:'사냥용: 주문력·지능을 봐요(조화처럼 사냥).'}[c.cls];const v=WHY[c.cls];return typeof v==='string'?v:(v&&v[c.spec])||''}
 function prioLine(c){const w=wOf(c);const nm=k=>k==='dps'?'무기 DPS':k==='rdps'?'원거리 DPS':/crit|hit|dodge|parry|blockp/.test(k)?STAT_KO[k].replace(' %',' %'):STAT_KO[k];
   /* '장비 한 칸에 흔히 붙는 양' × 1당 값으로 줄 세움 — 흔한 양은 내 레벨 −12~내 레벨 템에서 그 능력치가 붙은 값의 가운데(statTyp).
@@ -119,6 +126,8 @@ function normST(st){const h=Math.max(st.hit||0,st.shit||0),c=Math.max(st.crit||0
 const ITEMS=D_ITEMS.split('\n').filter(Boolean).map(l=>{const f=l.split('|');const st={};for(const tok of (f[5]||'').split(' ')){const m=tok.match(/^(mp5|[a-z]+)(-?[\d.]+)$/);if(m)st[m[1]]=+m[2]}normST(st);
   return {id:+f[0],lv:parseInt(f[1])||1,est:/\?/.test(f[1]),nr:/!/.test(f[1])/* 게임에 착용 레벨 제한 없음(build.py 「!」) — 숫자는 얻는 레벨 어림 */,sl:f[2],cs:f[3],q:f[4]||'c',st,eff:f[6]==='1',src:f[7]?f[7].split(';').map(Number):[],mask:+f[8],ph:f[9]||'',allow:f[10]?f[10].split(','):null,prof:f[11]||'',nm:f[12],ic:f[13]||''}}).filter(i=>i.lv<=60);/* 착용 레벨 60 넘는 템(다른 확장팩 자료)은 뺌 */
 const IT=new Map(ITEMS.map(i=>[i.id,i]));
+/* 무기 공격력 최소·최대·속도 (build.py _wdmg · a 게임 툴팁 · w wowf.io) — 점수(mhSpdF)와 실제 수치(gearcalc GC_WD)가 같이 씀 */
+const WDM=new Map();if(typeof D_WDMG==='string')D_WDMG.split(';').forEach(x=>{if(!x)return;const f=x.split(',');WDM.set(+f[0],{lo:+f[1],hi:+f[2],spd:+f[3],src:f[4]})});
 const ICO=n=>n?'https://wow.zamimg.com/images/wow/icons/medium/'+String(n).toLowerCase()+'.jpg':'';
 /* 카드 제목 앞 이모지 → 게임 아이콘 (제목 글자는 그대로) */
 const H_ICO={'🧹':'inv_misc_bag_08','🎒':'inv_misc_bag_08','🧩':'trade_engineering','📱💻':'inv_misc_enggizmos_19','📜':'inv_misc_note_06','📌':'inv_misc_pocketwatch_02','📅':'img/ui-book.png','💾':'inv_misc_book_11','💡':'inv_misc_book_09','🏳️':'inv_shirt_guildtabard_01','🏰':'img/ui-eye.png','🎁':'inv_misc_gift_01','⭐':'img/ui-target.png','⬆️':'img/ui-shield.png','⚖️':'inv_misc_gear_01','⚔️':'inv_sword_04','⏱️':'inv_misc_pocketwatch_01'};
@@ -2209,7 +2218,8 @@ function statTotals(c,extra,minus,slotOf){const tot={};SLOTS.forEach(([s])=>{let
 const _wtip=new WeakMap();
 function wTipW(w,c){if(!w||!c)return w;const k=c.cls+'/'+c.spec;const m=_wtip.get(w);if(m&&m.k===k)return m.r;const S=w.scrit||w.crit||0;const sp=c.spec||'';
   const r=Object.assign({},w,{fap:/^feral/.test(sp)?(w.ap||0):0,hcrit:(c.cls==='priest'&&w.heal>0)||(c.cls==='paladin'&&sp==='holy')?S:0,kcws:c.cls==='druid'&&sp==='balance'?S:0,
-    kchw:c.cls==='shaman'&&sp==='restoration'&&w.heal>0?S:0,kclb:c.cls==='shaman'&&sp==='elemental-combat'?S:0,rhit:c.cls==='hunter'?(w.hit||0):0});_wtip.set(w,{k,r});return r}
+    kchw:c.cls==='shaman'&&sp==='restoration'&&w.heal>0?S:0,kclb:c.cls==='shaman'&&sp==='elemental-combat'?S:0,rhit:c.cls==='hunter'?(w.hit||0):0,
+    /* 전투 도적: 주무기 속도 배율 기준 2.8초 (dpsW · mhSpdF) */mhRef:c.cls==='rogue'&&sp==='combat'?2.8:0,mhT:3.5});_wtip.set(w,{k,r});return r}
 function wOf(c){return wTipW(wOf_(c),c)}
 /* 이중 특성 (40레벨~): 둘째 특성으로 보기 · 두 특성 다 좋은 템 표시 */
 function dspOn(c){return (c.lv||1)>=40&&c.spec2&&c.spec2!==c.spec}

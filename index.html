@@ -4084,7 +4084,7 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=0bed2e67" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v141909 @12/01 16:25 */
+<script>/* ve8d582 @12/01 16:42 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -4097,7 +4097,7 @@ const SBX=PVP||QA;
 const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);if(UI2&&typeof document!=='undefined')document.documentElement.classList.add('ui2');
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
-const BUILD='12/01 16:25';
+const BUILD='12/01 16:42';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -4183,7 +4183,14 @@ for(const c in FS)for(const s in FS[c]){if(!W[c]||!W[c][s])continue;const [b,ex]
 function dpsW(it,slot,w){if(slot==='ranged')return it.cs==='2.19'?(w.dpsWand??0):(w.dpsRanged??0);
   if(slot==='off')return w.dpsOff??((w.dpsMain??w.dps1h??0)*.35);
   if(it.sl==='2h')return w.dps2h??w.dpsMain??w.dps1h??0;
-  return w.dpsMain??w.dps1h??(w.dps2h!=null?w.dps2h*.6:0)}
+  return (w.dpsMain??w.dps1h??(w.dps2h!=null?w.dps2h*.6:0))*mhSpdF(it,w)}
+/* 도적 주무기 속도 (2026-12-01 사용자 「전투 도적 가이드」 → 「그래 그렇게 해줘」): 사악한 일격·과다출혈은 정규화(한손 2.4) — 무기 몫은 1회 공격력 W = DPS × 속도.
+   시뮬 가중치(dpsMain)는 주무기 2.8초(강권의 망치, wowsims 「Combat SS」·「Slow Main Hand」 장비)로 잰 값이라, 같은 DPS면 느린 무기일수록 기술 1회가 셈.
+   주무기 무기 몫 = 평타(DPS) + 기술(W ÷ 기술 간격 T) → 배율 (1 + 속도/T) ÷ (1 + 2.8/T). T = 기술 간격 어림 3.5초(기력 초당 약 13, 사악한 일격 40 + 마무리 몫) */
+/* 속도 자료가 없는 무기(226개)는 같은 종류 한손 무기 속도의 가운데 값으로 어림 — 자료 없는 무기가 손해를 안 보고 1등이 되던 것(폭군 모쉬의 이빨) */
+let _wspdM=null;function wSpdMed(cs){if(!_wspdM){const A={};WDM.forEach((d,id)=>{const it=IT.get(id);if(it&&/^(1h|mh|oh)$/.test(it.sl)&&d.spd>0)(A[it.cs]=A[it.cs]||[]).push(d.spd)});_wspdM={};for(const k in A){const a=A[k].sort((x,y)=>x-y);_wspdM[k]=a[Math.floor(a.length/2)]}}return _wspdM[cs]||0}
+function mhSpd(it){const d=WDM.get(it.id);return d&&d.spd>0?d.spd:wSpdMed(it.cs)}
+function mhSpdF(it,w){const ref=w&&w.mhRef;if(!ref||!it)return 1;const sp=mhSpd(it);if(!(sp>0))return 1;const T=w.mhT||3.5;return (1+sp/T)/(1+ref/T)}
 function whyOf(c){if(gmEff(c)==='solo')return {priest:'사냥용: 마법봉 DPS와 주문력·지능·정신력을 봐요. 힐 템보다 딜 템이 위로 와요.',paladin:'사냥용: 양손 무기 DPS와 힘을 봐요. 신성 성기사도 레벨업은 근접으로 해요.',shaman:'사냥용: 무기 DPS·힘과 주문력을 함께 봐요.',druid:'사냥용: 주문력·지능을 봐요(조화처럼 사냥).'}[c.cls];const v=WHY[c.cls];return typeof v==='string'?v:(v&&v[c.spec])||''}
 function prioLine(c){const w=wOf(c);const nm=k=>k==='dps'?'무기 DPS':k==='rdps'?'원거리 DPS':/crit|hit|dodge|parry|blockp/.test(k)?STAT_KO[k].replace(' %',' %'):STAT_KO[k];
   /* '장비 한 칸에 흔히 붙는 양' × 1당 값으로 줄 세움 — 흔한 양은 내 레벨 −12~내 레벨 템에서 그 능력치가 붙은 값의 가운데(statTyp).
@@ -4206,6 +4213,8 @@ function normST(st){const h=Math.max(st.hit||0,st.shit||0),c=Math.max(st.crit||0
 const ITEMS=D_ITEMS.split('\n').filter(Boolean).map(l=>{const f=l.split('|');const st={};for(const tok of (f[5]||'').split(' ')){const m=tok.match(/^(mp5|[a-z]+)(-?[\d.]+)$/);if(m)st[m[1]]=+m[2]}normST(st);
   return {id:+f[0],lv:parseInt(f[1])||1,est:/\?/.test(f[1]),nr:/!/.test(f[1])/* 게임에 착용 레벨 제한 없음(build.py 「!」) — 숫자는 얻는 레벨 어림 */,sl:f[2],cs:f[3],q:f[4]||'c',st,eff:f[6]==='1',src:f[7]?f[7].split(';').map(Number):[],mask:+f[8],ph:f[9]||'',allow:f[10]?f[10].split(','):null,prof:f[11]||'',nm:f[12],ic:f[13]||''}}).filter(i=>i.lv<=60);/* 착용 레벨 60 넘는 템(다른 확장팩 자료)은 뺌 */
 const IT=new Map(ITEMS.map(i=>[i.id,i]));
+/* 무기 공격력 최소·최대·속도 (build.py _wdmg · a 게임 툴팁 · w wowf.io) — 점수(mhSpdF)와 실제 수치(gearcalc GC_WD)가 같이 씀 */
+const WDM=new Map();if(typeof D_WDMG==='string')D_WDMG.split(';').forEach(x=>{if(!x)return;const f=x.split(',');WDM.set(+f[0],{lo:+f[1],hi:+f[2],spd:+f[3],src:f[4]})});
 const ICO=n=>n?'https://wow.zamimg.com/images/wow/icons/medium/'+String(n).toLowerCase()+'.jpg':'';
 /* 카드 제목 앞 이모지 → 게임 아이콘 (제목 글자는 그대로) */
 const H_ICO={'🧹':'inv_misc_bag_08','🎒':'inv_misc_bag_08','🧩':'trade_engineering','📱💻':'inv_misc_enggizmos_19','📜':'inv_misc_note_06','📌':'inv_misc_pocketwatch_02','📅':'img/ui-book.png','💾':'inv_misc_book_11','💡':'inv_misc_book_09','🏳️':'inv_shirt_guildtabard_01','🏰':'img/ui-eye.png','🎁':'inv_misc_gift_01','⭐':'img/ui-target.png','⬆️':'img/ui-shield.png','⚖️':'inv_misc_gear_01','⚔️':'inv_sword_04','⏱️':'inv_misc_pocketwatch_01'};
@@ -6296,7 +6305,8 @@ function statTotals(c,extra,minus,slotOf){const tot={};SLOTS.forEach(([s])=>{let
 const _wtip=new WeakMap();
 function wTipW(w,c){if(!w||!c)return w;const k=c.cls+'/'+c.spec;const m=_wtip.get(w);if(m&&m.k===k)return m.r;const S=w.scrit||w.crit||0;const sp=c.spec||'';
   const r=Object.assign({},w,{fap:/^feral/.test(sp)?(w.ap||0):0,hcrit:(c.cls==='priest'&&w.heal>0)||(c.cls==='paladin'&&sp==='holy')?S:0,kcws:c.cls==='druid'&&sp==='balance'?S:0,
-    kchw:c.cls==='shaman'&&sp==='restoration'&&w.heal>0?S:0,kclb:c.cls==='shaman'&&sp==='elemental-combat'?S:0,rhit:c.cls==='hunter'?(w.hit||0):0});_wtip.set(w,{k,r});return r}
+    kchw:c.cls==='shaman'&&sp==='restoration'&&w.heal>0?S:0,kclb:c.cls==='shaman'&&sp==='elemental-combat'?S:0,rhit:c.cls==='hunter'?(w.hit||0):0,
+    /* 전투 도적: 주무기 속도 배율 기준 2.8초 (dpsW · mhSpdF) */mhRef:c.cls==='rogue'&&sp==='combat'?2.8:0,mhT:3.5});_wtip.set(w,{k,r});return r}
 function wOf(c){return wTipW(wOf_(c),c)}
 /* 이중 특성 (40레벨~): 둘째 특성으로 보기 · 두 특성 다 좋은 템 표시 */
 function dspOn(c){return (c.lv||1)>=40&&c.spec2&&c.spec2!==c.spec}
@@ -10735,8 +10745,7 @@ document.addEventListener('mouseout',e=>{if(!isPC())return;const r=e.target.clos
 
 /* --- 자료 --- */
 /* 무기 공격력 최소·최대·속도 (build.py _wdmg: a = 게임 애드온 툴팁, w = wowf.io 포에버 툴팁) */
-const GC_WD=new Map();
-if(typeof D_WDMG==='string')D_WDMG.split(';').forEach(x=>{if(!x)return;const f=x.split(',');GC_WD.set(+f[0],{lo:+f[1],hi:+f[2],spd:+f[3],src:f[4]})});
+const GC_WD=(typeof WDM!=='undefined'&&WDM)||(()=>{const M=new Map();if(typeof D_WDMG==='string')D_WDMG.split(';').forEach(x=>{if(!x)return;const f=x.split(',');M.set(+f[0],{lo:+f[1],hi:+f[2],spd:+f[3],src:f[4]})});return M})();
 /* 주문 등급 자료 (시트 「주문 등급 자료」 = 60.tools 빌드 70888 · 습득 레벨 기본값). 줄: 직업|주문|등급,습득,최소,최대,계수,마나[,지속초];…|단위
    단위 d 직접 · t 기간 전체(틱 합) · p 대상당 · a 흡수 · f 첫 대상 */
 const GC_SPR_TXT="priest|하급치유|1,1,46,56,0.429,30;2,4,86,102,0.571,45;3,10,151,175,0.714,75|d\npriest|소생|1,8,45,45,1,30,15;2,14,75,75,1,65,15;3,20,125,125,1,105,15;4,26,160,160,1,140,15;5,32,205,205,1,170,15;6,38,270,270,1,205,15;7,44,370,370,1,250,15;8,50,510,510,1,305,15;9,56,670,670,1,365,15;10,60,830,830,1,410,15|t\npriest|치유|1,16,250,290,0.857,155;2,22,350,400,0.857,205;3,28,490,556,0.857,255;4,34,611,691,0.857,305|d\npriest|순간치유|1,20,174,214,0.429,125;2,26,225,273,0.429,155;3,32,283,341,0.429,185;4,38,349,417,0.429,215;5,44,463,551,0.429,265;6,50,589,699,0.429,315;7,56,757,893,0.429,380|d\npriest|치유의기원|1,30,172,184,0.286,410;2,40,257,273,0.286,560;3,50,390,412,0.286,770;4,60,567,599,0.286,1030;5,60,631,667,0.286,1070|p\npriest|상급치유|1,40,794,894,0.857,370;2,46,1036,1162,0.857,455;3,52,1324,1482,0.857,545;4,58,1685,1879,0.857,655;5,60,1853,2067,0.857,710|d\npriest|신의권능:보호막|1,6,44,44,0.1,45;2,12,86,86,0.1,80;3,18,154,154,0.1,130;4,24,226,226,0.1,175;5,30,291,291,0.1,210;6,36,368,368,0.1,250;7,42,470,470,0.1,300;8,48,591,591,0.1,355;9,54,749,749,0.1,425;10,60,928,928,0.1,500|a\npriest|성스러운일격|1,1,13,17,0.429,20;2,6,24,30,0.571,30;3,14,42,48,0.714,60;4,22,56,64,0.714,95;5,30,76,86,0.714,140;6,38,88,100,0.714,185;7,46,119,133,0.714,230;8,54,160,180,0.714,280|d\npriest|어둠의권능:고통|1,4,30,30,1.2,25,18;2,10,60,60,1.2,50,18;3,18,108,108,1.2,95,18;4,26,180,180,1.2,155,18;5,34,288,288,1.2,230,18;6,42,426,426,1.2,305,18;7,50,582,582,1.2,385,18;8,58,762,762,1.2,470,18|t\npriest|정신분열|1,10,37,41,0.429,50;2,16,65,71,0.429,80;3,22,98,104,0.429,110;4,28,147,155,0.429,150;5,34,190,202,0.429,185;6,40,250,266,0.429,225;7,46,315,333,0.429,265;8,52,394,416,0.429,310;9,58,472,498,0.429,350|d\ndruid|치유의손길|1,1,37,51,0.429,25;2,8,88,112,0.571,55;3,14,179,223,0.714,110;4,20,325,399,0.857,190;5,26,493,599,1,280;6,32,641,773,1,350;7,38,818,978,1,425;8,44,1071,1275,1,520;9,50,1388,1644,1,630;10,56,1762,2078,1,755;11,60,2139,2525,1,840|d\ndruid|회복|1,4,32,32,0.8,25,12;2,10,48,48,0.8,40,12;3,16,92,92,0.8,75,12;4,22,128,128,0.8,105,12;5,28,168,168,0.8,135,12;6,34,204,204,0.8,160,12;7,40,284,284,0.8,195,12;8,46,376,376,0.8,235,12;9,52,496,496,0.8,280,12;10,58,644,644,0.8,335,12;11,60,776,776,0.8,360,12|t\ndruid|평온|1,30,435,435,0.335,375,10;2,40,645,645,0.335,505,10;3,50,980,980,0.335,695,10;4,60,1425,1425,0.335,925,10|t\ndruid|천벌|1,1,14,16,0.429,10;2,6,19,23,0.486,20;3,14,28,33,0.571,40;4,22,34,40,0.571,50;5,30,42,48,0.571,70;6,38,51,57,0.571,80;7,46,64,72,0.571,100;8,54,86,96,0.571,120|d\ndruid|별빛화살|1,20,102,124,1,95;2,26,139,169,1,135;3,34,183,219,1,180;4,42,253,301,1,230;5,50,341,403,1,275;6,58,432,510,1,315;7,60,490,576,1,340|d\npaladin|성스러운빛|1,1,39,47,0.714,35;2,6,76,90,0.714,60;3,14,142,168,0.714,110;4,22,267,307,0.714,190;5,30,425,479,0.714,275;6,38,610,682,0.714,365;7,46,850,948,0.714,465;8,54,1151,1283,0.714,580;9,60,1495,1665,0.714,660|d\npaladin|빛의섬광|1,20,43,49,0.429,35;2,26,62,70,0.429,50;3,34,95,107,0.429,70;4,42,142,160,0.429,90;5,50,210,236,0.429,115;6,58,286,320,0.429,140|d\npaladin|퇴마술|1,20,74,84,0.429,85;2,28,132,150,0.429,135;3,36,190,214,0.429,180;4,44,274,308,0.429,235;5,52,363,405,0.429,285;6,60,475,529,0.429,345|d\nshaman|치유의물결|1,1,34,44,0.429,25;2,6,64,78,0.571,45;3,12,119,143,0.714,80;4,18,235,277,0.857,155;5,24,315,369,0.857,200;6,32,448,520,0.857,265;7,40,636,734,0.857,340;8,48,905,1039,0.857,440;9,56,1255,1433,0.857,560;10,60,1508,1722,0.857,620|d\nshaman|하급치유의물결|1,20,142,164,0.429,105;2,28,210,238,0.429,145;3,36,285,323,0.429,185;4,44,401,451,0.429,235;5,52,574,642,0.429,305;6,60,775,865,0.429,380|d\nshaman|연쇄치유|1,40,233,269,0.714,260;2,46,312,358,0.714,315;3,54,458,522,0.714,405|f\nshaman|번개화살|1,1,15,17,0.429,15;2,8,28,32,0.571,30;3,14,48,56,0.714,45;4,20,68,78,0.714,60;5,26,102,116,0.714,85;6,32,139,157,0.714,110;7,38,183,205,0.714,135;8,44,226,254,0.714,160;9,50,278,312,0.714,190;10,56,334,372,0.714,220|d\nshaman|대지충격|1,4,19,21,0.386,30;2,8,35,37,0.386,50;3,14,65,69,0.386,85;4,24,126,134,0.386,145;5,36,235,249,0.386,240;6,48,372,394,0.386,345;7,60,517,545,0.386,450|d\nmage|얼음화살|1,4,18,20,0.407,25;2,8,27,31,0.489,35;3,14,43,49,0.597,50;4,20,66,74,0.706,65;5,26,99,109,0.814,100;6,32,128,140,0.814,130;7,38,173,189,0.814,160;8,44,234,254,0.814,195;9,50,295,321,0.814,225;10,56,371,401,0.814,260;11,60,457,493,0.814,290|d\nmage|화염작렬|1,6,24,32,0.429,40;2,14,52,64,0.429,75;3,22,90,110,0.429,115;4,30,148,178,0.429,165;5,38,215,257,0.429,220;6,46,303,359,0.429,280;7,54,402,474,0.429,340|d\nwarlock|어둠의화살|1,1,11,15,0.486,25;2,6,20,26,0.629,40;3,12,37,43,0.8,70;4,20,54,62,0.857,110;5,28,73,83,0.857,160;6,36,95,107,0.857,210;7,44,133,149,0.857,265;8,52,180,202,0.857,315;9,60,237,265,0.857,370;10,60,253,283,0.857,380|d\nwarlock|부패|1,4,40,40,0.8,35,12;2,14,65,65,1,55,15;3,24,132,132,1.2,100,18;4,34,168,168,1.2,160,18;5,44,240,240,1.2,225,18;6,54,342,342,1.2,290,18;7,60,438,438,1.2,340,18|t";
