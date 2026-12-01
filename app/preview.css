@@ -1042,3 +1042,29 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 .amf i{font-size:12px!important;background:rgba(10,8,4,.8);padding:1px 6px;border-radius:7px}
 .amqm .amzn small{display:none}
 .amlgd{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 3px 0 6px;vertical-align:-1px;background:#ffcf4a}.amlgd.d{background:#ff9a4a}.amlgd.t{background:#7ec8ff}
+
+/* 설명은 기본 한 줄 · 누르면 펼침 (길이 줄이기) */
+.qnd{display:block;margin-top:1px;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.qnd>summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:6px;font-size:12px;line-height:1.4;color:#cfc6b3;font-weight:400}
+.qnd>summary::-webkit-details-marker{display:none}
+.qnd>summary>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qnd[open]>summary>span{white-space:normal}
+.qnd>summary::after{content:'▾';flex:none;color:var(--gold);font-size:12px;padding:0 4px}
+.qnd[open]>summary::after{content:'▴'}
+.qnd .qnf{margin:4px 0 4px;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,.2)}
+.qno{margin:4px 0 0;font-size:12px;line-height:1.5;color:#d9d2c3}
+.scroll2 .qnd>summary{color:#6b5632}.scroll2 .qnd>summary::after{color:#8a4b00}.scroll2 .qnd .qnf{background:rgba(90,60,20,.1)}.scroll2 .qno{color:#3a2810}
+.qhd{display:flex;align-items:baseline;gap:8px}.qhd .qnm{flex:1;min-width:0}.qhd .rsk{flex:none;font-size:11px;font-family:-apple-system,sans-serif}
+.ob4.q2{padding-top:5px;margin-top:5px}
+.ob4.q2 .qnm{font-size:15px}
+/* 다음 단계·던전 동선: 「설명」은 줄 끝 작은 ▾, 펼치면 줄 아래로 */
+.nxr3{flex-wrap:wrap}
+.nxr3>.nxd,.dpr>.nxd{margin:0;flex:none}
+.nxd>summary{border:0;padding:6px 8px;font-size:13px;color:var(--gold)}
+.nxd>summary::after{content:'▾'}.nxd[open]>summary::after{content:'▴ 접기'}
+.nxd[open]{flex:0 0 100%;order:9}
+.nxd[open]>summary{font-size:11.5px;padding:2px 0}
+.dpr{display:flex;flex-wrap:wrap;align-items:flex-start}
+.dpr>.dprh{flex:1;min-width:0;width:auto}
+.dpr>.dprn,.dpr>.dprb{flex:0 0 100%}
+.dpr>.nxd[open]{margin:0 0 8px 31px;flex:0 0 calc(100% - 31px)}
+.qlvn{flex:none;font-style:normal;font:700 11px/1 -apple-system,sans-serif;color:#6b5632;border:1px solid rgba(90,60,20,.45);border-radius:6px;padding:2px 5px}
