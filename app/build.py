@@ -51,24 +51,47 @@ for cid, c in cls.items():
         _fill60(c, s_['steps'])
 # 가이드 빌드로 덮어쓰기(data/guides/builds.json): 레벨 순서는 forg 그대로, 60 최종 특성만 가이드에 맞춤
 _BFIX = {k: v for k, v in json.loads(rd(ROOT / 'data/guides/builds.json')).items() if not k.startswith('_')} if (ROOT / 'data/guides/builds.json').exists() else {}
-def _build_fix(c, steps, final):
-    T = c['talents']; rank = {}; spent = {}; out = []
-    def ok(tid):
+def _build_fix(c, steps, fx):
+    """가이드 빌드: order(가이드의 레벨 순서)가 있으면 그 순서대로 — 레벨마다 줄(트리 점수)·선행·최대를 검사해
+    지금 못 찍는 점은 뒤로 미룸. 가이드 점이 모자라면(빌드가 덜 된 것) forg 빌드의 남은 점으로 채움.
+    order가 없으면 forg 순서를 두고 final에 맞게 바꿔 찍음(예전 방식)"""
+    T = c['talents']; final = fx.get('final') or {}; rank = {}; spent = {}; out = []
+    def ok(tid, cap=None):
         v = T.get(tid)
-        if not v or rank.get(tid, 0) >= min(v['max'], final.get(tid, 0)): return False
+        if not v: return False
+        mx = v['max'] if cap is None else min(v['max'], cap)
+        if rank.get(tid, 0) >= mx: return False
         if spent.get(v['t'], 0) < (v.get('tier', 1) - 1) * 5: return False
         q = v.get('req')
         return not (q and rank.get(q[0], 0) < q[1])
+    def put(lv, tid):
+        rank[tid] = rank.get(tid, 0) + 1; spent[T[tid]['t']] = spent.get(T[tid]['t'], 0) + 1
+        out.append([lv, tid, rank[tid]])
+    if fx.get('order'):
+        Q = list(fx['order']); forg = {}
+        for _lv, t_, r_ in steps: forg[t_] = r_
+        forder = [t_ for _lv, t_, _r in steps]
+        for lv, _t, _r in steps:
+            k = next((i for i, t_ in enumerate(Q) if ok(t_)), None)
+            if k is not None:
+                put(lv, Q.pop(k)); continue
+            if Q:
+                return None
+            # 가이드 점을 다 찍고 남은 레벨: forg 빌드에서 아직 덜 찍은 특성(forg 순서대로)
+            pick = next((t_ for t_ in forder if ok(t_, forg.get(t_))), None)
+            if not pick:
+                return None
+            put(lv, pick)
+        return out if all(rank.get(k, 0) >= v for k, v in final.items()) else None
     for lv, tid, _r in steps:
-        pick = tid if ok(tid) else None
+        pick = tid if ok(tid, final.get(tid, 0)) else None
         if not pick:
             tr = T[tid]['t'] if tid in T else None
-            C = sorted((k for k, v in T.items() if v['t'] == tr and ok(k)), key=lambda k: (T[k].get('tier', 0), T[k].get('col', 0)))
+            C = sorted((k for k, v in T.items() if v['t'] == tr and ok(k, final.get(k, 0))), key=lambda k: (T[k].get('tier', 0), T[k].get('col', 0)))
             pick = C[0] if C else None
         if not pick:
             return None
-        rank[pick] = rank.get(pick, 0) + 1; spent[T[pick]['t']] = spent.get(T[pick]['t'], 0) + 1
-        out.append([lv, pick, rank[pick]])
+        put(lv, pick)
     return out if rank == {k: v for k, v in final.items() if v} else None
 for key, fx in _BFIX.items():
     cid_, sid_ = key.split('/')
@@ -76,7 +99,7 @@ for key, fx in _BFIX.items():
     s_ = next((s for s in (c or {}).get('specs', []) if s['id'] == sid_), None)
     if not s_:
         print('가이드 빌드: 전문화 없음', key); continue
-    nw = _build_fix(c, s_['steps'], fx['final'])
+    nw = _build_fix(c, s_['steps'], fx)
     if nw is None:
         print('가이드 빌드: 맞출 수 없어 forg 그대로', key)
     else:
