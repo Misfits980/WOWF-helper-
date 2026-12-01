@@ -150,8 +150,8 @@ function gcSkills(c){return (GC_SK[c.cls]||[]).filter(k=>!k.spec||k.spec.include
 
 /* 한 세트(A 또는 B) 계산 */
 function gcSide(c,eq,base,I){const S=gcItems(c,eq);const T=gcSum(S);const K=gcAPK(c);
-  const gAP=(T.str||0)*K[0]+(T.agi||0)*K[1]+(T.ap||0),gRAP=(T.agi||0)*K[2]+(T.ap||0)+(T.rap||0);
-  const o={S,T,gAP,gRAP,hand:{}};
+  const fAP=gcFormAP(c,S);const gAP=(T.str||0)*K[0]+(T.agi||0)*K[1]+(T.ap||0)+fAP,gRAP=(T.agi||0)*K[2]+(T.ap||0)+(T.rap||0);
+  const o={S,T,gAP,gRAP,fAP,hand:{}};
   ['main','off','ranged'].forEach(s=>{const it=S[s];o.hand[s]={it,kind:gcKind(it,s),w:it&&/^2\./.test(it.cs||'')?gcDmg(it):null,isW:!!(it&&/^2\./.test(it.cs||''))}});
   /* 캐릭터창 값이 있으면 A = 캐릭터창, B = 캐릭터창 + (B 장비 − A 장비) 순차이만 */
   const add=(k,g)=>{const v=gcNum(I[k]);if(v==null)return g;return base?v+(g-base[k+'G']):v};
@@ -195,7 +195,7 @@ function gcEval(c,eqA,eqB,opt){opt=opt||{};const I=Object.assign({},gcIn(c),opt.
     if(c.cls==='hunter'||A.hand.ranged.isW&&A.hand.ranged.kind!=='relic'){const ar=wh(A,'ranged'),br=wh(B,'ranged');if(!(ar.z&&br.z)){const v=x=>x.z?0:x.x?null:x.v.avg;
       R('원거리 1회',v(ar),v(br),{f:(A.hand.ranged.kind==='wand'||B.hand.ranged.kind==='wand')?'마법봉: W (전투력 안 붙음)':'W + (탄약 DPS '+(gcNum(I.ammo)||0)+' + 원거리 전투력/14) × 속도'+(gcNum(I.ammo)==null&&c.cls==='hunter'?' · 탄약 DPS 모름 → 0으로 둠':''),vt:ar.x||br.x?'x':gcNum(I.ammo)==null&&c.cls==='hunter'?'u':'f',u:'회',main:c.cls==='hunter'?1:0})}}
     /* 전투력 줄 */
-    if(melee||/^feral/.test(c.spec||''))R('근접 전투력',A.ap,B.ap,{f:'힘×'+gcAPK(c)[0]+' + 민첩×'+gcAPK(c)[1]+' + 장비 전투력 · '+apT,vt:'f'});
+    if(melee||/^feral/.test(c.spec||''))R('근접 전투력',A.ap,B.ap,{f:'힘×'+gcAPK(c)[0]+' + 민첩×'+gcAPK(c)[1]+' + 장비 전투력'+(A.fAP||B.fAP?' + 변신 전투력(툴팁) '+A.fAP+'→'+B.fAP:'')+' · '+apT,vt:'f'});
     if(c.cls==='hunter')R('원거리 전투력',A.rap,B.rap,{f:'민첩×'+gcAPK(c)[2]+' + 전투력·원거리 전투력 · '+(gcNum(I.rap)!=null?'캐릭터창 + 순차이':'장비 몫만'),vt:GC_RAPU.has(c.cls)?'u':'f'});
     /* 기술 */
     const sks=gcSkills(c);const pick=sks.find(k=>k.id===(opt.sk||ui.gcsk))||sks[0];res.skl=sks;
@@ -279,16 +279,33 @@ function gcEval(c,eqA,eqB,opt){opt=opt||{};const I=Object.assign({},gcIn(c),opt.
     if(dInt&&/heal|cast/.test(role))R('최대 마나 (지능 × 15)',T(A,'int')*15,T(B,'int')*15,{f:'장비 지능 × 15 · 처음 20 지능 예외는 뺌',vt:'f',def:1})}
   return res}
 
-/* 툴팁 효과 줄 분류: 상시(능력치에 이미 합) · 조건(지역·적 종류·기술) · 발동 · 사용 · 유틸(점수 밖) */
-function gcFx(it){const L=typeof gameLines==='function'?gameLines(it):null;if(!L)return null;const out=[];
-  L.forEach(t=>{if(!/^(착용 효과|사용 효과|발동 효과|적중 시|Equip|Use|Chance)/.test(t))return;let k='상시',v='능력치에 이미 합산',vt='g',on=null;
+/* 툴팁 효과 줄 분류 (게임 툴팁 data/tip.json — 앱 「게임 툴팁처럼」과 같은 줄)
+   2026-12-01 사용자 「우리 툴팁까지 고려한 거 맞아?」: 예전엔 능력치처럼 생긴 줄을 다 「이미 합산」이라 했는데 112줄은 앱 능력치 자료에 없었음
+   (주문 관통·방패 피해 방어량·마나 보호막·군중 제어 저항·특정 주문 마나 절감·변신 전투력 등) → 이제 그 칸의 값이 템 능력치와 같을 때만 「이미 합산」 */
+const GC_FXK=[[/회피되거나 무기 막기에 막힐 확률/,['exp']],[/원거리 전투력/,['rap','ap']],[/화염 주문/,['fire']],[/냉기 주문/,['frost']],[/암흑 주문/,['shadow']],[/비전 주문/,['arcane']],[/자연 주문/,['nature']],[/신성 주문/,['holy']],
+  [/치유량.*?주문 공격력/,['heal','sp']],[/피해와 치유량/,['sp','heal']],[/치유량/,['heal']],[/주문 공격력|주문과 효과에 의한 공격력|주문 및 효과에 의한 공격력|주문력/,['sp']],[/전투력/,['ap']],
+  [/적중률이/,['hit','shit']],[/치명타|극대화/,['crit','scrit']],[/방어 숙련/,['def']],[/회피 확률/,['dodge']],[/무기 막기 확률/,['parry']],[/방패 막기 확률|방패로 방어할 확률/,['blockp']],[/방패의 피해 방어량|방패 막기 수치/,['block']],[/5초마다 \d+의 마나/,['mp5']]];
+function gcFx(it,c){const L=typeof gameLines==='function'?gameLines(it):null;if(!L)return null;const out=[];const st=it.st||{};
+  /* 같은 능력치가 여러 줄(기본 「방패 막기 46」 + 착용 효과 +12, 아티쉬 150 + 파티 33)로 나뉘면 합이 템 능력치와 같은지 */
+  const SUM={};L.forEach(t=>{const bm=t.match(/^방패 막기 (\d+)$/);if(bm){SUM.block=(SUM.block||0)+ +bm[1];return}if(!/^착용 효과/.test(t))return;const g=GC_FXK.find(([re])=>re.test(t));const n=t.match(/(\d+(?:\.\d+)?)(만큼|%만큼)/);if(g&&n)g[1].forEach(x=>{SUM[x]=(SUM[x]||0)+ +n[1]})});
+  L.forEach(t=>{if(!/^(착용 효과|사용 효과|발동 효과|적중 시|Equip|Use|Chance)/.test(t))return;let k,v,vt='u',on=null,ap=null;
     const pr=t.match(/(\d+(?:\.\d+)?)%의 확률/);const dm=t.match(/(\d+)\s*[~-]\s*(\d+)의 (\S+) 피해/);const lf=t.match(/생명력을 (\d+)만큼 흡수/);
-    if(/^사용 효과/.test(t)){k='사용';v='사용 시점·재사용 대기시간을 알아야 셈 — 확정 값에 안 넣음';vt='u'}
-    else if(/^발동 효과|^적중 시|확률로|가격 당했을 때/.test(t)){k='발동';v=(dm?'1회 평균 '+((+dm[1]+ +dm[2])/2)+' '+dm[3]+' 피해':lf?'1회 생명력 '+lf[1]+' 흡수':'1회 값')+(pr?' · 확률 '+pr[1]+'%':'')+' · 적격 이벤트 수(피격·적중)를 모르면 초당 값 미확인';vt='u'}
-    else if(/지역|늪|습지|언데드|악마|야수|인간형|정령|용족|거인|기계|대상에게|에 대한/.test(t)){k='조건';const n=t.match(/최대 (\d+)만큼/);const x2=/2배/.test(t);v=(x2&&n?'조건 켜면 +'+n[1]+' 더 (기본 '+n[1]+' → '+(2*n[1])+')':'조건이 맞을 때만')+' · 지역·대상을 모르면 켬/끔 둘 다';vt='u';if(x2&&n)on=+n[1]}
-    else if(/추적할 수 없|수중 호흡|이동 속도|탈것|무게/.test(t)){k='유틸';v='전투 수치에 안 넣음';vt='z'}
-    else if(!/치유량|주문 공격력|주문력|전투력|적중|치명타|방어|막기|회피|체력|마나|저항|피해와 치유/.test(t)){k='기타';v='해석 못 함 — 원문 그대로';vt='u'}
-    out.push({t,k,v,vt,on})});return out}
+    if(/^사용 효과|^Use/.test(t)){k='사용';v='사용 시점·재사용 대기시간을 알아야 셈 — 확정 값에 안 넣음'}
+    else if(/^발동 효과|^적중 시|^Chance|확률로|가격 당했을 때|성공할 때마다|성공하면|공격을 받으면|공격을 성공했을|저항하면|시전 시|방어에 성공/.test(t)){k=/시전 시/.test(t)?'특정 기술 발동':'발동';v=(dm?'1회 평균 '+((+dm[1]+ +dm[2])/2)+' '+dm[3]+' 피해':lf?'1회 생명력 '+lf[1]+' 흡수':'1회 값')+(pr?' · 확률 '+pr[1]+'%':'')+' · 일어나는 횟수를 모르면 초당 값 미확인'}
+    else if(/추적할 수 없|수중 호흡|이동 속도|탈것|무게|낙하|(채광|약초 채집|낚시|요리|무두질|재봉|대장|기계공학|연금술|마법부여|응급 치료|가죽세공|제련) 숙련도|자신에게 걸리는 .*효과의 (적중률|지속시간)/.test(t)){k='유틸';v='전투 수치에 안 넣음';vt='z'}
+    else if(/소환수/.test(t)){k='소환수';v='소환수 몫 — 내 수치와 따로 (계산 안 함)'}
+    else if(/변신 상태일 때/.test(t)){const n=t.match(/전투력이 (\d+)만큼/);k='조건 · 변신';if(n){ap=+n[1];const fe=c&&/^feral/.test(c.spec||'');v='표범·곰일 때 전투력 +'+n[1]+(fe?' → 야성이라 전투력에 넣음':' → 야성이 아니면 안 셈');vt=fe?'g':'u'}else v='변신 중에만'}
+    else if(/지역|늪|습지|언데드|악마|야수|인간형|정령|용족|거인|기계|대상에게|에 대한/.test(t)){k='조건';const n=t.match(/최대 (\d+)만큼/);const x2=/2배/.test(t);v=(x2&&n?'조건 켜면 +'+n[1]+' 더 (기본 '+n[1]+' → '+(2*n[1])+')':'조건이 맞을 때만')+' · 지역·대상을 모르면 켬/끔 둘 다';if(x2&&n)on=+n[1]}
+    else if(/(\S+)의 (공격력|피해|치유량)이 \d+%|마나 소모량|소비되는 마나|되돌려 받|주문으로 흡수되는|보호막으로 흡수되는/.test(t)){k='특정 기술';v='그 기술에만 — 확정 값에 안 넣음'}
+    else if(/관통/.test(t)){k='상시';v='대상 저항을 모르면 계산 안 함 · 앱 능력치 자료에도 없음'}
+    else if(/5초마다 \d+의 생명력/.test(t)){k='상시';v='생명력 회복 — 비교 수치 밖'}
+    else{const g=GC_FXK.find(([re])=>re.test(t));const nums=(t.match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+      if(g){const hit=g[1].some(x=>st[x]!=null&&nums.includes(+st[x]));const sum=!hit&&g[1].some(x=>st[x]!=null&&SUM[x]!=null&&Math.abs(SUM[x]-st[x])<.01);k='상시';const nm=()=>g[1].filter(x=>st[x]!=null).map(x=>(typeof STAT_KO!=='undefined'&&STAT_KO[x]||x)+' '+st[x]).join(' · ');
+        if(hit){v='능력치에 이미 합산 ('+nm()+')';vt='g'}else if(sum){v='다른 줄과 합쳐 능력치에 있음 (합 '+nm()+')';vt='g'}else v='앱 능력치 자료에 없음 → 계산 안 함 (정보 부족)'}
+      else{k='기타';v='해석 못 함 — 원문 그대로'}}
+    out.push({t,k,v,vt,on,ap})});return out}
+/* 야성 드루이드: 「표범·곰 변신 상태일 때 전투력 +N」 줄을 전투력에 (게임 툴팁에만 있고 능력치 자료엔 없음) */
+function gcFormAP(c,S){if(!/^feral/.test(c.spec||'')||typeof gameLines!=='function')return 0;let n=0;for(const s in S){const it=S[s];if(!it)continue;const L=gameLines(it);if(!L)continue;L.forEach(t=>{const m=/^착용 효과/.test(t)&&/변신 상태일 때/.test(t)&&t.match(/전투력이 (\d+)만큼/);if(m)n+=+m[1]})}return n}
 
 /* --- 화면 --- */
 const GC_VT={g:['✅','게임 자료'],f:['📐','공식'],u:['❓','미확인'],x:['⛔','자료 없음'],z:['0','실제 0']};
@@ -300,6 +317,7 @@ function gcCard(c,slot,id){if(typeof GCX==='undefined'||!c||!slot||!id)return ''
   if(!TIPD&&typeof tipLoad==='function')tipLoad();
   const sw=gcSwap(eqA,slot,id);const N=sw.N.slice();const err=gcCanWear(c,it,slot);if(err)N.push('⚠️ '+err);
   ui.gcop.ops.forEach(op=>{N.push(...gcOp(c,sw.B,op))});
+  /* 능력치가 게임 툴팁에 없고 forg 자료로만 있는 템(장인 등급 등) */if(typeof D_FST!=='undefined'){const fs=[...new Set([sw.B[slot],eqA[slot]].filter(x=>x&&D_FST.includes(x)))];if(fs.length)N.push('📋 '+fs.map(x=>IT.get(x).nm).join('·')+' 능력치는 forg 자료 (게임 툴팁엔 방어도만)')}
   let E;try{E=gcEval(c,eqA,sw.B)}catch(e){return '<div class="card gcx"><p class="note">계산 중 문제: '+esc(String(e.message||e))+'</p></div>'}
   const main=E.rows.filter(r=>r.main);const sm=main.find(r=>r.d!=null)||E.rows.find(r=>r.d!=null&&Math.abs(r.d)>.005);
   const sum=sm?esc(sm.k.replace(/^└ /,''))+' '+gcF(sm.a,sm.u)+' → '+gcF(sm.b,sm.u)+' '+gcD(sm.d,sm.u):'바뀌는 실제 수치 없음';
@@ -321,7 +339,7 @@ function gcCard(c,slot,id){if(typeof GCX==='undefined'||!c||!slot||!id)return ''
     return '<div class="gcr'+(r.k.startsWith('└')?' sub':'')+(r.def?' df':'')+'"><span class="k">'+esc(r.k)+'</span><span>'+gcF(r.a,r.u)+'</span><span>'+gcF(r.b,r.u)+'</span><span>'+gcD(r.d,r.u)+'</span>'
       +'<small class="gcf"><i class="vt v'+(r.vt||'f')+'" title="'+V[1]+'">'+V[0]+' '+V[1]+'</i> '+esc(r.f||'')+(r.src?' · '+esc(r.src):'')+(r.zt?' · '+esc(r.zt):'')+(r.note?' · '+esc(r.note):'')+'</small></div>'}).join('')+'</div>';
   /* 툴팁 효과 줄 (A·B에서 바뀌는 템만) */
-  const ch=GC_EQS.filter(s=>eqA[s]!==sw.B[s]);const fx=[];ch.forEach(s=>{[[eqA[s],'A'],[sw.B[s],'B']].forEach(([x,ab])=>{const t=x&&IT.get(x);if(!t)return;const F=gcFx(t);if(F==null){fx.push('<div class="gcfx"><b>'+ab+' '+esc(t.nm)+'</b> <small class="mute">'+(TIPD?'게임 툴팁 자료 없음 — 효과 줄 확인 못 함':'툴팁 불러오는 중…')+'</small></div>');return}
+  const ch=GC_EQS.filter(s=>eqA[s]!==sw.B[s]);const fx=[];ch.forEach(s=>{[[eqA[s],'A'],[sw.B[s],'B']].forEach(([x,ab])=>{const t=x&&IT.get(x);if(!t)return;const F=gcFx(t,c);if(F==null){fx.push('<div class="gcfx"><b>'+ab+' '+esc(t.nm)+'</b> <small class="mute">'+(TIPD?'게임 툴팁 자료 없음 — 효과 줄 확인 못 함':'툴팁 불러오는 중…')+'</small></div>');return}
     F.forEach(e=>fx.push('<div class="gcfx"><b>'+ab+' '+esc(t.nm)+'</b> <i class="vt v'+e.vt+'">'+esc(e.k)+'</i> <small>'+esc(e.t)+'</small><small class="mute">→ '+esc(e.v)+'</small></div>'))})});
   if(fx.length)h+='<details class="gcfxs" data-tg="gcfx"'+(ui.gcfx?' open':'')+'><summary>장착 효과 줄 '+fx.length+'개</summary>'+fx.join('')+'</details>';
   /* 전투 조건 입력 (A·B 같게 · 캐릭터에 저장) */
