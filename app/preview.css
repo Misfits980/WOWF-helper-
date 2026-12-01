@@ -1096,3 +1096,11 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 .qwt.t3{grid-template-columns:none}
 .qwt button b{white-space:nowrap}
 @media(max-width:420px){.qwt button{padding-left:2px;padding-right:2px}.qwt button b{font-size:12.5px}}
+
+/* 2026-12-01 연계 지도: 다음 단계 길(주황) — 끝나는 곳 이름표 · 그리폰·배 구간 */
+.amwk.nx{stroke:#ffb347}.amfly.nx{stroke:#ffb347;stroke-dasharray:10 7}.amsea.nx{stroke:#ffb347}.amfly0.nx{opacity:.7}
+.amnxl{position:absolute;transform:translate(-50%,-135%);z-index:5;white-space:nowrap;max-width:210px;overflow:hidden;text-overflow:ellipsis;padding:3px 9px;border-radius:11px;background:rgba(38,22,4,.95);border:1.5px solid #ffb347;color:#ffe9c7;font:700 12px/1.35 sans-serif;box-shadow:0 2px 6px #000a;cursor:pointer}
+.amnxl b{color:#ffb347;margin-right:2px}
+.amnxl::after{content:'';position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:5px solid transparent;border-top-color:#ffb347;border-bottom:0}
+.amnx em{font-style:normal;color:#ffd9a0;font-weight:700}
+.amtl.nx{border-color:#ffb347;background:rgba(38,22,4,.95);color:#ffe9c7}

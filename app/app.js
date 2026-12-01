@@ -2846,7 +2846,8 @@ function amStepPanel(c,FO){const q=FO.q;const d=QD.get(q.id)||{};const ch=(chain
   if(ids.length>1){/* 연계: 점 줄(✓ 끝냄 · 지금 · 다음) → 다음 단계 한 줄 → 이전/다음 · 전체 길 */
     h+='<div class="amdots" role="list">'+ch.map((r,j)=>{const o=QDB.get(r[6]);const f=o&&mqDone(c,o);const on=r[6]===q.id;return '<button role="listitem" class="amstp'+(on?' on':f?' fin':j===i+1?' nx':'')+'" data-a="amstep" data-k="'+r[6]+'" title="'+esc((j+1)+'단계 「'+r[1]+'」'+(f?' ✓':''))+'" aria-label="'+(j+1)+'단계'+(on?' 지금':f?' 끝냄':'')+'">'+(f&&!on?'✓':j+1)+'</button>'}).join('')+'</div>';
     {const nq=i>=0&&ch[i+1]?QDB.get(ch[i+1][6]):null;const T2=ui._chT&&ui._chT.k===ids.join(',')?ui._chT:null;
-     if(nq){const same=nq.g&&q.r&&nq.g[0]&&nq.g[0]===q.r[0];h+='<p class="amnx"><b>다음 '+(i+2)+'</b> 「'+esc(nq.n)+'」 · '+(same?'반납한 그 자리에서':esc((nq.g&&nq.g[0]||'')+(nq.g&&nq.g[1]&&nq.g[1]!==q.z?' · '+nq.g[1]:'')))+'</p>'}
+     if(nq){const same=nq.g&&q.r&&nq.g[0]&&nq.g[0]===q.r[0];/* 받는 곳과 반납하는 곳이 다르면 어디로 가는지까지 */const to=nq.r&&nq.r[0]&&(!nq.g||nq.r[0]!==nq.g[0])?(nq.r[1]&&(!nq.g||zn(nq.r[1])!==zn(nq.g[1]||''))?nq.r[1]+' ':'')+nq.r[0]:'';
+       h+='<p class="amnx"><b>다음 '+(i+2)+'</b> 「'+esc(nq.n)+'」 · '+(same?(to?'여기서 받아':'반납한 그 자리에서'):esc((nq.g&&nq.g[0]||'')+(nq.g&&nq.g[1]&&nq.g[1]!==q.z?' · '+nq.g[1]:'')))+(to?' → <em>'+esc(to)+'</em>':'')+'</p>'}
      else if(i===ids.length-1)h+='<p class="amnx"><b>마지막 단계</b></p>';
      if(T2&&T2.left>0&&T2.t>0)h+='<p class="amnx mute">끝까지 '+T2.left+'단계 · 이동 약 '+esc(trvMin(T2.t))+'</p>'}
     h+='<div class="amsn"><button class="btn sm ghost" data-a="amstep" data-k="'+(ids[i-1]||'')+'"'+(i>0?'':' disabled')+'>← 이전</button><button class="btn sm ghost'+(ui.amchall?' on':'')+'" data-a="amchall">'+(ui.amchall?'다음만 보기':'전체 길')+'</button><button class="btn sm" data-a="amstep" data-k="'+(ids[i+1]||'')+'"'+(i>=0&&i<ids.length-1?'':' disabled')+'>다음 단계 →</button></div>';
@@ -2996,7 +2997,7 @@ function amInit(){const el=document.getElementById('amap');if(!el)return;const c
           if(rp&&rp.far){flush();svg+='<line x1="'+X(a)+'" y1="'+Y(a)+'" x2="'+X(b)+'" y2="'+Y(b)+'" class="'+cls+' far"/>';run=[b]}
           else{if(rp)rp.p.slice(1,-1).forEach(p=>{const q=toAtlas(a.zone,p[0]+','+p[1]);if(q&&q.c===A.c)run.push(q)});run.push(b)}}}flush()};
     /* 🧭 가는 법 그리기: 걷기 = 금색 점선 · 그리폰 = 하늘색 굵은 곡선 + 타는 곳·내리는 곳 표 · 배·지하철·차원문 = 곧은 선 + 아이콘. o.dim = 다음 구간(흐리게, 표 없음) · o.mini = 전체 보기(아이콘만) */
-    const legDraw=(G,o)=>{o=o||{};const cl=o.dim?' dim':'';const w=p=>Object.assign({},p,{zxy:p.zxy||(p.zx!=null?p.zx+','+p.zy:null)});const mt=c.lv>=40?'탈것':'걷기';
+    const legDraw=(G,o)=>{o=o||{};const cl=o.dim?' dim':o.nx?' nx':'';const w=p=>Object.assign({},p,{zxy:p.zxy||(p.zx!=null?p.zx+','+p.zy:null)});const mt=c.lv>=40?'탈것':'걷기';
       G.segs.forEach(sg=>{const a=sg.P0,b=sg.P1;const ia=a.c===A.c,ib=b.c===A.c;if(!ia&&!ib)return;
         if(sg.k==='walk'){if(!ia||!ib)return;for(const g of amNavLegs([w(a),w(b)],A.c)){svg+='<polyline points="'+g.pts.map(q=>X(q).toFixed(1)+','+Y(q).toFixed(1)).join(' ')+'" class="amwk'+cl+'"/>'}
           if(!o.dim&&!o.mini&&sg.t>=1){const mx=(X(a)+X(b))/2,my=(Y(a)+Y(b))/2;if(Math.hypot(X(b)-X(a),Y(b)-Y(a))>70&&inV(mx,my,0))pins+='<span class="amtl k-walk" style="left:'+mx.toFixed(1)+'px;top:'+my.toFixed(1)+'px">'+TRVI.walk+' '+mt+' '+trvMin(sg.t)+'</span>'}return}
@@ -3006,7 +3007,7 @@ function amInit(){const el=document.getElementById('amap');if(!el)return;const c
             svg+='<path d="'+d+'" class="amfly0'+cl+'"/><path d="'+d+'" class="amfly'+cl+'"/>';mx=(x0+2*cx+x1)/4;my=(y0+2*cy+y1)/4}
           else svg+='<line x1="'+x0.toFixed(1)+'" y1="'+y0.toFixed(1)+'" x2="'+x1.toFixed(1)+'" y2="'+y1.toFixed(1)+'" class="amsea'+cl+'"/>';
           if(o.dim)return;svg+='<circle cx="'+x0.toFixed(1)+'" cy="'+y0.toFixed(1)+'" r="5.5" class="amfpd"/><circle cx="'+x1.toFixed(1)+'" cy="'+y1.toFixed(1)+'" r="5.5" class="amfpd"/>';
-          if(inV(mx,my,10))pins+='<span class="amtl k-'+sg.k+'" style="left:'+mx.toFixed(1)+'px;top:'+my.toFixed(1)+'px">'+ic+' '+(o.mini?'':TRV_K[sg.k]+' ')+trvMin(sg.t)+'</span>';
+          if(inV(mx,my,10))pins+='<span class="amtl k-'+sg.k+(o.nx?' nx':'')+'" style="left:'+mx.toFixed(1)+'px;top:'+my.toFixed(1)+'px">'+ic+' '+(o.mini&&!o.nx?'':TRV_K[sg.k]+' ')+trvMin(sg.t)+'</span>';
           if(o.mini)return;
           if(inV(x0,y0,10))pins+='<span class="amfp" style="left:'+x0.toFixed(1)+'px;top:'+y0.toFixed(1)+'px"><i>'+ic+'</i>타기 · '+esc(a.nm||sg.a||'')+'</span>';
           if(inV(x1,y1,10)&&!(o.end&&Math.hypot(X(o.end)-x1,Y(o.end)-y1)<46))pins+='<span class="amfp ar" style="left:'+x1.toFixed(1)+'px;top:'+y1.toFixed(1)+'px"><i>'+ic+'</i>내리기'+(sg.k==='fly'?'':' · '+esc(b.nm||sg.b||''))+'</span>';return}
@@ -3027,11 +3028,14 @@ function amInit(){const el=document.getElementById('amap');if(!el)return;const c
     const ALLC0=!!ui.amchall;let chainCur=0;if(FO){const CS=amChainSteps(FO.q.id);if(CS){const cur=CS.findIndex(x=>x.id===FO.q.id);chainCS=CS;chainCI=cur;chainCur=cur>=0?CS[cur].no:0;let prev=null;const BADG=[];
       /* 2026-12-01 용현 「연계퀘가 정리가 안 된 거 같아」: 기본은 지금 단계와 다음 단계만 — 다른 단계 선·번호표는 「전체 길」을 켤 때만 */const ALLC=ALLC0||cur<0;
       CS.forEach((st2,j)=>{if(!ALLC&&j!==cur&&j!==cur+1){prev=null;return}const P=st2.P.filter(p=>p.c===A.c);if(!P.length){if(st2.P[0]&&j!==cur)OCS.push({c:st2.P[0].c,p:st2.P[0],no:st2.no,t:st2.no+'단계'});prev=null;return}const done=mqDone(c,st2.q);
-        const seq=(prev?[prev]:[]).concat(P);if(j!==cur){for(const g of amNavLegs(seq,A.c)){if(!g.far){chainTot+=g.L}const pl=g.pts.map(p=>X(p).toFixed(1)+','+Y(p).toFixed(1)).join(' ');
+        const seq=(prev?[prev]:[]).concat(P);const NX1=PVE&&cur>=0&&j===cur+1&&!done;if(j!==cur){for(const g of amNavLegs(seq,A.c)){if(!g.far){chainTot+=g.L}
+            /* 2026-12-01 용현 「이 줄이 생기는 이유가 뭐야?」: 다음 단계 길이 다른 지역이면 직선 대신 그리폰·배 길로 */if(NX1&&(g.far||g.est)){const TG=amLeg(c,g.pts[0],g.pts[g.pts.length-1]);if(TG&&TG.mix){legDraw(TG,{mini:1,nx:1});continue}}const pl=g.pts.map(p=>X(p).toFixed(1)+','+Y(p).toFixed(1)).join(' ');
             svg+='<polyline points="'+pl+'" class="amch'+(done?' done':PVE&&cur>=0?(j===cur+1?' nx1':j>cur+1?' lt':''):'')+(g.far?' far':'')+'"/>'}}
         else if(prev&&ALLC){for(const g of amNavLegs([prev,P[0]],A.c)){if(!g.far)chainTot+=g.L;svg+='<polyline points="'+g.pts.map(p=>X(p).toFixed(1)+','+Y(p).toFixed(1)).join(' ')+'" class="amch'+(g.far?' far':'')+'"/>'}}
         chainN++;const g0=P[0];const x=X(g0),y=Y(g0);/* 같은 곳(같은 NPC)에서 받는 단계는 한 표로 묶음 — 예전엔 번호 동그라미를 옆으로 줄줄이 놓아(1 2 3 4 5 6 8 9 10) 무슨 뜻인지 알 수 없었음 */
         let g=BADG.find(b=>Math.abs(b.x-x)<22&&Math.abs(b.y-y)<18);if(!g){g={x,y,S:[],p:g0};BADG.push(g)}g.S.push({no:st2.no,id:st2.id,n:st2.q.n,on:j===cur,done,nx:PVE&&cur>=0&&j===cur+1&&!done});
+        /* 다음 단계가 끝나는 곳 이름표(지금 단계 점들과 떨어져 있을 때만) — 누르면 그 단계로 */if(NX1&&cur>=0){const CP=CS[cur].P.filter(p=>p.c===A.c);const KN2={g:'받기',ob:'할 일',r:'반납'};const tg=P.slice().reverse().find(p=>p.kind!=='g'&&CP.every(q=>Math.hypot(X(q)-X(p),Y(q)-Y(p))>44));
+          if(tg){const x=X(tg),y=Y(tg);const lb=st2.no+'단계 '+(KN2[tg.kind]||'');/* 폰: 아래 정보 칸에 가리면 가장자리 화살표로 */let vh=H;{const pn=document.getElementById('ampanel');if(pn&&pn.offsetHeight){const R0=el.getBoundingClientRect(),pr=pn.getBoundingClientRect();if(!(pr.width<W*.7&&pr.left>R0.left)&&pr.top>R0.top+120)vh=pr.top-R0.top}}if(inV(x,y,12)&&y<vh-6)pins+='<button class="amnxl" data-amst="'+st2.id+'" style="left:'+x.toFixed(1)+'px;top:'+y.toFixed(1)+'px"><b>'+lb+'</b> '+esc(String(tg.nm||'').split(' · ')[0])+'</button>';else OFF.push({x,y,p:tg,t:lb,z:tg.zone})}}
         prev=P[P.length-1]});
       /* 1,2,3,5 → 「1~3·5」 */const rng=a=>{const o=[];a.forEach(v=>{const l=o[o.length-1];if(l&&v===l[1]+1)l[1]=v;else o.push([v,v])});return o.map(r=>r[0]===r[1]?r[0]:r[0]+'~'+r[1]).join('·')};
       BADG.forEach(g=>{if(!inV(g.x,g.y,20)){if(!g.S.every(t=>t.on))OFF.push({x:g.x,y:g.y,p:g.p,t:rng(g.S.filter(t=>!t.on).map(t=>t.no))+'단계',z:g.p.zone});return}const on=g.S.find(t=>t.on),left=g.S.filter(t=>!t.done||t.on),dn=g.S.filter(t=>t.done&&!t.on);
