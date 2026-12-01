@@ -4084,7 +4084,7 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=0bed2e67" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v6ffb55 @12/01 17:02 */
+<script>/* v256420 @12/01 17:18 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -4097,7 +4097,7 @@ const SBX=PVP||QA;
 const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);if(UI2&&typeof document!=='undefined')document.documentElement.classList.add('ui2');
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
-const BUILD='12/01 17:02';
+const BUILD='12/01 17:18';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -6306,11 +6306,13 @@ const _wtip=new WeakMap();
 function wTipW(w,c){if(!w||!c)return w;const k=c.cls+'/'+c.spec;const m=_wtip.get(w);if(m&&m.k===k)return m.r;const S=w.scrit||w.crit||0;const sp=c.spec||'';
   const r=Object.assign({},w,{fap:/^feral/.test(sp)?(w.ap||0):0,hcrit:(c.cls==='priest'&&w.heal>0)||(c.cls==='paladin'&&sp==='holy')?S:0,kcws:c.cls==='druid'&&sp==='balance'?S:0,
     kchw:c.cls==='shaman'&&sp==='restoration'&&w.heal>0?S:0,kclb:c.cls==='shaman'&&sp==='elemental-combat'?S:0,rhit:c.cls==='hunter'?(w.hit||0):0,
-    /* 주무기 속도 배율 (dpsW · mhSpdF): 전투 도적 기준 2.8초·사악한 일격 3.5초마다 · 고양 주술사 기준 4.0초(시뮬 Default 장비 검은바위 학살자)·폭풍의 일격 8초마다(정규화 3.3)
-       — 고양은 양손만, 질풍의 무기는 휘두를 때마다 확률(1.5초 내부 재사용)이라 양손 속도엔 거의 안 갈림 → 폭풍의 일격 몫만
+    /* 주무기 속도 배율 (dpsW · mhSpdF): 전투 도적 기준 2.8초·사악한 일격 3.5초마다 · 고양 주술사 기준 4.0초(시뮬 Default 장비 검은바위 학살자)·약 5.7초마다
+       — 고양은 양손만. 폭풍의 일격 8초(블리자드)마다 1회 + 그 일격에서 질풍의 무기 20%·추가 공격 2회(게임 툴팁) = 8 ÷ 1.4
+       — 평타에서 나는 질풍은 속도로 안 갈림(느리면 덜 휘두르고 한 대가 셈). 질풍 추가 공격의 전투력 몫(정규화 안 됨)은 빠짐 → 실제론 느린 쪽이 조금 더 유리
+       · 도적 주무기의 순간 효과 독(휘두를 때마다 20%, 빠른 무기가 유리)은 빠짐 — 사악한 일격 간격(특성상 약 3초)과 서로 상쇄돼 3.5로 둠
        · 무기 전사 기준 3.8초(시뮬 Arms 장비 운명·아케이나이트 수확기)·약 3초마다(필사의 일격 6초 + 격돌 10초 + 소용돌이·제압 몫). 분노는 속도 정규화(블리자드)라 안 갈림
        · 징벌 성기사는 안 함: 지휘의 문장(느린 무기)·정의의 문장(빠른 무기)을 번갈아 써서 양쪽 끝이 다 좋음 — 한쪽 배율로는 틀림 */
-    mhRef:c.cls==='rogue'&&sp==='combat'?2.8:c.cls==='shaman'&&sp==='enhancement'?4.0:c.cls==='warrior'&&sp==='arms'?3.8:0,mhT:c.cls==='shaman'?8:c.cls==='warrior'?3.0:3.5});_wtip.set(w,{k,r});return r}
+    mhRef:c.cls==='rogue'&&sp==='combat'?2.8:c.cls==='shaman'&&sp==='enhancement'?4.0:c.cls==='warrior'&&sp==='arms'?3.8:0,mhT:c.cls==='shaman'?5.7:c.cls==='warrior'?3.0:3.5});_wtip.set(w,{k,r});return r}
 function wOf(c){return wTipW(wOf_(c),c)}
 /* 이중 특성 (40레벨~): 둘째 특성으로 보기 · 두 특성 다 좋은 템 표시 */
 function dspOn(c){return (c.lv||1)>=40&&c.spec2&&c.spec2!==c.spec}
