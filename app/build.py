@@ -88,6 +88,8 @@ def _build_fix(c, steps, fx):
         if not pick:
             tr = T[tid]['t'] if tid in T else None
             C = sorted((k for k, v in T.items() if v['t'] == tr and ok(k, final.get(k, 0))), key=lambda k: (T[k].get('tier', 0), T[k].get('col', 0)))
+            if not C:  # 가이드가 다른 트리에 점을 더 씀(수양 31/14/5 → 31/20/0): 다른 트리에서 지금 찍을 수 있는 목표 특성
+                C = sorted((k for k in T if ok(k, final.get(k, 0))), key=lambda k: (T[k].get('tier', 0), T[k].get('col', 0)))
             pick = C[0] if C else None
         if not pick:
             return None
