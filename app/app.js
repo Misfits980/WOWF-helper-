@@ -2220,8 +2220,10 @@ function wTipW(w,c){if(!w||!c)return w;const k=c.cls+'/'+c.spec;const m=_wtip.ge
   const r=Object.assign({},w,{fap:/^feral/.test(sp)?(w.ap||0):0,hcrit:(c.cls==='priest'&&w.heal>0)||(c.cls==='paladin'&&sp==='holy')?S:0,kcws:c.cls==='druid'&&sp==='balance'?S:0,
     kchw:c.cls==='shaman'&&sp==='restoration'&&w.heal>0?S:0,kclb:c.cls==='shaman'&&sp==='elemental-combat'?S:0,rhit:c.cls==='hunter'?(w.hit||0):0,
     /* 주무기 속도 배율 (dpsW · mhSpdF): 전투 도적 기준 2.8초·사악한 일격 3.5초마다 · 고양 주술사 기준 4.0초(시뮬 Default 장비 검은바위 학살자)·폭풍의 일격 8초마다(정규화 3.3)
-       — 고양은 양손만, 질풍의 무기는 휘두를 때마다 확률(1.5초 내부 재사용)이라 양손 속도엔 거의 안 갈림 → 폭풍의 일격 몫만 */
-    mhRef:c.cls==='rogue'&&sp==='combat'?2.8:c.cls==='shaman'&&sp==='enhancement'?4.0:0,mhT:c.cls==='shaman'?8:3.5});_wtip.set(w,{k,r});return r}
+       — 고양은 양손만, 질풍의 무기는 휘두를 때마다 확률(1.5초 내부 재사용)이라 양손 속도엔 거의 안 갈림 → 폭풍의 일격 몫만
+       · 무기 전사 기준 3.8초(시뮬 Arms 장비 운명·아케이나이트 수확기)·약 3초마다(필사의 일격 6초 + 격돌 10초 + 소용돌이·제압 몫). 분노는 속도 정규화(블리자드)라 안 갈림
+       · 징벌 성기사는 안 함: 지휘의 문장(느린 무기)·정의의 문장(빠른 무기)을 번갈아 써서 양쪽 끝이 다 좋음 — 한쪽 배율로는 틀림 */
+    mhRef:c.cls==='rogue'&&sp==='combat'?2.8:c.cls==='shaman'&&sp==='enhancement'?4.0:c.cls==='warrior'&&sp==='arms'?3.8:0,mhT:c.cls==='shaman'?8:c.cls==='warrior'?3.0:3.5});_wtip.set(w,{k,r});return r}
 function wOf(c){return wTipW(wOf_(c),c)}
 /* 이중 특성 (40레벨~): 둘째 특성으로 보기 · 두 특성 다 좋은 템 표시 */
 function dspOn(c){return (c.lv||1)>=40&&c.spec2&&c.spec2!==c.spec}
