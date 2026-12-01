@@ -66,12 +66,15 @@ const WHY={rogue:'주무기 DPS가 딜을 가장 크게 정해요. 그다음 적
    3) 탱커는 시뮬이 딜 기준이라 생존 능력치(forg 탱커 표)를 쓰고 적중·치명타만 조금 더함 */
 const FB={str:{str:1,agi:.6,ap:.5,sta:.25},agi:{agi:1,str:.5,ap:.5,sta:.2},tank:{str:1,agi:.6,ap:.5,sta:.6,def:.4,armor:.01,block:.2},heal:{heal:1,int:.6,spi:.5,mp5:1.5,sta:.1,dpsWand:.5},cast:{sp:1,int:.5,spi:.3,sta:.15,dpsWand:1},ranged:{agi:1,ap:.4,int:.3,sta:.2,dpsRanged:2.5}};
 const FL={dpsMain:1.5,dpsOff:.75};
-const FS={warrior:{arms:['str',{dps2h:2}],fury:['str',FL],protection:['tank',{dps1h:1.2}]},paladin:{holy:['heal'],protection:['tank',{str:.7,agi:.35,sp:.55,int:.3,sta:1,def:.6,armor:.02,block:.3,dps1h:.7}],retribution:['str',{agi:.5,int:.35,sp:.3,holy:.3,sta:.2,dps2h:2}]},
+const FS={warrior:{arms:['str',{dps2h:2}],fury:['str',FL],protection:['tank',{dps1h:1.2}]},paladin:{holy:['heal',{scrit:8,mp5:1.22}],protection:['tank',{str:.7,agi:.35,sp:.55,int:.3,sta:1,def:.6,armor:.02,block:.3,dps1h:.7}],retribution:['str',{agi:.5,int:.35,sp:.3,holy:.3,sta:.2,dps2h:2}]},
   hunter:{'beast-mastery':['ranged'],marksmanship:['ranged'],survival:['ranged']},rogue:{assassination:['agi',FL],combat:['agi',FL],subtlety:['agi',FL]},
-  priest:{discipline:['heal',{spi:.65,int:.5}],holy:['heal',{spi:.65,int:.5}],'shadow-magic':['cast',{shadow:.9}]},shaman:{'elemental-combat':['cast',{spi:.1,mp5:1,nature:.6,fire:.4}],enhancement:['str',{agi:.5,int:.35,sp:.12,sta:.2,dps2h:2}],restoration:['heal',{spi:.2}]},
+  priest:{discipline:['heal',{spi:.65,int:.5,mp5:1.6}],holy:['heal',{spi:.65,int:.5,sta:.5}],'shadow-magic':['cast',{shadow:.9}]},shaman:{'elemental-combat':['cast',{spi:.1,mp5:1,nature:.6,fire:.4}],enhancement:['str',{agi:.5,int:.35,sp:.12,sta:.2,dps2h:2}],restoration:['heal',{spi:.2,mp5:1.25}]},
   mage:{arcane:['cast',{arcane:.9}],fire:['cast',{fire:1}],frost:['cast',{frost:.8}]},warlock:{affliction:['cast',{sta:.3,shadow:.9}],demonology:['cast',{sta:.3,shadow:.8,fire:.2}],destruction:['cast',{sta:.3,shadow:.7,fire:.3}]},
-  druid:{balance:['cast',{dpsWand:0,nature:.5,arcane:.5}],'feral-cat':['str',{agi:.8,dps2h:2}],'feral-bear':[null,{str:1,agi:.8,ap:.5,sta:.5,armor:.02,def:.4,dps2h:2}],restoration:['heal',{dpsWand:0}]}};
+  druid:{balance:['cast',{dpsWand:0,nature:.5,arcane:.5}],'feral-cat':['str',{agi:.8,dps2h:2}],'feral-bear':[null,{str:1,agi:.8,ap:.5,sta:.5,armor:.02,def:.4,dps2h:2}],restoration:['heal',{dpsWand:0,mp5:1}]}};
 const WSRC={};
+/* 치유사 점수: forg 기본표를 가이드 능력치 순서에 맞춤(아이템 예산 1점당 값으로 비교 — BCOST). 신성 성기사 치명타 8·5초당 마나 1.22,
+   신성 사제 체력 0.5, 수양 5초당 마나 1.6, 복원 주술사 5초당 마나 1.25, 회복 드루이드 5초당 마나 1 */
+const HGD={'paladin/holy':'Method','priest/holy':'Method','priest/discipline':'Icy Veins','shaman/restoration':'Method','druid/restoration':'Method'};
 /* 시뮬 기본 장비가 이미 적중 상한을 채운 특성(야수·생존 사냥꾼 0.1·0.6, 방어 전사 0.4)은 적중 값이 0 가까이 나옴.
    상한 전 값은 보통 치명타 이상이라 치명타 값으로 둠. 상한 넘은 캐릭터는 hitInfo·capF가 따로 깎음 */
 function simU(sim){const u=Object.assign({},sim.unscored||{});if(u.crit&&u.hit!=null&&u.hit<u.crit*.3)u.hit=u.crit;return u}
@@ -80,7 +83,7 @@ for(const c in FS)for(const s in FS[c]){if(!W[c]||!W[c][s])continue;const [b,ex]
   if(sim&&role!=='tank'){const keep={sta:w.sta||0};/* 시뮬엔 마법봉이 없어 forg 기본표 값(시전자 1)을 남김 — 레벨업 중 마법봉 DPS가 0점이던 것 */if(w.dpsWand!=null)keep.dpsWand=w.dpsWand;w=Object.assign({},sim.weights,keep);const u=simU(sim);
     if(role==='cast'){w.scrit=u.crit||0;w.shit=u.hit||0}else{w.crit=u.crit||0;w.hit=u.hit||0}src='포에버 시뮬레이터 ('+(SIM_KO[sim.preset]||sim.preset)+')'}
   else if(role==='tank'){const u=sim?simU(sim):{};Object.assign(w,{dodge:12,hit:(u.hit||14)*.4,crit:(u.crit||12)*.25});if(s!=='feral-bear')Object.assign(w,{parry:10,blockp:6})}
-  else if(role==='heal')w.scrit=6;
+  else if(role==='heal'){w.scrit=(ex&&ex.scrit)||6;if(HGD[c+'/'+s])src='forg 기본표 · 순서는 '+HGD[c+'/'+s]+'에 맞춤'}
   else if(role==='cast')Object.assign(w,{scrit:10,shit:15});
   else Object.assign(w,{crit:13,hit:15});
   /* 포에버 새 능력치: 회피·막기 당할 확률 감소(근접·원거리 물리 딜) · 원거리 전투력(사냥꾼) */
@@ -107,6 +110,13 @@ function mhSpdF(it,w){const ref=w&&w.mhRef;if(!ref||!it)return 1;const sp=mhSpd(
 function whyOf(c){if(gmEff(c)==='solo')return {priest:'사냥용: 마법봉 DPS와 주문력·지능·정신력을 봐요. 힐 템보다 딜 템이 위로 와요.',paladin:'사냥용: 양손 무기 DPS와 힘을 봐요. 신성 성기사도 레벨업은 근접으로 해요.',shaman:'사냥용: 무기 DPS·힘과 주문력을 함께 봐요.',druid:'사냥용: 주문력·지능을 봐요(조화처럼 사냥).'}[c.cls];const v=WHY[c.cls];return typeof v==='string'?v:(v&&v[c.spec])||''}
 /* Method(method.gg) 포에버 능력치 순서 — 2026-12-01 크롬으로 읽음. 「~」는 그대로 보여 줄 글(가속처럼 앱 점수에 없는 능력치·상한). 근접은 무기 DPS를 맨 앞에 둠(Method 장비 쪽 설명). 야성 드루이드는 Method에 순서가 없어 앱 계산 그대로 */
 const PRIO_G={"rogue/combat": ["dps", "hit=exp", "agi", "crit", "str"], "rogue/assassination": ["dps", "hit=exp", "agi", "crit", "str"], "rogue/subtlety": ["dps", "hit=exp", "agi", "crit", "str"], "shaman/enhancement": ["dps", "hit", "str", "int", "crit=agi"], "shaman/elemental-combat": ["~적중 % (17%까지)", "sp", "~가속", "scrit", "int", "mp5"], "shaman/restoration": ["heal", "scrit", "int", "mp5", "spi"], "druid/balance": ["spen", "~적중 % (17%까지)", "~가속", "sp", "scrit", "arcane=nature"], "druid/restoration": ["heal", "int", "spi", "mp5", "scrit", "~가속"], "hunter/beast-mastery": ["rdps", "agi=int", "str"], "hunter/marksmanship": ["rdps", "agi=int", "str"], "hunter/survival": ["rdps", "agi=int", "str"], "mage/arcane": ["~적중 % (17%까지)", "sp", "scrit", "spen", "~가속", "int"], "mage/fire": ["~적중 % (17%까지)", "sp", "scrit", "~가속", "spen", "int"], "mage/frost": ["~적중 % (17%까지)", "sp", "scrit", "~가속", "int", "spen"], "paladin/holy": ["heal", "int", "scrit", "mp5", "spi", "~가속"], "paladin/protection": ["def", "sta", "hit", "exp", "sp", "blockp"], "paladin/retribution": ["dps", "hit", "exp", "sp", "str=ap", "int"], "priest/holy": ["~치유량 ≥ 정신력", "mp5", "int", "sta", "scrit"], "priest/discipline": ["heal", "mp5", "spi", "int", "scrit"], "priest/shadow-magic": ["~적중 % (17%까지)", "sp", "scrit", "int", "spi"], "warlock/affliction": ["~적중 % (17%까지)", "sp", "shadow", "spen", "scrit", "int"], "warlock/demonology": ["~적중 % (17%까지)", "sp", "fire=shadow", "spen", "scrit", "~가속"], "warlock/destruction": ["~적중 % (17%까지)", "spen", "sp", "~가속", "fire", "shadow"], "warrior/arms": ["dps", "~적중 % (8%까지)", "crit", "~가속", "str", "agi"], "warrior/fury": ["dps", "~적중 % (8%까지)", "crit", "~가속", "str", "agi"], "warrior/protection": ["sta", "~회피·막기 당할 확률 감소 % (6.5%까지)", "~적중 % (8%까지)", "~방어 숙련 (440까지)", "armor", "crit"]};
+/* 아이템 예산 1점당 비용(체력 = 1) — 포에버 희귀·영웅 방어구 1195개에서 맞춘 값(치명타·적중은 1%당). 능력치 순서를 1점이 아니라 「같은 예산」으로 비교할 때 씀 */
+const BCOST={str:1.017,agi:.978,sta:1,int:.935,spi:.967,heal:.42,sp:.64,mp5:2.065,scrit:13.16,crit:13.16,hit:10.26,shit:10.26,ap:.507,def:1.267};
+/* 가이드 순서(PRIO_G)와 앱 점수 순서가 다르면 앱 순서를 돌려줌 — 딜러·탱커는 시뮬 값을 그대로 두고 화면에 알리기만 */
+function prioGap(c){const G=PRIO_G[c.cls+'/'+c.spec];if(!G)return '';const w=wOf_(c);const v=k=>w[k]/BCOST[k];
+  const grp=G.filter(x=>x[0]!=='~').map(x=>x.split('=').filter(k=>BCOST[k]&&w[k]>0)).filter(g=>g.length);if(grp.length<2)return '';
+  let bad=0;for(let i=0;i<grp.length;i++)for(let j=i+1;j<grp.length;j++)for(const a of grp[i])for(const b of grp[j])if(v(a)<v(b))bad++;
+  return bad?[].concat(...grp).sort((a,b)=>v(b)-v(a)).map(k=>STAT_KO[k]).join(' > '):''}
 function prioLine(c){const w=wOf(c);const nm=k=>k==='dps'?'무기 DPS':k==='rdps'?'원거리 DPS':/crit|hit|dodge|parry|blockp/.test(k)?STAT_KO[k].replace(' %',' %'):STAT_KO[k];
   /* '장비 한 칸에 흔히 붙는 양' × 1당 값으로 줄 세움 — 흔한 양은 내 레벨 −12~내 레벨 템에서 그 능력치가 붙은 값의 가운데(statTyp).
      예전엔 %는 1, 나머지는 다 5로 쳐서 치유량(한 칸에 20~40)이 낮게 잡혀 수양 사제가 「치명타 % > 치유량」으로 보였음 (사용자 2026-11-27) */
@@ -2440,7 +2450,7 @@ function gear(c){/* 퀘스트 자료가 있어야 다른 직업·호드·이미 
       +(isTank(c)?seg('tmode',c.tmode||'bal',TMODE):gmOther(c)?'<span class="gmnote" title="이 특성은 힐 기준으로 추천해요">'+gic('img/role-dp.png')+'사냥은 '+(c._dsp===2?'첫째':'둘째')+' 특성('+esc(((D_CLS[c.cls].specs.find(x=>x.id===gmOther(c)))||{}).name||'')+')</span>':(W[c.cls]||{})[c.spec]&&W[c.cls][c.spec].heal&&SOLO[c.cls]?seg('gmode',c.gmode||'heal',[['heal','힐','파티·던전','img/role-hl.png'],['solo','사냥','혼자 레벨업','img/role-dp.png']]):c.cls==='warrior'&&c.spec==='fury'?seg('wset',c.wset==='2h'?'2h':'dw',WSET):'')+'</div>'}
   if(gs==='up'&&ui.dsp==='2'&&!dspOn(me())&&(c.lv||1)>=40){h+=dspPick(c);return h+'</div></div>'}
   if(gs==='me')h+=slotPanel(c,ui.gslot);
-  const prioCard=(()=>{const P=prioLine(c);return '<div class="card prio"><div class="ph2"><b>📊 '+esc((CINFO[c.cls]||[])[0]||'')+' '+esc(sp?sp.name:'')+' 능력치 우선순위</b></div><div class="pl">'+P.map((x,i)=>'<span><i>'+(i+1)+'</i>'+esc(x)+'</span>').join('<em>›</em>')+'</div>'+(whyOf(c)?'<p class="note">'+esc(whyOf(c))+'</p>':'')+'<p class="mute src">기준: '+esc(gmEff(c)==='solo'?'사냥용 표(forg 기본표 바탕)':(WSRC[c.cls+'/'+c.spec]||'forg 기본표'))+' · forg.gg와 같은 공식</p></div>'})();
+  const prioCard=(()=>{const P=prioLine(c);return '<div class="card prio"><div class="ph2"><b>📊 '+esc((CINFO[c.cls]||[])[0]||'')+' '+esc(sp?sp.name:'')+' 능력치 우선순위</b></div><div class="pl">'+P.map((x,i)=>'<span><i>'+(i+1)+'</i>'+esc(x)+'</span>').join('<em>›</em>')+'</div>'+(whyOf(c)?'<p class="note">'+esc(whyOf(c))+'</p>':'')+(gmEff(c)!=='solo'&&prioGap(c)?'<p class="note pgap">앱 점수로 보면 '+esc(prioGap(c))+' 순이라 가이드 순서와 달라요. 장비 추천은 이 점수(아래 기준)로 골라요.</p>':'')+'<p class="mute src">기준: '+esc(gmEff(c)==='solo'?'사냥용 표(forg 기본표 바탕)':(WSRC[c.cls+'/'+c.spec]||'forg 기본표'))+' · forg.gg와 같은 공식</p></div>'})();
   if(gs==='up')h+=upAll(c,nowU,soonU,RL);
   if(gs!=='up')return h+'</div></div>';
   h+=(PV?setFold(c):setCard(c))+setCmpCard(c);
@@ -5667,12 +5677,14 @@ function klass(c0){if((c0.lv||1)>=40&&ui.dsp==='2'&&!dspOn(c0)){const r=c0;retur
     const op=sp.open;const opH=op&&op.open&&op.open.length?'<div class="card krot kopen"><h3>'+(role==='치유'?'💚 보스전 치유 순서':role==='탱커'?'🛡️ 보스전 탱킹 여는 법':'⚔️ 딜 사이클 여는 법')+' <small>보스 · 60레벨 기준'+(L<60&&/\[[^\]@]+@(\d+)/.test(op.open.join(' ')+(op.pre||'')+(op.cd||''))&&[op.pre||'',op.cd||''].concat(op.open).some(t=>[...t.matchAll(/@(\d+)/g)].some(m=>+m[1]>L))?' · 흐린 기술은 '+L+'레벨엔 아직 없어요':'')+'</small></h3>'+(op.pre?'<p class="kpre"><b>시작 전</b> '+rotHtml(C,op.pre,L)+'</p>':'')+'<ol class="kop">'+op.open.map(t=>'<li>'+rotHtml(C,t,L)+'</li>').join('')+'</ol>'+(op.cd?'<p class="kcd"><b>큰 기술</b> '+rotHtml(C,op.cd,L)+'</p>':'')+(op.src?'<p class="mute src">'+esc(op.src)+'</p>':'')+'</div>':'';
     /* 포에버에서 달라진 점·레벨업 팁 (data/guides/spec-tips.json) — 미리보기 */
     const tp=PV&&sp.tips;const tpH=tp?'<div class="card ktip"><h3>포에버에서 달라진 점</h3><ul>'+(tp.ch||[]).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'+((tp.tip||[]).length?'<h4>'+(L>=60?'알아 두면 좋은 것':'레벨업 팁')+'</h4><ul>'+tp.tip.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+'<p class="mute src">와우헤드 포에버 직업 가이드(10월~11월 갱신) 정리 · 패치로 바뀔 수 있어요</p></div>':'';
-    h+='<p class="note kn">흐린 기술은 아직 못 배운 거예요 · 작은 숫자는 배우는 레벨</p>'+tpH+(L>=40?opH:'')+(L<30?blk('🌱 초반 (레벨업)',sp.early,'혼자 사냥하며 올릴 때')+blk('🔁 기본 운영',sp.rot,'던전·만렙까지 쓰는 기본 순서'):blk('🔁 기본 운영',sp.rot,'던전·만렙까지 쓰는 기본 순서')+blk('🌱 초반 (레벨업)',sp.early,'혼자 사냥하며 올릴 때'))+blk('🏰 후반',sp.late,'60레벨·레이드')+(L<40?opH:'')}
+    /* 레벨업 카드 2개: 가이드(sp.lvg, leveling.json)가 있으면 그 가이드의 레벨 구간을 부제로 */
+    const lg=sp.lvg;const esub=lg?(lg.esub||'혼자 사냥하며 올릴 때')+' · 레벨업 가이드':'혼자 사냥하며 올릴 때',rsub=lg?(lg.rsub||'던전·만렙까지 쓰는 기본 순서')+' · 레벨업 가이드':'던전·만렙까지 쓰는 기본 순서';
+    h+='<p class="note kn">흐린 기술은 아직 못 배운 거예요 · 작은 숫자는 배우는 레벨</p>'+tpH+(L>=40?opH:'')+(L<30?blk('🌱 초반 (레벨업)',sp.early,esub)+blk('🔁 기본 운영',sp.rot,rsub):blk('🔁 기본 운영',sp.rot,rsub)+blk('🌱 초반 (레벨업)',sp.early,esub))+blk('🏰 후반',sp.late,'60레벨·레이드')+(L<40?opH:'')}
   if(sec==='learn')h+=learnView(c,C,L);
   if(sec==='prof')h+=PVE?pfView(c):profView(c);
   /* 60 빌드(sp.bsrc)·보스전 순서와 후반(sp.open.src, openers.json)은 Method·Icy Veins — 나머지만 forg */
   const osrc=sp&&sp.open&&sp.open.src;
-  h+='<p class="note kn">출처: '+(sec==='rot'&&osrc?'보스전 순서·후반 = '+esc(osrc)+' · 기본 운영·초반 = forg.gg 직업 가이드':sec==='tal'&&sp&&sp.bsrc?'60 완성 빌드 = 위 안내에 적힌 가이드 · 그 밖은 forg.gg 직업 가이드':'forg.gg 직업 가이드 (Wowhead·Mobalytics 빌드 정리)')+' · 게임 업데이트로 바뀔 수 있어요</p>';
+  h+='<p class="note kn">출처: '+(sec==='rot'&&osrc?'보스전 순서·후반 = '+esc(osrc)+' · 기본 운영·초반 = '+(sp.lvg?esc(sp.lvg.src):'forg.gg 직업 가이드'):sec==='tal'&&sp&&sp.bsrc?'60 완성 빌드 = 위 안내에 적힌 가이드 · 그 밖은 forg.gg 직업 가이드':'forg.gg 직업 가이드 (Wowhead·Mobalytics 빌드 정리)')+' · 게임 업데이트로 바뀔 수 있어요</p>';
   return h+'</div>'}
 
 /* ===== 직업: 특성 칸 (게임 특성 창처럼 3개 트리, 칸·선행 화살표) ===== */

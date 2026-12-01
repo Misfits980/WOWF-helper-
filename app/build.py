@@ -149,6 +149,18 @@ _OPN_RAW = json.loads(rd(ROOT / 'data/guides/openers.json')) if (ROOT / 'data/gu
 _OPN_MISS = []
 # 전문화별 「포에버에서 달라진 점·레벨업 팁」(data/guides/spec-tips.json, 우리 말로 정리)
 _STIP = {k: v for k, v in json.loads(rd(ROOT / 'data/guides/spec-tips.json')).items() if not k.startswith('_')} if (ROOT / 'data/guides/spec-tips.json').exists() else {}
+# 레벨업 카드(🌱 초반 · 🔁 기본 운영, data/guides/leveling.json): 직업별 Method 레벨업 가이드. '직업/특성' 칸이 있으면 그 특성만 따로(수양 = Icy Veins)
+_LVG = json.loads(rd(ROOT / 'data/guides/leveling.json')) if (ROOT / 'data/guides/leveling.json').exists() else {}
+def _lvg(cid, c, s, key):
+    """key = 'early' | 'rot'. 가이드에 있으면 그것, 없으면 forg"""
+    o = _LVG.get(cid + '/' + s['id']) or _LVG.get(cid) or {}
+    if not o.get(key):
+        return [[_enko(r['when']), _enko(r['txt'])] for r in s['early' if key == 'early' else 'rotation']]
+    R = _resolver(cid, c, s)
+    return [[w, R(t)] for w, t in o[key]]
+def _lvsrc(cid, s):
+    o = _LVG.get(cid + '/' + s['id']) or _LVG.get(cid) or {}
+    return {'src': o['src'], 'esub': o.get('esub', ''), 'rsub': o.get('rsub', '')} if o.get('src') else None
 def _late(cid, c, s):
     """「후반(60·레이드)」 운영: openers.json 에 late 가 있으면 그것(가이드 출처), 없으면 forg"""
     o = _OPN_RAW.get(cid + '/' + s['id']) or {}
@@ -191,8 +203,7 @@ for cid, c in cls.items():
         # 특성 칸(게임처럼 줄·칸·선행 화살표)을 그리려고 모든 특성을 넣음: [이름, 트리, 최대, 아이콘, 설명, 줄, 칸, 선행]
         'talents': {k: [_TKN.get(cid + '/' + k) or v['n'], v['t'], v['max'], v.get('icon', ''), _enko(_TKO.get(cid + '/' + k) or (v.get('d') or '')[:110]), v.get('tier', 0), v.get('col', 0), v.get('req') or 0] for k, v in c['talents'].items()},
         'specs': [{'id': s['id'], 'name': s['name'], 'icon': s['icon'], 'steps': s['steps'],
-                   'rot': [[_enko(r['when']), _enko(r['txt'])] for r in s['rotation']],
-                   'early': [[_enko(r['when']), _enko(r['txt'])] for r in s['early']],
+                   'rot': _lvg(cid, c, s, 'rot'), 'early': _lvg(cid, c, s, 'early'), 'lvg': _lvsrc(cid, s),
                    'late': _late(cid, c, s), 'open': _opener(cid, c, s), 'tips': _STIP.get(cid + '/' + s['id']), 'bsrc': s.get('bsrc', '')} for s in c['specs']],
     }
 if _OPN_MISS:
