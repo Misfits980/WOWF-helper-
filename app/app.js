@@ -92,7 +92,7 @@ function dpsW(it,slot,w){if(slot==='ranged')return it.cs==='2.19'?(w.dpsWand??0)
   if(slot==='off')return w.dpsOff??((w.dpsMain??w.dps1h??0)*.35);
   if(it.sl==='2h')return w.dps2h??w.dpsMain??w.dps1h??0;
   return w.dpsMain??w.dps1h??(w.dps2h!=null?w.dps2h*.6:0)}
-function whyOf(c){if(c.gmode==='solo'&&SOLO[c.cls]&&(W[c.cls]||{})[c.spec]&&W[c.cls][c.spec].heal)return {priest:'사냥용: 마법봉 DPS와 주문력·지능·정신력을 봐요. 힐 템보다 딜 템이 위로 와요.',paladin:'사냥용: 양손 무기 DPS와 힘을 봐요. 신성 성기사도 레벨업은 근접으로 해요.',shaman:'사냥용: 무기 DPS·힘과 주문력을 함께 봐요.',druid:'사냥용: 주문력·지능을 봐요(조화처럼 사냥).'}[c.cls];const v=WHY[c.cls];return typeof v==='string'?v:(v&&v[c.spec])||''}
+function whyOf(c){if(gmEff(c)==='solo')return {priest:'사냥용: 마법봉 DPS와 주문력·지능·정신력을 봐요. 힐 템보다 딜 템이 위로 와요.',paladin:'사냥용: 양손 무기 DPS와 힘을 봐요. 신성 성기사도 레벨업은 근접으로 해요.',shaman:'사냥용: 무기 DPS·힘과 주문력을 함께 봐요.',druid:'사냥용: 주문력·지능을 봐요(조화처럼 사냥).'}[c.cls];const v=WHY[c.cls];return typeof v==='string'?v:(v&&v[c.spec])||''}
 function prioLine(c){const w=wOf(c);const nm=k=>k==='dps'?'무기 DPS':k==='rdps'?'원거리 DPS':/crit|hit|dodge|parry|blockp/.test(k)?STAT_KO[k].replace(' %',' %'):STAT_KO[k];
   /* '장비 한 칸에 흔히 붙는 양' × 1당 값으로 줄 세움 — 흔한 양은 내 레벨 −12~내 레벨 템에서 그 능력치가 붙은 값의 가운데(statTyp).
      예전엔 %는 1, 나머지는 다 5로 쳐서 치유량(한 칸에 20~40)이 낮게 잡혀 수양 사제가 「치명타 % > 치유량」으로 보였음 (사용자 2026-11-27) */
@@ -397,7 +397,7 @@ const _wc={};
 const RATEK=['hit','crit','scrit','shit','dodge','parry','exp'];const rateF=L=>1;
 /* 종족 특성(포에버): 인간 정신력 +10%, 노움 최대 마나 +5% → 정신력·지능 가치가 그만큼 조금 오름. 적중·치명타 +1%(드워프·인간)는 순위를 안 바꿔서 뺌 */
 const RACEW={human:{spi:1.1},gnome:{int:1.03}};const _wr={};
-function wRace(w,c){const m=RACEW[c.race];if(!m)return w;const k=c.race+'|'+c.cls+'/'+c.spec+'/'+(c.gmode||'')+'/'+(c.lv||60);if(_wr[k]&&_wr[k].b===w)return _wr[k].r;const r=Object.assign({},w);for(const x in m)if(r[x]&&(x!=='int'||r.int>=.2))r[x]=+(r[x]*m[x]).toFixed(3);_wr[k]={b:w,r};return r}
+function wRace(w,c){const m=RACEW[c.race];if(!m)return w;const k=c.race+'|'+c.cls+'/'+c.spec+'/'+gmEff(c)+'/'+(c.lv||60);if(_wr[k]&&_wr[k].b===w)return _wr[k].r;const r=Object.assign({},w);for(const x in m)if(r[x]&&(x!=='int'||r.int>=.2))r[x]=+(r[x]*m[x]).toFixed(3);_wr[k]={b:w,r};return r}
 /* 적중·회피막기감소 상한 (포에버): 60레벨 보스 기준 근접 8%·주문 17%·회피막기감소 6.5%, 레벨업(몹 1~2레벨 위) 근접 6%·주문 5%·회피막기감소 5%.
    착용 장비 + 종족(드워프 적중 1%)만 셈 — 특성 적중은 모름 */
 const RACE_HIT={dwarf:1};let _hc={k:'',v:null};
@@ -442,7 +442,7 @@ const _wt=new Map();
 function talW(w,c){const A=TADJ[c.cls+'/'+c.spec];if(!A||w.def)return w;const T=(D_CLS[c.cls]||{}).talents||{};const mx=k=>(T[k]&&T[k][2])||1;
   const R=talR(c,c.lv||60);const sp=specOf(c);const G={};(sp&&sp.steps||[]).forEach(s=>{G[s[1]]=Math.max(G[s[1]]||0,s[2])});
   const rk=k=>Math.min(R[k]||0,mx(k))/mx(k),g=k=>Math.min(G[k]||0,mx(k))/mx(k);const all=[...(A.conv||[]),...(A.pct||[]),...(A.add||[])];
-  const key=c.cls+'/'+c.spec+'/'+(c.gmode||'')+'/'+(c.lv||60)+'/'+all.map(x=>rk(x[0])).join(',');const hit=_wt.get(key);if(hit&&hit.b===w)return hit.r;
+  const key=c.cls+'/'+c.spec+'/'+gmEff(c)+'/'+(c.lv||60)+'/'+all.map(x=>rk(x[0])).join(',');const hit=_wt.get(key);if(hit&&hit.b===w)return hit.r;
   const r=Object.assign({},w);new Set([...(A.conv||[]),...(A.pct||[])].map(x=>x[1])).forEach(X=>{if(!w[X])return;let m60=1,mN=1,d=0;
     (A.pct||[]).filter(x=>x[1]===X).forEach(([k,,p])=>{m60*=1+p*g(k);mN*=1+p*rk(k)});
     (A.conv||[]).filter(x=>x[1]===X).forEach(([k,,to,p])=>{d+=p*(w[to]||0)*(rk(k)-g(k))});
@@ -452,7 +452,7 @@ function talW(w,c){const A=TADJ[c.cls+'/'+c.spec];if(!A||w.def)return w;const T=
 const _wcap={};function wOf(c){const w=wRace(talW(wOf1(c),c),c);if(w.def)return w;const h=hitInfo(c);const fh=hitF(h,c),fe=h.phys?capF(h.exp,h.ecap):1,fo=w.dpsOff?offF(c):1;if(fh===1&&fe===1&&fo===1)return w;
   const k=fh+'|'+fe+'|'+fo;if(_wcap.b===w&&_wcap.k===k)return _wcap.r;const r=Object.assign({},w);if(fh<1){if(r.hit)r.hit*=fh;if(r.shit)r.shit*=fh}if(fe<1&&r.exp)r.exp*=fe;if(fo<1)r.dpsOff=+(r.dpsOff*fo).toFixed(3);_wcap.b=w;_wcap.k=k;_wcap.r=r;return r}
 const _wl={};
-function wOf1(c){const w=wOf0(c);if((c.lv||60)>=58||w.def)return w;const L=c.lv||60;const k=c.cls+'/'+c.spec+'/'+(c.gmode||'')+'/'+L;if(_wl[k]&&_wl[k].b===w)return _wl[k].r;
+function wOf1(c){const w=wOf0(c);if((c.lv||60)>=58||w.def)return w;const L=c.lv||60;const k=c.cls+'/'+c.spec+'/'+gmEff(c)+'/'+L;if(_wl[k]&&_wl[k].b===w)return _wl[k].r;
   const r=Object.assign({},w,{sta:Math.max(w.sta||0,.4)});if(w.sp>=1||w.heal>=1)r.spi=Math.max(w.spi||0,.3);const f=rateF(L);RATEK.forEach(x=>{if(r[x])r[x]=+(r[x]*f).toFixed(2)});_wl[k]={b:w,r};return r}
 /* 탱커: Wowhead WoW Forever 탱커 능력치 가이드의 생존·균형·위협(TPS) 우선순위를 점수표로.
    적중 1% = 전투력 60(전사)·주문력 21(성기사), 치명타 1% = 전투력 34·주문력 12 (가이드 계산값). 힘 1 = 전투력 2 */
@@ -476,10 +476,14 @@ const _tw={};function tankW(c){const bear=c.spec==='feral-bear',lo=bear&&(c.lv||
 /* 분노 전사 무기 방식: 쌍수(한손 둘, 기본) / 양손(양손 무기 하나). 쌍수는 20레벨에 배워서 그 전엔 둘 다 봄(null)
    포에버 시뮬레이터 분노 점수표는 쌍수 기준(주무기 4.26 · 보조 1.52) → 양손 방식은 양손 무기에 주무기 값을 씀 */
 const WSET=[['dw','쌍수','한손 무기 둘','ability_dualwield'],['2h','양손','양손 무기 하나','inv_axe_09']];
+/* 이중 특성: 힐 특성 + 딜·탱 특성이면 사냥은 다른 특성이 맡으니 힐 특성은 늘 힐 기준 (예전엔 '사냥'을 고르면 수양·신성도 딜 템 추천) */
+function isHealSp(cls,sp){return !!((W[cls]||{})[sp]&&W[cls][sp].heal)}
+function gmOther(c){if(!SOLO[c.cls]||!isHealSp(c.cls,c.spec))return null;const s1=c._spec1||c.spec;if(!((c.lv||1)>=40&&c.spec2&&c.spec2!==s1))return null;const o=c.spec===s1?c.spec2:s1;return isHealSp(c.cls,o)?null:o}
+function gmEff(c){if(!SOLO[c.cls]||!isHealSp(c.cls,c.spec))return '';if(gmOther(c))return 'heal';return c.gmode==='solo'?'solo':'heal'}
 function wsetOf(c,lv){if(!c||c.cls!=='warrior'||c.spec!=='fury')return null;if(Math.max(lv||0,c.lv||1)<DWLV.warrior)return null;return c.wset==='2h'?'2h':'dw'}
 function wOf0(c){if(isTank(c))return tankW(c);const w=(W[c.cls]||{})[c.spec]||Object.values(W[c.cls]||{})[0]||{};
   if(wsetOf(c)==='2h'){const k='warrior/fury/2h';return _wc[k]&&_wc[k].b===w?_wc[k].r:(_wc[k]={b:w,r:Object.assign({},w,{dps2h:w.dpsMain??1.5,dpsOff:0})}).r}
-  if(!w.heal||!SOLO[c.cls])return w;const m=c.gmode==='solo'?'solo':'heal';const k=c.cls+'/'+c.spec+'/'+m;if(_wc[k])return _wc[k];
+  if(!w.heal||!SOLO[c.cls])return w;const m=gmEff(c)==='solo'?'solo':'heal';const k=c.cls+'/'+c.spec+'/'+m;if(_wc[k])return _wc[k];
   let r;if(m==='heal'){r=Object.assign({},w,{dpsWand:0,rdps:0})}else{r=Object.assign({},SOLO[c.cls]);r.dps=r.dpsMain??r.dps2h??0;r.rdps=r.dpsWand??0}
   return _wc[k]=r}
 
@@ -1274,7 +1278,7 @@ const wishMark=(c,id)=>isWish(c,id)?'<span class="wsh">⭐</span>':'';
 function itActs(c,id){const on=(c.cmp||[]).includes(id),w=isWish(c,id);return '<div class="cmpa"><button class="btn sm '+(w?'':'ghost')+'" data-a="wish" data-k="'+id+'">'+(w?'⭐ 찜함':'☆ 찜하기')+'</button><button class="btn sm ghost" data-a="cmpadd" data-k="'+id+'">'+(on?'⚖ 비교에서 빼기':'⚖ 비교에 담기')+'</button><button class="btn sm ghost" data-a="info" data-k="'+id+'">ⓘ 얻는 곳</button></div>'}
 /* ===== 장비 비교: 최대 3개 나란히 (지금 착용 장비와도) ===== */
 function cmpSlot(it,c){const b=bestSlot(it,c);if(b)return b.s;const S=SLOTS.find(x=>x[2].includes(it.sl));return S?S[0]:null}
-function cmpW(c){const C=D_CLS[c.cls];const csp=(ui.cmpsp&&C.specs.some(x=>x.id===ui.cmpsp))?ui.cmpsp:c.spec;/* 둘째 특성 점수는 둘째 특성 페이지(tal2)로 */return {csp,w:wOf(Object.assign({},c,{spec:csp},csp!==c.spec&&dspOn(c)&&csp===c.spec2?{tal:c.tal2||null,_dsp:2}:{}))}}
+function cmpW(c){const C=D_CLS[c.cls];const csp=(ui.cmpsp&&C.specs.some(x=>x.id===ui.cmpsp))?ui.cmpsp:c.spec;/* 둘째 특성 점수는 둘째 특성 페이지(tal2)로 */return {csp,w:wOf(Object.assign({},c,{spec:csp},csp!==c.spec&&dspOn(c)&&csp===c.spec2?{tal:c.tal2||null,_dsp:2,_spec1:c.spec}:{}))}}
 function cmpBasis(c,csp){const C=D_CLS[c.cls];const role=ROLE[c.cls+'/'+csp]||'';const src=WSRC[c.cls+'/'+csp]||'';
   return '<div class="cmpb2"><span class="k">점수 기준</span><div class="cmpsp">'+C.specs.map(x=>{const r=ROLE[c.cls+'/'+x.id]||'';return '<button class="'+(x.id===csp?'on':'')+'" data-a="cmpsp" data-k="'+x.id+'">'+(RLEMO[r]||'')+esc(x.name)+'</button>'}).join('')+'</div>'
    +'<p class="mute cmpsrc">'+(/시뮬레이터/.test(src)?'⚔️ 딜러: <b>wowsims 포에버 시뮬레이터</b> 능력치 가치':role==='치유'?'💚 힐러: <b>치유량·지능·정신력·5초당 마나</b> 위주':role==='탱커'?'🛡️ 탱커: 방어도·체력·방어 위주':'forg 기본표')+(csp!==c.spec?' · <span class="warn">내 전문화가 아닌 기준</span>':'')+'</p></div>'}
@@ -1461,7 +1465,7 @@ function gearVerdict(c,it){if(!it||!it.sl)return null;
     if(it.lv>c.lv)return {k:'later',t:it.lv+'레벨에 껴요',s:why};
     if(!usable(it,c))return {k:'later',t:'아직 못 껴요',s:why+' · 레벨이 더 올라야 해요'};
     return {k:'wear',t:'껴요',s:why}}
-  if(typeof dspOn==='function'&&dspOn(c)){const c2=Object.assign({},c,{spec:c.spec2,tal:c.tal2||null});const b2=bestSlot(it,c2);if(b2&&b2.g>.01&&usable(it,c))return {k:'wear2',t:'둘째 특성에 껴요',s:(SLOT_KO[b2.s]||'')}}
+  if(typeof dspOn==='function'&&dspOn(c)){const c2=Object.assign({},c,{spec:c.spec2,tal:c.tal2||null,_dsp:2,_spec1:c.spec});const b2=bestSlot(it,c2);if(b2&&b2.g>.01&&usable(it,c))return {k:'wear2',t:'둘째 특성에 껴요',s:(SLOT_KO[b2.s]||'')}}
   return sell(b&&eqIt(c,b.s)?'지금 것이 더 좋아요':'쓸 데 없어요')}
 const gvHtml=v=>v?'<div class="gvd '+v.k+'"><b>'+esc(v.t)+'</b><span>'+v.s.split(' · ').map(x=>/^경매장 최저 /.test(x)?x:esc(x)).join(' · ')+'</span></div>':'';
 function infoSheet(c,id){const it=IT.get(+id);if(!it)return '';if(!QDB)qdbLoad();const b=bestSlot(it,c);const cur=b?eqIt(c,b.s):null;
@@ -2204,10 +2208,10 @@ function specMis(c){const m=specMisOf(c);if(!m)return '';
 /* 특성 페이지 고칠 때: 둘째 특성을 보고 있으면 tal2 */
 const tpgK=c=>ui.dsp==='2'&&dspOn(c)?'tal2':'tal';
 /* 둘째 특성은 특성 페이지도 따로(tal2) — 예전엔 첫째 특성 페이지로 둘째 특성 점수(적중·쌍수·특성 반영)를 계산했음 */
-function dspView(c){if(ui.dsp==='2'&&dspOn(c))return Object.assign({},c,{spec:c.spec2,tal:c.tal2||null,_dsp:2});return c}
+function dspView(c){if(ui.dsp==='2'&&dspOn(c))return Object.assign({},c,{spec:c.spec2,tal:c.tal2||null,_dsp:2,_spec1:c.spec});return c}
 /* 던전 템 탭: 둘째 특성으로 본 캐릭터(이중 특성 켠 때만) */
-function dgC2(c){return dspOn(c)?Object.assign({},c,{spec:c.spec2,tal:c.tal2||null,_dsp:2}):null}
-function dspOther(c){if(!dspOn(me()||c))return null;const r=me();return c._dsp===2?r:Object.assign({},r,{spec:r.spec2,tal:r.tal2||null,_dsp:2})}
+function dgC2(c){return dspOn(c)?Object.assign({},c,{spec:c.spec2,tal:c.tal2||null,_dsp:2,_spec1:c.spec}):null}
+function dspOther(c){if(!dspOn(me()||c))return null;const r=me();return c._dsp===2?r:Object.assign({},r,{spec:r.spec2,tal:r.tal2||null,_dsp:2,_spec1:r.spec})}
 function dspSeg(c){if((c.lv||1)<40)return '';const r=me();const C=D_CLS[r.cls];if(!C)return '';const nm=id=>(C.specs.find(x=>x.id===id)||{}).name||id;const ic=id=>gic((C.specs.find(x=>x.id===id)||{}).icon);
   return '<span class="gseg dsp"><button class="'+(c._dsp===2?'':'on')+'" data-a="dsp" data-k="1">'+ic(r.spec)+'<span>'+esc(nm(r.spec))+'</span></button><button class="'+(c._dsp===2?'on':'')+'" data-a="dsp" data-k="2">'+(r.spec2&&r.spec2!==r.spec?ic(r.spec2)+'<span>'+esc(nm(r.spec2))+'</span>':'<span>둘째 특성 +</span>')+'</button>'+(c._dsp===2?'<button data-a="dsp2" data-k="" title="둘째 특성 바꾸기">↺</button>':'')+'</span>'}
 function dspPick(c){const r=me();const C=D_CLS[r.cls];return '<div class="card dspk"><b>둘째 특성 고르기</b><p class="note">40레벨부터 직업 교관에게서 이중 특성을 열 수 있어요. 고르면 그 특성 기준 추천을 따로 보고, 두 특성에 다 좋은 템은 🔁 로 표시해요.</p><div class="chips">'+C.specs.filter(x=>x.id!==r.spec).map(x=>'<button class="chip" data-a="dsp2" data-k="'+x.id+'">'+esc(x.name)+'</button>').join('')+'</div></div>'}
@@ -2243,7 +2247,7 @@ function rmSrc(it){const u=rmUpQ().get(it.id);
 /* 바꾸는 퀘스트를 이 직업이 받을 수 있는지 (직업 표시 없으면 받을 수 있음으로) */
 const rmCls=(u,c)=>!u||!u.cls||!!(u.cls&(CLS_BIT[c.cls]||0));
 let RMP=null;
-const RM_SKIP=new Set(['ql','mq','dq','fq','lpos','notes','dgp','qp','dk','trn','xp','rsSkip','pdg','dgpOld','rsPlan','taxi','prepOff','repOn','pfSk','legDg','gmode','dgRuns','unkL','seenLv','qc','legP','fpk','dgrs','sess','rsBack','rpbd','ms','lib','hitT','legC','jl','fsT','fsName','fav','ahH','_dsp','tbud','recMap','plan','lgRoute','frsp','miniStyle','mapStyle','dsAct','amst','_t','gearOn','imported','armAt','armTs','gold','cmp']);
+const RM_SKIP=new Set(['ql','mq','dq','fq','lpos','notes','dgp','qp','dk','trn','xp','rsSkip','pdg','dgpOld','rsPlan','taxi','prepOff','repOn','pfSk','legDg','dgRuns','unkL','seenLv','qc','legP','fpk','dgrs','sess','rsBack','rpbd','ms','lib','hitT','legC','jl','fsT','fsName','fav','ahH','_dsp','tbud','recMap','plan','lgRoute','frsp','miniStyle','mapStyle','dsAct','amst','_t','gearOn','imported','armAt','armTs','gold','cmp']);
 const rmKey=(c,mode)=>JSON.stringify([Object.keys(c).filter(k=>!RM_SKIP.has(k)).sort().map(k=>[k,c[k]]),mode,!!QDB,ITEMS.length,RWD.size,QD.size]);
 function rmPlan(c,mode){const key=rmKey(c,mode);if(RMP&&RMP[0]===key)return RMP[1];
   const UQ=rmUpQ();const byNm=new Map();ITEMS.forEach(i=>{if(i.sl&&!byNm.has(i.nm))byNm.set(i.nm,i)});
@@ -2388,10 +2392,10 @@ function gear(c){/* 퀘스트 자료가 있어야 다른 직업·호드·이미 
   if(gs==='fr'){h+=frView(c);return h+'</div></div>'}
   if(gs==='up'||gs==='me'){const seg=(a,cur,opts)=>'<span class="gseg">'+opts.map(o=>'<button class="'+(cur===o[0]?'on':'')+'" data-a="'+a+'" data-k="'+o[0]+'" title="'+esc(o[2]||'')+'">'+gic(o[3])+'<span>'+o[1]+'</span></button>').join('')+'</span>';
     h+=specMis(c)+'<div class="gopt">'+dspSeg(c)+seg('ifil',ui.ifil||'ok',IFIL)
-      +(isTank(c)?seg('tmode',c.tmode||'bal',TMODE):(W[c.cls]||{})[c.spec]&&W[c.cls][c.spec].heal&&SOLO[c.cls]?seg('gmode',c.gmode||'heal',[['heal','힐','파티·던전','img/role-hl.png'],['solo','사냥','혼자 레벨업','img/role-dp.png']]):c.cls==='warrior'&&c.spec==='fury'?seg('wset',c.wset==='2h'?'2h':'dw',WSET):'')+'</div>'}
+      +(isTank(c)?seg('tmode',c.tmode||'bal',TMODE):gmOther(c)?'<span class="gmnote" title="이 특성은 힐 기준으로 추천해요">'+gic('img/role-dp.png')+'사냥은 '+(c._dsp===2?'첫째':'둘째')+' 특성('+esc(((D_CLS[c.cls].specs.find(x=>x.id===gmOther(c)))||{}).name||'')+')</span>':(W[c.cls]||{})[c.spec]&&W[c.cls][c.spec].heal&&SOLO[c.cls]?seg('gmode',c.gmode||'heal',[['heal','힐','파티·던전','img/role-hl.png'],['solo','사냥','혼자 레벨업','img/role-dp.png']]):c.cls==='warrior'&&c.spec==='fury'?seg('wset',c.wset==='2h'?'2h':'dw',WSET):'')+'</div>'}
   if(gs==='up'&&ui.dsp==='2'&&!dspOn(me())&&(c.lv||1)>=40){h+=dspPick(c);return h+'</div></div>'}
   if(gs==='me')h+=slotPanel(c,ui.gslot);
-  const prioCard=(()=>{const P=prioLine(c);return '<div class="card prio"><div class="ph2"><b>📊 '+esc((CINFO[c.cls]||[])[0]||'')+' '+esc(sp?sp.name:'')+' 능력치 우선순위</b></div><div class="pl">'+P.map((x,i)=>'<span><i>'+(i+1)+'</i>'+esc(x)+'</span>').join('<em>›</em>')+'</div>'+(whyOf(c)?'<p class="note">'+esc(whyOf(c))+'</p>':'')+'<p class="mute src">기준: '+esc(c.gmode==='solo'&&W[c.cls][c.spec].heal&&SOLO[c.cls]?'사냥용 표(forg 기본표 바탕)':(WSRC[c.cls+'/'+c.spec]||'forg 기본표'))+' · forg.gg와 같은 공식</p></div>'})();
+  const prioCard=(()=>{const P=prioLine(c);return '<div class="card prio"><div class="ph2"><b>📊 '+esc((CINFO[c.cls]||[])[0]||'')+' '+esc(sp?sp.name:'')+' 능력치 우선순위</b></div><div class="pl">'+P.map((x,i)=>'<span><i>'+(i+1)+'</i>'+esc(x)+'</span>').join('<em>›</em>')+'</div>'+(whyOf(c)?'<p class="note">'+esc(whyOf(c))+'</p>':'')+'<p class="mute src">기준: '+esc(gmEff(c)==='solo'?'사냥용 표(forg 기본표 바탕)':(WSRC[c.cls+'/'+c.spec]||'forg 기본표'))+' · forg.gg와 같은 공식</p></div>'})();
   if(gs==='up')h+=upAll(c,nowU,soonU,RL);
   if(gs!=='up')return h+'</div></div>';
   h+=(PV?setFold(c):setCard(c))+setCmpCard(c);
