@@ -4001,10 +4001,38 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 .dpr>.dprn,.dpr>.dprb{flex:0 0 100%}
 .dpr>.nxd[open]{margin:0 0 8px 31px;flex:0 0 calc(100% - 31px)}
 .qlvn{flex:none;font-style:normal;font:700 calc(11px*var(--fs,1))/1 -apple-system,sans-serif;color:#6b5632;border:1px solid rgba(90,60,20,.45);border-radius:6px;padding:2px 5px}
+/* 🧪 ?v2 시안: 퀘스트 탭 새 배치 */
+.qhd2{margin:0 0 2px}
+.qhd2>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:calc(13px*var(--fs,1))}
+.qhd2>summary::-webkit-details-marker{display:none}
+.qhd2>summary b{color:var(--gold);white-space:nowrap}
+.qhd2>summary span{flex:1;min-width:0;color:#d9d2c3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qhd2>summary em{font-style:normal;font-size:calc(12px*var(--fs,1));color:#9fd8ff;white-space:nowrap}
+.qhd2>summary i{font-style:normal;font-size:calc(12px*var(--fs,1));color:var(--mute);white-space:nowrap}.qhd2>summary i::after{content:' ▾'}.qhd2[open]>summary i::after{content:' ▴'}
+.qhd2[open]>summary{margin-bottom:6px}
+.ui2 .qwin .scroll2{margin-top:8px}
+.qwt.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mrs{margin:6px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.mrs>summary{list-style:none;cursor:pointer;padding:11px 12px;font-weight:700;font-size:calc(14px*var(--fs,1));display:flex;align-items:center;gap:8px}
+.mrs>summary::-webkit-details-marker{display:none}.mrs>summary::after{content:'▾';margin-left:auto;color:var(--gold)}.mrs[open]>summary::after{content:'▴'}
+.mrs>summary small{font-weight:500;color:var(--mute);font-size:calc(12px*var(--fs,1))}
+.mrs[open]{padding:0 8px 8px}.mrs[open]>summary{padding:11px 4px}
+@media(max-width:999px){
+ .ui2 .scroll2 .ft{position:fixed;left:0;right:0;bottom:calc(74px + env(safe-area-inset-bottom));z-index:25;margin:0;padding:8px 12px;background:linear-gradient(rgba(21,19,15,0),rgba(21,19,15,.96) 30%);gap:8px}
+ .ui2 .scroll2 .ft button{height:46px;font-size:calc(14.5px*var(--fs,1));box-shadow:0 4px 12px rgba(0,0,0,.6)}
+ .ui2 .scroll2 .ft .q{background:#f2e2bd;color:#3b2a14;border-color:#b8913e}
+ .ui2 .scroll2 .ft .p{background:linear-gradient(#8a2a12,#5a1808);color:#ffe9b8;box-shadow:inset 0 0 0 1px #e8c06a,0 4px 12px rgba(0,0,0,.6)}
+ .ui2 #app{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+}
+/* 탭 수만큼 한 줄에(「연계」 탭을 넣은 뒤 다섯째 「도구」가 둘째 줄로 내려갔었음) */
+.qwt{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.qwt.t3{grid-template-columns:none}
+.qwt button b{white-space:nowrap}
+@media(max-width:420px){.qwt button{padding-left:2px;padding-right:2px}.qwt button b{font-size:calc(12.5px*var(--fs,1))}}
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=e5fff172" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v891b25 @12/01 13:33 */
+<script>/* v45ef80 @12/01 14:00 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -4013,9 +4041,11 @@ const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 /* 미리보기 주소에도 ?qa를 붙이면 시험용 칸(wowf2_qa) — 사용자 브라우저에서 새 화면을 샘플로 볼 때 미리보기 기록(wowf2_pv)을 안 건드리게 */
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
 const SBX=PVP||QA;
+/* 🧪 퀘스트 탭 새 배치 시안(주소에 ?v2) — 지금 할 일을 맨 위로 · 「다 했어요」 아래 고정 · 다음 단계를 카드 바로 아래로. 기록은 실제 것 그대로(?qa와 같이 쓰면 시험용 칸) */
+const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);if(UI2&&typeof document!=='undefined')document.documentElement.classList.add('ui2');
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
-const BUILD='12/01 13:33';
+const BUILD='12/01 14:00';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -8176,7 +8206,8 @@ function recView(c){const L=c.lv;if(!QDB){qdbLoad();return ldNote('qdb','퀘스�
     const held=blkOf(node).length+unkOf(node).length;/* 앞 퀘스트에 막혀 뺀 것이 있으면 「다 했어요 🎉」가 아님 — 예전엔 다 막힌 던전 준비 칸이 「다 했어요」로 보이고 막힌 목록도 안 나왔음 */
     return h+'<div class="card"><p class="note">'+esc(z)+' '+node.a+'–'+node.b+(lk.length||held?' 지금 받을 수 있는 퀘스트를 다 했어요'+lkMsg+'. ':' 퀘스트를 다 했어요 🎉 ')+(soon?nl+'레벨이 되면 여기서 이어서 해요.':pk.nodes.indexOf(node)<pk.nodes.length-1?'여정 줄에서 다음 구간을 눌러 보세요.':'이 루트 끝까지 왔어요.')+'</p>'
       +(soon?'<p class="note">⚔️ <b>'+nl+'레벨까지 근처에서 사냥</b>'+(M.length?' · '+M.map(m=>esc(m[0])+' Lv '+(m[1]===m[2]?m[1]:m[1]+'–'+m[2])+' ('+m[4]+', '+m[5]+')').join(' · '):'')+'</p>':'')+'</div>'+unkCard(node)+blkCard(node)}
-  if(moved)h+='<p class="note mvn">✓ '+esc(moved.z)+' '+moved.a+'–'+moved.b+(lk.length?' 지금 받을 수 있는 퀘스트를 다 했어요'+lkMsg:' 퀘스트를 다 했어요')+' · 다음 구간으로 넘어갔어요: <b>'+esc(node.z)+' '+node.a+'–'+node.b+'</b>'+(node.a>L+2?' · 몹 레벨이 조금 높으니 조심하세요':'')+'</p>';
+  let mvN='';if(moved)mvN='<p class="note mvn">✓ '+esc(moved.z)+' '+moved.a+'–'+moved.b+(lk.length?' 지금 받을 수 있는 퀘스트를 다 했어요'+lkMsg:' 퀘스트를 다 했어요')+' · 다음 구간으로 넘어갔어요: <b>'+esc(node.z)+' '+node.a+'–'+node.b+'</b>'+(node.a>L+2?' · 몹 레벨이 조금 높으니 조심하세요':'')+'</p>';
+  if(!UI2)h+=mvN;
   /* 1단계(지금 할 일)를 여정 줄 바로 아래에 — 던전·평판·막힌 퀘스트 카드는 그 밑(after) (2026-11-29 용현: 첫 화면에 지금 할 일이 안 보였음) */let after='',afterB='';
   if(node===blendN&&BL.dgs.length)after+=bdgCard(c,BL,ST);
   /* 🏅 평판작 추천: 카드는 1단계 아래, 단계 줄에는 카드에 나온 세력·넣은 세력 평판만 */const RP=node===blendN?rpPlan(c,ST):[];ui._rpT=RP.length||c.repOn?new Set(RP.filter(r=>!r.F.pvp).slice(0,3).map(r=>r.fid).concat(Object.keys(c.repOn||{}).map(Number))):null;
@@ -8187,6 +8218,8 @@ function recView(c){const L=c.lv;if(!QDB){qdbLoad();return ldNote('qdb','퀘스�
   const s0=ST[0];const xpOf=s=>s.items.filter(i=>i.type==='turn').reduce((n,i)=>n+((RWD.get(i.q.id)||{}).xp||0),0);
   const xy=s=>s.xy?' '+s.xy[0].toFixed(0)+', '+s.xy[1].toFixed(0):'';
   h+='<button class="swrow" data-a="rmap"><span class="sw'+(recMapOn(c)?' on':'')+'"></span><b>지도 같이 보기</b><small>단계 순서를 지도에 길 따라</small></button>';
+  /* 시안: 루트 종류 · 여정 줄 · 친구 · 지도 켜기를 한 줄로 접음 — 지금 할 일이 맨 위에 오게 */
+  if(UI2){const rdy2=Object.values(c.ql||{}).filter(v=>v===2).length;h='<details class="qhd2"'+(ui.qhd2?' open':'')+' data-tg="qhd2"><summary><b>'+esc((pk.ic?pk.ic+' ':'')+pk.name)+'</b><span>'+esc(node.z)+' '+node.a+'–'+node.b+'</span>'+(rdy2?'<em>🎒 반납 '+rdy2+'</em>':'')+'<i>바꾸기</i></summary>'+h+'</details>'+mvN}
   if(recMapOn(c))h+='<!--RM--><div class="gmrow">'+gmStyleSeg(c,1)+'</div>';
   if(recMapOn(c)){let pts=ST.slice(0,10).filter(s=>s.xy&&s.zone===ST[0].zone);{const k=pts.findIndex((s,i)=>i>=3&&Math.hypot(s.xy[0]-pts[i-1].xy[0],s.xy[1]-pts[i-1].xy[1])>40);if(k>0)pts=pts.slice(0,k)}/* 먼 곳으로 넘어가는 단계는 빼서 지도를 크게 */const P=[];
     const SP={};ui._stp=SP;pts.forEach((s,i)=>{const n=ST.indexOf(s)+1;const j=pts.slice(0,i).findIndex(p=>Math.hypot(p.xy[0]-s.xy[0],p.xy[1]-s.xy[1])<2.5);if(j>=0){SP[n]=SP[ST.indexOf(pts[j])+1];const pp=P.find(x=>x.t===SP[n]);if(pp)(pp.more=pp.more||[]).push(n);return}SP[n]=String(n);P.push({x:s.xy[0],y:s.xy[1],k:'s'+s.type,t:String(n),on:i===0,lab:i<4?s.place.split(' · ')[0].slice(0,12):''})});/* 같은 자리 단계는 한 핀에 「1·2·7」처럼 */
@@ -8221,7 +8254,7 @@ function recView(c){const L=c.lv;if(!QDB){qdbLoad();return ldNote('qdb','퀘스�
   if(PVE)h+='<!--Q:tools-->';const TC=recTimeCard(c,ST);h+=TC.h;h+='<button class="btn sm ghost full navgo" data-a="side" data-k="1">📱 옆 화면 모드 <small>게임하면서 폰 세워 두기 · 화면 안 꺼짐</small></button>';if(isPC()||FSA)h+='<button class="btn sm ghost full navgo" data-a="wfr">🧭 게임 화면에 이 단계 길 안내 띄우기 <small>애드온 /wfh 추천</small></button>';if(PVE)h+='<!--/Q:tools-->';const h0=h.length;
   h+=(PVE?'<!--Q:next-->':'')+'<div class="nxl3"><div class="hd"><b>다음 단계</b><small>'+(ST.length-1)+'개</small></div>'+more.map((s,i)=>((PVE||s.trv)&&(s.zone!==(i?more[i-1]:s0).zone||(s.trv&&trvMain(s.trv)!=='walk'))?'<div class="nxz"><b>'+esc(s.zone)+'</b>'+(s.trv?'<small class="trv">'+trvIco(trvMain(s.trv))+esc(trvTxt(s.trv,c))+'</small>':(t=>t?'<small>'+esc(t)+'</small>':'')(hopTip((i?more[i-1]:s0).zone,s.zone)))+'</div>':'')+'<div class="nxr3" data-st="'+(i+2)+'"><span class="n t-'+s.type+'">'+(i+2)+'</span><span class="m"><b>'+stLbl(s)+' · '+esc(s.place)+'</b><small>'+esc(s.items.map(it=>it.q.nm).filter((v,j,a)=>a.indexOf(v)===j).slice(0,3).join(' · '))+(s.items.length>3?' 외 '+(s.items.length-3):'')+(PVE?(s.items.map(it=>gqTag(c,it.q)).find(Boolean)||'')+(u=>u?' · 🎁 '+esc(u.it.nm):'')(stUp(c,s,pk.k==='gear')):'')+'</small>'+(PVE&&s.type==='do'?stProg(c,s):'')+'</span>'+(xpOf(s)?'<span class="xv">+'+xpOf(s).toLocaleString()+'</span>':'')+stNf(c,s)+'</div>').join('')
    +(ST.length>5?'<button class="btn ghost sm full" data-a="rsall">'+(ui.rsall?'접기':'모든 단계 보기 ('+(ST.length-1)+')')+'</button>':'')+'</div>'+(PVE?'<!--/Q:next-->':'')+(PVE?'<!--Q:chain-->'+chainTab(c,ST)+'<!--/Q:chain-->':'');
-  /* 순서: 1단계 → 시간 계획·도구 → 다음 단계 → 던전 → 평판 → 막힌·모르는·건너뛴 퀘스트 */h+=after+gqCard(c)+rprCard(c,RP)+afterB;
+  /* 순서: 1단계 → 시간 계획·도구 → 다음 단계 → 던전 → 평판 → 막힌·모르는·건너뛴 퀘스트 */h+=(UI2?'<!--Q:more-->':'')+after+gqCard(c)+rprCard(c,RP)+afterB+(UI2?'<!--/Q:more-->':'');
   {const mk=(k,t)=>{const a='<div class="nxr3" data-st="'+(k+2)+'"';const p=h.indexOf(a,h0);if(p>0)h=h.slice(0,p)+t+h.slice(p)};
    if(TC.cut>=0)mk(TC.cut,'<div class="tcut">⏱ '+TC.mm(c.tbud)+'이면 여기까지</div>');
    if(TC.lvI>=0&&TC.lvI<ST.length-1)mk(TC.lvI,'<div class="tcut lv">⬆ 여기서 '+(c.lv+1)+'레벨 · 약 '+TC.mm(TC.cum[TC.lvI])+'</div>')}
@@ -8317,6 +8350,10 @@ function qcut(s,k){const a=s.indexOf('<!--Q:'+k+'-->'),e='<!--/Q:'+k+'-->',b=s.i
 function qwin(c,A,B){const [a0,tools]=qcut(A,'tools'),[a1,chain]=qcut(a0,'chain'),[a2,next]=qcut(a1,'next'),[b1,town]=qcut(B,'town'),[b2,gear]=qcut(b1,'gear'),[b3,help]=qcut(b2,'help');
   const nN=Math.max(0,(ui._st||[]).length-1),gN=(gear.match(/(\d+)칸<\/small>/)||[])[1]||'';
   const T=[['next','다음 단계',nN?nN+'개':'',next],['chain','연계',ui._chN?ui._chN+'개':'',chain],['town','마을별',ui._qtown||'',town],['gear','장비 보상',gN?gN+'칸':'',gear],['tool','도구','',tools+help]].filter(t=>t[3]);
+  if(UI2){/* 시안: 탭 3개 — 다음 · 연계 · 더보기(던전·평판·막힌 퀘스트 / 마을별 / 장비 보상 / 도구를 접어서) */const [a3,more]=qcut(a2,'more');const sec=(k,t,b)=>b&&b.replace(/<!--.*?-->/g,'').trim()?'<details class="mrs"'+(ui['mr_'+k]?' open':'')+' data-tg="mr_'+k+'"><summary>'+t+'</summary>'+b+'</details>':'';
+    const M=sec('dg','🏰 던전 · 🏅 평판 · 🔒 막힌 퀘스트',more)+sec('town','🏘 마을별'+(ui._qtown?' <small>'+esc(ui._qtown)+'</small>':''),town)+sec('gear','🎁 장비 보상'+(gN?' <small>'+gN+'칸</small>':''),gear)+sec('tool','🧰 도구 · 시간 계획',tools+help);
+    const T2=[['next','다음',nN?nN+'개':'',next],['chain','연계',ui._chN?ui._chN+'개':'',chain],['more','더보기','',M]].filter(t=>t[3]);const k2=T2.some(t=>t[0]===ui.qtab)?ui.qtab:(T2[0]||[])[0];
+    return '<div class="qwin">'+a3+(T2.length?'<div class="qwt t3" role="tablist">'+T2.map(t=>'<button role="tab" aria-selected="'+(t[0]===k2)+'" class="'+(t[0]===k2?'on':'')+'" data-a="qtab" data-k="'+t[0]+'"><b>'+t[1]+'</b><small>'+esc(t[2]||' ')+'</small></button>').join('')+'</div><div class="qwp qwp-'+k2+'" role="tabpanel">'+(T2.find(t=>t[0]===k2)||[])[3]+'</div>':'')+'</div>'+b3}
   const k=T.some(t=>t[0]===ui.qtab)?ui.qtab:(T[0]||[])[0];
   return '<div class="qwin">'+a2+(T.length?'<div class="qwt" role="tablist">'+T.map(t=>'<button role="tab" aria-selected="'+(t[0]===k)+'" class="'+(t[0]===k?'on':'')+'" data-a="qtab" data-k="'+t[0]+'"><b>'+t[1]+'</b><small>'+esc(t[2]||' ')+'</small></button>').join('')+'</div><div class="qwp qwp-'+k+'" role="tabpanel">'+(T.find(t=>t[0]===k)||[])[3]+'</div>':'')+'</div>'+b3}
 function quest(c){const L=c.lv;if(ui.qmode==='route')ui.qmode='rec';const qm=ui.qmode||'rec';const q0=(ui.qsrch||'').trim();
