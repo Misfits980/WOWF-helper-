@@ -1308,7 +1308,7 @@ function cmpTable(c,cols,w,opt){opt=opt||{};const L=c.lv;
 /* 비교 줄을 누르면 바로 아래: 능력치 전체 · 끼면 바뀌는 것 · 얻는 곳 · 버튼 */
 function cmpDetail(c,x){const it=x.it;const sl=x.slot||cmpSlot(it,c);
   return '<div class="cdet">'+gameTip(c,it)+'<div class="cdm">'+(it.ob>c.lv?'🔒 '+it.ob+'레벨부터':'지금 낄 수 있어요')+'</div>'
-   +(!x.eq&&sl&&usable(it,c)?statChange(c,sl,it,cmpW(c).w):'')
+   +(!x.eq&&sl&&usable(it,c)?statChange(c,sl,it,cmpW(c).w)+gcCard(c,sl,it.id):'')
    +'<div class="cdsrc">'+srcParts(c,it)+'</div>'
    +'<div class="cdb">'+(!x.eq&&sl&&usable(it,c)?'<button class="btn sm" data-a="equip" data-k="'+sl+'" data-id="'+it.id+'">착용</button>':'')+'<button class="btn sm ghost" data-a="wish" data-k="'+it.id+'">'+(isWish(c,it.id)?'⭐ 찜함':'☆ 찜하기')+'</button><button class="btn sm ghost" data-a="info" data-k="'+it.id+'">ⓘ 템 정보</button></div></div>'}
 function wishView(c){const ids=(c.wish||[]).filter(id=>IT.get(id));const L=c.lv;
@@ -1338,6 +1338,7 @@ function cmpSheet(c,slot,id){const it=IT.get(+id);if(!it)return '';const {csp,w}
   h+=cmpTable(c,cols,w);
   if(!cur)h+='<p class="note">지금 이 칸이 비어 있어요. 끼기만 해도 좋아져요.</p>';
   h+='<p class="note">끼면 내 능력치가 이렇게 바뀌어요</p>'+statChange(c,slot,it,w);
+  /* 📐 실제 수치 (gearcalc.js · 2026-12-01 엑셀 2차 검증) — 기본 한 줄 */h+=gcCard(c,slot,it.id);
   h+=itActs(c,it.id);
   return h}
 /* ===== 👥 친구 장비 (전투정보실) ===== */
@@ -6487,11 +6488,19 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='gsort'){ui.gsort=k;rerender(true);return}
   if(a==='autofill'){let n=0;/* 「바꿀 것」 목록의 빈 칸 추천을 그대로 끼움(fillPlan) — 예전엔 칸마다 따로 골라 같은 무기를 두 손에, 「하나 고르기」 보상을 두 칸에 끼웠음 */
     c.eq=c.eq||{};const FP=fillPlan(c);n=fillN(c,FP);for(const [s,id] of FP){if(id==null)delete c.eq[s];else c.eq[s]=id}if(FP.length)save();/* 채운 게 없으면 저장값(_t)도 그대로 */rerender(true);toast(n?n+'칸을 추천 장비로 채웠어요':'채울 빈 칸이 없어요');return}
-  if(a==='equip'){const id=+b.dataset.id;const it=IT.get(id);c.eq=c.eq||{};c.eq[k]=id;if(k==='main'&&it&&it.sl==='2h')delete c.eq.off;save();ui.sheet=null;rerender(true);toast(it.nm+' 착용');return}
+  if(a==='equip'){const id=+b.dataset.id;const it=IT.get(id);c.eq=c.eq||{};const was={main:c.eq.main,off:c.eq.off,[k]:c.eq[k]};c.eq[k]=id;if(k==='main'&&it&&it.sl==='2h')delete c.eq.off;
+    /* 양손 무기 위에 보조를 끼면 게임처럼 양손 무기가 빠짐 (예전엔 둘 다 남아 보조 능력치가 같이 셈) */if(k==='off'&&c.eq.main&&IT.get(c.eq.main)&&IT.get(c.eq.main).sl==='2h')delete c.eq.main;
+    save();ui.sheet=null;rerender(true);toastUndo((it?it.nm:'장비')+' 착용',()=>{const cc=me();cc.eq=cc.eq||{};for(const s in was){if(was[s])cc.eq[s]=was[s];else delete cc.eq[s]}save();rerender(true);toast('되돌렸어요')});return}
+  /* 📐 실제 수치: 후보 세트 B 조작(화면만 · 저장 안 함) · 기술·주문·등급 고르기 */
+  if(a==='gcop'){if(!ui.gcop)return;if(k==='reset')ui.gcop.ops=[];else ui.gcop.ops.push(k);rerender(true);return}
+  if(a==='gcsk'){ui.gcsk=k;rerender(true);return}
+  if(a==='gcsp'){ui.gcsp=k;ui.gcrk=null;rerender(true);return}
+  if(a==='gcrk'){if(k)ui.gcrk=+k;rerender(true);return}
   if(a==='unequip'){delete c.eq[k];save();rerender(true);return}
 });
 document.addEventListener('toggle',e=>{const t=e.target;if(t.classList&&t.classList.contains('qf')){if(t.open)ui.qopen=t.dataset.k;else if(ui.qopen===t.dataset.k)ui.qopen=null}},true);
 document.addEventListener('change',e=>{const t=e.target;const f=t.dataset.c;if(!f)return;const c=me();
+  if(f==='gcin'&&c){const k=t.dataset.k;const v=String(t.value||'').trim();c.gcIn=c.gcIn||{};if(v==='')delete c.gcIn[k];else c.gcIn[k]=k==='def'?v.replace(/[^\d.,\s]/g,''):(isFinite(+v)?+v:v);save();rerender(true);return}
   if(f==='onb-name'){ui.onb.name=t.value;return}
   if(f==='onb-lv'){ui.onb.lv=Math.max(1,Math.min(60,parseInt(t.value)||1));rerender(true);return}
   if(!c)return;

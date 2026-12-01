@@ -2107,6 +2107,32 @@ if (Q / 'rep-items.txt').exists():
             continue
         _a = [int(x) for x in _l.split('|')[:6]]
         REP_ITEMS.setdefault(str(_a[1]), []).append([_a[0]] + _a[2:6])
+# 무기 공격력 최소·최대·속도 (장비 비교 「실제 수치」) — 게임 애드온 툴팁(a)을 먼저, 없으면 wowf.io 포에버 툴팁(w). 둘 다 없으면 안 넣음(앱에서 「자료 없음」)
+def _wdmg():
+    import sys
+    sys.path.insert(0, str(A))
+    from items_wowf import weapon_dmg
+    wid = set()
+    for l in ITEMS_TXT.split('\n'):
+        f = l.split('|')
+        if len(f) > 3 and f[3].startswith('2.'):
+            wid.add(int(f[0]))
+    got = {}
+    for fn, tag in (('items-wowf.jsonl', 'w'), ('items-addon.jsonl', 'a')):
+        if not (Q / fn).exists():
+            continue
+        for l in rd(Q / fn).splitlines():
+            if not l:
+                continue
+            o = json.loads(l)
+            if o.get('none') or o.get('id') not in wid:
+                continue
+            r = weapon_dmg(o.get('lines'))
+            if r:
+                got[o['id']] = (r[0], r[1], r[2], tag)
+    print('무기 공격력·속도', len(got), '/', len(wid))
+    return ';'.join('%d,%d,%d,%g,%s' % ((k,) + got[k]) for k in sorted(got))
+WDMG_TXT = _wdmg()
 print('평판 아이템', sum(len(v) for v in REP_ITEMS.values()), '세력', len(REP_ITEMS))
 data = '\n'.join([
     'const D_VER=' + json.dumps(DVER) + ';',
@@ -2117,6 +2143,7 @@ data = '\n'.join([
     'const D_REPI=' + json.dumps(REP_ITEMS, separators=(',', ':')) + ';',
     '/* 와포 도우미 자료 — forg.gg 공개 페이지에서 GitHub Actions로 모은 것 (tools/forg-*.mjs) */',
     'const D_ITEMS=' + js_str(ITEMS_TXT) + ';',
+    'const D_WDMG=' + js_str(WDMG_TXT) + ';',
     'const D_SRC=' + js_str(SRC_TXT) + ';',
     'const D_QLV=' + json.dumps(QLV, separators=(',', ':')) + ';',
     'const D_GUIDE=' + json.dumps(_guide(), separators=(',', ':')) + ';',
@@ -2152,7 +2179,7 @@ data = '\n'.join([
 ])
 (ROOT / 'app-data.js').write_text(data, encoding='utf-8')
 ver = hashlib.md5(data.encode()).hexdigest()[:8]
-app = rd(A / 'app.js'); css = rd(A / 'style.css') + ('\n' + rd(A / 'theme.css') if (A / 'theme.css').exists() else '')
+app = rd(A / 'app.js') + '\n' + rd(A / 'gearcalc.js'); css = rd(A / 'style.css') + ('\n' + rd(A / 'theme.css') if (A / 'theme.css').exists() else '')
 # 글씨 크기 설정(--fs 배율): 모든 font-size px를 배율과 곱함
 css = re.sub(r'font-size:\s*([\d.]+)px', r'font-size:calc(\1px*var(--fs,1))', css)
 css = re.sub(r'(font:\s*(?:(?:italic|normal|bold|[1-9]00)\s+)*)([\d.]+)px', r'\1calc(\2px*var(--fs,1))', css)
