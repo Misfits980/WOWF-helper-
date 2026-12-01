@@ -925,3 +925,31 @@ details.grmb[open]>summary.grmbh{border-bottom:1px solid var(--line);margin-bott
 .amnvi .amk1{color:#ffc56e}
 .qw .qwhy{color:#5a4120}.qw .qwhy b{color:#8a4b00}
 @media(max-width:560px){.plsc.rty>span{display:none}.plsc.rty{gap:5px}.plsc.rty button{flex:1 1 0;min-width:0;padding:0 6px;font-size:12.5px;white-space:nowrap}.plsc.rty button small{font-size:11px}}
+/* 무리로 보기: 무리마다 표 하나(마릿수) */
+.mapw .mgp{position:absolute;transform:translate(-50%,-50%);min-width:20px;height:20px;padding:0 4px;border-radius:10px;border:1.5px solid #1a1208;background:#e8d9b0;color:#1a1208;font:800 11.5px/17px sans-serif;text-align:center;z-index:3;cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.55)}
+.mapw .mgp::before{content:'';position:absolute;inset:-8px;border-radius:50%}
+.mapw .mgp.el{background:#f0b44a;border-color:#5a3a08}
+.mapw .mgp.rr{background:#c58cff;border-color:#3a1a5a}
+.mapw .mgp.pt{box-shadow:0 0 0 2px #8fd3ff}
+.mapw .mgp.off{background:#7a756b;color:#e8e2d4;border-color:#2a2620}
+.mapw .mgp.on{outline:2px solid var(--gold);outline-offset:2px}
+.mapw.sel .mgp:not(.on){opacity:.35}
+.mobtg .mleg .mgp{position:static;display:inline-block;transform:none;min-width:16px;height:16px;line-height:13px;font-size:10px;margin:0 3px 0 8px;vertical-align:-3px;border-radius:8px;border:1.5px solid #1a1208;background:#e8d9b0;color:#1a1208;font-weight:800;text-align:center;font-style:normal}
+.mobtg .mleg .mgp.el{background:#f0b44a}.mobtg .mleg .mgp.off{background:#7a756b}
+.mobtg .mleg .mgp.pt{box-shadow:0 0 0 2px #8fd3ff}
+/* 던전: 꼭 알아야 할 것 · 공유 표시 */
+.dmust{border-color:#8a5a20;background:linear-gradient(#2a1e10,#1f1a12)}
+.dmust>b{display:block;color:#ffcf7a;margin-bottom:4px}
+.dmr{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:none;border:0;border-top:1px solid #3a2e1c;padding:8px 0;color:inherit;cursor:pointer}
+.dmr:first-of-type{border-top:0}
+.dmr .no{flex:none;width:22px;height:22px;border-radius:6px;background:#4a3214;color:#ffd78a;font-weight:800;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.dmr .m{flex:1;min-width:0}.dmr .m b{display:block;font-size:13.5px}.dmr .m small{display:block;color:#e4d3ad;font-size:12.5px;line-height:1.45}
+.dmr i{font-style:normal;color:var(--mute)}
+.tag.nsh{border-color:#7a3a30;color:#ffab9e}.parch .ptags .tag.nsh{border-color:#8a3a2a;color:#7a2010}
+.dpick>b{display:block;margin-bottom:4px}
+.dpr{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line)}.dpr:first-of-type{border-top:0}
+.dpr .no{flex:none;width:22px;height:22px;border-radius:50%;background:#3a301b;color:var(--gold);font-weight:800;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.dpr .m{flex:1;min-width:0}.dpr .m b{display:block;font-size:13.5px}.dpr .m small{display:block;color:var(--mute);font-size:12px}
+.dpick .btn{margin-top:8px}
+.qf .qn .t2.shr{color:#9fd6a3;font-weight:600;font-family:-apple-system,sans-serif;font-size:11.5px}.qf .qn .t2.shr.no{color:#ff9e8e}
+.qf .qn .t2.shr{display:block;margin-top:2px}
