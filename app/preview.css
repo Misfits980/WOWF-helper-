@@ -1132,3 +1132,8 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 .gcself b.g{color:#7bdc6a}.gcself b.b{color:#ff7a6b}
 .gcst{font-size:11.5px}.gcst>div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,.7fr) minmax(0,.5fr);gap:4px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.04)}
 .gcst>div.bad{color:#ff9a8a}.gcst>div>span:nth-child(n+3){text-align:right}
+/* 🧩 티어 세트: 칸마다 세트 / 다른 템 고르기 (2026-12-01) */
+.grmpk{display:flex;align-items:center;gap:6px}.grmpk>.grmr{flex:1;min-width:0}.grmpk:not(.on)>.grmr{opacity:.85}
+.spk{flex:none;min-width:58px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--mute);font:700 12px/1.2 inherit;font-family:inherit;cursor:pointer}
+.spk.on{border-color:#c9a227;background:rgba(201,162,39,.18);color:#ffd257}
+.grmauto{margin:6px 0 2px}

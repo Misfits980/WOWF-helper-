@@ -4065,10 +4065,15 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 .gcself b.g{color:#7bdc6a}.gcself b.b{color:#ff7a6b}
 .gcst{font-size:calc(11.5px*var(--fs,1))}.gcst>div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,.7fr) minmax(0,.5fr);gap:4px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.04)}
 .gcst>div.bad{color:#ff9a8a}.gcst>div>span:nth-child(n+3){text-align:right}
+/* 🧩 티어 세트: 칸마다 세트 / 다른 템 고르기 (2026-12-01) */
+.grmpk{display:flex;align-items:center;gap:6px}.grmpk>.grmr{flex:1;min-width:0}.grmpk:not(.on)>.grmr{opacity:.85}
+.spk{flex:none;min-width:58px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--mute);font:700 calc(12px*var(--fs,1))/1.2 inherit;font-family:inherit;cursor:pointer}
+.spk.on{border-color:#c9a227;background:rgba(201,162,39,.18);color:#ffd257}
+.grmauto{margin:6px 0 2px}
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=0bed2e67" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* vc420c1 @12/01 15:18 */
+<script>/* vb1b104 @12/01 15:53 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -4081,7 +4086,7 @@ const SBX=PVP||QA;
 const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);if(UI2&&typeof document!=='undefined')document.documentElement.classList.add('ui2');
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
-const BUILD='12/01 15:18';
+const BUILD='12/01 15:53';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -6333,7 +6338,7 @@ function rmSrc(it){const u=rmUpQ().get(it.id);
 /* 바꾸는 퀘스트를 이 직업이 받을 수 있는지 (직업 표시 없으면 받을 수 있음으로) */
 const rmCls=(u,c)=>!u||!u.cls||!!(u.cls&(CLS_BIT[c.cls]||0));
 let RMP=null;
-const RM_SKIP=new Set(['ql','mq','dq','fq','lpos','notes','dgp','qp','dk','trn','xp','rsSkip','pdg','dgpOld','rsPlan','taxi','prepOff','repOn','pfSk','legDg','dgRuns','unkL','seenLv','qc','legP','fpk','dgrs','sess','rsBack','rpbd','ms','lib','hitT','legC','jl','fsT','fsName','fav','ahH','_dsp','tbud','recMap','plan','lgRoute','frsp','miniStyle','mapStyle','dsAct','amst','_t','gearOn','imported','armAt','armTs','gold','cmp']);
+const RM_SKIP=new Set(['gcIn','ql','mq','dq','fq','lpos','notes','dgp','qp','dk','trn','xp','rsSkip','pdg','dgpOld','rsPlan','taxi','prepOff','repOn','pfSk','legDg','dgRuns','unkL','seenLv','qc','legP','fpk','dgrs','sess','rsBack','rpbd','ms','lib','hitT','legC','jl','fsT','fsName','fav','ahH','_dsp','tbud','recMap','plan','lgRoute','frsp','miniStyle','mapStyle','dsAct','amst','_t','gearOn','imported','armAt','armTs','gold','cmp']);
 const rmKey=(c,mode)=>JSON.stringify([Object.keys(c).filter(k=>!RM_SKIP.has(k)).sort().map(k=>[k,c[k]]),mode,!!QDB,ITEMS.length,RWD.size,QD.size]);
 function rmPlan(c,mode){const key=rmKey(c,mode);if(RMP&&RMP[0]===key)return RMP[1];
   const UQ=rmUpQ();const byNm=new Map();ITEMS.forEach(i=>{if(i.sl&&!byNm.has(i.nm))byNm.set(i.nm,i)});
@@ -6355,10 +6360,13 @@ function rmPlan(c,mode){const key=rmKey(c,mode);if(RMP&&RMP[0]===key)return RMP[
         const it=its.find(i=>t.eq[sl]===i.id)||its.sort((x,y)=>sc(y,sl,w,null)-sc(x,sl,w,null))[0];if(P.some(p=>p.sl===sl))continue;
         const alt=cands(t,sl,60,mode).find(x=>!o.parts.includes(x.it.nm)&&!(eff.get(x.it.id)>60)&&rmCls(UQ.get(x.it.id),c));P.push({sl,it,alt:alt?alt.it:null,d:sc(it,sl,w,null)-(alt?sc(alt.it,sl,w,null):0)})}
       if(P.length<2)continue;P.sort((x,y)=>(y.alt?y.d:1e9)-(x.alt?x.d:1e9));const base=Object.assign({},t.eq);P.forEach(p=>{if(p.alt)base[p.sl]=p.alt.id;else delete base[p.sl]});
-      let best=null;for(let k=0;k<=P.length;k++){const eq=Object.assign({},base);P.slice(0,k).forEach(p=>{eq[p.sl]=p.it.id});const v=eqScore(Object.assign({},t,{eq}));if(!best||v>best.v+.01)best={k,v,eq}}
-      const cur=eqScore(t);const use=P.slice(0,best.k),skip=P.slice(best.k).filter(p=>p.alt);
-      SO.set(o.n,{o,k:best.k,n:P.length,use,skip,adopt:best.v>cur+.5});
-      if(best.v>cur+.5)Object.assign(t.eq,best.eq)}
+      let auto=null;for(let k=0;k<=P.length;k++){const eq=Object.assign({},base);P.slice(0,k).forEach(p=>{eq[p.sl]=p.it.id});const v=eqScore(Object.assign({},t,{eq}));if(!auto||v>auto.v+.01)auto={k,v,eq}}
+      /* 2026-12-01 사용자 「8칸 중에 내가 2개를 원하는 비스로 맞추는 게 맞지 않아?」: 어느 칸을 세트로 낄지 직접 고르면(c.setPick[세트]) 그대로 — 안 고르면 점수로 자동 */
+      const pk=(c.setPick||{})[o.n];let best=auto,user=false;
+      if(Array.isArray(pk)){const ks=new Set(pk);const eq=Object.assign({},base);P.forEach(p=>{if(ks.has(p.sl))eq[p.sl]=p.it.id});best={k:P.filter(p=>ks.has(p.sl)).length,v:eqScore(Object.assign({},t,{eq})),eq};user=true}
+      const cur=eqScore(t);const use=user?P.filter(p=>pk.includes(p.sl)):P.slice(0,best.k),skip=P.filter(p=>!use.includes(p)&&p.alt);
+      SO.set(o.n,{o,k:best.k,n:P.length,use,skip,P,user,v:best.v,av:auto.v,ak:auto.k,auto:P.slice(0,auto.k).map(p=>p.sl),adopt:user||best.v>cur+.5});
+      if(user||best.v>cur+.5)Object.assign(t.eq,best.eq)}
     /* 60 목표가 바뀌었으면 60 구간 모을 것을 다시 (그 전 구간까지 모은 것과 다른 칸) */
     const b60=bands[bands.length-1];if(b60&&b60.e===60)b60.picks=SLOTS.map(([sl])=>sl).filter(sl=>t.eq[sl]&&t.eq[sl]!==b60.pre[sl]&&IT.get(t.eq[sl])).map(sl=>({slot:sl,it:IT.get(t.eq[sl])}))}
   const r={bands:bands.filter(b=>b.picks.length),final:Object.assign({},t.eq),eff,SO};RMP=[key,r];return r}
@@ -6424,9 +6432,13 @@ function rmView(c){if(!QDB){qdbLoad();return '<div class="card"><p class="note">
     const slOf=it=>{const x=SLOTS.find(s=>s[2].includes(it.sl));return x?x[0]:''};const bonK=(o,k)=>o.bon.filter(([n])=>n<=k).map(([n])=>'('+n+')').join('');
     if(sets.length)h+='<div class="card grmset"><h3>🧩 티어 세트 맞추기</h3>'+sets.map(o=>{const n=o.ps.filter(it=>it&&have(it.id)).length;const up=o.ps.some(it=>it&&UQ.has(it.id));const isBase=base.has(o)&&!up;const so=R.SO.get(o.n);
       let body='',note='';
-      if(isBase&&needNm.size){const nd=o.ps.filter(it=>it&&needNm.has(it.nm));note='다음 세트 재료 · '+nd.length+'부위만 모으면 돼요';body=nd.map(it=>row(slOf(it),it)).join('')+(o.ps.filter(Boolean).length>nd.length?'<p class="note grmx">나머지 '+(o.ps.filter(Boolean).length-nd.length)+'부위는 안 모아도 돼요</p>':'')}
-      else if(so&&!isBase){note=bonOn(so)?'추천 '+so.k+'부위 · '+bonK(o,so.k)+' 효과':so.k?'세트 효과는 안 켜져요 · 좋은 부위 '+so.k+'개만':'세트보다 다른 템이 좋아요';
-        /* 안 맞추는 세트는 한 줄만 (다른 칸 템은 위 단계·최종 목표에 있음) */body=so.k?so.use.map(p=>row(p.sl,p.it)).join('')+(so.skip.length?'<p class="grmsub">세트 대신 '+so.skip.length+'칸</p>'+so.skip.map(p=>row(p.sl,p.alt)).join(''):''):''}
+      if(isBase&&needNm.size){const nd=o.ps.filter(it=>it&&needNm.has(it.nm));const up2=sets.find(x=>x!==o&&R.SO.get(x.n)&&x.ps.some(it=>it&&UQ.has(it.id)));note='다음 세트 재료 · '+nd.length+'부위만 모으면 돼요'+(up2?' — 「'+up2.n+'」에서 고른 부위 기준':'');body=nd.map(it=>row(slOf(it),it)).join('')+(o.ps.filter(Boolean).length>nd.length?'<p class="note grmx">나머지 '+(o.ps.filter(Boolean).length-nd.length)+'부위는 안 모아도 돼요</p>':'')}
+      else if(so&&!isBase){note=(so.user?'고른 ':'추천 ')+so.k+'부위'+(bonOn(so)?' · '+bonK(o,so.k)+' 효과':so.k?' · 세트 효과는 안 켜져요':'')+(so.user?(Math.abs(so.v-so.av)<.5?' · 자동 추천과 점수 같아요':' · 자동 추천보다 '+(so.v>so.av?'+':'−')+Math.abs(so.v-so.av).toFixed(1)+'점'):so.k?'':' · 세트보다 다른 템이 좋아요');
+        /* 칸마다 「세트」 / 「다른 템」을 누르면 바뀜 (저장) — 세트 대신 낄 템은 그 칸 점수 1등(세트 밖) */
+        const U=new Set(so.use.map(p=>p.sl));const SL=SLOTS.map(x=>x[0]);const PP=(so.P||[]).slice().sort((a,b)=>SL.indexOf(a.sl)-SL.indexOf(b.sl));const sk=esc(o.n);
+        body='<p class="grmsub">칸을 눌러 세트로 낄지 다른 템으로 낄지 골라요'+(so.user?'':' · 지금은 점수로 자동')+'</p>'+PP.map(p=>{const on=U.has(p.sl);const it=on||!p.alt?p.it:p.alt;
+          return '<div class="grmpk'+(on?' on':'')+'">'+row(p.sl,it)+'<button class="spk'+(on?' on':'')+'" data-a="setpk" data-k="'+sk+'|'+p.sl+'" aria-pressed="'+on+'">'+(on?'세트':p.alt?'다른 템':'비움')+'</button></div>'}).join('')
+          +(so.user?'<button class="btn sm ghost grmauto" data-a="setpk0" data-k="'+sk+'">↺ 자동 추천 ('+so.ak+'부위)</button>':'')}
       else{note=up?'장비를 내고 바꾸는 세트':isBase?'던전에서 모으는 세트':'';body=o.ps.map(it=>it?row(slOf(it),it):'').join('')}
       return '<div class="grmsc"><div class="grmsh"><b>'+esc(o.n)+'</b><em>'+n+'/'+o.N+'</em></div>'+(note?'<p class="note">'+esc(note)+'</p>':'')+body
         +'<details class="grmbon"><summary>세트 효과</summary>'+o.bon.map(([k,t2])=>'<p class="'+(n>=k?'on':'')+'"><b>('+k+')</b> '+esc(t2)+'</p>').join('')+'</details></div>'}).join('')+'</div>'}
@@ -10569,6 +10581,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='gsort'){ui.gsort=k;rerender(true);return}
   if(a==='autofill'){let n=0;/* 「바꿀 것」 목록의 빈 칸 추천을 그대로 끼움(fillPlan) — 예전엔 칸마다 따로 골라 같은 무기를 두 손에, 「하나 고르기」 보상을 두 칸에 끼웠음 */
     c.eq=c.eq||{};const FP=fillPlan(c);n=fillN(c,FP);for(const [s,id] of FP){if(id==null)delete c.eq[s];else c.eq[s]=id}if(FP.length)save();/* 채운 게 없으면 저장값(_t)도 그대로 */rerender(true);toast(n?n+'칸을 추천 장비로 채웠어요':'채울 빈 칸이 없어요');return}
+  /* 🧩 티어 세트: 칸마다 세트 / 다른 템 (c.setPick[세트 이름] = 세트로 낄 칸들) */
+  if(a==='setpk'){const i=k.lastIndexOf('|');const nm=k.slice(0,i),sl=k.slice(i+1);const R=rmPlan(c,ui.ifil||'ok');const so=R.SO.get(nm);if(!so)return;c.setPick=c.setPick||{};const cur=new Set(Array.isArray(c.setPick[nm])?c.setPick[nm]:so.use.map(p=>p.sl));if(cur.has(sl))cur.delete(sl);else cur.add(sl);c.setPick[nm]=[...cur];save();rerender(true);return}
+  if(a==='setpk0'){if(c.setPick){delete c.setPick[k];if(!Object.keys(c.setPick).length)delete c.setPick}save();rerender(true);toast('자동 추천으로 돌렸어요');return}
   if(a==='equip'){const id=+b.dataset.id;const it=IT.get(id);c.eq=c.eq||{};const was={main:c.eq.main,off:c.eq.off,[k]:c.eq[k]};c.eq[k]=id;if(k==='main'&&it&&it.sl==='2h')delete c.eq.off;
     /* 양손 무기 위에 보조를 끼면 게임처럼 양손 무기가 빠짐 (예전엔 둘 다 남아 보조 능력치가 같이 셈) */if(k==='off'&&c.eq.main&&IT.get(c.eq.main)&&IT.get(c.eq.main).sl==='2h')delete c.eq.main;
     save();ui.sheet=null;rerender(true);toastUndo((it?it.nm:'장비')+' 착용',()=>{const cc=me();cc.eq=cc.eq||{};for(const s in was){if(was[s])cc.eq[s]=was[s];else delete cc.eq[s]}save();rerender(true);toast('되돌렸어요')});return}
