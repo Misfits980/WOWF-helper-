@@ -21,9 +21,10 @@ const RACE_START={human:'human',dwarf:'dwarf-gnome',gnome:'dwarf-gnome',nightelf
 const RACE_CLS={human:['warrior','paladin','hunter','rogue','priest','mage','warlock'],dwarf:['warrior','paladin','hunter','rogue','priest','shaman'],nightelf:['warrior','hunter','rogue','priest','druid'],gnome:['warrior','rogue','priest','mage','warlock'],skyborne:['warrior','hunter','rogue','mage','druid']};
 const DW=new Set(['warrior','rogue','hunter']);/* 포에버 주술사는 쌍수 없음(양손 고양) */
 const DWLV={rogue:10,warrior:20,hunter:20};
-const STAT_KO={exp:'회피·막기 당할 확률 감소 %',rap:'원거리 전투력',crit:'치명타 %',hit:'적중 %',scrit:'치명타 %',shit:'적중 %',dodge:'회피 %',parry:'무기 막기 %',blockp:'방패 막기 %',str:'힘',agi:'민첩',sta:'체력',int:'지능',spi:'정신력',sp:'주문력',heal:'치유량',mp5:'5초당 마나',ap:'전투력',dps:'무기 초당 공격력',def:'방어 숙련',block:'방패 막기',armor:'방어도',fire:'화염 주문력',frost:'냉기 주문력',nature:'자연 주문력',shadow:'암흑 주문력',arcane:'비전 주문력',holy:'신성 주문력'};
+const STAT_KO={fap:'변신 전투력',pcrit:'소환수 치명타 %',spen:'주문 관통',hpr:'5초당 생명력',rhit:'원거리 적중 %',hcrit:'신성 주문 극대화 %',kcws:'천벌·별빛섬광 치명타 %',kchw:'치유의 물결 치명타 %',kclhw:'하급 치유의 물결 극대화 %',kclb:'번개 화살 치명타 %',kcfol:'빛의 섬광 치명타 %',kchs:'신성 충격 치명타 %',exp:'회피·막기 당할 확률 감소 %',rap:'원거리 전투력',crit:'치명타 %',hit:'적중 %',scrit:'치명타 %',shit:'적중 %',dodge:'회피 %',parry:'무기 막기 %',blockp:'방패 막기 %',str:'힘',agi:'민첩',sta:'체력',int:'지능',spi:'정신력',sp:'주문력',heal:'치유량',mp5:'5초당 마나',ap:'전투력',dps:'무기 초당 공격력',def:'방어 숙련',block:'방패 막기',armor:'방어도',fire:'화염 주문력',frost:'냉기 주문력',nature:'자연 주문력',shadow:'암흑 주문력',arcane:'비전 주문력',holy:'신성 주문력'};
 const SLOTS=[['head','머리',['he']],['neck','목',['ne']],['shoulder','어깨',['sh']],['back','등',['ba']],['chest','가슴',['ch']],['wrist','손목',['wr']],['hands','손',['ha']],['waist','허리',['wa']],['legs','다리',['le']],['feet','발',['fe']],['ring1','반지 1',['fi']],['ring2','반지 2',['fi']],['trink1','장신구 1',['tr']],['trink2','장신구 2',['tr']],['main','주무기',['2h','mh','1h']],['off','보조',['oh','ho','1h']],['ranged','원거리',['ra']]];
 const SLOT_KO=Object.fromEntries(SLOTS.map(s=>[s[0],s[1]]));
+/* 툴팁 전용 칸(점수 우선순위 줄엔 안 보임) */const TIPK=new Set(['fap','pcrit','spen','hpr','rhit','hcrit','kcws','kchw','kclhw','kclb','kcfol','kchs']);
 const SL_KO={he:'머리',ne:'목',sh:'어깨',ba:'등',ch:'가슴',wr:'손목',ha:'손',wa:'허리',le:'다리',fe:'발',fi:'반지',tr:'장신구','2h':'양손 무기',mh:'주장비 무기','1h':'한손 무기',oh:'보조 장비',ho:'보조 손',ra:'원거리'};
 const CS_KO={'4.1':'천','4.2':'가죽','4.3':'사슬','4.4':'판금','4.6':'방패','2.0':'한손 도끼','2.1':'양손 도끼','2.2':'활','2.3':'총','2.4':'한손 둔기','2.5':'양손 둔기','2.6':'장창','2.7':'한손 검','2.8':'양손 검','2.10':'지팡이','2.13':'장착 무기','2.15':'단검','2.18':'석궁','2.19':'마법봉','2.20':'낚싯대'};
 /* 전문화별 능력치 가중치 (클래식 기준 대략값, 1 = 가장 중요한 능력치) */
@@ -102,7 +103,7 @@ function prioLine(c){const w=wOf(c);const nm=k=>k==='dps'?'무기 DPS':k==='rdps
      예전엔 %는 1, 나머지는 다 5로 쳐서 치유량(한 칸에 20~40)이 낮게 잡혀 수양 사제가 「치명타 % > 치유량」으로 보였음 (사용자 2026-11-27) */
   /* 계열 주문력(화염·암흑 …)은 일반 주문력과 같은 양으로 — 한 칸에 붙는 양이 더 커서 「화염 주문력 > 주문력」으로 보였음(일반 주문력이 모든 주문에 붙어 더 좋음) */
   const typ=prioTyp(c);
-  return Object.entries(w).filter(([k,v])=>v>0&&(STAT_KO[k]||k==='rdps')&&k!=='armor').map(([k,v])=>[k,v*typ(k)]).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k])=>nm(k))}
+  return Object.entries(w).filter(([k,v])=>v>0&&(STAT_KO[k]||k==='rdps')&&k!=='armor'&&!TIPK.has(k)).map(([k,v])=>[k,v*typ(k)]).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k])=>nm(k))}
 function prioTyp(c){const T=statTyp(c);return k=>/^(crit|hit|scrit|shit|dodge|parry|blockp)$/.test(k)?1:k==='dps'||k==='rdps'?4:/^(fire|frost|shadow|arcane|nature|holy)$/.test(k)?(T.sp||5):(T[k]||5)}
 const _typ=new Map();function statTyp(c){const L=c.lv||60,key=Math.floor(L/3);if(_typ.has(key))return _typ.get(key);if(typeof ITEMS==='undefined')return {};
   const A={};for(const it of ITEMS){const lv=it.lv||1;if(lv>L||lv<L-12||!it.st)continue;for(const k in it.st){const v=it.st[k];if(v>0)(A[k]=A[k]||[]).push(v)}}
@@ -416,7 +417,7 @@ function talHit(c,L,cast){const T=TALHIT[c.cls];if(!T)return 0;const R=talR(c,L)
 /* 적중 상대: 고른 것(c.hitT: mob = 2레벨 위 몹 · boss = 레이드 보스 3레벨 위), 안 골랐으면 예전처럼 58레벨부터 보스 — 58~59에 사냥·레이드를 따로 고르게 (QA 시트 11-25) */
 const hitBoss=c=>c.hitT?c.hitT==='boss':(c.lv||60)>=58;
 function hitInfo(c){const k=(c.eq?Object.values(c.eq).join(','):'')+'|'+c.lv+'|'+c.race+'|'+c.cls+'|'+c.spec+'|'+JSON.stringify(c.tal&&c.tal.r||'')+'|'+(c.hitT||'');if(_hc.k===k)return _hc.v;
-  const w=wOf0(c);const cast=(w.shit||0)>(w.hit||0);const L=c.lv||60;const f=rateF(L);const tot={};SLOTS.forEach(([s])=>{const it=eqIt(c,s);if(it)for(const x of ['hit','exp'])if(it.st[x])tot[x]=(tot[x]||0)+it.st[x]});
+  const w=wOf0(c);const cast=(w.shit||0)>(w.hit||0);const L=c.lv||60;const f=rateF(L);const tot={};SLOTS.forEach(([s])=>{const it=eqIt(c,s);if(it){for(const x of ['hit','exp'])if(it.st[x])tot[x]=(tot[x]||0)+it.st[x];/* 사냥꾼: 「원거리 무기의 적중률」(rhit)도 적중 상한에 */if(c.cls==='hunter'&&it.st.rhit)tot.hit=(tot.hit||0)+it.st.rhit}});
   const th=talHit(c,L,cast);const end=hitBoss(c);const v={cast,th,hit:+((tot.hit||0)*f+(RACE_HIT[c.race]||0)+th).toFixed(1),cap:cast?(end?17:5):(end?8:6),exp:+((tot.exp||0)*f).toFixed(1),ecap:end?6.5:5,phys:!cast&&!w.heal};_hc={k,v};return v}
 const capF=(cur,cap)=>cur>=cap?.15:cur>=cap-1?.6:1;
 /* 쌍수 자동 공격: 포에버도 빗나감 +19% — 기술은 8%(레벨업 6%)면 끝, 자동 공격은 보스 27%·같은 레벨 24%까지 적중이 계속 이득 (Icy Veins·Method 포에버).
@@ -453,7 +454,7 @@ function talW(w,c){const A=TADJ[c.cls+'/'+c.spec];if(!A||w.def)return w;const T=
     r[X]=+Math.max(0,(w[X]/m60+d)*mN).toFixed(3)});
   (A.add||[]).forEach(([k,X,to,p])=>{const n=rk(k);if(n&&w[to])r[X]=+((r[X]||0)+p*w[to]*n).toFixed(3)});
   _wt.set(key,{b:w,r});return r}
-const _wcap={};function wOf(c){const w=wRace(talW(wOf1(c),c),c);if(w.def)return w;const h=hitInfo(c);const fh=hitF(h,c),fe=h.phys?capF(h.exp,h.ecap):1,fo=w.dpsOff?offF(c):1;if(fh===1&&fe===1&&fo===1)return w;
+const _wcap={};function wOf_(c){const w=wRace(talW(wOf1(c),c),c);if(w.def)return w;const h=hitInfo(c);const fh=hitF(h,c),fe=h.phys?capF(h.exp,h.ecap):1,fo=w.dpsOff?offF(c):1;if(fh===1&&fe===1&&fo===1)return w;
   const k=fh+'|'+fe+'|'+fo;if(_wcap.b===w&&_wcap.k===k)return _wcap.r;const r=Object.assign({},w);if(fh<1){if(r.hit)r.hit*=fh;if(r.shit)r.shit*=fh}if(fe<1&&r.exp)r.exp*=fe;if(fo<1)r.dpsOff=+(r.dpsOff*fo).toFixed(3);_wcap.b=w;_wcap.k=k;_wcap.r=r;return r}
 const _wl={};
 function wOf1(c){const w=wOf0(c);if((c.lv||60)>=58||w.def)return w;const L=c.lv||60;const k=c.cls+'/'+c.spec+'/'+gmEff(c)+'/'+L;if(_wl[k]&&_wl[k].b===w)return _wl[k].r;
@@ -1354,7 +1355,7 @@ function eqScore(c){const w=wOf(c);const eq={};SLOTS.forEach(([sl])=>{const it=e
 /* 적중 상한 구간 맞추기: wOf(c)는 지금 적중 합계 자리의 배수(상한 1% 앞 0.6 · 넘으면 0.15)를 모든 적중에 곱함 — 템 하나를 고를 땐 「다음 1%의 값」이라 맞지만,
    세트 전체 점수(eqScore)에선 상한 아래 적중까지 같이 깎여 적중을 더 끼면 점수가 떨어졌음 (BiS QA 2026-11-25: 분노 전사 손목 +1% 적중 → 전체 −46, 무기 전사 머리 렌드의 눈 −42 → 「채우기」가 적중 템을 피함).
    전체 점수에선 적중을 구간마다 그 구간 배수로 셈(0.05%씩 더함): 기본 적중(종족·특성) 위에 템 적중이 올라가는 자리 */
-function hitFix(c,w){const h=hitInfo(c);const fh=hitF(h,c);if(fh===1&&h.hit<h.cap-1)return 0;let I=0,Ia=0;SLOTS.forEach(([sl])=>{const it=eqIt(c,sl);const v=it&&it.st.hit||0;Ia+=v;if(!offLocked(c,sl))I+=v});if(!(I>0)||!(fh>0))return 0;
+function hitFix(c,w){const h=hitInfo(c);const fh=hitF(h,c);if(fh===1&&h.hit<h.cap-1)return 0;let I=0,Ia=0;SLOTS.forEach(([sl])=>{const it=eqIt(c,sl);const v=it?(it.st.hit||0)+(c.cls==='hunter'?it.st.rhit||0:0):0;Ia+=v;if(!offLocked(c,sl))I+=v});if(!(I>0)||!(fh>0))return 0;
   const wh=((w.hit||0)+(w.shit||0))/fh;const B=h.hit-Ia;let E=0;const d=.05;for(let x=B;x<B+I-1e-9;x+=d){const st=Math.min(d,B+I-x);E+=st*hitF(Object.assign({},h,{hit:x+st/2}),c)}return wh*(E-fh*I)}
 function frScore(fc){const w=wOf(fc);return Object.entries(fc.eq).reduce((a,[s,id])=>a+sc(IT.get(id),s,w),0)+setScoreEq(fc.eq,w)}
 function frView(c){const ks=frList(c);if(!ARM_OK)return '<p class="note">전투정보실 자료를 불러오는 중…</p>';
@@ -2201,6 +2202,15 @@ function hitCapHtml(c){if(isTank(c))return '';if(PV){const w0=wOf0(c);if(!((w0.h
     +'<div class="hct"><span>상대</span><button class="chip'+(boss?'':' on')+'" data-a="hitt" data-k="mob" aria-pressed="'+!boss+'">2레벨 위 몹</button><button class="chip'+(boss?' on':'')+'" data-a="hitt" data-k="boss" aria-pressed="'+boss+'">레이드 보스</button></div>'
     +'<p class="note">장비'+(RACE_HIT[c.race]?'+종족':'')+(h.th?'+특성 '+h.th+'%':'')+' 셈 · 상한 넘으면 점수를 낮춰요'+(dw?' · 쌍수 상한은 무기 숙련 최대 기준 예상치'+(boss?'':' (게임 파일의 +2 일반 공격은 5.4%)'):'')+'</p></div>'}
 function statTotals(c,extra,minus,slotOf){const tot={};SLOTS.forEach(([s])=>{let it=eqIt(c,s);if(slotOf&&s===slotOf)it=extra;if(slotOf==='main'&&extra&&extra.sl==='2h'&&s==='off')it=null;if(it)for(const k in it.st){if(k==='dps'||k==='armor')continue;tot[k]=(tot[k]||0)+it.st[k]}});return tot}
+/* 툴팁 전용 칸 점수 (2026-12-01 사용자 「점수에 툴팁 줄 넣기」 · build items_wowf.parse_stats):
+   예전엔 「표범·곰 변신 상태일 때 전투력」은 버리고, 「신성 주문 극대화」「천벌 및 별빛섬광 치명타」 같은 특정 주문 치명타·「소환수 치명타」는 일반 치명타로 셈(전 직업에 점수).
+   → 따로 칸에 담고 그 직업·전문화에만 점수: 변신 전투력 = 야성 전투력 · 신성 주문 극대화 = 사제 힐·신성 성기사 · 천벌·별빛섬광 = 조화 · 치유의 물결(+하급) = 복원 주술사 · 번개 화살 = 정기 주술사 · 원거리 적중 = 사냥꾼.
+   주문 하나만(빛의 섬광·하급 치유의 물결·신성 충격)·소환수 치명타·주문 관통·생명력 회복은 사용 비율·가치 자료가 없어 점수 0 (능력치 줄에는 보임) */
+const _wtip=new WeakMap();
+function wTipW(w,c){if(!w||!c)return w;const k=c.cls+'/'+c.spec;const m=_wtip.get(w);if(m&&m.k===k)return m.r;const S=w.scrit||w.crit||0;const sp=c.spec||'';
+  const r=Object.assign({},w,{fap:/^feral/.test(sp)?(w.ap||0):0,hcrit:(c.cls==='priest'&&w.heal>0)||(c.cls==='paladin'&&sp==='holy')?S:0,kcws:c.cls==='druid'&&sp==='balance'?S:0,
+    kchw:c.cls==='shaman'&&sp==='restoration'&&w.heal>0?S:0,kclb:c.cls==='shaman'&&sp==='elemental-combat'?S:0,rhit:c.cls==='hunter'?(w.hit||0):0});_wtip.set(w,{k,r});return r}
+function wOf(c){return wTipW(wOf_(c),c)}
 /* 이중 특성 (40레벨~): 둘째 특성으로 보기 · 두 특성 다 좋은 템 표시 */
 function dspOn(c){return (c.lv||1)>=40&&c.spec2&&c.spec2!==c.spec}
 /* 특성(게임·전투정보실·직접 고친 것)이 가리키는 전문화가 고른 전문화와 다르면 알림 — 예: 암흑 31점인데 「수양 · 힐」로 힐 장비를 추천 (사용자 2026-11-27)

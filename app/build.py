@@ -995,7 +995,8 @@ if (Q / 'items-addon.jsonl').exists():
         #  - 툴팁에 착용 효과 줄이 있으면 → 그 줄에서 읽은 것만 (다른 자료의 옛 값이 남아 「냉기 13」 템이 주문력 18·치유량 18로 잡히던 것)
         #  - 착용 효과 줄이 없고 게임 캐시(DBCache)가 있으면 → 캐시에 있는 것만 (미스릴 코이프 전투력 30처럼 다른 판 서버 값이 남던 것)
         #  - 방패 피해 방어(block)·방어도(armor)는 툴팁 효과 줄이 아니라서 그대로
-        _SEC = ('ap', 'sp', 'heal', 'fire', 'frost', 'shadow', 'nature', 'arcane', 'holy', 'mp5', 'def', 'hit', 'shit', 'crit', 'scrit', 'dodge', 'parry', 'blockp', 'exp', 'rap')
+        _SEC = ('ap', 'sp', 'heal', 'fire', 'frost', 'shadow', 'nature', 'arcane', 'holy', 'mp5', 'def', 'hit', 'shit', 'crit', 'scrit', 'dodge', 'parry', 'blockp', 'exp', 'rap',
+                'fap', 'pcrit', 'spen', 'hpr', 'rhit', 'hcrit', 'kcws', 'kchw', 'kclhw', 'kclb', 'kcfol', 'kchs')
         if not any('무작위' in x for x in L_):
             # 착용·사용·발동 효과 글이 하나라도 있으면 주문 글까지 다 불러온 툴팁 → 효과 줄에 없는 보조 능력치는 없는 것 (예: 비운의 검 전투력 16, 줄구룹 세트 장신구 주문력 12)
             if any(x.startswith(('착용 효과', '사용 효과', '발동 효과', '적중 시')) for x in L_):

@@ -54,6 +54,33 @@ def parse_stats(lines):
         # 첫 문장만 능력치로 봄. 언데드·악마 등을 상대할 때만, 드루이드 변신 상태일 때만 붙는 전투력·주문력은 늘 붙는 능력치가 아님
         # (예: 여명의 문장 「언데드에 대한 전투력 78」, 영원한 삶의 철퇴 「곰 변신 상태일 때 전투력 140」 → 전사·도적 추천이 크게 부풀었음)
         body = re.split(r'(?<=다)\.\s*', body)[0]
+        # 2026-12-01 사용자 「점수에 툴팁 줄 넣기」: 예전엔 버리거나(변신 전투력·관통·생명력 회복) 일반 치명타로 셈(특정 주문·소환수 치명타)
+        #  → 따로 칸에 담고, 앱이 그 직업·전문화에만 점수를 줌 (app.js wTipW)
+        fm = re.search(r'(?:표범|곰).*변신 상태일 때 전투력이 (\d+)', body)
+        if fm:
+            add('fap', int(fm.group(1))); continue
+        if '소환수' in body:
+            pm = re.search(r'소환수의 치명타 적중률이 (\d+(?:\.\d+)?)%', body)
+            if pm: add('pcrit', float(pm.group(1)))
+            continue
+        sm = re.search(r'주문이 마법 저항력을 (\d+)만큼 관통', body)
+        if sm:
+            add('spen', int(sm.group(1))); continue
+        hm = re.search(r'(\d+)초마다 (\d+)의 생명력을 회복', body)
+        if hm and not re.search(r'파티원|저항하면|동안|공격', body):
+            add('hpr', round(int(hm.group(2)) * 5 / int(hm.group(1)), 1)); continue
+        rm = re.search(r'원거리 무기의 적중률이 (\d+(?:\.\d+)?)%', body)
+        if rm:
+            add('rhit', float(rm.group(1))); continue
+        km = re.search(r'(\d+(?:\.\d+)?)%만큼 증가', body)
+        if km and re.search(r'치명타|극대화', body):
+            for pat, key in ((r'신성 주문이 극대화', 'hcrit'), (r'천벌 및 별빛섬광', 'kcws'), (r'치유의 물결과 하급 치유의 물결', 'kchw'), (r'하급 치유의 물결', 'kclhw'),
+                             (r'번개 화살', 'kclb'), (r'빛의 섬광', 'kcfol'), (r'신성 충격', 'kchs')):
+                if re.search(pat, body):
+                    add(key, float(km.group(1))); break
+            else:
+                key = None
+            if key: continue
         if re.search(r'(언데드|악마|야수|용족|거인|정령|인간형)에 대한|변신 상태일 때|형상일 때|상대할 때|싸울 때', body): continue
         # 예전식 % 문장
         me = re.search(r'(?:회피되거나|회피당하거나).*확률이\s*(\d+(?:\.\d+)?)%만큼 감소', body)

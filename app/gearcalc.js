@@ -162,6 +162,8 @@ function gcSide(c,eq,base,I){const S=gcItems(c,eq);const T=gcSum(S);const K=gcAP
   return o}
 function gcSP(o,sch,I,base){const g=(o.T.sp||0)+(o.T[sch]||0);const v=gcNum(I.sp);return {g,v:v==null?g:(base?v+(g-gcSPg(base,sch)):v)}}
 function gcSPg(o,sch){return (o.T.sp||0)+(o.T[sch]||0)}
+/* 특정 주문 치명·극대 (툴팁 전용 칸) — 그 주문일 때만 */
+function gcSkc(o,cls,n){const T=o.T;let x=0;if((cls==='priest'||cls==='paladin')&&/치유|성스러운|빛|퇴마|기원|소생/.test(n))x+=T.hcrit||0;if(/치유의물결/.test(n))x+=T.kchw||0;if(n==='하급치유의물결')x+=T.kclhw||0;if(n==='빛의섬광')x+=T.kcfol||0;if(/천벌|별빛/.test(n))x+=T.kcws||0;if(n==='번개화살')x+=T.kclb||0;return x}
 
 /* 비교 본체: A = 지금 장비, B = 후보 (+ 조작) → 줄 목록 */
 function gcEval(c,eqA,eqB,opt){opt=opt||{};const I=Object.assign({},gcIn(c),opt.in||{});const role=opt.role||gcRole(c);
@@ -195,7 +197,7 @@ function gcEval(c,eqA,eqB,opt){opt=opt||{};const I=Object.assign({},gcIn(c),opt.
     if(c.cls==='hunter'||A.hand.ranged.isW&&A.hand.ranged.kind!=='relic'){const ar=wh(A,'ranged'),br=wh(B,'ranged');if(!(ar.z&&br.z)){const v=x=>x.z?0:x.x?null:x.v.avg;
       R('원거리 1회',v(ar),v(br),{f:(A.hand.ranged.kind==='wand'||B.hand.ranged.kind==='wand')?'마법봉: W (전투력 안 붙음)':'W + (탄약 DPS '+(gcNum(I.ammo)||0)+' + 원거리 전투력/14) × 속도'+(gcNum(I.ammo)==null&&c.cls==='hunter'?' · 탄약 DPS 모름 → 0으로 둠':''),vt:ar.x||br.x?'x':gcNum(I.ammo)==null&&c.cls==='hunter'?'u':'f',u:'회',main:c.cls==='hunter'?1:0})}}
     /* 전투력 줄 */
-    if(melee||/^feral/.test(c.spec||''))R('근접 전투력',A.ap,B.ap,{f:'힘×'+gcAPK(c)[0]+' + 민첩×'+gcAPK(c)[1]+' + 장비 전투력'+(A.fAP||B.fAP?' + 변신 전투력(툴팁) '+A.fAP+'→'+B.fAP:'')+' · '+apT,vt:'f'});
+    if(melee||/^feral/.test(c.spec||''))R('근접 전투력',A.ap,B.ap,{f:'힘×'+gcAPK(c)[0]+' + 민첩×'+gcAPK(c)[1]+' + 장비 전투력'+(A.fAP||B.fAP?' + 변신 전투력 '+A.fAP+'→'+B.fAP:'')+' · '+apT,vt:'f'});
     if(c.cls==='hunter')R('원거리 전투력',A.rap,B.rap,{f:'민첩×'+gcAPK(c)[2]+' + 전투력·원거리 전투력 · '+(gcNum(I.rap)!=null?'캐릭터창 + 순차이':'장비 몫만'),vt:GC_RAPU.has(c.cls)?'u':'f'});
     /* 기술 */
     const sks=gcSkills(c);const pick=sks.find(k=>k.id===(opt.sk||ui.gcsk))||sks[0];res.skl=sks;
@@ -236,7 +238,7 @@ function gcEval(c,eqA,eqB,opt){opt=opt||{};const I=Object.assign({},gcIn(c),opt.
       const lowL=r.lv<20?' · 20레벨 전 습득 등급: 클래식의 계수 감소가 들어가는지 미확인':'';
       const bT=r.lo===r.hi?r.lo:r.lo+'~'+r.hi;const mulTx=mul!==1?' × '+mul.toFixed(3)+' ('+(m[0]==='a'?'보호막 연마':mulN)+')':'';
       const vtB=r.lv<20?'u':'f';
-      const defs=String(I.def==null?'':I.def).split(/[,\s]+/).map(gcNum).filter(x=>x!=null);const pc=gcNum(I.crit)!=null?gcNum(I.crit)/100:0;const pcB=gcNum(I.crit)!=null?pc+(B.scritG-A.scritG)/100:0;
+      const defs=String(I.def==null?'':I.def).split(/[,\s]+/).map(gcNum).filter(x=>x!=null);const pc=gcNum(I.crit)!=null?gcNum(I.crit)/100:0;const pcB=gcNum(I.crit)!=null?pc+(B.scritG-A.scritG+gcSkc(B,c.cls,pick.s.n)-gcSkc(A,c.cls,pick.s.n))/100:0;
       const n=gcNum(I.n);
       if(m[0]==='a'){const ca=(r.lo+A.heal*r.co)*mul,cb=(r.lo+B.heal*r.co)*mul;
         R(nm+' 생성 흡수량',ca,cb,{f:'기본 '+bT+' + H × '+r.co+mulTx+' · 극대 없음 · 습득 '+r.lv+'레벨 값',vt:vtB,u:'회',main:1,sk:1});
@@ -267,7 +269,7 @@ function gcEval(c,eqA,eqB,opt){opt=opt||{};const I=Object.assign({},gcIn(c),opt.
       R(GC_SCH[sch]+' 주문력 SP',a.v,b.v,{f:'일반 주문력 + '+GC_SCH[sch]+' 주문력 (다른 계열 전용은 뺌) · '+(gcNum(I.sp)!=null?'캐릭터창 + 순차이':'장비 몫만'),vt:'g'});
       const tick=m[1]>0;const ticks=tick?Math.round(r.dur/m[1]):0;const act=gcNum(I.ticks);const f=v=>tick?GCX.hot((r.lo+r.hi)/2,v,r.co,ticks,act!=null?Math.min(act,ticks):ticks):(r.lo+r.hi)/2+v*r.co;
       const da=f(a.v),db=f(b.v);R(m[3]+' '+r.rk+'등급 1회',da,db,{f:(tick?'(기본 + SP × '+r.co+' 전체) ÷ '+ticks+'틱 × '+(act!=null?Math.min(act,ticks):ticks)+'틱':'기본 평균 '+((r.lo+r.hi)/2)+' + SP × '+r.co)+' · 습득 '+r.lv+'레벨 값'+(r.lv<20?' · 20레벨 전 계수 감소 미확인':''),vt:r.lv<20?'u':'f',u:'회',main:1,sk:1});
-      if(cs!=null||ms!=null){const pa={miss:(ms||0)/100,crit:tick?0:(cs||0)/100,cm:1.5},pb={miss:Math.max(0,(ms||0)/100-(B.shitG-A.shitG)/100),crit:tick?0:(cs||0)/100+(B.scritG-A.scritG)/100,cm:1.5};
+      if(cs!=null||ms!=null){const pa={miss:(ms||0)/100,crit:tick?0:(cs||0)/100,cm:1.5},pb={miss:Math.max(0,(ms||0)/100-(B.shitG-A.shitG)/100),crit:tick?0:(cs||0)/100+(B.scritG-A.scritG+gcSkc(B,c.cls,pick.s.n)-gcSkc(A,c.cls,pick.s.n))/100,cm:1.5};
         R('└ 시도 1회 기대',GCX.attempt(da,pa,1),GCX.attempt(db,pb,1),{f:'적중 × (1 + 극대 × 0.5)'+(tick?' · 지속 피해는 극대 없음':''),vt:'f',u:'회'})}
       if(sec===0)R('└ DPS',null,null,{f:'전투 0초 → 초당 값 없음',vt:'z'});else if(sec>0&&gcNum(I.n)!=null)R('└ DPS',GCX.rate(da*gcNum(I.n),sec),GCX.rate(db*gcNum(I.n),sec),{f:'1회 × '+gcNum(I.n)+'번 ÷ '+sec+'초 (일반 적중)',vt:'f',u:'초'})}}
   /* 방어·자원 (모든 역할) */
@@ -285,10 +287,16 @@ function gcEval(c,eqA,eqB,opt){opt=opt||{};const I=Object.assign({},gcIn(c),opt.
 const GC_FXK=[[/회피되거나 무기 막기에 막힐 확률/,['exp']],[/원거리 전투력/,['rap','ap']],[/화염 주문/,['fire']],[/냉기 주문/,['frost']],[/암흑 주문/,['shadow']],[/비전 주문/,['arcane']],[/자연 주문/,['nature']],[/신성 주문/,['holy']],
   [/치유량.*?주문 공격력/,['heal','sp']],[/피해와 치유량/,['sp','heal']],[/치유량/,['heal']],[/주문 공격력|주문과 효과에 의한 공격력|주문 및 효과에 의한 공격력|주문력/,['sp']],[/전투력/,['ap']],
   [/적중률이/,['hit','shit']],[/치명타|극대화/,['crit','scrit']],[/방어 숙련/,['def']],[/회피 확률/,['dodge']],[/무기 막기 확률/,['parry']],[/방패 막기 확률|방패로 방어할 확률/,['blockp']],[/방패의 피해 방어량|방패 막기 수치/,['block']],[/5초마다 \d+의 마나/,['mp5']]];
-function gcFx(it,c){const L=typeof gameLines==='function'?gameLines(it):null;if(!L)return null;const out=[];const st=it.st||{};
+/* 툴팁 전용 칸 (app.js TIPK · 2026-12-01): 줄 → 칸 · 점수 받는 직업 */
+const GC_TIPK=[[/변신 상태일 때 전투력이 (\d+)/,'fap','야성(표범·곰)만 점수'],[/소환수의 치명타 적중률이 ([\d.]+)%/,'pcrit','소환수 몫 — 점수 0'],[/마법 저항력을 (\d+)만큼 관통/,'spen','점수 0 — 보스 저항이 0이면 효과 없음·가치 자료 없음'],
+  [/(\d+)초마다 (\d+)의 생명력을 회복/,'hpr','점수 0 — 가치 자료 없음'],[/원거리 무기의 적중률이 ([\d.]+)%/,'rhit','사냥꾼만 점수'],[/신성 주문이 극대화.*?([\d.]+)%/,'hcrit','사제 힐·신성 성기사만 점수'],
+  [/천벌 및 별빛섬광.*?([\d.]+)%/,'kcws','조화 드루이드만 점수'],[/치유의 물결과 하급 치유의 물결.*?([\d.]+)%/,'kchw','복원 주술사만 점수'],[/하급 치유의 물결 주문의 극대화율이 ([\d.]+)%/,'kclhw','주문 하나만 — 사용 비율 몰라 점수 0'],
+  [/번개 화살의 치명타.*?([\d.]+)%/,'kclb','정기 주술사만 점수'],[/빛의 섬광의 치명타.*?([\d.]+)%/,'kcfol','주문 하나만 — 점수 0'],[/신성 충격의 치명타.*?([\d.]+)%/,'kchs','주문 하나만 — 점수 0']];
+function gcFx(it,c){const L=typeof gameLines==='function'?gameLines(it):null;if(!L)return null;const out=[];const st=it.st||{};const WT=c&&typeof wOf==='function'?wOf(c):null;
   /* 같은 능력치가 여러 줄(기본 「방패 막기 46」 + 착용 효과 +12, 아티쉬 150 + 파티 33)로 나뉘면 합이 템 능력치와 같은지 */
   const SUM={};L.forEach(t=>{const bm=t.match(/^방패 막기 (\d+)$/);if(bm){SUM.block=(SUM.block||0)+ +bm[1];return}if(!/^착용 효과/.test(t))return;const g=GC_FXK.find(([re])=>re.test(t));const n=t.match(/(\d+(?:\.\d+)?)(만큼|%만큼)/);if(g&&n)g[1].forEach(x=>{SUM[x]=(SUM[x]||0)+ +n[1]})});
   L.forEach(t=>{if(!/^(착용 효과|사용 효과|발동 효과|적중 시|Equip|Use|Chance)/.test(t))return;let k,v,vt='u',on=null,ap=null;
+    const tk=/^착용 효과/.test(t)&&GC_TIPK.find(([re])=>re.test(t));if(tk&&st[tk[1]]!=null){const wv=WT?WT[tk[1]]||0:null;out.push({t,k:'상시 · 전용 칸',v:STAT_KO[tk[1]]+' '+st[tk[1]]+' 칸에 있음 · '+tk[2]+(wv!=null?' (내 점수 '+(wv>0?'들어감':'0')+')':''),vt:wv>0?'g':'z',on:null,ap:null});return}
     const pr=t.match(/(\d+(?:\.\d+)?)%의 확률/);const dm=t.match(/(\d+)\s*[~-]\s*(\d+)의 (\S+) 피해/);const lf=t.match(/생명력을 (\d+)만큼 흡수/);
     if(/^사용 효과|^Use/.test(t)){k='사용';v='사용 시점·재사용 대기시간을 알아야 셈 — 확정 값에 안 넣음'}
     else if(/^발동 효과|^적중 시|^Chance|확률로|가격 당했을 때|성공할 때마다|성공하면|공격을 받으면|공격을 성공했을|저항하면|시전 시|방어에 성공/.test(t)){k=/시전 시/.test(t)?'특정 기술 발동':'발동';v=(dm?'1회 평균 '+((+dm[1]+ +dm[2])/2)+' '+dm[3]+' 피해':lf?'1회 생명력 '+lf[1]+' 흡수':'1회 값')+(pr?' · 확률 '+pr[1]+'%':'')+' · 일어나는 횟수를 모르면 초당 값 미확인'}
@@ -305,7 +313,7 @@ function gcFx(it,c){const L=typeof gameLines==='function'?gameLines(it):null;if(
       else{k='기타';v='해석 못 함 — 원문 그대로'}}
     out.push({t,k,v,vt,on,ap})});return out}
 /* 야성 드루이드: 「표범·곰 변신 상태일 때 전투력 +N」 줄을 전투력에 (게임 툴팁에만 있고 능력치 자료엔 없음) */
-function gcFormAP(c,S){if(!/^feral/.test(c.spec||'')||typeof gameLines!=='function')return 0;let n=0;for(const s in S){const it=S[s];if(!it)continue;const L=gameLines(it);if(!L)continue;L.forEach(t=>{const m=/^착용 효과/.test(t)&&/변신 상태일 때/.test(t)&&t.match(/전투력이 (\d+)만큼/);if(m)n+=+m[1]})}return n}
+function gcFormAP(c,S){if(!/^feral/.test(c.spec||''))return 0;let n=0;for(const s in S){const it=S[s];if(it&&it.st&&it.st.fap)n+=it.st.fap}return n}
 
 /* --- 화면 --- */
 const GC_VT={g:['✅','게임 자료'],f:['📐','공식'],u:['❓','미확인'],x:['⛔','자료 없음'],z:['0','실제 0']};
