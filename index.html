@@ -4084,7 +4084,7 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=0bed2e67" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* vcc8abe @12/01 16:19 */
+<script>/* v141909 @12/01 16:25 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -4097,7 +4097,7 @@ const SBX=PVP||QA;
 const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);if(UI2&&typeof document!=='undefined')document.documentElement.classList.add('ui2');
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
-const BUILD='12/01 16:19';
+const BUILD='12/01 16:25';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -10270,7 +10270,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
     save();toast(left?'퀘스트창이 꽉 차서 '+left+'개는 안 받았어요 ('+qlN(c)+'/'+QL_MAX+') · 반납하거나 포기하면 다시 나와요':'✓ '+stLbl(ST[0])+' 끝 · 다음 단계로');rerender(true);return}
   if(a==='dgrall'){ui.dgrall=!ui.dgrall;rerender(true);return}
   if(a==='stchk'){c.stChk=c.stChk||{};if(c.stChk[k])delete c.stChk[k];else c.stChk[k]=1;if(!Object.keys(c.stChk).length)delete c.stChk;save();if(ui.qmode==='atlas'&&AM&&AM.draw&&ui.amq){amPanel({kind:'focus'})}else rerender(true);return}
-  if(a==='stmap'){const ST=ui._st;const L=ST&&ST[0]?stSeq(ST[0]):[];if(!L.length)return;const i=Math.max(0,Math.min(L.length-1,+k||0));ui.amseq={L,i,lp:c.lpos||null};ui._seqGo=1;const t=document.createElement('button');t.dataset.a='mmgo';t.dataset.k=String(L[i][0]);document.body.appendChild(t);t.click();t.remove();/* 돌아가면 퀘스트 창이 아니라 레벨업 단계로 */if(ui.amback)ui.amback.seq=1;return}
+  if(a==='stmap'){const ST=ui._st;const L=ST&&ST[0]?stSeq(ST[0]):[];if(!L.length)return;const i=Math.max(0,Math.min(L.length-1,+k||0));ui.amseq={L,i,lp:c.lpos||null};ui._seqGo=1;const t=document.createElement('button');t.dataset.a='mmgo';t.dataset.k=String(L[i][0]);document.body.appendChild(t);t.click();t.remove();return}
   if(a==='amseq'){const S=ui.amseq;if(!S)return;const j=S.i+(+k);if(j<0||j>=S.L.length)return;S.i=j;ui.amq=S.L[j][0];ui.amfit=1;const FO=amFocus(ui.amq);if(FO&&FO.P[0])ui.am=amFit(FO);if(AM&&AM.draw){AM.draw();amPanel({kind:'focus'})}else rerender(true);return}
   if(a==='dgrsdone'){const d=DG[k];const ST=d&&dgOwnRoute(c,d);if(!ST||!ST[0])return;const lb=stLbl(ST[0]);const left=stDoneApply(c,ST,1);
     save();toast(left?'퀘스트창이 꽉 차서 '+left+'개는 안 받았어요 ('+qlN(c)+'/'+QL_MAX+')':'✓ '+lb+' 끝 · 다음으로');rerender(true);return}
@@ -10383,7 +10383,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='chx'){ui.chopen=ui.chopen||{};ui.chopen[k]=b.dataset.f?false:true;rerender(true);return}
   if(a==='mmgo'&&ui.side){ui.side=false;sideLock(false);clearInterval(sideIv);sideIv=null;document.body.classList.remove('sidem');ui._sideRet=1}
   if(a==='mmgo'&&QDB&&QDB.get(+k)&&!amFocus(+k)){ui.sheet='q:'+k;render();toast('이 지역은 큰 지도가 없어서 퀘스트 창 지도로 보여 줘요');return}
-  if(a==='mmgo'){if(ui._seqGo)ui._seqGo=0;else ui.amseq=null;ui.amback={side:ui._sideRet?1:0,sheet:ui.sheet,tab:ui.tab,qmode:ui.qmode,dg:ui.dg,dtab:ui.dtab,y:window.scrollY,id:+k};try{history.pushState({amback:1},'')}catch(e){}ui.sheet=null;ui.tab='quest';ui.qmode='atlas';ui.amq=+k;ui.amall=0;ui.ampmin=0;ui.amfit=1;if(window.innerWidth<1000){ui.amfull=true;document.body.classList.add('amfull')}/* 폰: 「크게 보기」는 화면 가득 */const FO=amFocus(+k);if(FO&&FO.P[0])ui.am=amFit(FO);render();window.scrollTo(0,0);return}
+  if(a==='mmgo'){const sq=!!ui._seqGo;if(ui._seqGo)ui._seqGo=0;else ui.amseq=null;ui.amback={seq:sq?1:0,side:ui._sideRet?1:0,sheet:ui.sheet,tab:ui.tab,qmode:ui.qmode,dg:ui.dg,dtab:ui.dtab,y:window.scrollY,id:+k};try{history.pushState({amback:1},'')}catch(e){}ui.sheet=null;ui.tab='quest';ui.qmode='atlas';ui.amq=+k;ui.amall=0;ui.ampmin=0;ui.amfit=1;if(window.innerWidth<1000){ui.amfull=true;document.body.classList.add('amfull')}/* 폰: 「크게 보기」는 화면 가득 */const FO=amFocus(+k);if(FO&&FO.P[0])ui.am=amFit(FO);render();window.scrollTo(0,0);return}
   if(a==='zq'){ui.qmode='map';ui.mz='?|'+k;ui.mf='now';render();window.scrollTo(0,0);return}
   if(a==='dcs'){const dc=document.querySelector('.dchips');if(dc)dc.scrollBy({left:(+k)*dc.clientWidth*.8,behavior:'smooth'});return}
   if(a==='amc'){if(ui.am&&ui.am.c!==k)ui.am={c:k,z:0,cx:ATL[k].w/2,cy:ATL[k].h/2};ui.amsel=null;rerender(true);return}
