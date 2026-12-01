@@ -1137,3 +1137,14 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 .spk{flex:none;min-width:58px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--mute);font:700 12px/1.2 inherit;font-family:inherit;cursor:pointer}
 .spk.on{border-color:#c9a227;background:rgba(201,162,39,.18);color:#ffd257}
 .grmauto{margin:6px 0 2px}
+/* 1단계 퀘스트 번호 · 체크 · 📍 하나씩 (2026-12-01) — 번호 색 = 받기 노랑 · 할 일 주황 · 반납 파랑, 체크하면 초록 ✓ */
+.stn{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid #1a140a;font:900 13px/24px -apple-system,sans-serif;color:#1a140a;text-align:center;cursor:pointer;padding:0;align-self:flex-start;margin-top:2px}
+.stn.t-get{background:#ffd65a}.stn.t-do{background:#ff9a4a}.stn.t-turn{background:#7ec8ff}.stn.on{background:#5cc24a;color:#0d2a08;border-color:#0d2a08}
+.stn.sp{visibility:hidden;cursor:default}
+.ob4.ck .qnm,.ob4.ck>.m{opacity:.55}.ob4.ck .qnm{text-decoration:line-through;text-decoration-thickness:1.5px}
+.stm{flex:none;border:0;background:none;font-size:15px;padding:0 2px;cursor:pointer;line-height:1}
+.qhd .stm{margin-left:2px}
+.stck{margin:8px 0 0;font:12px/1.45 -apple-system,sans-serif;color:#7a6440}.stck b{color:#2f6a1a}
+.scroll2 .ft .p.all{box-shadow:0 0 0 2px #5cc24a inset}
+.amsq{display:flex;align-items:center;gap:8px;margin:-2px 0 8px;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:13px}.amsq>span{flex:1;min-width:0}.amsq b{color:#ffd257}
+.amsq .stn{margin-top:0}

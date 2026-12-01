@@ -2851,16 +2851,18 @@ function amFocus(id){const q=QDB&&QDB.get(id);if(!q)return null;const z=(q.g&&q.
   return P.length?{q,P}:null}
 /* 퀘스트를 눌렀을 때 보기: 「단계」(wythic처럼 목표·받는 곳·할 일·반납 + 이전/다음 단계 + 연계 목록) / 「간단히」(예전) */
 function amStyleSeg(){const st=(me().amst||'step');return '<span class="amseg2">'+[['step','단계'],['simple','간단히']].map(x=>'<button class="'+(st===x[0]?'on':'')+'" data-a="amst" data-k="'+x[0]+'">'+x[1]+'</button>').join('')+'</span>'}
+function amSeqBar(c,q){const S=ui.amseq;if(!S||!S.L[S.i]||S.L[S.i][0]!==q.id)return '';const t=S.L[S.i][1];const k=t+':'+q.id;const on=!!(c.stChk&&c.stChk[k]);const n=S.L.filter(x=>c.stChk&&c.stChk[x[1]+':'+x[0]]).length;
+  return '<div class="amsq"><button class="btn sm ghost" data-a="amseq" data-k="-1"'+(S.i>0?'':' disabled')+'>‹</button><span><b>이 단계 '+(S.i+1)+'/'+S.L.length+'</b> · '+(t==='get'?'받기':t==='turn'?'반납':'할 일')+(n?' · 체크 '+n:'')+'</span><button class="stn t-'+t+(on?' on':'')+'" data-a="stchk" data-k="'+k+'" aria-pressed="'+on+'">'+(on?'✓':S.i+1)+'</button><button class="btn sm ghost" data-a="amseq" data-k="1"'+(S.i<S.L.length-1?'':' disabled')+'>›</button></div>'}
 function amStepPanel(c,FO){const q=FO.q;const d=QD.get(q.id)||{};const ch=(chainOf(q.id)||[]).filter(r=>r[6]);const ids=ch.map(r=>r[6]);const i=ids.indexOf(q.id);
   const T=tasksOf(d,d.obj||q.o||'');const dn=mqDone(c,q);const MIN=!!ui.ampmin;const where=(x,xy)=>x?' <small>'+esc(x)+(xy?' '+esc(String(xy).split(',').map(v=>Math.round(+v)).join(', ')):'')+'</small>':'';
-  let h='<div class="card amcard ams'+(MIN?' min':'')+'"><div class="amsh"><b>'+esc(q.n)+'</b><span class="qlv '+lvCls(q.lv,c.lv)+'">'+(q.lv||'?')+'</span>'+(dn?'<span class="tok">✓</span>':'')
+  let h='<div class="card amcard ams'+(MIN?' min':'')+'">'+amSeqBar(c,q)+'<div class="amsh"><b>'+esc(q.n)+'</b><span class="qlv '+lvCls(q.lv,c.lv)+'">'+(q.lv||'?')+'</span>'+(dn?'<span class="tok">✓</span>':'')
     +'<button class="amsmin" data-a="ampmin" aria-label="'+(MIN?'펼치기':'접기')+'">'+(MIN?'▴ 펼치기':'▾ 접기')+'</button></div>';
   if(!MIN){const obj=d.obj||q.o;if(obj)h+='<p class="amso">'+esc(obj)+'</p>';
     h+='<div class="amsl">'+(q.g?'<div><span class="k g">'+QMK.g+'받는 곳</span><span>'+esc((q.g[0]||'')+gItemNote(q.g))+where(q.g[1],q.g[2])+'</span></div>':'')
       +T.map(t=>'<div><span class="k o">◎ 할 일</span><span>'+esc(t.nm)+(t.where?' <small>'+esc(t.where)+'</small>':'')+'</span></div>').join('')
       +(q.r?'<div><span class="k r">'+QMK.r+'반납</span><span>'+esc(q.r[0]||'')+where(q.r[1],q.r[2])+'</span></div>':'')+'</div>';
     if(!FO.P.some(x=>x.kind==='ob')&&T.length&&!/반납하는 NPC와 이야기/.test(T.map(t=>t.nm).join('')))h+='<p class="mute amsx">할 일 위치 자료가 없어 지도엔 받는 곳·반납만 보여요.</p>';
-    {const KN={g:'받는 곳',ob:'할 일',r:'반납'};const LP=amLpos(c);const sq=(LP?[LP]:[]).concat(FO.P);const LG=[];let tv='';for(let k=1;k<sq.length;k++){const G=amLeg(c,sq[k-1],sq[k]);if(!G||!G.mix)continue;LG.push(G);tv+=amTrvStrip(c,G,LG.length-1,sq[k-1].me?'여기서':(KN[sq[k-1].kind]||'')+' →')}ui._amLegs=LG;h+=tv}}
+    {const KN={g:'받는 곳',ob:'할 일',r:'반납'};const LP=amOrigin(c);const sq=(LP?[LP]:[]).concat(FO.P);const LG=[];let tv='';for(let k=1;k<sq.length;k++){const G=amLeg(c,sq[k-1],sq[k]);if(!G||!G.mix)continue;LG.push(G);tv+=amTrvStrip(c,G,LG.length-1,sq[k-1].me?'여기서':(KN[sq[k-1].kind]||'')+' →')}ui._amLegs=LG;h+=tv}}
   if(ids.length>1){/* 연계: 점 줄(✓ 끝냄 · 지금 · 다음) → 다음 단계 한 줄 → 이전/다음 · 전체 길 */
     h+='<div class="amdots" role="list">'+ch.map((r,j)=>{const o=QDB.get(r[6]);const f=o&&mqDone(c,o);const on=r[6]===q.id;return '<button role="listitem" class="amstp'+(on?' on':f?' fin':j===i+1?' nx':'')+'" data-a="amstep" data-k="'+r[6]+'" title="'+esc((j+1)+'단계 「'+r[1]+'」'+(f?' ✓':''))+'" aria-label="'+(j+1)+'단계'+(on?' 지금':f?' 끝냄':'')+'">'+(f&&!on?'✓':j+1)+'</button>'}).join('')+'</div>';
     {const nq=i>=0&&ch[i+1]?QDB.get(ch[i+1][6]):null;const T2=ui._chT&&ui._chT.k===ids.join(',')?ui._chT:null;
@@ -2920,7 +2922,7 @@ function amView(c){if(!QDB)qdbLoad();if(!WLD)wldLoad();const F=amF();
   const A=ui.am;const chip=(k,lab)=>'<button class="chip'+(F[k]?' on':'')+'" data-a="amf" data-k="'+k+'">'+lab+'</button>';
   const nOn=['rt','g','r','tr','fp','inn','my','dg'].filter(k=>F[k]).length;
   return '<div class="am'+(ui.amfull?' full':'')+'"><div id="amap" class="amap"><div class="amL"></div><div class="amP"></div>'
-   +'<div class="amtop">'+(ui.amback?'<button class="amback" data-a="amback">'+(ui.amback.dgr?'← 던전으로':'← 퀘스트로')+'</button>':'')+'<div class="amseg">'+['ek','ka'].map(k=>'<button class="'+(A.c===k?'on':'')+'" data-a="amc" data-k="'+k+'">'+ATL[k].ko+'</button>').join('')+'</div>'
+   +'<div class="amtop">'+(ui.amback?'<button class="amback" data-a="amback">'+(ui.amback.dgr?'← 던전으로':ui.amback.seq?'← 레벨업으로':'← 퀘스트로')+'</button>':'')+'<div class="amseg">'+['ek','ka'].map(k=>'<button class="'+(A.c===k?'on':'')+'" data-a="amc" data-k="'+k+'">'+ATL[k].ko+'</button>').join('')+'</div>'
    +'<button class="amfb'+(ui.amfo?' on':'')+'" data-a="amfo">표시 '+nOn+' ▾</button>'+gmStyleSeg(c)+'</div>'
    +(ui.amfo?'<div class="ampop"><div class="chips">'+chip('my','📜 내 퀘스트')+chip('dg','🏰 던전')+chip('rt','① 동선')+chip('g',QMK.g+'받는 곳')+chip('r',QMK.r+'반납')+chip('tr',AMIC.tr()+'교관')+chip('fp','🦅 비행')+chip('inn','🏠 여관')+'</div>'
      +'<div class="ampopr"><small>퀘스트 누르면</small>'+amStyleSeg()+'</div><div class="chips seg">'+[['now','내 레벨 ±'],['all','모든 레벨']].map(x=>'<button class="chip'+((F.lv||'now')===x[0]?' on':'')+'" data-a="amlv2" data-k="'+x[0]+'">'+x[1]+'</button>').join('')+'</div></div>':'')
@@ -2943,6 +2945,8 @@ function amLeg(c,a,b){if(!a||!b||!WLD)return null;const net=trvNet(c);const k=[a
     v={t:g.t,segs:g.segs.map(sg=>({k:sg.k,t:sg.t,a:sg.a,b:sg.b,P0:pt(sg.pa),P1:pt(sg.pb)})),mix:g.segs.some(sg=>sg.k!=='walk')}}
   if(_AML.size>120)_AML.clear();_AML.set(k,v);return v}
 /* 지금 자리(게임 기록 · 「다 했어요」로 남긴 곳) */
+/* 단계 퀘스트를 하나씩 볼 때(ui.amseq): 2번부터는 앞 퀘스트 자리(받기=받는 곳 · 반납=반납 · 할 일=마지막 할 일)에서 출발 */
+function amOrigin(c){const S=ui.amseq;if(S&&S.L[S.i]&&S.L[S.i][0]===ui.amq&&S.i>0){const pv=S.L[S.i-1];const F=amFocus(pv[0]);if(F){const P=F.P;const pt=pv[1]==='turn'?P.filter(x=>x.kind==='r').pop():pv[1]==='do'?(P.filter(x=>x.kind==='ob').pop()||P[0]):P.find(x=>x.kind==='g');if(pt)return Object.assign({},pt,{me:1,nm:(S.i)+'번 자리'})}}return amLpos(c)}
 function amLpos(c){const l=c&&c.lpos;if(!l||!l.z||!l.xy)return null;const a=toAtlas(l.z,l.xy.join(','));return a?{c:a.c,x:a.x,y:a.y,zone:l.z,zxy:l.xy.join(','),nm:'지금 자리',me:1}:null}
 /* 아래 칸 「가는 법」 줄: 🚶 1분 › 🦅 그리폰 A → B 6분 › 🚶 1분 — 누르면 지도가 그 구간으로 */
 function amTrvStrip(c,G,li,lab){if(!G||!G.mix)return '';
@@ -3066,7 +3070,7 @@ function amInit(){const el=document.getElementById('amap');if(!el)return;const c
       /* 할 일 구역: 노란 점선 동그라미 (wythic처럼) */const rr=Math.max(16,Math.min(70,11*2**(A.z-2)));fp.filter(p=>p.kind==='ob').forEach(p=>{const ex=p.rx?Math.max(14,p.rx*s):rr*1.35,ey=p.ry?Math.max(12,p.ry*s):rr;svg+='<ellipse cx="'+X(p)+'" cy="'+Y(p)+'" rx="'+ex+'" ry="'+ey+'" class="amob"/>'});
       /* 🧭 길 안내(내비처럼): 같은 지역 안이면 실제 길·지형 격자로 경로를 그리고, 가운데에 방향 화살표, 위에 거리·시간 */
       /* 지금 자리 → 받는 곳(탈 것이 있을 때만) · 다른 대륙으로 넘어가는 구간 */
-      {const LP=amLpos(c);const sq=(LP?[LP]:[]).concat(FO.P);for(let i=1;i<sq.length;i++){const a=sq[i-1],b=sq[i];if(a.c===b.c&&!a.me)continue;const G=amLeg(c,a,b);if(G&&G.mix)legDraw(G)}}
+      {const LP=amOrigin(c);const sq=(LP?[LP]:[]).concat(FO.P);for(let i=1;i<sq.length;i++){const a=sq[i-1],b=sq[i];if(a.c===b.c&&!a.me)continue;const G=amLeg(c,a,b);if(G&&G.mix)legDraw(G);else if(i===1&&a.me&&ui.amseq&&a.c===b.c&&A.c===a.c)segs([a,b],'amrt')}}
       if(fp.length>1){let tot=0,est=false,anyFar=false;const AR=[];
         for(const g of amNavLegs(fp,A.c)){const pts=g.pts,L=g.L;const TG=(g.far||g.est)?amLeg(c,pts[0],pts[pts.length-1]):null;const far=g.far||!!(TG&&TG.mix);if(!far)tot+=L;else anyFar=true;if(g.est)est=true;
           const pl=pts.map(p=>X(p).toFixed(1)+','+Y(p).toFixed(1)).join(' ');
@@ -3700,14 +3704,18 @@ function bdgCard(c,BL,ST){const off=c.prepOff||{};
 function dgStepLine(c,s){const d=DG[s.dgq];if(!d)return '';const inN=dqOf(c,d).filter(q=>dqIn(q)&&!dqIsDone(c,q)&&!((c.ql||{})[q.id]>=1)).length;
   return '<div class="isl dgst">👥 파티를 모아 들어가요 · 안에서 끝낼 퀘스트 '+s.items.length+'개'+(inN?' · 안에서 받는 퀘스트 '+inN+'개':'')+' <button class="lnk" data-a="dgo" data-k="'+esc(d.slug)+'">던전 공략 ›</button></div>'}
 /* 「다 했어요」: 동선 1단계(ST[0])를 기록에 적용 — keepPlan = 던전 동선(레벨업 동선의 예고 순서는 안 건드림) */
+/* 단계 안 퀘스트 차례 [번호, 종류] (화면 번호 = 지도 하나씩 차례) · 체크 = c.stChk["종류:번호"] */
+function stSeq(s){const o=[];(s&&s.items||[]).forEach(it=>{if(!o.some(x=>x[0]===it.q.id&&x[1]===it.type))o.push([it.q.id,it.type,it.q.nm])});return o}
+function stChkOf(c,s){const C=c.stChk||{};return new Set(stSeq(s).map(x=>x[1]+':'+x[0]).filter(k=>C[k]))}
 function stDoneApply(c,ST,keepPlan){c.ql=c.ql||{};c.mq=c.mq||{};
-    /* 반납 먼저(자리 비움) → 받기는 퀘스트창 남은 칸만큼, 넘치면 안 받은 채로 남겨 둠 (예전엔 40개에서 5개를 더 받아 45개로 저장됐음) */const its=stOrd(c,ST[0]);let left=0;
+    /* 반납 먼저(자리 비움) → 받기는 퀘스트창 남은 칸만큼, 넘치면 안 받은 채로 남겨 둠 (예전엔 40개에서 5개를 더 받아 45개로 저장됐음) */let its=stOrd(c,ST[0]);let left=0;let rest=null;
+    /* 몇 개만 체크했으면 그것만 (안 한 것은 다음 1단계로 그 자리에 남김) · 다 체크했거나 하나도 안 했으면 전부 */{const CK=stChkOf(c,ST[0]);if(CK.size&&CK.size<stSeq(ST[0]).length){rest=its.filter(it=>!CK.has(it.type+':'+it.q.id));its=its.filter(it=>CK.has(it.type+':'+it.q.id))}if(c.stChk){stSeq(ST[0]).forEach(x=>delete c.stChk[x[1]+':'+x[0]]);if(!Object.keys(c.stChk).length)delete c.stChk}}
     /* 「이전 단계」로 되돌리려고 바꾸기 전 값을 남김 (사용자 2026-11-28: 다 했어요를 누르면 이전 단계로 못 돌아갔음) */
     const bk={s:stLbl(ST[0])+' · '+ST[0].place,ql:{},mq:{},nq:{},nm:{},lp:c.lpos||null,pl:c.rsPlan||null};const mk=id=>{if(!(id in bk.ql)){bk.ql[id]=c.ql[id]??null;bk.mq[id]=c.mq[id]??null}};
     its.forEach(it=>{const id=it.q.id;if(it.type==='get'){if((c.ql[id]||0)>=1)return;if(qlN(c)>=QL_MAX){left++;return}mk(id);c.ql[id]=1}else if(it.type==='do'){mk(id);c.ql[id]=2}else{mk(id);if(it.q.rpb){/* 반복 반납은 끝냄 표시 대신 그때 가방 개수를 남김 → 다시 불러와 가방이 바뀌면 또 나옴 */const B=rpBag(c,(QDB&&QDB.get(id))||it.q);/* 동선 퀘스트(recQ)엔 모으는 물건 번호가 없음 */bk.rb=bk.rb||{};const R=c.rpbd=c.rpbd||{};if(!(id in bk.rb))bk.rb[id]=R[id]??null;if(B)R[id]=B.have}else c.mq[id]=1;delete c.ql[id]}});
     if(ST[0].xy)c.lpos={z:ST[0].zone,xy:ST[0].xy};
     for(const id in bk.ql){bk.nq[id]=c.ql[id]??null;bk.nm[id]=c.mq[id]??null}
-    /* 다음에 다시 짤 때 지금 예고한 순서(2단계부터)를 따라가게 남김 — 폰·PC가 같은 순서를 봄 · 단계마다 「종류+번호」를 쉼표로 */if(!keepPlan)c.rsPlan={o:ST.slice(1,81).map(s=>s.items.map(it=>it.type+it.q.id).join(','))};
+    /* 다음에 다시 짤 때 지금 예고한 순서(2단계부터)를 따라가게 남김 — 폰·PC가 같은 순서를 봄 · 단계마다 「종류+번호」를 쉼표로 */if(!keepPlan)c.rsPlan={o:(rest&&rest.length?[rest.map(it=>it.type+it.q.id).join(',')]:[]).concat(ST.slice(1,81).map(s=>s.items.map(it=>it.type+it.q.id).join(',')))};
     if(Object.keys(bk.ql).length||bk.lp!==c.lpos)c.rsBack=(c.rsBack||[]).concat([bk]).slice(-30);
   return left}
 function dgBlend(c){const L=c.lv,ql=c.ql||{};if(!QDB)return {items:[],dgs:[],on:[]};const PR=dgPrepQ(c);const off=c.prepOff||{};
@@ -4233,10 +4241,14 @@ function recView(c){const L=c.lv;if(!QDB){qdbLoad();return ldNote('qdb','퀘스�
   /* 하기 단계인데 지도 위치 자료가 없으면(강물터·셴드랄라스 새 퀘스트, 악령의 숲 오염된 식물 등 62곳) 퀘스트 목표 글로 어디인지 힌트 */
   if(s0.type==='do'&&!s0.xy&&QDB){const o=s0.items.map(it=>(QDB.get(it.q.id)||rqAsQ(it.q.id)||{}).o).find(t=>typeof t==='string'&&t.trim());if(o)h+='<div class="isl">지도 위치 자료가 없어요 · 퀘스트 목표: 「'+esc(o.length>90?o.slice(0,88)+'…':o)+'」</div>'}
   const skS=new Set();const rsSkipB1=q=>skS.has(q.id)?'':(skS.add(q.id),rsSkipB(q));
-  h+=s0.items.map(it=>{const q=it.q;const O=it.type==='do'?qObjs(c,q):[];if(O.length)return O.map((o,i)=>{const k=q.id+'|'+i;return '<div class="ob4'+(o[2]&&o[1]>=o[2]?' dn':'')+'"><span class="m">'+esc(o[0])+'<small>'+esc(q.nm)+(o[3]?' · 게임 진행도':'')+(i===0?rsSkipB1(q):'')+'</small>'+(i===0?qnTag(c,q.id):'')+'</span><span class="cn"><button data-a="qcn" data-k="'+k+'" data-d="-1">−</button><b>'+o[1]+(o[2]?'/'+o[2]:'')+'</b><button data-a="qcn" data-k="'+k+'" data-d="1">＋</button></span></div>'}).join('')+'<div class="ob4 qx"><span class="m">'+qNd(c,q.id,'do',{noTodo:1})+'</span></div>';
-    return '<div class="ob4 q2"><span class="m"><span class="qhd"><b class="qnm">'+esc(q.nm)+'</b>'+(q.lv>0?'<em class="qlvn" title="퀘스트 레벨">'+q.lv+'</em>':'')+rsSkipB1(q)+'</span>'+qnTag(c,q.id)+qNd(c,q.id,it.type,{pre:(it.type==='get'?''+(q.dg?' · 🏰 '+esc(q.dg)+(q.go||q.dgq?' 퀘스트':' 앞 퀘스트'):'')+(q.rpf?' · 🏅 '+esc(facNm(q.rpf,c))+(q.rpb?' 반복 반납'+(q.rpb>1?' ×'+q.rpb:''):' 평판 퀘스트'):'')+gqTag(c,q)+(PVE&&pk.k==='gear'&&(u=>u?' · 🎁 '+esc(u.it.nm):'')(qUpIt(c,q.id))||'')+fvTag(q)+preHint(c,q.id):it.type==='turn'?'반납'+(q.dgq?' · 🏰 '+esc(q.dg):'')+rpTag(c,q)+gqTag(c,q)+(PVE&&(u=>u?' · 🎁 '+esc(u.it.nm):'')(qUpIt(c,q.id))||'')+fvTag(q):esc(q.o?q.o.nm:'평판 올리기'))})+'</span></div>'}).join('');
+  /* 2026-12-01 사용자 「1번 2번마다 색이 달라지면서 봐야 되는 거 아니야? 가는 동선도 하나씩 보게」: 퀘스트마다 번호 — 누르면 체크(색 바뀜, 저장) · 📍 = 지도에서 이 퀘스트만(앞 퀘스트 자리에서 오는 길) */
+  const SQ=stSeq(s0);const chk=stChkOf(c,s0);const bdg=(it)=>{const i=SQ.findIndex(x=>x[0]===it.q.id&&x[1]===it.type);const on=chk.has(it.type+':'+it.q.id);return '<button class="stn t-'+it.type+(on?' on':'')+'" data-a="stchk" data-k="'+it.type+':'+it.q.id+'" aria-pressed="'+on+'" aria-label="'+(i+1)+'번 「'+esc(it.q.nm)+'」 '+(on?'체크 풀기':(it.type==='get'?'받음':it.type==='turn'?'반납함':'다 함')+' 체크')+'">'+(on?'✓':i+1)+'</button>'};
+  const pin=(it)=>{const i=SQ.findIndex(x=>x[0]===it.q.id&&x[1]===it.type);return '<button class="stm" data-a="stmap" data-k="'+i+'" aria-label="지도에서 '+(i+1)+'번만 보기">📍</button>'};
+  h+=s0.items.map(it=>{const q=it.q;const O=it.type==='do'?qObjs(c,q):[];const ck=chk.has(it.type+':'+q.id)?' ck':'';if(O.length)return O.map((o,i)=>{const k=q.id+'|'+i;return '<div class="ob4'+(o[2]&&o[1]>=o[2]?' dn':'')+(i===0?ck:'')+'">'+(i===0?bdg(it):'<span class="stn sp"></span>')+'<span class="m">'+esc(o[0])+'<small>'+esc(q.nm)+(o[3]?' · 게임 진행도':'')+(i===0?rsSkipB1(q):'')+'</small>'+(i===0?qnTag(c,q.id):'')+'</span><span class="cn"><button data-a="qcn" data-k="'+k+'" data-d="-1">−</button><b>'+o[1]+(o[2]?'/'+o[2]:'')+'</b><button data-a="qcn" data-k="'+k+'" data-d="1">＋</button></span>'+(i===0?pin(it):'')+'</div>'}).join('')+'<div class="ob4 qx"><span class="m">'+qNd(c,q.id,'do',{noTodo:1})+'</span></div>';
+    return '<div class="ob4 q2'+ck+'">'+bdg(it)+'<span class="m"><span class="qhd"><b class="qnm">'+esc(q.nm)+'</b>'+(q.lv>0?'<em class="qlvn" title="퀘스트 레벨">'+q.lv+'</em>':'')+rsSkipB1(q)+pin(it)+'</span>'+qnTag(c,q.id)+qNd(c,q.id,it.type,{pre:(it.type==='get'?''+(q.dg?' · 🏰 '+esc(q.dg)+(q.go||q.dgq?' 퀘스트':' 앞 퀘스트'):'')+(q.rpf?' · 🏅 '+esc(facNm(q.rpf,c))+(q.rpb?' 반복 반납'+(q.rpb>1?' ×'+q.rpb:''):' 평판 퀘스트'):'')+gqTag(c,q)+(PVE&&pk.k==='gear'&&(u=>u?' · 🎁 '+esc(u.it.nm):'')(qUpIt(c,q.id))||'')+fvTag(q)+preHint(c,q.id):it.type==='turn'?'반납'+(q.dgq?' · 🏰 '+esc(q.dg):'')+rpTag(c,q)+gqTag(c,q)+(PVE&&(u=>u?' · 🎁 '+esc(u.it.nm):'')(qUpIt(c,q.id))||'')+fvTag(q):esc(q.o?q.o.nm:'평판 올리기'))})+'</span></div>'}).join('');
   const sx=xpOf(s0);if(sx)h+='<div class="xpl">이 단계 경험치 <b>+'+sx.toLocaleString()+'</b></div>';
-  h+='<div class="ft">'+rsBackBtn(c,'q bk')+'<button class="q" data-a="mmgo" data-k="'+s0.items[0].q.id+'">지도</button><button class="p" data-a="rsdone">다 했어요 · 다음 단계</button></div></div>';
+  {const nC=SQ.filter(x=>chk.has(x[1]+':'+x[0])).length;const all=nC===SQ.length;h+=(SQ.length>1?'<p class="stck">'+(nC?'<b>'+nC+'/'+SQ.length+'</b> 체크 · '+(all?'다 했어요를 누르면 다음 단계':'다 했어요 = 체크한 것만 · 나머지는 다시 나와요'):'번호를 누르면 하나씩 체크 · 📍 = 지도에서 하나씩')+'</p>':'')
+   +'<div class="ft">'+rsBackBtn(c,'q bk')+'<button class="q" data-a="stmap" data-k="0">지도</button><button class="p'+(all&&nC?' all':'')+'" data-a="rsdone">'+(nC&&!all?'체크 '+nC+'개 · 다음 단계':'다 했어요 · 다음 단계')+'</button></div></div>'}
   const more=ui.rsall?ST.slice(1):ST.slice(1,5);
   if(PVE)h+='<!--Q:tools-->';const TC=recTimeCard(c,ST);h+=TC.h;h+='<button class="btn sm ghost full navgo" data-a="side" data-k="1">📱 옆 화면 모드 <small>게임하면서 폰 세워 두기 · 화면 안 꺼짐</small></button>';if(isPC()||FSA)h+='<button class="btn sm ghost full navgo" data-a="wfr">🧭 게임 화면에 이 단계 길 안내 띄우기 <small>애드온 /wfh 추천</small></button>';if(PVE)h+='<!--/Q:tools-->';const h0=h.length;
   h+=(PVE?'<!--Q:next-->':'')+'<div class="nxl3"><div class="hd"><b>다음 단계</b><small>'+(ST.length-1)+'개</small></div>'+more.map((s,i)=>((PVE||s.trv)&&(s.zone!==(i?more[i-1]:s0).zone||(s.trv&&trvMain(s.trv)!=='walk'))?'<div class="nxz"><b>'+esc(s.zone)+'</b>'+(s.trv?'<small class="trv">'+trvIco(trvMain(s.trv))+esc(trvTxt(s.trv,c))+'</small>':(t=>t?'<small>'+esc(t)+'</small>':'')(hopTip((i?more[i-1]:s0).zone,s.zone)))+'</div>':'')+'<div class="nxr3" data-st="'+(i+2)+'"><span class="n t-'+s.type+'">'+(i+2)+'</span><span class="m"><b>'+stLbl(s)+' · '+esc(s.place)+'</b><small>'+esc(s.items.map(it=>it.q.nm).filter((v,j,a)=>a.indexOf(v)===j).slice(0,3).join(' · '))+(s.items.length>3?' 외 '+(s.items.length-3):'')+(PVE?(s.items.map(it=>gqTag(c,it.q)).find(Boolean)||'')+(u=>u?' · 🎁 '+esc(u.it.nm):'')(stUp(c,s,pk.k==='gear')):'')+'</small>'+(PVE&&s.type==='do'?stProg(c,s):'')+'</span>'+(xpOf(s)?'<span class="xv">+'+xpOf(s).toLocaleString()+'</span>':'')+stNf(c,s)+'</div>').join('')
@@ -6170,6 +6182,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
     const html=recView(c);const ST=ui._st;if(!ST||!ST[0])return;const left=stDoneApply(c,ST);
     save();toast(left?'퀘스트창이 꽉 차서 '+left+'개는 안 받았어요 ('+qlN(c)+'/'+QL_MAX+') · 반납하거나 포기하면 다시 나와요':'✓ '+stLbl(ST[0])+' 끝 · 다음 단계로');rerender(true);return}
   if(a==='dgrall'){ui.dgrall=!ui.dgrall;rerender(true);return}
+  if(a==='stchk'){c.stChk=c.stChk||{};if(c.stChk[k])delete c.stChk[k];else c.stChk[k]=1;if(!Object.keys(c.stChk).length)delete c.stChk;save();if(ui.qmode==='atlas'&&AM&&AM.draw&&ui.amq){amPanel({kind:'focus'})}else rerender(true);return}
+  if(a==='stmap'){const ST=ui._st;const L=ST&&ST[0]?stSeq(ST[0]):[];if(!L.length)return;const i=Math.max(0,Math.min(L.length-1,+k||0));ui.amseq={L,i,lp:c.lpos||null};ui._seqGo=1;const t=document.createElement('button');t.dataset.a='mmgo';t.dataset.k=String(L[i][0]);document.body.appendChild(t);t.click();t.remove();/* 돌아가면 퀘스트 창이 아니라 레벨업 단계로 */if(ui.amback)ui.amback.seq=1;return}
+  if(a==='amseq'){const S=ui.amseq;if(!S)return;const j=S.i+(+k);if(j<0||j>=S.L.length)return;S.i=j;ui.amq=S.L[j][0];ui.amfit=1;const FO=amFocus(ui.amq);if(FO&&FO.P[0])ui.am=amFit(FO);if(AM&&AM.draw){AM.draw();amPanel({kind:'focus'})}else rerender(true);return}
   if(a==='dgrsdone'){const d=DG[k];const ST=d&&dgOwnRoute(c,d);if(!ST||!ST[0])return;const lb=stLbl(ST[0]);const left=stDoneApply(c,ST,1);
     save();toast(left?'퀘스트창이 꽉 차서 '+left+'개는 안 받았어요 ('+qlN(c)+'/'+QL_MAX+')':'✓ '+lb+' 끝 · 다음으로');rerender(true);return}
   if(a==='dgrmap'){/* 던전 동선을 큰 지도에서 한 곳씩 */const [sl,i]=String(k).split(':');if(!DG[sl])return;ui.amback={tab:ui.tab,qmode:ui.qmode,dg:ui.dg,dtab:ui.dtab,y:window.scrollY,dgr:1};try{history.pushState({amback:1},'')}catch(e){}
@@ -6281,7 +6296,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='chx'){ui.chopen=ui.chopen||{};ui.chopen[k]=b.dataset.f?false:true;rerender(true);return}
   if(a==='mmgo'&&ui.side){ui.side=false;sideLock(false);clearInterval(sideIv);sideIv=null;document.body.classList.remove('sidem');ui._sideRet=1}
   if(a==='mmgo'&&QDB&&QDB.get(+k)&&!amFocus(+k)){ui.sheet='q:'+k;render();toast('이 지역은 큰 지도가 없어서 퀘스트 창 지도로 보여 줘요');return}
-  if(a==='mmgo'){ui.amback={side:ui._sideRet?1:0,sheet:ui.sheet,tab:ui.tab,qmode:ui.qmode,dg:ui.dg,dtab:ui.dtab,y:window.scrollY,id:+k};try{history.pushState({amback:1},'')}catch(e){}ui.sheet=null;ui.tab='quest';ui.qmode='atlas';ui.amq=+k;ui.amall=0;ui.ampmin=0;ui.amfit=1;if(window.innerWidth<1000){ui.amfull=true;document.body.classList.add('amfull')}/* 폰: 「크게 보기」는 화면 가득 */const FO=amFocus(+k);if(FO&&FO.P[0])ui.am=amFit(FO);render();window.scrollTo(0,0);return}
+  if(a==='mmgo'){if(ui._seqGo)ui._seqGo=0;else ui.amseq=null;ui.amback={side:ui._sideRet?1:0,sheet:ui.sheet,tab:ui.tab,qmode:ui.qmode,dg:ui.dg,dtab:ui.dtab,y:window.scrollY,id:+k};try{history.pushState({amback:1},'')}catch(e){}ui.sheet=null;ui.tab='quest';ui.qmode='atlas';ui.amq=+k;ui.amall=0;ui.ampmin=0;ui.amfit=1;if(window.innerWidth<1000){ui.amfull=true;document.body.classList.add('amfull')}/* 폰: 「크게 보기」는 화면 가득 */const FO=amFocus(+k);if(FO&&FO.P[0])ui.am=amFit(FO);render();window.scrollTo(0,0);return}
   if(a==='zq'){ui.qmode='map';ui.mz='?|'+k;ui.mf='now';render();window.scrollTo(0,0);return}
   if(a==='dcs'){const dc=document.querySelector('.dchips');if(dc)dc.scrollBy({left:(+k)*dc.clientWidth*.8,behavior:'smooth'});return}
   if(a==='amc'){if(ui.am&&ui.am.c!==k)ui.am={c:k,z:0,cx:ATL[k].w/2,cy:ATL[k].h/2};ui.amsel=null;rerender(true);return}
@@ -6299,7 +6314,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='amall'){ui.amall=ui.amall?0:1;if(AM&&AM.draw){AM.draw();amPanel({kind:'focus'})}return}
   if(a==='ampmin'){ui.ampmin=ui.ampmin?0:1;ui.amfit=1;if(AM&&AM.draw)amPanel({kind:'focus'});return}
   if(a==='amchall'){ui.amchall=ui.amchall?0:1;const cc=me();if(!amChainOn()){cc.amchain=1;save()}if(AM&&AM.draw){AM.draw();amPanel({kind:'focus'})}return}
-  if(a==='amstep'){if(!k)return;ui.amq=+k;ui.amfit=1;const FO=amFocus(ui.amq);if(FO&&FO.P[0])ui.am=amFit(FO);if(AM&&AM.draw){AM.draw();amPanel({kind:'focus'})}else rerender(true);return}
+  if(a==='amstep'){if(!k)return;ui.amseq=null;ui.amq=+k;ui.amfit=1;const FO=amFocus(ui.amq);if(FO&&FO.P[0])ui.am=amFit(FO);if(AM&&AM.draw){AM.draw();amPanel({kind:'focus'})}else rerender(true);return}
   if(a==='gall'){ui.gall=!ui.gall;rerender(true);return}
   if(a==='gfull'){ui.gfull=!ui.gfull;rerender(true);return}
   if(a==='amq'&&mapSt(me())==='game'&&ui.qmode==='atlas'){ui.amq=k?+k:null;rerender(true);return}
@@ -6598,9 +6613,9 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape'||!ui.dfs||e.defaultP
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.amfull){ui.amfull=false;document.body.classList.remove('amfull');if(history.state&&history.state.amfull){try{history.back()}catch(x){}}rerender(true)}});
 
 /* 퀘스트 창 → 「지도에서 크게」 → 다시 보던 퀘스트 창으로 (버튼·뒤로 가기) */
-function amBack(fromBtn){const b=ui.amback;if(!b)return;ui.amback=null;ui.amq=null;ui.amfull=false;document.body.classList.remove('amfull');
+function amBack(fromBtn){const b=ui.amback;if(!b)return;ui.amback=null;ui.amq=null;ui.amseq=null;ui.amfull=false;document.body.classList.remove('amfull');
   if(b.dgr||ui.amdgr){ui.amdgr=null;ui.am=null;ui.amstep=0}
-  ui.tab=b.tab;ui.qmode=b.qmode;ui.dg=b.dg;ui.dtab=b.dtab;ui.sheet=b.side||b.dgr?null:(b.sheet||('q:'+b.id));ui._sideRet=0;render();window.scrollTo(0,b.y||0);if(b.side)setTimeout(()=>sideOn(true),0);
+  ui.tab=b.tab;ui.qmode=b.qmode;ui.dg=b.dg;ui.dtab=b.dtab;ui.sheet=b.side||b.dgr||b.seq?null:(b.sheet||('q:'+b.id));ui._sideRet=0;render();window.scrollTo(0,b.y||0);if(b.side)setTimeout(()=>sideOn(true),0);
   if(fromBtn&&history.state&&history.state.amback){try{history.back()}catch(e){}}}
 window.addEventListener('popstate',()=>{if(history.state&&history.state.amback)return;if(ui.amback){NAVW='뒤로가기';amBack(false)}});
 /* ⌨️ 단축키 (PC): 1~5 탭 · / 검색 · Esc 닫기 · [ ] 레벨 */
