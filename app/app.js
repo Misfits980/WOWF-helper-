@@ -419,6 +419,9 @@ const RACE_HIT={dwarf:1};let _hc={k:'',v:null};
    (예: 냉기 법사 정밀함 3점 = 주문 적중 6% → 레벨업 상한 5%를 특성만으로 채워 적중 템 점수를 낮춤) */
 const TALHIT={mage:{'frost-elemental-precision':[2,'s']},warlock:{'affliction-suppression':[1,'s']},priest:{'shadow-magic-shadow-focus':[1,'s']},druid:{'balance-natures-reach':[2,'s']},
   paladin:{'protection-precision':[1,'p']},rogue:{'combat-precision':[1,'p']},hunter:{'survival-surefooted':[1,'p']}};
+/* 특성 숙련(회피·막기 당할 확률 감소 %/점): 전투 도적 무기 전문가 2/2 = 2% (게임 특성 글 · ConquestCapped 「장비 4.5%」) */
+const TALEXP={rogue:{'combat-weapon-expertise':1}};
+function talExp(c,L){const T=TALEXP[c.cls];if(!T)return 0;const R=talR(c,L);let e=0;for(const k in T)if(R[k])e+=R[k]*T[k];return e}
 /* 내 특성(게임·전투정보실·직접 고친 것), 없으면 L레벨까지의 가이드 빌드 → {특성: 점수} */
 function talR(c,L){if(c.tal&&c.tal.cls===c.cls&&c.tal.r&&Object.keys(c.tal.r).length)return c.tal.r;const sp=specOf(c);const R={};(sp&&sp.steps||[]).forEach(s=>{if(s[0]<=L)R[s[1]]=Math.max(R[s[1]]||0,s[2])});return R}
 function talHit(c,L,cast){const T=TALHIT[c.cls];if(!T)return 0;const R=talR(c,L);
@@ -427,7 +430,7 @@ function talHit(c,L,cast){const T=TALHIT[c.cls];if(!T)return 0;const R=talR(c,L)
 const hitBoss=c=>c.hitT?c.hitT==='boss':(c.lv||60)>=58;
 function hitInfo(c){const k=(c.eq?Object.values(c.eq).join(','):'')+'|'+c.lv+'|'+c.race+'|'+c.cls+'|'+c.spec+'|'+JSON.stringify(c.tal&&c.tal.r||'')+'|'+(c.hitT||'');if(_hc.k===k)return _hc.v;
   const w=wOf0(c);const cast=(w.shit||0)>(w.hit||0);const L=c.lv||60;const f=rateF(L);const tot={};SLOTS.forEach(([s])=>{const it=eqIt(c,s);if(it){for(const x of ['hit','exp'])if(it.st[x])tot[x]=(tot[x]||0)+it.st[x];/* 사냥꾼: 「원거리 무기의 적중률」(rhit)도 적중 상한에 */if(c.cls==='hunter'&&it.st.rhit)tot.hit=(tot.hit||0)+it.st.rhit}});
-  const th=talHit(c,L,cast);const end=hitBoss(c);const v={cast,th,hit:+((tot.hit||0)*f+(RACE_HIT[c.race]||0)+th).toFixed(1),cap:cast?(end?17:5):(end?8:6),exp:+((tot.exp||0)*f).toFixed(1),ecap:end?6.5:5,phys:!cast&&!w.heal};_hc={k,v};return v}
+  const th=talHit(c,L,cast);const end=hitBoss(c);const v={cast,th,hit:+((tot.hit||0)*f+(RACE_HIT[c.race]||0)+th).toFixed(1),cap:cast?(end?17:5):(end?8:6),exp:+((tot.exp||0)*f+talExp(c,L)).toFixed(1),te:talExp(c,L),ecap:end?6.5:5,phys:!cast&&!w.heal};_hc={k,v};return v}
 const capF=(cur,cap)=>cur>=cap?.15:cur>=cap-1?.6:1;
 /* 쌍수 자동 공격: 포에버도 빗나감 +19% — 기술은 8%(레벨업 6%)면 끝, 자동 공격은 보스 27%·같은 레벨 24%까지 적중이 계속 이득 (Icy Veins·Method 포에버).
    상한 넘은 적중은 자동 공격 몫만 → 0.45배 (자동 공격이 딜의 40~50%라고 본 어림값, 시뮬 값 아님) */
@@ -2209,7 +2212,7 @@ function hitCapHtml(c){if(isTank(c))return '';if(PV){const w0=wOf0(c);if(!((w0.h
   /* 상대 고르기(2레벨 위 몹 / 레이드 보스) — 예전엔 58레벨에 말없이 보스로 바뀜 · 쌍수 상한은 무기 숙련 최대 기준 예상치(+2 몹 6%·25%를 확인한 전투 기록은 못 찾음, 게임 파일의 +2 일반 공격은 5.4%) */
   return '<div class="hcaps">'+row(dw?'적중 · 기술':'적중',h.hit,h.cap)+(dw?row('적중 · 자동 공격',h.hit,dwCap(c)):'')+(h.phys?row('회피·막기 감소',h.exp,h.ecap):'')
     +'<div class="hct"><span>상대</span><button class="chip'+(boss?'':' on')+'" data-a="hitt" data-k="mob" aria-pressed="'+!boss+'">2레벨 위 몹</button><button class="chip'+(boss?' on':'')+'" data-a="hitt" data-k="boss" aria-pressed="'+boss+'">레이드 보스</button></div>'
-    +'<p class="note">장비'+(RACE_HIT[c.race]?'+종족':'')+(h.th?'+특성 '+h.th+'%':'')+' 셈 · 상한 넘으면 점수를 낮춰요'+(dw?' · 쌍수 상한은 무기 숙련 최대 기준 예상치'+(boss?'':' (게임 파일의 +2 일반 공격은 5.4%)'):'')+'</p></div>'}
+    +'<p class="note">장비'+(RACE_HIT[c.race]?'+종족':'')+(h.th?'+특성 '+h.th+'%':'')+(h.te&&h.phys?' · 숙련 특성 '+h.te+'%':'')+' 셈 · 상한 넘으면 점수를 낮춰요'+(dw?' · 쌍수 상한은 무기 숙련 최대 기준 예상치'+(boss?'':' (게임 파일의 +2 일반 공격은 5.4%)'):'')+'</p></div>'}
 function statTotals(c,extra,minus,slotOf){const tot={};SLOTS.forEach(([s])=>{let it=eqIt(c,s);if(slotOf&&s===slotOf)it=extra;if(slotOf==='main'&&extra&&extra.sl==='2h'&&s==='off')it=null;if(it)for(const k in it.st){if(k==='dps'||k==='armor')continue;tot[k]=(tot[k]||0)+it.st[k]}});return tot}
 /* 툴팁 전용 칸 점수 (2026-12-01 사용자 「점수에 툴팁 줄 넣기」 · build items_wowf.parse_stats):
    예전엔 「표범·곰 변신 상태일 때 전투력」은 버리고, 「신성 주문 극대화」「천벌 및 별빛섬광 치명타」 같은 특정 주문 치명타·「소환수 치명타」는 일반 치명타로 셈(전 직업에 점수).
