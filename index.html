@@ -3942,10 +3942,43 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 .tvs i{font-style:normal;font-size:calc(11.5px*var(--fs,1));padding:2px 6px;border-radius:7px;background:#10222c;border:1px solid #2f6a80;color:#cfeeff;white-space:nowrap}
 .tvs i.k-walk{background:#2a2212;border-color:#6b5426;color:#ffe7a8}
 .amtrv .tv em{font-style:normal;display:inline-block;min-width:16px;height:16px;line-height:16px;border-radius:8px;background:#8fe0ff;color:#04161d;font-weight:800;font-size:calc(10.5px*var(--fs,1));text-align:center;margin-right:4px}
+/* 📋 퀘스트 설명 줄: 할 일 · 받는 곳/반납 · 보상 · 퀘스트 글 */
+.qnf{display:block;margin:5px 0 2px;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:calc(12.5px*var(--fs,1));line-height:1.45;font-weight:400}
+.qnr{display:flex;gap:8px;align-items:baseline;padding:1px 0}
+.qnr>i{flex:none;width:44px;font-style:normal;font-size:calc(11px*var(--fs,1));font-weight:700;color:var(--gold);opacity:.95}
+.qnr>span{flex:1;min-width:0;color:#ece6d8}
+.qnr small{display:inline!important;margin-left:6px;font-size:calc(11.5px*var(--fs,1))!important;color:var(--mute)!important;white-space:normal!important}
+.qnt{margin-top:2px}.qnt>summary{cursor:pointer;font-size:calc(11.5px*var(--fs,1));color:var(--mute);list-style:none;display:inline-block;padding:2px 0}
+.qnt>summary::-webkit-details-marker{display:none}.qnt>summary::before{content:'▸ '}.qnt[open]>summary::before{content:'▾ '}
+.qnt p{margin:2px 0 4px;font-size:calc(12.5px*var(--fs,1));color:#d9d2c3;line-height:1.5}
+.qnl{margin:-1px 0 6px 2px;font-size:calc(12px*var(--fs,1));color:#cfc6b3;line-height:1.4}
+/* 양피지(1단계 카드) 위 */
+.scroll2 .qnr>i{color:#8a4b00}.scroll2 .qnr>span{color:#2b1d0e}.scroll2 .qnr small{color:#6b5632!important}
+.scroll2 .qnt>summary{color:#6b5632}.scroll2 .qnt p{color:#3a2810}
+.ob4.q2{align-items:flex-start;padding-top:8px;margin-top:8px;border-top:1px dashed rgba(90,60,20,.3)}
+.ob4.q2 .qnm{display:block;font-size:calc(15.5px*var(--fs,1));font-weight:800;line-height:1.3}
+.ob4.qx{margin-top:2px}.ob4.qx .qnf{margin-top:0}
+/* 다음 단계·던전 동선 줄 */
+.nxt{display:block;color:#e4d3ad!important;font-size:calc(11.5px*var(--fs,1))!important;white-space:normal!important}
+.nxd{margin-top:3px}.nxd>summary{cursor:pointer;list-style:none;display:inline-block;font-size:calc(11.5px*var(--fs,1));color:var(--gold);padding:3px 8px;border:1px solid var(--line);border-radius:8px}
+.nxd>summary::-webkit-details-marker{display:none}.nxd>summary::after{content:' ▾'}.nxd[open]>summary::after{content:' ▴'}
+.nxq{margin:7px 0 2px;padding:7px 9px;border-radius:9px;background:rgba(0,0,0,.22);border:1px solid var(--line)}
+.nxq>b{font-size:calc(13px*var(--fs,1));display:block}
+.dpr>.nxd{margin:0 0 8px 31px}
+/* 지도 위: 단계 표 종류 색(받기 금색 · 하기 주황 · 반납 하늘색) · 이름표 */
+.amh.t-do{background:radial-gradient(circle at 35% 30%,#ffd9b0,#ff9a4a 55%,#b4550f)}
+.amh.t-turn{background:radial-gradient(circle at 35% 30%,#e3f4ff,#7ec8ff 55%,#2f6f9f)}
+.amh.t-mix{background:linear-gradient(135deg,#ffcf4a 50%,#7ec8ff 50%)}
+.amhl{font-size:calc(13px*var(--fs,1))!important;padding:3px 9px!important;border:1px solid #6b5426}
+.amhl b{color:#ffd65a;margin-right:2px}.amhl.t-do b{color:#ffb070}.amhl.t-turn b{color:#9fd8ff}
+.amf i b{color:#ffd65a;font-weight:800}.amf.k-r i b{color:#9fd8ff}.amf.k-ob i b{color:#ffb070}
+.amf i{font-size:calc(12px*var(--fs,1))!important;background:rgba(10,8,4,.8);padding:1px 6px;border-radius:7px}
+.amqm .amzn small{display:none}
+.amlgd{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 3px 0 6px;vertical-align:-1px;background:#ffcf4a}.amlgd.d{background:#ff9a4a}.amlgd.t{background:#7ec8ff}
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=e5fff172" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v8016dc @12/01 12:34 */
+<script>/* v684023 @12/01 13:02 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -3956,7 +3989,7 @@ const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
 const SBX=PVP||QA;
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
-const BUILD='12/01 12:34';
+const BUILD='12/01 13:02';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -6853,7 +6886,7 @@ function amView(c){if(!QDB)qdbLoad();if(!WLD)wldLoad();const F=amF();
      +'<div class="ampopr"><small>퀘스트 누르면</small>'+amStyleSeg()+'</div><div class="chips seg">'+[['now','내 레벨 ±'],['all','모든 레벨']].map(x=>'<button class="chip'+((F.lv||'now')===x[0]?' on':'')+'" data-a="amlv2" data-k="'+x[0]+'">'+x[1]+'</button>').join('')+'</div></div>':'')
    +'<div class="amctl"><button data-am="full" aria-label="전체 화면">'+(ui.amfull?'✕':'⛶')+'</button><button data-am="in" aria-label="확대">+</button><button data-am="out" aria-label="축소">−</button><button data-am="me" aria-label="지금 구간으로">◎</button><button data-am="pin" class="ampinb'+(ui.ampin?' on':'')+'" aria-label="지도에 메모 남기기">📍</button><button data-am="leg" class="amlegb'+(ui.amleg?' on':'')+'" aria-label="지도 표시 설명">?</button></div>'+amLegend(F)
    +(QDB?'':'<div class="amload">'+(DERR.qdb?'퀘스트 자료를 못 받았어요 · 인터넷이 다시 되면 저절로 받아요':'퀘스트 자료를 불러오는 중…')+'</div>')+(ui.amfull?'<button class="amexit" data-am="full">✕ 작게 보기</button>':ui.amback?'<button class="amexit" data-a="amback">'+(ui.amback.dgr?'← 던전으로 돌아가기':'← 보던 퀘스트로 돌아가기')+'</button>':'')+'<div id="ampanel"></div></div>'
-   +'<p class="mute src amhint"><span class="amlg w"></span>걷기·탈것 <span class="amlg f"></span>🦅 그리폰 <span class="amlg s"></span>⛵ 배 · 지도: wowf.io</p></div>'}
+   +'<p class="mute src amhint"><span class="amlg w"></span>걷기·탈것 <span class="amlg f"></span>🦅 그리폰 <span class="amlg s"></span>⛵ 배 · 번호 <i class="amlgd g"></i>받기 <i class="amlgd d"></i>하기 <i class="amlgd t"></i>반납 · 지도: wowf.io</p></div>'}
 function amHome(c){const R=amRoute(c);if(R.length){const r=R[Math.max(0,Math.min(ui.amall?0:ui.amstep||0,R.length-1))];return {c:r.c,z:2.6,cx:r.x,cy:r.y}}
   const S=routeOf(c).find(S=>c.lv>=S.a&&c.lv<=S.b);const z=S?S.z.split(' · ')[0]:'';const a=toAtlas(z,'50,50');return a?{c:a.c,z:2,cx:a.x,cy:a.y}:{c:'ek',z:0.3,cx:2560,cy:4864}}
 let AM=null;
@@ -6933,7 +6966,7 @@ function amInit(){const el=document.getElementById('amap');if(!el)return;const c
         pins+='<button class="amk k-'+p.kind+(n?' '+lvCls(lv,c.lv):'')+(ui.amsel===i?' sel':'')+'" data-amk="'+i+'" title="'+esc(p.nm||'')+'" style="left:'+x+'px;top:'+y+'px">'+AMIC[p.kind]()+(n>1?'<b>'+n+'</b>':'')+(/^m/.test(p.kind)&&p.qs.length===1&&(c.qp||{})[p.qs[0].id]&&p.kind!=='mrd'?'<em>'+(c.qp[p.qs[0].id]).map(o=>o[0]+'/'+o[1]).join(' ')+'</em>':'')+((lab||isDg&&A.z>=2)&&p.nm?'<i>'+esc(p.nm)+'</i>':'')+'</button>'})}
     /* 동선 번호와 선 */
     /* 동선 번호와 선 — 기본은 「한 곳씩」: 지금 갈 곳(크게) · 지나온 곳 · 다음 곳(흐리게)만, 「전체 보기」면 다음 10곳 모두 */
-    const RA=FOC?[]:st.route;const STEP=!ui.amall&&RA.length>0;const si=Math.max(0,Math.min(ui.amstep||0,RA.length-1));
+    const RA=FOC?[]:st.route;const STEP=!ui.amall&&RA.length>0;el.classList.toggle('amqm',STEP||!!FOC);const si=Math.max(0,Math.min(ui.amstep||0,RA.length-1));
     const role=r=>!STEP?'':r===RA[si]?' cur':r===RA[si-1]?' pv':' nx';
     const R=(STEP?[RA[si-1],RA[si],RA[si+1]].filter(Boolean):RA).filter(r=>r.c===A.c);
     const segs=(L,cls)=>{if(L.length<2)return;let run=[L[0]];const flush=()=>{if(run.length>1)svg+='<polyline points="'+run.map(r=>X(r)+','+Y(r)).join(' ')+'" class="'+cls+'"/>'};
@@ -6964,7 +6997,8 @@ function amInit(){const el=document.getElementById('amap');if(!el)return;const c
     else for(let i=0;i<RA.length;i++){const a=i?RA[i-1]:amLpos(c),b=RA[i];if(!a)continue;const G=amLeg(c,a,b);if(!i&&!(G&&G.mix))continue;if(G&&G.mix)legDraw(G,{mini:1});else if(a.c===A.c&&b.c===A.c)segs([a,b],'amrt')}
     if(R.length){
       const RG=[];R.forEach(r=>{const x=X(r),y=Y(r);const g=STEP?null:RG.find(o=>Math.hypot(o.x-x,o.y-y)<26);if(g){g.m.push(r);r.grp=g.m}else{const m=[r];r.grp=m;RG.push({x,y,m})}});
-      RG.forEach(o=>{if(!inV(o.x,o.y,30))return;const nos=o.m.map(r=>r.no);const cu=STEP&&o.m[0]===RA[si];pins+='<button class="amh'+(nos.length>1?' multi':'')+role(o.m[0])+(!STEP&&nos.includes(ui.amhub)?' sel':'')+'" data-amh="'+nos[0]+'" style="left:'+o.x+'px;top:'+o.y+'px">'+nos.join('·')+'</button>'+(cu?'<span class="amhl" style="left:'+o.x+'px;top:'+(o.y+22)+'px">'+esc(o.m[0].nm)+'</span>':'')})}
+      RG.forEach(o=>{if(!inV(o.x,o.y,30))return;const nos=o.m.map(r=>r.no);const cu=STEP&&o.m[0]===RA[si];const s1=o.m[0].S&&o.m[0].S[0];const ty=s1?(o.m[0].S.every(x=>!x.mix&&x.type===s1.type)?s1.type:'mix'):'';
+        pins+='<button class="amh'+(ty?' t-'+ty:'')+(nos.length>1?' multi':'')+role(o.m[0])+(!STEP&&nos.includes(ui.amhub)?' sel':'')+'" data-amh="'+nos[0]+'" style="left:'+o.x+'px;top:'+o.y+'px">'+nos.join('·')+'</button>'+(cu?'<span class="amhl'+(ty?' t-'+ty:'')+'" style="left:'+o.x+'px;top:'+(o.y+22)+'px">'+(s1?'<b>'+esc(ty==='mix'?'받기·반납':stLbl(s1))+'</b> ':'')+esc(o.m[0].nm)+'</span>':'')})}
     /* 고른 퀘스트 */
     const FO=ui.amq&&amFocus(ui.amq);let chainTot=0,chainN=0;const chainAll=FO?(amChainSteps(FO.q.id)||[]).length:0;
     /* 🔗 연계 전체 동선: 다른 단계는 흐린 선, 단계 번호 동그라미(누르면 그 단계로) */
@@ -7009,7 +7043,7 @@ function amInit(){const el=document.getElementById('amap');if(!el)return;const c
           else if(fp.length>1||offC)pins+='<div class="amnvi amchn one" style="top:'+nTop+'px;left:'+amVisCx(el)+'px">🧭 '+icoLine+' · '+qTxt+'</div>'}}
       const put=[];fp.forEach(p=>{let x=X(p),y=Y(p);const x0=x,y0=y;let k=0;while(put.some(q=>Math.abs(q[0]-x)<30&&Math.abs(q[1]-y)<30)&&k<6){x+=(k%2?-1:1)*(34+17*k);k++}
         /* 받는 NPC=반납 NPC처럼 같은 이름이 바로 옆에 있으면 이름은 한 번만 */const dup=k>0&&put.some(q=>q[2]===p.nm&&Math.abs(q[3]-x0)<4&&Math.abs(q[4]-y0)<4);put.push([x,y,p.nm,x0,y0]);/* 받는 곳=반납처럼 같은 자리면 옆으로 비켜 둘 다 보이게 */
-        pins+='<span class="amf k-'+p.kind+(k%2?' up':'')+'" style="left:'+x+'px;top:'+y+'px">'+AMIC[p.kind]()+(dup?'':'<i>'+esc(p.nm||'')+'</i>')+'</span>'})}
+        pins+='<span class="amf k-'+p.kind+(k%2?' up':'')+'" style="left:'+x+'px;top:'+y+'px">'+AMIC[p.kind]()+(dup?'':'<i><b>'+({g:'받기',ob:'할 일',r:'반납'}[p.kind]||'')+'</b> '+esc(p.nm||'')+'</i>')+'</span>'})}
     /* ➜ 화면 밖 단계·할 일: 보이는 지도(옆·아래 칸 빼고) 가장자리에 화살표 표 — 누르면 그쪽으로 옮김. 다른 대륙은 왼쪽 아래 「🌍 칼림도어 · 7단계」 */
     if(OFF.length||OCS.length){const R0=el.getBoundingClientRect();let VW=W,VH=H;const pn=document.getElementById('ampanel');
       if(pn&&pn.offsetHeight){const pr=pn.getBoundingClientRect();if(pr.width<W*.7&&pr.left>R0.left)VW=Math.min(W,pr.left-R0.left);else if(pr.top>R0.top+120)VH=Math.min(H,pr.top-R0.top)}
@@ -7076,10 +7110,12 @@ function amPanel(p){const box=document.getElementById('ampanel');if(!box)return;
   if(p.kind==='hub'&&p.S){const G=(p.grp||[p]);
     let tv='';if(p.step){const RR=(AM&&AM.route)||[];const r=RR[p.step.i];const LG=amLeg(c,p.step.i>0?RR[p.step.i-1]:amLpos(c),r);ui._amLegs=[LG];tv=amTrvStrip(c,LG,0,p.step.i>0?'':'여기서');
       /* 그리폰·배를 타는 구간이면 타는 곳부터 내리는 곳까지 한눈에 — 아래 칸을 그린 뒤에 맞춤(칸 높이만큼 비켜서) */
-      if(ui.amfitleg){ui.amfitleg=0;if(LG&&LG.mix&&r)requestAnimationFrame(()=>{const P=[r];LG.segs.forEach(sg=>[sg.P0,sg.P1].forEach(q=>{if(q.c===r.c)P.push(q)}));const v=amFitP(P,2.6,1);if(v&&AM&&AM.draw&&ui.am&&!ui.amq){ui.am=v;AM.draw()}})}}
+      if(ui.amfitleg){ui.amfitleg=0;if(r)requestAnimationFrame(()=>{const mix=!!(LG&&LG.mix);const P=[r];if(mix)LG.segs.forEach(sg=>[sg.P0,sg.P1].forEach(q=>{if(q.c===r.c)P.push(q)}));else{const pv=p.step.i>0?RR[p.step.i-1]:null;if(pv&&pv.c===r.c)P.push(pv)}
+        /* 걷는 구간도: 앞 곳과 이 곳이 아래 칸에 안 가리게 맞춤 */const v=amFitP(P,2.6,mix?1:0);if(v&&AM&&AM.draw&&ui.am&&!ui.amq){ui.am=v;AM.draw()}})}}
     box.innerHTML='<div class="card amcard"><div class="amh"><b>'+G.map(g=>g.no).join('·')+'. '+esc(p.nm)+'</b><span class="mute">'+esc(p.zone)+' · '+(ui.amdgr&&DG[ui.amdgr]?'🏰 '+esc(dgKo(DG[ui.amdgr]))+' 동선 ':'레벨업 단계 ')+G.flatMap(g=>g.ks).join('·')+'번째</span></div>'+tv
-     +G.flatMap(g=>g.S).flatMap(s0=>s0.items.map(it=>amRow(c,{n:RST[s0.mix?it.type:s0.type][0]+' · '+it.q.nm,lv:it.q.lv,o:s0.type==='do'?s0.place:''},it.q.id))).join('')
-     +(p.step?'<div class="amnav"><button class="btn sm" data-a="amstp" data-k="-1"'+(p.step.i?'':' disabled')+'>◀ 이전</button><b>'+(p.step.i+1)+' / '+p.step.n+'</b><button class="btn sm pri" data-a="amstp" data-k="1"'+(p.step.i<p.step.n-1?'':' disabled')+'>다음 ▶</button><button class="btn sm ghost" data-a="amall">전체 보기</button></div>':(ui.amall&&!ui.amq?'<div class="amnav"><button class="btn sm ghost" data-a="amall">한 곳씩 보기</button></div>':''))+'</div>';return}
+     +(p.step?'<div class="amnav"><button class="btn sm" data-a="amstp" data-k="-1"'+(p.step.i?'':' disabled')+'>◀ 이전</button><b>'+(p.step.i+1)+' / '+p.step.n+'</b><button class="btn sm pri" data-a="amstp" data-k="1"'+(p.step.i<p.step.n-1?'':' disabled')+'>다음 ▶</button><button class="btn sm ghost" data-a="amall">전체 보기</button></div>':(ui.amall&&!ui.amq?'<div class="amnav"><button class="btn sm ghost" data-a="amall">한 곳씩 보기</button></div>':''))
+     +(()=>{const IT=G.flatMap(g=>g.S).flatMap(s0=>s0.items.map(it=>[s0,it]));const few=IT.length<=2;return IT.map(([s0,it])=>{const ty=s0.mix?it.type:s0.type;return amRow(c,{n:RST[ty][0]+' · '+it.q.nm,lv:it.q.lv,o:''},it.q.id)+(few?qNf(c,it.q.id,ty):qNfLite(c,it.q.id,ty))}).join('')})()
+     +'</div>';return}
   if(p.kind==='hub'){const H=p.H;const rows=[...H.turn.filter(x=>!x.done).map(x=>[x,1]),...H.get.filter(x=>!x.done).map(x=>[x,0])];
     box.innerHTML='<div class="card amcard"><div class="amh"><b>'+p.no+'. '+esc(p.nm)+'</b><span class="mute">'+esc(p.zone)+' · '+QMK.g+'받기 '+H.get.filter(x=>!x.done).length+(H.turn.filter(x=>!x.done).length?' · '+QMK.r+'반납 '+H.turn.filter(x=>!x.done).length:'')+'</span></div>'
      +rows.map(([x,t])=>amRow(c,{n:(t?'❓ ':'')+x.q.nm,lv:x.q.lv,o:t?((x.rv||'')+'에게 반납'):''},x.q.id)).join('')+'</div>';return}
@@ -7446,6 +7482,31 @@ function chainTab(c,ST){ui._chN=0;if(!QDB)return '';const ql=c.ql||{};const seen
   return '<div class="chtab">'+rows.slice(0,12).map(r=>{const cq=QDB.get(r.ids[r.cur]);const z=(cq&&((cq.g&&cq.g[1])||cq.z))||'';
     return '<button class="chr" data-a="mmgo" data-k="'+r.ids[r.cur]+'"><span class="m"><b>'+esc(r.ch[0][1])+'</b><span class="chd">'+r.ids.map((i,j)=>'<i class="'+(r.dn[j]?'f':j===r.cur?'c':'')+(r.inR.has(i)?' r':'')+'"></i>').join('')+'<em>'+(r.cur+1)+'/'+r.ids.length+'</em></span><small>지금 「'+esc(cq?cq.n:r.ch[r.cur][1])+'」'+(z?' · '+esc(z):'')+(r.u?' · 🎁 '+esc(r.u.it.nm):'')+'</small></span><i class="cv">›</i></button>'}).join('')
     +'<p class="chleg"><i class="f"></i>끝냄<i class="c"></i>지금<i class="r"></i>이 동선에 있음</p></div>'}
+/* 📋 퀘스트 설명 줄 (2026-12-01 용현 「퀘스트 가시성이 부족해 설명도 부족하고」 → 할 일 한 줄 · 누구·어디 · 보상 · 퀘스트 글 — 지도·레벨업 단계·던전 동선이 같이 씀) */
+function qTodoL(id){const X=QDB&&QDB.get(+id);if(!X)return [];let T=[];try{T=tasksOf(QD.get(+id)||{},X.o||'')}catch(e){}
+  if(T.length)return T.map(t=>(T_IC[t.type]||'•')+' '+t.nm+(t.cnt?' '+t.cnt:''));
+  if(X.r&&X.r[0]&&(!X.g||X.r[0]!==X.g[0]))return ['💬 '+X.r[0]+(X.r[1]&&X.g&&X.r[1]!==X.g[1]?'('+X.r[1]+')':'')+'에게 가기'];return []}
+/* 한 줄: 같은 아이콘은 한 번만(⚔️ A 8, B 8) */
+function qTodo(id){const L=qTodoL(id);if(!L.length)return '';const G=[];L.slice(0,3).forEach(t=>{const i=t.indexOf(' '),ic=t.slice(0,i),nm=t.slice(i+1);const g=G[G.length-1];if(g&&g[0]===ic)g[1].push(nm);else G.push([ic,[nm]])});return G.map(g=>g[0]+' '+g[1].join(', ')).join(' · ')+(L.length>3?' 외 '+(L.length-3):'')}
+function qMobs(id){const X=QDB&&QDB.get(+id);const out=[];((X&&X.t)||[]).forEach(t=>{if(t&&t[0]==='수집'&&Array.isArray(t[2]))t[2].forEach(m=>{let n=m&&m[0];if(!n)return;if(typeof D_NPCKO!=='undefined'&&D_NPCKO[n])n=D_NPCKO[n];if(!out.includes(n))out.push(n)})});
+  /* 한글 이름이 있으면 영어로만 남은 이름은 뺌 */const K=out.filter(n=>/[가-힣]/.test(n));return K.length?K:out}
+function qRwTxt(c,id){if(typeof rwLoad==='function')rwLoad();const R=RWD.get(+id)||{};const u=qUpIt(c,+id);return [(R.xp?'+'+R.xp.toLocaleString()+' XP':''),(u?'🎁 '+u.it.nm:'')].filter(Boolean).join(' · ')}
+const qXy=xy=>{const q=xyOf(xy);return q&&q[0]>=0&&q[1]>=0?' '+Math.round(q[0])+', '+Math.round(q[1]):''};
+function qNfRows(c,id,type,o){o=o||{};const X=QDB&&QDB.get(+id);if(!X)return [];const R=[];
+  const td=type==='turn'||o.noTodo?[]:qTodoL(id);if(td.length)R.push(['할 일',o.lite?esc(qTodo(id)):td.slice(0,5).map(esc).join('<br>')+(td.length>5?'<br>외 '+(td.length-5):'')]);
+  if(type!=='turn'){const M=qMobs(id);if(M.length)R.push(['얻는 곳',esc(M.slice(0,3).join(', '))+(M.length>3?' 외 '+(M.length-3):'')])}
+  const g=X.g,r=X.r;
+  if(type==='get'&&g&&g[0])R.push(['받는 곳',esc(g[0])+(g[3]==='item'?' (물건)':'')+'<small>'+esc((g[1]||'')+qXy(g[2]))+'</small>']);
+  if(type!=='get'&&r&&r[0])R.push(['반납',esc(r[0])+'<small>'+esc((r[1]||'')+qXy(r[2]))+'</small>']);
+  const rw=qRwTxt(c,id);if(rw)R.push(['보상',esc(rw)]);return R}
+function qNf(c,id,type,o){o=o||{};const X=QDB&&QDB.get(+id);if(!X)return '';const R=qNfRows(c,id,type,o);if(!R.length&&!X.o)return '';
+  return '<div class="qnf">'+R.map(x=>'<div class="qnr"><i>'+x[0]+'</i><span>'+x[1]+'</span></div>').join('')+(X.o&&!o.noTxt?'<details class="qnt"><summary>퀘스트 글</summary><p>'+esc(X.o)+'</p></details>':'')+'</div>'}
+/* 한 줄짜리(퀘스트가 많은 곳): 할 일 · 누구 좌표 · 보상 */
+function qNfLite(c,id,type){const R=qNfRows(c,id,type,{lite:1}).filter(x=>x[0]!=='얻는 곳');return R.length?'<p class="qnl">'+R.map(x=>x[1].replace(/<small>(.*?)<\/small>/,(m,t)=>{const xy=(t.match(/\d+, \d+$/)||[''])[0];return xy?' '+xy:''})).join(' · ')+'</p>':''}
+/* 단계 하나의 퀘스트들을 펼쳐 보기 */
+function stNf(c,s){const seen=new Set();const L=s.items.filter(it=>{const k=it.type+it.q.id;if(seen.has(k))return false;seen.add(k);return true});
+  return '<details class="nxd"><summary>설명</summary>'+L.map(it=>'<div class="nxq"><b>'+RST[it.type][0]+' · '+esc(it.q.nm)+'</b>'+qNf(c,it.q.id,it.type)+'</div>').join('')+'</details>'}
+function stTodo(c,s){const T=[];const seen=new Set();s.items.forEach(it=>{if(it.type!=='do'||seen.has(it.q.id))return;seen.add(it.q.id);const t=qTodo(it.q.id);if(t)T.push(t)});return T.length?'<small class="nxt">'+esc(T.slice(0,2).join(' · '))+(T.length>2?' 외 '+(T.length-2):'')+'</small>':''}
 function stUp(c,s,gear){for(const it of s.items){if(it.type==='turn'||(gear&&it.type==='get')){const u=qUpIt(c,it.q.id);if(u)return u}}return null}
 function stWhy(c,s,pk){const R=[];const its=s.items;const ups=[];its.forEach(it=>{if(it.type==='turn'||(pk.k==='gear'&&it.type==='get')){const u=qUpIt(c,it.q.id);if(u&&!ups.some(x=>x.it.id===u.it.id))ups.push(u)}});
   if(ups.length)R.push('🎁 '+ups.slice(0,2).map(u=>'「'+u.it.nm+'」').join(' ')+(ups.length>2?' 외 '+(ups.length-2):'')+' 껴요');
@@ -8117,13 +8178,13 @@ function recView(c){const L=c.lv;if(!QDB){qdbLoad();return ldNote('qdb','퀘스�
   /* 하기 단계인데 지도 위치 자료가 없으면(강물터·셴드랄라스 새 퀘스트, 악령의 숲 오염된 식물 등 62곳) 퀘스트 목표 글로 어디인지 힌트 */
   if(s0.type==='do'&&!s0.xy&&QDB){const o=s0.items.map(it=>(QDB.get(it.q.id)||rqAsQ(it.q.id)||{}).o).find(t=>typeof t==='string'&&t.trim());if(o)h+='<div class="isl">지도 위치 자료가 없어요 · 퀘스트 목표: 「'+esc(o.length>90?o.slice(0,88)+'…':o)+'」</div>'}
   const skS=new Set();const rsSkipB1=q=>skS.has(q.id)?'':(skS.add(q.id),rsSkipB(q));
-  h+=s0.items.map(it=>{const q=it.q;const O=it.type==='do'?qObjs(c,q):[];if(O.length)return O.map((o,i)=>{const k=q.id+'|'+i;return '<div class="ob4'+(o[2]&&o[1]>=o[2]?' dn':'')+'"><span class="m">'+esc(o[0])+'<small>'+esc(q.nm)+(o[3]?' · 게임 진행도':'')+(i===0?rsSkipB1(q):'')+'</small>'+(i===0?qnTag(c,q.id):'')+'</span><span class="cn"><button data-a="qcn" data-k="'+k+'" data-d="-1">−</button><b>'+o[1]+(o[2]?'/'+o[2]:'')+'</b><button data-a="qcn" data-k="'+k+'" data-d="1">＋</button></span></div>'}).join('');
-    return '<div class="ob4"><span class="m">'+esc(q.nm)+'<small>'+(it.type==='get'?esc(q.g[0]||'')+(q.lv>0?' · Lv '+q.lv:'')+(q.dg?' · 🏰 '+esc(q.dg)+(q.go||q.dgq?' 퀘스트':' 앞 퀘스트'):'')+(q.rpf?' · 🏅 '+esc(facNm(q.rpf,c))+(q.rpb?' 반복 반납'+(q.rpb>1?' ×'+q.rpb:''):' 평판 퀘스트'):'')+gqTag(c,q)+(PVE&&pk.k==='gear'&&(u=>u?' · 🎁 '+esc(u.it.nm):'')(qUpIt(c,q.id))||'')+fvTag(q)+preHint(c,q.id):it.type==='turn'?'반납 · '+esc(q.r[0]||'')+(q.dgq?' · 🏰 '+esc(q.dg):'')+rpTag(c,q)+gqTag(c,q)+(PVE&&(u=>u?' · 🎁 '+esc(u.it.nm):'')(qUpIt(c,q.id))||'')+fvTag(q):esc(q.o?q.o.nm:'평판 올리기'))+rsSkipB1(q)+'</small>'+qnTag(c,q.id)+'</span>'+(it.type==='turn'&&(RWD.get(q.id)||{}).xp?'<span class="xp">+'+((RWD.get(q.id)||{}).xp).toLocaleString()+'</span>':'')+'</div>'}).join('');
+  h+=s0.items.map(it=>{const q=it.q;const O=it.type==='do'?qObjs(c,q):[];if(O.length)return O.map((o,i)=>{const k=q.id+'|'+i;return '<div class="ob4'+(o[2]&&o[1]>=o[2]?' dn':'')+'"><span class="m">'+esc(o[0])+'<small>'+esc(q.nm)+(o[3]?' · 게임 진행도':'')+(i===0?rsSkipB1(q):'')+'</small>'+(i===0?qnTag(c,q.id):'')+'</span><span class="cn"><button data-a="qcn" data-k="'+k+'" data-d="-1">−</button><b>'+o[1]+(o[2]?'/'+o[2]:'')+'</b><button data-a="qcn" data-k="'+k+'" data-d="1">＋</button></span></div>'}).join('')+'<div class="ob4 qx"><span class="m">'+qNf(c,q.id,'do',{noTodo:1})+'</span></div>';
+    return '<div class="ob4 q2"><span class="m"><b class="qnm">'+esc(q.nm)+'</b><small>'+(it.type==='get'?(q.lv>0?'Lv '+q.lv:'')+(q.dg?' · 🏰 '+esc(q.dg)+(q.go||q.dgq?' 퀘스트':' 앞 퀘스트'):'')+(q.rpf?' · 🏅 '+esc(facNm(q.rpf,c))+(q.rpb?' 반복 반납'+(q.rpb>1?' ×'+q.rpb:''):' 평판 퀘스트'):'')+gqTag(c,q)+(PVE&&pk.k==='gear'&&(u=>u?' · 🎁 '+esc(u.it.nm):'')(qUpIt(c,q.id))||'')+fvTag(q)+preHint(c,q.id):it.type==='turn'?'반납'+(q.dgq?' · 🏰 '+esc(q.dg):'')+rpTag(c,q)+gqTag(c,q)+(PVE&&(u=>u?' · 🎁 '+esc(u.it.nm):'')(qUpIt(c,q.id))||'')+fvTag(q):esc(q.o?q.o.nm:'평판 올리기'))+rsSkipB1(q)+'</small>'+qnTag(c,q.id)+qNf(c,q.id,it.type)+'</span></div>'}).join('');
   const sx=xpOf(s0);if(sx)h+='<div class="xpl">이 단계 경험치 <b>+'+sx.toLocaleString()+'</b></div>';
   h+='<div class="ft">'+rsBackBtn(c,'q bk')+'<button class="q" data-a="mmgo" data-k="'+s0.items[0].q.id+'">지도</button><button class="p" data-a="rsdone">다 했어요 · 다음 단계</button></div></div>';
   const more=ui.rsall?ST.slice(1):ST.slice(1,5);
   if(PVE)h+='<!--Q:tools-->';const TC=recTimeCard(c,ST);h+=TC.h;h+='<button class="btn sm ghost full navgo" data-a="side" data-k="1">📱 옆 화면 모드 <small>게임하면서 폰 세워 두기 · 화면 안 꺼짐</small></button>';if(isPC()||FSA)h+='<button class="btn sm ghost full navgo" data-a="wfr">🧭 게임 화면에 이 단계 길 안내 띄우기 <small>애드온 /wfh 추천</small></button>';if(PVE)h+='<!--/Q:tools-->';const h0=h.length;
-  h+=(PVE?'<!--Q:next-->':'')+'<div class="nxl3"><div class="hd"><b>다음 단계</b><small>'+(ST.length-1)+'개</small></div>'+more.map((s,i)=>((PVE||s.trv)&&(s.zone!==(i?more[i-1]:s0).zone||(s.trv&&trvMain(s.trv)!=='walk'))?'<div class="nxz"><b>'+esc(s.zone)+'</b>'+(s.trv?'<small class="trv">'+trvIco(trvMain(s.trv))+esc(trvTxt(s.trv,c))+'</small>':(t=>t?'<small>'+esc(t)+'</small>':'')(hopTip((i?more[i-1]:s0).zone,s.zone)))+'</div>':'')+'<div class="nxr3" data-st="'+(i+2)+'"><span class="n t-'+s.type+'">'+(i+2)+'</span><span class="m"><b>'+stLbl(s)+' · '+esc(s.place)+'</b><small>'+esc(s.items.map(it=>it.q.nm).filter((v,j,a)=>a.indexOf(v)===j).slice(0,3).join(' · '))+(s.items.length>3?' 외 '+(s.items.length-3):'')+(PVE?(s.items.map(it=>gqTag(c,it.q)).find(Boolean)||'')+(u=>u?' · 🎁 '+esc(u.it.nm):'')(stUp(c,s,pk.k==='gear')):'')+'</small>'+(PVE&&s.type==='do'?stProg(c,s):'')+'</span>'+(xpOf(s)?'<span class="xv">+'+xpOf(s).toLocaleString()+'</span>':'')+'</div>').join('')
+  h+=(PVE?'<!--Q:next-->':'')+'<div class="nxl3"><div class="hd"><b>다음 단계</b><small>'+(ST.length-1)+'개</small></div>'+more.map((s,i)=>((PVE||s.trv)&&(s.zone!==(i?more[i-1]:s0).zone||(s.trv&&trvMain(s.trv)!=='walk'))?'<div class="nxz"><b>'+esc(s.zone)+'</b>'+(s.trv?'<small class="trv">'+trvIco(trvMain(s.trv))+esc(trvTxt(s.trv,c))+'</small>':(t=>t?'<small>'+esc(t)+'</small>':'')(hopTip((i?more[i-1]:s0).zone,s.zone)))+'</div>':'')+'<div class="nxr3" data-st="'+(i+2)+'"><span class="n t-'+s.type+'">'+(i+2)+'</span><span class="m"><b>'+stLbl(s)+' · '+esc(s.place)+'</b><small>'+esc(s.items.map(it=>it.q.nm).filter((v,j,a)=>a.indexOf(v)===j).slice(0,3).join(' · '))+(s.items.length>3?' 외 '+(s.items.length-3):'')+(PVE?(s.items.map(it=>gqTag(c,it.q)).find(Boolean)||'')+(u=>u?' · 🎁 '+esc(u.it.nm):'')(stUp(c,s,pk.k==='gear')):'')+'</small>'+stTodo(c,s)+(PVE&&s.type==='do'?stProg(c,s):'')+stNf(c,s)+'</span>'+(xpOf(s)?'<span class="xv">+'+xpOf(s).toLocaleString()+'</span>':'')+'</div>').join('')
    +(ST.length>5?'<button class="btn ghost sm full" data-a="rsall">'+(ui.rsall?'접기':'모든 단계 보기 ('+(ST.length-1)+')')+'</button>':'')+'</div>'+(PVE?'<!--/Q:next-->':'')+(PVE?'<!--Q:chain-->'+chainTab(c,ST)+'<!--/Q:chain-->':'');
   /* 순서: 1단계 → 시간 계획·도구 → 다음 단계 → 던전 → 평판 → 막힌·모르는·건너뛴 퀘스트 */h+=after+gqCard(c)+rprCard(c,RP)+afterB;
   {const mk=(k,t)=>{const a='<div class="nxr3" data-st="'+(k+2)+'"';const p=h.indexOf(a,h0);if(p>0)h=h.slice(0,p)+t+h.slice(p)};
@@ -9403,7 +9464,7 @@ function trvChips(g,c){if(!g||!g.segs)return '';const S=g.segs.filter(sg=>sg.k!=
   return '<span class="tvs">'+S.map(sg=>'<i class="k-'+sg.k+'">'+TRVI[sg.k]+' '+(sg.k==='walk'?trvMin(sg.t):(sg.k==='fly'?'':TRV_K[sg.k]+' ')+esc(sg.a)+' → '+esc(sg.b)+' '+trvMin(sg.t))+'</i>').join('')+'</span>'}
 function dgPickCard(c,d){if(!WLD){wldLoad();return ''}const St=dgOwnRoute(c,d);if(!St)return '';const tot=St.reduce((t,s)=>t+((s.trv&&s.trv.t)||0),0);
   const row=(s,i)=>{const nm=[...new Set(s.items.map(it=>it.q.nm))];
-    return '<div class="dpr'+(i?'':' now')+'"><button class="dprh" data-a="dgrmap" data-k="'+d.slug+':'+i+'" aria-label="'+(i+1)+'번째 곳을 지도에서 보기"><span class="no t-'+s.type+'">'+(i+1)+'</span><span class="m"><b>'+esc(stLbl(s))+' · '+esc(s.place)+'</b><small>'+esc(s.zone)+' · '+esc(nm.slice(0,2).join(' · '))+(nm.length>2?' 외 '+(nm.length-2):'')+'</small>'+trvChips(s.trv,c)+'</span><i class="cv">🗺</i></button>'
+    return '<div class="dpr'+(i?'':' now')+'"><button class="dprh" data-a="dgrmap" data-k="'+d.slug+':'+i+'" aria-label="'+(i+1)+'번째 곳을 지도에서 보기"><span class="no t-'+s.type+'">'+(i+1)+'</span><span class="m"><b>'+esc(stLbl(s))+' · '+esc(s.place)+'</b><small>'+esc(s.zone)+' · '+esc(nm.slice(0,2).join(' · '))+(nm.length>2?' 외 '+(nm.length-2):'')+'</small>'+stTodo(c,s)+trvChips(s.trv,c)+'</span><i class="cv">🗺</i></button>'+stNf(c,s)
       +(i?'':(s.dgq?'<p class="dprn">👥 파티를 모아 들어가요 · 안에서 끝낼 퀘스트 '+s.items.length+'개</p>':'')+'<div class="dprb">'+rsBackBtn(c,'btn sm ghost')+'<button class="btn sm" data-a="dgrsdone" data-k="'+d.slug+'">다 했어요 · 다음</button></div>')+'</div>'};
   const N=ui.dgrall?St.length:6;
   return '<div class="card dpick"><div class="dpkh"><b>🧭 이 던전 퀘스트 동선</b><small>'+St.length+'곳'+(tot>=1?' · 이동 약 '+trvMin(tot):'')+'</small></div>'+St.slice(0,N).map(row).join('')

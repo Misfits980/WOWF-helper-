@@ -1009,3 +1009,36 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 .tvs i{font-style:normal;font-size:11.5px;padding:2px 6px;border-radius:7px;background:#10222c;border:1px solid #2f6a80;color:#cfeeff;white-space:nowrap}
 .tvs i.k-walk{background:#2a2212;border-color:#6b5426;color:#ffe7a8}
 .amtrv .tv em{font-style:normal;display:inline-block;min-width:16px;height:16px;line-height:16px;border-radius:8px;background:#8fe0ff;color:#04161d;font-weight:800;font-size:10.5px;text-align:center;margin-right:4px}
+/* 📋 퀘스트 설명 줄: 할 일 · 받는 곳/반납 · 보상 · 퀘스트 글 */
+.qnf{display:block;margin:5px 0 2px;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:12.5px;line-height:1.45;font-weight:400}
+.qnr{display:flex;gap:8px;align-items:baseline;padding:1px 0}
+.qnr>i{flex:none;width:44px;font-style:normal;font-size:11px;font-weight:700;color:var(--gold);opacity:.95}
+.qnr>span{flex:1;min-width:0;color:#ece6d8}
+.qnr small{display:inline!important;margin-left:6px;font-size:11.5px!important;color:var(--mute)!important;white-space:normal!important}
+.qnt{margin-top:2px}.qnt>summary{cursor:pointer;font-size:11.5px;color:var(--mute);list-style:none;display:inline-block;padding:2px 0}
+.qnt>summary::-webkit-details-marker{display:none}.qnt>summary::before{content:'▸ '}.qnt[open]>summary::before{content:'▾ '}
+.qnt p{margin:2px 0 4px;font-size:12.5px;color:#d9d2c3;line-height:1.5}
+.qnl{margin:-1px 0 6px 2px;font-size:12px;color:#cfc6b3;line-height:1.4}
+/* 양피지(1단계 카드) 위 */
+.scroll2 .qnr>i{color:#8a4b00}.scroll2 .qnr>span{color:#2b1d0e}.scroll2 .qnr small{color:#6b5632!important}
+.scroll2 .qnt>summary{color:#6b5632}.scroll2 .qnt p{color:#3a2810}
+.ob4.q2{align-items:flex-start;padding-top:8px;margin-top:8px;border-top:1px dashed rgba(90,60,20,.3)}
+.ob4.q2 .qnm{display:block;font-size:15.5px;font-weight:800;line-height:1.3}
+.ob4.qx{margin-top:2px}.ob4.qx .qnf{margin-top:0}
+/* 다음 단계·던전 동선 줄 */
+.nxt{display:block;color:#e4d3ad!important;font-size:11.5px!important;white-space:normal!important}
+.nxd{margin-top:3px}.nxd>summary{cursor:pointer;list-style:none;display:inline-block;font-size:11.5px;color:var(--gold);padding:3px 8px;border:1px solid var(--line);border-radius:8px}
+.nxd>summary::-webkit-details-marker{display:none}.nxd>summary::after{content:' ▾'}.nxd[open]>summary::after{content:' ▴'}
+.nxq{margin:7px 0 2px;padding:7px 9px;border-radius:9px;background:rgba(0,0,0,.22);border:1px solid var(--line)}
+.nxq>b{font-size:13px;display:block}
+.dpr>.nxd{margin:0 0 8px 31px}
+/* 지도 위: 단계 표 종류 색(받기 금색 · 하기 주황 · 반납 하늘색) · 이름표 */
+.amh.t-do{background:radial-gradient(circle at 35% 30%,#ffd9b0,#ff9a4a 55%,#b4550f)}
+.amh.t-turn{background:radial-gradient(circle at 35% 30%,#e3f4ff,#7ec8ff 55%,#2f6f9f)}
+.amh.t-mix{background:linear-gradient(135deg,#ffcf4a 50%,#7ec8ff 50%)}
+.amhl{font-size:13px!important;padding:3px 9px!important;border:1px solid #6b5426}
+.amhl b{color:#ffd65a;margin-right:2px}.amhl.t-do b{color:#ffb070}.amhl.t-turn b{color:#9fd8ff}
+.amf i b{color:#ffd65a;font-weight:800}.amf.k-r i b{color:#9fd8ff}.amf.k-ob i b{color:#ffb070}
+.amf i{font-size:12px!important;background:rgba(10,8,4,.8);padding:1px 6px;border-radius:7px}
+.amqm .amzn small{display:none}
+.amlgd{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 3px 0 6px;vertical-align:-1px;background:#ffcf4a}.amlgd.d{background:#ff9a4a}.amlgd.t{background:#7ec8ff}
