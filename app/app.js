@@ -5849,7 +5849,9 @@ async function bkImport(code,mode){try{const o=await bkDecode(code);if(!o||!Arra
     /* 지웠던 캐릭터를 백업으로 되살리면 지운 기록을 풀고 지금 시각으로 — 연동 때 다시 지워지지 않게 */
     if(DB.del)for(const x of o.list)if(DB.del[x.id]){delete DB.del[x.id];const z=DB.list.find(y=>y.id===x.id);if(z)z._t=Date.now()}
     save();ui.bkcode='';ui.onb=null;toast('기록을 불러왔어요 ('+o.list.length+'명)');render();return true}catch(e){toast('불러오지 못했어요. 코드를 처음부터 끝까지 다 복사했는지 확인해 주세요');return false}}
-if(location.hash.startsWith('#bk=')){const code=location.hash.slice(1);history.replaceState(null,'',location.pathname);setTimeout(()=>{ui.bkpend=code;ui.sheet='bkask';render()},300)}
+/* 백업 링크(#bk=): 처음 열 때 + 앱이 이미 열린 탭에 링크를 붙여 넣었을 때(주소 끝 #만 바뀌어 새로 안 읽음 — 예전엔 아무 일도 안 일어나 「옮겼는데 기록이 없다」) */
+const bkHash=()=>{if(!location.hash.startsWith('#bk='))return;const code=location.hash.slice(1);history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{ui.bkpend=code;ui.sheet='bkask';render()},300)};
+bkHash();addEventListener('hashchange',bkHash);
 function bkAskSheet(){return '<div class="sh"><h2>기록 불러오기</h2><button class="x" data-a="close">✕</button></div><p class="note">링크에 다른 기기의 캐릭터 기록이 들어 있어요. 이 기기에 불러올까요?</p><div class="bkb"><button class="btn" data-a="bkpend" data-k="merge">합치기 (지금 기록 유지)</button><button class="btn ghost" data-a="bkpend" data-k="replace">전부 바꾸기</button></div>'}
 /* ===================== 그리기 ===================== */
 /* 🧾 화면 이동 기록: 탭이 저절로 바뀌는 일이 생기면 원인을 볼 수 있게 (이 탭에만, 최근 30개) */
