@@ -1271,10 +1271,10 @@ Dalaran Wizard|달라란 마술사
 Rattlecage Skeleton|덜그럭거리는 해골
 Pyrewood Watcher|장작나무 마을 파수병
 Moonrage Watcher|달의분노일족 정찰꾼
-Moonrage Sentry|달의분노일족 보초
+Moonrage Sentry|장작나무 마을 보초
 Pyrewood Sentry|장작나무 마을 보초
 Pyrewood Elder|장작나무 마을 장로
-Moonrage Elder|달의분노일족 장로
+Moonrage Elder|장작나무 마을 장로
 Kelstrum Stonebreaker|켈스트럼 스톤브레이커
 Naga Explorer|나가 탐험가
 Vile Fin Oracle|썩은지느러미멀록 점쟁이
@@ -5032,7 +5032,7 @@ Bombay|검은고양이
 White Kitten|하얀집고양이
 Green Wing Macaw|무엇인가
 Senegal|긴날개앵무
-Cockatiel|왕관앵무
+Cockatiel|무엇인가
 Hyacinth Macaw|유리금강앵무
 Prairie Chicken|초원닭
 Ancona Chicken|안코나닭
@@ -5321,7 +5321,7 @@ Sharpbeak's Father|뾰족부리 아빠
 Sharpbeak's Mother|뾰족부리 엄마
 Thyn'tel Bladeweaver|신텔 블레이드위버
 Dark Iron Land Mine|검은무쇠단 지뢰
-Thelsamar Mountaineer|텔사마 산악경비대
+Thelsamar Mountaineer|무엇인가
 Edana Hatetalon|에다나 헤이트탈론
 Sul'lithuz Sandcrawler|모래집게 술리투즈
 Protector of the People|민병대원
@@ -5628,7 +5628,7 @@ Emerald Dragon Whelp|새끼 에메랄드 용
 Deathly Usher|죽음의 안내인
 Battle Chicken|쌈닭
 Muck Splash|그을린 오염물
-Tyrion's Spybot|여사제 티리오나
+Tyrion's Spybot|티리온의 첩보로봇
 Sandfury Acolyte|성난모래부족 수행사제
 Sandfury Zealot|성난모래부족 광신도
 Muuran|무란
@@ -9004,6 +9004,7 @@ Aemara|애마라
 Anthony Durain|안소니 듀레인
 Arille Azuregaze|아릴 아주어게이즈
 Karandonna|카란도나
+Ainderu Summerleaf|에인데루 서머리프
 Darahir|다라히르
 Applebough|왕사과
 "Techs" Rickard Rustbolt|"기술자" 리카드 러스트볼트
@@ -9079,9 +9080,12 @@ Witherbark Goliath|마른나무껍질 거수
 Aeonas the Vindicated|명예를 되찾은 자 아이오나스
 Captain Aransas|선장 아란사스
 Wendel Mathers|윈델 마더스
+Wirdal Wondergear|위르달 원더기어
+Tower Defense Automaton|자동화 탑 방어 기계
 Scarlet Crusade Assassin|붉은십자군 암살자
 Fizbuz Mithril|피즈버즈 미스릴
 Maseara Autumnmoon|마세라 어텀문
+Kajind|카진드
 Elrick|엘릭
 Gregory|그레고리
 Ceruleos|세룰레오스
@@ -9352,6 +9356,7 @@ Derek Odds|데렉 오즈
 Katherine Lee|캐서린 리
 Archmage Celindra|대마법사 셀린드라
 Mei Francis|메이 프란시스
+White Lion|흰 사자
 Hanaa Nightwind|하나아 나이트윈드
 Deadwood Fel-Tender|마른가지일족 지옥지기
 Deadwood Totemic|마른가지일족 토템술사
@@ -9930,6 +9935,7 @@ Tainted Hyjal Owl|오염된 하이잘 올빼미
 Webbed Mudsnout Gnoll|거미줄에 휘감긴 진흙주둥이 놀
 Gorgrash|고르그라쉬
 Hekshi|헥시
+Cenarion Hold Berserker|세나리온 요새 광전사
 Fallen Adventurer|쓰러진 모험가
 Kirala Fairgrass|키랄라 페어그래스
 Sister Rowland|수녀 롤랜드
@@ -10261,7 +10267,7 @@ Golm|골름
 Falfaan Halfwind|팔판 하프윈드
 Elaria Anvilwind|엘라리아 앤빌윈드
 Taliaa Brightsky|탈리아 브라이트스카이
-Captive Fire Elemental|변절한 불의 정령
+Captive Fire Elemental|사로잡힌 불의 정령
 Ergaan Eastwind|에르간 이스트윈드
 Wendigo Shaman|웬디고 주술사
 Elder Wendigo|장로 웬디고
@@ -10323,11 +10329,13 @@ Fendaal Windstone|펜달 윈드스톤
 Ribbly Spinwhistle|리블리 스핀휘슬
 Judith Carol|주디스 캐롤
 Finaida Earthbore|피나이다 어스보어
+Pikwin Dobblefritz|피크윈 도블프리츠
 Rakkamar|라카마르
 Arrgrah Stonewall|아르그라 스톤월
 Faith Duggins|페이스 더긴스
 Talisara Valewind|탈리사라 베일윈드
 Crimeon|크리메온
+Tyler Samuels|타일러 새뮤얼스
 Turlethion Moonrage|툴레시온 문레이지
 High Order Messenger|고등 마법원 전령
 Ice Elemental|얼음 정령
@@ -10335,6 +10343,7 @@ Deepscar Brute|깊은상처 투사
 Deepscar Yeti|깊은상처 설인
 Coldrasp|서리울음
 Hyjal Protector|하이잘 수호병
+Bub|버브
 Yiyo Nightwalker|이요 나이트워커
 Kitzy Werkblaster|키치 워크블래스터
 Temple Highguard|사원 정예경비병
@@ -10351,12 +10360,14 @@ Maximus Warwick|막시무스 워윅
 Culli Springwind|쿨리 스프링윈드
 Pallwick Boneset|폴윅 본셋
 Barrelmaker Ishtar|통 제작자 이슈타르
-Bub|버브
 Nyx|닉스
 Poe|포
+Relogrim Goreaxe|렐로그림 고어액스
 Gabbel Shattergale|개블 섀터게일
 Rosie|로지
 Battlesmith Vaelgrim|전투대장장이 밸그림
+Stormwind City Defender|스톰윈드 파수병
+Stormwind Harbor Defender|스톰윈드 항구 파수병
 Elyquen Starwatch|엘리퀜 스타워치
 Belarysa Moonveil|벨라리사 문베일
 Eviatar Achitov|에비아타르 아치토브
@@ -10383,6 +10394,7 @@ Vengeful Guard|복수심에 불타는 경비병
 Ysa'bel Brightwind|이사벨 브라이트윈드
 La'tanja Brightgale|라탄자 브라이트게일
 Kae'la Brightsong|카엘라 브라이트송
+Archivist Helm Anvilhand|기록관 헬름 앤빌핸드
 Magus Fansy Goodbringer|학자 팬시 굿브링어
 Bitty Frostflinger|비티 프로스트플링어
 Furious Astranaar Sentinel|분노한 아스트라나르 파수꾼
@@ -10397,6 +10409,7 @@ Revantusk Hunter|레반터스크 사냥꾼
 Enraged Rog'mar Grunt|격노한 로그마 그런트
 Enraged Stonard Grunt|격노한 스토나드 그런트
 Tarren Mill Elite|타렌 밀농장 정예병
+Theramore Defender|무엇인가
 Mesa Brave|고원 용사
 Deathguard Veteran|죽음경비대 역전용사
 Arcane Sentry|비전 파수병
@@ -10411,6 +10424,7 @@ High Order Dockmaster|고등 마법원 부두주임
 Windshapers Dockmaster|바람구체자 부두주임
 Brelinda McFarry|브렐린다 맥패리
 Nizook Boof|니주크 부프
+Breanni|브리아니
 Edward Egan|에드워드 에간
 Patricia Egan|패트리샤 에간
 Timothy Jones|티모시 존스
@@ -10420,6 +10434,7 @@ Merleaux|메를로
 Tomas Riogain|토마스 리오게인
 Dorothy Egan|도로시 에간
 Arcane Familiar|비전 전령
+Arcanist Braedin|신비술사 브래딘
 Dark Enforcer|어둠의 집행자
 Randal Emerson|랜들 에머슨
 Rafael Langrom|라파엘 랭롬
@@ -10476,10 +10491,12 @@ Windshaper Elementalist|바람구체자 정령술사
 Spoogledorf|스푸글도르프
 Dominik Eno|도미닉 에노
 Cedrik Stonequest|세드릭 스톤퀘스트
+Solluna|솔루나
 Swift Palomino|날쌘 황토마
 Ochre Skeletal Warhorse|황토색 전투해골마
 Anya Rince|안야 린스
 Malus|말루스
+Gabrandal Matters|개브랜들 매터스
 Shiro Hobblespark|시로 호블스파크
 Jelinek Sharpshear|젤리네크 샤프쉬어
 Donovan Steelbeard|도노반 스틸비어드
@@ -10501,6 +10518,7 @@ Oliver|올리버
 Alyz|알리즈
 Daleco Leafbinder|달레코 리프바인더
 Gray Fox|회색 여우
+Sky Earthtotem|하늘 어스토템
 Krazore|크라조어
 Jaekal Galeshot|재칼 게일샷
 Mattwyn "Q" Pons|매트윈 "Q" 폰스
