@@ -4092,7 +4092,7 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=f2772807" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* vf83b8b @12/03 16:30 */
+<script>/* v71d3fa @12/03 17:15 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -4105,7 +4105,7 @@ const SBX=PVP||QA;
 const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);if(UI2&&typeof document!=='undefined')document.documentElement.classList.add('ui2');
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
-const BUILD='12/03 16:30';
+const BUILD='12/03 17:15';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -4152,7 +4152,7 @@ if(W.druid){Object.assign(W.druid['feral-cat'],{crit:10,hit:9});Object.assign(W.
 const WHY={rogue:'주무기 DPS가 딜을 가장 크게 정해요. 그다음 적중(8%까지)과 「회피·막기 당할 확률 감소」(6.5%까지, 특성 숙련 포함)가 같은 값, 그 뒤로 민첩 > 치명타 > 힘이에요(Method). 원거리는 당기기용이라 점수에 안 넣어요.',
   warrior:{arms:'양손 무기 DPS가 딜을 정해요. 그다음 적중(8%까지) > 치명타 > 가속 > 힘 > 민첩이에요(Method).',fury:'무기 DPS 다음으로 적중(8%까지) > 치명타 > 가속 > 힘 > 민첩, 8% 넘는 적중은 그 뒤예요(Method).',protection:'체력 > 회피·막기 감소(6.5%까지) > 적중(8%까지) > 방어 숙련(440까지) > 방어도 순이에요(Method).'},
   hunter:'원거리 무기 공격력이 딜 대부분이에요. 그다음 민첩 = 지능 > 힘이에요 — 「신중한 조준」 특성으로 지능이 전투력이 돼요(Method).',priest:{discipline:'치유량 > 5초당 마나 > 정신력 > 지능 > 치명타 순이에요. 정신력이 지능보다 앞서는 건 긴 싸움이고, 짧게 몰아치는 싸움은 마나 통이 큰 지능이 나아요(Icy Veins). 마법봉은 레벨업 사냥용이에요.',holy:'치유량 ≥ 정신력 > 5초당 마나 > 지능 > 체력 > 치명타 순이에요(Method). 마법봉은 레벨업 사냥용이에요.','shadow-magic':'적중(17%까지) > 주문력 > 치명타 > 지능 > 정신력 순이에요(Method). 마법봉은 마나 아끼는 용도예요.'},
-  mage:'적중(17%까지) > 주문력 > 치명타 순이고, 그다음 가속·주문 관통·지능이에요(Method). 마법봉은 마나 아끼는 용도예요.',warlock:'적중(17%까지)·주문력이 먼저예요. 고통은 암흑 주문력, 악마는 화염·암흑 주문력, 파괴는 주문 관통이 그다음이에요(Method). 체력도 생명력 전환에 좋아요.',
+  mage:'적중(17%까지) > 주문력 > 치명타 순이고, 그다음 가속·주문 관통·지능이에요(Method). 마법봉은 마나 아끼는 용도예요.',warlock:/* 특성마다 — 파괴는 주문 관통이 주문력보다 먼저(Method 파괴 흑마 Stat Priority, 2026-12-03 다시 읽음). 예전 한 문장은 파괴도 주문력이 먼저라고 해서 칩과 달랐음 */{affliction:'적중(17%까지)·주문력이 먼저예요. 고통은 그다음 암흑 주문력이에요(Method). 체력도 생명력 전환에 좋아요.',demonology:'적중(17%까지)·주문력이 먼저예요. 악마는 그다음 화염·암흑 주문력이에요(Method). 체력도 생명력 전환에 좋아요.',destruction:'적중(17%까지) > 주문 관통(저항 0까지) > 주문력 > 가속 > 화염 > 암흑 주문력 순이에요(Method). 체력도 생명력 전환에 좋아요.'},
   paladin:{holy:'치유량 > 지능 > 치명타 > 5초당 마나 > 정신력 순이에요(Method).',protection:'방어 숙련 > 체력 > 적중 > 회피·막기 감소 > 주문력 > 방패 막기 순이에요(Method).',retribution:'양손 무기 DPS 다음 적중 > 회피·막기 감소 > 주문력 > 힘·전투력 > 지능 순이에요(Method). 포에버는 「빛의 용사」 특성으로 지능이 주문력이 돼요.'},
   shaman:{'elemental-combat':'적중(17%까지) > 주문력 > 가속 > 치명타 > 지능 > 5초당 마나 순이에요(Method).',enhancement:'느리고 센 양손 무기가 먼저예요. 그다음 적중 8%(주문 때문에 17%까지도 도움) > 힘 > 지능 > 치명타·민첩 순이에요(Method). 지능은 고양 특성 「교묘한 정신」으로 전투력이 돼요(11월 10일 핫픽스로 100%).',restoration:'치유량 > 치명타 > 지능 > 5초당 마나 > 정신력 순이에요(Method).'},
   druid:{balance:'주문 관통 > 적중(17%까지) > 가속 > 주문력 > 치명타 > 비전·자연 주문력 순이에요(Method).','feral-cat':'포에버에서는 표범도 무기 DPS가 점수에 들어가요(발톱 공격이 무기 DPS로 정해짐, Method). 무기 DPS·회피·막기 감소·적중·민첩·힘 순이에요.','feral-bear':'체력·민첩·방어 숙련 순이에요. 곰 변신은 장비 방어도를 크게 올려서(40레벨부터 4.6배) 가죽 방어도도 많이 쳐요. 포에버는 곰도 무기 DPS가 점수에 들어가요(한손·양손 같은 값).',restoration:'치유량 > 지능 > 정신력 > 5초당 마나 > 치명타 > 가속 순이에요(Method).'}};
@@ -6397,7 +6397,7 @@ function specMis(c){const m=specMisOf(c);if(!m)return '';
 /* 특성 페이지 고칠 때: 둘째 특성을 보고 있으면 tal2 */
 const tpgK=c=>ui.dsp==='2'&&dspOn(c)?'tal2':'tal';
 /* 둘째 특성은 특성 페이지도 따로(tal2) — 예전엔 첫째 특성 페이지로 둘째 특성 점수(적중·쌍수·특성 반영)를 계산했음 */
-function dspView(c){if(ui.dsp==='2'&&dspOn(c))return Object.assign({},c,{spec:c.spec2,tal:c.tal2||null,_dsp:2,_spec1:c.spec});return c}
+function dspView(c){if(ui.dsp==='2'&&dspOn(c))return Object.assign({},c,{spec:c.spec2,tal:c.tal2||null,setPick:c.setPick2/* 세트 고르기도 특성마다(c.setPick2) */,_dsp:2,_spec1:c.spec});return c}
 /* 던전 템 탭: 둘째 특성으로 본 캐릭터(이중 특성 켠 때만) */
 function dgC2(c){return dspOn(c)?Object.assign({},c,{spec:c.spec2,tal:c.tal2||null,_dsp:2,_spec1:c.spec}):null}
 function dspOther(c){if(!dspOn(me()||c))return null;const r=me();return c._dsp===2?r:Object.assign({},r,{spec:r.spec2,tal:r.tal2||null,_dsp:2,_spec1:r.spec})}
@@ -6436,7 +6436,7 @@ function rmSrc(it){const u=rmUpQ().get(it.id);
 /* 바꾸는 퀘스트를 이 직업이 받을 수 있는지 (직업 표시 없으면 받을 수 있음으로) */
 const rmCls=(u,c)=>!u||!u.cls||!!(u.cls&(CLS_BIT[c.cls]||0));
 let RMP=null;
-const RM_SKIP=new Set(['gcIn','ql','mq','dq','fq','lpos','notes','dgp','qp','dk','trn','xp','rsSkip','pdg','dgpOld','rsPlan','taxi','prepOff','repOn','pfSk','legDg','dgRuns','unkL','seenLv','qc','legP','fpk','dgrs','sess','rsBack','rpbd','ms','lib','legC','jl','fsT','fsName','fav','ahH','_dsp','tbud','recMap','plan','lgRoute','frsp','miniStyle','mapStyle','dsAct','amst','_t','gearOn','imported','armAt','armTs','gold','cmp']);
+const RM_SKIP=new Set(['setPick2','gcIn','ql','mq','dq','fq','lpos','notes','dgp','qp','dk','trn','xp','rsSkip','pdg','dgpOld','rsPlan','taxi','prepOff','repOn','pfSk','legDg','dgRuns','unkL','seenLv','qc','legP','fpk','dgrs','sess','rsBack','rpbd','ms','lib','legC','jl','fsT','fsName','fav','ahH','_dsp','tbud','recMap','plan','lgRoute','frsp','miniStyle','mapStyle','dsAct','amst','_t','gearOn','imported','armAt','armTs','gold','cmp']);
 const rmKey=(c,mode)=>JSON.stringify([Object.keys(c).filter(k=>!RM_SKIP.has(k)).sort().map(k=>[k,c[k]]),mode,!!QDB,ITEMS.length,RWD.size,QD.size]);
 function rmPlan(c,mode){const key=rmKey(c,mode);if(RMP&&RMP[0]===key)return RMP[1];
   const UQ=rmUpQ();const byNm=new Map();ITEMS.forEach(i=>{if(i.sl&&!byNm.has(i.nm))byNm.set(i.nm,i)});
@@ -6550,7 +6550,7 @@ function rmHow(c,it,R,QL,mode){const UQ=rmUpQ();/* 같은 이름 다른 번호(�
   if(!o){const i=src.find(i=>SRC[i]&&SRC[i].k===4);if(i!=null){if(!RCP)rcpLoad();const Rc=RCP&&RCP.r[it.id];o={k:'cr',t:[srcTxt({src:[i],id:it.id},1),Rc?Rc.p+' 숙련 '+Rc.s:'',ah()],lv:lv0}}}
   if(!o)o={k:'etc',t:[srcTxt(it,1),src.some(i=>SRC[i]&&SRC[i].k===2)?ah():''],lv:lv0};
   {const g=repGate(it,c);if(g)o.t.push('🏅 '+g.fac+' '+repNm(g.st)+' 필요'+(g.cur?(g.ok?' ✓':' (지금 '+repNm(g.cur)+')'):' (내 평판 모름)'))}
-  if(o.k!=='q'&&o.lv>c.lv)o.t.push(o.lv+'레벨부터');
+  /* 던전은 레벨 범위가 이미 있음 */if(o.k!=='q'&&o.k!=='dg'&&o.lv>c.lv)o.t.push(o.lv+'레벨부터');
   o.t=o.t.filter(Boolean);return o}
 /* 목표 템 줄 + 「동선에 넣기」 대상: 퀘스트로 얻는 것(gearOn → gqBlend) · 던전에서 얻는 것(그 던전을 레벨업 계획 c.pdg에 — 「계획에 던전 넣기」와 같은 값) */
 function rmGoalSet(c,R,mode){const G=rmGoals(c,R);const have=id=>Object.values(c.eq||{}).includes(id)||!!ownedOf(c,id);
@@ -6579,7 +6579,11 @@ let _RMTI=null;
 function rmTier(c){const key=c.cls+'|'+c.race;if(_RMTI&&_RMTI[0]===key&&_RMTI[2]===QDB&&_RMTI[3]===ITEMS.length)return _RMTI[1];
   const UQ=rmUpQ();const {S,ofn}=setsIdx();const c60=Object.assign({},c,{lv:60});let best=null;
   for(const o of S){const ps=o.ps.filter(Boolean);if(ps.length<5||!ps.some(it=>(it.allow||[]).includes(c.cls))||!ps.every(it=>{const u=UQ.get(it.id);return u&&rmCls(u,c)&&usable(it,c60,60)}))continue;
-    const L=new Map();ps.forEach(it=>UQ.get(it.id).need.forEach(n=>{const b=ofn[n];if(b&&b!==o)L.set(b,(L.get(b)||0)+1)}));const b=[...L].sort((x,y)=>y[1]-x[1])[0];
+    const L=new Map();ps.forEach(it=>UQ.get(it.id).need.forEach(n=>{const b=ofn[n];if(b&&b!==o)L.set(b,(L.get(b)||0)+1)}));
+    /* 바꾸기 자료에 낼 부위가 없으면(주술사 — 포에버 퀘스트 97447) 같은 NPC가 받는 퀘스트의 수집 목표 부위로 — 다른 직업 0.5티어에 이미 이어진 세트는 빼고 */
+    if(!L.size){const who=new Set(ps.map(it=>(UQ.get(it.id).who||'').split(' · ')[0]).filter(Boolean));const tk=new Set();UQ.forEach(u=>(u.need||[]).forEach(n=>ofn[n]&&tk.add(ofn[n])));
+      QDB.forEach(q=>{if(!q.t||!q.g||!who.has(q.g[0])||!qdbOk(c,q)||hordeQ(q.id))return;q.t.forEach(t=>{const b=t[0]==='수집'&&ofn[t[1]];if(b&&b!==o&&!tk.has(b)&&b.ps.every(x=>!x||!(x.allow||[]).length||x.allow.includes(c.cls)))L.set(b,(L.get(b)||0)+1)})})}
+    const b=[...L].sort((x,y)=>y[1]-x[1])[0];
     if(!best||(b?b[1]:0)>best.n)best={up:o,base:b?b[0]:null,n:b?b[1]:0}}
   let r=null;
   if(best){const bn=new Set(best.base?best.base.parts:[]);
@@ -6606,7 +6610,7 @@ function rmTierCard(c){if(!PVE||!QDB)return '';const T=rmTier(c);if(!T)return ''
   let n0=0,N0=0,lv0=99;const byDg=new Map();
   if(T.base){const o=T.base;const R0=o.parts.map((pn,i)=>{const it=o.ps[i];if(!it)return '';N0++;const hv=haveNm(pn);if(hv)n0++;const lv=obOf(it,'all')||it.lv;lv0=Math.min(lv0,lv);
       const src=it.src||[];const si=src.find(i=>SRC[i]&&SRC[i].k===0&&DG[SRC[i].dg])??src.find(i=>SRC[i]);const s=si!=null?SRC[si]:null;const d=s&&s.k===0&&DG[s.dg];
-      const t=(d?d.ko+(s.boss?' · '+s.boss:'')+' · '+d.lo+'–'+d.hi+'레벨':s?srcTxt({src:[si],id:it.id},1):'얻는 곳 몰라요')+(lv>L?' · '+lv+'레벨부터':'');
+      const t=(d?d.ko+(s.boss?' · '+s.boss:'')+' · '+d.lo+'–'+d.hi+'레벨':s?srcTxt({src:[si],id:it.id},1):'얻는 곳 몰라요')+(lv>L&&!d?' · '+lv+'레벨부터':'');
       if(!hv){const g=d?d.ko:s&&s.k===3?'몹 드랍':s&&s.k===2?'월드 드랍':'그 밖';byDg.set(g,(byDg.get(g)||[]).concat(slK(it)))}
       return pkRow(it,t,d&&d.slug)}).join('');
     G.push('0티어 「'+esc(o.n)+'」 조각 모으기 — '+(byDg.size?[...byDg].sort((a,b)=>b[1].length-a[1].length).map(([k,v])=>esc(k)+' '+v.length+'조각('+esc(v.join('·'))+')').join(' · '):'✓ 다 모았어요'));
@@ -6615,9 +6619,9 @@ function rmTierCard(c){if(!PVE||!QDB)return '';const T=rmTier(c);if(!T)return ''
   const up=T.up;const ups=up.ps.filter(Boolean);const n5=ups.filter(it=>haveNm(it.nm)).length;const tq=new Set(T.TQ.map(q=>q.id));
   const q0=T.ch.length?QDB.get(T.ch[0]):T.TQ[0]||null;const lv5=q0?q0.m||0:Math.min(...ups.map(it=>(UQ.get(it.id)||{}).lv||60));
   if(q0){const nd=(q0.t||[]).filter(t=>t[0]==='수집').map(t=>t[1]+(cnt(q0,t[1])?' '+cnt(q0,t[1])+'개':''));const g=gold(q0);
-    G.push((mqDone(c,q0)?'✓ ':'')+'0.5티어 연계 시작 — 「'+esc(q0.n)+'」 · '+esc(gv(q0))+' · '+esc(mTxt(q0))+(nd.length||g?' · 낼 것: '+esc(nd.concat(g?[g+'골드']:[]).join(' · ')):'')+(T.ch.length>1?' · 연계 '+T.ch.length+'단계':''))}
+    G.push((mqDone(c,q0)?'✓ ':'')+(T.ch.length>1?'0.5티어 연계 시작':'0.5티어 퀘스트')+' — 「'+esc(q0.n)+'」 · '+esc(gv(q0))+' · '+esc(mTxt(q0))+(nd.length||g?' · 낼 것: '+esc(nd.concat(g?[g+'골드']:[]).join(' · ')):'')+(T.ch.length>1?' · 연계 '+T.ch.length+'단계':''))}
   {const all=new Map();let gs=0;const Q=T.ch.length?T.ch.map(id=>QDB.get(id)).filter(Boolean):T.TQ;Q.forEach(q=>{gs+=gold(q);mats(q).forEach(([n,k])=>{if(k)all.set(n,(all.get(n)||0)+k)})});
-    if(T.TQ.length&&(all.size||gs))G.push('연계에서 낼 것 미리 모으기 — 0티어 '+T.bn.size+'부위'+(all.size?' · '+esc([...all].map(([n,k])=>n+' '+k+'개').join(' · ')):'')+(gs?' · '+gs+'골드':''))}
+    if(T.TQ.length&&(all.size||gs))G.push((T.ch.length>1?'연계에서':'퀘스트에')+' 낼 것 미리 모으기 — 0티어 '+new Set(T.TQ.flatMap(q=>q.t.filter(t=>t[0]==='수집'&&T.bn.has(t[1])).map(t=>t[1]))).size+'부위'+(all.size?' · '+esc([...all].map(([n,k])=>n+' '+k+'개').join(' · ')):'')+(gs?' · '+gs+'골드':''))}
   {let b5='';const done=new Set();
     T.TQ.forEach(q=>{const nd=(q.t||[]).filter(t=>t[0]==='수집'&&T.bn.has(t[1])).map(t=>t[1]);const M=mats(q).map(([n,k])=>n+(k?' '+k+'개':''));const g=gold(q);const gets=ups.filter(it=>(byNm[it.nm]||[]).some(x=>(UQ.get(x.id)||{}).q===q.id));gets.forEach(it=>done.add(it.id));
       b5+='<div class="grmsc"><div class="grmsh"><b><button class="lnk" data-a="qopen" data-k="'+q.id+'">「'+esc(q.n)+'」</button></b><em>'+(mqDone(c,q)?'✓':esc(mTxt(q)))+'</em></div>'
@@ -7740,7 +7744,7 @@ function gmQuests(c,z){if(!QDB)return [];const L=c.lv;return [...QDB.values()].f
 /* 작은 동선 지도는 기본 「게임 지도」(우리 지도는 바다 쪽이 검은 네모로 보여서) · 큰 지도는 따로 */
 const miniStyle=c=>c.miniStyle||'game';
 /* 퀘스트 「지도」 모양: 고른 게 없으면 우리 지도, 다만 지금 구간 지역이 우리 지도에 없으면(스카이본 시작 지역 제프라스 섬) 게임 지도 — 예전엔 던 모로가 설명 없이 나왔음 */
-const mapSt=c=>c.mapStyle||(amHome(c).z>.3?'atlas':'game');
+const mapSt=c=>ui.amForce&&ui.tab==='quest'&&ui.qmode==='atlas'?'atlas':c.mapStyle||(amHome(c).z>.3?'atlas':'game');
 function gmStyleSeg(c,mini){const st=mini?miniStyle(c):mapSt(c);return '<span class="gmseg">'+[['game','게임 지도'],['atlas','우리 지도']].map(x=>'<button class="'+(st===x[0]?'on':'')+'" data-a="mapst" data-k="'+x[0]+'"'+(mini?' data-f="mini"':'')+'>'+x[1]+'</button>').join('')+'</span>'}
 function gameView(c){if(!QDB){qdbLoad();return ldNote('qdb','퀘스트 자료를 불러오는 중…')}
   const L=c.lv;const fq=ui.amq&&QDB.get(ui.amq);
@@ -7966,8 +7970,8 @@ function trvPt(z,xy){if(!z)return null;const p=Array.isArray(xy)?xy.join(','):xy
 const trvSpd=c=>c.lv>=60?14:c.lv>=40?11.2:7;
 const trvWalk=(a,b,spd)=>Math.hypot(a.x-b.x,a.y-b.y)*2.08*(a.z===b.z?1.35:1.7)/spd/60;
 let _TRVN=null;
-function trvNet(c){const spd=trvSpd(c);const kn=f=>!c.taxi||!!fpKnown(c,f);
-  const key=spd+'|'+(c.taxi?c.taxi.join('^'):'all')+'|'+Object.keys(c.fpk||{}).join('^')+'|'+(WLD?WLD.fp.length:0);if(_TRVN&&_TRVN.key===key)return _TRVN;
+function trvNet(c){const spd=trvSpd(c);/* 애드온 기록이 없어도 레벨업 도우미 「열었어요」(c.fpk)를 한 번이라도 쓴 캐릭터는 표시한 비행 경로만 앎 — 예전엔 다 안다고 봐서 「안 연 비행 경로」와 어긋났음 */const all=!c.taxi&&!c.fpk;const kn=f=>all||!!fpKnown(c,f);
+  const key=spd+'|'+(c.taxi?c.taxi.join('^'):all?'all':'fpk')+'|'+Object.keys(c.fpk||{}).join('^')+'|'+(WLD?WLD.fp.length:0);if(_TRVN&&_TRVN.key===key)return _TRVN;
   const N=[];(WLD&&WLD.fp||[]).forEach(f=>{if(f[1]==='달의 숲')return;const p=trvPt(f[1],f[2]);if(p)N.push(Object.assign(p,{nm:f[0],fp:1,kn:kn(f),zxy:String(f[2]||'')}))});
   const PI={};Object.entries(TRV_PT).forEach(([k,v])=>{const p=trvPt(v[1],v[2]);if(p){PI[k]=N.length;N.push(Object.assign(p,{nm:v[0],zxy:String(v[2]||'')}))}});
   const n=N.length,D=new Float64Array(n*n).fill(Infinity),E=new Float64Array(n*n).fill(Infinity),K=new Array(n*n).fill(''),NX=new Int16Array(n*n).fill(-1);
@@ -7978,7 +7982,7 @@ function trvNet(c){const spd=trvSpd(c);const kn=f=>!c.taxi||!!fpKnown(c,f);
   TRV_LK.forEach(([a,b,k,t,both])=>{const i=PI[a],j=PI[b];if(i==null||j==null)return;set(i,j,t,k);if(both)set(j,i,t,k)});
   for(let i=0;i<n*n;i++){D[i]=E[i];if(E[i]<Infinity)NX[i]=i%n}for(let i=0;i<n;i++){D[i*n+i]=0;NX[i*n+i]=i}
   for(let m=0;m<n;m++)for(let i=0;i<n;i++){const im=D[i*n+m];if(im===Infinity)continue;for(let j=0;j<n;j++){const v=im+D[m*n+j];if(v<D[i*n+j]){D[i*n+j]=v;NX[i*n+j]=NX[i*n+m]}}}
-  _TRVN={key,N,n,D,E,K,NX,spd,all:!c.taxi};return _TRVN}
+  _TRVN={key,N,n,D,E,K,NX,spd,all};return _TRVN}
 /* A → B 가장 빠른 길: {t:분, segs:[{k,a,b,t}]} — 걷기만이면 segs는 걷기 하나 */
 function trvGo(net,A,B){if(!A||!B)return null;const {N,n,D,spd}=net;let best=A.r===B.r?trvWalk(A,B,spd):Infinity,bi=-1,bj=-1;const wb=new Float64Array(n);
   for(let j=0;j<n;j++)wb[j]=N[j].r===B.r?trvWalk(N[j],B,spd):Infinity;
@@ -8664,7 +8668,7 @@ function qwin(c,A,B){const [a0,tools]=qcut(A,'tools'),[a1,chain]=qcut(a0,'chain'
     return '<div class="qwin">'+a3+(T2.length?'<div class="qwt t3" role="tablist">'+T2.map(t=>'<button role="tab" aria-selected="'+(t[0]===k2)+'" class="'+(t[0]===k2?'on':'')+'" data-a="qtab" data-k="'+t[0]+'"><b>'+t[1]+'</b><small>'+esc(t[2]||' ')+'</small></button>').join('')+'</div><div class="qwp qwp-'+k2+'" role="tabpanel">'+(T2.find(t=>t[0]===k2)||[])[3]+'</div>':'')+'</div>'+b3}
   const k=T.some(t=>t[0]===ui.qtab)?ui.qtab:(T[0]||[])[0];
   return '<div class="qwin">'+a2+(T.length?'<div class="qwt" role="tablist">'+T.map(t=>'<button role="tab" aria-selected="'+(t[0]===k)+'" class="'+(t[0]===k?'on':'')+'" data-a="qtab" data-k="'+t[0]+'"><b>'+t[1]+'</b><small>'+esc(t[2]||' ')+'</small></button>').join('')+'</div><div class="qwp qwp-'+k+'" role="tabpanel">'+(T.find(t=>t[0]===k)||[])[3]+'</div>':'')+'</div>'+b3}
-function quest(c){const L=c.lv;if(ui.qmode==='route')ui.qmode='rec';const qm=ui.qmode||'rec';const q0=(ui.qsrch||'').trim();
+function quest(c){const L=c.lv;if(ui.qmode==='route')ui.qmode='rec';const qm=ui.qmode||'rec';if(qm!=='atlas')ui.amForce=0;const q0=(ui.qsrch||'').trim();
   let h='<div class="wrap"><div class="qsearch"><span>'+qico('quest')+'</span><input class="inp" placeholder="퀘스트·장비·던전·NPC·지역 이름으로 찾기" value="'+esc(ui.qsrch||'')+'" data-c="qsrch">'+(q0?'<button class="x2" data-a="qsclr">✕</button>':'')+'</div>';
   h+='<div id="qsres">'+(q0?qSearchHtml(c,q0):'')+'</div><div id="qbody"'+(q0?' hidden':'')+'>';
   h+='<div class="chips seg">'+[['rec','레벨업','img/qget.png'],['log','퀘스트창'+(c.ql&&Object.keys(c.ql).length?' '+Object.keys(c.ql).length:''),'img/qturn.png'],['atlas','지도','inv_misc_map_01'],['map','지역 목록','inv_misc_map02']].map(m=>'<button class="chip'+(qm===m[0]?' on':'')+'" data-a="qmode" data-k="'+m[0]+'">'+gic(m[2])+m[1]+'</button>').join('')+'</div>';
@@ -9062,13 +9066,13 @@ function dgPlan(c,slug,fl){const sig=dgSig(fl);const P0=c&&c.dgp&&c.dgp[slug];co
   if(P.x){Q.x=P.x.filter(ok);if(!Q.x.length)delete Q.x}if(P.mk){const M={};for(const k in P.mk){const q=k.split(':');if(ok(q[0]==='b'&&q.length===4?q.slice(0,3).join(':'):k))M[k]=P.mk[k]}Q.mk=M}return Q}
   /* 저장된 계획이 없으면 빈 계획 — 예전엔 자동 추천 번호(1, 2, 3…)가 먼저 붙어 있어 탱이 직접 묶을 수 없었음(용현 「올가미로 자유롭게」). 자동 묶기는 버튼으로만 */
   return {s:sig,p:[],k:0,lv:2,empty:1}}
-function dgPlanEdit(fn){if(!DGX||!DGX.pl)return;const c=DGX.c;dpUndoPush();const P=JSON.parse(JSON.stringify(dgPlan(c,DGX.slug,DGX.fl)));delete P.auto;/* 빈 계획 표시는 고치는 순간 없앰(남으면 「모두 지우기」가 안 보였음) */delete P.empty;delete P.stale;delete P.rest;P.k=Math.max(0,Math.min(ui.dpkI||0,P.p.length-1));fn(P);
+function dgPlanEdit(fn){if(!DGX||!DGX.pl)return;const c=DGX.c;dpUndoPush();const P=JSON.parse(JSON.stringify(dgPlan(c,DGX.slug,DGX.fl)));delete P.auto;/* 빈 계획 표시는 고치는 순간 없앰(남으면 「모두 지우기」가 안 보였음) */delete P.empty;delete P.stale;delete P.rest;P.k=Math.max(0,Math.min(ui.dpkI||0,P.p.length-1));/* 풀에 들어 있던 표식 몹(고치기 전) — 풀에서 빠지면 그 표식도 지움(사용자 2026-12-03). 풀 밖 몹에 새로 단 표식은 그대로 */const mkIn=Q=>{const I=planIdx(Q),X=new Set(Q.x||[]);return x=>!X.has(x)&&(I[x]!=null||I[mkPk(x)]!=null)};const mk0=P.mk?(()=>{const f=mkIn(P);return new Set(Object.keys(P.mk).filter(f))})():null;fn(P);
   /* 빈 풀은 지금 풀만 남김 · 지금 풀 번호 맞춤 */
   /* 몹이 다 빠진 무리 키(몹마다 다른 풀로 옮기거나 다 뺀 무리)는 지움 — 남으면 몹 없는 풀이 목록엔 안 보이면서 번호만 차지했음(1풀 없이 2풀부터) */
   /* 없는 무리·몹·층을 가리키는 키(자료가 바뀐 뒤 남은 것)는 지움 — 남으면 몹 없는 「빈 풀」이 번호를 차지하고 저장에도 계속 남았음 */
   P.p.forEach(ks=>{for(let a=ks.length-1;a>=0;a--)if(!dpKeyOk(DGX.fl,ks[a]))ks.splice(a,1)});if(P.mk)Object.keys(P.mk).forEach(k=>{const q=k.split(':');if(!dpKeyOk(DGX.fl,q[0]==='b'&&q.length===4?q.slice(0,3).join(':'):k))delete P.mk[k]});
   {const I0=planIdx(P);const X0=new Set(P.x||[]);P.p.forEach(ks=>{for(let a=ks.length-1;a>=0;a--){const q=ks[a].split(':');if(q.length!==2||q[0]==='b')continue;const f=DGX.fl[+q[0]];const m=f&&f.mob&&f.mob.p[+q[1]];if(!m)continue;const n=(m[9]&&m[9].length)||1;let left=0;for(let j=0;j<n;j++){const mk=ks[a]+':'+j;if(I0[mk]==null&&!X0.has(mk))left++}if(!left)ks.splice(a,1)}})}
-  if(P.x){const I0=planIdx(P);P.x=P.x.filter(k=>I0[k]==null&&I0[mkPack(k)]!=null);if(!P.x.length)delete P.x}if(P.mk&&!Object.keys(P.mk).length)delete P.mk;
+  if(P.x){const I0=planIdx(P);P.x=P.x.filter(k=>I0[k]==null&&I0[mkPack(k)]!=null);if(!P.x.length)delete P.x}if(mk0&&mk0.size&&P.mk){const f=mkIn(P);mk0.forEach(x=>{if(P.mk[x]!=null&&!f(x))delete P.mk[x]})}if(P.mk&&!Object.keys(P.mk).length)delete P.mk;
   /* 한 풀 안 같은 표식은 하나만(앞 순서 몹) — 합치기·여러 풀 합치기·자동 묶기 뒤 한 풀에 해골이 둘 생겼음(애드온은 먼저 본 한 마리만 닮). 규칙은 mbmk와 같음 */
   if(P.mk){const I=planIdx(P);const X=new Set(P.x||[]);const at=x=>{if(X.has(x))return null;let k2=x,j=I[x];if(j==null){k2=mkPk(x);j=I[k2]}return j==null?null:[j,P.p[j].indexOf(k2)]};const seen={};
     Object.keys(P.mk).map(x=>[x,at(x)]).filter(r=>r[1]).sort((a,b)=>a[1][0]-b[1][0]||a[1][1]-b[1][1]||a[0].localeCompare(b[0],undefined,{numeric:true})).forEach(([x,[j]])=>{const g=j+':'+P.mk[x];if(seen[g])delete P.mk[x];else seen[g]=1})}
@@ -10303,12 +10307,15 @@ function impPreview(c){const P=ui.imp;if(!P)return ui.impraw?'<p class="note war
    +(()=>{/* 이중 특성: 게임 다른 특성(P.z)이 첫째 특성이면 지금 특성은 둘째 칸에 들어감(impApply pg2) — 「특성 맞추기」를 끄면 둘째 전문화는 그대로라 알림만(동작은 그대로). 두 체크(impSp 끔·impTl 켬)에 따라 impSpW가 보였다 숨김 */
      if(P.cut||!sp||sp===c.spec||sp===c.spec2||Math.max(c.lv||1,P.lv||1)<40||!P.z||impSpec(c,{tl:P.z.tl})!==c.spec)return '';const n2=c.spec2&&(D_CLS[c.cls].specs.find(x=>x.id===c.spec2)||{}).name;
      return '<p class="warn impspw"'+(ui.impSp===false&&ui.impTl!==false?'':' style="display:none"')+'>⚠ 특성 맞추기를 끄고 적용하면 게임 특성 점수('+esc(spN||sp)+' '+P.tl.join('/')+')가 둘째 특성'+(n2?'('+esc(n2)+')':'')+' 칸에 들어가요.</p>'})()
+   +(()=>{/* 한 특성: 「특성 맞추기」를 끄고 찍은 특성을 켜면 지금 전문화와 다른 트리 점수가 「내 특성」에 들어감(impApply else 갈래) — 알림만, 동작은 그대로. 위 이중 특성 경우와 겹치지 않게 */
+     if(P.cut||!sp||sp===c.spec||!same)return '';const L2=Math.max(c.lv||1,P.lv||1)>=40,oth=P.z?impSpec(c,{tl:P.z.tl}):null;if(L2&&((c.spec2&&sp===c.spec2)||(oth&&oth===c.spec)))return '';const T=impTal(c.cls,P.tu);if(!T||!T.n)return '';const cn=(D_CLS[c.cls].specs.find(x=>x.id===c.spec)||{}).name||c.spec;
+     return '<p class="warn impspw"'+(ui.impSp===false&&ui.impTl!==false?'':' style="display:none"')+'>⚠ 특성 맞추기를 끄고 적용하면 「내 특성」에 '+esc(spN||sp)+' 트리 점수가 들어가요. 지금 전문화('+esc(cn)+')는 그대로예요.</p>'})()
    +(P.cls&&P.cls!==c.cls?'<p class="warn">⚠ 지금 캐릭터('+CINFO[c.cls][0]+')와 직업이 달라요. 맞는 캐릭터를 골랐는지 확인해 주세요.</p>':'')
    +(()=>{/* 이름이 다른 캐릭터 코드: 흐름은 그대로(지금 캐릭터에 적용), 경고만 — PC 자동 맞춤(fsAuto)은 이름이 다르면 안 맞춤 */const pn=String(P.name||'').trim();const my=[c.name,c.fsName].map(x=>String(x||'').trim()).filter(Boolean);return pn&&my.length&&!my.includes(pn)?'<p class="warn">⚠ 코드 속 캐릭터 이름(<b>'+esc(pn)+'</b>)이 지금 캐릭터(<b>'+esc(my[0])+'</b>)와 달라요. 맞는 캐릭터를 골랐는지 확인해 주세요.</p>':''})()+(P.fac==='Horde'||HORDE_RC.test(P.race)?'<p class="warn">⚠ 호드 캐릭터 코드예요. 이 앱은 얼라이언스 퀘스트·지역 기준이라 끝낸 퀘스트·동선이 맞지 않을 수 있어요.</p>':'')
    +(P.cut?'<p class="warn">⚠ 코드 끝부분이 없어요 — 복사하다 잘린 것 같아요. 애드온 창(<code>/wfh</code>)에서 다시 끝까지 복사해 주세요. 이대로 적용하면 끝낸 퀘스트만 더하고 장비·퀘스트창은 지금 그대로 둬요.</p>':'')+(P.thin?'<p class="note warn">게임을 끝낼 때 저장된 코드라 장비·가방·돈·경험치가 비어 있어요. 그 칸은 지금 앱 기록을 그대로 둬요. 애드온을 새로 받으면(v3.8.1) 다 담겨요.</p>':'')
    +(P.ver===1?'<p class="note">새 애드온(v2)을 쓰면 퀘스트 진행도·장비·전문기술·특성·경험치도 같이 옮겨져요.</p>':'')
    +'<button class="btn full" data-a="impgo">이 캐릭터에 적용하기</button><p class="note">이미 체크한 건 그대로 두고, 끝낸 것만 더해요.</p></div>'}
-function impSpW(){const w=document.querySelector('.impspw');if(w)w.style.display=ui.impSp===false&&ui.impTl!==false?'':'none'}
+function impSpW(){document.querySelectorAll('.impspw').forEach(w=>{w.style.display=ui.impSp===false&&ui.impTl!==false?'':'none'})}
 /* 애드온 코드 적용 (붙여 넣기·PC 파일·자동 맞춤이 같이 씀) */
 function impApply(c,P,o){o=o||{};const U={eq:o.eq!=null?o.eq:ui.impEq,sp:o.sp!=null?o.sp:ui.impSp,tl:o.tl!=null?o.tl:ui.impTl,alt:o.alt!=null?o.alt:ui.impAlt};
     if(P.realm)c.realm=P.realm;/* 경매장 시세를 서버에 맞춰 고름(ahPick) */
@@ -10454,7 +10461,7 @@ function navLog(){const k=ui.tab+(ui.tab==='quest'?'/'+(ui.qmode||''):ui.tab==='
   if(k===NAVP)return;
   try{const L=JSON.parse(sessionStorage.getItem(LSK('wfh_nav'))||'[]');L.push([new Date().toTimeString().slice(0,8),NAVP||'-',k,NAVW]);sessionStorage.setItem(LSK('wfh_nav'),JSON.stringify(L.slice(-30)))}catch(e){}
   NAVP=k;NAVW='?'}
-function render(){if(ui.sheet!=='chars')ui.delAsk=0;/* 지우기 「한 번 더」는 캐릭터 창이 열려 있는 동안만 */{const c0=me();if(c0&&ui._ifc!==c0.id){/* 다른 캐릭터로 바뀌면(첫 그리기는 빼고) 앞 캐릭터가 보던 화면 상태를 비움 — 예전엔 둘째 특성 보기·특성 보기 칩·고른 특성 칸·비교 점수 기준·열린 장비 칸·얻는 곳 칩·여정에서 고른 지역·퀘스트 지도 위치/고른 퀘스트가 다른 캐릭터로 넘어갔음 */if(ui._ifc!=null){ui.dsp=null;ui.tlv=null;ui.tsel=null;ui.cmpsp=null;ui.gslot=null;ui.upf=null;ui.pz=null;ui.am=null;ui.amq=null;ui.amstep=0;ui.amseq=null;ui.amsel=null;ui.amzone=null;ui.amhub=null;/* 마을별 지역 칩·펼침, 던전 풀 짜기(지금 풀·여러 풀 고르기·풀 메뉴 — dmD를 비워 던전 초기화를 다시 돌림), 앞 캐릭터에 묶인 되돌리기 알림도 */ui.rz=null;ui.hall=false;ui.hopen={};ui.hfocus=null;ui.dmD=null;ui.mdSel=null;ui.dpMenu=null;{let n=0;document.querySelectorAll('.toast.undo[data-cid]').forEach(e=>{e.remove();n=1});if(n)syHold=0}}ui._ifc=c0.id;ui.ifil=c0.ifil||'ok'}/* 캐릭터나 레벨이 바뀌면 지도·옆 화면이 쓰는 동선(ui._st)도 새로 — 예전엔 다른 캐릭터로 바꿔도 지도에 예전 캐릭터 동선이 남았음 */if(c0){const k=c0.id+':'+c0.lv+':'+c0.race+':'+c0.cls;if(ui._stk!==k){ui._stk=k;ui._st=null}}}const app=$('#app');{const t=document.querySelector('.ttip');if(t)t.style.display='none'}const c=me();app.className='t-'+(c&&!ui.onb?ui.tab:'onb')+(ui.tab==='quest'?' q-'+(ui.qmode||'route'):'');if(ui._tin){app.className+=' tin-'+ui._tin;ui._tin=null}
+function render(){if(ui.sheet!=='chars')ui.delAsk=0;if(ui.tab!=='quest')ui.amForce=0;/* 지우기 「한 번 더」는 캐릭터 창이 열려 있는 동안만 */{const c0=me();if(c0&&ui._ifc!==c0.id){/* 다른 캐릭터로 바뀌면(첫 그리기는 빼고) 앞 캐릭터가 보던 화면 상태를 비움 — 예전엔 둘째 특성 보기·특성 보기 칩·고른 특성 칸·비교 점수 기준·열린 장비 칸·얻는 곳 칩·여정에서 고른 지역·퀘스트 지도 위치/고른 퀘스트가 다른 캐릭터로 넘어갔음 */if(ui._ifc!=null){ui.dsp=null;ui.tlv=null;ui.tsel=null;ui.cmpsp=null;ui.gslot=null;ui.upf=null;ui.pz=null;ui.am=null;ui.amq=null;ui.amstep=0;ui.amseq=null;ui.amsel=null;ui.amzone=null;ui.amhub=null;/* 마을별 지역 칩·펼침, 던전 풀 짜기(지금 풀·여러 풀 고르기·풀 메뉴 — dmD를 비워 던전 초기화를 다시 돌림), 앞 캐릭터에 묶인 되돌리기 알림도 */ui.rz=null;ui.hall=false;ui.hopen={};ui.hfocus=null;ui.dmD=null;ui.mdSel=null;ui.dpMenu=null;{let n=0;document.querySelectorAll('.toast.undo[data-cid]').forEach(e=>{e.remove();n=1});if(n)syHold=0}}ui._ifc=c0.id;ui.ifil=c0.ifil||'ok'}/* 캐릭터나 레벨이 바뀌면 지도·옆 화면이 쓰는 동선(ui._st)도 새로 — 예전엔 다른 캐릭터로 바꿔도 지도에 예전 캐릭터 동선이 남았음 */if(c0){const k=c0.id+':'+c0.lv+':'+c0.race+':'+c0.cls;if(ui._stk!==k){ui._stk=k;ui._st=null}}}const app=$('#app');{const t=document.querySelector('.ttip');if(t)t.style.display='none'}const c=me();app.className='t-'+(c&&!ui.onb?ui.tab:'onb')+(ui.tab==='quest'?' q-'+(ui.qmode||'route'):'');if(ui._tin){app.className+=' tin-'+ui._tin;ui._tin=null}
   if(ui.onb||!c){if(!ui.onb)ui.onb={name:'',race:'',cls:'',spec:'',lv:1};setTabs(false);app.innerHTML=(QA?QABAR:'')+onboard()+(ui.sheet==='bkask'?'<div class="sheet-bg" data-a="bg"><div class="sheet"><div class="grab"></div>'+bkAskSheet()+'</div></div>':'');return}
   dRetry();let v='';if(ui.tab==='home')v=home(c);else if(ui.tab==='gear')v=gear(dspView(c));else if(ui.tab==='quest')v=quest(c);else if(ui.tab==='dungeon')v=dungeon(c);else v=klass(c);
   app.innerHTML=hIco(topBar(c)+(PVP&&!QA?'<div class="pvbar"><b>🧪 새 화면 미리보기</b><span>여기서 바꾼 건 실제 앱에 안 들어가요</span><button class="lnk" data-a="pvreset">실제 기록 다시 가져오기</button><a href="./">실제 앱 ›</a></div>':QA?QABAR:'')+fsNeedBar()+v+'<p class="foot">자료: <a href="https://forg.gg/forever" target="_blank" rel="noopener">forg.gg</a> (와우헤드 포에버·Questie 정리) · 입력한 내용은 이 기기에만 저장돼요<br><span class="bld">사이트 업데이트 '+BUILD+'</span></p>'
@@ -10562,7 +10569,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='dgrmap'){/* 던전 동선을 큰 지도에서 한 곳씩 */const [sl,i]=String(k).split(':');if(!DG[sl])return;ui.amback={tab:ui.tab,qmode:ui.qmode,dg:ui.dg,dtab:ui.dtab,y:window.scrollY,dgr:1};try{history.pushState({amback:1},'')}catch(e){}
     ui.amdgr=sl;ui.sheet=null;ui.tab='quest';ui.qmode='atlas';ui.amq=null;ui.amall=0;ui.am=null;const R=amRoute(c);ui.amstep=Math.max(0,R.findIndex(r=>r.ks.includes(+i+1)));if(window.innerWidth<1000){ui.amfull=true;document.body.classList.add('amfull')}render();window.scrollTo(0,0);return}
   if(a==='mapst'&&b.dataset.f==='mini'){c.miniStyle=k;save();rerender(true);return}
-  if(a==='mapst'){c.mapStyle=k;save();rerender(true);if(ui.qmode==='atlas'&&k==='atlas')setTimeout(()=>{try{amInit()}catch(e){}},30);return}
+  if(a==='mapst'){c.mapStyle=k;ui.amForce=0;save();rerender(true);if(ui.qmode==='atlas'&&k==='atlas')setTimeout(()=>{try{amInit()}catch(e){}},30);return}
   if(a==='gz'){ui.gz=k;ui.amq=null;rerender(true);return}
   if(a==='rmap'){c.recMap=!recMapOn(c);save();rerender(true);return}
   if(a==='lhsel'){ui.lhsel=ui.lhsel===k?null:k;rerender(true);return}
@@ -10570,7 +10577,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='side'){if(k==='0'&&history.state&&history.state.side){try{history.back();return}catch(e){}}sideOn(k!=='0');return}
   if(a==='pindel'){const L=(c.notes&&c.notes.p)||[];const i=+k;const n=L[i];if(!n)return;L.splice(i,1);pinGone(c,n,true);save();ui.sheet=null;ui.noteNew=0;rerender(true);toastUndo('지도 메모를 지웠어요',()=>{const M=c.notes.p=c.notes.p||[];M.splice(Math.min(i,M.length),0,n);pinGone(c,n,false);save();rerender(true)});return}
   if(a==='nall'){ui.nAll=!ui.nAll;rerender(true);return}
-  if(a==='notego'){const n=((c.notes&&c.notes.p)||[])[+k];if(!n)return;ui.sheet=null;ui.tab='quest';ui.qmode='atlas';ui.amq=null;ui.am={c:n.c,z:2.6,cx:n.x,cy:n.y};render();return}
+  if(a==='notego'){const n=((c.notes&&c.notes.p)||[])[+k];if(!n)return;ui.sheet=null;ui.tab='quest';ui.qmode='atlas';ui.amq=null;ui.am={c:n.c,z:2.6,cx:n.x,cy:n.y};/* 게임 지도 모양 캐릭터도 이번만 우리 지도로(메모 핀은 우리 지도에만 있음) — 저장된 지도 모양은 그대로, 지도 화면을 떠나면 풂 */ui.amForce=1;render();return}
   if(a==='townall'){ui.townAll=!ui.townAll;rerender(true);return}
   if(a==='chgall'){ui.chgAll=!ui.chgAll;rerender(true);return}
   if(a==='htab'){ui.htab=k;rerender(true);return}
@@ -10791,7 +10798,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='dpsmg'||a==='dpscl'||a==='dpsdl'){const P0=DGX&&DGX.P;const S=P0&&mdSelOf(P0);if(!S)return;const J=S.j.slice();ui.mdSel=null;
     dgPlanEdit(P=>{if(a==='dpsmg'){const t=J[0];J.slice(1).forEach(j=>{P.p[t]=P.p[t].concat(P.p[j])});J.slice(1).reverse().forEach(j=>P.p.splice(j,1));P.k=t}
       else if(a==='dpscl'){J.forEach(j=>{P.p[j]=[]});P.k=J[0]}else{J.slice().reverse().forEach(j=>P.p.splice(j,1));P.k=Math.max(0,Math.min(J[0],P.p.length-1))}delete P.auto2;delete P.rp});
-    toast(a==='dpsmg'?'풀 '+J.map(j=>j+1).join('·')+'을 '+(J[0]+1)+'번 풀 하나로 합쳤어요':a==='dpscl'?'풀 '+J.length+'개를 비웠어요':'풀 '+J.length+'개를 지웠어요');dpFloor();rrMap(true);return}
+    toast(a==='dpsmg'?'풀 '+J.map(j=>j+1).join('·')+'을 '+(J[0]+1)+'번 풀 하나로 합쳤어요':a==='dpscl'?'풀 '+J.length+'개의 몹을 뺐어요 · 빈 풀은 하나만 남아요':'풀 '+J.length+'개를 지웠어요');dpFloor();rrMap(true);return}
   if(a==='dpn'||a==='dpsel'){const P=DGX&&DGX.P;if(!P)return;const cur=ui.dpkI||0;let j=a==='dpn'?cur+(+k):+k;
     /* 비워 둔 지금 풀(＋ 새 풀)을 떠나면 저장에서도 빼고 뒤 번호를 하나 당김 */if(j!==cur&&DGX.pl&&P.p.length>1&&P.p[cur]&&!P.p[cur].length){if(j>cur)j--;j=Math.max(0,Math.min(j,P.p.length-2));dgPlanEdit(Q=>{Q.p.splice(Q.k,1);Q.k=j})}
     else ui.dpkI=Math.max(0,Math.min(j,P.p.length-1));dpFloor();rrMap(true);return}
@@ -10901,8 +10908,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='autofill'){let n=0;/* 「바꿀 것」 목록의 빈 칸 추천을 그대로 끼움(fillPlan) — 예전엔 칸마다 따로 골라 같은 무기를 두 손에, 「하나 고르기」 보상을 두 칸에 끼웠음 */
     c.eq=c.eq||{};const FP=fillPlan(c);n=fillN(c,FP);for(const [s,id] of FP){if(id==null)delete c.eq[s];else c.eq[s]=id}if(FP.length)save();/* 채운 게 없으면 저장값(_t)도 그대로 */rerender(true);toast(n?n+'칸을 추천 장비로 채웠어요':'채울 빈 칸이 없어요');return}
   /* 🧩 티어 세트: 칸마다 세트 / 다른 템 (c.setPick[세트 이름] = 세트로 낄 칸들) */
-  if(a==='setpk'){const i=k.lastIndexOf('|');const nm=k.slice(0,i),sl=k.slice(i+1);/* 화면 로드맵(rmView)과 같은 특성 계획으로 기본 칸을 잡음 — 둘째 특성 보기에서 첫째 특성 자동 칸으로 뒤집혔음 */const R=rmPlan(ui.tab==='gear'?dspView(c):c,ui.ifil||'ok');const so=R.SO.get(nm);if(!so)return;c.setPick=c.setPick||{};const cur=new Set(Array.isArray(c.setPick[nm])?c.setPick[nm]:so.use.map(p=>p.sl));if(cur.has(sl))cur.delete(sl);else cur.add(sl);c.setPick[nm]=[...cur];save();rerender(true);return}
-  if(a==='setpk0'){if(c.setPick){delete c.setPick[k];if(!Object.keys(c.setPick).length)delete c.setPick}save();rerender(true);toast('자동 추천으로 돌렸어요');return}
+  if(a==='setpk'){const i=k.lastIndexOf('|');const nm=k.slice(0,i),sl=k.slice(i+1);/* 화면 로드맵(rmView)과 같은 특성 계획으로 기본 칸을 잡음 — 둘째 특성 보기에서 첫째 특성 자동 칸으로 뒤집혔음 */const V=ui.tab==='gear'?dspView(c):c;const R=rmPlan(V,ui.ifil||'ok');const so=R.SO.get(nm);if(!so)return;/* 둘째 특성 보기면 둘째 특성 칸(c.setPick2)에 — 예전엔 두 특성이 하나를 같이 써서 특성 2에서 고르면 특성 1 로드맵도 바뀌었음 */const F=V._dsp===2?'setPick2':'setPick';c[F]=c[F]||{};const cur=new Set(Array.isArray(c[F][nm])?c[F][nm]:so.use.map(p=>p.sl));if(cur.has(sl))cur.delete(sl);else cur.add(sl);c[F][nm]=[...cur];save();rerender(true);return}
+  if(a==='setpk0'){const F=ui.tab==='gear'&&dspView(c)._dsp===2?'setPick2':'setPick';if(c[F]){delete c[F][k];if(!Object.keys(c[F]).length)delete c[F]}save();rerender(true);toast('자동 추천으로 돌렸어요');return}
   if(a==='equip'){const id=+b.dataset.id;const it=IT.get(id);c.eq=c.eq||{};/* 고유 장착 묶음이 다른 칸 템과 같으면 게임처럼 못 낌 */if(uqClash(c,id,k)){toast('다른 칸에 같은 고유 장착 템을 끼고 있어서 같이 못 껴요');return}const was={main:c.eq.main,off:c.eq.off,[k]:c.eq[k]};c.eq[k]=id;if(k==='main'&&it&&it.sl==='2h')delete c.eq.off;
     /* 양손 무기 위에 보조를 끼면 게임처럼 양손 무기가 빠짐 (예전엔 둘 다 남아 보조 능력치가 같이 셈) */if(k==='off'&&c.eq.main&&IT.get(c.eq.main)&&IT.get(c.eq.main).sl==='2h')delete c.eq.main;
     save();ui.sheet=null;rerender(true);toastUndo((it?it.nm:'장비')+' 착용',()=>{const cc=me();cc.eq=cc.eq||{};for(const s in was){if(was[s])cc.eq[s]=was[s];else delete cc.eq[s]}save();rerender(true);toast('되돌렸어요')});return}
