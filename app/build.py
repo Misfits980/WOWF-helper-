@@ -945,6 +945,10 @@ if (Q / 'items-cache.txt').exists():
         if not _L:
             if _id < 200000 or _f[10] != 'h':
                 continue
+            # wowf.io 출처가 모두 호드(호드 평판 상인·호드 퀘스트)인 템은 앞 단계(convert)처럼 뺌 — 예전엔 「얻는 곳 미공개」로 다시 들어와 「전체」에 검은창 공격대 평판 템이 나왔음
+            _wr = (globals().get('WREC') or {}).get(_id)
+            if _wr and _wr.get('src') and all('(호드)' in _s[0] for _s in _wr['src']):
+                continue
             _L = ['3~드랍 · 얻는 곳 미공개~']
         else:
             _nsrc += 1

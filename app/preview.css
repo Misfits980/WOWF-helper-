@@ -296,6 +296,8 @@
 .mapw .mob.rr{background:#c58cff}
 .mapw .mob.pt{border-color:#8fd3ff;border-width:2px}
 .mapw .pin{z-index:2}
+/* 보스 번호 핀은 몹 무리 표(.mgp z3·눌리는 범위 -8px) 위로 — 예전엔 무리 표가 핀을 덮어 핀을 눌러도 무리 카드가 열렸음 */
+.mapw .pin.n{z-index:4}
 
 /* 홈 「포에버 콘텐츠」 묶음 · 일정 · 새 지역 */
 .fvs{flex-wrap:wrap;margin:0 0 8px}.fvs small{font-size:11px;color:#f2c96b;margin-left:2px}
@@ -838,8 +840,8 @@ html:has(.pmw),html:has(.pmw) body{overflow-anchor:none}
 .mdt .mdsb p b{font-size:12px;color:#f0c25a;margin-right:4px}
 .mdt .mdsb .btn{padding:0 4px;min-width:0}
 .mdt .mdl li.pdt,.mdt .mdadd.pdt{box-shadow:0 0 0 2px #f0c25a,0 0 12px #f0c25a88}
-.pdg{position:fixed;z-index:999;pointer-events:none;transform:translate(10px,10px);background:#1c1710;border:1px solid #f0c25a;color:#f5ecd8;border-radius:6px;padding:2px 7px;font-size:12px;white-space:nowrap}
-.pdg[data-t]:not([data-t=""])::after{content:' → ' attr(data-t);color:#f0c25a}
+.pdgh{position:fixed;z-index:999;pointer-events:none;transform:translate(10px,10px);background:#1c1710;border:1px solid #f0c25a;color:#f5ecd8;border-radius:6px;padding:2px 7px;font-size:12px;white-space:nowrap}
+.pdgh[data-t]:not([data-t=""])::after{content:' → ' attr(data-t);color:#f0c25a}
 html.pdgo,html.pdgo *{cursor:grabbing!important}
 .mapw .mbm{overflow:auto;overscroll-behavior:contain}
 .mapw .mbm.sheet{position:fixed;left:8px!important;right:8px;width:auto;box-sizing:border-box;background:#15110c;top:auto!important;transform:none!important;min-width:0;max-width:none;z-index:40;box-shadow:0 -6px 24px rgba(0,0,0,.7)}
