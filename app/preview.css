@@ -919,6 +919,8 @@ details.grmb[open]>summary.grmbh{border-bottom:1px solid var(--line);margin-bott
 .grmq .grmsh{align-items:center;gap:8px}.grmq .grmsh .btn{flex:none}
 .grmq>.note{margin:2px 0 4px}
 .grmon{margin-top:6px}
+/* 🎯 부위별 목표 템 카드 머리(제목 + 동선 단추) — 로드맵 템 퀘스트 카드(.grmq)와 같은 모양 */
+.grmgo .grmsh{align-items:center;gap:8px}.grmgo .grmsh .btn{flex:none}.grmgo>.note{margin:2px 0 4px}
 /* 루트 종류 · 왜? · 연계 다음 단계 (미리보기) */
 .plsc.rty button{height:34px;padding:0 13px;font-size:13px}
 .rtyw{margin:4px 2px 2px;font-size:12px;color:var(--mute)}
