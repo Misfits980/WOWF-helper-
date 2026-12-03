@@ -2585,7 +2585,9 @@ function rmView(c){if(!QDB){qdbLoad();return '<div class="card"><p class="note">
     /* 보여 줄 세트: 바꾸는 세트(0.5티어, 내 직업) · 효과가 켜지는 세트 · 이미 모으는 세트 — 부위 하나만 좋은 세트는 그냥 템으로(위 단계에 있음) */
     const mine=o=>!o.ps.some(it=>it&&UQ.has(it.id)&&!rmCls(UQ.get(it.id),c));let sets=S.filter(o=>mine(o)&&(o.ps.some(it=>it&&UQ.has(it.id)&&usable(it,c60,60))||o.parts.some(pn=>inNm.has(pn))&&bonOn(R.SO.get(o.n))||o.ps.some(it=>it&&have(it.id))||(R.SO.get(o.n)||{}).user/* 내가 부위를 고른 세트는 늘 보임(↺로 되돌리게) — 예전엔 다른 세트와 칸이 겹치면 카드째 사라졌음 */));
     const base=new Set();const needNm=new Set();sets.forEach(o=>{if(!mine(o))return;const so=R.SO.get(o.n);/* 재료는 추천 부위를 바꾸는 데 드는 것만 — 이 세트를 안 맞추면(0부위) 재료도 없음 */if(!so||!so.k)return;const useNm=new Set(so.use.map(p=>p.it.nm));o.ps.forEach(it=>{const u=it&&UQ.get(it.id);if(u&&useNm.has(it.nm))u.need.forEach(n=>{const b=setsIdx().ofn[n];if(b){base.add(b);needNm.add(n)}})})});base.forEach(b=>{if(!sets.includes(b)&&b.parts.some(pn=>needNm.has(pn)))sets.push(b)});
-    const sLv=o=>Math.min(...o.ps.filter(Boolean).map(x=>R.eff.get(x.id)||obOf(x,'all')||x.lv));sets=sets.filter(o=>o.ps.filter(Boolean).length>=3).sort((a,b)=>sLv(a)-sLv(b)).slice(0,3);
+    const sLv=o=>Math.min(...o.ps.filter(Boolean).map(x=>R.eff.get(x.id)||obOf(x,'all')||x.lv));sets=sets.filter(o=>o.ps.filter(Boolean).length>=3).sort((a,b)=>sLv(a)-sLv(b));
+    /* 카드는 3개까지 — 내가 부위를 고른 세트는 늘 남김(뒤 순서 자동 세트를 뺌). 예전엔 고른 세트가 넷째 이후로 밀리면 카드·↺째 사라졌음(성기사 징벌 40: 데피아즈단 → 성령의 갑옷 고르기) */
+    {const isU=o=>!!(R.SO.get(o.n)||{}).user;const nU=sets.filter(isU).length;let keep=Math.max(3,nU)-nU;sets=sets.filter(o=>isU(o)||keep-->0)}
     const slOf=it=>{const x=SLOTS.find(s=>s[2].includes(it.sl));return x?x[0]:''};const bonK=(o,k)=>o.bon.filter(([n])=>n<=k).map(([n])=>'('+n+')').join('');
     if(sets.length)h+='<div class="card grmset"><h3>🧩 티어 세트 맞추기</h3>'+sets.map(o=>{const n=o.ps.filter(it=>it&&have(it.id)).length;const up=o.ps.some(it=>it&&UQ.has(it.id));const isBase=base.has(o)&&!up;const so=R.SO.get(o.n);
       let body='',note='';
