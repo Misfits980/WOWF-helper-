@@ -415,6 +415,7 @@ details.qf summary::-webkit-details-marker{display:none}
 .srow .qlv{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:6px;min-width:30px;text-align:center;line-height:22px}
 .srow.done{opacity:.55}.srow .ok{color:#9fdcb0}
 .chips.seg{margin-bottom:10px}
+/* 좁은 폰(390·360): 퀘스트 탭 보기 칩(레벨업·퀘스트창·지도·지역 목록)이 줄보다 길어 「지역 목록」이 잘렸음 → 넘치면 줄바꿈 (넓은 화면은 그대로) */@media (max-width:420px){#app.t-quest .chips.seg{flex-wrap:wrap}}
 .nextln{display:flex;align-items:center;gap:10px;margin:10px 2px;font-size:13px;color:var(--mute)}
 .nextln b{color:var(--ink,#eee)}
 .rall{margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:10px}
@@ -822,7 +823,7 @@ button.pcs{cursor:pointer}
 .amseg button.on{background:#e0b85a;color:#1a1408;font-weight:700}
 .amfb{border:1px solid #8a6a2c;border-radius:10px;background:rgba(20,16,10,.88);color:#ffe08a;font-size:12.5px;padding:6px 10px;cursor:pointer}
 .amfb.on{background:#3a2d12}
-.ampop{position:absolute;left:8px;top:48px;right:56px;z-index:7;background:rgba(20,16,10,.95);border:1px solid #8a6a2c;border-radius:12px;padding:8px}
+.ampop{position:absolute;left:8px;top:48px;right:56px;z-index:9;background:rgba(20,16,10,.95);border:1px solid #8a6a2c;border-radius:12px;padding:8px}/* 단계 카드(#ampanel z 8) 위로 — 표시 칩이 카드에 가려 안 눌렸음 */
 .ampop .chips{flex-wrap:wrap;margin:2px 0}
 .amcur{top:auto;bottom:8px;left:8px}
 .amctl{z-index:6}
@@ -934,6 +935,7 @@ html,body{line-height:1.45}
 h2{font-size:18px;margin:14px 0 6px}
 h3{font-size:15px;margin:12px 0 6px}
 .card{padding:10px 12px;margin:8px 0;border-radius:var(--r)}
+/* 처음 화면 위 두 카드(.step.card): 위 .card margin이 .step 좌우 14px를 지워 390px에서 화면 끝에 붙었음 → 다른 칸과 같은 14px */.step.card{margin:10px 14px}
 .card h3{font-size:15px;margin:0 0 6px}
 .card .hd{margin-bottom:2px}
 .card .hd h3{margin:0}

@@ -1244,6 +1244,36 @@ try:
     print('착용 직업 다시 계산', _fix, '· 게임 툴팁 기준', _gfix)
 except ImportError as e:
     print('착용 직업 계산 건너뜀', e)
+# 세트 조각 착용 직업 맞추기: 같은 세트의 다른 조각이 모두 같은 직업 전용(allow)인데 직업 칸이 빈 조각은 그 직업을 물려받음
+#  (0.5티어 우레의 장화·코이프·조끼가 직업 칸이 비어 사냥꾼·성기사 로드맵에 「우레의 방어구」 세트 카드가 나왔음 — 다른 조각은 주술사 전용)
+#  조각마다 직업이 다르거나 직업 칸이 있는 조각이 없으면 그대로
+try:
+    from items_wowf import mask_of as _mask_of
+    _byNm = {}
+    for ix, line in enumerate(items):
+        f = line.split('|')
+        # 직업 전용 세트(티어·0.5티어·PvP)는 희귀 이상 — 같은 이름의 고급 템(마술사의 허리띠 4827 ↔ 16685)은 빼고
+        if len(f) > 12 and f[4] in ('r', 'e', 'l'):
+            _byNm.setdefault(f[12], []).append(ix)
+    _sfix = []
+    for _snm, _parts, _b, _n in _sets():
+        _ix = [i for p in _parts for i in _byNm.get(p, [])]
+        _al = set(items[i].split('|')[10] for i in _ix) - {''}
+        if len(_al) != 1:
+            continue
+        _a = _al.pop()
+        for i in _ix:
+            f = items[i].split('|')
+            if f[10]:
+                continue
+            m1 = _mask_of(f[3] or '', _a.split(','))
+            if m1:
+                f[8] = str(m1); f[10] = _a
+                items[i] = '|'.join(f)
+                _sfix.append(f[0])
+    print('세트 조각 착용 직업 물려받음', len(_sfix), ' '.join(_sfix[:30]))
+except ImportError as e:
+    print('세트 조각 착용 직업 건너뜀', e)
 # 퀘스트 보상 바로잡기: forever-tool(블리자드 자료) 퀘스트 보상 목록(data/forg/rewards.jsonl)과 템 출처를 맞춤
 #  1) 퀘스트 보상인데 템 출처에 그 퀘스트가 없음 → 퀘스트 출처를 넣고, 「월드 드랍」·「얻는 곳 미공개」 같은 자리표시 출처는 뺌
 #     (예: 하이잘 「임무 완수」 케타라스의 사슬매듭 허리띠가 월드 드랍으로만 나와 퀘스트 추천에서 빠지던 것)

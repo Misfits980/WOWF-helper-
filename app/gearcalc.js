@@ -140,7 +140,8 @@ function gcAPK(c){return GC_APK[c.cls+'/'+c.spec]||GC_APK[c.cls]||[1,0,0]}
 function gcTal(c,key,mx){const R=typeof talR==='function'?talR(c,c.lv||60):{};return Math.min(R[key]||0,mx)}
 function gcOffM(c){const d=GC_DWS[c.cls];if(!d)return {m:.5,t:'0.5'};const r=gcTal(c,d[0],d[1]);const m=.5*(1+d[2]*r/d[1]);return {m,t:'0.5'+(r?' × (1 + '+Math.round(d[2]*r/d[1]*100)+'% 쌍수 전문화 '+r+'/'+d[1]+')':'')}}
 function gcIn(c){return c.gcIn||{}}
-const gcNum=v=>v===''||v==null||!isFinite(+v)?null:+v;
+/* 천 단위 쉼표·띄어쓰기는 빼고 읽음(예전에 저장된 "1,500"도) — 예전엔 쉼표가 있으면 null(「장비 몫만」) */
+const gcNum=v=>{if(v==null)return null;const s=String(v).replace(/[,\s]/g,'');return s===''||!isFinite(+s)?null:+s};
 /* 역할: 힐 · 주문 딜 · 근접·원거리 · 탱커 */
 function gcRole(c){const r=ROLE[c.cls+'/'+c.spec]||'';const g=typeof gmEff==='function'?gmEff(c):'';if(r==='치유'&&g!=='solo')return 'heal';if(r==='원거리 딜'&&c.cls!=='hunter')return 'cast';if(r==='탱커')return 'tank';return 'phys'}
 /* 쓸 수 있는 주문 (내 레벨 최고 등급) */
