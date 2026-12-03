@@ -1616,6 +1616,9 @@ for _fn in ('item-en-ko.txt', 'item-en-ko2.txt'):
             if '|' in _l:
                 _en, _ko = _l.split('|', 1)
                 _IENKO.setdefault(_en.strip(), _ko.strip())
+_IENKOL = {}
+for _en, _ko in _IENKO.items():
+    _IENKOL.setdefault(_en.lower(), _ko)
 # 출처에 영어 이름만 있고 한글 퀘스트 자료로도 못 찾는 클래식 레이드 퀘스트(줄구룹 잔달라 · 안퀴라즈 폐허·사원)
 _RAIDQ_EN = {'Strength of Mount Mugamba', "The Heathen's Brand", 'The Pebble of Kajaro', "The Maelstrom's Tendril",
              'The Path of the Invoker', 'Signet of the Unseen Path', "Conqueror's Crown", 'The Savior of Kalimdor'}
@@ -1731,6 +1734,15 @@ def _qenko(l):
         ko_ = '다크문 축제 상품권 %s장 - %s' % (mt.group(1), _IENKO[mt.group(2)])
     if not ko_:
         ko_ = _IENKO.get(nm) or _IENKO.get(re.sub(r'^The ', '', nm))
+    if not ko_ and _QNR:
+        # 책으로 시작하는 퀘스트(혈투의 전장 직업 책 「The Emerald Dream...」·「The Light and How To Swing It」): 끝의 「...」를 떼고 대소문자 없이 책(아이템) 이름과 맞춤.
+        #  그 한글 이름(+ 떼어 낸 「...」)이 퀘스트 자료(quests.jsonl)에 있는 퀘스트 이름일 때만 씀 — 예전엔 영어 이름 그대로라 목표 템 줄에 「퀘스트 「The Emerald Dream...」」·퀘스트 › 없음
+        mb_ = re.match(r'^(.*?)\s*(\.\.\.)?$', nm)
+        k_ = _IENKOL.get(mb_.group(1).strip().lower())
+        for c_ in ((k_ + (mb_.group(2) or ''), k_) if k_ else ()):
+            if c_ in _QNR:
+                ko_ = c_
+                break
     if not ko_ or not re.search('[가-힣]', ko_):
         return l
     f[1] = '퀘스트 · ' + ko_
@@ -1798,6 +1810,44 @@ for _i, _l in enumerate(_SLr):
     _f = _l.split('~')
     if len(_f) >= 3 and _f[0] == '1' and not (len(_f) > 3 and _f[3]) and _qid(_f[2]) in _rq_ids:
         _SLr[_i] = '~'.join(_f[:3] + ['r']); _nrp += 1
+# 던전 보스 드랍인데 「몹 드랍」(3~드랍 · 보스 (던전))으로 들어온 출처 → 그 보스의 던전 출처 줄(0~던전 · 보스~dg:슬러그)로 (사용자 결정 2026-12-03 「이름 딱 맞는 것만 던전으로」)
+#  보스 이름이 앱 던전 보스 출처 하나(던전 한 곳)와 똑같고, 괄호 던전 이름도 그 던전 이름과 맞을 때만(띄어쓰기·「솔룸/솔름」만 무시, 「검은바위 첨탑」→ 상층·하층은 보스 이름으로 정함).
+#  예전엔 남작 리븐데어·사령관 드라키사스·암흑스승 간들링 조각이 「몹 드랍」으로 묶여 0티어 카드 던전별 묶음·「던전 ›」·동선 넣기에서 빠졌음. 아탈학카르 신전(앱 이름 가라앉은 사원)처럼 이름이 다르면 그대로
+_BK0 = {}
+for _i, _l in enumerate(_SLr):
+    _f = _l.split('~')
+    if len(_f) > 2 and _f[0] == '0' and _f[2].startswith('dg:') and ' · ' in _f[1]:
+        _d, _b = _f[1].split(' · ', 1)
+        _BK0.setdefault(_b, {}).setdefault(_f[2][3:].split('#')[0], (_i, _d))
+_nzd = lambda _x: re.sub(r'\s', '', _x).replace('솔룸', '솔름')
+_K3 = {}
+for _i, _l in enumerate(_SLr):
+    _f = _l.split('~')
+    if len(_f) < 2 or _f[0] != '3':
+        continue
+    _m = re.match(r'^드랍 · (.+?) \((.+)\)$', _f[1])
+    _c = (_BK0.get(_m.group(1)) or {}) if _m else {}
+    if len(_c) != 1:
+        continue
+    _j, _d = next(iter(_c.values()))
+    _a, _b = _nzd(_d), _nzd(_m.group(2))
+    if _a.startswith(_b) or _b.startswith(_a):
+        _K3[_i] = _j
+for _i, _j in _K3.items():
+    _SLr[_i] = _SLr[_j]
+_nk3 = 0
+for _n, _l in enumerate(items):
+    _f = _l.split('|')
+    if len(_f) > 7 and _f[7]:
+        _s = [x for x in _f[7].split(';') if x]
+        _t = []
+        for _x in _s:
+            _y = str(_K3.get(int(_x), int(_x))) if _x.isdigit() else _x
+            if _y not in _t:
+                _t.append(_y)
+        if _t != _s:
+            _f[7] = ';'.join(_t); items[_n] = '|'.join(_f); _nk3 += 1
+print('몹 드랍 → 던전 보스 출처', len(_K3), '줄 · 템', _nk3)
 srcs = '\n'.join(_SLr)
 print('레이드 단계 템 출처 → 레이드', _nrp)
 print('레이드 출처', sum(1 for l in srcs.split('\n') if l.endswith('~r')), '· PvP(명예·전장)', sum(1 for l in srcs.split('\n') if l.endswith('~p')), '· 레이드 퀘스트', len(_RQ))
@@ -2245,6 +2295,23 @@ def _wdmg():
     print('무기 공격력·속도', len(got), '/', len(wid))
     return ';'.join('%d,%d,%d,%g,%s' % ((k,) + got[k]) for k in sorted(got))
 WDMG_TXT = _wdmg()
+def _vnz():
+    """상인 출처(「상인 · 이름」 · 「상인 · 이름 · 평판」)의 상인 이름 → 지역: 도안 상인 자료(data/qdb/recipe-npcs.json)에 있는 상인만.
+    같은 이름인데 지역이 다른 상인은 뺌. 앱 🎯 부위별 목표 템 「상인 · 지역」 줄(rmHow) — 자료에 없으면 지역을 안 씀"""
+    rn = json.loads(rd(Q / 'recipe-npcs.json')) if (Q / 'recipe-npcs.json').exists() else {}
+    zs = {}
+    for v in rn.values():
+        if isinstance(v, list) and len(v) > 3 and v[0] and v[3]:
+            zs.setdefault(str(v[0]).strip(), set()).add(str(v[3]).strip())
+    out = {}
+    for l in SRC_TXT.split('\n'):
+        f = l.split('~')
+        if len(f) > 1 and f[0] in ('5', '6', '7', '8', '9') and f[1].startswith('상인 · '):
+            nm = f[1].split(' · ')[1].strip()
+            if len(zs.get(nm) or ()) == 1:
+                out[nm] = next(iter(zs[nm]))
+    print('상인 지역', len(out))
+    return out
 print('평판 아이템', sum(len(v) for v in REP_ITEMS.values()), '세력', len(REP_ITEMS))
 data = '\n'.join([
     'const D_VER=' + json.dumps(DVER) + ';',
@@ -2257,6 +2324,7 @@ data = '\n'.join([
     'const D_ITEMS=' + js_str(ITEMS_TXT) + ';',
     'const D_WDMG=' + js_str(WDMG_TXT) + ';',
     'const D_SRC=' + js_str(SRC_TXT) + ';',
+    'const D_VNZ=' + json.dumps(_vnz(), ensure_ascii=False, separators=(',', ':'), sort_keys=True) + ';',
     'const D_QLV=' + json.dumps(QLV, separators=(',', ':')) + ';',
     'const D_GUIDE=' + json.dumps(_guide(), separators=(',', ':')) + ';',
     # 게임 퀘스트 캐시에서 확인한 레벨·최소 레벨·목표 글 (tools/qdb/gamecache.py → data/qdb/quest-game.txt)
