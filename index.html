@@ -1428,6 +1428,7 @@ h2.hh small{font-size:calc(13px*var(--fs,1));color:var(--mute);font-weight:600}
 .ci .ic{width:36px;height:36px;flex:none}.ci .m{min-width:0;flex:1;display:flex;flex-direction:column;line-height:1.25}
 .ci b{font-size:calc(12px*var(--fs,1));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ci small{font-size:calc(10.5px*var(--fs,1));color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ci .why{color:#8bd37a}
 .ci .g{position:absolute;top:-6px;right:-4px;background:#24361d;border:1px solid #4f7a3c;color:var(--good);font-weight:800;font-size:calc(10.5px*var(--fs,1));border-radius:7px;padding:0 5px;font-style:normal;line-height:16px}
+/* +N 모서리 배지가 있는 칸은 이름 오른쪽을 비워 둠 — 휴대폰 반 칸에서 이름 끝 글자를 배지가 덮던 것 */.ci:has(>.g) .m>b{padding-right:22px}
 .ci.best{border-color:#4f7a3c;box-shadow:inset 0 0 0 1px rgba(123,234,123,.3)}.ci.no{opacity:.45}
 .trash2{margin:8px 0;border-radius:14px;background:var(--panel);border:1px dashed var(--line)}
 .trash2>summary{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:calc(13px*var(--fs,1));color:#cfc6b3;list-style:none;cursor:pointer}.trash2>summary::-webkit-details-marker{display:none}
@@ -4092,7 +4093,7 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=93f2d57f" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v8d21c0 @12/04 14:47 */
+<script>/* vf9baf9 @12/04 15:35 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -4105,7 +4106,7 @@ const SBX=PVP||QA;
 const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);if(UI2&&typeof document!=='undefined')document.documentElement.classList.add('ui2');
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
-const BUILD='12/04 14:47';
+const BUILD='12/04 15:35';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -11068,7 +11069,7 @@ function amBack(fromBtn){const b=ui.amback;if(!b)return;ui.amback=null;ui.amq=nu
   if(b.dgr||ui.amdgr){ui.amdgr=null;ui.am=null;ui.amstep=0}
   ui.tab=b.tab;ui.qmode=b.qmode;ui.dg=b.dg;ui.dtab=b.dtab;ui.sheet=b.side||b.dgr||b.seq?null:(b.sheet||('q:'+b.id));ui._sideRet=0;render();window.scrollTo(0,b.y||0);if(b.side)setTimeout(()=>sideOn(true),0);
   if(fromBtn&&history.state&&history.state.amback){try{history.back()}catch(e){}}}
-window.addEventListener('popstate',()=>{if(history.state&&history.state.amback)return;if(ui.amback){NAVW='뒤로가기';amBack(false)}});
+window.addEventListener('popstate',()=>{if(history.state&&history.state.amback){/* 앞으로 가기로 닫힌 큰 지도 기록에 다시 왔으면(열린 지도 없음) 그 표시를 지움 — 남겨 두면 그 위에 연 동선 지도·큰 지도가 뒤로 두 번에야 닫혔음 */if(!ui.amback){try{history.replaceState(null,'')}catch(e){}}return}if(ui.amback){NAVW='뒤로가기';amBack(false)}});
 /* ⌨️ 단축키 (PC): 1~5 탭 · / 검색 · Esc 닫기 */
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;const t=e.target;if(t&&t.tagName==='SELECT')return;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable)){if(e.key==='Escape')t.blur();return}
   const c=me();if(!c||ui.onb)return;

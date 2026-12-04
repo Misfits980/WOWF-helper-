@@ -6973,7 +6973,7 @@ function amBack(fromBtn){const b=ui.amback;if(!b)return;ui.amback=null;ui.amq=nu
   if(b.dgr||ui.amdgr){ui.amdgr=null;ui.am=null;ui.amstep=0}
   ui.tab=b.tab;ui.qmode=b.qmode;ui.dg=b.dg;ui.dtab=b.dtab;ui.sheet=b.side||b.dgr||b.seq?null:(b.sheet||('q:'+b.id));ui._sideRet=0;render();window.scrollTo(0,b.y||0);if(b.side)setTimeout(()=>sideOn(true),0);
   if(fromBtn&&history.state&&history.state.amback){try{history.back()}catch(e){}}}
-window.addEventListener('popstate',()=>{if(history.state&&history.state.amback)return;if(ui.amback){NAVW='뒤로가기';amBack(false)}});
+window.addEventListener('popstate',()=>{if(history.state&&history.state.amback){/* 앞으로 가기로 닫힌 큰 지도 기록에 다시 왔으면(열린 지도 없음) 그 표시를 지움 — 남겨 두면 그 위에 연 동선 지도·큰 지도가 뒤로 두 번에야 닫혔음 */if(!ui.amback){try{history.replaceState(null,'')}catch(e){}}return}if(ui.amback){NAVW='뒤로가기';amBack(false)}});
 /* ⌨️ 단축키 (PC): 1~5 탭 · / 검색 · Esc 닫기 */
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;const t=e.target;if(t&&t.tagName==='SELECT')return;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable)){if(e.key==='Escape')t.blur();return}
   const c=me();if(!c||ui.onb)return;
