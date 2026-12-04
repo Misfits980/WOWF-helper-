@@ -2472,7 +2472,7 @@ h4.pfg{margin:12px 0 4px;font-size:calc(13px*var(--fs,1));color:#e8c06a}h4.pfg s
 .ahn.pick{flex-wrap:wrap}.ahn .ahhs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ahn .lnk{font-size:calc(12px*var(--fs,1))}
 .parch .ahq .ahn .chip{color:#2b1d0e;background:rgba(255,255,255,.45);border-color:rgba(90,60,20,.4)}.parch .ahq .ahn .chip.on{background:#7a5a2a;color:#fff4d8}
 .ahp{white-space:nowrap}
-.src.ahs .nm .ahp b{display:inline;font-size:inherit;margin:0}
+/* 경매장 칸 금액(골드·실버·코퍼)은 윗줄(.nm)도 아랫줄(.sub 「5번째로 싼 것」)도 한 줄로 — .src b{display:block}이 금액 숫자에 걸려 단위마다 줄이 바뀌던 것 */.src.ahs .ahp b{display:inline;font-size:inherit;margin:0}
 .parch .ahq .lnk{color:#5a3a10;text-decoration:underline}
 /* 효과로 고르는 성물 (점수 없이 후보) */
 .rlb{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}.rlb h4{margin:0 0 4px}.rlb h4 small{font-weight:400;color:var(--mute);margin-left:4px}
@@ -4092,7 +4092,7 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=93f2d57f" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v8f2cf7 @12/04 14:20 */
+<script>/* v8d21c0 @12/04 14:47 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -4105,7 +4105,7 @@ const SBX=PVP||QA;
 const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);if(UI2&&typeof document!=='undefined')document.documentElement.classList.add('ui2');
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
-const BUILD='12/04 14:20';
+const BUILD='12/04 14:47';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];

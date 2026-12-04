@@ -2463,7 +2463,7 @@ h4.pfg{margin:12px 0 4px;font-size:13px;color:#e8c06a}h4.pfg small{font-weight:4
 .ahn.pick{flex-wrap:wrap}.ahn .ahhs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ahn .lnk{font-size:12px}
 .parch .ahq .ahn .chip{color:#2b1d0e;background:rgba(255,255,255,.45);border-color:rgba(90,60,20,.4)}.parch .ahq .ahn .chip.on{background:#7a5a2a;color:#fff4d8}
 .ahp{white-space:nowrap}
-.src.ahs .nm .ahp b{display:inline;font-size:inherit;margin:0}
+/* 경매장 칸 금액(골드·실버·코퍼)은 윗줄(.nm)도 아랫줄(.sub 「5번째로 싼 것」)도 한 줄로 — .src b{display:block}이 금액 숫자에 걸려 단위마다 줄이 바뀌던 것 */.src.ahs .ahp b{display:inline;font-size:inherit;margin:0}
 .parch .ahq .lnk{color:#5a3a10;text-decoration:underline}
 /* 효과로 고르는 성물 (점수 없이 후보) */
 .rlb{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}.rlb h4{margin:0 0 4px}.rlb h4 small{font-weight:400;color:var(--mute);margin-left:4px}
