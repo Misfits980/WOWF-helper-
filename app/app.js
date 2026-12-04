@@ -2166,7 +2166,7 @@ function bagUps(c){const w=wOf(c);const out=[];const seen=new Set();
 /* 🎮 애드온 툴팁용 추천 코드: WFR1;U:번호-점수×10-칸.…;W:찜 */
 function wfrCode(c){const U=[];const seen=new Set();SLOTS.forEach(([sl])=>{if(offLocked(c,sl))return;bestFor(c,sl,c.lv,ui.ifil||'ok').slice(0,6).forEach(x=>{if(seen.has(x.it.id))return;seen.add(x.it.id);U.push(x.it.id.toString(36)+'-'+Math.max(1,Math.round(x.g*10))+'-'+sl)})});
   const W=(c.wish||[]).map(id=>(+id).toString(36));const P=rwPicks(c).map(([q,i])=>q.toString(36)+'-'+i.toString(36));
-  const N=nextStops(c).map(x=>x.join('~'));
+  const N=nextStops(c._dsp?(DB.list.find(x=>x.id===c.id)||c):c).map(x=>x.join('~'));
   /* 게임 안 길 안내(애드온 v3.7): 레벨업 탭 단계 = 종류~곳~지역~x~y~퀘스트번호들 */
   /* 길 안내는 퀘스트 탭 동선과 같게 — 장비 탭에서 보는 특성(둘째 특성 보기)이 아니라 캐릭터 그대로(퀘스트 탭이 섞는 특성은 gqView가 정함) */const S=navSteps(c._dsp?(DB.list.find(x=>x.id===c.id)||c):c).map(x=>x.join('~'));
   return {code:'WFR1;U:'+U.join('.')+';W:'+W.join('.')+';P:'+P.join('.')+';N:'+N.join('^')+';S:'+S.join('^'),n:U.length,w:W.length,p:P.length,nx:N.length,ns:S.length}}
@@ -2174,13 +2174,16 @@ function wfrCode(c){const U=[];const seen=new Set();SLOTS.forEach(([sl])=>{if(of
    퀘스트 탭 레벨업을 그리는 중이면 그 단계를 그대로, 아니면 새로 셈(여정 줄에서 다른 구간을 골라 둔 것 ui.pz는 빼고 지금 구간으로) */
 function stCur(c){if(!QDB)return null;if(ui.tab==='quest'&&ui.qmode==='rec'&&ui._st&&ui.pz==null)return ui._st;const pz=ui.pz;ui.pz=null;ui._st=null;try{recView(c)}catch(e){}finally{ui.pz=pz}return ui._st||null}
 /* 그 단계에서 받기·반납하는 곳을 순서대로 [{place,zone,g,t,again}] — 바로 이어지는 같은 곳은 합치고, 나중에 다시 오면 「다시 들르기」. 받기·반납이 없고 하기만 남았으면 하기 곳 */
-function stHubs(c){const ST=stCur(c);if(!ST)return null;const H=[],seen=new Set();const put=(s,g,t)=>{const k=s.zone+'|'+s.place;const l=H[H.length-1];if(l&&l.k===k){l.g+=g;l.t+=t;return}H.push({k,place:s.place,zone:s.zone,g,t,again:seen.has(k)});seen.add(k)};
+function stHubs(c){const ST=stCur(c);if(!ST)return null;const H=[],seen=new Set();const put=(s,g,t)=>{const k=s.zone+'|'+s.place;const l=H[H.length-1];if(l&&l.k===k){l.g+=g;l.t+=t;l.n+=s.items.length;l.xy=l.xy||s.xy||null;return}H.push({k,place:s.place,zone:s.zone,g,t,n:s.items.length,xy:s.xy||null,again:seen.has(k)});seen.add(k)};
   ST.forEach(s=>{const g=s.items.filter(it=>it.type==='get').length,t=s.items.filter(it=>it.type==='turn').length;if(g||t)put(s,g,t)});if(!H.length)ST.forEach(s=>put(s,0,0));return H}
 function navSteps(c){try{if(!QDB)return [];if(ui.tab!=='quest'||ui.qmode!=='rec'||!ui._st)recView(c);const ST=ui._st||[];const cl=t=>String(t||'').replace(/[~^;]/g,' ').trim();const T={get:'g',do:'d',turn:'t'};
   const SP=[];ST.forEach(s=>{if(!s.mix){SP.push(s);return}s.items.forEach(it=>{const l=SP[SP.length-1];if(l&&l._m===s&&l.type===it.type)l.items.push(it);else SP.push(Object.assign({},s,{type:it.type,items:[it],mix:0,_m:s}))})});/* 마을에서 묶은 단계(반납·받기)는 종류별로 나눠 보냄 — 애드온은 단계마다 받기/하기/반납 하나만 앎 */
   return SP.slice(0,25).map(s=>[T[s.type]||'d',cl(s.place).slice(0,40),cl(s.zone),s.xy?Math.round(s.xy[0]*10)/10:'',s.xy?Math.round(s.xy[1]*10)/10:'',[...new Set(s.items.map(it=>it.q.id))].map(i=>i.toString(36)).join('.')])}catch(e){return []}}
 /* 게임 /wfh 다음 용: 지금 구간에서 남은 들를 곳 6개 [곳, 지역, x, y, 할 퀘스트 수] */
-function nextStops(c){const L=c.lv;const S0=routeOf(c).find(S=>L>=S.a&&L<=S.b);if(!S0)return [];const cl=t=>String(t||'').replace(/[~^;]/g,' ').trim();
+function nextStops(c){const cl=t=>String(t||'').replace(/[~^;]/g,' ').trim();
+  /* 홈 「다음 갈 곳」·길 안내(S)와 같은 순서(stHubs = 퀘스트 탭 레벨업 단계) — 예전엔 마을 묶음(nowPlan) 순서라 /wfh 다음 1번이 홈 1번과 달랐음. 퀘스트 자료가 아직 없으면 예전처럼 마을 묶음 */
+  const HB=stHubs(c);if(HB)return HB.slice(0,6).map(x=>{const m=String(x.place).match(/^(.*?) \((\d+), (\d+)\)$/);const xy=x.xy||(m?[+m[2],+m[3]]:null);return [cl(m?m[1]:x.place),cl(x.zone),xy?Math.round(xy[0]):'',xy?Math.round(xy[1]):'',(x.g+x.t)||x.n||0]});
+  const L=c.lv;const S0=routeOf(c).find(S=>L>=S.a&&L<=S.b);if(!S0)return [];
   return nowPlan(c,S0).filter(H=>H.i<97&&(H.get.some(x=>!x.done&&!x.prof)||H.turn.some(x=>!x.done))).slice(0,6).map(H=>{const m=String(H.n).match(/^(.*?) \((\d+), (\d+)\)$/);const xy=H.xy||(m?[+m[2],+m[3]]:null);
     return [cl(H.npc?H.npc:(m?m[1]:H.n)),cl(H.z),xy?Math.round(xy[0]):'',xy?Math.round(xy[1]):'',H.get.filter(x=>!x.done&&!x.prof).length+H.turn.filter(x=>!x.done).length]})}
 /* 퀘스트 보상 고르기: 퀘스트창·지금/다음 구간·던전 퀘스트 중 「골라 받는 보상」이 있는 것 → [퀘스트, 템] */
