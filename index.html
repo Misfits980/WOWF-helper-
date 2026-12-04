@@ -4092,7 +4092,7 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=b49478e1" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* vab9e8a @12/04 07:06 */
+<script>/* vdbaaea @12/04 09:25 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -4105,7 +4105,7 @@ const SBX=PVP||QA;
 const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);if(UI2&&typeof document!=='undefined')document.documentElement.classList.add('ui2');
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
-const BUILD='12/04 07:06';
+const BUILD='12/04 09:25';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -4389,7 +4389,7 @@ function syMerge(R,join){if(!R||!Array.isArray(R.list))return {local:false,remot
   const grp={};list.forEach(c=>{const k=syNm(c);if(k.length>1)(grp[k]=grp[k]||[]).push(c)});
   const drop=new Set();let curTo=null;
   Object.values(grp).forEach(g=>{if(g.length<2)return;g.sort((a,b)=>(impT(b)-impT(a))||((b._t||0)-(a._t||0)));const keep=g[0];
-    g.slice(1).forEach(x=>{syFold(keep,x);/* 지워지는 쪽에서 도는 던전(보스 체크 dk)도 남는 쪽에 없으면 옮김 — 예전엔 합치면 진행이 사라졌음(같은 id 두 기기 합치기는 그대로: 끝낸 던전이 되살아나지 않게) */if(x.dk&&typeof x.dk==='object'){for(const sl in x.dk)if(x.dk[sl]&&typeof x.dk[sl]==='object'&&!(keep.dk&&keep.dk[sl])){keep.dk=keep.dk&&typeof keep.dk==='object'?keep.dk:{};keep.dk[sl]=JSON.parse(JSON.stringify(x.dk[sl]))}if(ui.dgRun&&ui.dgRun[x.id]&&!ui.dgRun[keep.id])ui.dgRun=Object.assign({},ui.dgRun,{[keep.id]:ui.dgRun[x.id]})}drop.add(x.id);del[x.id]=Math.max(del[x.id]||0,x._t||0,Date.now());if(x.id===DB.cur)curTo=keep.id});keep._t=Math.max(keep._t||0,...g.map(x=>x._t||0));local=true;remote=true});
+    g.slice(1).forEach(x=>{syFold(keep,x);/* 지워지는 쪽에서 도는 던전(보스 체크 dk)도 남는 쪽에 없으면 옮김 — 예전엔 합치면 진행이 사라졌음(같은 id 두 기기 합치기는 그대로: 끝낸 던전이 되살아나지 않게) */if(x.dk&&typeof x.dk==='object'){for(const sl in x.dk)if(x.dk[sl]&&typeof x.dk[sl]==='object'&&!(keep.dk&&keep.dk[sl])&&!(Array.isArray(keep.dgRuns)&&keep.dgRuns.some(r=>r&&r.d===sl&&(r.t||0)>=(x.dk[sl]._s||0)))/* 남는 쪽이 그 뒤에 끝낸 던전은 되살리지 않음 */){keep.dk=keep.dk&&typeof keep.dk==='object'?keep.dk:{};keep.dk[sl]=JSON.parse(JSON.stringify(x.dk[sl]))}if(ui.dgRun&&ui.dgRun[x.id]&&!ui.dgRun[keep.id])ui.dgRun=Object.assign({},ui.dgRun,{[keep.id]:ui.dgRun[x.id]})}drop.add(x.id);del[x.id]=Math.max(del[x.id]||0,x._t||0,Date.now());if(x.id===DB.cur)curTo=keep.id});keep._t=Math.max(keep._t||0,...g.map(x=>x._t||0));local=true;remote=true});
   if(drop.size)list=list.filter(c=>!drop.has(c.id));
   if(JSON.stringify(del)!==JSON.stringify(R.del||{}))remote=true;
   DB.list=list;DB.del=del;if(curTo)DB.cur=curTo;
@@ -6585,12 +6585,13 @@ function rmGoalSet(c,R,mode){const G=rmGoals(c,R);const have=id=>Object.values(c
    이 단추로 넣은 것은 캐릭터에 저장(c.rmgAdd = {g: 퀘스트 동선을 켰나, d: 넣은 던전}) — 새로고침·다른 탭·다른 기기에서도 「빼기」는 넣은 것만 뺌(사용자 결정 2026-12-03).
    예전엔 넣은 것을 새로고침 전까지만 기억해, 새로고침 뒤 「빼기」가 직접 넣어 둔 던전·퀘스트 동선까지 뺐음 */
 /* s:2 = 「특성 2 보기」에서 넣음 → 퀘스트 탭에 둘째 특성 목표 퀘스트를 섞음(사용자 결정 2026-12-03 「넣을 때 보던 특성」 · gqS·gqView). 예전엔 알림은 둘째 특성 퀘스트 수인데 퀘스트 탭엔 첫째 특성 것이 섞였음 */
-const rmgRec=c=>{const r=c.rmgAdd;return r&&(r.g||(r.d&&r.d.length)||r.s===2)?r:null};
+/* p = 퀘스트 동선이 이미 켜져 있을 때(🎯 로드맵 템 퀘스트 카드·퀘스트 탭) 이 단추가 섞는 특성을 바꿨으면 그 전 특성(1·2) — 「빼기」가 되돌림 */
+const rmgRec=c=>{const r=c.rmgAdd;return r&&(r.g||(r.d&&r.d.length)||r.s===2||r.p)?r:null};
 /* 다른 단추(🎯 로드맵 템 퀘스트 gqon · 계획에 던전 넣기/빼기 pdgt)로 직접 바꾼 것은 이 단추가 넣은 것이 아님 — 기록에서 뺌. 예전엔 넣은 뒤 직접 껐다 켜거나 뺐다 넣은 것도 「빼기」가 같이 뺐음 */
-const rmgForget=(c,g,s)=>{const r=c.rmgAdd;if(!r)return;if(g){r.g=0;delete r.s}if(s&&Array.isArray(r.d))r.d=r.d.filter(x=>x!==s);if(!rmgRec(c))delete c.rmgAdd};
+const rmgForget=(c,g,s)=>{const r=c.rmgAdd;if(!r)return;if(g){r.g=0;delete r.s;delete r.p}if(s&&Array.isArray(r.d))r.d=r.d.filter(x=>x!==s);if(!rmgRec(c))delete c.rmgAdd};
 /* cv = 보고 있는 특성 화면 — 퀘스트 대상은 그 특성 목표가 섞여 있어야 「들어가 있음」 */
 /* 특성이 바뀐 뒤 「넣을 때 보던 특성」(rmgAdd.s) 맞추기: 1·2를 맞바꾸면 s도 뒤집고(넣은 특성이 다른 칸으로 감), 둘째 특성이 다른 특성으로 바뀌면 s를 지움(넣은 특성이 없어짐 — 예전엔 새로 고른 둘째 특성 목표가 넣지 않았는데 섞였음) */
-function rmgSp(c,s1,s2){const r=c.rmgAdd;if(!r)return;if(s1!==s2&&c.spec===s2&&c.spec2===s1){if(r.s===2)delete r.s;else if(rmgRec(c))r.s=2}else if(r.s===2&&c.spec2!==s2)delete r.s;if(!rmgRec(c))delete c.rmgAdd}
+function rmgSp(c,s1,s2){const r=c.rmgAdd;if(!r)return;if(s1!==s2&&c.spec===s2&&c.spec2===s1){if(r.s===2)delete r.s;else if(rmgRec(c))r.s=2;if(r.p)r.p=3-r.p}else if(c.spec2!==s2){if(r.s===2)delete r.s;if(r.p===2)delete r.p}if(!rmgRec(c))delete c.rmgAdd}
 const rmgIn=(c,X,cv)=>!!(X.q||X.dg.length)&&(!X.q||(!!c.gearOn&&gqS(c)===((cv&&cv._dsp)||1)))&&X.dg.every(s=>(c.pdg||[]).includes(s));
 function rmGoalCard(c,R,mode){if(!PVE||!QDB)return '';const {rows,X}=rmGoalSet(c,R,mode);if(!rows.length)return '';const on=rmgIn(c,X,c);const L=c.lv;
   const rowH=r=>{const o=r.o;const sd=r.h?'':o.k==='dg'&&o.dg?'<button class="spk" data-a="dgo" data-k="'+o.dg+'">던전 ›</button>':o.q?'<button class="spk" data-a="qopen" data-k="'+o.q+'">퀘스트 ›</button>':'';
@@ -10576,7 +10577,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='onb-lv-'||a==='onb-lv+'){o.lv=Math.max(1,Math.min(60,(+o.lv||1)+(a==='onb-lv+'?1:-1)));rerender(true);return}
   if(a==='onb-x'){ui.onb=null;rerender();return}
   if(a==='onb-arm'){const A=ARM[k];if(A){o.arm=k;o.name=A.name;if(CL.includes(A.cls)){o.cls=A.cls;o.spec=''}const ar=armRace(A.race);/* 모르는 종족이거나 그 직업이 안 되는 종족이면 비워 두고 고르게 */o.race=ar&&(!o.cls||(RACE_CLS[ar]||[]).includes(o.cls))?ar:'';o.lv=+A.level||o.lv}rerender(true);return}
-  if(a==='onb-go'){if(!(o.race&&o.cls&&o.spec)||!(RACE_CLS[o.race]||[]).includes(o.cls))return;const n={id:newId(),name:(o.name||'').trim(),race:o.race,cls:o.cls,spec:o.spec,lv:Math.max(1,Math.min(60,+o.lv||1)),eq:{},fq:{},dq:{}};DB.list.push(n);DB.cur=n.id;if(o.arm){n.arm=o.arm;armApply(n,true);n.spec=o.spec}save();ui.onb=null;ui.tab='home';ui.sheet=null;render();window.scrollTo(0,0);toast('캐릭터를 만들었어요');return}
+  if(a==='onb-go'){if(!(o.race&&o.cls&&o.spec)||!(RACE_CLS[o.race]||[]).includes(o.cls))return;const n={id:newId(),name:(o.name||'').trim(),race:o.race,cls:o.cls,spec:o.spec,lv:Math.max(1,Math.min(60,+o.lv||1)),eq:{},fq:{},dq:{}};DB.list.push(n);DB.cur=n.id;if(o.arm){n.arm=o.arm;armApply(n,true);n.spec=o.spec}save();ui.onb=null;ui.tab='home';ui.sheet=null;ui.dg=dgRunOf(me())/* 앞 캐릭터가 보던 던전이 남지 않게(pick과 같게) */;render();window.scrollTo(0,0);toast('캐릭터를 만들었어요');return}
   /* 시험용 칸 처음 상태로 — 캐릭터를 다 지운 처음 화면에서도 되게 if(!c) 위로 */
   if(a==='qareset'){if(!QA)return;DB=QA_DB();saveRaw();ui.onb=null;toast('시험용 칸을 처음 상태로 돌렸어요');rerender();return}
   if(!c)return;
@@ -10779,12 +10780,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   /* 🎯 부위별 목표 템 「동선에 넣기 / 빼기」: 퀘스트 대상 → gearOn 켜기 · 던전 대상 → c.pdg에 넣기(이미 있으면 그대로, pdgt와 같은 값).
      넣은 것은 c.rmgAdd에 저장 → 「빼기」는 넣은 것만 뺌(미리 있던 던전·직접 켠 퀘스트 동선은 그대로) */
   if(a==='rmgon'){const cv=ui.tab==='gear'?dspView(c):c;const md=ui.ifil||'ok';const X=rmGoalSet(cv,rmPlan(cv,md),md).X;const rec=rmgRec(c);c.pdg=c.pdg||[];
-    if(!rmgIn(c,X,cv)){const r={g:rec&&rec.g?1:0,d:rec&&rec.d?rec.d.slice():[]};if(rec&&rec.s===2)r.s=2;if(X.q&&!c.gearOn){c.gearOn=1;r.g=1}if(X.q){if(cv._dsp===2)r.s=2;else delete r.s}let m=0;X.dg.forEach(s=>{if(!c.pdg.includes(s)){c.pdg.push(s);if(!r.d.includes(s))r.d.push(s);m++}});if(r.g||r.d.length||r.s===2)c.rmgAdd=r;else delete c.rmgAdd;save();
+    if(!rmgIn(c,X,cv)){const r={g:rec&&rec.g?1:0,d:rec&&rec.d?rec.d.slice():[]};if(rec&&rec.s===2)r.s=2;if(rec&&rec.p)r.p=rec.p;const s0=c.gearOn?gqS(c):0;if(X.q&&!c.gearOn){c.gearOn=1;r.g=1}if(X.q){if(cv._dsp===2)r.s=2;else delete r.s;/* 퀘스트 동선이 이미 켜져 있었는데(카드·퀘스트 탭이 켠 것) 섞는 특성을 바꾸면 그 전 특성을 기억 */if(s0&&!r.g&&!r.p&&(r.s===2?2:1)!==s0)r.p=s0}let m=0;X.dg.forEach(s=>{if(!c.pdg.includes(s)){c.pdg.push(s);if(!r.d.includes(s))r.d.push(s);m++}});if(r.g||r.d.length||r.s===2||r.p)c.rmgAdd=r;else delete c.rmgAdd;save();
       const n=X.q?gqBlend(Object.assign({},cv,{gearOn:1})).length:0;toast('퀘스트 '+n+'개 · 던전 '+m+'곳을 동선에 넣었어요'+(X.q&&!n?' · 퀘스트는 레벨이 되면 들어가요':''))}
-    else{if(!rec){rerender(true);return}const p0=c.pdg.length;let g=0;const out=rec.d||[];if(rec.g&&c.gearOn){delete c.gearOn;g=1}c.pdg=c.pdg.filter(s=>!out.includes(s));delete c.rmgAdd;save();const m=p0-c.pdg.length;
-      toast(g&&m?'퀘스트 동선을 끄고 던전 '+m+'곳을 뺐어요':g?'퀘스트 동선을 껐어요':m?'던전 '+m+'곳을 동선에서 뺐어요':'동선에서 뺐어요')}
+    else{if(!rec){rerender(true);return}const p0=c.pdg.length,q0=c.gearOn?gqS(c):0;let g=0;const out=rec.d||[];if(rec.g&&c.gearOn){delete c.gearOn;g=1}c.pdg=c.pdg.filter(s=>!out.includes(s));
+      /* 퀘스트 동선이 남으면(카드·퀘스트 탭이 켠 것) 섞는 특성은 넣기 전(p)으로, 넣기가 안 바꿨으면 그대로 — 예전엔 기록을 통째로 지워 카드가 고른 특성 2가 몰래 특성 1로 바뀌었음 */
+      const sk=c.gearOn?(rec.p||(rec.s===2?2:1)):1;if(sk===2)c.rmgAdd={g:0,d:[],s:2};else delete c.rmgAdd;save();const m=p0-c.pdg.length,sc=!!c.gearOn&&gqS(c)!==q0;
+      toast(g&&m?'퀘스트 동선을 끄고 던전 '+m+'곳을 뺐어요':g?'퀘스트 동선을 껐어요':m?'던전 '+m+'곳을 동선에서 뺐어요'+(sc?' · 퀘스트는 특성 '+gqS(c)+' 기준으로 돌렸어요':''):sc?'퀘스트를 넣기 전처럼 특성 '+gqS(c)+' 기준으로 돌렸어요':'이 단추로 넣은 게 없어 그대로예요 · 퀘스트 동선은 「🎯 로드맵 템 퀘스트」 카드에서 끌 수 있어요')}
     rerender(true);return}
-  if(a==='gqsp'){/* 🎯 장비 탭 카드 「이 특성으로 바꾸기」: 퀘스트 탭에 섞는 특성을 보는 특성으로 */if(k==='2'&&dspOn(c)){c.rmgAdd=c.rmgAdd||{g:0,d:[]};c.rmgAdd.s=2}else if(c.rmgAdd){delete c.rmgAdd.s;if(!rmgRec(c))delete c.rmgAdd}save();toast('🎯 로드맵 템 퀘스트를 특성 '+(k==='2'?2:1)+' 기준으로 바꿨어요');rerender(true);return}
+  if(a==='gqsp'){/* 🎯 장비 탭 카드 「이 특성으로 바꾸기」: 퀘스트 탭에 섞는 특성을 보는 특성으로 */if(k==='2'&&dspOn(c)){c.rmgAdd=c.rmgAdd||{g:0,d:[]};c.rmgAdd.s=2;delete c.rmgAdd.p}else if(c.rmgAdd){delete c.rmgAdd.s;delete c.rmgAdd.p;if(!rmgRec(c))delete c.rmgAdd}save();toast('🎯 로드맵 템 퀘스트를 특성 '+(k==='2'?2:1)+' 기준으로 바꿨어요');rerender(true);return}
   if(a==='gqon'){if(c.gearOn)delete c.gearOn;else c.gearOn=1;rmgForget(c,1);/* 장비 탭 특성 2 보기에서 켜면 특성 2로 섞음(보는 특성대로) — 퀘스트 탭에서 켜면 특성 1 */if(c.gearOn&&ui.tab==='gear'&&dspView(c)._dsp===2){c.rmgAdd=c.rmgAdd||{g:0,d:[]};c.rmgAdd.s=2}save();toast(c.gearOn?'🎯 로드맵 템 퀘스트를 지금 구간 동선에 넣었어요':'🎯 로드맵 템 퀘스트를 동선에서 뺐어요');rerender(true);return}
   if(a==='rpon'){const O=c.repOn=c.repOn||{};const was=!!O[k];if(was)delete O[k];else O[k]=1;if(!Object.keys(O).length)delete c.repOn;save();toast(was?'🏅 '+facNm(+k,c)+' 퀘스트를 동선에서 뺐어요':'🏅 '+facNm(+k,c)+' 퀘스트를 지금 구간 동선에 넣었어요 · 이동 시간으로 순서를 다시 짰어요');rerender(true);return}
   if(a==='bdg'){const O=c.prepOff=c.prepOff||{};const was=!!O[k];if(was)delete O[k];else O[k]=1;if(!Object.keys(O).length)delete c.prepOff;save();toast(was?'🏰 '+k+' 던전을 동선에 다시 넣었어요':'🏰 '+k+' 던전을 동선에서 뺐어요 · 다시 누르면 넣어요');rerender(true);return}
@@ -10996,7 +10999,7 @@ document.addEventListener('keydown',e=>{const t=e.target;if((e.key!=='Enter'&&e.
 try{const v=JSON.parse(sessionStorage.getItem(LSK('wfh_view'))||'null');if(v&&['home','gear','quest','dungeon','class'].includes(v.tab)){ui.tab=v.tab;if(v.qmode)ui.qmode=v.qmode;if(typeof v.htab==='string')ui.htab=v.htab;if(typeof v.fvs==='string')ui.fvs=v.fvs;if(v.dr&&typeof v.dr==='object'&&!Array.isArray(v.dr)){const o={};Object.keys(v.dr).forEach(i=>{if(typeof v.dr[i]==='string'&&DG[v.dr[i]])o[i]=v.dr[i]});ui.dgRun=o}if(v.dg&&(v.tab==='dungeon'||(ui.dgRun||{})[(me()||{}).id]===v.dg/* 이 창에서 도는 던전은 다른 탭에서 새로고침해도 */)){ui.dg=v.dg;if(v.dga)ui.dga=[v.dg,v.dga]}NAVW='새로고침 복원';if(v.tab==='quest'||v.tab==='dungeon')qdbLoad();if(v.tab==='dungeon')dggLoad()}}catch(e){}
 /* 앱 아이콘 꾹 눌러 바로가기(manifest shortcuts): ./?go=rec|side|gear|imp */
 {const go=new URLSearchParams(location.search).get('go');if(go){try{/* go만 지움 — ?qa(시험용 칸)는 남겨 새로고침해도 시험 칸 */history.replaceState(null,'',location.pathname+location.search.replace(/([?&])go=[^&#]*&?/,'$1').replace(/[?&]$/,'')+location.hash)}catch(e){}
-  if(me()){if(go==='rec'||go==='side'){ui.tab='quest';ui.qmode='rec';ui.sheet=null}else if(go==='gear'){ui.tab='gear';ui.sheet=null}else if(go==='imp'){ui.sheet='imp'}
+  if(me()){if(go==='rec'||go==='side'){ui.tab='quest';ui.qmode='rec';ui.sheet=null}else if(go==='gear'){ui.tab='gear';ui.sheet=null}else if(go==='imp'){ui.sheet='imp'}if(ui.tab!=='dungeon')ui.dg=dgRunOf(me())/* 새로고침 복원이 던전 탭에서 보던 칩을 넣어도 다른 탭으로 열면 이 창의 도는 던전 */
     if(go==='side')setTimeout(()=>{if(!QDB)qdbLoad();sideOn(true)},400)}}}
 render();
 /* 기기 연동: 열 때 · 다시 돌아올 때 · 켜 둔 동안 2분마다 다른 기기 기록 가져오기 */
