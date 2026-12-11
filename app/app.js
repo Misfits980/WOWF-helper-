@@ -1128,7 +1128,7 @@ function repGate(it,c){if(!it)return null;let g=null;/* 템 자체에 필요한 
   if(!g)return null;const r=((c&&c.rep)||[]).find(x=>x.nm===g.fac);return Object.assign(g,{cur:r?r.st:null,ok:!!r&&r.st>=g.st})}
 const repTag=(it,c)=>{const g=repGate(it,c);return g&&!g.ok?'<span class="lkt rep">🏅 '+(g.st>=7?'장기 목표 · ':'')+esc(g.fac)+' '+repNm(g.st)+' 필요'+(g.cur?' (지금 '+repNm(g.cur)+')':' · 내 평판 확인 필요')+'</span>':''};
 /* 짧은 값(목록 칩): 1골드 넘으면 골드만, 아니면 실버, 아니면 코퍼 */
-const goldShort=cp=>{cp=Math.max(0,Math.round(cp||0));return cp>=10000?(cp>=1e5?Math.round(cp/1e4):Math.round(cp/1e3)/10)+'골드':cp>=100?Math.round(cp/100)+'실버':cp+'코퍼'};
+const goldShort=cp=>{cp=Math.max(0,Math.round(cp||0));return cp>=10000?(cp>=1e5?Math.round(cp/1e4).toLocaleString('en-US'):Math.round(cp/1e3)/10)+'골드':cp>=100?Math.round(cp/100)+'실버':cp+'코퍼'};
 /* 경매장·운 템 칩에 시세 붙이기(시세가 있을 때만) */
 const luckAh=(it,c,k)=>{if(!c||!(k==='ah'||k==='world'||k==='unknown'))return '';const A=ahGet(c,it.id);return A&&!A.none?' · 최저 '+goldShort(A.u):''};
 const luckTag=(it,c)=>{if(c&&ownedOf(c,it.id))return '';if(c&&inLogQ(it,c))return '<span class="lkt log">📜 퀘스트창에 있어요</span>';const k=srcKind(it,c);return repTag(it,c)+(k==='sure'?'':'<span class="lkt '+k+'">'+({raid:'⚔️ 레이드',pvp:'🏳️ 명예·전장 평판 상인',ev:'🎪 행사 때만 (다크문 축제·투기장)',soon:'🚧 개방 예정 던전',ah:bindOf(it)==='p'?'🔨 직접 제작':'💰 경매장·제작',world:'🎲 아무 몹에서 (운)',unknown:'❓ 나오는 곳 몰라요',none:'❓ 얻는 곳 정보 없음'})[k]+luckAh(it,c,k)+'</span>')};
@@ -2989,6 +2989,7 @@ async function ahFetch(force){if(AH_BUSY||(!force&&Date.now()-AH_AT<10*60e3))ret
     Object.keys(AHS.hs).forEach(k=>{if(!want.has(k))delete AHS.hs[k]});AH_ERR=0;ahSave()}
   catch(e){/* 처음 실패로 바뀔 때 한 번 다시 그림 — 예전엔 「받는 중…」에 멈춰 있었음 */if(!AH_ERR)ch=true;AH_ERR=Date.now()}finally{AH_BUSY=false}
   if(ch)rerender(true);return ch}
+const ahRo=w=>{const ch=(w||'').charCodeAt(w.length-1)-0xAC00;if(ch<0||ch>11171)return '(으)로';const j=ch%28;return j===0||j===8?'로':'으로'};
 const p36=v=>v?parseInt(v,36)||0:0;
 const AHC=new Map();/* 경매장 → {t, M: Map(아이템 번호 → {q 매물 개수, p 값들})} */
 function ahMap(k){const B=AHS.hs[k];const C=AHC.get(k);if(C&&B&&C.t===B.t)return C.M;const M=new Map();
@@ -3108,7 +3109,7 @@ function ahDet(c,k,S,id){const o=ahOne(k,id,S);const {cu,st}=o;const V=ahVerdict
   if(cu&&cu.q>=5){const L=[5,20,100].filter(n=>n<=cu.q).map(n=>{const C=ahCost(cu,n);return C?'<span><em>'+n+'개</em>'+ahG(C.cost)+'</span>':''}).join('');if(L)h+='<div class="ahbuy"><small>싼 것부터 사면</small>'+L+'</div>'}
   if(cu&&cu.mx&&st&&cu.mx>=st.ty*4)h+='<p class="ahwarn">🚩 평소의 '+Math.round(cu.mx/st.ty)+'배인 매물('+ahG(cu.mx)+')이 섞여 있어요 · 그 값은 시세로 믿지 마세요</p>';
   const ref=st?st.ty:cu?cu.p[0]:0;if(b&&b.sell>0&&ref)h+='<p class="ahcmp">상점에 팔면 '+ahG(b.sell)+' · 경매장은 수수료 5% 빼고 약 '+ahG(ref*.95)+(ref*.95>=b.sell*1.5?' <b class="up">경매장이 '+(Math.round(ref*.95/b.sell*10)/10)+'배</b>':ref*.95<b.sell*1.1?' <b class="dn">상점이 나아요</b>':'')+'</p>';
-  if(AHCR){const R=AHCR.find(x=>x.id===id);if(R){const X=ahCraftOne(k,S,R);if(X)h+='<div class="ahmk"><p><b>'+esc(R.pf)+'</b>로 만들면 '+(X.miss?'<small>재료 값 '+X.miss+'가지 몰라요</small>':(X.pr>=0?'<b class="up">개당 +'+goldShort(X.pr/R.y)+'</b>':'<b class="dn">손해 '+goldShort(-X.pr/R.y)+'</b>'))+' <small>숙련 '+R.lv+'부터</small></p>'+ahMats(X)+'</div>'}}
+  if(AHCR){const R=AHCR.find(x=>x.id===id);if(R){const X=ahCraftOne(k,S,R);if(X)h+='<div class="ahmk"><p><b>'+esc(R.pf)+'</b>'+ahRo(R.pf)+' 만들면 '+(X.miss?'<small>재료 값 '+X.miss+'가지 몰라요</small>':(X.pr>=0?'<b class="up">개당 +'+goldShort(X.pr/R.y)+'</b>':'<b class="dn">손해 '+goldShort(-X.pr/R.y)+'</b>'))+' <small>숙련 '+R.lv+'부터</small></p>'+ahMats(X)+'</div>'}}
   return h+'</div>'}
 const ahMats=X=>'<p class="ahml">'+X.ms.map(([mid,q,B])=>'<span>'+ahIco(mid)+esc(ahNm(mid))+(q>1?' ×'+q:'')+' <em>'+(B?goldShort(B.c)+(B.w==='v'?' 상인':''):'값 모름')+'</em></span>').join('')+'</p>';
 /* 홈 「경매장」 칸 */
@@ -3132,11 +3133,11 @@ function ahIntro(){const T=[['inv_misc_spyglass_02','시세 찾기','지금 최�
 function ahHead(c,H,P){const old=Date.now()-P.e.t>AH_OLD;const ch=ahChoices();const d=H.d||0;
   return '<div class="ahhd"><div class="ahhn"><span class="ahi"></span><span><b>'+esc(ahHName(H))+' 경매장</b><small class="'+(old?'old':'')+'">'+ahAge(P.e.t)+' 시세'+(old?' · 늦어지고 있어요':'')+'</small></span>'+(ch.length>1?'<button class="lnk" data-a="ahh" data-k="">바꾸기</button>':'')+'</div>'
     +(AH_DEMO?'<p class="ahvd warn">예시(가짜) 시세로 화면을 시험하는 중이에요</p>':'')+'<div class="ahtl"><div><b>'+(H.n||0).toLocaleString()+'</b><span>매물</span></div><div><b>'+(H.ni||0).toLocaleString()+'</b><span>아이템</span></div><div><b>'+(d||1)+'일째</b><span>기록</span></div></div>'
-    +'<div class="ahacc"><i style="width:'+Math.min(100,Math.round(d/14*100))+'%"></i><span>'+(d>=14?'2주 넘게 쌓여 평소 값이 꽤 정확해요':'기록 '+d+'/14일 · 쌓일수록 평소 값과 판매량이 정확해져요')+'</span></div></div>'}
+    +'<div class="ahacc"><span>'+(d>=14?'2주 넘게 쌓여 평소 값이 꽤 정확해요':'쌓일수록 평소 값과 판매량이 정확해져요')+'<b>'+Math.min(d,14)+'/14일</b></span><em><i style="width:'+Math.min(100,Math.round(d/14*100))+'%"></i></em></div></div>'}
 /* 🔍 시세 찾기: 이름으로 · 비어 있으면 내 전문기술 재료 → 매물 많은 것 */
 function ahFind(c,k,S){return '<label class="ahsrch"><span class="ahic s" style="background-image:url('+ICO('inv_misc_spyglass_02')+')"></span><input type="search" enterkeyhint="search" placeholder="아이템 이름 (예: 비단 옷감)" value="'+esc(ui.ahq||'')+'" data-c="ahq" autocomplete="off"></label><div id="ahres">'+ahFindRes(c)+'</div>'}
 function ahFindRes(c){const H=ahHouse(c);if(!H||!BAGDB)return '';const k=H.k,S=ahStats(k)||new Map(),M=ahMap(k);const q=nkey(ui.ahq||'').toLowerCase();
-  const row=id=>{const o=ahOne(k,id,S);const V=ahVerdict(o);return ahRow(c,k,S,id,(o.cu?ahG(o.cu.p[0]):'<i>매물 없음</i>')+(o.st?'<small>평소 '+goldShort(o.st.ty)+'</small>':''),(V&&V[0]!=='n'&&V[0]!=='ok'?'<i class="ahtag '+V[0]+'">'+esc(V[1].split(' · ')[0])+'</i>':'')+(o.cu?'매물 '+(o.cu.n||'?')+'건':'')+(o.st&&o.st.sd>=0?' · 하루 '+(o.st.lo?'최소 ':'')+ahSold(o.st)+'개 팔림':''),'',o.st&&o.st.tr.filter(v=>v>0).length>=2?ahSpark(o.st):'')};
+  const row=id=>{const o=ahOne(k,id,S);const V=ahVerdict(o);return ahRow(c,k,S,id,(o.cu?ahG(o.cu.p[0]):'<i>매물 없음</i>')+(o.st?'<small>평소 '+goldShort(o.st.ty)+'</small>':''),(o.cu?'매물 '+(o.cu.n||'?')+'건':'')+(o.st&&o.st.sd>=0?' · 하루 '+(o.st.lo?'최소 ':'')+ahSold(o.st)+'개 팔림':'')+(V&&V[0]!=='n'&&V[0]!=='ok'?'<br><i class="ahtag '+V[0]+'">'+esc(V[1].split(' · ')[0])+'</i>':''),'',o.st&&o.st.tr.filter(v=>v>0).length>=2?ahSpark(o.st):'')};
   const ids=new Set([...M.keys(),...S.keys()]);
   if(q){const L=[...ids].filter(id=>{const b=ahIt(id);return b&&nkey(b.nm).toLowerCase().includes(q)}).sort((a,b)=>{const na=nkey(ahNm(a)).toLowerCase(),nb=nkey(ahNm(b)).toLowerCase();return (na!==q)-(nb!==q)||((M.get(b)||{}).n||0)-((M.get(a)||{}).n||0)});
     if(!L.length){const any=[...BAGDB].some(([,v])=>nkey(v.nm).toLowerCase().includes(q));return '<p class="note">'+(any?'이 경매장 기록에는 「'+esc(ui.ahq)+'」 매물이 아직 없어요':'「'+esc(ui.ahq)+'」 이름의 아이템을 못 찾았어요')+'</p>'}
@@ -3159,7 +3160,7 @@ function ahCraftV(c,k,S){if(!AHCR){ahCraftLoad();return '<p class="note">'+(DERR
   const N=ui.ahN||20;
   h+='<div class="ahls">'+ok.slice(0,N).map((X,i)=>{const one=X.pr/X.R.y;const hot=ahHot(X.st);const mg=X.mc>0?Math.round(X.pr/X.mc*100):0;
     return ahRow(c,k,S,X.R.id,'<b class="up">+'+goldShort(one)+'</b><small>'+(X.R.y!==1?'개당 · ':'')+(mg>0&&mg<1000?'재료값의 '+mg+'%':'재료 거의 공짜')+'</small>',
-      (f==='all'?esc(X.R.pf)+' · ':'')+'숙련 '+X.R.lv+' · 팔 값 '+goldShort(X.sp)+' · 재료 '+goldShort(X.mc/X.R.y)+(hot?' · <i class="ahhot '+hot[0]+'">'+hot[1]+(X.st&&X.st.sd>=0?' '+(X.st.lo?'최소 ':'')+ahSold(X.st)+'/일':'')+'</i>':''),i<3?'top':'')}).join('')+'</div>';
+      (f==='all'?esc(X.R.pf)+' · ':'')+'숙련 '+X.R.lv+' · 팔 값 '+goldShort(X.sp)+' · 재료 '+goldShort(X.mc/X.R.y)+(hot?'<br><i class="ahhot '+hot[0]+'">'+hot[1]+(X.st&&X.st.sd>=0?' '+(X.st.lo?'최소 ':'')+ahSold(X.st)+'/일':'')+'</i>':''),i<3?'ahtop':'')}).join('')+'</div>';
   if(ok.length>N)h+='<button class="hmore" data-a="ahmore">'+(ok.length-N)+'개 더 보기 ⌄</button>';
   return h+'<p class="ahfn">팔 값 = 지금 최저와 평소 값 중 낮은 쪽 · 수수료 5% 뺌 · 상인 재료는 되팔이 값×4 어림'+(bad||miss?' · '+[bad?'손해 '+bad+'가지':'',miss?'재료 값 모름 '+miss+'가지':''].filter(Boolean).join('·')+' 뺌':'')+'</p>'}
 /* 가방에 있는 것 중 경매장에 팔면 상점보다 꽤 나은 것 (가방 탭 「팔 것」과 같은 기준) */
@@ -3176,7 +3177,7 @@ function ahHotV(c,k,S,H){const cat=ui.ahcat||'all',so=ui.ahso2||'gold';const CT=
     return h+'<p class="ahvd n">팔림 어림은 1시간 간격 시세가 몇 번 더 모이면 나와요'+(H.hs7!=null?' <small>(지난 7일 '+H.hs7+'/3시간)</small>':'')+' · 그동안은 매물이 많은 순이에요</p><div class="ahls">'+top.map(([id,st])=>ahRow(c,k,S,id,ahG(st.ty)+'<small>평소</small>','매물 '+(M.get(id).n||'?')+'건')).join('')+'</div>'}
   has.sort(so==='cnt'?(a,b)=>b[1].sd-a[1].sd:(a,b)=>(b[1].sv||b[1].sd*b[1].ty)-(a[1].sv||a[1].sd*a[1].ty));const N=ui.ahN||20;const mx=has[0]?(so==='cnt'?has[0][1].sd:(has[0][1].sv||has[0][1].sd*has[0][1].ty)):1;
   h+='<div class="ahls">'+has.slice(0,N).map(([id,st],i)=>{const v=so==='cnt'?st.sd:(st.sv||st.sd*st.ty);const hot=ahHot(st);
-    return ahRow(c,k,S,id,(so==='cnt'?'<b>'+(st.lo?'≥':'')+ahSold(st)+'개</b><small>하루</small>':'<b>'+goldShort(v)+'</b><small>하루</small>'),'평소 '+goldShort(st.ty)+(so==='cnt'?' · 하루 약 '+goldShort(v*st.ty):' · 하루 '+(st.lo?'최소 ':'')+ahSold(st)+'개')+(st.st>=0?' · 판매율 '+st.st+'%':'')+'<i class="ahbar"><u style="width:'+Math.max(3,Math.round(v/mx*100))+'%" class="'+(hot?hot[0]:'')+'"></u></i>',i<3?'top':'')}).join('')+'</div>';
+    return ahRow(c,k,S,id,(so==='cnt'?'<b>'+(st.lo?'≥':'')+ahSold(st)+'개</b><small>하루</small>':'<b>'+goldShort(v)+'</b><small>하루</small>'),'평소 '+goldShort(st.ty)+(so==='cnt'?' · 하루 약 '+goldShort(v*st.ty):' · 하루 '+(st.lo?'최소 ':'')+ahSold(st)+'개')+(st.st>=0?' · 판매율 '+st.st+'%':'')+'<i class="ahbar"><u style="width:'+Math.max(3,Math.round(v/mx*100))+'%" class="'+(hot?hot[0]:'')+'"></u></i>',i<3?'ahtop':'')}).join('')+'</div>';
   if(has.length>N)h+='<button class="hmore" data-a="ahmore">'+(has.length-N)+'개 더 보기 ⌄</button>';
   return h+'<p class="ahfn">어림: 남은 시간보다 일찍 사라진 매물을 팔렸다고 봐요(주인이 내린 것도 섞여요) · 「최소」는 간격이 길어 덜 센 값 · 판매율 = 올린 것 중 팔린 비율</p>'}
 /* 🚩 허위매물 체크: ① 터무니없이 비싼 매물이 섞인 것 ② 지금 평소보다 비싼 것 ③ 평소보다 싸게 나온 것 */
@@ -3775,7 +3776,7 @@ function restHtml(c){const L=c.lv,X=myXp(c);let h='';
   const mine=(c.profs||[]).filter(p=>CAMP[p]);if(mine.length)h+='<p class="mute">내 전문기술 물건(숙련 20부터): '+mine.map(p=>esc(p)+' → <b>'+CAMP[p][0]+'</b>('+CAMP[p][1]+')').join(' · ')+'</p>';
   else h+='<p class="mute">전문기술 숙련 20이면 야영지 물건을 만들어요: 대장기술 숯돌 바퀴(힘) · 재봉술 진영 깃발(정신력) · 약초채집 향초(지능) · 채광 자석석(전투력) · 무두질 야영 의자(치명타) 등</p>';
   h+='<p><b>요리 음식</b> 능력치 버프 음식을 먹고 나가세요.</p>';return h}
-/* 레거시(포에버 계정 진척도): 캐릭터당 16점. 모험 트리 — 충분한 휴식 5 → 재능 5(그 트리 5점 뒤) → 모험의 전율 5.
+/* 레거시(포에버 계정 진척도): 캐릭터당 16점. 모험 트리 — 예전 앱 순서(충분한 휴식 → 재능 → 모험의 전율)는 2026-12-12에 Method 순서(모험의 전율 → 충분한 휴식 → 재능 → 야전 의술 1)로 바꿈. 재능은 충분한 휴식 5점 뒤에 열림.
    재능은 「특성 포인트를 10레벨보다 일찍(랭크마다 1레벨)」 받고 51점은 그대로라, 55레벨 무렵까지 늘 특성이 최대 5점 더 많음(15레벨 넘어서도 이득).
    셋째 줄(단골 승객·재료 경제학·집중 연구)은 그 트리에 10점을 먼저 넣어야 열림 → 16점으로는 레벨업 세 가지와 같이 못 찍음 */
 function legacyHtml(c){const L=c.lv;/* Method 유산 빌드 글(10-08) 「레벨업」: 첫 점 모험의 전율 → 충분한 휴식 → 재능 → 야전 의술 1 (예전엔 휴식·재능·전율 순서였음) */
