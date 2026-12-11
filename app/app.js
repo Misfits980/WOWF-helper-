@@ -4917,7 +4917,8 @@ function dqSh(id){const X=QDB&&QDB.get(+id);return !X?'u':X.ns?'n':X.pa?'p':X.sh
 /* 퀘스트 자료(지역·좌표·물건이면 떨구는 몹까지 있음) 먼저, 이름이 영어면 forg 한글 — forg는 지역이 비거나 「시작 아이템」으로만 적힌 게 있었음 */
 function dqNpc(id,w){const d=QD.get(+id)||{};const X=QDB&&QDB.get(+id);const A=X&&X[w]&&X[w][0]?X[w]:null,B=d[w]&&d[w][0]?d[w]:null;if(!A&&!B)return null;
   let n=A&&!latin(A[0])?A[0]:(B&&B[0]&&B[0]!=='시작 아이템'?B[0]:(A?A[0]:B[0]));if(latin(n)&&B){const k=npcKo(d,w);if(k&&!latin(k))n=k}
-  const xy=xyOf(A&&A[2])||xyOf(B&&B[2]);const it=!!(A&&A[3]==='item');return {n,z:(A&&A[1])||(B&&B[1])||'',xy:xy?xy[0].toFixed(0)+', '+xy[1].toFixed(0):'',it,dr:it&&A[4]&&A[4]!==n?A[4]:''}}
+  let z=(A&&A[1])||(B&&B[1])||'',xy=xyOf(A&&A[2])||xyOf(B&&B[2]);if(/^(동부 왕국|칼림도어)$/.test(z)){z='';xy=null}/* 대륙 이름·대륙 좌표는 어디인지 알 수 없어 뺌 */
+  const it=!!(A&&A[3]==='item');return {n,z,xy:xy?xy[0].toFixed(0)+', '+xy[1].toFixed(0):'',it,dr:it&&A[4]&&A[4]!==n?A[4]:''}}
 /* 한 던전 퀘스트의 숫자(던전 고르는 목록에서 씀): 퀘스트 수 · 앞 연계가 남은 것 · 공유 종류별 */
 function dqStat(c,d){const Q=dqOf(c,d).filter(q=>dqIsDone(c,q)||(c.ql||{})[q.id]||!qGone(c,+q.id));const o={n:Q.length,dn:0,pre:0,s:0,p:0,u:0,ns:0};
   Q.forEach(q=>{if(dqIsDone(c,q)){o.dn++;return}const k=dqSh(q.id);o[k==='n'?'ns':k]++;if(QDB&&preChain(q.id,c).some(i=>!mqDone(c,QDB.get(i))))o.pre++});return o}
