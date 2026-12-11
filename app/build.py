@@ -1650,6 +1650,29 @@ for _en, _ko in _IENKO.items():
 # 출처에 영어 이름만 있고 한글 퀘스트 자료로도 못 찾는 클래식 레이드 퀘스트(줄구룹 잔달라 · 안퀴라즈 폐허·사원)
 _RAIDQ_EN = {'Strength of Mount Mugamba', "The Heathen's Brand", 'The Pebble of Kajaro', "The Maelstrom's Tendril",
              'The Path of the Invoker', 'Signet of the Unseen Path', "Conqueror's Crown", 'The Savior of Kalimdor'}
+def _qnew():
+    """퀘스트가 앱 자료에 처음 들어온 날 — 마지막 날부터 30일 안의 것만 (앱 「모든 퀘스트 › 새로 들어옴」·「새」 표시). tools/qdb/quest-meta.py 가 매일 채움"""
+    p = Q / 'quest-added.json'
+    if not p.exists():
+        return {}
+    A = json.loads(rd(p))
+    D = {k: v for k, v in (A.get('d') or {}).items() if v != A.get('base')}
+    if not D:
+        return {}
+    import datetime as _dt
+    last = max(D.values())
+    lim = (_dt.date.fromisoformat(last) - _dt.timedelta(days=30)).isoformat()
+    return {k: v for k, v in D.items() if v >= lim}
+
+
+def _qpend():
+    """게임엔 나왔지만 퀘스트 자료에 아직 없는 새 퀘스트(손으로 적음, Method 출처) — QuestieDB에 들어오면(in) 뺌"""
+    p = Q / 'quests-pending.json'
+    if not p.exists():
+        return []
+    return [{k: v for k, v in e.items() if k not in ('in', 'inDate')} for e in json.loads(rd(p)).get('q', []) if not e.get('in')]
+
+
 def _qcr():
     """퀘스트 자료(2MB)가 오기 전에 쓰는 표: 직업·종족 제한 [cls, rc] · 아이템 출처에 있지만 퀘스트 자료에 없는 퀘스트는 [-1, -1](자료 뒤엔 qGone이 「얻을 수 없음」으로 봄)"""
     qa = _qa if (Q / 'quests.jsonl').exists() else []
@@ -2359,6 +2382,8 @@ data = '\n'.join([
     'const D_QGAME=' + json.dumps([[int(f[0]), int(f[1]), int(f[2]), f[3]] for f in (l.split('|', 3) for l in (rd(Q / 'quest-game.txt').splitlines() if (Q / 'quest-game.txt').exists() else []) if l and not l.startswith('#'))], ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_QX=' + json.dumps([int(x) for x in (rd(Q / 'quests-nolist.txt').split() if (Q / 'quests-nolist.txt').exists() else [])], separators=(',', ':')) + ';',
     'const D_QCR=' + json.dumps(_qcr(), separators=(',', ':')) + ';',
+    'const D_QNEW=' + json.dumps(_qnew(), separators=(',', ':')) + ';',
+    'const D_QPEND=' + json.dumps(_qpend(), ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_QN=' + json.dumps(_qnmap(), ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_HQ=' + json.dumps([int(x) for x in (rd(Q / 'horde-quests.txt').split() if (Q / 'horde-quests.txt').exists() else [])], separators=(',', ':')) + ';',
     'const D_SIMW=' + (rd(F / 'sim-weights.json') if (F / 'sim-weights.json').exists() else '{}') + ';',

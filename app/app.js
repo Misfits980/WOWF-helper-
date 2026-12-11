@@ -724,29 +724,70 @@ function fqHit(c,z,n,id){if(!(c.fq||{})[z+'|'+n])return false;if(!QDB)return tru
   if(G.some(q=>mq[q.id]))return !!mq[id];return G[0].id===+id}
 function qd(c,z,q){return !!(fqHit(c,z,q.nm,q.id)||(q.id&&(c.mq||{})[q.id]))}
 function mqDone(c,q){return !!((c.mq||{})[q.id]||(c.dq||{})[q.id]||fqHit(c,q.z,q.n,q.id))}
+/* 「모든 퀘스트」 종류 칸 — 퀘스트 자료의 k(tools/qdb/quest-meta.py가 매일 붙임). 새 퀘스트가 들어와도 같은 칸으로 들어가요 */
+const QK=[['new','🆕','새로 들어옴'],['zone','🗺️','지역'],['dun','⚔️','던전'],['raid','🐉','레이드·전장'],['rep','🤝','평판'],['cls','🎓','내 직업'],['prof','🛠️','전문기술'],['etc','🎉','축제·기타']];
+const QK_NOTE={zone:'지역마다 모았어요. ⚡ 빠른 레벨업 루트에 없는 퀘스트도 다 있어요.',dun:'던전 퀘스트예요. 받는 곳은 던전 밖일 때가 많아 받는 지역마다 묶었어요 · 던전 탭 「퀘스트」에서도 볼 수 있어요.',raid:'레이드와 전장 퀘스트예요.',rep:'평판을 올려 주는 퀘스트를 세력마다 모았어요.',cls:'',prof:'전문기술 퀘스트와 장인의 계약서(제작)예요.',etc:'축제·행사, 야영, 특별 퀘스트 같은 것들이에요.'};
+const qkOf=q=>{const k=q.k||(q.c==='직업'?'cls':q.c==='던전'?'dun':q.c==='기타'?'etc':'zone');return k==='pvp'?'raid':k==='event'?'etc':k};
+/* 퀘스트가 앱 자료에 처음 들어온 날(data/qdb/quest-added.json, 마지막 30일) — 2주 안이면 「새」 */
+const qAdd=id=>(typeof D_QNEW!=='undefined'&&D_QNEW[id])||'';
+const qAddNew=id=>{const d=qAdd(id);return d&&Date.now()-new Date(d+'T00:00:00+09:00').getTime()<15*864e5?d:''};
+const qMD=d=>(+d.slice(5,7))+'/'+(+d.slice(8,10));
+const qAddTag=id=>{const d=qAddNew(id);return d?'<span class="qadd" title="'+(+d.slice(5,7))+'월 '+(+d.slice(8,10))+'일에 새로 들어온 퀘스트">새 '+qMD(d)+'</span>':''};
+const qPend=()=>typeof D_QPEND!=='undefined'?D_QPEND:[];
+function qNewN(c){if(!QDB)return 0;let n=0;for(const q of QDB.values())if(qAddNew(q.id)&&qdbOk(c,q)&&!exOut(c,q)&&!mqDone(c,q))n++;return n}
+/* 게임엔 나왔지만 퀘스트 자료(QuestieDB)엔 아직 없는 새 퀘스트 — Method 글 사실만. 자료에 들어오면 매일 가져오기가 뺌 */
+function qPendCard(c,list,title){if(!list.length)return '';const T=list.filter(e=>e.k==='tier'),O=list.filter(e=>e.k!=='tier');
+  let h='<div class="card qpend"><b class="qph">📌 '+(title||'게임엔 나왔지만 퀘스트 자료엔 아직 없는 퀘스트')+'</b><p class="note">Method 글에서 확인한 것만 적었어요. 퀘스트 자료에 들어오면 여기서 빠지고 다른 퀘스트처럼 나와요.</p>';
+  h+=O.map(e=>'<div class="qpr"><span class="lvb '+lvCls(e.lv,c.lv)+'">'+e.lv+'</span><span class="t"><b>'+esc(e.en)+' <em>영어 이름</em></b><span>'+esc(e.z+(e.who?' · '+e.who:''))+'</span><span>'+esc(e.start)+'</span>'+(e.what?'<span>→ '+esc(e.what)+'</span>':'')+'<a href="'+esc(e.u)+'" target="_blank" rel="noopener">Method 글 ('+qMD(e.d)+') ›</a></span></div>').join('');
+  if(T.length)h+='<div class="qpr"><span class="lvb">60</span><span class="t"><b>T1 증표 바꾸기 퀘스트 '+T.length+'개</b><span>'+esc(T[0].who+' · '+T[0].z)+' — 타락한 증표를 가져가면 부위마다 받아요</span><span>'+T.map(e=>esc(e.slot)+' '+esc(e.en)).join(' · ')+'</span><button class="btn sm" data-a="qmode" data-k="tier">티어 칸에서 보기 ›</button></span></div>';
+  return h+'</div>'}
+function qNewView(c,all){const L=c.lv;const nq=all.filter(q=>qAdd(q.id));
+  let h='<p class="note">요즘 게임에 새로 생겨 우리 퀘스트 자료에 들어온 퀘스트예요. 날짜는 앱 자료에 들어온 날이고(게임에 나온 날과 하루 이틀 다를 수 있어요), 내 캐릭터가 받을 수 있는 것만 보여요.</p>'+qPendCard(c,qPend());
+  if(!nq.length)return h+'<p class="empty-st">최근 한 달 동안 새로 들어온 퀘스트가 없어요.</p>';
+  const D={};nq.forEach(q=>{(D[qAdd(q.id)]=D[qAdd(q.id)]||[]).push(q)});const ds=Object.keys(D).sort().reverse();const KL={};QK.forEach(x=>KL[x[0]]=x[2]);
+  const can=q=>!mqDone(c,q)&&q.m<=L&&q.lv>=L-5;
+  return h+ds.map((d,i)=>{const qs=D[d].sort((a,b)=>can(b)-can(a)||mqDone(c,a)-mqDone(c,b)||QK.findIndex(x=>x[0]===qkOf(a))-QK.findIndex(x=>x[0]===qkOf(b))||a.lv-b.lv||a.id-b.id);const nNow=qs.filter(can).length;
+    return '<details class="qnday"'+(i<2||ui.qndo===d?' open':'')+'><summary><b>'+(+d.slice(5,7))+'월 '+(+d.slice(8,10))+'일</b><span>'+qs.length+'개'+(nNow?' · <b class="gd">지금 할 만한 것 '+nNow+'개</b>':'')+'</span><span class="cv">⌄</span></summary><div class="sgl">'+qs.map(q=>mqRow(c,q,0,0,KL[qkOf(q)]+' · '+q.z)).join('')+'</div></details>'}).join('')}
 function mapView(c){const L=c.lv;
   if(!QDB){qdbLoad();return ldNote('qdb','맵 전체 퀘스트를 불러오는 중이에요…','empty-st')}
   if(!QDB.size)return '<p class="empty-st">퀘스트 자료를 못 불러왔어요. 잠시 뒤에 다시 열어 주세요.</p>';
-  const all=[...QDB.values()].filter(q=>qdbOk(c,q)&&!exOut(c,q)&&q.z&&q.c!=='던전');
-  const Z={};for(const q of all){const k=q.c+'|'+q.z;(Z[k]=Z[k]||{c:q.c||'기타',z:q.z,q:[]}).q.push(q)}
-  const zs=Object.values(Z).map(o=>{const lv=o.q.filter(q=>q.m>0&&q.lv-q.m<=12).map(q=>q.lv).filter(x=>x>0).sort((a,b)=>a-b);o.lo=lv[Math.floor(lv.length*.1)]||0;o.hi=lv[Math.min(lv.length-1,Math.floor(lv.length*.9))]||0;o.mid=lv[Math.floor(lv.length/2)]||0;o.done=o.q.filter(q=>mqDone(c,q)).length;return o});
-  const sec=routeOf(c).find(S=>L>=S.a&&L<=S.b);const myZ=sec?sec.z.split(' · ')[0]:'';
-  let mc=ui.mc||(zs.find(o=>o.z===myZ)||{}).c||'동부 왕국';
-  let h='<p class="note">포에버 퀘스트 <b>'+all.length.toLocaleString()+'개</b>를 지역마다 모았어요. ⚡ 빠른 레벨업 루트에 없는 퀘스트도 다 있어요.</p>';
-  h+='<div class="chips">'+MC_ORDER.filter(m=>zs.some(o=>o.c===m)).map(m=>'<button class="chip'+(mc===m?' on':'')+'" data-a="mc" data-k="'+m+'">'+(MC_IC[m]||'')+' '+m+'</button>').join('')+'</div>';
-  if(ui.mz&&ui.mz.startsWith('?|')){const zn=ui.mz.slice(2);const k=Object.keys(Z).find(k=>k.endsWith('|'+zn));ui.mz=k||null;if(k)mc=ui.mc=Z[k].c}
-  const zk=ui.mz&&Z[ui.mz]?ui.mz:null;
+  const all=[...QDB.values()].filter(q=>qdbOk(c,q)&&!exOut(c,q)&&q.z);
   const CKO={warrior:'전사',paladin:'성기사',hunter:'사냥꾼',rogue:'도적',priest:'사제',shaman:'주술사',mage:'마법사',warlock:'흑마법사',druid:'드루이드'}[c.cls]||'';
-  if(!zk){const list=zs.filter(o=>o.c===mc&&(mc!=='직업'||o.z.startsWith(CKO+' '))).sort((a,b)=>a.mid-b.mid||a.z.localeCompare(b.z));
-    return h+list.map(o=>{const n=o.q.filter(q=>q.lv>=L-3&&q.lv<=L+3&&q.m<=L&&!mqDone(c,q)).length;const fit=n>=3;
-      return '<button class="zr mz'+(fit?' fit':'')+'" data-a="mz" data-k="'+esc(o.c+'|'+o.z)+'"><span class="lvb '+(fit?'lv-y':L>o.hi?'lv-x':'')+'">'+(o.lo&&o.hi?o.lo+'–'+o.hi:'—')+'</span><b>'+esc(o.z)+'</b><span class="sub">퀘스트 '+o.q.length+'개'+(o.done?' · '+o.done+'개 끝냄':'')+(fit&&n?' · <b class="gd">지금 할 만한 것 '+n+'개</b>':'')+'</span></button>'}).join('')}
+  const canNow=q=>!mqDone(c,q)&&q.m<=L&&q.lv>=L-3&&q.lv<=L+3;
+  const Z={};for(const q of all){const k=q.c+'|'+q.z;(Z[k]=Z[k]||{key:k,c:q.c||'기타',z:q.z,k:qkOf(q),q:[]}).q.push(q)}
+  /* 평판: 앱이 아는 세력(FAC)마다 그 세력 평판을 주는 퀘스트 + 아직 자료에 없는 새 퀘스트 */
+  Object.keys(FAC).forEach(f=>{const F=FAC[f];const qs=facQ(f).filter(q=>qdbOk(c,q)&&!exOut(c,q)&&q.z);const pd=qPend().filter(e=>e.fid===+f);if(!qs.length&&!pd.length)return;Z['평판|'+f]={key:'평판|'+f,c:'평판',z:F.nm,k:'rep',fid:+f,q:qs,pd,lv0:F.lv,pvp:F.pvp}});
+  const zs=Object.values(Z).filter(o=>o.k!=='cls'||o.z.startsWith(CKO+' ')).map(o=>{const lv=o.q.filter(q=>q.m>0&&q.lv-q.m<=12).map(q=>q.lv).filter(x=>x>0).sort((a,b)=>a-b);o.lo=lv[Math.floor(lv.length*.1)]||0;o.hi=lv[Math.min(lv.length-1,Math.floor(lv.length*.9))]||0;o.mid=lv[Math.floor(lv.length/2)]||0;if(o.k==='rep'&&o.lv0){o.lo=o.lv0[0];o.hi=o.lv0[1];o.mid=o.lv0[0]}o.done=o.q.filter(q=>mqDone(c,q)).length;o.now=o.q.filter(canNow).length+(o.pd?o.pd.filter(e=>e.lv<=L+3&&e.lv>=L-3).length:0);o.nw=o.q.filter(q=>qAddNew(q.id)).length+(o.pd?o.pd.length:0);return o});
+  const sec=routeOf(c).find(S=>L>=S.a&&L<=S.b);const myZ=sec?sec.z.split(' · ')[0]:'';
+  /* 다른 화면에서 지역 이름으로 들어오면(?|이름) 지역 칸 먼저, 없으면 던전 등 */
+  if(ui.mz&&ui.mz.startsWith('?|')){const zn=ui.mz.slice(2);const ks=Object.keys(Z).filter(k=>Z[k].z===zn);const k=ks.find(k=>Z[k].k==='zone')||ks[0];ui.mz=k||null;if(k){ui.mk=Z[k].k;if(Z[k].k==='zone')ui.mc=Z[k].c}}
+  let zk=ui.mz&&Z[ui.mz]?ui.mz:null;
+  let mk=zk?Z[zk].k:ui.mk;if(!QK.some(x=>x[0]===mk))mk='zone';ui.mk=mk;
+  const nNew=all.filter(q=>qAddNew(q.id)&&!mqDone(c,q)).length+qPend().length;
+  let h='<div class="chips qkc">'+QK.map(x=>'<button class="chip'+(mk===x[0]?' on':'')+'" data-a="mk" data-k="'+x[0]+'">'+x[1]+' '+x[2]+(x[0]==='new'&&nNew?' <span class="n">'+nNew+'</span>':'')+'</button>').join('')+'</div>';
+  if(mk==='new')return h+qNewView(c,all);
+  let list=zs.filter(o=>o.k===mk);let noBack=0;
+  if(!zk&&mk==='cls'&&list.length===1){zk=list[0].key;noBack=1}
+  if(!zk){let mc=null;
+    if(mk==='zone'){mc=ui.mc||(zs.find(o=>o.z===myZ&&o.k==='zone')||{}).c||'동부 왕국';const cs=MC_ORDER.filter(m=>list.some(o=>o.c===m));if(!cs.includes(mc))mc=cs[0];
+      h+='<p class="note">포에버 퀘스트 <b>'+list.reduce((a,o)=>a+o.q.length,0).toLocaleString()+'개</b>를 '+QK_NOTE.zone+'</p><div class="chips">'+cs.map(m=>'<button class="chip'+(mc===m?' on':'')+'" data-a="mc" data-k="'+m+'">'+(MC_IC[m]||'')+' '+m+'</button>').join('')+'</div>';list=list.filter(o=>o.c===mc)}
+    else if(QK_NOTE[mk])h+='<p class="note">'+QK_NOTE[mk]+'</p>';
+    if(mk==='rep')list.sort((a,b)=>(a.pvp?1:0)-(b.pvp?1:0)||a.lo-b.lo||a.hi-b.hi||a.z.localeCompare(b.z));else list.sort((a,b)=>a.mid-b.mid||a.z.localeCompare(b.z));
+    if(!list.length)return h+'<p class="empty-st">'+(mk==='cls'?'내 직업 퀘스트가 자료에 없어요.':'여기엔 내 캐릭터가 받을 퀘스트가 없어요.')+'</p>';
+    /* 지금 레벨에 맞는 곳 먼저, 나머지는 레벨 순 */
+    const fit=o=>o.now>=(o.k==='zone'?3:1);const A=list.filter(fit),B=list.filter(o=>!fit(o));
+    const row=o=>{const f=fit(o);return '<button class="zr mz'+(f?' fit':'')+'" data-a="mz" data-k="'+esc(o.key)+'"><span class="lvb '+(f?'lv-y':L>o.hi?'lv-x':'')+'">'+(o.lo&&o.hi?(o.lo===o.hi?o.lo:o.lo+'–'+o.hi):'—')+'</span><b>'+esc(o.z)+(o.pvp?' <small class="mute">전장</small>':'')+'</b><span class="sub">'+(o.q.length?'퀘스트 '+o.q.length+'개'+(o.done?' · '+o.done+'개 끝냄':'')+(o.nw?' · <b class="nw">새 '+o.nw+'</b>':''):'<b class="nw">새 퀘스트 '+o.nw+'개</b> · 퀘스트 자료엔 아직 없어요')+(f&&o.now?' · <b class="gd">지금 할 만한 것 '+o.now+'개</b>':'')+'</span></button>'};
+    return h+(A.length&&B.length?'<div class="zdiv">🎯 지금 레벨에 맞는 곳</div>':'')+A.map(row).join('')+(A.length&&B.length?'<div class="zdiv">다른 곳 · 레벨 순</div>':'')+B.map(row).join('')}
   const o=Z[zk];let f=ui.mf||'now';if(f==='near')f='now';
   const can=q=>!mqDone(c,q)&&q.m<=L&&q.lv>=L-5&&q.lv<=L+3;
   const nNow=o.q.filter(can).length,nLeft=o.q.filter(q=>!mqDone(c,q)).length;
   let qs=o.q.slice().sort((a,b)=>a.lv-b.lv||a.m-b.m||a.id-b.id);
   if(f==='now')qs=qs.filter(can);else if(f==='left')qs=qs.filter(q=>!mqDone(c,q));
-  h='<div class="mzh"><button class="btn sm ghost" data-a="mz" data-k="">◀</button><h3>'+esc(o.z)+' <small class="mute">Lv '+o.lo+'–'+o.hi+'</small></h3></div>';
-  {const zi=zoneItems(c,o.z);const gN=zi.list.filter(x=>x.g>.01).length;h+='<details class="card zinfo"'+(ui.zinfo?' open':'')+'><summary>🗺️ 이 지역 정보'+(gN?' · <span class="zg">⭐ 좋은 장비 '+gN+'개</span>':' · 얻는 장비')+'</summary>'+(ui.zinfo?zoneInfo(c,o.z,{n:5}):'')+'</details>'}
+  const geo=o.k==='zone';
+  h+='<div class="mzh">'+(noBack?'':'<button class="btn sm ghost" data-a="mz" data-k="">◀</button>')+'<h3>'+esc(o.z)+(o.lo?' <small class="mute">Lv '+(o.lo===o.hi?o.lo:o.lo+'–'+o.hi)+'</small>':'')+'</h3></div>';
+  if(geo){const zi=zoneItems(c,o.z);const gN=zi.list.filter(x=>x.g>.01).length;h+='<details class="card zinfo"'+(ui.zinfo?' open':'')+'><summary>🗺️ 이 지역 정보'+(gN?' · <span class="zg">⭐ 좋은 장비 '+gN+'개</span>':' · 얻는 장비')+'</summary>'+(ui.zinfo?zoneInfo(c,o.z,{n:5}):'')+'</details>'}
+  if(o.k==='rep'){const F=FAC[o.fid];if(F&&F.how)h+='<p class="note">🤝 '+esc(F.how)+'</p>';if(o.pd&&o.pd.length)h+=qPendCard(c,o.pd,'이 평판의 새 퀘스트 · 퀘스트 자료엔 아직 없어요')}
+  if(!o.q.length)return h;
   h+='<div class="chips seg">'+[['now','지금 할 수 있는 것',nNow],['left','안 끝낸 것',nLeft],['all','전부',o.q.length]].map(x=>'<button class="chip'+(f===x[0]?' on':'')+'" data-a="mf" data-k="'+x[0]+'">'+x[1]+' <span class="n">'+x[2]+'</span></button>').join('')+'</div>';
   if(!qs.length){h+='<p class="empty-st">'+(f==='now'?'레벨 '+L+'에 지금 받을 수 있는 퀘스트가 여기엔 없어요.':'남은 퀘스트가 없어요.')+'</p>';if(f==='now'&&nLeft)h+='<button class="btn ghost full sm" data-a="mf" data-k="left">안 끝낸 퀘스트 '+nLeft+'개 보기</button>';return h}
   /* 연계는 한 묶음, 같은 이름은 한 줄 */
@@ -756,7 +797,7 @@ function mapView(c){const L=c.lv;
   const byNm={};G.forEach(g=>{if(g.q)(byNm[g.q.n]=byNm[g.q.n]||[]).push(g)});
   const G2=G.filter(g=>!g.q||byNm[g.q.n][0]===g);
   /* 마을(거점)별로 묶기 */
-  const CL=[];const hubOf=q=>{const g=q.g||[];if(g[1]&&g[1]!==o.z)return ['다른 지역에서 받기',998];if(!g[2])return ['아이템·필드에서 시작',999];
+  const CL=[];const hubOf=q=>{const g=q.g||[];if(!geo){const w=g[1]||(o.k==='rep'?q.z:'');return w?[w+'에서 받기',(o.k==='rep'?q.lv:0)]:['아이템·필드에서 시작',999]}if(g[1]&&g[1]!==o.z)return ['다른 지역에서 받기',998];if(!g[2])return ['아이템·필드에서 시작',999];
     const [x,y]=g[2].split(',').map(Number);const H=QHUB[o.z];if(H){let bi=-1,bd=1e9;H.forEach((h,i)=>{const d=Math.hypot(h[1]-x,h[2]-y);if(d<bd){bd=d;bi=i}});if(bd<12)return [H[bi][0],bi]}
     let cl=CL.find(k=>Math.hypot(k.x-x,k.y-y)<9);if(!cl){cl={x,y,n:(g[0]||'?')+' 근처',i:100+CL.length};CL.push(cl)}return [cl.n,cl.i]};
   const HB={};G2.forEach(g=>{const [n,i]=hubOf(g.at);(HB[n]=HB[n]||{n,i,g:[],lv:99,now:0}).g.push(g);HB[n].lv=Math.min(HB[n].lv,g.at.lv)});
@@ -810,7 +851,7 @@ function mqRow(c,q,inCh,same,where){const d=mqDone(c,q),L=c.lv,lock=q.m>L;const 
   const pf=d?null:preFirst(c,q.id);const tags=(pf?'<span class="tag pre">먼저 「'+esc(pf.n)+'」</span>':'')+(ch?'<span class="tag">🔗 연계 '+(ch.findIndex(r=>r[6]===q.id)+1)+'/'+ch.length+'</span>':'')+(lock?'<span class="tag">'+mTxt(q)+'</span>':'')+(q.rep?'<span class="tag">반복</span>':'')+(q.cls?'<span class="tag">직업 전용</span>':'')+(q.rc?'<span class="tag">종족 전용</span>':'')+(!d&&exPeers(c,q).length?'<span class="tag" title="'+esc(exLine(c,q))+'">택1</span>':'');
   const body=parch(c,q.id,{nm:q.n,obj:q.o,place:esc(q.z),tags,done:d,kind:'mq',ck:String(q.id),pre:q.pre||q.pre1});
   let sub=taskShort({id:q.id,obj:q.o});if(!sub)sub=(q.o||'').slice(0,40);if(lock)sub='🔒 '+mTxt(q)+' · '+sub;else if(pf)sub='🔒 먼저 「'+pf.n+'」 · '+sub;if(where)sub='📍 '+where+' · '+sub;
-  return qFold({key:'m'+q.id,qd:q.id,lite:1,sub,done:d,lock:lock||(!!pf&&!!c.imported),lv:q.lv,nm:q.n,body,side:(qStar(c,q.id)?'<span class="qstar" title="나한테 좋은 장비 보상">⭐</span>':'')+(q.id>=10000?qico('fnew'):'')+(q.cls?qico('cls'):'')+(same?'<span class="lk">같은 퀘 '+same+'개</span>':ch?qico('chain'):'')})}
+  return qFold({key:'m'+q.id,qd:q.id,lite:1,sub,done:d,lock:lock||(!!pf&&!!c.imported),lv:q.lv,nm:q.n,body,side:qAddTag(q.id)+(qStar(c,q.id)?'<span class="qstar" title="나한테 좋은 장비 보상">⭐</span>':'')+(q.id>=10000?qico('fnew'):'')+(q.cls?qico('cls'):'')+(same?'<span class="lk">같은 퀘 '+same+'개</span>':ch?qico('chain'):'')})}
 (window.requestIdleCallback||((f)=>setTimeout(f,1)))(()=>setTimeout(qdbLoad,4000));
 function questById(id){for(const k of [RACE_START[(me()||{}).race]||'dwarf-gnome',...Object.keys(ROUTE)])for(const S of ROUTE[k]||[])for(const q of S.q)if(q.id===id)return {q,z:q.gz||q.sz};
   for(const d of DGS)for(const q of d.q)if(q.id===id)return {q:Object.assign({},q,{dg:d}),z:d.ko,dg:d};return null}
@@ -3559,7 +3600,7 @@ function lvHelp(c,S,NX){if(!WLD)wldLoad();if(!QDB)qdbLoad();const L=c.lv;const C
   else if(cq.length){const now=cq.filter(q=>(q.m||0)<=L),soon=cq.filter(q=>(q.m||0)>L);
     rows.push(['cls',qico('cls'),CKO+' 직업 퀘스트 '+now.length+'개'+(soon.length?' · 곧 '+soon.length+'개':''),
       now.slice(0,4).map(q=>'<button class="lhq" data-a="qopen" data-k="'+q.id+'"><span class="qlv '+lvCls(q.lv,L)+'">'+q.lv+'</span><span class="t"><b>'+esc(q.n)+'</b><span>'+(q.g&&q.g[3]==='item'?'📦 아이템으로 시작 · '+esc(q.z||''):q.g&&q.g[0]?esc(q.g[0])+' · '+esc(q.g[1]||'')+(q.g[2]?' '+xyTxt(q.g[2]):''):'')+(exPeers(c,q).length?' · <b class="ex1">택1: '+exPeers(c,q).slice(0,2).map(x=>esc(x.n)).join('·')+(exPeers(c,q).length>2?' 등':'')+'과 하나만</b>':'')+'</span></span>'+(q.id>=10000?qico('fnew'):'')+'</button>').join('')
-      +(now.length>4?'<button class="lhm" data-a="qcls">나머지 '+(now.length-4)+'개는 맵 전체 › 직업에서</button>':'')
+      +(now.length>4?'<button class="lhm" data-a="qcls">나머지 '+(now.length-4)+'개는 모든 퀘스트 › 내 직업에서</button>':'')
       +(soon.length?'<p class="mute">🔒 '+soon.slice(0,3).map(q=>esc(q.n)+' ('+q.m+'레벨)').join(' · ')+'</p>':'')])}
   else{let nm=99,nq=null;for(const q of QDB.values()){if(q.cls&&qdbOk(c,q)&&!mqDone(c,q)&&!exOut(c,q)&&!/행사|축제|침공/.test(q.z||'')&&(q.m||0)>L&&(q.m||0)<nm&&!q.pre1&&!(q.pre&&q.pre.length)){nm=q.m;nq=q}}
     rows.push(['cls',qico('cls'),CKO+' 직업 퀘스트','<p class="mute">지금 레벨에 할 직업 퀘스트는 없어요.'+(nq?' 다음은 <b>'+nm+'레벨</b> 「'+esc(nq.n)+'」('+esc(nq.g&&nq.g[1]||nq.z||'')+')부터예요.':'')+'</p>'])}
@@ -4674,7 +4715,7 @@ function qwin(c,A,B){const [a0,tools]=qcut(A,'tools'),[a1,chain]=qcut(a0,'chain'
 function quest(c){const L=c.lv;if(ui.qmode==='route')ui.qmode='rec';const qm=ui.qmode||'rec';if(qm!=='atlas')ui.amForce=0;const q0=(ui.qsrch||'').trim();
   let h='<div class="wrap"><div class="qsearch"><span>'+qico('quest')+'</span><input class="inp" placeholder="퀘스트·장비·던전·NPC·지역 이름으로 찾기" value="'+esc(ui.qsrch||'')+'" data-c="qsrch">'+(q0?'<button class="x2" data-a="qsclr">✕</button>':'')+'</div>';
   h+='<div id="qsres">'+(q0?qSearchHtml(c,q0):'')+'</div><div id="qbody"'+(q0?' hidden':'')+'>';
-  h+='<div class="chips seg">'+[['rec','레벨업','img/qget.png'],['log','퀘스트창'+(c.ql&&Object.keys(c.ql).length?' '+Object.keys(c.ql).length:''),'img/qturn.png'],['atlas','지도','inv_misc_map_01'],['map','지역 목록','inv_misc_map02'],['tier','티어'+(()=>{const P=c.t1q||{};const n=Object.values(P).filter(v=>v===3).length;return n?' '+n+'/6':''})(),'inv_helmet_15']].map(m=>'<button class="chip'+(qm===m[0]?' on':'')+'" data-a="qmode" data-k="'+m[0]+'">'+gic(m[2])+m[1]+'</button>').join('')+'</div>';
+  h+='<div class="chips seg">'+[['rec','레벨업','img/qget.png'],['log','퀘스트창'+(c.ql&&Object.keys(c.ql).length?' '+Object.keys(c.ql).length:''),'img/qturn.png'],['atlas','지도','inv_misc_map_01'],['map','모든 퀘스트'+(()=>{const n=qNewN(c);return n?' <span class="n nw">새 '+n+'</span>':''})(),'inv_misc_map02'],['tier','티어'+(()=>{const P=c.t1q||{};const n=Object.values(P).filter(v=>v===3).length;return n?' '+n+'/6':''})(),'inv_helmet_15']].map(m=>'<button class="chip'+(qm===m[0]?' on':'')+'" data-a="qmode" data-k="'+m[0]+'">'+gic(m[2])+m[1]+'</button>').join('')+'</div>';
   const end='</div></div>';
   if(qm==='rec')return h+(PVE?qwin(c,recView(c),routeView(c,1)):recView(c)+routeView(c,1))+end;
   if(qm==='log')return h+logView(c)+end;
@@ -6643,7 +6684,7 @@ function bkAskSheet(){return '<div class="sh"><h2>기록 불러오기</h2><butto
 let NAVW='처음',NAVP=null,NAVV=null;
 function navLog(){const k=ui.tab+(ui.tab==='quest'?'/'+(ui.qmode||''):ui.tab==='dungeon'&&ui.dg?'/'+ui.dg:'');
   /* 새로고침 복원용 화면 상태 — 던전을 저절로 골랐는지(dga = 고를 때 레벨, 직접 골랐으면 0)도 같이. 같은 던전을 직접 다시 골라도 남게 이동 기록과 따로 씀 */
-  {const V=JSON.stringify({tab:ui.tab,qmode:ui.qmode,dg:ui.dg,dga:ui.dga&&ui.dga[0]===ui.dg?ui.dga[1]:0,htab:ui.htab||null,fvs:ui.fvs||null,dr:ui.dgRun&&Object.keys(ui.dgRun).length?ui.dgRun:undefined,/* 보던 화면 이어 보기(사용자 결정 2026-12-04): 장비 하위 탭 · 특성 2 보기 · 특성 보기 칩 · 퀘스트 지역 목록에서 고른 대륙·지역 — 이 캐릭터일 때만 되살림 */ci:(me()||{}).id,gsub:ui.gsub||undefined,dsp:ui.dsp==='2'?'2':undefined,tlv:ui.tlv||undefined,mc:ui.qmode==='map'&&ui.mc||undefined,mz:ui.qmode==='map'&&ui.mz&&!ui.mz.startsWith('?|')?ui.mz:undefined,mf:ui.qmode==='map'&&ui.mz&&ui.mf||undefined});/* 홈 아래 탭·포에버 콘텐츠 칸도 (이 탭 화면 상태에만) */if(V!==NAVV){NAVV=V;try{sessionStorage.setItem(LSK('wfh_view'),V)}catch(e){}}}
+  {const V=JSON.stringify({tab:ui.tab,qmode:ui.qmode,dg:ui.dg,dga:ui.dga&&ui.dga[0]===ui.dg?ui.dga[1]:0,htab:ui.htab||null,fvs:ui.fvs||null,dr:ui.dgRun&&Object.keys(ui.dgRun).length?ui.dgRun:undefined,/* 보던 화면 이어 보기(사용자 결정 2026-12-04): 장비 하위 탭 · 특성 2 보기 · 특성 보기 칩 · 퀘스트 지역 목록에서 고른 대륙·지역 — 이 캐릭터일 때만 되살림 */ci:(me()||{}).id,gsub:ui.gsub||undefined,dsp:ui.dsp==='2'?'2':undefined,tlv:ui.tlv||undefined,mc:ui.qmode==='map'&&ui.mc||undefined,mk:ui.qmode==='map'&&ui.mk||undefined,mz:ui.qmode==='map'&&ui.mz&&!ui.mz.startsWith('?|')?ui.mz:undefined,mf:ui.qmode==='map'&&ui.mz&&ui.mf||undefined});/* 홈 아래 탭·포에버 콘텐츠 칸도 (이 탭 화면 상태에만) */if(V!==NAVV){NAVV=V;try{sessionStorage.setItem(LSK('wfh_view'),V)}catch(e){}}}
   if(k===NAVP)return;
   try{const L=JSON.parse(sessionStorage.getItem(LSK('wfh_nav'))||'[]');L.push([new Date().toTimeString().slice(0,8),NAVP||'-',k,NAVW]);sessionStorage.setItem(LSK('wfh_nav'),JSON.stringify(L.slice(-30)))}catch(e){}
   NAVP=k;NAVW='?'}
@@ -6837,7 +6878,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='qmode'){ui.qmode=k;if(ui.amdgr){ui.amdgr=null;ui.am=null;ui.amstep=0}rerender(true);return}
   if(a==='qz'){ui.qz=k;rerender(true);return}
   if(a==='mc'){ui.mc=k;ui.mz=null;rerender(true);return}
-  /* 레벨업 「나머지는 맵 전체 › 직업에서」: 직업 목록으로 — 예전엔 지역 목록(지금 대륙)이 나왔음 */if(a==='qcls'){ui.qmode='map';ui.mc='직업';ui.mz=null;rerender(true);window.scrollTo(0,0);return}
+  /* 「모든 퀘스트」 종류 칸(새로 들어옴·지역·던전·…) */if(a==='mk'){ui.mk=k;ui.mz=null;rerender(true);return}
+  /* 레벨업 「나머지는 맵 전체 › 직업에서」: 직업 목록으로 — 예전엔 지역 목록(지금 대륙)이 나왔음 */if(a==='qcls'){ui.qmode='map';ui.mk='cls';ui.mz=null;rerender(true);window.scrollTo(0,0);return}
   if(a==='mz'){ui.mz=k||null;ui.mf=ui.mf||'near';render();window.scrollTo(0,0);return}
   if(a==='mf'){ui.mf=k;rerender(true);return}
   if(a==='stp'){ui.stopen=ui.stopen||{};ui.stopen[k]=!ui.stopen[k];rerender(true);if(ui.stopen[k]){const e=document.getElementById('stp-'+k);if(e&&b.classList.contains('pin'))e.scrollIntoView({block:'center',behavior:'smooth'})}return}
@@ -7157,7 +7199,7 @@ document.addEventListener('input',e=>{const t=e.target;if(t.dataset.c==='onb-nam
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&(e.target.dataset.c==='lv'||e.target.dataset.c==='onb-lv'))e.target.blur()});
 /* 단추처럼 쓰는 칸(role=button: 레벨업 「이 구간 퀘스트로 바뀌는 장비」 줄 등)도 Enter·스페이스로 누름 */
 document.addEventListener('keydown',e=>{const t=e.target;if((e.key!=='Enter'&&e.key!==' ')||!t||!t.getAttribute||t.getAttribute('role')!=='button'||!t.dataset||!t.dataset.a||/^(BUTTON|A|INPUT|TEXTAREA|SELECT|SUMMARY)$/.test(t.tagName))return;e.preventDefault();t.click()});
-try{const v=JSON.parse(sessionStorage.getItem(LSK('wfh_view'))||'null');if(v&&['home','gear','quest','dungeon','class'].includes(v.tab)){ui.tab=v.tab;if(v.qmode)ui.qmode=v.qmode;if(typeof v.htab==='string')ui.htab=v.htab;if(typeof v.fvs==='string')ui.fvs=v.fvs;if(v.dr&&typeof v.dr==='object'&&!Array.isArray(v.dr)){const o={};Object.keys(v.dr).forEach(i=>{if(typeof v.dr[i]==='string'&&DG[v.dr[i]])o[i]=v.dr[i]});ui.dgRun=o}if(v.dg&&(v.tab==='dungeon'||(ui.dgRun||{})[(me()||{}).id]===v.dg/* 이 창에서 도는 던전은 다른 탭에서 새로고침해도 */)){ui.dg=v.dg;if(v.dga)ui.dga=[v.dg,v.dga]}{const c0=me();if(c0&&v.ci===c0.id){if(['up','rm','bag','cmp','fr'].includes(v.gsub))ui.gsub=v.gsub;if(v.dsp==='2')ui.dsp='2';if(['now','60','me'].includes(v.tlv))ui.tlv=v.tlv;if(MC_ORDER.includes(v.mc))ui.mc=v.mc;/* 지역 키는 그릴 때 지역 목록(Z)에 있어야 씀(mapView) */if(typeof v.mz==='string'&&v.mz.includes('|'))ui.mz=v.mz;if(['near','now','left','all'].includes(v.mf))ui.mf=v.mf}}NAVW='새로고침 복원';if(v.tab==='quest'||v.tab==='dungeon')qdbLoad();if(v.tab==='dungeon')dggLoad()}}catch(e){}
+try{const v=JSON.parse(sessionStorage.getItem(LSK('wfh_view'))||'null');if(v&&['home','gear','quest','dungeon','class'].includes(v.tab)){ui.tab=v.tab;if(v.qmode)ui.qmode=v.qmode;if(typeof v.htab==='string')ui.htab=v.htab;if(typeof v.fvs==='string')ui.fvs=v.fvs;if(v.dr&&typeof v.dr==='object'&&!Array.isArray(v.dr)){const o={};Object.keys(v.dr).forEach(i=>{if(typeof v.dr[i]==='string'&&DG[v.dr[i]])o[i]=v.dr[i]});ui.dgRun=o}if(v.dg&&(v.tab==='dungeon'||(ui.dgRun||{})[(me()||{}).id]===v.dg/* 이 창에서 도는 던전은 다른 탭에서 새로고침해도 */)){ui.dg=v.dg;if(v.dga)ui.dga=[v.dg,v.dga]}{const c0=me();if(c0&&v.ci===c0.id){if(['up','rm','bag','cmp','fr'].includes(v.gsub))ui.gsub=v.gsub;if(v.dsp==='2')ui.dsp='2';if(['now','60','me'].includes(v.tlv))ui.tlv=v.tlv;if(MC_ORDER.includes(v.mc))ui.mc=v.mc;if(QK.some(x=>x[0]===v.mk))ui.mk=v.mk;/* 지역 키는 그릴 때 지역 목록(Z)에 있어야 씀(mapView) */if(typeof v.mz==='string'&&v.mz.includes('|'))ui.mz=v.mz;if(['near','now','left','all'].includes(v.mf))ui.mf=v.mf}}NAVW='새로고침 복원';if(v.tab==='quest'||v.tab==='dungeon')qdbLoad();if(v.tab==='dungeon')dggLoad()}}catch(e){}
 /* 앱 아이콘 꾹 눌러 바로가기(manifest shortcuts): ./?go=rec|side|gear|imp */
 {const go=new URLSearchParams(location.search).get('go');if(go){try{/* go만 지움 — ?qa(시험용 칸)는 남겨 새로고침해도 시험 칸 */history.replaceState(null,'',location.pathname+location.search.replace(/([?&])go=[^&#]*&?/,'$1').replace(/[?&]$/,'')+location.hash)}catch(e){}
   if(me()){if(go==='rec'||go==='side'){ui.tab='quest';ui.qmode='rec';ui.sheet=null}else if(go==='gear'){ui.tab='gear';ui.sheet=null}else if(go==='imp'){ui.sheet='imp'}if(ui.tab!=='dungeon')ui.dg=dgRunOf(me())/* 새로고침 복원이 던전 탭에서 보던 칩을 넣어도 다른 탭으로 열면 이 창의 도는 던전 */

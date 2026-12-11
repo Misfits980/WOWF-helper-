@@ -61,6 +61,8 @@ jobs:
       - run: python3 tools/quest-obj-ko.py
         timeout-minutes: 15
         continue-on-error: true
+      - name: 퀘스트 종류·처음 들어온 날·아직 자료에 없는 새 퀘스트 점검 (앱 「모든 퀘스트」 묶음)
+        run: python3 tools/qdb/quest-meta.py /tmp/qdb
       - name: 클래식 장비 자료로 장비 더하기
         run: |
           git clone -q --depth 1 --filter=blob:none --sparse https://github.com/nexus-devs/wow-classic-items /tmp/nx

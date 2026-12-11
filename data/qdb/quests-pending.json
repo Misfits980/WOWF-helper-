@@ -1,0 +1,102 @@
+{
+ "_": "게임에 새로 나왔지만 퀘스트 자료(QuestieDB)에 아직 없는 퀘스트. Method 글에서 사실만 골라 우리 말로 씀(원문 복사 없음). 매일 tools/qdb/quest-meta.py 가 QuestieDB에 같은 영어 이름·번호가 들어오면 in 에 번호를 적고, 앱은 in 이 있는 줄을 안 보여 줘요(그때부턴 진짜 퀘스트 자료로 나옴). 매주 목요일 확인 때 Method 글이 바뀌었으면 고치기.",
+ "q": [
+  {
+   "en": "The Gods of the Summit",
+   "k": "raid",
+   "fid": 2765,
+   "lv": 60,
+   "z": "하이잘 산",
+   "who": "제레만",
+   "start": "하이잘 정상 레이드 첫 우두머리를 잡은 뒤 제레만에게 받아요",
+   "what": "하이잘의 수호자 평판 200",
+   "u": "https://www.method.gg/wow-forever/guardians-of-hyjal-reputation-guide-and-all-item-rewards-in-wow-forever",
+   "d": "2026-12-10"
+  },
+  {
+   "en": "A Ring of Gems",
+   "id": 97235,
+   "k": "etc",
+   "fid": 2819,
+   "lv": 60,
+   "z": "받는 곳은 아직 몰라요",
+   "who": "",
+   "start": "감시자 평판 우호부터 받을 수 있어요 (누가 주는지는 Method도 아직 안 적었어요)",
+   "what": "반지 하나를 골라요: 방어 · 치유 · 주문 · 물리 공격",
+   "u": "https://www.method.gg/wow-forever/the-watchers-reputation-guide-and-all-reputation-rewards-in-wow-forever",
+   "d": "2026-12-11"
+  },
+  {
+   "en": "The Eyes Of The Spire",
+   "k": "tier",
+   "slot": "머리",
+   "lv": 60,
+   "z": "하이잘 산",
+   "who": "로렌 레이븐록",
+   "start": "오닉시아가 주는 타락한 T1 머리 증표를 가져가면 받아요",
+   "what": "검은바위 첨탑 상층을 처음부터 끝까지",
+   "u": "https://www.method.gg/wow-forever/all-wow-forever-tier-one-raid-sets-sources-and-quests",
+   "d": "2026-12-10"
+  },
+  {
+   "en": "The Weight Of The World",
+   "k": "tier",
+   "slot": "어깨",
+   "lv": 60,
+   "z": "하이잘 산",
+   "who": "로렌 레이븐록",
+   "start": "하이잘 정상에서 나온 타락한 T1 어깨 증표를 가져가면 받아요",
+   "what": "스트라솔름을 끝까지 (Method는 정문·정비용 입구 둘 다인 것 같다고 해요)",
+   "u": "https://www.method.gg/wow-forever/all-wow-forever-tier-one-raid-sets-sources-and-quests",
+   "d": "2026-12-10"
+  },
+  {
+   "en": "Heart of Flesh, Heart of Stone",
+   "k": "tier",
+   "slot": "가슴",
+   "lv": 60,
+   "z": "하이잘 산",
+   "who": "로렌 레이븐록",
+   "start": "하이잘 정상에서 나온 타락한 T1 가슴 증표를 가져가면 받아요",
+   "what": "구체자의 정원을 처음부터 끝까지",
+   "u": "https://www.method.gg/wow-forever/all-wow-forever-tier-one-raid-sets-sources-and-quests",
+   "d": "2026-12-10"
+  },
+  {
+   "en": "Blood Pact",
+   "k": "tier",
+   "slot": "손",
+   "lv": 60,
+   "z": "하이잘 산",
+   "who": "로렌 레이븐록",
+   "start": "타락한 T1 손 증표를 가져가면 받아요 (어느 우두머리가 주는지는 아직 몰라요)",
+   "what": "혈투의 전장: 서쪽을 처음부터 끝까지",
+   "u": "https://www.method.gg/wow-forever/all-wow-forever-tier-one-raid-sets-sources-and-quests",
+   "d": "2026-12-10"
+  },
+  {
+   "en": "A Kingly Tribute",
+   "k": "tier",
+   "slot": "다리",
+   "lv": 60,
+   "z": "하이잘 산",
+   "who": "로렌 레이븐록",
+   "start": "타락한 T1 다리 증표를 가져가면 받아요 (어느 우두머리가 주는지는 아직 몰라요)",
+   "what": "혈투의 전장: 북쪽을 처음부터 끝까지",
+   "u": "https://www.method.gg/wow-forever/all-wow-forever-tier-one-raid-sets-sources-and-quests",
+   "d": "2026-12-10"
+  },
+  {
+   "en": "The Path Of Frost",
+   "k": "tier",
+   "slot": "발",
+   "lv": 60,
+   "z": "하이잘 산",
+   "who": "로렌 레이븐록",
+   "start": "하이잘 정상에서 나온 타락한 T1 발 증표를 가져가면 받아요",
+   "what": "스칼로맨스를 처음부터 끝까지",
+   "u": "https://www.method.gg/wow-forever/all-wow-forever-tier-one-raid-sets-sources-and-quests",
+   "d": "2026-12-10"
+  }
+ ]
+}

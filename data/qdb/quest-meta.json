@@ -1,0 +1,30 @@
+{
+ "_": "퀘스트 자료 정리 점검 (tools/qdb/quest-meta.py)",
+ "date": "2026-12-12",
+ "n": 4149,
+ "kinds": {
+  "zone": 2574,
+  "cls": 441,
+  "dun": 213,
+  "etc": 137,
+  "prof": 240,
+  "event": 215,
+  "pvp": 75,
+  "raid": 254
+ },
+ "newToday": [],
+ "unsorted": {},
+ "noLvOrZone": [],
+ "latinNames": 86,
+ "pendingNowIn": [],
+ "pendingLeft": [
+  "The Gods of the Summit",
+  "A Ring of Gems",
+  "The Eyes Of The Spire",
+  "The Weight Of The World",
+  "Heart of Flesh, Heart of Stone",
+  "Blood Pact",
+  "A Kingly Tribute",
+  "The Path Of Frost"
+ ]
+}
