@@ -4321,7 +4321,8 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 .pfqs>li>div{flex:1;min-width:0}.pfqs>li>div>b{display:block;font-size:calc(14px*var(--fs,1));color:#f1e6cf;line-height:1.35}
 .pfqs>li>div>p{margin:3px 0 0;font-size:calc(12.5px*var(--fs,1));line-height:1.45;color:#cfc4ad}
 .pfqs>li>.btn{flex:none;align-self:center}
-.pfqi{display:flex;align-items:center;gap:6px;margin:4px 0}.pfqi b{font-size:calc(13px*var(--fs,1));color:#f1e6cf}.pfqi small{font-size:calc(11.5px*var(--fs,1));color:var(--mute)}
+.pfqi{display:flex;align-items:center;gap:6px;margin:4px 0}.pfqi .pic{flex:none}.pfqi b{font-size:calc(13px*var(--fs,1));color:#f1e6cf;white-space:nowrap;flex:none}.pfqi small{font-size:calc(11.5px*var(--fs,1));color:var(--mute);flex:1;min-width:0}
+.pfqb .hcap.off>span,.pfqb .hcap.off>b small{color:var(--mute)}.pfqb .hcap.off>b small{font-size:calc(11.5px*var(--fs,1))}
 .pfqf{display:flex;flex-direction:column;gap:5px;margin-top:4px}
 .pfqf>span{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;column-gap:6px;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,.30);box-shadow:inset 0 0 0 1px rgba(107,81,38,.45)}
 .pfqf>span>.pic{grid-row:1}.pfqf>span>b{grid-row:1;font-size:calc(13px*var(--fs,1));color:#f1e6cf}.pfqf>span>em{grid-row:1;justify-self:end;font-style:normal;font-size:calc(11.5px*var(--fs,1));color:var(--gold)}
@@ -4344,7 +4345,7 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=108dc716" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v03d733 @12/12 03:22 */
+<script>/* v5e8434 @12/12 03:23 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -4358,7 +4359,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 /* 아이폰 상태 표시줄 높이 시험(주소에 ?sat=59): 컴퓨터 브라우저엔 상태 표시줄이 없어 위쪽 여백(--sat)을 직접 넣어 봄 */{const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/12 03:22';
+const BUILD='12/12 03:23';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -10880,15 +10881,15 @@ function pfFastH(c,P0,P,sk,cap,sh){const M=(typeof PROFS_M!=='undefined'&&PROFS_
   const TL=[[done?'끝':300-sk,'300까지','숙련'],P.steps?[nAll.toLocaleString(),'만들기','번']:[gn?+gn[0]-sk:'—','다음 대상까지',gn?'숙련':''],[ranks,'남은 등급 배우기','번'],P.steps?[IT.length,'미리 살 도안','개']:[(F.pair||[]).length,'같이 올릴 기술','개']];
   h+='<div class="pfqt">'+TL.map(t=>'<div><span>'+t[1]+'</span><b>'+t[0]+'<small>'+t[2]+'</small></b></div>').join('')+'</div>';
   /* 등급 막대 4개 — 장비 탭 적중 막대와 같은 모양 */
-  h+='<div class="pfqb">'+PROF_RANK.map((r,i)=>{const lo=i?PF_CAP[i-1]:0,hi=PF_CAP[i];const v=Math.max(0,Math.min(hi,sk)-lo);const f=v/(hi-lo);const st=f>=1?'full':sk>=lo&&sk<hi&&cap===hi?'near':'low';
-    return '<div class="hcap '+st+'"><span>'+esc(r[0])+' <small>레벨 '+PF_REQ[i][0]+'</small></span><b>'+(lo+v)+'<small>/'+hi+'</small></b><i style="width:'+Math.round(f*100)+'%"></i></div>'}).join('')+'</div></div>';
+  h+='<div class="pfqb">'+PROF_RANK.map((r,i)=>{const lo=i?PF_CAP[i-1]:0,hi=PF_CAP[i];const v=Math.max(0,Math.min(hi,sk)-lo);const f=v/(hi-lo);const st=f>=1?'full':sk<lo?'off':sk>=lo&&sk<hi&&cap===hi?'near':'low';
+    return '<div class="hcap '+st+'"><span>'+esc(r[0])+' <small>레벨 '+PF_REQ[i][0]+'</small></span><b>'+(st==='off'?'<small>'+lo+'–'+hi+'</small>':(lo+v)+'<small>/'+hi+'</small>')+'</b><i style="width:'+Math.round(f*100)+'%"></i></div>'}).join('')+'</div></div>';
   if(done)return h+'<p class="note">다 올렸어요. 포에버 탭에서 캠프 물건·던전 도안을 보세요.</p>'+pfFastTips(F,M);
   const L=[];
   /* 1. 재료 먼저 */
   if(sh&&sh.n){const vn=[...sh.need.keys()].filter(nm=>pfSrc(nm,P)[0]==='v').length;
     L.push(['재료를 한 번에 사 두기',sk+' → '+pfTg(sk,cap)+' 재료 '+sh.need.size+'가지'+(vn?', 그중 상인 '+vn+'가지':'')+' · 장보기 탭에 목록이 있어요','<button class="btn sm ghost" data-a="pftab" data-k="shop">장보기 열기</button>'])}
   /* 2. 도안 미리 */
-  if(P.steps)L.push(['도안 미리 사기',IT.length?IT.slice(0,4).map(x=>'<span class="pfqi">'+(picoOf(x.s[2])?'<span class="pic xs" style="background-image:url('+ICO(picoOf(x.s[2]))+')"></span>':'')+'<b>'+esc(String(x.s[2]).replace(/\s*\(.*$/,''))+'</b><small>숙련 '+(x.s[6].slice(1)||x.a)+(x.s[5]?' · '+esc(String(x.s[5]).split(' · ').filter(t=>/도안|조제법|설계도|요리법|옷본|주문식|상인|드랍|퀘스트/.test(t)).slice(0,1).join('')):'')+'</small></span>').join('')+(IT.length>4?'<small>그 밖 '+(IT.length-4)+'개는 배우는 곳 탭</small>':''):'남은 단계는 모두 교관에게서 배워요',''])
+  if(P.steps)L.push(['도안 미리 사기',IT.length?IT.slice(0,4).map(x=>'<span class="pfqi"><span class="pic xs" style="background-image:url('+ICO(picoOf(x.s[2])||'inv_scroll_03')+')"></span>'+'<b>'+esc(String(x.s[2]).replace(/\s*\(.*$/,''))+'</b><small>숙련 '+(x.s[6].slice(1)||x.a)+(x.s[5]?' · '+esc(String(x.s[5]).split(' · ').filter(t=>/도안|조제법|설계도|요리법|옷본|주문식|상인|드랍|퀘스트/.test(t)).slice(0,1).join('')):'')+'</small></span>').join('')+(IT.length>4?'<small>그 밖 '+(IT.length-4)+'개는 배우는 곳 탭</small>':''):'남은 단계는 모두 교관에게서 배워요',''])
   /* 3. 다음 등급 미리 */
   if(cap<300){const r=PF_CAP.indexOf(cap)+2;const rq=PF_REQ[r-1];const bk=pfBook(P,r);const tr=bk?null:pfTr(c,P,r)[0];
     L.push([esc(PROF_RANK[r-1][0])+' 등급은 '+rq[1]+'에 배우기','상한 '+cap+'에 닿기 전에 배워 두면 멈추지 않아요 · 레벨 '+rq[0]+(c.lv<rq[0]?' (지금 '+c.lv+')':'')+' · '+(bk?esc(bk[4])+' — '+esc(bk[1]):tr?esc(tr[0])+' ('+esc(tr[1])+')':'교관'),''])}
