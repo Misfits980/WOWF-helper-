@@ -2060,6 +2060,8 @@ html.fits,html.fits body{overscroll-behavior-y:none}
 .setp{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}
 .setpi{font-size:12px;padding:3px 8px;border-radius:7px;border:1px solid var(--line);background:none;color:var(--mute)}
 .setpi.own{color:#9fd59f;border-color:#3d6b3d}
+.setpi.bag{color:#d8cfb8;border-style:dashed}
+.seth small.mute{font-size:11.5px;white-space:nowrap}.seth .setg{font-size:10.5px;font-weight:600;color:#9fc3e8;border:1px solid #35506b;border-radius:6px;padding:1px 5px;margin-left:4px;vertical-align:1px}
 .setb p{margin:3px 0;font-size:12.5px;color:var(--mute)}.setb p.on{color:#9fd59f}.setb b{color:inherit}
 .rmr i.rk{font-style:normal;font-size:11px;color:#ffcf6a;border:1px solid #6b5420;border-radius:6px;padding:0 5px;margin-left:4px}
 .rpk{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 4px;padding:8px 10px;border-radius:10px;background:#1a2230;border:1px solid #2f4a66}
@@ -2801,6 +2803,11 @@ h4.pfg{margin:12px 0 4px;font-size:13px;color:#e8c06a}h4.pfg small{font-weight:4
 .dqfold>summary b{font-size:14.5px;color:#e6cf93}.dqfold>summary small{color:var(--mute);font-size:12px;flex:1 1 160px;min-width:0}
 .dqfold .dqoc{margin-left:auto;color:#e0c47a;font-size:18px;line-height:1;transition:transform .15s;align-self:center}.dqfold[open]>summary .dqoc{transform:rotate(180deg)}
 .dqfold>.card{margin:8px 0 0;padding:0;border:0;background:none;box-shadow:none}
+/* 👥 파티 준비 한 줄(2026-12-12 「예전 카드를 다시 위로」): 숫자 칩만 보이고 누르면 준비표가 펼쳐짐 */
+.dpp>summary{list-style:none;cursor:pointer;min-height:36px;align-items:center;gap:6px 8px}.dpp>summary::-webkit-details-marker{display:none}
+.dpp>summary .dpp-sum{margin:0;flex:1 1 auto;min-width:0}.dpp-sum .u{border-color:#6e675a;color:#d8cfb8}
+.dpp .dqoc{margin-left:auto;color:#e0c47a;font-size:18px;line-height:1;transition:transform .15s}.dpp[open]>summary .dqoc{transform:rotate(180deg)}
+.dpp[open]>summary{margin-bottom:2px}
 /* 만렙 뒤 할 퀘스트(퀘스트 탭 만렙 할 일 → 할 일 목록): 레벨업 동선과 같은 단계 길 + 양피지 카드 — 사용자 2026-12-12 「글로만 정리되어 있어 레벨업 동선과 차이가 심해」 */
 .efjw>h3{margin-bottom:0}.efjy{margin-top:12px}
 .jn2.dn .c{border-color:#5cc24a}.jn2 .nb.ok{background:#5cc24a;color:#0d2a08}.jn2.dn small{color:#8fd47e}
@@ -2815,7 +2822,7 @@ h4.pfg{margin:12px 0 4px;font-size:13px;color:#e8c06a}h4.pfg small{font-weight:4
 .efpt .m{font-size:13.5px;line-height:1.45;font-family:-apple-system,"Apple SD Gothic Neo",sans-serif}
 .efhow{margin-top:8px;border-top:1px dashed rgba(90,60,20,.3);padding-top:7px}.efhow summary{cursor:pointer;font-size:13px;font-weight:800;color:#6b4513;list-style:none}.efhow summary::-webkit-details-marker{display:none}.efhow summary::after{content:' ▾';color:#8a6a34}.efhow[open] summary::after{content:' ▴'}
 .efmore{margin:8px 0 0;font-size:11.5px;color:#7a6440}
-/* 아이콘 옆은 제목·왜?만, 번호 줄은 카드 폭 다 쓰기(좁은 폰) */.efsc>.ob4,.efsc>.efhow,.efsc>.efmore{margin-left:-52px}
+/* 아이콘 옆은 제목·왜?만, 번호 줄은 카드 폭 다 쓰기(좁은 폰) */.efsc>.ob4,.efsc>.efhow,.efsc>.efmore{margin-left:-52px}.efsc>.efjq{width:calc(100% + 52px)}
 .efft{display:flex;gap:6px;margin-top:12px;margin-left:-52px}.efft button{flex:1;height:40px;border-radius:9px;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer}
 .efft .q{border:1px solid #a8864a;background:none;color:#5a4120}.efft .q:disabled{opacity:.4;cursor:default}.efft .p{border:0;background:#4a3416;color:#f2d38a;box-shadow:inset 0 0 0 1px #2a1d0b}
 .efsrc{margin:8px 0 0 -52px;font-size:11px;color:#7a6440}.efsrc a{color:#8a4b10}
