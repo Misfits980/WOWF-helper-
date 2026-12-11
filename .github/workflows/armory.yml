@@ -6,6 +6,7 @@ on:
   schedule:
     - cron: '7,37 * * * *'
   push:
+    branches: [main]   # 다른 작업 가지에 봇 커밋이 쌓이지 않게 main 에서만
     paths: ['data/armory/chars.txt', 'tools/armory-sync.mjs', '.github/workflows/armory.yml']
 permissions:
   contents: write
