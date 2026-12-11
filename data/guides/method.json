@@ -361,6 +361,24 @@
    "priest/discipline 능력치 (Icy Veins)",
    "https://www.icy-veins.com/wow-forever/discipline-priest-healer-pve-stat-priority",
    "2026-11-22"
+  ],
+  [
+   "eff/dg",
+   "던전 경험치 12레벨 규칙·던전 대 퀘스트 (Timesaver) (앱 퀘스트 탭 「추천·효율」)",
+   "https://timesaver.gg/blog/wow-forever-dungeon-leveling-vs-questing",
+   "2026-11-15"
+  ],
+  [
+   "eff/bag",
+   "포근한 침낭 얻는 법 (앱 퀘스트 탭 「추천·효율」)",
+   "https://www.method.gg/wow-forever/how-to-unlock-the-cozy-sleeping-bag-in-wow-forever",
+   "2026-10-06"
+  ],
+  [
+   "eff/camp",
+   "야영(캠핑)·전문기술 야영 버프 (앱 퀘스트 탭 「추천·효율」)",
+   "https://www.method.gg/wow-forever/camping-in-wow-forever-how-it-all-works-all-profession-buffs",
+   "2026-10-07"
   ]
  ],
  "lv": {
@@ -3573,6 +3591,112 @@
   ],
   "275983": [
    "8~평판 보상 · 감시자 (넬란나 킨아이)~"
+  ]
+ },
+ "eff": {
+  "src": {
+   "dg": [
+    "Method 던전 경험치·던전 레벨표",
+    "https://www.method.gg/wow-forever/wow-forever-dungeon-xp-explained-and-all-dungeons-by-level",
+    "2026-11-14"
+   ],
+   "ts": [
+    "Timesaver 던전 경험치 12레벨 규칙·던전 대 퀘스트",
+    "https://timesaver.gg/blog/wow-forever-dungeon-leveling-vs-questing",
+    "2026-11-15"
+   ],
+   "bag": [
+    "Method 포근한 침낭",
+    "https://www.method.gg/wow-forever/how-to-unlock-the-cozy-sleeping-bag-in-wow-forever",
+    "2026-10-06"
+   ],
+   "camp": [
+    "Method 야영(캠핑)",
+    "https://www.method.gg/wow-forever/camping-in-wow-forever-how-it-all-works-all-profession-buffs",
+    "2026-10-07"
+   ],
+   "rest": [
+    "Method 사냥꾼 레벨업 가이드(휴식·야영 텐트)",
+    "https://www.method.gg/wow-forever/wow-forever-hunter-leveling-guide-and-talents",
+    "2026-11-28"
+   ],
+   "food": [
+    "Method 성기사 레벨업 가이드(음식)",
+    "https://www.method.gg/wow-forever/wow-forever-paladin-leveling-guide-and-talents",
+    "2026-11-14"
+   ]
+  },
+  "way": [
+   [
+    "지역 퀘스트 + 그 지역 던전 한 판(던전 퀘스트 같이)",
+    1,
+    "두 가이드 모두 가장 빠르다고 해요. 퀘스트를 다 챙긴 던전 첫 판은 그 레벨에서 손꼽히는 경험치예요.",
+    "dg"
+   ],
+   [
+    "퀘스트만",
+    2,
+    "무난해요. 1~60 새 퀘스트가 1,000개 넘게 들어왔어요.",
+    "ts"
+   ],
+   [
+    "같은 던전만 반복",
+    3,
+    "11월 수정으로 던전 몹 경험치가 올랐지만, 블리자드는 「아주 잘 돌아도 퀘스트 최고 속도에 가까운 정도」라고 했어요.",
+    "dg"
+   ],
+   [
+    "몹이 빨리 다시 나오는 곳 사냥",
+    4,
+    "잠깐은 빠르지만, 블리자드가 다시 나오는 속도를 줄인다고 했어요.",
+    "ts"
+   ]
+  ],
+  "wayNote": "시간당 경험치를 잰 공개 자료는 아직 없어요. 그래서 숫자 대신 순서만 적었어요.",
+  "dg": [
+   [
+    "파티에 적보다 12레벨 넘게 높은 사람이 있으면 아무도 몹 경험치를 못 받아요 (블리자드 11/14).",
+    "ts"
+   ],
+   [
+    "몹 경험치는 파티 평균이 아니라 내 레벨로 계산해요 (10/8 수정).",
+    "dg"
+   ],
+   [
+    "던전 몹 경험치는 11/9 수정으로 50% 올랐어요.",
+    "dg"
+   ],
+   [
+    "던전 퀘스트 경험치는 크게 올려 둬서, 10/1에 반으로 줄인 뒤에도 클래식의 2배가 넘어요.",
+    "dg"
+   ]
+  ],
+  "boost": [
+   [
+    "휴식 경험치",
+    "최대 1.5레벨치까지 쌓여요. 여관·대도시에서 접속을 끊으면 8시간마다 레벨의 5%, 다른 곳에서 끊으면 32시간마다 5%씩이에요.",
+    "rest"
+   ],
+   [
+    "야영 텐트(가죽세공)",
+    "야영 모닥불 옆에서 1분 쉬면 휴식 경험치가 레벨의 5% 생겨요. 1시간에 한 번이에요.",
+    "rest"
+   ],
+   [
+    "포근한 침낭",
+    "옆에 서 있으면 1분마다 경험치 +1%, 최대 +3%(2시간)예요. 1시간마다 쓸 수 있고, 얼라이언스는 서부 몰락지대 알렉스톤 농장에서 연계가 시작돼요.",
+    "bag"
+   ],
+   [
+    "야영 열기",
+    "5레벨쯤 첫 마을 밖에서 받는 퀘스트 「The Great Outdoors」로 시작하고, 요리를 배우면 모닥불을 피워요. 야영 버프는 1시간이에요.",
+    "camp"
+   ],
+   [
+    "능력치 음식",
+    "능력치 버프 음식을 먹고 있으면 몹 경험치가 5% 더 붙는다고 Method 성기사·주술사 가이드에 있어요.",
+    "food"
+   ]
   ]
  },
  "bis": {

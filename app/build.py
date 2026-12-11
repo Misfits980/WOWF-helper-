@@ -361,6 +361,33 @@ def _rcp():
     return rcp, mat, npc
 
 
+def _ahcraft():
+    """경매장 「팔면 이득」 제작법 (앱 홈 → 경매장, 열 때만 받음): data/wythic/recipes.json 의 만드는 물건이 있는 제작법 전부
+    한 줄 = 만든 물건|최소 개수|최대 개수|전문기술|배우는 숙련|재료*개수,…|상인 재료(번호,… · ~번호 = 상인도 팔지만 다른 데서도 얻음) — 상인 값은 앱에서 되팔이 값 × 4(어림)"""
+    rp = ROOT / 'data' / 'wythic' / 'recipes.json'
+    if not rp.exists():
+        return ''
+    P = json.loads(rd(rp)).get('profs') or {}
+    PK = {'alchemy': '연금술', 'blacksmithing': '대장기술', 'enchanting': '마법부여', 'engineering': '기계공학', 'leatherworking': '가죽세공',
+          'tailoring': '재봉술', 'cooking': '요리', 'first-aid': '응급치료', 'mining': '채광'}
+    out, seen = [], set()
+    for slug, pf in P.items():
+        mats = pf.get('mats') or {}
+        for sp in pf.get('spells') or []:
+            cr = sp.get('creates') or {}
+            iid = cr.get('id')
+            rg = [(x['id'], x.get('qty') or 1) for x in sp.get('reagents') or [] if x.get('id')]
+            if not iid or not rg or (iid, slug) in seen:
+                continue
+            seen.add((iid, slug))
+            org = lambda i: [o.get('k') for o in (mats.get(str(i)) or {}).get('origin') or []]
+            ven = [('' if set(org(i)) == {'vendor'} else '~') + str(i) for i, _ in rg if 'vendor' in org(i)]
+            out.append('|'.join([str(iid), str(cr.get('min') or 1), str(cr.get('max') or cr.get('min') or 1), PK.get(slug, slug), str(sp.get('learnedat') or 0),
+                                 ','.join('%d*%d' % (i, q) for i, q in rg), ','.join(ven)]))
+    print('경매장 제작법', len(out))
+    return '\n'.join(out) + '\n'
+
+
 def _tips():
     """게임 툴팁 줄 그대로(애드온 data/qdb/items-addon.jsonl, 이름 줄 빼고) — 앱 「게임 툴팁처럼」 칸 (data/tip.json, 열 때만 받음)
     숫자를 #로 바꾼 줄 모양(t)을 한 번만 적고, 템마다 [모양 번호, 숫자…] (숫자 없으면 번호만) → 약 1/2 크기"""
@@ -570,7 +597,38 @@ def _dq():
                     f[12] = '1'
                 l = '|'.join(f)
         out.append(l)
-    return _dq_inside('\n'.join(out))
+    return _dq_inside(_dq_boss('\n'.join(out)))
+
+
+def _dq_boss(base):
+    """던전 안 목표 보스(f[11] 「순서 한글이름;…」) — data/qdb/dungeon-quest-boss.txt (tools/qdb/dungeon-quest-boss.py가 QuestieDB 포에버
+    퀘스트 목표·물건 드랍 몹을 보스 이름표와 맞춘 것). 앱 던전 퀘스트 「던전 안에서」 칸이 보스 순서대로 묶을 때 씀. 이미 적힌 f[11]은 그대로"""
+    bf = ROOT / 'data' / 'qdb' / 'dungeon-quest-boss.txt'
+    if not bf.exists():
+        return base
+    BQ = {}
+    for l in rd(bf).splitlines():
+        if l and not l.startswith('#'):
+            g = l.split('|')
+            if len(g) > 2:
+                BQ[(g[0], g[1])] = g[2].split(';')
+    BO = {}
+    for l in base.split('\n'):
+        if l.startswith('B|'):
+            g = l.split('|')
+            BO[g[1]] = [x.split('=', 1) for x in (g[2] if len(g) > 2 else '').split(';') if '=' in x]
+    out = []
+    for l in base.split('\n'):
+        f = l.split('|')
+        if f[0] == 'Q' and (f[2], f[1]) in BQ:
+            while len(f) < 12: f.append('')
+            if not f[11].strip():
+                bl = BO.get(f[1]) or []
+                idx = {k: (i + 1, v) for i, (k, v) in enumerate(bl)}
+                f[11] = ';'.join('%d %s' % idx[b] for b in BQ[(f[2], f[1])] if b in idx)
+                l = '|'.join(f)
+        out.append(l)
+    return '\n'.join(out)
 
 
 def _dq_names(ko):
@@ -2241,6 +2299,9 @@ _RC3 = _rcp()
 (ROOT / 'data' / 'rcp.json').write_text(json.dumps({'r': _RC3[0], 'm': _RC3[1], 'n': _RC3[2]}, ensure_ascii=False, separators=(',', ':'), sort_keys=True), encoding='utf-8')
 (ROOT / 'data' / 'tip.json').write_text(json.dumps(_tips(), ensure_ascii=False, separators=(',', ':'), sort_keys=True), encoding='utf-8')
 DVER = {k: fp(v) for k, v in {'rcp': 'data/rcp.json', 'tip': 'data/tip.json', 'fq': 'data/forg/quests.jsonl', 'rw': 'data/forg/rewards.jsonl', 'qdb': 'data/qdb/quests.jsonl', 'dgg': 'data/forg/dungeon-guide.json', 'm3': 'data/guides/dungeon-maps3d.json', 'rp': 'data/guides/dungeon-replays.json', 'fdt': 'data/guides/fdt-map.json', 'world': 'data/qdb/world.json', 'wy': 'data/wythic/dungeons.json', 'bag': 'data/qdb/item-bag.txt'}.items()}
+# 경매장 「팔면 이득」 제작법 (data/ah-craft.txt, 앱 ahCraftLoad)
+(ROOT / 'data' / 'ah-craft.txt').write_text(_ahcraft(), encoding='utf-8')
+DVER['ahc'] = fp('data/ah-craft.txt')
 # 길 따라 동선 격자(data/route/*.png, tools/route/build_grid.py): 파일 전체 지문 하나 + 있는 지역 번호
 _rg = sorted((ROOT / 'data' / 'route').glob('*.png'))
 DVER['rg'] = hashlib.md5(b''.join(p.read_bytes() for p in _rg)).hexdigest()[:10] if _rg else '0'
