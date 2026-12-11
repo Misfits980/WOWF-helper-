@@ -265,7 +265,7 @@ function syMergeGame(R){let local=false,remote=false;
   {const FA=DB.frsp||{},FB=R.frsp&&typeof R.frsp==='object'?R.frsp:{},fo={...FA};for(const k in FB){const b=FB[k];if(b&&b.s&&(!fo[k]||(b.t||0)>(fo[k].t||0))){fo[k]=b;local=true}}for(const k in FA){const b=FB[k];if(!b||(FA[k].t||0)>(b.t||0))remote=true}if(Object.keys(fo).length)DB.frsp=fo}
   return {local,remote}}
 /* 게임에서 불러온 것(애드온 코드)은 「불러온 시각」으로 따로 비교: 다른 기기에서 나중에 사소한 걸 고쳐도 더 새로 불러온 장비·가방이 지워지지 않게 */
-const SY_IMP=['eq','eqv','bag','bank','gold','rep','ql','qp','lv','tal','wsk','taxi','sess','xp','profLv','profs','imported','spec','fsT','fsName','realm'];
+const SY_IMP=['eq','eqv','bag','bank','gold','rep','repT','repSrc','ql','qp','lv','tal','wsk','taxi','sess','xp','profLv','profs','imported','spec','fsT','fsName','realm'];
 const impT=c=>(c&&c.imported&&c.imported.t)||0;
 /* 둘 중 이긴 쪽(w)에 진 쪽(o)의 더 새 불러오기와 끝낸 퀘스트 표시를 합침. 바뀌면 true */
 function syFold(w,o){let ch=false;
@@ -528,7 +528,7 @@ function wOf0(c){if(isTank(c))return tankW(c);const w=(W[c.cls]||{})[c.spec]||Ob
   let r;if(m==='heal'){r=Object.assign({},w,{dpsWand:0,rdps:0})}else{r=Object.assign({},SOLO[c.cls]);r.dps=r.dpsMain??r.dps2h??0;r.rdps=r.dpsWand??0}
   return _wc[k]=r}
 
-/* ===================== 전투정보실 (깃허브가 3시간마다 data/armory/chars.json 으로 가져옴) ===================== */
+/* ===================== 전투정보실 (깃허브가 20분마다 data/armory/chars.json 으로 가져옴 — 레벨·장비·특성·평판, upd = 전투정보실이 마지막으로 새로 적은 때) ===================== */
 let ARM={};let ARM_OK=false;
 const ARM_SLOT={HEAD:'head',NECK:'neck',SHOULDER:'shoulder',BACK:'back',CHEST:'chest',WRIST:'wrist',HANDS:'hands',WAIST:'waist',LEGS:'legs',FEET:'feet',FINGER_1:'ring1',FINGER_2:'ring2',TRINKET_1:'trink1',TRINKET_2:'trink2',MAIN_HAND:'main',OFF_HAND:'off',RANGED:'ranged'};
 const ARM_INV={CLOAK:'ba',CHEST:'ch',ROBE:'ch',FEET:'fe',HAND:'ha',HEAD:'he',FINGER:'fi',LEGS:'le',SHOULDER:'sh',WAIST:'wa',WRIST:'wr',NECK:'ne',TRINKET:'tr',TWOHWEAPON:'2h',WEAPON:'1h',WEAPONMAINHAND:'mh',WEAPONOFFHAND:'oh',SHIELD:'oh',HOLDABLE:'ho',RANGED:'ra',RANGEDRIGHT:'ra',THROWN:'ra',RELIC:'ra'};
@@ -552,6 +552,20 @@ const talTreePts=(C,M)=>C.trees.map(n=>Object.keys(M).reduce((s,k)=>s+(C.talents
 /* 전투정보실 한 벌 {칸: 번호} · 특성 모양(바뀌었는지 보려고) */
 const armGear=A=>{const o={};for(const g of Object.values(A.gear||{})){const s=ARM_SLOT[g.slot];if(s)o[s]=g.id}return o};
 const armTalSig=A=>JSON.stringify((A.tal||[]).map(t=>[t.name,(t.t||[]).filter(x=>x[1]>0).map(x=>x[0]+'/'+x[1])]));
+/* 전투정보실 평판 탭(A.rep: [영어 이름, 한글 이름, 묶음, 단계 1~8, 단계 안 점수, 단계 폭]) → 내 평판(c.rep {id,st,val,nm} — 애드온과 같은 모양).
+   애드온 코드가 없어도 폰에서 평판이 바뀌게(사용자 2026-12-12 「평판이 몇인지 계속 연동되는 느낌이 아니야」).
+   게임 파일·코드로 더 늦게 받은 평판(repT)이 있으면 그대로 · 전투정보실에 없는 세력(게임에서만 보이는 것)은 남김 */
+const ARM_FAC={stormwind:72,ironforge:47,darnassus:69,'gnomeregan-exiles':54,orgrimmar:76,'thunder-bluff':81,undercity:68,'darkspear-trolls':530,'booty-bay':21,ratchet:470,gadgetzan:369,everlook:577,'steamwheedle-cartel':169,
+  'timbermaw-hold':576,'argent-dawn':529,'thorium-brotherhood':59,'wintersaber-trainers':589,'cenarion-circle':609,'silverwing-sentinels':890,'league-of-arathor':509,'stormpike-guard':730,'frostwolf-clan':729,'warsong-outriders':889,'the-defilers':510,
+  'zandalar-tribe':270,'brood-of-nozdormu':910,'hydraxian-waterlords':749,'bloodsail-buccaneers':87,ravenholdt:349,shendralar:809,'shen-dralar':809,syndicate:70,'wildhammer-clan':471,'gelkis-clan-centaur':92,'magram-clan-centaur':93,'darkmoon-faire':909,
+  alliance:469,horde:67,'alliance-forces':891,'horde-forces':892,powderfuse:2827};
+function armFid(c,s,nm){if(ARM_FAC[s])return ARM_FAC[s];const k=Object.keys(FAC).find(k=>FAC[k].nm===nm);if(k)return +k;const r=(c.rep||[]).find(x=>x.nm===nm);return r?r.id:s}
+const armRepT=A=>Date.parse((A&&A.upd)||'')||Date.parse((A&&A.checked)||'')||0;
+const armRepNew=(c,A)=>!!(A&&Array.isArray(A.rep)&&A.rep.length)&&armRepT(A)>(c.repT||impT(c)||0);
+function armRep(c,A){if(!armRepNew(c,A))return false;const R=(c.rep||[]).map(r=>Object.assign({},repFix(r)));
+  A.rep.forEach(([s,nm,g,st,v])=>{st=+st;if(!(st>=1&&st<=8))return;const id=armFid(c,s,nm);const val=REP_ST[st-1][2]+(+v||0);
+    const r=R.find(x=>String(x.id)===String(id))||R.find(x=>x.nm===nm);if(r){r.st=st;r.val=val}else R.push({id,st,val,nm})});
+  c.rep=R;c.repT=armRepT(A);c.repSrc='armory';return true}
 /* full(연결할 때 · 「지금 자료로 다시 맞추기」): 장비·레벨을 전투정보실 그대로.
    자동(auto, 새 자료가 올 때): 깃허브는 20분마다 다시 읽어 「확인 시각」만 바뀌어도 새 자료로 보였음 → 예전엔 그때마다 장비를 통째로 바꾸고 레벨을 되돌려
    앱에서 고친 레벨·장비가 풀리고, 고친 시각(_t)까지 새로 찍어 기기 연동에서 오래된 기록이 이겼음 (사용자 2026-11-30 「전투정보실이 로딩되면 싹 풀려」).
@@ -578,10 +592,11 @@ function armApply(c,silent,link,auto){const A=ARM[c.arm];if(!A||!A.gear)return f
     const asp=impSpec(c,{tl:talTreePts(C,M)});const p2=!nc&&(c.lv||1)>=40&&asp&&c.spec2&&asp===c.spec2&&asp!==c.spec;/* 이중 특성: 전투정보실이 둘째 특성을 보여 주면 둘째 칸에 */
     if((nc||link||bad)&&!p2){if(asp)c.spec=asp}
     const at=Date.parse(A.checked)||Date.now();const TK=p2?'tal2':'tal';if(Object.keys(M).length&&!(c[TK]&&c[TK].src==='game'&&c[TK].at>at)){c[TK]={cls:c.cls,r:M,src:'armory',at};chg=true}}
+  if(armRep(c,A))chg=true;
   c.armTs=ts;c.armAt=A.checked;
   if(auto){saveRaw();syQueue()}else save();if(!silent)toast('전투정보실에서 불러왔어요');return auto?chg:true}
 /* 새 자료가 왔거나 다른 기기 기록을 합친 뒤: 연결된 캐릭터마다 자동으로 맞춤 → 실제로 바뀐 캐릭터 수 */
-function armAuto(){let ch=0;DB.list.forEach(c=>{const A=c&&ARM[c.arm];if(A&&A.checked&&A.gear&&(A.checked!==c.armAt||!c.armG||armFixable(c,A))&&armApply(c,true,false,true))ch++});return ch}
+function armAuto(){let ch=0;DB.list.forEach(c=>{const A=c&&ARM[c.arm];if(A&&A.checked&&A.gear&&(A.checked!==c.armAt||!c.armG||armFixable(c,A)||armRepNew(c,A))&&armApply(c,true,false,true))ch++});return ch}
 function armAgo(t){if(!t)return '';const m=Math.round((Date.now()-new Date(t))/60000);return m<1?'방금':m<60?m+'분 전':m<1440?Math.round(m/60)+'시간 전':Math.round(m/1440)+'일 전'}
 /* 전투정보실 자료 받기: 앱 열 때 · 10분마다 · 다시 볼 때 · 「새로 고침」 버튼 */
 let ARM_AT=0;
@@ -599,7 +614,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now(
 setTimeout(()=>ahFetch(),1500);setInterval(()=>{if(!document.hidden)ahFetch()},30*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ahFetch()});
 function armBox(c){const keys=Object.keys(ARM).filter(k=>ARM[k]&&ARM[k].gear);const A=c&&ARM[c.arm];
   let h='<h3>⚔️ 전투정보실 연결</h3>';
-  if(A)h+='<p class="note">연결됨: <b>'+esc(A.name)+'</b> ('+esc(A.key)+') · 레벨 '+(A.level||'?')+' · 마지막 갱신 '+armAgo(A.checked)+'<br>20분마다, 그리고 매일 밤 12시에 전투정보실을 다시 읽어 레벨과 장비를 맞춰요. 게임에서 <b>로그아웃해야</b> 전투정보실이 바뀌어요.</p><button class="btn sm" data-a="armref">🔄 새로 고침</button> <button class="btn sm ghost" data-a="armnow">지금 자료로 다시 맞추기</button> <button class="btn sm ghost" data-a="armoff">연결 끊기</button>';
+  if(A)h+='<p class="note">연결됨: <b>'+esc(A.name)+'</b> ('+esc(A.key)+') · 레벨 '+(A.level||'?')+' · 마지막 확인 '+armAgo(A.checked)+(A.upd?' · 게임에서 나온 때 '+armAgo(A.upd):'')+'<br>20분마다 전투정보실을 다시 읽어 레벨·장비·특성·평판을 맞춰요. 게임에서 <b>로그아웃해야</b> 전투정보실이 바뀌어요. 경험치·가방·은행·골드는 전투정보실에 없어서 게임 애드온으로 받아요.</p><button class="btn sm" data-a="armref">🔄 새로 고침</button> <button class="btn sm ghost" data-a="armnow">지금 자료로 다시 맞추기</button> <button class="btn sm ghost" data-a="armoff">연결 끊기</button>';
   else{h+='<p class="note">명단에 있는 캐릭터를 고르면 레벨과 착용 장비를 전투정보실에서 그대로 가져와요.</p>';
     h+=keys.length?'<div class="chips" style="flex-wrap:wrap">'+keys.map(k=>'<button class="chip" data-a="armlink" data-k="'+esc(k)+'">'+esc(ARM[k].name)+' <span class="n">Lv'+(ARM[k].level||'?')+' '+esc(ARM[k].clsName||'')+'</span></button>').join('')+'</div>':'<p class="note">'+(ARM_OK?(ARM_ERR?'명단을 못 받았어요. 잠시 뒤 다시 받아요.':'아직 명단에 캐릭터가 없어요.'):'명단을 불러오는 중…')+'</p>'}
   h+='<details class="fold"'+(ui.armreqOpen?' open':'')+'><summary>명단에 내 캐릭터가 없어요 → 여기서 바로 넣기</summary><p class="note">게임 캐릭터 <b>이름-서버</b>를 넣고 보내면, 전투정보실에서 진짜 있는 캐릭터인지 확인한 뒤 <b>20분 안에 자동으로</b> 명단에 들어가요.</p>'
@@ -1674,7 +1689,8 @@ function jlCard(c){const W=jlDays(c);if(!W.length)return '';const hm=s=>s<3600?M
 /* 🏳️ 평판 (애드온): 다음 등급에 가까운 순 */
 function repCard(c){const R=(c.rep||[]).map(repFix).filter(r=>r.st<8&&r.st>=3);if(!R.length)return '';
   const L=R.map(r=>{const T=REP_ST.find(x=>x[0]===r.st)||REP_ST[3];const nx=REP_ST.find(x=>x[0]===r.st+1);const span=T[3]-T[2];const p=Math.max(0,Math.min(1,(r.val-T[2])/span));return {r,T,nx,p,left:T[3]-r.val}}).filter(x=>x.p>0||x.r.st>4).sort((a,b)=>b.p-a.p);/* 「전체 N개」는 보여 줄 수 있는 줄(A) 수로 — 예전엔 진행 0인 중립 등 빠지는 것까지 세어 펼쳐도 줄이 같았음 */const A=L;
-  return '<div class="card rpc"><div class="hd"><h3>🏳️ 평판</h3>'+(A.length>4?'<button class="more" data-a="repall">'+(ui.repAll?'접기':'전체 '+A.length+'개')+' ›</button>':'')+'</div>'
+  const rt=c.repT||impT(c);/* 언제 받은 평판인지(전투정보실 = 게임에서 나온 때 · 게임 = 파일·코드가 저장된 때) */
+  return '<div class="card rpc"><div class="hd"><h3>🏳️ 평판'+(rt?' <small class="rpw">'+(c.repSrc==='armory'?'전투정보실':'게임')+' · '+armAgo(rt)+'</small>':'')+'</h3>'+(A.length>4?'<button class="more" data-a="repall">'+(ui.repAll?'접기':'전체 '+A.length+'개')+' ›</button>':'')+'</div>'
     +A.slice(0,ui.repAll?30:4).map(x=>'<div class="rpr"><span class="m"><b>'+esc(facNm(x.r.id,c))+'</b><small>'+x.T[1]+(x.nx?' → '+x.nx[1]+'까지 '+x.left.toLocaleString():'')+'</small></span><span class="rpb"><i style="width:'+Math.round(x.p*100)+'%"></i></span></div>').join('')+'</div>'}
 /* 🧩 홈: 게임 애드온 안내 · 마지막으로 가져온 때 */
 const ADDON_FEAT=[['📜','퀘스트','진행도(3/8)까지'],['🛡️','장비','17칸 자동 입력'],['🌳','특성','찍은 칸 그대로 「내 특성」'],['⚒️','전문기술','숙련도 · 지금 단계'],['⚔️','무기 숙련','배운 무기 · 숙련도'],['🦅','비행 경로','연 곳 · 안 연 곳'],['⏱️','사냥 기록','시간당 경험치'],['🎒','가방·은행','더 좋은 템 · 재료'],['💰','골드','가진 돈'],['🏳️','평판','다음 등급까지'],['👥','부캐','앱에 자동 추가'],['🎮','툴팁 추천','게임 툴팁에 표시'],['🐉','보스 공략 창','보스 기술 요약'],['🔔','알림','레벨업·반납 때'],['📍','목표 자리','몹 잡고 물건 주운 곳 · 받을 수 있었던 레벨']];
@@ -1996,7 +2012,8 @@ function stuckSheet(c){const L=c.lv;const k=ui.stk||'q';const li=a=>{a=a.filter(
 function home(c){const L=c.lv;const C=D_CLS[c.cls];let h='<div class="wrap">';
   if(c.seenLv==null||c.seenLv>L)c.seenLv=L;const up=L>c.seenLv;
   if(PV){const X=myXp(c),r=xpRate(c);const pc=X?Math.round(X.cur/X.max*100):0,rp=X&&X.rest?Math.min(100-pc,Math.round(X.rest/X.max*100)):0;const left=X&&r?Math.max(1,Math.round((X.max-X.cur)/r*60)):0;
-    h+='<div class="pvst"><b>레벨 '+L+'</b><span class="pvx" role="progressbar" aria-label="경험치" aria-valuenow="'+pc+'"><i style="width:'+pc+'%"></i>'+(rp?'<u style="left:'+pc+'%;width:'+rp+'%"></u>':'')+'<em>'+(X?'경험치 '+pc+'%'+(rp?' · 휴식 +'+rp+'%':''):'게임에서 불러오면 경험치가 보여요')+'</em></span>'+(left?'<small>다음 레벨<br><b>약 '+pvHm(left)+'</b></small>':'')+'</div>'}
+    /* 60레벨(만렙)은 경험치가 더 안 쌓임 — 예전엔 「게임에서 불러오면 경험치가 보여요」가 계속 떴음 · 경험치는 받은 지 30분이 넘으면 언제 것인지 붙임 */const mx=L>=60;const xa=X&&X.t&&Date.now()-X.t>30*60e3?' · '+armAgo(X.t):'';
+    h+='<div class="pvst"><b>레벨 '+L+'</b><span class="pvx'+(mx?' mx':'')+'" role="progressbar" aria-label="경험치" aria-valuenow="'+(mx?100:pc)+'"><i style="width:'+(mx?100:pc)+'%"></i>'+(rp&&!mx?'<u style="left:'+pc+'%;width:'+rp+'%"></u>':'')+'<em>'+(mx?'만렙 · 경험치는 더 안 쌓여요':X?'경험치 '+pc+'%'+(rp?' · 휴식 +'+rp+'%':'')+xa:'게임에서 불러오면 경험치가 보여요')+'</em></span>'+(left?'<small>다음 레벨<br><b>약 '+pvHm(left)+'</b></small>':'')+'</div>'}
   else h+='<h2 class="hh">레벨 '+L+' <small>지금 할 일</small>'+(myXp(c)?'<span class="hxp" title="게임에서 불러온 경험치"><i style="width:'+Math.round(myXp(c).cur/myXp(c).max*100)+'%"></i><b>경험치 '+Math.round(myXp(c).cur/myXp(c).max*100)+'%</b>'+(myXp(c).rest?'<em>휴식 '+Math.round(myXp(c).rest/myXp(c).max*100)+'%</em>':'')+'</span>':'')+'</h2>';
   /* PC(두 줄)는 오른쪽 「챙길 것」 맨 위에, 휴대폰은 맨 위에 */const LT=PVE?lvTodo(c):'';const wide=window.innerWidth>=1000;
   if(PVE){if(!wide)h+=LT}else if(up)h+='<div class="lvup"><b>🎉 레벨 '+L+' 달성!</b><button class="btn sm" data-a="lvseen">확인</button></div>';
@@ -6989,8 +7006,8 @@ function impApply(c,P,o){o=o||{};const U={eq:o.eq!=null?o.eq:ui.impEq,sp:o.sp!=n
     if(P.qlv&&Object.keys(P.qlv).length){DB.gql=DB.gql||{};let n=0;for(const id in P.qlv){if(!(DB.gql[id]<=P.qlv[id])){DB.gql[id]=P.qlv[id];n++}}if(n)extra.push('받을 수 있었던 레벨 '+n+'개');gObsApply()}
     if(P.qop&&P.qop.length){DB.gjp=DB.gjp||{};P.qop.forEach(o=>{(DB.gjp[o.id]=DB.gjp[o.id]||{})[o.j]=o.pts.slice(0,3)});extra.push('목표 자리 '+P.qop.length+'개')}
     if(P.pf.length){const ok=new Set(PROFS.map(p=>p.ko));c.profLv={};P.pf.forEach(p=>{if(ok.has(p[0]))c.profLv[p[0]]=[p[1],p[2]]});c.profs=Object.keys(c.profLv);extra.push('전문기술 '+c.profs.length+'개')}
-    if(P.xp){c.xp=Object.assign({lv:P.lv,t:Date.now()},P.xp);extra.push('경험치')}
-    if(P.sess)c.sess=Object.assign({t:Date.now()},P.sess);if(P.gold!=null)c.gold=P.gold;if(P.bag)c.bag=P.bag;if(P.bank)c.bank=P.bank;if(P.rep.length){c.rep=P.rep;extra.push('평판')}
+    if(P.xp){c.xp=Object.assign({lv:P.lv,t:o.ft||Date.now()},P.xp);extra.push('경험치')}
+    if(P.sess)c.sess=Object.assign({t:Date.now()},P.sess);if(P.gold!=null)c.gold=P.gold;if(P.bag)c.bag=P.bag;if(P.bank)c.bank=P.bank;if(P.rep.length){c.rep=P.rep;c.repT=o.ft||Date.now();c.repSrc='game';extra.push('평판')}
     if(P.alts.length&&U.alt!==false){let na=0,ua=0,nh=0;P.alts.forEach(a=>{/* 같은 서버 호드 캐릭터는 넣지 않음(이 앱은 얼라이언스 기준) */if(HORDE_RC.test(a.race)){nh++;return}const x=DB.list.find(y=>y.name===a.name);if(x){if(x.lv!==a.lv){x.lv=a.lv;x._t=Date.now();ua++}}else{
       /* 모르는 종족: 지금 캐릭터 종족이 그 직업을 할 수 있으면 그것, 아니면 그 직업이 되는 첫 종족 — 예전엔 늘 지금 종족이라 「인간 주술사」가 생김 */
       const ok=r=>(RACE_CLS[r]||[]).includes(a.cls);const race=RACES.some(r=>r[0]===a.race)?a.race:/sky/i.test(a.race)?'skyborne':ok(c.race)?c.race:(Object.keys(RACE_CLS).find(ok)||c.race);
@@ -7014,7 +7031,7 @@ async function fsScan(root){const out=[];let seen=0;
 async function fsLoad(repick,silent){try{let h=repick?null:await idbH('get');
     if(!h){h=await window.showDirectoryPicker({id:'wfh-wtf',mode:'read'});await idbH('put',h)}
     if(h.queryPermission&&(await fsTO(h.queryPermission({mode:'read'}),4000))!=='granted'&&(await h.requestPermission({mode:'read'}))!=='granted'){toast('폴더를 읽게 허락해 주세요');return}
-    toast('애드온 파일 찾는 중…');const L=await fsTO(fsScan(h),30000);ui.fsList=L;ui.fsDir=h.name;
+    toast('애드온 파일 찾는 중…');const L=await fsTO(fsScan(h),30000);ui.fsList=L;ui.fsDir=h.name;ui.fsListAt=Date.now();
     if(!L.length){ui.sheet='imp';ui.fsMsg='「'+h.name+'」 폴더에서 애드온 저장 파일을 못 찾았어요. 내 PC의 와우 설치 폴더(배틀넷 앱 → 와우 → 톱니바퀴 → 「탐색기에서 보기」로 찾을 수 있어요)나 그 안의 WTF 폴더를 골라 주세요. 게임에서 /reload 를 한 번 해야 파일이 생겨요.';rerender(true);return}
     fsAutoSet(true);ui.fsNeed=false;
     const c=me();if(silent){await fsAuto(true);rerender(true);return}const nm=c&&(c.fsName||c.name);const i=Math.max(0,L.findIndex(x=>nm&&x.name===nm));fsPick(i)}
@@ -7027,28 +7044,39 @@ let fsBusy=false,fsLastChk=0;
 /* 저장해 둔 와우 폴더가 응답을 안 할 때가 있음(크롬이 그 폴더를 다시 못 잡으면 queryPermission·entries가 끝나지 않음 — 11/24 사용자 크롬에서 재현).
    그러면 fsBusy가 영영 풀리지 않아 자동 맞춤이 조용히 멈췄음 → 정해진 시간이 넘으면 「멈춤」으로 보고 폴더를 다시 고르게 함 */
 const fsTO=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(Object.assign(new Error('폴더가 응답하지 않아요'),{name:'FsTimeout'})),ms))]);
-async function fsAuto(force){if(!FSA||!fsAutoOn()||fsBusy||(ui.fsNeed==='stuck'&&!force))return;let c=me();if(!c||!(c.fsName||c.name)||ui.sheet==='imp')return;
+/* 앱을 켜 둔 동안 1분마다도 봄(예전엔 이 창으로 돌아올 때만 → 게임하는 동안엔 폰에 안 넘어갔음) ·
+   고른 캐릭터만이 아니라 앱에 있는 캐릭터마다 자기 파일을 읽음 → 부캐 가방·은행·골드·평판·경험치도 (사용자 2026-12-12 「보관함 은행 부캐은행 … 골드가 얼마 남았는지도」)
+   · 이미 그보다 늦게 받은 기록이 있으면 건너뜀 · 전투정보실이 더 새것이면 장비·특성·레벨은 그대로 두고 나머지(가방·은행·골드·퀘스트창)만 */
+async function fsAuto(force){if(!FSA||!fsAutoOn()||fsBusy||(ui.fsNeed==='stuck'&&!force))return;const c0=me();if(!c0||ui.sheet==='imp')return;
   if(!force&&Date.now()-fsLastChk<2500)return;fsLastChk=Date.now();fsBusy=true;
   try{let L=ui.fsList;
-    if(!L||!L.length){const h=await idbH('get');if(!h)return;
+    if(!L||!L.length||Date.now()-(ui.fsListAt||0)>10*60e3){/* 새 캐릭터 파일이 생겼을 수 있어 10분마다 폴더를 다시 훑음 */const h=await idbH('get');if(!h)return;
       const st=h.queryPermission?await fsTO(h.queryPermission({mode:'read'}),4000):'granted';
       if(st!=='granted'){if(!ui.fsNeed){ui.fsNeed=true;rerender(true)}return}
-      L=await fsTO(fsScan(h),30000);ui.fsList=L;ui.fsDir=h.name}
-    const nm=c.fsName||c.name;const x=L.find(y=>y.name===nm);if(!x||!x.fh)return;
-    const f=await fsTO(x.fh.getFile(),4000);if(f.lastModified<=(c.fsT||0))return;
-    const t=await fsTO(f.text(),4000);const m=t.match(/\["last"\]\s*=\s*"((?:[^"\\]|\\[\s\S])*)"/);if(!m)return;
-    /* 읽는 사이 다른 탭이 저장해 기록이 바뀌었을 수 있어 지금 기록의 같은 캐릭터를 다시 잡음 */c=DB.list.find(y=>y.id===c.id);if(!c)return;
-    const code=luaStr(m[1]);x.code=code;x.t=f.lastModified;const P=impParse(code);if(!P||P.name!==nm){c.fsT=f.lastModified;return}
-    const snap=JSON.stringify(DB);const lv0=c.lv;
-    const r=impApply(c,P,{eq:true,sp:false});c.fsT=f.lastModified;save();rerender(true);
-    const got=[];if(c.lv>lv0)got.push(c.lv+'레벨');if(r.n)got.push('끝낸 퀘스트 +'+r.n);if(!P.thin||P.log.length)got.push('퀘스트창 '+P.log.length+'개');
-    toastUndo('🎮 게임 파일에서 맞췄어요 · '+got.join(' · '),()=>{const o=JSON.parse(snap);Object.keys(DB).forEach(k=>delete DB[k]);Object.assign(DB,o);save();rerender(true);toast('되돌렸어요')},true)}
+      L=await fsTO(fsScan(h),30000);ui.fsList=L;ui.fsDir=h.name;ui.fsListAt=Date.now()}
+    const snap=JSON.stringify(DB);const got=[],alt=[];let any=false;
+    const ids=[c0.id,...DB.list.filter(y=>y&&y.id!==c0.id).map(y=>y.id)];
+    for(const id of ids){let c=DB.list.find(y=>y.id===id);if(!c)continue;const nm=c.fsName||c.name;if(!nm)continue;
+      const x=L.find(y=>y.name===nm&&(!y.realm||!c.realm||y.realm===c.realm));if(!x||!x.fh)continue;
+      const f=await fsTO(x.fh.getFile(),4000);const ft=f.lastModified;if(ft<=(c.fsT||0))continue;
+      if(ft<impT(c)-60e3){c.fsT=ft;any=true;continue}/* 코드를 붙여 넣는 등 이 파일보다 늦게 받은 게 있음 */
+      const t=await fsTO(f.text(),4000);const m=t.match(/\["last"\]\s*=\s*"((?:[^"\\]|\\[\s\S])*)"/);if(!m)continue;
+      /* 읽는 사이 다른 탭이 저장해 기록이 바뀌었을 수 있어 지금 기록의 같은 캐릭터를 다시 잡음 */c=DB.list.find(y=>y.id===id);if(!c)continue;
+      const code=luaStr(m[1]);x.code=code;x.t=ft;const P=impParse(code);if(!P||P.name!==nm){c.fsT=ft;any=true;continue}
+      const cur=id===c0.id,A=ARM[c.arm];/* 전투정보실이 이 파일보다 새것이거나, 부캐를 앱에서 이 파일 뒤에 고쳤으면 장비·특성은 그대로 */const old=!!(A&&armRepT(A)>ft+10*60e3)||(!cur&&ft<(c._t||0)-60e3);
+      const lv0=c.lv;const r=impApply(c,P,{eq:!old,sp:false,tl:old?false:undefined,ft});c.fsT=ft;any=true;
+      if(old&&A&&+A.level>c.lv)c.lv=+A.level;if(!cur&&c.lv<lv0)c.lv=lv0;/* 부캐 레벨은 오래된 파일로 내려가지 않게 */
+      if(id===c0.id){if(c.lv>lv0)got.push(c.lv+'레벨');if(r.n)got.push('끝낸 퀘스트 +'+r.n);if(!P.thin||P.log.length)got.push('퀘스트창 '+P.log.length+'개')}else alt.push(c.name)}
+    if(!any)return;
+    if(ARM_OK)armAuto();/* 파일이 전투정보실보다 오래됐으면 전투정보실 평판을 다시 얹음 */
+    save();rerender(true);if(!got.length&&!alt.length)return;
+    toastUndo('🎮 게임 파일에서 맞췄어요 · '+got.concat(alt.length?['부캐 '+alt.slice(0,3).join(', ')+(alt.length>3?' 외 '+(alt.length-3)+'명':'')]:[]).join(' · '),()=>{const o=JSON.parse(snap);Object.keys(DB).forEach(k=>delete DB[k]);Object.assign(DB,o);save();rerender(true);toast('되돌렸어요')},true)}
   catch(e){if(e&&e.name==='FsTimeout'){ui.fsList=null;if(ui.fsNeed!=='stuck'){ui.fsNeed='stuck';rerender(true)}}}finally{fsBusy=false}}
 function fsNeedBar(){return FSA&&ui.fsNeed==='stuck'&&fsAutoOn()?'<button class="fsneed" data-a="fsload" data-k="reauto">🔄 게임 파일 자동 맞춤이 멈췄어요 — 와우 폴더를 한 번 다시 골라 주세요 <small>World of Warcraft 폴더를 고르면 다음부터 다시 저절로 맞춰요</small></button>':FSA&&ui.fsNeed&&fsAutoOn()?'<button class="fsneed" data-a="fsload" data-k="auto">🔄 게임 파일 자동 맞춤을 다시 켜려면 눌러 주세요 <small>브라우저를 새로 열면 한 번 허락이 필요해요</small></button>':''}
 function fsBox(){if(!FSA)return '';const L=ui.fsList||[];let h='<div class="card fsimp"><h3>📂 PC에서 바로 불러오기 <small class="mute">크롬·엣지</small></h3>';
   h+='<p class="note">처음 한 번 <b>내 PC의 와우 설치 폴더</b>(보통 <b>C:\\Program Files (x86)\\World of Warcraft</b> · 다른 곳에 깔았으면 배틀넷 앱 → 와우 → 톱니바퀴 → 「탐색기에서 보기」)를 고르면, 다음부터는 버튼 하나로 불러와요. 계정·서버·캐릭터 폴더는 알아서 찾아요. 고른 폴더는 이 브라우저에만 기억돼요. 복사·붙여 넣기 필요 없어요. 게임에서 <code>/reload</code> 하거나 접속을 끝내면 새 내용이 저장돼요.</p>';
   h+='<div class="bkb"><button class="btn sm" data-a="fsload">📂 '+(L.length?'다시 읽기':'불러오기')+'</button>'+(ui.fsDir?'<button class="btn sm ghost" data-a="fsload" data-k="re">다른 폴더 고르기</button>':'')+'</div>';
-  if(ui.fsDir||L.length)h+='<label class="impck"><input type="checkbox" data-c="fsauto"'+(fsAutoOn()?' checked':'')+'> 🔄 게임에서 돌아오면 자동으로 맞추기 <small>/reload·접속 종료 뒤 이 창으로 오면 저절로 불러와요 · 바로 「되돌리기」도 돼요</small></label>';
+  if(ui.fsDir||L.length)h+='<label class="impck"><input type="checkbox" data-c="fsauto"'+(fsAutoOn()?' checked':'')+'> 🔄 자동으로 맞추기 <small>게임에서 /reload 하거나 접속을 끝내면 1분 안에 저절로 불러와요 · 부캐 파일도 함께(가방·은행·골드) · 이 창을 켜 두면 폰에도 넘어가요 · 바로 「되돌리기」도 돼요</small></label>';
   if(ui.fsMsg)h+='<p class="note warn">'+esc(ui.fsMsg)+'</p>';
   if(L.length){const x=L[ui.fsCur||0];h+='<p class="note">「'+esc(ui.fsDir||'')+'」에서 <b>'+esc(x.name)+'</b> 파일을 읽었어요 · 게임이 저장한 때 '+new Date(x.t).toLocaleString('ko-KR')+(Date.now()-x.t>3*3600e3?' <b>(오래됐어요 · 게임에서 /reload)</b>':'')+'</p>';
     if(L.length>1)h+='<div class="chips wr">'+L.map((y,i)=>'<button class="chip'+(i===(ui.fsCur||0)?' on':'')+'" data-a="fspick" data-k="'+i+'">'+esc(y.name)+'</button>').join('')+'</div>'}
@@ -7062,8 +7090,12 @@ function impSheet(c){let h='<div class="sh"><h2>🧩 게임에서 불러오기</
   h+='<textarea class="inp impta" rows="4" placeholder="여기에 붙여 넣기 (WFH2; 로 시작)" data-c="impta">'+esc(ui.impraw||'')+'</textarea><div id="impres">'+impPreview(c)+'</div>';
   if(c.imported)h+='<p class="note">마지막으로 불러온 때: '+new Date(c.imported.t).toLocaleString('ko-KR')+' · 끝낸 퀘스트 '+c.imported.n+'개</p>';
   return h}
+/* 캐릭터마다 가진 돈 · 가방·은행 몇 종 · 언제 게임에서 받았는지 — 부캐 것도(PC 자동 맞춤이 캐릭터마다 자기 파일을 읽음, 사용자 2026-12-12) */
+function invLine(x){const nb=Object.keys(x.bag||{}).length,nk=Object.keys(x.bank||{}).length;const t=x.fsT||impT(x);if(!nb&&!nk&&x.gold==null)return '';
+  return '<span class="sub inv">'+[x.gold!=null?'💰 '+goldTxt(x.gold).trim():'',nb?'🎒 가방 '+nb+'종':'',nk?'🏦 은행 '+nk+'종':(nb?'🏦 은행은 게임에서 한 번 열면 담겨요':''),t?'게임 '+armAgo(t):''].filter(Boolean).join(' · ')+'</span>'}
 function charsSheet(){const c=me();let h='<div class="sh"><h2>내 캐릭터</h2><button class="x" data-a="close">✕</button></div>';
-  h+=DB.list.map(x=>{const sp=specOf(x);return '<div class="row">'+clsIcon(x.cls)+'<span class="m"><span class="nm" style="color:'+CINFO[x.cls][1]+'">'+esc(x.name||CINFO[x.cls][0])+(x.id===DB.cur?' <span class="tag gd">지금</span>':'')+'</span><span class="sub">'+esc((sp?sp.name+' ':'')+CINFO[x.cls][0])+' · 레벨 '+x.lv+'</span></span>'+(x.id===DB.cur?'':'<button class="btn sm" data-a="pick" data-k="'+x.id+'">이 캐릭터로</button>')+'</div>'}).join('');
+  {const G=DB.list.filter(x=>x&&x.gold!=null);if(G.length>1)h+='<p class="note">모든 캐릭터 골드 '+goldTxt(G.reduce((s,x)=>s+(+x.gold||0),0)).trim()+' <small class="mute">('+G.length+'명 · 게임에서 받은 것만)</small></p>'}
+  h+=DB.list.map(x=>{const sp=specOf(x);return '<div class="row">'+clsIcon(x.cls)+'<span class="m"><span class="nm" style="color:'+CINFO[x.cls][1]+'">'+esc(x.name||CINFO[x.cls][0])+(x.id===DB.cur?' <span class="tag gd">지금</span>':'')+'</span><span class="sub">'+esc((sp?sp.name+' ':'')+CINFO[x.cls][0])+' · 레벨 '+x.lv+'</span>'+invLine(x)+'</span>'+(x.id===DB.cur?'':'<button class="btn sm" data-a="pick" data-k="'+x.id+'">이 캐릭터로</button>')+'</div>'}).join('');
   h+='<button class="btn full" style="margin-top:10px" data-a="add">＋ 부캐 추가</button>';
   if(c){h+='<h3>지금 캐릭터 고치기</h3><label class="flab">캐릭터 이름</label><input class="inp" maxlength="12" value="'+esc(c.name)+'" placeholder="비우면 「'+esc(CINFO[c.cls][0])+'」'+(w=>{/* 받침 없거나 ㄹ 받침이면 「로」, 아니면 「으로」 — 예전엔 「사냥꾼」로·「도적」로 */const k=w.charCodeAt(w.length-1)-0xAC00;return k<0||k>=11172?'(으)로':k%28===0||k%28===8?'로':'으로'})(CINFO[c.cls][0])+' 보여요" data-c="cname"><label class="flab">종족</label><div class="chips wr">'+RACES.map(r=>'<button class="chip'+(c.race===r[0]?' on':'')+'" data-a="crace" data-k="'+r[0]+'">'+r[1]+'</button>').join('')+'</div>';
     h+='<label class="flab">직업</label><div class="chips wr">'+CL.map(k=>'<button class="chip'+(c.cls===k?' on':'')+'" data-a="ccls" data-k="'+k+'">'+CINFO[k][0]+'</button>').join('')+'</div><p class="note">직업을 바꾸면 장비 칸이 비워져요.</p>';
@@ -7679,7 +7711,7 @@ document.addEventListener('toggle',e=>{const t=e.target;if(t.classList&&t.classL
 document.addEventListener('toggle',e=>{const t=e.target;if(t.classList&&t.classList.contains('zinfo')){const was=!!ui.zinfo;ui.zinfo=t.open;if(t.open&&!was)rerender(true)}},true);
 
 /* 전체 화면 지도: 뒤로 가기·Esc로도 작게 */
-if(FSA){window.addEventListener('focus',()=>fsAuto());document.addEventListener('visibilitychange',()=>{if(!document.hidden)fsAuto()});setTimeout(()=>fsAuto(true),1200)}
+if(FSA){window.addEventListener('focus',()=>fsAuto());document.addEventListener('visibilitychange',()=>{if(!document.hidden)fsAuto()});setTimeout(()=>fsAuto(true),1200);setInterval(()=>fsAuto(),60e3)/* 게임하는 동안에도(브라우저가 뒤에 있어도) 1분마다 */}
 window.addEventListener('popstate',()=>{const go=ui._goChars;ui._goChars=0;if(ui.side){if(go)ui.sheet='chars';sideOn(false)}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ui.side){sideLock(true);if(syOn())syPull(true)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.side){if(history.state&&history.state.side){try{history.back()}catch(x){sideOn(false)}}else sideOn(false)}});

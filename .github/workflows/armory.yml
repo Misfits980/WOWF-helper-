@@ -1,25 +1,43 @@
 name: 전투정보실 불러오기
+# GitHub이 예약 실행을 하루 몇 번만 돌려 주어서(20분마다로 적어도 2~4번), 한 번 돌기 시작하면
+# main 에서는 5시간 40분 동안 안에서 20분마다 되풀이함. 같은 때 둘이 돌지 않게 하나만(나머지는 기다림).
 on:
   workflow_dispatch:
   schedule:
-    - cron: '*/20 * * * *'   # 20분마다
-    - cron: '2 15 * * *'     # 한국 밤 12시 2분
+    - cron: '7,37 * * * *'
   push:
-    paths: ['data/armory/chars.txt', 'tools/armory-sync.mjs']
+    paths: ['data/armory/chars.txt', 'tools/armory-sync.mjs', '.github/workflows/armory.yml']
 permissions:
   contents: write
+concurrency:
+  group: armory-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - run: node tools/armory-req.mjs
-        continue-on-error: true
-      - run: node tools/armory-sync.mjs
-      - run: |
+      - name: 20분마다 불러오기
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/armory
-          git diff --cached --quiet || (git commit -m "전투정보실 갱신" && git pull --rebase && git push)
+          end=0; [ "$GITHUB_REF" = "refs/heads/main" ] && end=$(( $(date +%s) + 340*60 ))
+          n=0
+          while :; do
+            n=$((n+1)); echo "::group::$n번째 $(date -u +%H:%M)"
+            git pull -q --rebase || { git rebase --abort 2>/dev/null; git fetch -q origin "$GITHUB_REF_NAME"; git reset -q --hard "origin/$GITHUB_REF_NAME"; }
+            node tools/armory-req.mjs || true
+            node tools/armory-sync.mjs || echo "불러오기 실패(다음에 다시)"
+            git add data/armory
+            if ! git diff --cached --quiet; then
+              git commit -q -m "전투정보실 갱신"
+              ok=0; for i in 1 2 3 4; do git pull -q --rebase && git push -q && { ok=1; break; }; git rebase --abort 2>/dev/null; sleep $((i*15)); done
+              [ $ok = 1 ] || { echo "올리기 실패 — 다음에 다시"; git fetch -q origin "$GITHUB_REF_NAME"; git reset -q --hard "origin/$GITHUB_REF_NAME"; }
+            else echo "바뀐 것 없음"; fi
+            echo "::endgroup::"
+            [ $(( $(date +%s) + 20*60 )) -lt $end ] || break
+            sleep 1200
+          done
