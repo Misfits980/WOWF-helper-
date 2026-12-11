@@ -4090,10 +4090,25 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 .scroll2 .ft .p.all{box-shadow:0 0 0 2px #5cc24a inset}
 .amsq{display:flex;align-items:center;gap:8px;margin:-2px 0 8px;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:calc(13px*var(--fs,1))}.amsq>span{flex:1;min-width:0}.amsq b{color:#ffd257}
 .amsq .stn{margin-top:0}
+/* Method 가이드 정리 카드 (app.js methLv·methRaid) */
+.kmeth>details>summary{cursor:pointer;font-size:calc(14.5px*var(--fs,1));line-height:1.5}
+.kmeth details.mfold{margin:4px 0}
+.kmeth details.mraid0{margin:8px 0;border-top:1px solid var(--line);padding-top:6px}
+.kmeth details.mboss{margin:2px 0 2px 10px}
+.kmeth details.mboss>summary{font-size:calc(13.5px*var(--fs,1));cursor:pointer;color:#dcd6ca}
+.kmeth .mlist{list-style:none;padding-left:0}
+.kmeth .mlist li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.kmeth .mlist li.far{opacity:.55}
+.kmeth .mlv{min-width:30px;color:#e6c88a;font-size:calc(12.5px*var(--fs,1))}
+.kmeth .mtag{color:#8fd18f}
+.kmeth .mit{display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.kmeth .mit .ic{width:20px;height:20px}
+.kmeth .men{color:#c9c2b4}
+.kmeth .mp{margin:2px 0;font-size:calc(13.5px*var(--fs,1));line-height:1.6}
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
-<script src="app-data.js?v=fc326c19" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v552d34 @12/11 18:15 */
+<script src="app-data.js?v=bb07c8e6" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
+<script>/* v162d1d @12/11 19:40 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -4106,7 +4121,7 @@ const SBX=PVP||QA;
 const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);if(UI2&&typeof document!=='undefined')document.documentElement.classList.add('ui2');
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
-const BUILD='12/11 18:15';
+const BUILD='12/11 19:40';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -8164,8 +8179,8 @@ const FAC={
   589:{nm:'눈호랑이 조련사',lv:[58,60],how:'여명의 설원 리베른 프로스트윈드에게 고기 반복 반납'},
   809:{nm:'셴드랄라',lv:[54,60],how:'혈투의 전장 북쪽 퀘스트'},
   2747:{nm:'나무껍질 땅굴',lv:[54,60],how:'하이잘 산 나무껍질일족 퀘스트 · 브레루파에게 구슬 반복 반납'},
-  2765:{nm:'하이잘의 수호자',lv:[54,60],how:'하이잘 산 퀘스트'},
-  2819:{nm:'감시자',lv:[60,60],how:'60레벨 레이드 Barrow Deeps — 평판 주는 퀘스트는 자료에 아직 없어요'},
+  2765:{nm:'하이잘의 수호자',lv:[54,60],how:'하이잘 산 평판 퀘스트(대부분 150) · 60레벨 레이드 하이잘 정상 우두머리마다 275 · 보급관 릴린 스톤쏜·아이사라 나이트메도우 · 제작 T1(어깨·손·다리·발)에 이 평판이 필요해요 (Method 12/10)'},
+  2819:{nm:'감시자',lv:[60,60],how:'60레벨 레이드 Barrow Deeps 우두머리마다 770 · 일반 몹은 우호까지 · Unsullied Owl Statuette 반납 1500 · 보급관 넬란나 킨아이(여명의 설원) · 단계마다 인장 4가지와 탈것 Gray Warden Saber (Method 12/10)'},
   609:{nm:'세나리온 의회',lv:[55,60],how:'실리더스 퀘스트'},
   890:{nm:'은빛날개 파수대',lv:[10,60],pvp:1,how:'전쟁노래 협곡 전장'},
   509:{nm:'아라소르 연맹',lv:[20,60],pvp:1,how:'아라시 분지 전장'},
@@ -8896,6 +8911,34 @@ function dgChips(c,cur){const L=c.lv;
   const grp=(t,arr)=>arr.length?'<span class="dgl">'+t+'</span>'+arr.map(chip).join(''):'';
   const chip=d=>{const inr=L>=d.lo&&L<=d.hi;return '<button class="dchip'+(d.slug===cur?' on':'')+(inr?' near':'')+'" data-a="dgo" data-k="'+d.slug+'"><img src="'+DG_IMG(d.slug)+'" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'dno\',textContent:\'🏰\'}))"><span class="t"><b>'+esc(d.ko)+'</b><small>'+d.lo+'–'+d.hi+(d.soon?' · 🚧 개방 예정':inr?' · 지금':'')+(()=>{const S=dgState(c,d);return S.all?' · ✅ 퀘스트 다 함':S.inLog.length?' · 📜 '+S.inLog.length:''})()+'</small></span></button>'};
   return '<div class="dcw"><button class="dcb l" data-a="dcs" data-k="-1" aria-label="왼쪽">‹</button><div class="dchips">'+grp('지금 레벨',near)+grp('다음 던전',up)+grp('지나간 던전',past)+'</div><button class="dcb r" data-a="dcs" data-k="1" aria-label="오른쪽">›</button></div>'}
+/* Method(method.gg) 와우 포에버 가이드 정리 — data/guides/method.json (build.py D_METH). 원문 복사 없이 사실만 우리 말로, 항목마다 Method 원문 링크.
+   레벨업 보충(강점·약점, 레벨업 특성, 사냥하는 법, 직업 퀘스트, 레벨별 추천 장비, 전문기술, 팁)은 직업 탭 「운영 순서」 아래,
+   1페이즈 레이드 전리품·T1 세트 얻는 법은 던전 탭 아래(55레벨부터). 접힘 상태는 ui.mf[키] (toggle 이벤트) */
+const MCLS={warrior:'전사',paladin:'성기사',hunter:'사냥꾼',rogue:'도적',priest:'사제',shaman:'주술사',mage:'마법사',warlock:'흑마법사',druid:'드루이드'};
+function mFold(k,sum,body,cls){ui.mf=ui.mf||{};return '<details class="mfold '+(cls||'')+'" data-k="'+k+'"'+(ui.mf[k]?' open':'')+'><summary>'+sum+'</summary>'+body+'</details>'}
+function mLink(u,t){return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t||'Method 원문')+'</a>':''}
+function methLv(c,C,L){const M=typeof D_METH!=='undefined'&&D_METH.lv&&D_METH.lv[c.cls];if(!M)return '';
+  const ul=a=>(a&&a.length)?'<ul>'+a.map(t=>'<li>'+rotHtml(C,t,L)+'</li>').join('')+'</ul>':'';
+  const gear=(M.gear||[]).map(g=>{const it=IT.get(+g[1]);const nm=it?'<button class="mit" data-a="info" data-k="'+it.id+'" aria-label="어디서 얻는지 보기">'+itIcon(it)+itName(it)+'</button>':'<span class="men">'+esc(g[3]||'#'+g[1])+'</span> <small class="mute">(한글 이름 미확인)</small>';return '<li'+(g[0]>L?' class="far"':'')+'><b class="mlv">'+g[0]+'</b>'+nm+' <small class="mute">'+esc(g[2])+'</small></li>'}).join('');
+  const cq=(M.cq||[]).map(q=>'<li'+(q[0]>L?' class="far"':'')+'><b class="mlv">'+q[0]+'</b>'+esc(q[1])+' <small class="'+(/건너/.test(q[2])?'mute':'mtag')+'">'+esc(q[2])+'</small>'+(q[3]?' <small class="mute">'+esc(q[3])+'</small>':'')+'</li>').join('');
+  const body=(M.good&&M.good.length?'<h4>좋은 점</h4>'+ul(M.good):'')+(M.bad&&M.bad.length?'<h4>아쉬운 점</h4>'+ul(M.bad):'')
+   +(M.tal&&M.tal.length?'<h4>레벨업 특성</h4>'+ul(M.tal):'')+(M.play&&M.play.length?'<h4>사냥하는 법</h4>'+ul(M.play):'')
+   +(cq?'<h4>직업 퀘스트 <small class="mute">흐린 줄은 아직 레벨이 안 된 것</small></h4><ul class="mlist">'+cq+'</ul>':'')
+   +(gear?'<h4>레벨별 추천 장비 <small class="mute">누르면 어디서 얻는지</small></h4><ul class="mlist">'+gear+'</ul>':'')
+   +(M.prof?'<h4>전문기술</h4><p class="mp">'+rotHtml(C,M.prof,L)+'</p>':'')+(M.tip&&M.tip.length?'<h4>팁</h4>'+ul(M.tip):'')
+   +'<p class="mute src">Method 와우 포에버 레벨업 가이드('+esc(M.d)+' 갱신)를 우리 말로 정리 · 얼라이언스에 맞는 것만 · '+mLink(M.u)+'</p>';
+  return '<div class="card ktip kmeth">'+mFold('lv','<b>📘 Method 레벨업 가이드</b> <small class="mute">강점·특성·직업 퀘스트·레벨별 장비 · '+esc(M.d)+'</small>',body)+'</div>'}
+function methRaid(c){const R=typeof D_METH!=='undefined'&&D_METH.raid;if(!R||!R.r)return '';const T=D_METH.t1||{},ST=T.sets||{};
+  const my=Object.keys(ST).find(k=>(ST[k][1]||[]).includes(c.cls));
+  const row=x=>{const it=IT.get(+x[0]);const tk=x[3];const mine=tk&&tk===my;
+    const nm=it?'<button class="mit" data-a="info" data-k="'+it.id+'" aria-label="어디서 얻는지 보기">'+itIcon(it)+itName(it)+'</button>':'<span class="men">'+esc(x[1])+'</span>';
+    return '<li'+(tk&&!mine?' class="far"':'')+'>'+nm+' <small class="mute">'+esc(x[2]||'')+'</small>'+(tk&&ST[tk]?' <small class="'+(mine?'mtag':'mute')+'">'+esc(ST[tk][0])+' · '+(ST[tk][1]||[]).map(k=>MCLS[k]||k).join('·')+(mine?' ← 내 직업':'')+'</small>':'')+'</li>'};
+  const raids=R.r.map((r,ri)=>mFold('r'+ri,'<b>'+esc(r.n)+'</b>'+(r.en&&r.en!==r.n?' <small class="mute">'+esc(r.en)+'</small>':'')+' <small class="mute">우두머리 '+r.b.length+'</small>',
+    r.b.map((b,bi)=>mFold('r'+ri+'b'+bi,esc(b.n)+' <small class="mute">'+b.i.length+'개</small>','<ul class="mlist mraid">'+b.i.map(row).join('')+'</ul>','mboss')).join(''),'mraid0')).join('');
+  const t1=T.tok?'<h4>T1 세트 얻는 법'+(my?' <small class="mtag">내 직업 = '+esc(ST[my][0])+'</small>':'')+'</h4><ul class="mlist">'+T.tok.map(t=>'<li><b class="mlv">'+esc(t[0])+'</b>'+(/모름/.test(t[1])?'증표 나오는 우두머리는 아직 몰라요':esc(t[1])+' 증표')+' → '+esc(t[2])+' <small class="mute">퀘스트 '+esc(t[3])+'</small></li>').join('')+'</ul>'+(T.note&&T.note.length?'<ul>'+T.note.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+'<p class="mute src">T1 세트 · '+esc(T.d||'')+' · '+mLink(T.u)+'</p>':'';
+  const body='<p class="note">'+esc(R.note||'')+'</p>'+raids+t1+'<p class="mute src">Method 1페이즈 레이드 전리품('+esc(R.d)+') · '+mLink(R.u)+'</p>';
+  return '<div class="card ktip kmeth">'+mFold('raid','<b>🐉 1페이즈 레이드 전리품 · T1 세트</b> <small class="mute">하이잘 정상 · Barrow Deeps · 오닉시아 · Method '+esc(R.d)+'</small>',body)+'</div>'}
+addEventListener('toggle',e=>{const t=e.target;if(t.classList&&t.classList.contains('mfold')){ui.mf=ui.mf||{};ui.mf[t.dataset.k]=t.open}},true);
 function dungeon(c){const L=c.lv;
   /* 저절로 고른 던전(ui.dga = [던전, 고를 때 레벨])은 레벨이 바뀌면 새 추천으로 다시 고름 — 직접 고른 던전(dgo)은 그대로. 예전엔 20레벨에 고른 던전이 45레벨에도 남았음 */
   const was=ui.dg;if(ui.dg&&ui.dga&&ui.dga[0]===ui.dg&&ui.dga[1]!==L&&!((c.dk||{})[ui.dg]||{})._s/* 「던전 시작」으로 도는 중인 던전은 그대로 */)ui.dg=null;
@@ -8905,7 +8948,7 @@ function dungeon(c){const L=c.lv;
   /* 다른 칩을 보다가 도는 던전으로 돌아오면(탭을 떠났다 오기·칩·다른 길) 공략 칸 — 진행 막대(보스 n/N · 끝내고 정리)가 보이게. 같은 던전에서 보던 칸(퀘스트·템)은 그대로 (사용자 결정 2026-12-04 「다른 칩에서 돌아올 때만 공략 칸」: 예전엔 퀘스트 칸에 머물러 막대가 안 보였음) */
   /* 직전에 그린 던전은 캐릭터마다(다른 캐릭터가 보던 칩이 같은 던전이어도 다른 것) — 바뀌었으면 층·펼친 단계도 처음부터(칩 dgo와 같게: 예전엔 탭을 떠났다 오거나 캐릭터를 바꾸면 앞 던전의 2층·펼친 단계가 남았음) */
   {const rn=dgRunOf(c),pv=c.id+'|'+ui.dg;if(ui._dgPv&&ui._dgPv!==pv){ui.stopen={};ui.dfloor=0;if(rn&&ui.dg===rn)ui.dtab='route'}ui._dgPv=pv}
-  return dgChips(c,ui.dg)+dgDetail(c,DG[ui.dg])}
+  return dgChips(c,ui.dg)+dgDetail(c,DG[ui.dg])+(L>=55?methRaid(c):'')}
 /* 보스 모습 (wythic.com → 와우헤드 모델 썸네일) */
 const BIMG={};{const nz=x=>String(x||'').replace(/[\s:·,'"!.\-]/g,'').replace(/의/g,'');D_BOSS.split('\n').filter(Boolean).forEach(l=>{const [dn,bn,u]=l.split('|');(BIMG[nz(dn)]=BIMG[nz(dn)]||[]).push({n:nz(bn),u})});
   window.bossImg=(d,boss,i)=>{const on=d.old||d.ko;const L=BIMG[nz(d.ko)]||BIMG[nz(on)]||BIMG[nz(on.split(':')[0])]||[];const f=L.find(x=>x.n&&(x.n===nz(boss)||x.n.includes(nz(boss))||nz(boss).includes(x.n)));return f?f.u:(L.length===d.bosses.length&&!on.includes(':')&&L[i]?L[i].u:'')}}
@@ -10099,7 +10142,7 @@ function klass(c0){if((c0.lv||1)>=40&&ui.dsp==='2'&&!dspOn(c0)){const r=c0;retur
     const tp=PV&&sp.tips;const tpH=tp?'<div class="card ktip"><h3>포에버에서 달라진 점</h3><ul>'+(tp.ch||[]).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'+((tp.tip||[]).length?'<h4>'+(L>=60?'알아 두면 좋은 것':'레벨업 팁')+'</h4><ul>'+tp.tip.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+'<p class="mute src">와우헤드 포에버 직업 가이드(10월~11월 갱신) 정리 · 패치로 바뀔 수 있어요</p></div>':'';
     /* 레벨업 카드 2개: 가이드(sp.lvg, leveling.json)가 있으면 그 가이드의 레벨 구간을 부제로 */
     const lg=sp.lvg;const esub=lg?(lg.esub||'혼자 사냥하며 올릴 때')+' · 레벨업 가이드':'혼자 사냥하며 올릴 때',rsub=lg?(lg.rsub||'던전·만렙까지 쓰는 기본 순서')+' · 레벨업 가이드':'던전·만렙까지 쓰는 기본 순서';
-    h+='<p class="note kn">흐린 기술은 아직 못 배운 거예요 · 작은 숫자는 배우는 레벨</p>'+tpH+(L>=40?opH:'')+(L<30?blk('🌱 초반 (레벨업)',sp.early,esub)+blk('🔁 기본 운영',sp.rot,rsub):blk('🔁 기본 운영',sp.rot,rsub)+blk('🌱 초반 (레벨업)',sp.early,esub))+blk('🏰 후반',sp.late,'60레벨·레이드')+(L<40?opH:'')}
+    h+='<p class="note kn">흐린 기술은 아직 못 배운 거예요 · 작은 숫자는 배우는 레벨</p>'+tpH+(L>=40?opH:'')+(L<30?blk('🌱 초반 (레벨업)',sp.early,esub)+blk('🔁 기본 운영',sp.rot,rsub):blk('🔁 기본 운영',sp.rot,rsub)+blk('🌱 초반 (레벨업)',sp.early,esub))+blk('🏰 후반',sp.late,'60레벨·레이드')+(L<40?opH:'')+(L<60?methLv(c,C,L):'')}
   if(sec==='learn')h+=learnView(c,C,L);
   if(sec==='prof')h+=PVE?pfView(c):profView(c);
   /* 60 빌드(sp.bsrc)·보스전 순서와 후반(sp.open.src, openers.json)은 Method·Icy Veins — 나머지만 forg */

@@ -1154,3 +1154,18 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 .scroll2 .ft .p.all{box-shadow:0 0 0 2px #5cc24a inset}
 .amsq{display:flex;align-items:center;gap:8px;margin:-2px 0 8px;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:13px}.amsq>span{flex:1;min-width:0}.amsq b{color:#ffd257}
 .amsq .stn{margin-top:0}
+/* Method 가이드 정리 카드 (app.js methLv·methRaid) */
+.kmeth>details>summary{cursor:pointer;font-size:14.5px;line-height:1.5}
+.kmeth details.mfold{margin:4px 0}
+.kmeth details.mraid0{margin:8px 0;border-top:1px solid var(--line);padding-top:6px}
+.kmeth details.mboss{margin:2px 0 2px 10px}
+.kmeth details.mboss>summary{font-size:13.5px;cursor:pointer;color:#dcd6ca}
+.kmeth .mlist{list-style:none;padding-left:0}
+.kmeth .mlist li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.kmeth .mlist li.far{opacity:.55}
+.kmeth .mlv{min-width:30px;color:#e6c88a;font-size:12.5px}
+.kmeth .mtag{color:#8fd18f}
+.kmeth .mit{display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.kmeth .mit .ic{width:20px;height:20px}
+.kmeth .men{color:#c9c2b4}
+.kmeth .mp{margin:2px 0;font-size:13.5px;line-height:1.6}

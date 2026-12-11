@@ -1365,6 +1365,33 @@ for ix, line in enumerate(items):
         f[7] = str(_wd); items[ix] = '|'.join(f)
 srcs = '\n'.join(_sl)
 
+# Method(method.gg) 와우 포에버 자료 — data/guides/method.json (레벨업 보충·1페이즈 레이드 전리품·T1·평판)
+_METH = json.loads(rd(ROOT / 'data/guides/method.json')) if (ROOT / 'data/guides/method.json').exists() else {}
+def _meth_src(items, srcs):
+    """Method에서 얻는 곳을 확인한 템: 「얻는 곳 미공개」·「월드 드랍」 자리표시 출처를 Method 출처로 바꿔요."""
+    MS = {int(k): v for k, v in (_METH.get('src') or {}).items() if k.isdigit()}
+    if not MS:
+        return items, srcs
+    SL = srcs.split('\n'); ix_ = {s: i for i, s in enumerate(SL)}
+    ph = lambda s: s.startswith('2~월드 드랍') or s.startswith('3~드랍 · 얻는 곳 미공개')
+    n = 0
+    for k, line in enumerate(items):
+        f = line.split('|')
+        if len(f) < 13 or not f[0].isdigit() or int(f[0]) not in MS:
+            continue
+        S = [int(x) for x in re.split('[;,]', f[7]) if x.isdigit()]
+        keep = [i for i in S if 0 <= i < len(SL) and not ph(SL[i])]
+        for s_ in MS[int(f[0])]:
+            if s_ not in ix_:
+                ix_[s_] = len(SL); SL.append(s_)
+            keep.append(ix_[s_])
+        keep = list(dict.fromkeys(keep))
+        if keep != S:
+            f[7] = ';'.join(map(str, keep)); items[k] = '|'.join(f); n += 1
+    print('Method 출처 바로잡음', n)
+    return items, '\n'.join(SL)
+items, srcs = _meth_src(items, srcs)
+
 # 전문기술 표의 영어 아이템·제작 이름을 한글로 (QuestieDB 아이템 영→한, 마법부여는 규칙으로)
 def wy_names():
     p = ROOT / 'data' / 'wythic' / 'profs.json'
@@ -2343,6 +2370,7 @@ data = '\n'.join([
     'const D_AB=' + js_str('\n'.join(l for l in rd(ROOT / 'data/guides/abilities.txt').split('\n') if l and not l.startswith('# '))) + ';',
     'const D_CLS=' + json.dumps(slim, ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_CAMP=' + (json.dumps(json.loads(rd(ROOT / 'data/guides/camp.json')), ensure_ascii=False, separators=(',', ':')) if (ROOT / 'data/guides/camp.json').exists() else '{}') + ';',
+    'const D_METH=' + json.dumps({k: v for k, v in _METH.items() if k not in ('src', 'pages')}, ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_DLV=' + (json.dumps(json.loads(rd(ROOT / 'data/guides/deliver.json')), ensure_ascii=False, separators=(',', ':')) if (ROOT / 'data/guides/deliver.json').exists() else '{}') + ';',
     'const D_LEG=' + (json.dumps(json.loads(rd(ROOT / 'data/guides/legacy.json')), ensure_ascii=False, separators=(',', ':')) if (ROOT / 'data/guides/legacy.json').exists() else '{}') + ';',
     'const D_ZONEN=' + (json.dumps(json.loads(rd(ROOT / 'data/guides/zones-new.json')), ensure_ascii=False, separators=(',', ':')) if (ROOT / 'data/guides/zones-new.json').exists() else '{}') + ';',
