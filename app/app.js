@@ -6501,10 +6501,10 @@ function pfView(c){const P0=PROFS.find(p=>p.id===ui.pf)||PROFS.find(p=>(c.profs|
   h+=P.k==='g'||P.gather?pfNowG(c,P,sk,cap):pfNowC(c,P,sk,cap);
   /* 탭 */
   const sh=P.steps?pfShop(P,sk,pfTg(sk,cap)):null;const fv=pfFv(c,P);
-  const T=[['step','단계',(P.steps||P.gather||[]).length+'개'],P.steps?['shop','장보기',sh.need.size+'가지']:null,['learn','배우는 곳',''],['fv','포에버',fv.n?fv.n+'개':'']].filter(Boolean);
-  const k=T.some(t=>t[0]===ui.pftab)?ui.pftab:'step';
-  h+='<div class="qwt" role="tablist">'+T.map(t=>'<button role="tab" aria-selected="'+(t[0]===k)+'" class="'+(t[0]===k?'on':'')+'" data-a="pftab" data-k="'+t[0]+'"><b>'+t[1]+'</b><small>'+esc(t[2]||' ')+'</small></button>').join('')+'</div><div class="qwp" role="tabpanel">';
-  h+=k==='shop'?pfShopH(c,P,sk,cap,sh):k==='learn'?pfLearnH(c,P,sk,cap):k==='fv'?fv.h:pfStepsH(c,P,sk,cap);
+  const T=[['fast','빨리',sk>=300?'끝':(300-sk)+' 남음'],['step','단계',(P.steps||P.gather||[]).length+'개'],P.steps?['shop','장보기',sh.need.size+'가지']:null,['learn','배우는 곳',''],['fv','포에버',fv.n?fv.n+'개':'']].filter(Boolean);
+  const k=T.some(t=>t[0]===ui.pftab)?ui.pftab:'fast';
+  h+='<div class="qwt'+(T.length>4?' q5':'')+'" role="tablist">'+T.map(t=>'<button role="tab" aria-selected="'+(t[0]===k)+'" class="'+(t[0]===k?'on':'')+'" data-a="pftab" data-k="'+t[0]+'"><b>'+t[1]+'</b><small>'+esc(t[2]||' ')+'</small></button>').join('')+'</div><div class="qwp" role="tabpanel">';
+  h+=k==='fast'?pfFastH(c,P0,P,sk,cap,sh):k==='shop'?pfShopH(c,P,sk,cap,sh):k==='learn'?pfLearnH(c,P,sk,cap):k==='fv'?fv.h:pfStepsH(c,P,sk,cap);
   return h+'</div></div><p class="note">'+(P.msrc?'<a href="'+esc(P.src)+'" target="_blank" rel="noopener">Method '+esc(P.ko)+' 가이드 ↗</a> '+esc(P.md||'')+' 글 · ':'')+'<a href="'+esc(P0.src)+'" target="_blank" rel="noopener">'+esc(pfHost(P0.src))+' 루트 ↗</a> · 횟수는 실패까지 넣은 어림이에요 · 교관 위치는 Warcraft Tavern 포에버 정리</p>'}
 /* 제작: 지금 단계 · 남은 횟수 · 남은 만큼의 재료 · 다음 단계 · 등급 알림 */
 function pfNowC(c,P,sk,cap){const R=pfRem(P,sk,300);const cur=R.find(x=>x.n&&x.a<=Math.max(sk,1)&&sk<x.b)||R.find(x=>x.n);let h='<div class="scroll2 pfnow">';
@@ -6524,10 +6524,38 @@ function pfNowG(c,P,sk,cap){const G=P.gather||[];let i=G.length-1;while(i>0&&+G[
     h+='<div class="pfup'+(sk>=cap?' hit':'')+'"><b>'+(sk>=cap?cap+'에서 멈춰요 — ':'')+esc(PROF_RANK[r-1][0])+' 등급 배우기</b><small>레벨 '+rq[0]+' · 숙련 '+rq[1]+'부터 · '+(bk?esc(bk[4])+' — '+esc(bk[1])+' ('+esc(bk[2])+')':tr?esc(tr[0])+' ('+esc(tr[1])+')':'교관')+'</small></div>'}
   if(nx)h+='<div class="pfnx">숙련 '+nx[0]+'부터 · <b>'+esc(nx[1])+'</b> · '+esc(nx[2])+'</div>';
   return h+'</div>'}
+/* 빨리 탭: 남은 것 타일 · 등급 막대 · 빨리 올리는 순서(재료 → 도안 → 등급 → 모으는 곳 → 짝 기술) · 팁 */
+function pfFastH(c,P0,P,sk,cap,sh){const M=(typeof PROFS_M!=='undefined'&&PROFS_M[P0.id])||{};const F=M.fast||{};const done=sk>=300;let h='<div class="pfq">';
+  const R=P.steps?pfRem(P,sk,300).filter(x=>x.n):[];const nAll=R.reduce((a,x)=>a+x.n,0);const IT=R.filter(x=>x.s[6]&&x.s[6][0]==='i');
+  const ranks=PF_CAP.filter(x=>x>cap).length;const G=P.gather||[];const gn=G.find(g=>+g[0]>sk);
+  const TL=[[done?'끝':300-sk,'300까지','숙련'],P.steps?[nAll.toLocaleString(),'만들기','번']:[gn?+gn[0]-sk:'—','다음 대상까지',gn?'숙련':''],[ranks,'남은 등급 배우기','번'],P.steps?[IT.length,'미리 살 도안','개']:[(F.pair||[]).length,'같이 올릴 기술','개']];
+  h+='<div class="pfqt">'+TL.map(t=>'<div><span>'+t[1]+'</span><b>'+t[0]+'<small>'+t[2]+'</small></b></div>').join('')+'</div>';
+  /* 등급 막대 4개 — 장비 탭 적중 막대와 같은 모양 */
+  h+='<div class="pfqb">'+PROF_RANK.map((r,i)=>{const lo=i?PF_CAP[i-1]:0,hi=PF_CAP[i];const v=Math.max(0,Math.min(hi,sk)-lo);const f=v/(hi-lo);const st=f>=1?'full':sk>=lo&&sk<hi&&cap===hi?'near':'low';
+    return '<div class="hcap '+st+'"><span>'+esc(r[0])+' <small>레벨 '+PF_REQ[i][0]+'</small></span><b>'+(lo+v)+'<small>/'+hi+'</small></b><i style="width:'+Math.round(f*100)+'%"></i></div>'}).join('')+'</div></div>';
+  if(done)return h+'<p class="note">다 올렸어요. 포에버 탭에서 캠프 물건·던전 도안을 보세요.</p>'+pfFastTips(F,M);
+  const L=[];
+  /* 1. 재료 먼저 */
+  if(sh&&sh.n){const vn=[...sh.need.keys()].filter(nm=>pfSrc(nm,P)[0]==='v').length;
+    L.push(['재료를 한 번에 사 두기',sk+' → '+pfTg(sk,cap)+' 재료 '+sh.need.size+'가지'+(vn?', 그중 상인 '+vn+'가지':'')+' · 장보기 탭에 목록이 있어요','<button class="btn sm ghost" data-a="pftab" data-k="shop">장보기 열기</button>'])}
+  /* 2. 도안 미리 */
+  if(P.steps)L.push(['도안 미리 사기',IT.length?IT.slice(0,4).map(x=>'<span class="pfqi">'+(picoOf(x.s[2])?'<span class="pic xs" style="background-image:url('+ICO(picoOf(x.s[2]))+')"></span>':'')+'<b>'+esc(String(x.s[2]).replace(/\s*\(.*$/,''))+'</b><small>숙련 '+(x.s[6].slice(1)||x.a)+(x.s[5]?' · '+esc(String(x.s[5]).split(' · ').filter(t=>/도안|조제법|설계도|요리법|옷본|주문식|상인|드랍|퀘스트/.test(t)).slice(0,1).join('')):'')+'</small></span>').join('')+(IT.length>4?'<small>그 밖 '+(IT.length-4)+'개는 배우는 곳 탭</small>':''):'남은 단계는 모두 교관에게서 배워요',''])
+  /* 3. 다음 등급 미리 */
+  if(cap<300){const r=PF_CAP.indexOf(cap)+2;const rq=PF_REQ[r-1];const bk=pfBook(P,r);const tr=bk?null:pfTr(c,P,r)[0];
+    L.push([esc(PROF_RANK[r-1][0])+' 등급은 '+rq[1]+'에 배우기','상한 '+cap+'에 닿기 전에 배워 두면 멈추지 않아요 · 레벨 '+rq[0]+(c.lv<rq[0]?' (지금 '+c.lv+')':'')+' · '+(bk?esc(bk[4])+' — '+esc(bk[1]):tr?esc(tr[0])+' ('+esc(tr[1])+')':'교관'),''])}
+  /* 4. 모으는 곳 */
+  const see=F.see&&PROFS.find(p=>p.id===F.see);const SG=see?pfRoute(see).gather||[]:[];
+  if(F.farm&&F.farm.length)L.push(['재료 모으는 곳','<span class="pfqf">'+F.farm.map(f=>'<span>'+(picoOf(f[0])?'<span class="pic xs" style="background-image:url('+ICO(picoOf(f[0]))+')"></span>':'')+'<b>'+esc(f[1])+'</b><em>'+esc(f[0])+'</em><small>'+esc(f[2])+'</small></span>').join('')+'</span>'+(F.fu?'<a class="lnk" href="'+esc(F.fu)+'" target="_blank" rel="noopener">Method '+esc(F.ft||'농사 경로')+' ↗</a>':''),'']);
+  else if(SG.length)L.push(['재료 모으는 곳 ('+esc(see.ko)+')','<span class="pfqf">'+SG.map(g=>'<span><b>'+esc(g[2])+'</b><em>'+esc(g[1])+'</em><small>'+esc(see.ko)+' 숙련 '+g[0]+'부터</small></span>').join('')+'</span>','']);
+  /* 5. 짝 기술 */
+  if((F.pair||[]).length)L.push(['같이 올리면 좋은 기술','<span class="pfqp">'+F.pair.map(id=>PROFS.find(p=>p.id===id)).filter(Boolean).map(p=>{const S=pfSk(c,p);return '<button class="pfnp sm" data-a="pf" data-k="'+p.id+'">'+pIco(p.id)+'<b>'+esc(p.ko)+'</b><small>'+(S.has?'내 숙련 '+S.v:'아직 안 배움')+'</small></button>'}).join('')+'</span>','']);
+  h+='<h4 class="pfg">빨리 올리는 순서</h4><ol class="pfqs">'+L.map(l=>'<li><div><b>'+l[0]+'</b><p>'+l[1]+'</p></div>'+(l[2]||'')+'</li>').join('')+'</ol>';
+  return h+pfFastTips(F,M)}
+function pfFastTips(F,M){const T=(F.tips||[]);return T.length?'<div class="pftip pfqtip"><b>빨리 올리는 팁</b>'+T.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div>':''}
 /* 단계 탭: 끝낸 단계는 접고, 지금 단계부터 */
 function pfStepsH(c,P,sk,cap){let h='';
   if(P.steps){const R=pfRem(P,sk,300);const done=R.filter(x=>!x.n);const row=x=>{const S=x.s;const now=x.n&&x.a<=Math.max(sk,1)&&sk<x.b;
-      return '<div class="pr2 pfr'+(now?' now':'')+(x.n?'':' done')+'"><span class="pl">'+x.a+'<i>–</i>'+x.b+'</span><span class="m"><span class="l1 pmk">'+pMade(S[2])+'<span class="cnt">'+(x.n&&x.n<S[3]?'남은 '+x.n+' / ':'')+S[3]+'번</span>'+(S[6]&&S[6][0]==='i'?'<span class="nt">도안</span>':'')+(S[5]?'<span class="nt">'+esc(S[5])+'</span>':'')+'</span><span class="pmats"><span class="pml">1번에</span>'+pMats(S[4])+'</span></span></div>'};
+      return '<div class="pr2 pfr'+(now?' now':'')+(x.n?'':' done')+'"><span class="pl">'+x.a+'<i>–</i>'+x.b+'</span><span class="m">'+(now?'<i class="pfrp"><i style="width:'+Math.round(100*(Math.max(sk,x.a)-x.a)/Math.max(1,x.b-x.a))+'%"></i></i>':'')+'<span class="l1 pmk">'+pMade(S[2])+'<span class="cnt">'+(x.n&&x.n<S[3]?'남은 '+x.n+' / ':'')+S[3]+'번</span>'+(S[6]&&S[6][0]==='i'?'<span class="nt">도안</span>':'')+(S[5]?'<span class="nt">'+esc(S[5])+'</span>':'')+'</span><span class="pmats"><span class="pml">1번에</span>'+pMats(S[4])+'</span></span></div>'};
     if(done.length)h+='<details class="pfdone"><summary>끝낸 단계 '+done.length+'개<i>⌄</i></summary>'+done.map(row).join('')+'</details>';
     const L=R.filter(x=>x.n);h+=L.slice(0,4).map(row).join('');if(L.length>4)h+='<details class="pfdone pflater"><summary>그 뒤 단계 '+(L.length-4)+'개 · '+L[4].a+'–300<i>⌄</i></summary>'+L.slice(4).map(row).join('')+'</details>'}
   if(P.gather)h+=P.gather.map((g,i,GA)=>'<div class="pr2 pfr'+(+g[0]<=sk&&!(GA[i+1]&&+GA[i+1][0]<=sk)?' now':'')+'"><span class="pl">'+g[0]+'</span><span class="m"><span class="l1"><b>'+esc(g[1])+'</b></span><span class="rg">'+esc(g[2])+'</span></span></div>').join('');
