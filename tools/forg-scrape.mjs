@@ -46,10 +46,27 @@ for(const r of dgl){const s=r[0];const t=rscText(await get('/forever/dungeons/'+
 }
 
 // 3) 9직업 장비 후보 (1~60)
+// forg.gg 페이지 모양이 바뀌어 장비 목록을 못 찾으면: 여기서 멈추지 않고 예전 장비 자료를 그대로 두고, 바뀐 모양을 기록에 남긴다
+function gearItems(t){
+  const M=refMap(t);
+  const tries=[];
+  for(const m of t.matchAll(/"items":(?=[\[{"])/g))tries.push(m.index+m[0].length);
+  for(const st of tries){let v;try{v=t[st]==='"'?JSON.parse(t.slice(st,t.indexOf('"',st+1)+1)):grabAt(t,st)}catch(e){continue}
+    v=res(v,M);if(Array.isArray(v)&&v.length&&v[0]&&typeof v[0]==='object'&&typeof v[0].id==='number'&&('reqLevel' in v[0]||'slot' in v[0]))return v}
+  return null}
+function gearDiag(c,html,t){
+  const keys={};for(const m of t.matchAll(/"([A-Za-z_]\w*)":\[\{"([A-Za-z_]\w*)"/g)){const k=m[1]+'>'+m[2];keys[k]=(keys[k]||0)+1}
+  const api=[...new Set([...html.matchAll(/["'`](\/api\/[^"'`\s]{0,80})["'`]/g)].map(m=>m[1]))].slice(0,12);
+  console.log('⚠️ 장비 페이지 모양이 바뀜:',c,'html',html.length,'rsc',t.length,'push',(html.match(/__next_f\.push/g)||[]).length,'items',(t.match(/"items":/g)||[]).length,'reqLevel',(t.match(/"reqLevel":/g)||[]).length);
+  console.log('  배열 열쇠:',JSON.stringify(Object.entries(keys).sort((a,b)=>b[1]-a[1]).slice(0,30)));
+  console.log('  api 주소:',JSON.stringify(api));
+  for(const k of ['"items":','"reqLevel":','"sourceTable":','"picks":']){const i=t.indexOf(k);if(i>=0)console.log('  ',k,i,JSON.stringify(t.slice(Math.max(0,i-120),i+200)))}
+}
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
-const U={},PK=[];
-for(let ci=0;ci<CL.length;ci++){const c=CL[ci];const t=rscText(await get('/forever/gear/'+c));
-  const i0=t.indexOf('"items":[{"id"');const items=grabAt(t,i0+8);const stab=grabVal(t,'sourceTable')||[];const picks=grabVal(t,'picks')||[];
+const U={},PK=[];let gearOk=true;
+for(let ci=0;ci<CL.length&&gearOk;ci++){const c=CL[ci];const html=await get('/forever/gear/'+c);const t=rscText(html);
+  const items=gearItems(t);if(!items){gearDiag(c,html,t);gearOk=false;break}
+  const M=refMap(t);const stab=res(grabVal(t,'sourceTable')||[],M);const picks=res(grabVal(t,'picks')||[],M);
   picks.forEach(p=>PK.push([c,(p.specIds||[]).join(','),p.slot,p.itemId,p.fromLevel,p.toLevel,clean(p.reason)].join('|')));
   for(const it of items){const u=U[it.id]||(U[it.id]={it,cl:0,refs:new Set()});u.cl|=1<<ci;
     for(const r of it.sourceRefs||[]){const x=stab[r];if(x)u.refs.add(x.kind+'~'+clean(x.label)+'~'+String(x.href||'').replace('https://www.wowhead.com/forever/','wh:').replace('/forever/dungeons/','dg:'))}}
@@ -64,7 +81,11 @@ const IT=Object.values(U).filter(u=>u.it.faction!=='horde'&&!u.it.pvp).sort((a,b
 fs.mkdirSync('data/forg',{recursive:true});
 fs.writeFileSync('data/forg/dungeons.txt',dgl.map(r=>r.join('|')).join('\n')+'\n');
 fs.writeFileSync('data/forg/dungeon-quests.txt',DQ.join('\n')+'\n');
-fs.writeFileSync('data/forg/items.txt',IT.join('\n')+'\n');
-fs.writeFileSync('data/forg/sources.txt',S.join('\n')+'\n');
-fs.writeFileSync('data/forg/picks.txt',PK.join('\n')+'\n');
-console.log('dungeons',dgl.length,'dq',DQ.length,'items',IT.length,'sources',S.length,'picks',PK.length);
+// 장비: 다 읽었고, 예전보다 크게 줄지 않았을 때만 바꾼다(반쯤 읽힌 자료로 덮어쓰지 않게)
+const oldN=fs.existsSync('data/forg/items.txt')?fs.readFileSync('data/forg/items.txt','utf8').split('\n').filter(Boolean).length:0;
+if(gearOk&&IT.length>=oldN*0.7){
+  fs.writeFileSync('data/forg/items.txt',IT.join('\n')+'\n');
+  fs.writeFileSync('data/forg/sources.txt',S.join('\n')+'\n');
+  fs.writeFileSync('data/forg/picks.txt',PK.join('\n')+'\n');
+}else console.log('⚠️ 장비 자료는 예전 것을 그대로 둠 (읽은 템',IT.length,'/ 예전',oldN,')');
+console.log('dungeons',dgl.length,'dq',DQ.length,'items',IT.length,'sources',S.length,'picks',PK.length,gearOk?'':'(장비 못 읽음)');
