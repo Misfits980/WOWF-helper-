@@ -4480,7 +4480,7 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 .kmeth details[data-k=rlt1]{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
 .kmeth .rlgo{display:block;margin:10px 0 4px;text-align:left}
 /* ✨ 유산 포인트 찍는 법 (app.js legBuildCard · 장비 탭 로드맵 · 홈 포에버 콘텐츠 「유산」)
-   2026-12-12 다시 정리(사용자 「다시정리해줘 보기좋게」): 맨 위 「지금」 금테 상자 → 빌드 칩 두 줄 → 찍는 순서 → 접기 둘 */
+   2026-12-12 다시 정리(사용자 「다시정리해줘 보기좋게」): 맨 위 「지금」 금테 상자 → 빌드 칩 두 줄 → 찍는 순서 → 접기 둘 · 업그레이드: 16칸 그림 · 점 · 점수 더 얻기 */
 .klg .klgst{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 .klg .klgst span{font-size:calc(12px*var(--fs,1));padding:3px 9px;border-radius:12px;border:1px solid #5a4422;background:linear-gradient(180deg,#2b2117,#1a140d);color:#e6c88a;font-variant-numeric:tabular-nums}
 .klg .klgst b{color:var(--gold);font-size:calc(13px*var(--fs,1))}
@@ -4524,6 +4524,31 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 .klg ul.klgh li,.klg ul.klgr li{font-size:calc(12.5px*var(--fs,1));line-height:1.5}
 .klg .mbtn{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
 .klg details.mfold{margin:6px 0 2px;border-top:1px solid var(--line);padding-top:6px}
+/* 2026-12-12 업그레이드(사용자 「조금더 업그레이드」): 16칸 그림 · 특전마다 찍은 칸 점 · 📈 점수 더 얻기 */
+.klg .klgcell{display:flex;gap:5px;margin:0 0 9px}
+.klg .klgcell .g{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.klg .klgcell .cs{display:flex;gap:2px;width:100%}
+.klg .klgcell .cs i{flex:1;min-width:0;height:13px;border-radius:3px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px #4a3920}
+.klg .klgcell .cs i.on{background:linear-gradient(#ffd86e,#c08a2e);box-shadow:0 0 0 1px #000,inset 0 1px 0 rgba(255,248,220,.55)}
+.klg .klgcell .cs i.nx{box-shadow:inset 0 0 0 1px var(--gold),0 0 4px rgba(225,184,79,.35)}
+.klg .klgcell .g small{font-size:calc(10.5px*var(--fs,1));line-height:1;color:var(--mute);font-variant-numeric:tabular-nums}
+.klg .klgcell .g.on small,.klg .klgcell .g.pt small{color:var(--gold);font-weight:700}
+.klg .klgcell .g.nx small{color:#e6c88a}
+.klg .klgcell .g.x small{white-space:nowrap}
+.klg .klgo .pp{display:inline-flex;gap:3px;margin-top:4px}
+.klg .klgo .pp i{width:8px;height:8px;border-radius:50%;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px #6b5126}
+.klg .klgo .pp i.f{background:#e1b84f;box-shadow:0 0 0 1px #000}
+.klg .klgo li.nx .pp i{box-shadow:inset 0 0 0 1px var(--gold)}
+.klg .klgnx{margin:10px 0 4px;padding:8px 10px 6px;border-radius:9px;background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 1px rgba(107,81,38,.55)}
+.klg .klgnx h4.klgoh{margin:0 0 4px}
+.klg .klgrw{margin:0 0 4px;font-size:calc(12.5px*var(--fs,1));color:#cfc6b4}.klg .klgrw b{color:var(--gold)}.klg .klgrw small{color:var(--mute)}
+.klg ul.klgnl{list-style:none;margin:0;padding:0}
+.klg ul.klgnl>li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:0 8px;padding:7px 0;border-top:1px solid rgba(255,255,255,.06)}
+.klg ul.klgnl .i{font-size:calc(17px*var(--fs,1));text-align:center}
+.klg ul.klgnl .m{min-width:0;display:flex;flex-direction:column;gap:1px}
+.klg ul.klgnl .m b{font-size:calc(13.5px*var(--fs,1))}.klg ul.klgnl .m small{font-size:calc(12px*var(--fs,1));color:#cfc6b4;line-height:1.4}
+.klg ul.klgnl .p{min-width:30px;padding:2px 7px;border-radius:9px;border:1px solid rgba(143,209,143,.45);color:#8fd18f;font-size:calc(12px*var(--fs,1));font-weight:700;text-align:center}
+.klg ul.klgnl .btn{white-space:nowrap}
 .legc .lgn.rq{opacity:.6}
 .legc .lgn small.lgrq{color:#e0a34f}
 /* ===================================================================
@@ -4615,7 +4640,7 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=b0fe0345" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v1cc51e @12/12 08:24 */
+<script>/* vac3b1a @12/12 08:29 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -4629,7 +4654,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 /* 아이폰 상태 표시줄 높이 시험(주소에 ?sat=59): 컴퓨터 브라우저엔 상태 표시줄이 없어 위쪽 여백(--sat)을 직접 넣어 봄 */{const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/12 08:24';
+const BUILD='12/12 08:29';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -6481,6 +6506,22 @@ function legCard0(c,D){const st=D.ch.map(x=>legDone(c,x));const n=st.filter(Bool
 const LGT=['전문 기술','모험','지혜'];
 function legNd(k){const [t,j]=String(k).split('-').map(Number);return D_LEG.tree[t].n[j]}
 function legBuild(c){const B=D_LEG.builds||[];return B.find(b=>b.k===c.legB)||B.find(b=>b.k===(c.lv<60?'lv':'raid'))||B[0]}
+/* 2026-12-12 사용자 「조금더 업그레이드」: 이 캐릭터가 가까이 있는 유산 도전 3개(점수 더 얻기). 앱 기록으로 아는 것(직업 레벨·전문기술·던전)은 남은 양을, 모르는 것(PvP·레이드·이야기)은 「했어요」 버튼 */
+function legNext(c,D){const C=CINFO[c.cls]||[],out=[],dn=x=>legDone(c,x),cn=k=>(CINFO[k]||[])[0]||k;
+  const oc=D.ch.find(x=>x.g==='class'&&x.cls===c.cls&&!dn(x));
+  if(oc&&oc.lv>c.lv)out.push({s:(oc.lv-c.lv)*2,ic:'⬆️',nm:oc.ko,sub:(C[0]||'')+' '+oc.lv+'레벨까지 '+(oc.lv-c.lv)+'레벨'});
+  const alt=D.ch.filter(x=>x.g==='class'&&x.lv===25&&x.cls!==c.cls&&!dn(x));
+  if(alt.length&&c.lv>=25)out.push({s:12,ic:'👥',nm:'다른 직업 부캐 25레벨',sub:'아직 없는 직업 '+alt.slice(0,3).map(x=>cn(x.cls)).join('·')+(alt.length>3?' 외 '+(alt.length-3):'')+' · 직업마다 1점'});
+  [...new Set(D.ch.filter(x=>x.g==='prof').map(x=>x.prof))].forEach(pf=>{const v=skOf(c,pf);if(!v)return;const x=D.ch.find(y=>y.g==='prof'&&y.prof===pf&&!dn(y));if(!x||x.sk<=v)return;
+    out.push({s:(x.sk-v)/10,ic:'🔨',nm:x.ko,sub:pf+' '+v+' → '+x.sk+' · '+(x.sk-v)+' 남음'})});
+  const dg=s=>DGS.find(z=>z.slug===s);
+  D.ch.filter(x=>x.g==='dungeon'&&!dn(x)).forEach(x=>{const S=typeof SPELUNK!=='undefined'&&SPELUNK[x.sp];if(!S)return;const rem=S[2].filter(sl=>!DB.list.some(ch=>spDone(ch,sl)));
+    if(!rem.length||rem.some(sl=>{const d=dg(sl);return d&&d.lo>c.lv}))return;
+    out.push({s:rem.length*3,ic:'🏰',nm:x.ko,sub:S[1]+' 던전 '+(S[2].length-rem.length)+'/'+S[2].length+' · 남은 곳 '+rem.slice(0,3).map(sl=>{const d=dg(sl);return d?d.ko:sl}).join('·')+(rem.length>3?' 외 '+(rem.length-3):'')})});
+  /* 앱이 모르는 도전: [가까운 정도, 아이콘, 몇 레벨부터] */
+  const MAN={46:[8,'⚔️',10],63:[5,'🐉',60],64:[6,'🌲',60],65:[6,'🦉',60],58:[9,'📜',58],59:[25,'🧭',50]};
+  Object.keys(MAN).forEach(id=>{const x=D.ch.find(y=>y.id===+id),m=MAN[id];if(!x||dn(x)||c.lv<m[2])return;out.push({s:m[0],ic:m[1],nm:x.g==='pvp'?'PvP '+x.ko.replace(/\s*레벨$/,'계급'):x.ko,sub:x.d,id:x.id})});
+  return out.sort((a,b)=>a.s-b.s).slice(0,3)}
 function legBuildCard(c,where){const D=typeof D_LEG!=='undefined'?D_LEG:null;if(!D||!D.builds||!D.ch)return '';
   /* 2026-12-12 사용자 「다시정리해줘 보기좋게」: 큰 타일·설명 3줄·막대 3개를 줄이고 「지금 찍을 것」 상자를 맨 위에. 빌드 칩은 「레벨업할 때」·「60·목적별」 두 줄, 설명·추정은 접기 */
   const n=D.ch.filter(x=>legDone(c,x)).length,can=Math.min(n,D.cap),b=legBuild(c),def=c.lv<60?'lv':'raid',C=CINFO[c.cls]||[];
@@ -6492,6 +6533,11 @@ function legBuildCard(c,where){const D=typeof D_LEG!=='undefined'?D_LEG:null;if(
   b.p.forEach(([k,v])=>{if(left>0){const t=Math.min(left,v);now.push([k,t]);left-=t;if(t<v&&!nx)nx=[k,v-t,1]}else if(!nx)nx=[k,v,0]});
   let h='<div class="card ktip kmeth klg"><h3>✨ 유산 포인트 찍는 법 <small class="mute">'+c.lv+'레벨 '+esc(C[0]||'')+'</small></h3>'
    +'<div class="klgst"><span>계정 점수 <b>'+n+'</b>/'+D.ch.length+'</span><span>이 캐릭터 <b>'+can+'</b>/'+D.cap+'</span>'+(used?'<span>특전 계획 <b>'+used+'</b>점</span>':'')+'</div>';
+  /* 16칸 그림: 빌드 순서대로 특전마다 한 묶음, 찍을 수 있는 칸은 금색, 다음 특전은 금테 — 아래 번호는 「찍는 순서」 번호 */
+  {let cum0=0,nxi=-1;const G=b.p.map(([k,v],i)=>{const a=cum0;cum0+=v;if(nxi<0&&cum0>can)nxi=i;return [k,v,a]});
+   const cell=(gi,ci)=>ci<can?'on':gi===nxi?'nx':'';
+   h+='<div class="klgcell" role="img" aria-label="이 캐릭터 '+D.cap+'점 중 '+can+'점">'+G.map(([k,v,a],gi)=>'<span class="g'+(a+v<=can?' on':a<can?' pt':gi===nxi?' nx':'')+'" style="flex:'+v+' 1 0"><span class="cs">'+Array.from({length:v},(_,j)=>'<i class="'+cell(gi,a+j)+'"></i>').join('')+'</span><small>'+(gi+1)+'</small></span>').join('')
+    +(cum0<D.cap?'<span class="g x" style="flex:'+(D.cap-cum0)+' 1 0"><span class="cs">'+Array.from({length:D.cap-cum0},()=>'<i></i>').join('')+'</span><small>빈칸</small></span>':'')+'</div>'}
   /* 지금 찍을 것 */
   h+='<div class="klgnow"><p class="t"><span class="k">지금</span>'+b.ic+' '+esc(b.nm)+' 빌드<small>'+esc(b.for)+'</small></p>';
   if(now.length)h+='<p class="go">'+can+'점 찍을 수 있어요 → <b>'+now.map(([k,t])=>esc(nm(k))+' '+t+'점').join(' · ')+'</b></p>';
@@ -6515,12 +6561,17 @@ function legBuildCard(c,where){const D=typeof D_LEG!=='undefined'?D_LEG:null;if(
   h+='<ol class="klgo">'+b.p.map(([k,v],i)=>{const nd=legNd(k),a=cum+1;cum+=v;const rq=(D.req||{})[k];
       const st=cum<=can?'on':a<=can?'pt':!seenNx?(seenNx=true,'nx'):can?'dim':'';if(st==='pt')seenNx=true;
       const fx=v>=nd[2]&&D.fx&&D.fx[k]?D.fx[k]:nd[3]+(v>1?' · '+v+'점':'');
-      const tag=st==='on'?'✓ 지금':st==='pt'?'지금 '+(can-a+1)+'점':st==='nx'?'다음':'';
+      const tag=st==='on'?'✓ 지금':st==='pt'?'지금 '+(can-a+1)+'점':st==='nx'?'다음':'';const fill=st==='on'?v:st==='pt'?can-a+1:0;
       return '<li class="'+st+'"><span class="n">'+(st==='on'?'✓':i+1)+'</span><span class="m"><b>'+esc(nd[0])+' <em>'+v+'점</em>'+(v<nd[2]?' <small class="mx">최대 '+nd[2]+'</small>':'')+'</b><small>'+esc(fx)+'</small>'
         +(rq?'<small class="lk">🔒 '+esc(nm(rq[0]))+' '+rq[1]+'점 뒤에 열려요</small>':'')+'</span>'
-        +'<span class="c">'+(a===cum?a:a+'–'+cum)+(tag?'<small>'+tag+'</small>':'')+'</span></li>'}).join('')+'</ol>';
+        +'<span class="c"><span class="pp" aria-label="'+v+'점 중 '+fill+'점">'+Array.from({length:v},(_,j)=>'<i'+(j<fill?' class="f"':'')+'></i>').join('')+'</span>'+(tag?'<small>'+tag+'</small>':'')+'</span></li>'}).join('')+'</ol>';
   if(b.why&&b.why.length)h+='<ul class="klgw">'+b.why.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>';
   h+='<div class="mbtn"><button class="btn sm'+(same?' ghost':'')+'" data-a="legset" data-k="'+b.k+'"'+(same?' disabled':'')+'>'+(same?'✓ 특전 계획이 이 빌드예요':'이 빌드로 특전 계획 채우기')+'</button>'+(where!=='fv'?'<button class="btn sm ghost" data-a="mgo" data-k="home:leg">유산 도전·특전 계획 ›</button>':'')+'</div>';
+  /* 📈 점수 더 얻기 */
+  {const NX=legNext(c,D),rw=(D.rw||[]).find(r=>n<r[0]);
+   if(NX.length||rw)h+='<div class="klgnx"><h4 class="klgoh">📈 점수 더 얻기 <small class="mute">'+(can<D.cap?'가까운 도전 · 하나에 1점':'이 캐릭터는 다 찼어요 · 계정 보상용')+'</small></h4>'
+     +(rw?'<p class="klgrw">🎁 다음 계정 보상 <b>'+esc(rw[1])+'</b> <small>'+esc(rw[2])+'</small> · '+rw[0]+'점이면 받아요 · <b>'+(rw[0]-n)+'점 남음</b></p>':'')
+     +(NX.length?'<ul class="klgnl">'+NX.map(x=>'<li><span class="i">'+x.ic+'</span><span class="m"><b>'+esc(x.nm)+'</b><small>'+esc(x.sub)+'</small></span>'+(x.id?'<button class="btn sm ghost" data-a="legck" data-k="'+x.id+'" aria-label="'+esc(x.nm)+' 했어요">했어요</button>':'<span class="p">+1</span>')+'</li>').join('')+'</ul>':'')+'</div>'}
   /* 접기: 얻는 법 · 참고 */
   h+=mFoldD('lgabout','<b>유산 포인트 얻는 법</b> <small class="mute">레벨이 아니라 도전</small>','<ul class="klgh">'+(D.how||[]).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'
       +'<p class="mp"><b>점수 빨리 모으기</b> <small class="mute">Method</small></p><ul>'+(D.fast||[]).map(f=>'<li><b>'+esc(f[0])+'</b> — '+esc(f[1])+'</li>').join('')+'</ul>',false);
