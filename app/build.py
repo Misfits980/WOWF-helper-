@@ -570,7 +570,38 @@ def _dq():
                     f[12] = '1'
                 l = '|'.join(f)
         out.append(l)
-    return _dq_inside('\n'.join(out))
+    return _dq_inside(_dq_boss('\n'.join(out)))
+
+
+def _dq_boss(base):
+    """던전 안 목표 보스(f[11] 「순서 한글이름;…」) — data/qdb/dungeon-quest-boss.txt (tools/qdb/dungeon-quest-boss.py가 QuestieDB 포에버
+    퀘스트 목표·물건 드랍 몹을 보스 이름표와 맞춘 것). 앱 던전 퀘스트 「던전 안에서」 칸이 보스 순서대로 묶을 때 씀. 이미 적힌 f[11]은 그대로"""
+    bf = ROOT / 'data' / 'qdb' / 'dungeon-quest-boss.txt'
+    if not bf.exists():
+        return base
+    BQ = {}
+    for l in rd(bf).splitlines():
+        if l and not l.startswith('#'):
+            g = l.split('|')
+            if len(g) > 2:
+                BQ[(g[0], g[1])] = g[2].split(';')
+    BO = {}
+    for l in base.split('\n'):
+        if l.startswith('B|'):
+            g = l.split('|')
+            BO[g[1]] = [x.split('=', 1) for x in (g[2] if len(g) > 2 else '').split(';') if '=' in x]
+    out = []
+    for l in base.split('\n'):
+        f = l.split('|')
+        if f[0] == 'Q' and (f[2], f[1]) in BQ:
+            while len(f) < 12: f.append('')
+            if not f[11].strip():
+                bl = BO.get(f[1]) or []
+                idx = {k: (i + 1, v) for i, (k, v) in enumerate(bl)}
+                f[11] = ';'.join('%d %s' % idx[b] for b in BQ[(f[2], f[1])] if b in idx)
+                l = '|'.join(f)
+        out.append(l)
+    return '\n'.join(out)
 
 
 def _dq_names(ko):
