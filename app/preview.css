@@ -1357,7 +1357,7 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 .klg .klgo li.nx .pp i{box-shadow:inset 0 0 0 1px var(--gold)}
 .klg .klgnx{margin:10px 0 4px;padding:8px 10px 6px;border-radius:9px;background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 1px rgba(107,81,38,.55)}
 .klg .klgnx h4.klgoh{margin:0 0 4px}
-.klg .klgrw{margin:0 0 4px;font-size:12.5px;color:#cfc6b4}.klg .klgrw b{color:var(--gold)}.klg .klgrw small{color:var(--mute)}
+.klg .klgrw{display:flex;flex-direction:column;gap:1px;margin:0 0 4px;font-size:13px;color:#e6dcc6}.klg .klgrw b{color:var(--gold)}.klg .klgrw small{font-size:11.5px;color:var(--mute)}
 .klg ul.klgnl{list-style:none;margin:0;padding:0}
 .klg ul.klgnl>li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:0 8px;padding:7px 0;border-top:1px solid rgba(255,255,255,.06)}
 .klg ul.klgnl .i{font-size:17px;text-align:center}

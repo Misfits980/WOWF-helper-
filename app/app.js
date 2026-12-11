@@ -1935,7 +1935,7 @@ function legBuildCard(c,where){const D=typeof D_LEG!=='undefined'?D_LEG:null;if(
   /* 📈 점수 더 얻기 */
   {const NX=legNext(c,D),rw=(D.rw||[]).find(r=>n<r[0]);
    if(NX.length||rw)h+='<div class="klgnx"><h4 class="klgoh">📈 점수 더 얻기 <small class="mute">'+(can<D.cap?'가까운 도전 · 하나에 1점':'이 캐릭터는 다 찼어요 · 계정 보상용')+'</small></h4>'
-     +(rw?'<p class="klgrw">🎁 다음 계정 보상 <b>'+esc(rw[1])+'</b> <small>'+esc(rw[2])+'</small> · '+rw[0]+'점이면 받아요 · <b>'+(rw[0]-n)+'점 남음</b></p>':'')
+     +(rw?'<p class="klgrw"><span>🎁 <b>'+(rw[0]-n)+'점</b> 더 모으면 계정 보상</span><small>'+esc(rw[1])+' ('+esc(rw[2])+') · '+rw[0]+'점 보상</small></p>':'')
      +(NX.length?'<ul class="klgnl">'+NX.map(x=>'<li><span class="i">'+x.ic+'</span><span class="m"><b>'+esc(x.nm)+'</b><small>'+esc(x.sub)+'</small></span>'+(x.id?'<button class="btn sm ghost" data-a="legck" data-k="'+x.id+'" aria-label="'+esc(x.nm)+' 했어요">했어요</button>':'<span class="p">+1</span>')+'</li>').join('')+'</ul>':'')+'</div>'}
   /* 접기: 얻는 법 · 참고 */
   h+=mFoldD('lgabout','<b>유산 포인트 얻는 법</b> <small class="mute">레벨이 아니라 도전</small>','<ul class="klgh">'+(D.how||[]).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'
