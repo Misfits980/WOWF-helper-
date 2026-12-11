@@ -734,7 +734,7 @@ const qAddNew=id=>{const d=qAdd(id);return d&&Date.now()-new Date(d+'T00:00:00+0
 const qMD=d=>(+d.slice(5,7))+'/'+(+d.slice(8,10));
 const qAddTag=id=>{const d=qAddNew(id);return d?'<span class="qadd" title="'+(+d.slice(5,7))+'월 '+(+d.slice(8,10))+'일에 새로 들어온 퀘스트">새 '+qMD(d)+'</span>':''};
 const qPend=()=>typeof D_QPEND!=='undefined'?D_QPEND:[];
-function qNewN(c){if(!QDB)return 0;let n=0;for(const q of QDB.values())if(qAddNew(q.id)&&qdbOk(c,q)&&!exOut(c,q)&&!mqDone(c,q))n++;return n}
+function qNewN(c){if(!QDB)return 0;let n=qPend().length;for(const q of QDB.values())if(qAddNew(q.id)&&qdbOk(c,q)&&!exOut(c,q)&&!mqDone(c,q))n++;return n}
 /* 게임엔 나왔지만 퀘스트 자료(QuestieDB)엔 아직 없는 새 퀘스트 — Method 글 사실만. 자료에 들어오면 매일 가져오기가 뺌 */
 function qPendCard(c,list,title){if(!list.length)return '';const T=list.filter(e=>e.k==='tier'),O=list.filter(e=>e.k!=='tier');
   let h='<div class="card qpend"><b class="qph">📌 '+(title||'게임엔 나왔지만 퀘스트 자료엔 아직 없는 퀘스트')+'</b><p class="note">Method 글에서 확인한 것만 적었어요. 퀘스트 자료에 들어오면 여기서 빠지고 다른 퀘스트처럼 나와요.</p>';
@@ -775,7 +775,7 @@ function mapView(c){const L=c.lv;
     if(mk==='rep')list.sort((a,b)=>(a.pvp?1:0)-(b.pvp?1:0)||a.lo-b.lo||a.hi-b.hi||a.z.localeCompare(b.z));else list.sort((a,b)=>a.mid-b.mid||a.z.localeCompare(b.z));
     if(!list.length)return h+'<p class="empty-st">'+(mk==='cls'?'내 직업 퀘스트가 자료에 없어요.':'여기엔 내 캐릭터가 받을 퀘스트가 없어요.')+'</p>';
     /* 지금 레벨에 맞는 곳 먼저, 나머지는 레벨 순 */
-    const fit=o=>o.now>=(o.k==='zone'?3:1);const A=list.filter(fit),B=list.filter(o=>!fit(o));
+    const fit=o=>o.now>=(o.k==='zone'?3:1);const gap=o=>o.lo&&o.hi?Math.max(0,L-o.hi,o.lo-L):9;const A=list.filter(fit).sort((a,b)=>gap(a)-gap(b)||b.now-a.now),B=list.filter(o=>!fit(o));
     const row=o=>{const f=fit(o);return '<button class="zr mz'+(f?' fit':'')+'" data-a="mz" data-k="'+esc(o.key)+'"><span class="lvb '+(f?'lv-y':L>o.hi?'lv-x':'')+'">'+(o.lo&&o.hi?(o.lo===o.hi?o.lo:o.lo+'–'+o.hi):'—')+'</span><b>'+esc(o.z)+(o.pvp?' <small class="mute">전장</small>':'')+'</b><span class="sub">'+(o.q.length?'퀘스트 '+o.q.length+'개'+(o.done?' · '+o.done+'개 끝냄':'')+(o.nw?' · <b class="nw">새 '+o.nw+'</b>':''):'<b class="nw">새 퀘스트 '+o.nw+'개</b> · 퀘스트 자료엔 아직 없어요')+(f&&o.now?' · <b class="gd">지금 할 만한 것 '+o.now+'개</b>':'')+'</span></button>'};
     return h+(A.length&&B.length?'<div class="zdiv">🎯 지금 레벨에 맞는 곳</div>':'')+A.map(row).join('')+(A.length&&B.length?'<div class="zdiv">다른 곳 · 레벨 순</div>':'')+B.map(row).join('')}
   const o=Z[zk];let f=ui.mf||'now';if(f==='near')f='now';

@@ -415,7 +415,7 @@ details.qf summary::-webkit-details-marker{display:none}
 .srow .qlv{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:6px;min-width:30px;text-align:center;line-height:22px}
 .srow.done{opacity:.55}.srow .ok{color:#9fdcb0}
 .chips.seg{margin-bottom:10px}
-/* 좁은 폰(390·360): 퀘스트 탭 보기 칩(레벨업·퀘스트창·지도·지역 목록)이 줄보다 길어 「지역 목록」이 잘렸음 → 넘치면 줄바꿈 (넓은 화면은 그대로) */@media (max-width:420px){#app.t-quest .chips.seg{flex-wrap:wrap}}
+/* 좁은 폰(390·360): 퀘스트 탭 보기 칩(레벨업·퀘스트창·지도·지역 목록)이 줄보다 길어 「지역 목록」이 잘렸음 → 넘치면 줄바꿈 (넓은 화면은 그대로) */@media (max-width:560px){#app.t-quest .chips.seg{flex-wrap:wrap}}
 .nextln{display:flex;align-items:center;gap:10px;margin:10px 2px;font-size:13px;color:var(--mute)}
 .nextln b{color:var(--ink,#eee)}
 .rall{margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:10px}
@@ -2561,7 +2561,7 @@ h4.pfg{margin:12px 0 4px;font-size:13px;color:#e8c06a}h4.pfg small{font-weight:4
 .flt2.pft{flex-wrap:wrap}
 .pfmk p{margin:2px 0}
 /* 퀘스트 탭 「모든 퀘스트」: 종류 칸·새 퀘스트 표시·아직 자료에 없는 퀘스트 */
-.chips.qkc{margin-bottom:2px}
+.chips.qkc{margin-bottom:2px;flex-wrap:wrap;row-gap:6px}
 .chip .n.nw,.zr.mz .nw{color:#8bf08b;opacity:1}
 .qadd{flex:none;font-size:10.5px;font-weight:700;line-height:1.5;padding:0 5px;border-radius:6px;color:#8bf08b;border:1px solid #3f7a3c;background:#8bf08b14;white-space:nowrap}
 .zdiv{font-size:12.5px;color:var(--mute);margin:10px 2px 6px;font-weight:600}
