@@ -1888,8 +1888,8 @@ function legBuildCard(c,where){const D=typeof D_LEG!=='undefined'?D_LEG:null;if(
   const chip=x=>'<button role="tab" aria-selected="'+(x===b)+'" class="'+(x===b?'on':'')+'" data-a="legb" data-k="'+x.k+'">'+x.ic+' '+esc(x.nm.replace('레벨업 + ','+ '))+(x.k===def?' <small>추천</small>':'')+'</button>';
   const G1=D.builds.filter(x=>/^lv/.test(x.k)),G2=D.builds.filter(x=>!/^lv/.test(x.k));
   h+='<div class="klgbs" role="tablist" aria-label="목적별 빌드">'
-   +'<div class="klgbg"><span class="klgbl">레벨업할 때</span><div class="flt2 klgb">'+G1.map(chip).join('')+'</div></div>'
-   +'<div class="klgbg"><span class="klgbl">60·목적별</span><div class="flt2 klgb">'+G2.map(chip).join('')+'</div></div></div>';
+   +'<div class="klgbg"><span class="klgbl">레벨업할 때</span><div class="flt2 klgb c3">'+G1.map(chip).join('')+'</div></div>'
+   +'<div class="klgbg"><span class="klgbl">60·목적별</span><div class="flt2 klgb c2">'+G2.map(chip).join('')+'</div></div></div>';
   /* 찍는 순서 */
   const tp=[0,1,2].map(t=>b.p.filter(([k])=>k[0]===String(t)).reduce((s,x)=>s+x[1],0));
   h+='<h4 class="klgoh">찍는 순서 <small class="mute">'+tp.map((v,t)=>v?LGT[t]+' '+v:'').filter(Boolean).join(' · ')+'점</small> <small class="'+(b.calc?'klgk a':'klgk')+'">'+(b.calc?'점수는 앱 계산':'Method 그대로')+'</small></h4>';
@@ -1897,10 +1897,10 @@ function legBuildCard(c,where){const D=typeof D_LEG!=='undefined'?D_LEG:null;if(
   h+='<ol class="klgo">'+b.p.map(([k,v],i)=>{const nd=legNd(k),a=cum+1;cum+=v;const rq=(D.req||{})[k];
       const st=cum<=can?'on':a<=can?'pt':!seenNx?(seenNx=true,'nx'):can?'dim':'';if(st==='pt')seenNx=true;
       const fx=v>=nd[2]&&D.fx&&D.fx[k]?D.fx[k]:nd[3]+(v>1?' · '+v+'점':'');
-      const tag=st==='on'?'✓ 지금':st==='pt'?'지금 '+(can-a+1)+'점':st==='nx'?'다음':'번째';
+      const tag=st==='on'?'✓ 지금':st==='pt'?'지금 '+(can-a+1)+'점':st==='nx'?'다음':'';
       return '<li class="'+st+'"><span class="n">'+(st==='on'?'✓':i+1)+'</span><span class="m"><b>'+esc(nd[0])+' <em>'+v+'점</em>'+(v<nd[2]?' <small class="mx">최대 '+nd[2]+'</small>':'')+'</b><small>'+esc(fx)+'</small>'
         +(rq?'<small class="lk">🔒 '+esc(nm(rq[0]))+' '+rq[1]+'점 뒤에 열려요</small>':'')+'</span>'
-        +'<span class="c">'+(a===cum?a:a+'–'+cum)+'<small>'+tag+'</small></span></li>'}).join('')+'</ol>';
+        +'<span class="c">'+(a===cum?a:a+'–'+cum)+(tag?'<small>'+tag+'</small>':'')+'</span></li>'}).join('')+'</ol>';
   if(b.why&&b.why.length)h+='<ul class="klgw">'+b.why.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>';
   h+='<div class="mbtn"><button class="btn sm'+(same?' ghost':'')+'" data-a="legset" data-k="'+b.k+'"'+(same?' disabled':'')+'>'+(same?'✓ 특전 계획이 이 빌드예요':'이 빌드로 특전 계획 채우기')+'</button>'+(where!=='fv'?'<button class="btn sm ghost" data-a="mgo" data-k="home:leg">유산 도전·특전 계획 ›</button>':'')+'</div>';
   /* 접기: 얻는 법 · 참고 */
