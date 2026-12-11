@@ -15,6 +15,7 @@
 .pvx i{left:0;background:linear-gradient(180deg,#c58bff 0%,var(--xp) 45%,#5a1f8f 100%)}
 .pvx u{background:linear-gradient(180deg,rgba(120,170,255,.75),rgba(48,98,196,.75))}
 .pvx em{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11.5px;font-weight:700;color:#fff;text-shadow:0 1px 1px #000,0 0 3px #000;white-space:nowrap}
+.pvx.mx i{background:linear-gradient(180deg,#f1d68a 0%,#b8902f 50%,#6e5216 100%)}
 .pvx::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 1px),rgba(0,0,0,.55) calc(5% - 1px) 5%)}
 .pvst small{flex:none;font-size:11px;line-height:1.25;text-align:right;color:var(--mute)}.pvst small b{font-size:13px;color:var(--gold)}
 
