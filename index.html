@@ -4139,7 +4139,7 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=1a4119e2" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v4eb08c @12/12 00:46 */
+<script>/* v45d5e6 @12/12 00:49 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -4152,7 +4152,7 @@ const SBX=PVP||QA;
 const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);if(UI2&&typeof document!=='undefined')document.documentElement.classList.add('ui2');
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
-const BUILD='12/12 00:46';
+const BUILD='12/12 00:49';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -8975,7 +8975,8 @@ function methRaid(c){const R=typeof D_METH!=='undefined'&&D_METH.raid;if(!R||!R.
    특성을 고르면 ① 레이드 우두머리 기준 목표(적중·주문 적중·숙련·방어 숙련 등)와 능력치 순서 = 프리셋, 내 특성이면 지금 값과 「레이드 우두머리 기준 켜기」(c.hitT, 바꿀 것 점수에 씀)
    ② 레이드 전 BiS 부위별 + 얻는 곳 (⭐ 찜 = 로드맵 「부위별 목표 템」, 눌러서 어디서 얻는지) ③ 1페이즈 레이드 템(내 방어구 종류·장신구·무기 · 능력치 미공개가 많아 순위 없음) · T1 증표.
    자료: D_METH.bis (Method 직업 가이드 「Stats & BIS Gear」 · 수양 사제·복원 주술사는 Icy Veins) — 만드는 곳 /mnt/project-files/wowf-method/tools/method_bis.py. 다른 직업(친구 것)도 골라 볼 수 있음(ui.rp) */
-function rpKey(c){if(!ui.rp||ui.rp.id!==c.id)ui.rp={id:c.id,k:c.cls+'/'+c.spec};return ui.rp.k}
+/* 캐릭터나 그 캐릭터의 특성이 바뀌면 내 특성으로 돌아감 (2026-12-12 실제 화면 점검) */
+function rpKey(c){if(!ui.rp||ui.rp.id!==c.id||ui.rp.s!==c.spec)ui.rp={id:c.id,s:c.spec,k:c.cls+'/'+c.spec};return ui.rp.k}
 const RP_ARM=['천','가죽','사슬','판금'];
 const RP_SLOT8=['머리','어깨','가슴','손목','손','허리','다리','발'];
 const RP_ORD=['T1 증표','머리','목','어깨','등','가슴','손목','손','허리','다리','발','반지','장신구'];

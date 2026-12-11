@@ -4833,7 +4833,8 @@ function methRaid(c){const R=typeof D_METH!=='undefined'&&D_METH.raid;if(!R||!R.
    특성을 고르면 ① 레이드 우두머리 기준 목표(적중·주문 적중·숙련·방어 숙련 등)와 능력치 순서 = 프리셋, 내 특성이면 지금 값과 「레이드 우두머리 기준 켜기」(c.hitT, 바꿀 것 점수에 씀)
    ② 레이드 전 BiS 부위별 + 얻는 곳 (⭐ 찜 = 로드맵 「부위별 목표 템」, 눌러서 어디서 얻는지) ③ 1페이즈 레이드 템(내 방어구 종류·장신구·무기 · 능력치 미공개가 많아 순위 없음) · T1 증표.
    자료: D_METH.bis (Method 직업 가이드 「Stats & BIS Gear」 · 수양 사제·복원 주술사는 Icy Veins) — 만드는 곳 /mnt/project-files/wowf-method/tools/method_bis.py. 다른 직업(친구 것)도 골라 볼 수 있음(ui.rp) */
-function rpKey(c){if(!ui.rp||ui.rp.id!==c.id)ui.rp={id:c.id,k:c.cls+'/'+c.spec};return ui.rp.k}
+/* 캐릭터나 그 캐릭터의 특성이 바뀌면 내 특성으로 돌아감 (2026-12-12 실제 화면 점검) */
+function rpKey(c){if(!ui.rp||ui.rp.id!==c.id||ui.rp.s!==c.spec)ui.rp={id:c.id,s:c.spec,k:c.cls+'/'+c.spec};return ui.rp.k}
 const RP_ARM=['천','가죽','사슬','판금'];
 const RP_SLOT8=['머리','어깨','가슴','손목','손','허리','다리','발'];
 const RP_ORD=['T1 증표','머리','목','어깨','등','가슴','손목','손','허리','다리','발','반지','장신구'];
