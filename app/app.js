@@ -6531,15 +6531,15 @@ function pfFastH(c,P0,P,sk,cap,sh){const M=(typeof PROFS_M!=='undefined'&&PROFS_
   const TL=[[done?'끝':300-sk,'300까지','숙련'],P.steps?[nAll.toLocaleString(),'만들기','번']:[gn?+gn[0]-sk:'—','다음 대상까지',gn?'숙련':''],[ranks,'남은 등급 배우기','번'],P.steps?[IT.length,'미리 살 도안','개']:[(F.pair||[]).length,'같이 올릴 기술','개']];
   h+='<div class="pfqt">'+TL.map(t=>'<div><span>'+t[1]+'</span><b>'+t[0]+'<small>'+t[2]+'</small></b></div>').join('')+'</div>';
   /* 등급 막대 4개 — 장비 탭 적중 막대와 같은 모양 */
-  h+='<div class="pfqb">'+PROF_RANK.map((r,i)=>{const lo=i?PF_CAP[i-1]:0,hi=PF_CAP[i];const v=Math.max(0,Math.min(hi,sk)-lo);const f=v/(hi-lo);const st=f>=1?'full':sk>=lo&&sk<hi&&cap===hi?'near':'low';
-    return '<div class="hcap '+st+'"><span>'+esc(r[0])+' <small>레벨 '+PF_REQ[i][0]+'</small></span><b>'+(lo+v)+'<small>/'+hi+'</small></b><i style="width:'+Math.round(f*100)+'%"></i></div>'}).join('')+'</div></div>';
+  h+='<div class="pfqb">'+PROF_RANK.map((r,i)=>{const lo=i?PF_CAP[i-1]:0,hi=PF_CAP[i];const v=Math.max(0,Math.min(hi,sk)-lo);const f=v/(hi-lo);const st=f>=1?'full':sk<lo?'off':sk>=lo&&sk<hi&&cap===hi?'near':'low';
+    return '<div class="hcap '+st+'"><span>'+esc(r[0])+' <small>레벨 '+PF_REQ[i][0]+'</small></span><b>'+(st==='off'?'<small>'+lo+'–'+hi+'</small>':(lo+v)+'<small>/'+hi+'</small>')+'</b><i style="width:'+Math.round(f*100)+'%"></i></div>'}).join('')+'</div></div>';
   if(done)return h+'<p class="note">다 올렸어요. 포에버 탭에서 캠프 물건·던전 도안을 보세요.</p>'+pfFastTips(F,M);
   const L=[];
   /* 1. 재료 먼저 */
   if(sh&&sh.n){const vn=[...sh.need.keys()].filter(nm=>pfSrc(nm,P)[0]==='v').length;
     L.push(['재료를 한 번에 사 두기',sk+' → '+pfTg(sk,cap)+' 재료 '+sh.need.size+'가지'+(vn?', 그중 상인 '+vn+'가지':'')+' · 장보기 탭에 목록이 있어요','<button class="btn sm ghost" data-a="pftab" data-k="shop">장보기 열기</button>'])}
   /* 2. 도안 미리 */
-  if(P.steps)L.push(['도안 미리 사기',IT.length?IT.slice(0,4).map(x=>'<span class="pfqi">'+(picoOf(x.s[2])?'<span class="pic xs" style="background-image:url('+ICO(picoOf(x.s[2]))+')"></span>':'')+'<b>'+esc(String(x.s[2]).replace(/\s*\(.*$/,''))+'</b><small>숙련 '+(x.s[6].slice(1)||x.a)+(x.s[5]?' · '+esc(String(x.s[5]).split(' · ').filter(t=>/도안|조제법|설계도|요리법|옷본|주문식|상인|드랍|퀘스트/.test(t)).slice(0,1).join('')):'')+'</small></span>').join('')+(IT.length>4?'<small>그 밖 '+(IT.length-4)+'개는 배우는 곳 탭</small>':''):'남은 단계는 모두 교관에게서 배워요',''])
+  if(P.steps)L.push(['도안 미리 사기',IT.length?IT.slice(0,4).map(x=>'<span class="pfqi"><span class="pic xs" style="background-image:url('+ICO(picoOf(x.s[2])||'inv_scroll_03')+')"></span>'+'<b>'+esc(String(x.s[2]).replace(/\s*\(.*$/,''))+'</b><small>숙련 '+(x.s[6].slice(1)||x.a)+(x.s[5]?' · '+esc(String(x.s[5]).split(' · ').filter(t=>/도안|조제법|설계도|요리법|옷본|주문식|상인|드랍|퀘스트/.test(t)).slice(0,1).join('')):'')+'</small></span>').join('')+(IT.length>4?'<small>그 밖 '+(IT.length-4)+'개는 배우는 곳 탭</small>':''):'남은 단계는 모두 교관에게서 배워요',''])
   /* 3. 다음 등급 미리 */
   if(cap<300){const r=PF_CAP.indexOf(cap)+2;const rq=PF_REQ[r-1];const bk=pfBook(P,r);const tr=bk?null:pfTr(c,P,r)[0];
     L.push([esc(PROF_RANK[r-1][0])+' 등급은 '+rq[1]+'에 배우기','상한 '+cap+'에 닿기 전에 배워 두면 멈추지 않아요 · 레벨 '+rq[0]+(c.lv<rq[0]?' (지금 '+c.lv+')':'')+' · '+(bk?esc(bk[4])+' — '+esc(bk[1]):tr?esc(tr[0])+' ('+esc(tr[1])+')':'교관'),''])}
