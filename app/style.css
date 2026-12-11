@@ -2783,3 +2783,21 @@ h4.pfg{margin:12px 0 4px;font-size:13px;color:#e8c06a}h4.pfg small{font-weight:4
 .ahrh .m small .ahtag,.ahrh .m small .ahhot{margin-top:3px}
 /* 평판 카드: 언제 받은 평판인지 */
 .card .hd h3 .rpw{font-size:11.5px;font-weight:400;color:var(--mute);margin-left:4px;white-space:nowrap}
+/* 👥 파티 준비표 (던전 탭 「퀘스트」 맨 위) · 예전 목록 접기(dqfold) — 2026-12-12 */
+.dpp-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}.dpp-h b{font-size:15px;color:var(--gold)}.dpp-h small{color:var(--mute);font-size:12px}
+.dpp-sum{display:flex;gap:6px;margin:8px 0 2px;flex-wrap:wrap}.dpp-sum span{font-size:12.5px;border-radius:999px;padding:3px 10px;border:1px solid var(--line);background:var(--panel2)}
+.dpp-sum .e{border-color:#7a3a30;color:#ffb0a5}.dpp-sum .o{border-color:#2f6a3c;color:#8af59a}.dpp-sum b{color:inherit;margin-left:2px}
+.dpp-g{margin-top:12px;border-left:3px solid var(--line);padding-left:9px}.dpp-gn{border-left-color:#c0584a}.dpp-gu{border-left-color:#6e675a}.dpp-gs{border-left-color:#3f9a55}
+.dpp-gh b{font-size:13.5px}.dpp-gh b em{font-style:normal;color:var(--gold);margin-left:2px}.dpp-gh small{display:block;color:var(--mute);font-size:11.5px;margin:1px 0 4px}
+.dpp-gn .dpp-gh b{color:#ffb0a5}.dpp-gs .dpp-gh b{color:#8af59a}.dpp-gu .dpp-gh b{color:#d8cfb8}
+.dpp-r{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;margin:4px 0;padding:7px 9px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--txt);font:inherit;text-align:left;cursor:pointer}
+.dpp-r>i{font-style:normal;flex:none;font-size:15px}.dpp-r .m{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.dpp-r .m b{font-size:13px;font-weight:600;overflow-wrap:anywhere}.dpp-r .m small{font-size:11.5px;color:var(--mute);overflow-wrap:anywhere}
+.dpp-r .w,.dpp-r .ok{flex:none;font-size:11px;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.dpp-r .w{color:#ffd27a;background:rgba(255,190,80,.12);border:1px solid rgba(255,190,80,.35)}.dpp-r .ok{color:#9fd0ff;border:1px solid #3b6f9a}
+.dpp-more>summary{cursor:pointer;color:#e0c47a;font-size:12.5px;padding:8px 2px;list-style:none}.dpp-more>summary::-webkit-details-marker{display:none}
+.dpp-note{margin:10px 0 0;font-size:12px;color:var(--mute);line-height:1.5}
+.dqfold>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;min-height:36px}.dqfold>summary::-webkit-details-marker{display:none}
+.dqfold>summary b{font-size:14.5px;color:#e6cf93}.dqfold>summary small{color:var(--mute);font-size:12px;flex:1 1 160px;min-width:0}
+.dqfold .dqoc{margin-left:auto;color:#e0c47a;font-size:18px;line-height:1;transition:transform .15s;align-self:center}.dqfold[open]>summary .dqoc{transform:rotate(180deg)}
+.dqfold>.card{margin:8px 0 0;padding:0;border:0;background:none;box-shadow:none}
