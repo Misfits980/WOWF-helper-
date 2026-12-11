@@ -181,6 +181,186 @@
    "낚시 전문기술 루트",
    "https://www.method.gg/wow-forever/fishing-in-wow-forever-leveling-guide-fishing-items-trainers",
    "2026-11-03"
+  ],
+  [
+   "bis/warrior/fury",
+   "warrior/fury 능력치·BiS",
+   "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+   "2026-11-30"
+  ],
+  [
+   "bis/warrior/arms",
+   "warrior/arms 능력치·BiS",
+   "https://www.method.gg/wow-forever/class-guides/arms-warrior/bis-gear-and-stats",
+   "2026-11-30"
+  ],
+  [
+   "bis/warrior/protection",
+   "warrior/protection 능력치·BiS",
+   "https://www.method.gg/wow-forever/class-guides/protection-warrior/bis-gear-and-stats",
+   "2026-11-30"
+  ],
+  [
+   "bis/paladin/holy",
+   "paladin/holy 능력치·BiS",
+   "https://www.method.gg/wow-forever/class-guides/holy-paladin/bis-gear-and-stats",
+   "2026-11-30"
+  ],
+  [
+   "bis/paladin/protection",
+   "paladin/protection 능력치·BiS",
+   "https://www.method.gg/wow-forever/class-guides/protection-paladin/bis-gear-and-stats",
+   "2026-12-01"
+  ],
+  [
+   "bis/paladin/retribution",
+   "paladin/retribution 능력치·BiS",
+   "https://www.method.gg/wow-forever/class-guides/retribution-paladin/bis-gear-and-stats",
+   "2026-11-09"
+  ],
+  [
+   "bis/priest/shadow-magic",
+   "priest/shadow-magic 능력치·BiS",
+   "https://www.method.gg/wow-forever/class-guides/shadow-priest/bis-gear-and-stats",
+   "2026-12-04"
+  ],
+  [
+   "bis/druid/balance",
+   "druid/balance 능력치·BiS",
+   "https://www.method.gg/wow-forever/class-guides/balance-druid/bis-gear-and-stats",
+   "2026-11-30"
+  ],
+  [
+   "bis/druid/feral-cat",
+   "druid/feral-cat 능력치·BiS",
+   "https://www.method.gg/wow-forever/class-guides/feral-dps-druid/bis-gear-and-stats",
+   "2026-12-02"
+  ],
+  [
+   "bis/druid/feral-bear",
+   "druid/feral-bear 능력치·BiS",
+   "https://www.method.gg/wow-forever/class-guides/feral-tank-druid/bis-gear-and-stats",
+   "2026-12-11"
+  ],
+  [
+   "bis/druid/restoration",
+   "druid/restoration 능력치·BiS",
+   "https://www.method.gg/wow-forever/class-guides/restoration-druid/bis-gear-and-stats",
+   "2026-11-30"
+  ],
+  [
+   "bis/hunter/beast-mastery",
+   "hunter/beast-mastery 능력치·BiS",
+   "https://www.method.gg/wow-forever/class-guides/beast-mastery-hunter/bis-gear-and-stats",
+   "2026-11-29"
+  ],
+  [
+   "bis/hunter/marksmanship",
+   "hunter/marksmanship 능력치·BiS",
+   "https://www.method.gg/wow-forever/class-guides/marksmanship-hunter/bis-gear-and-stats",
+   "2026-11-29"
+  ],
+  [
+   "bis/hunter/survival",
+   "hunter/survival 능력치·BiS",
+   "https://www.method.gg/wow-forever/class-guides/survival-hunter/bis-gear-and-stats",
+   "2026-11-29"
+  ],
+  [
+   "bis/mage/arcane",
+   "mage/arcane 능력치·BiS",
+   "https://www.method.gg/wow-forever/class-guides/arcane-mage/bis-gear-and-stats",
+   "2026-12-02"
+  ],
+  [
+   "bis/mage/fire",
+   "mage/fire 능력치·BiS",
+   "https://www.method.gg/wow-forever/class-guides/fire-mage/bis-gear-and-stats",
+   "2026-12-02"
+  ],
+  [
+   "bis/mage/frost",
+   "mage/frost 능력치·BiS",
+   "https://www.method.gg/wow-forever/class-guides/frost-mage/bis-gear-and-stats",
+   "2026-12-02"
+  ],
+  [
+   "bis/rogue/assassination",
+   "rogue/assassination 능력치·BiS",
+   "https://www.method.gg/wow-forever/class-guides/assassination-rogue/bis-gear-and-stats",
+   "2026-12-10"
+  ],
+  [
+   "bis/rogue/combat",
+   "rogue/combat 능력치·BiS",
+   "https://www.method.gg/wow-forever/class-guides/combat-rogue/bis-gear-and-stats",
+   "2026-12-10"
+  ],
+  [
+   "bis/rogue/subtlety",
+   "rogue/subtlety 능력치·BiS",
+   "https://www.method.gg/wow-forever/class-guides/subtlety-rogue/bis-gear-and-stats",
+   "2026-12-10"
+  ],
+  [
+   "bis/shaman/elemental-combat",
+   "shaman/elemental-combat 능력치·BiS",
+   "https://www.method.gg/wow-forever/class-guides/elemental-shaman/bis-gear-and-stats",
+   "2026-12-08"
+  ],
+  [
+   "bis/shaman/enhancement",
+   "shaman/enhancement 능력치·BiS",
+   "https://www.method.gg/wow-forever/class-guides/enhancement-shaman/bis-gear-and-stats",
+   "2026-12-03"
+  ],
+  [
+   "bis/shaman/restoration",
+   "shaman/restoration BiS (Icy Veins — Method 대신)",
+   "https://www.icy-veins.com/wow-forever/restoration-shaman-healer-pve-gear-best-in-slot",
+   "2026-11-23"
+  ],
+  [
+   "bis/shaman/restoration/stat",
+   "shaman/restoration 능력치 (Icy Veins)",
+   "https://www.icy-veins.com/wow-forever/restoration-shaman-healer-pve-stat-priority",
+   "2026-11-04"
+  ],
+  [
+   "bis/warlock/affliction",
+   "warlock/affliction 능력치·BiS",
+   "https://www.method.gg/wow-forever/class-guides/affliction-warlock/bis-gear-and-stats",
+   "2026-11-29"
+  ],
+  [
+   "bis/warlock/demonology",
+   "warlock/demonology 능력치·BiS",
+   "https://www.method.gg/wow-forever/class-guides/demonology-warlock/bis-gear-and-stats",
+   "2026-11-29"
+  ],
+  [
+   "bis/warlock/destruction",
+   "warlock/destruction 능력치·BiS",
+   "https://www.method.gg/wow-forever/class-guides/destruction-warlock/bis-gear-and-stats",
+   "2026-11-29"
+  ],
+  [
+   "bis/priest/holy",
+   "priest/holy 능력치·BiS",
+   "https://www.method.gg/wow-forever/class-guides/holy-priest/bis-gear-and-stats",
+   "2026-12-02"
+  ],
+  [
+   "bis/priest/discipline",
+   "priest/discipline BiS (Icy Veins — Method 대신)",
+   "https://www.icy-veins.com/wow-forever/discipline-priest-healer-pve-gear-best-in-slot",
+   "2026-12-06"
+  ],
+  [
+   "bis/priest/discipline/stat",
+   "priest/discipline 능력치 (Icy Veins)",
+   "https://www.icy-veins.com/wow-forever/discipline-priest-healer-pve-stat-priority",
+   "2026-11-22"
   ]
  ],
  "lv": {
@@ -3394,5 +3574,3981 @@
   "275983": [
    "8~평판 보상 · 감시자 (넬란나 킨아이)~"
   ]
+ },
+ "bis": {
+  "_": "레이드 준비 — 특성별 p=능력치 우선순위(우리 말) g=레이드 목표(m 근접 적중% s 주문 적중% e 숙련% df 방어 숙련 av 회피·막기 합% ar 방어도 감소%) a=Method 글엔 숫자 없어 앱 기준 r=[부위,번호,영어 이름,얻는 곳,메모] wip=레이드 BiS 작성 중",
+  "s": {
+   "warrior/fury": {
+    "u": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
+    "d": "2026-11-30",
+    "by": "Method",
+    "p": "적중 8%까지 > 치명타 > 가속 > 힘 > 민첩 > 8% 넘는 적중 > 체력",
+    "g": {
+     "m": 8
+    },
+    "r": [
+     [
+      "머리",
+      12640,
+      "Lionheart Helm",
+      "대장기술"
+     ],
+     [
+      "목",
+      15411,
+      "Mark Of Fordring",
+      "퀘스트 「In Dreams」"
+     ],
+     [
+      "어깨",
+      22241,
+      "Dark Warder's Pauldrons",
+      "검은바위 나락 · 문지기 스틸기스"
+     ],
+     [
+      "등",
+      272414,
+      "Howler's Furs",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "가슴",
+      252484,
+      "Timbermaw Tunic",
+      "가죽세공"
+     ],
+     [
+      "손목",
+      12936,
+      "Battleborn Armbraces",
+      "검은바위 첨탑 상층 · 대족장 렌드 블랙핸드"
+     ],
+     [
+      "손",
+      15063,
+      "Devilsaur Gauntlets",
+      "가죽세공"
+     ],
+     [
+      "허리",
+      272403,
+      "Valiant's Waistguard",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 125개"
+     ],
+     [
+      "다리",
+      15062,
+      "Devilsaur Leggings",
+      "가죽세공"
+     ],
+     [
+      "발",
+      287033,
+      "Furbolg Berserker's Boots",
+      "Blackmaw Hold · 일반 몹"
+     ],
+     [
+      "반지",
+      272408,
+      "Cutthroat's Signet",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "반지",
+      19325,
+      "Don Julio's Band",
+      "알터랙 계곡 평판(스톰파이크 경비대) 확고한 동맹"
+     ],
+     [
+      "장신구",
+      22321,
+      "Heart Of Wyrmthalak",
+      "검은바위 첨탑 하층 · 대군주 웜타라크"
+     ],
+     [
+      "장신구",
+      13965,
+      "Blackhand's Breadth",
+      "검은바위 첨탑 퀘스트"
+     ],
+     [
+      "주장비",
+      22384,
+      "Persuader",
+      "대장기술"
+     ],
+     [
+      "보조장비",
+      871,
+      "Flurry Axe",
+      "월드 드랍 (경매장)"
+     ],
+     [
+      "원거리",
+      19107,
+      "Bloodseeker",
+      "알터랙 계곡 승리 보상"
+     ]
+    ],
+    "n": [
+     "적중 8%(적중도 80)가 첫 목표 — 넘으면 효율이 뚝 떨어져요"
+    ],
+    "tb": "레이드 전 BiS",
+    "wip": 1
+   },
+   "warrior/arms": {
+    "u": "https://www.method.gg/wow-forever/class-guides/arms-warrior/bis-gear-and-stats",
+    "d": "2026-11-30",
+    "by": "Method",
+    "p": "적중 8%까지 > 치명타 > 가속 > 힘 > 민첩 > 체력",
+    "g": {
+     "m": 8
+    },
+    "r": [
+     [
+      "머리",
+      12640,
+      "Lionheart Helm",
+      "대장기술"
+     ],
+     [
+      "목",
+      15411,
+      "Mark Of Fordring",
+      "퀘스트 「In Dreams」"
+     ],
+     [
+      "어깨",
+      22241,
+      "Dark Warder's Pauldrons",
+      "검은바위 나락 · 문지기 스틸기스"
+     ],
+     [
+      "등",
+      272414,
+      "Howler's Furs",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "가슴",
+      252484,
+      "Timbermaw Tunic",
+      "가죽세공"
+     ],
+     [
+      "손목",
+      13400,
+      "Vambraces Of The Sadist",
+      "스트라솔름 · 잔혹한 티미"
+     ],
+     [
+      "손",
+      15063,
+      "Devilsaur Gauntlets",
+      "가죽세공"
+     ],
+     [
+      "허리",
+      272403,
+      "Valiant's Waistguard",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 125개"
+     ],
+     [
+      "다리",
+      15062,
+      "Devilsaur Leggings",
+      "가죽세공"
+     ],
+     [
+      "발",
+      226857,
+      "Battleboots Of Heroism",
+      "T0.5 퀘스트 3단계"
+     ],
+     [
+      "반지",
+      272408,
+      "Cutthroat's Signet",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "반지",
+      19325,
+      "Don Julio's Band",
+      "알터랙 계곡 평판(스톰파이크 경비대) 확고한 동맹"
+     ],
+     [
+      "장신구",
+      22321,
+      "Heart Of Wyrmthalak",
+      "검은바위 첨탑 하층 · 대군주 웜타라크"
+     ],
+     [
+      "장신구",
+      13965,
+      "Blackhand's Breadth",
+      "검은바위 첨탑 퀘스트"
+     ],
+     [
+      "양손",
+      647,
+      "Destiny",
+      "월드 드랍 (경매장)"
+     ],
+     [
+      "원거리",
+      19107,
+      "Bloodseeker",
+      "알터랙 계곡 승리 보상"
+     ]
+    ],
+    "tb": "레이드 전 BiS",
+    "wip": 1
+   },
+   "warrior/protection": {
+    "u": "https://www.method.gg/wow-forever/class-guides/protection-warrior/bis-gear-and-stats",
+    "d": "2026-11-30",
+    "by": "Method",
+    "p": "체력 > 숙련 6.5%까지 > 적중 8%까지 > 방어 숙련 440까지 > 방어도 > 치명타 > 민첩 > 힘 > 그 위 숙련·방어 숙련 > 무기 막기 > 회피",
+    "g": {
+     "m": 8,
+     "e": [
+      6.5
+     ],
+     "df": 440
+    },
+    "r": [
+     [
+      "머리",
+      12640,
+      "Lionheart Helm",
+      "대장기술"
+     ],
+     [
+      "목",
+      275736,
+      "Horn Of Ve'han",
+      "퀘스트 「Work Well Done」"
+     ],
+     [
+      "어깨",
+      226867,
+      "Pauldrons Of Heroism",
+      "T0.5 퀘스트 3단계"
+     ],
+     [
+      "등",
+      272415,
+      "Stalwart Cloak",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "가슴",
+      21997,
+      "Breastplate Of Heroism",
+      "T0.5 퀘스트 4단계"
+     ],
+     [
+      "손목",
+      226865,
+      "Wristguards Of Heroism",
+      "T0.5 퀘스트 1단계"
+     ],
+     [
+      "손",
+      226870,
+      "Handguards Of Heroism",
+      "T0.5 퀘스트 2단계"
+     ],
+     [
+      "허리",
+      272403,
+      "Valiant's Waistguard",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 125개"
+     ],
+     [
+      "다리",
+      13498,
+      "Handcrafted Mastersmith Leggings",
+      "검은바위 첨탑 상층 · 고랄루크 앤빌크랙"
+     ],
+     [
+      "발",
+      226871,
+      "Sabatons Of Heroism",
+      "T0.5 퀘스트 3단계"
+     ],
+     [
+      "반지",
+      272408,
+      "Cutthroat's Signet",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "반지",
+      19325,
+      "Don Julio's Band",
+      "알터랙 계곡 평판(스톰파이크 경비대) 확고한 동맹"
+     ],
+     [
+      "장신구",
+      272437,
+      "Adaptive Combat Assistant",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 125개"
+     ],
+     [
+      "장신구",
+      18466,
+      "Royal Seal Of Eldre'thalas",
+      "퀘스트 「Codex Of Defense」"
+     ],
+     [
+      "한손",
+      11684,
+      "Ironfoe",
+      "검은바위 나락 · 제왕 다그란 타우릿산"
+     ],
+     [
+      "방패",
+      19321,
+      "The Immovable Object",
+      "알터랙 계곡 평판(스톰파이크 경비대) 확고한 동맹"
+     ],
+     [
+      "원거리",
+      18738,
+      "Carapace Spine Crossbow",
+      "스트라솔름 · 네룹엔칸"
+     ]
+    ],
+    "tb": "레이드 전 BiS",
+    "wip": 1
+   },
+   "paladin/holy": {
+    "u": "https://www.method.gg/wow-forever/class-guides/holy-paladin/bis-gear-and-stats",
+    "d": "2026-11-30",
+    "by": "Method",
+    "p": "치유량 > 지능 > 치명타 > 5초당 마나 > 정신력 > 가속",
+    "g": {},
+    "r": [
+     [
+      "머리",
+      12633,
+      "Whitesoul Helm",
+      "대장기술"
+     ],
+     [
+      "목",
+      18723,
+      "Animated Chain Necklace",
+      "스트라솔름"
+     ],
+     [
+      "어깨",
+      272855,
+      "Premier Luminous Shoulders",
+      "PvP 명예 계급 장비"
+     ],
+     [
+      "등",
+      272413,
+      "Drape Of Recovery",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "가슴",
+      280027,
+      "Crownroar Chestplate",
+      "구체자의 정원"
+     ],
+     [
+      "손목",
+      13969,
+      "Loomguard Armbraces",
+      "스칼로맨스"
+     ],
+     [
+      "손",
+      273363,
+      "Premier Luminous Gauntlets",
+      "PvP 명예 계급 장비"
+     ],
+     [
+      "허리",
+      18327,
+      "Whipvine Cord",
+      "혈투의 전장"
+     ],
+     [
+      "다리",
+      18386,
+      "Padre's Trousers",
+      "혈투의 전장"
+     ],
+     [
+      "발",
+      13954,
+      "Verdant Footpads",
+      "스트라솔름"
+     ],
+     [
+      "반지",
+      16058,
+      "Fordring's Seal",
+      "퀘스트 「In Dreams」"
+     ],
+     [
+      "반지",
+      22334,
+      "Band Of Mending",
+      "스트라솔름"
+     ],
+     [
+      "장신구",
+      272439,
+      "Serenity Field",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 125개"
+     ],
+     [
+      "장신구",
+      11819,
+      "Second Wind",
+      "검은바위 나락"
+     ],
+     [
+      "한손",
+      18717,
+      "Hammer Of The Grand Crusader",
+      "스트라솔름"
+     ],
+     [
+      "성서",
+      272436,
+      "Libram of Economy",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 50개"
+     ]
+    ],
+    "n": [
+     "Method는 더 비싼 「Pre-BiS Expensive」 표도 따로 둬요"
+    ],
+    "tb": "레이드 전 BiS (현실적인 쪽)",
+    "wip": 1
+   },
+   "paladin/protection": {
+    "u": "https://www.method.gg/wow-forever/class-guides/protection-paladin/bis-gear-and-stats",
+    "d": "2026-12-01",
+    "by": "Method",
+    "p": "방어 숙련 440(치명타 안 맞기) > 체력 > 근접 적중 8% > 숙련 > 주문력 > 방패 막기 > 치명타 > 방패 피해 흡수량",
+    "g": {
+     "m": 8,
+     "s": 17,
+     "e": [
+      6.5,
+      14
+     ],
+     "df": 440,
+     "av": 102.4
+    },
+    "r": [
+     [
+      "머리",
+      250599,
+      "Stalwart Helm",
+      "대장기술 · 귀속 착용 시(경매장)"
+     ],
+     [
+      "목",
+      275736,
+      "Horn of Ve'han",
+      "퀘스트 · 하이잘 산"
+     ],
+     [
+      "어깨",
+      14552,
+      "Stockade Pauldrons",
+      "월드 드랍 (경매장)"
+     ],
+     [
+      "등",
+      272411,
+      "Arcanoweave Cloak",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "가슴",
+      14624,
+      "Deathbone Chestplate",
+      "스칼로맨스"
+     ],
+     [
+      "손목",
+      250583,
+      "Warder's Wristguards",
+      "대장기술 · 직접 만들기(획득 시 귀속)"
+     ],
+     [
+      "손",
+      14622,
+      "Deathbone Gauntlets",
+      "스칼로맨스"
+     ],
+     [
+      "허리",
+      14620,
+      "Deathbone Girdle",
+      "스칼로맨스"
+     ],
+     [
+      "다리",
+      14623,
+      "Deathbone Legguards",
+      "스칼로맨스"
+     ],
+     [
+      "발",
+      14621,
+      "Deathbone Sabatons",
+      "스칼로맨스"
+     ],
+     [
+      "반지",
+      272409,
+      "Ring of Awareness",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "반지",
+      22433,
+      "Don Mauricio's Band of Domination",
+      "스칼로맨스 · 암흑스승 간들링"
+     ],
+     [
+      "장신구",
+      272437,
+      "Adaptive Combat Assistant",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 125개"
+     ],
+     [
+      "장신구",
+      20512,
+      "Sanctified Orb",
+      "퀘스트 · 서부 역병지대"
+     ],
+     [
+      "한손",
+      871,
+      "Flurry Axe",
+      "월드 드랍 (경매장)"
+     ],
+     [
+      "방패",
+      12602,
+      "Draconian Deflector",
+      "검은바위 첨탑 상층 · 사령관 드라키사스"
+     ],
+     [
+      "성서",
+      272435,
+      "Libram of Law",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 50개"
+     ]
+    ],
+    "n": [
+     "회피+무기 막기+방패 막기 합이 102.4%면 강타(크러싱)를 안 맞아요"
+    ],
+    "tb": "레이드 전 BiS",
+    "wip": 1
+   },
+   "paladin/retribution": {
+    "u": "https://www.method.gg/wow-forever/class-guides/retribution-paladin/bis-gear-and-stats",
+    "d": "2026-11-09",
+    "by": "Method",
+    "p": "적중 > 숙련 > 주문력 > 힘·전투력 > 지능 > 치명타",
+    "g": {
+     "m": 8,
+     "s": 17,
+     "e": [
+      6.5,
+      14
+     ]
+    },
+    "r": [
+     [
+      "머리",
+      22411,
+      "Helm of the Executioner",
+      "스트라솔름 · 남작 리븐데어"
+     ],
+     [
+      "목",
+      22403,
+      "Nacreous Shell Necklace",
+      "퀘스트 「Work Well Done」 · 하이잘 산"
+     ],
+     [
+      "어깨",
+      12927,
+      "Truestrike Shoulders",
+      "검은바위 첨탑 상층 · 불의수호자 엠버시어"
+     ],
+     [
+      "등",
+      272411,
+      "Arcanoweave Cloak",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "가슴",
+      280084,
+      "Furbolg Rib Protector",
+      "Blackmaw Hold · Sabella No-Eyes"
+     ],
+     [
+      "손목",
+      12936,
+      "Battleborn Armbraces",
+      "검은바위 첨탑 상층 · 대족장 렌드 블랙핸드"
+     ],
+     [
+      "손",
+      226975,
+      "Soulforge Gauntlets",
+      "T0.5 퀘스트 2단계"
+     ],
+     [
+      "허리",
+      272404,
+      "Vindicator's Belt",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 100개"
+     ],
+     [
+      "다리",
+      13498,
+      "Handcrafted Mastersmith Leggings",
+      "검은바위 첨탑 상층 · 고랄루크 앤빌크랙"
+     ],
+     [
+      "발",
+      287033,
+      "Furbolg Berserker's Boots",
+      "Blackmaw Hold · 일반 몹"
+     ],
+     [
+      "반지",
+      19325,
+      "Don Julio's Band",
+      "알터랙 계곡 평판(스톰파이크 경비대) 확고한 동맹"
+     ],
+     [
+      "반지",
+      272406,
+      "Channeler's Ring",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "장신구",
+      272437,
+      "Adaptive Combat Assistant",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 125개"
+     ],
+     [
+      "장신구",
+      13965,
+      "Blackhand's Breadth",
+      "퀘스트 「General Drakkisath's Demise」"
+     ],
+     [
+      "양손",
+      12583,
+      "Blackhand Doomsaw",
+      "검은바위 첨탑 상층 · 대족장 렌드 블랙핸드"
+     ],
+     [
+      "성서",
+      272435,
+      "Libram of Law",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 50개"
+     ]
+    ],
+    "n": [
+     "Method는 T0.5(영혼의 대장간) 세트 표도 따로 둬요"
+    ],
+    "tb": "레이드 전 BiS (영혼의 대장간 T0.5 없이)",
+    "wip": 1
+   },
+   "priest/shadow-magic": {
+    "u": "https://www.method.gg/wow-forever/class-guides/shadow-priest/bis-gear-and-stats",
+    "d": "2026-12-04",
+    "by": "Method",
+    "p": "적중(상한까지) > 주문력 > 치명타 > 지능 > 정신력",
+    "g": {
+     "s": 17
+    },
+    "r": [
+     [
+      "머리",
+      226957,
+      "Virtuous Cowl",
+      "T0.5 퀘스트 4단계"
+     ],
+     [
+      "목",
+      22403,
+      "Nacreous Shell Necklace",
+      "스트라솔름 정문 · 포병대장 윌리"
+     ],
+     [
+      "어깨",
+      22082,
+      "Virtuous Mantle",
+      "T0.5 퀘스트 3단계"
+     ],
+     [
+      "등",
+      272411,
+      "Arcanoweave Cloak",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "가슴",
+      14136,
+      "Robe Of Winter Night",
+      "재봉술 · 귀속 착용 시(경매장)"
+     ],
+     [
+      "손목",
+      226953,
+      "Virtuous Wraps",
+      "T0.5 퀘스트 1단계"
+     ],
+     [
+      "손",
+      226958,
+      "Virtuous Hands",
+      "T0.5 퀘스트 2단계"
+     ],
+     [
+      "허리",
+      18405,
+      "Belt Of The Archmage",
+      "재봉술"
+     ],
+     [
+      "다리",
+      226956,
+      "Virtuous Leggings",
+      "T0.5 퀘스트 3단계"
+     ],
+     [
+      "발",
+      22084,
+      "Virtuous Sandals",
+      "T0.5 퀘스트 3단계"
+     ],
+     [
+      "반지",
+      12543,
+      "Songstone Of Ironforge",
+      "퀘스트 「The Princess's Surprise」 · 검은바위 나락",
+      "얼라이언스용으로 바꿈 (Method 표는 호드용)"
+     ],
+     [
+      "반지",
+      22433,
+      "Don Mauricio's Band Of Domination",
+      "스칼로맨스 · 암흑스승 간들링"
+     ],
+     [
+      "장신구",
+      272438,
+      "Weakness Analyzer",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 125개"
+     ],
+     [
+      "장신구",
+      13968,
+      "Eye Of The Beast",
+      "퀘스트 「For The Horde!」",
+      "호드 퀘스트 보상이라 얼라이언스는 못 받아요"
+     ],
+     [
+      "한손",
+      20214,
+      "Mindfang",
+      "아라시 분지 평판(아라소르 연맹) 확고한 동맹"
+     ],
+     [
+      "보조장비",
+      19309,
+      "Tome Of Shadow Force",
+      "알터랙 계곡 평판(스톰파이크 경비대) 확고한 동맹"
+     ],
+     [
+      "양손",
+      20069,
+      "Ironbark Staff",
+      "아라시 분지 평판(아라소르 연맹) 확고한 동맹"
+     ]
+    ],
+    "a": "s",
+    "n": [
+     "Method 글은 「적중 상한이나 그 근처까지」라고만 해요 — 숫자는 앱 기준 17%",
+     "특성 「암흑 집중」이 적중 5%를 줘요"
+    ],
+    "tb": "레이드 전 BiS",
+    "wip": 1
+   },
+   "druid/balance": {
+    "u": "https://www.method.gg/wow-forever/class-guides/balance-druid/bis-gear-and-stats",
+    "d": "2026-11-30",
+    "by": "Method",
+    "p": "주문 관통 > 적중 17%까지 > 가속 > 주문력 > 치명타 > 비전 주문력 > 자연 주문력 > 지능 > 5초당 마나 > 정신력",
+    "g": {
+     "s": 17
+    },
+    "r": [
+     [
+      "머리",
+      226773,
+      "Feralheart Cowl",
+      "T0.5 퀘스트 4단계"
+     ],
+     [
+      "목",
+      19426,
+      "Orb Of The Darkmoon",
+      "다크문 축제 · 상품권 1200장"
+     ],
+     [
+      "어깨",
+      226778,
+      "Feralheart Spaulders",
+      "T0.5 퀘스트 3단계"
+     ],
+     [
+      "등",
+      272411,
+      "Arcanoweave Cloak",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "가슴",
+      226776,
+      "Feralheart Vest",
+      "T0.5 퀘스트 4단계"
+     ],
+     [
+      "손목",
+      10147,
+      "Mighty Armsplints of Magic",
+      "월드 드랍 (경매장)"
+     ],
+     [
+      "손",
+      226777,
+      "Feralheart Hands",
+      "T0.5 퀘스트 2단계"
+     ],
+     [
+      "허리",
+      226772,
+      "Feralheart Sash",
+      "T0.5 퀘스트 2단계"
+     ],
+     [
+      "다리",
+      252486,
+      "Ironfeather Leggings",
+      "가죽세공 · 귀속 착용 시(경매장)"
+     ],
+     [
+      "발",
+      226774,
+      "Feralheart Galoshes",
+      "T0.5 퀘스트 3단계"
+     ],
+     [
+      "반지",
+      22339,
+      "Rune Band Of Wizardry",
+      "T0.5 퀘스트"
+     ],
+     [
+      "반지",
+      272406,
+      "Channeler's Ring",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "장신구",
+      13968,
+      "Eye Of The Beast",
+      "퀘스트 「General Drakkisath's Demise」",
+      "호드 퀘스트 보상이라 얼라이언스는 못 받아요"
+     ],
+     [
+      "장신구",
+      272438,
+      "Weakness Analyzer",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 125개"
+     ],
+     [
+      "양손",
+      13937,
+      "Headmaster's Charge",
+      "스칼로맨스 · 암흑스승 간들링"
+     ],
+     [
+      "우상",
+      272430,
+      "Swarming Idol",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 50개"
+     ]
+    ],
+    "n": [
+     "주문 관통은 처음 5까지는 효과가 없어요 — 6 이상부터"
+    ],
+    "tb": "T0.5 세트",
+    "wip": 1
+   },
+   "druid/feral-cat": {
+    "u": "https://www.method.gg/wow-forever/class-guides/feral-dps-druid/bis-gear-and-stats",
+    "d": "2026-12-02",
+    "by": "Method",
+    "p": "무기 DPS > 힘 > 민첩 > 적중 > 숙련 > 가속 > 정신력 > 지능 > 체력",
+    "g": {
+     "m": 8,
+     "e": [
+      6.5
+     ]
+    },
+    "r": [
+     [
+      "머리",
+      226792,
+      "Feralheart Cap",
+      "T0.5 퀘스트 4단계"
+     ],
+     [
+      "목",
+      19491,
+      "Amulet Of The Darkmoon",
+      "다크문 축제 · 카드 묶음 반납"
+     ],
+     [
+      "어깨",
+      226790,
+      "Feralheart Epaulets",
+      "T0.5 퀘스트 3단계"
+     ],
+     [
+      "등",
+      13340,
+      "Cape Of The Black Baron",
+      "스트라솔름 · 남작 리븐데어"
+     ],
+     [
+      "가슴",
+      252484,
+      "Timbermaw Tunic",
+      "가죽세공"
+     ],
+     [
+      "손목",
+      226788,
+      "Feralheart Bands",
+      "T0.5 퀘스트 1단계"
+     ],
+     [
+      "손",
+      19049,
+      "Timbermaw Brawlers",
+      "가죽세공"
+     ],
+     [
+      "허리",
+      272396,
+      "Shifter's Belt",
+      "픽스 시직스 상인 (녹슨 언더마인 레알)"
+     ],
+     [
+      "다리",
+      15065,
+      "Warbear Woolies",
+      "가죽세공"
+     ],
+     [
+      "발",
+      226794,
+      "Feralheart Walkers",
+      "T0.5 퀘스트 3단계"
+     ],
+     [
+      "반지",
+      19325,
+      "Don Julio's Band",
+      "스톰파이크 경비대 확고한 동맹"
+     ],
+     [
+      "반지",
+      272408,
+      "Cutthroat's Signet",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "양손",
+      19323,
+      "The Unstoppable Force",
+      "스톰파이크 경비대 확고한 동맹"
+     ],
+     [
+      "우상",
+      220606,
+      "Idol Of The Dream",
+      "마법부여"
+     ],
+     [
+      "장신구",
+      13965,
+      "Blackhand's Breadth",
+      "퀘스트 「General Drakkisath's Demise」"
+     ],
+     [
+      "장신구",
+      280065,
+      "Behemoth Bones",
+      "Blackmaw Hold · Blackmaw Behemoth"
+     ]
+    ],
+    "tb": "레이드 전 BiS",
+    "wip": 1
+   },
+   "druid/feral-bear": {
+    "u": "https://www.method.gg/wow-forever/class-guides/feral-tank-druid/bis-gear-and-stats",
+    "d": "2026-12-11",
+    "by": "Method",
+    "p": "숙련 > 적중 > 치명타 > 가속 > 무기 DPS > 회피 > 방어 숙련 > 체력 > 민첩 > 힘 > 전투력 > 방어도",
+    "g": {
+     "m": 8,
+     "e": [
+      6.5,
+      14
+     ],
+     "df": 440,
+     "ar": 75
+    },
+    "r": [
+     [
+      "머리",
+      226801,
+      "Feralheart Faceguard",
+      "T0.5 퀘스트 4단계"
+     ],
+     [
+      "목",
+      275736,
+      "Horn of Ve'han",
+      "퀘스트 「Work Well Done」 · 하이잘 산"
+     ],
+     [
+      "어깨",
+      226798,
+      "Feralheart Pauldrons",
+      "T0.5 퀘스트 3단계"
+     ],
+     [
+      "등",
+      18413,
+      "Cloak of Warding",
+      "재봉술 · 경매장"
+     ],
+     [
+      "가슴",
+      226804,
+      "Feralheart Armor",
+      "T0.5 퀘스트 4단계"
+     ],
+     [
+      "손목",
+      226796,
+      "Feralheart Wristguards",
+      "T0.5 퀘스트 1단계"
+     ],
+     [
+      "손",
+      226802,
+      "Feralheart Grips",
+      "T0.5 퀘스트 2단계"
+     ],
+     [
+      "허리",
+      226797,
+      "Feralheart Waistguard",
+      "T0.5 퀘스트 2단계"
+     ],
+     [
+      "다리",
+      226799,
+      "Feralheart Legguards",
+      "T0.5 퀘스트 3단계"
+     ],
+     [
+      "발",
+      226803,
+      "Feralheart Treads",
+      "T0.5 퀘스트 3단계"
+     ],
+     [
+      "반지",
+      260216,
+      "Ouroboros Ring",
+      "퀘스트 「Blackmaw Reclamation」 · 나무구렁 부족 중립부터"
+     ],
+     [
+      "반지",
+      15855,
+      "Ring of Protection",
+      "퀘스트 「Hidden Treasures」 · 동부 역병지대"
+     ],
+     [
+      "양손",
+      18531,
+      "Unyielding Maul",
+      "혈투의 전장 북쪽 공물 상자"
+     ],
+     [
+      "우상",
+      23198,
+      "Idol of Brutality",
+      "스트라솔름 · 집정관 발실라스"
+     ],
+     [
+      "장신구",
+      10418,
+      "Glimmering Mithril Insignia",
+      "대장기술"
+     ],
+     [
+      "장신구",
+      272437,
+      "Adaptive Combat Assistant",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 125개"
+     ]
+    ],
+    "n": [
+     "방어도로 줄이는 피해는 75%가 끝이에요"
+    ],
+    "tb": "레이드 전 BiS",
+    "wip": 1
+   },
+   "druid/restoration": {
+    "u": "https://www.method.gg/wow-forever/class-guides/restoration-druid/bis-gear-and-stats",
+    "d": "2026-11-30",
+    "by": "Method",
+    "p": "치유량 > 지능 > 정신력 > 5초당 마나 > 치명타 > 가속",
+    "g": {},
+    "r": [
+     [
+      "머리",
+      252561,
+      "Living Crown",
+      "가죽세공"
+     ],
+     [
+      "목",
+      18723,
+      "Animated Chain Necklace",
+      "스트라솔름 · 먹보 람스타인"
+     ],
+     [
+      "어깨",
+      14139,
+      "Mooncloth Shoulders",
+      "재봉술"
+     ],
+     [
+      "등",
+      18510,
+      "Hide Of The Wild",
+      "가죽세공"
+     ],
+     [
+      "가슴",
+      13346,
+      "Robes of the Exalted",
+      "스트라솔름 · 남작 리븐데어"
+     ],
+     [
+      "손목",
+      19595,
+      "Dryad's Wrist Bindings",
+      "은빛날개 파수대 평판"
+     ],
+     [
+      "손",
+      226784,
+      "Feralheart Gauntlets",
+      "T0.5 퀘스트 2단계"
+     ],
+     [
+      "허리",
+      14553,
+      "Sash of Mercy",
+      "월드 드랍 (경매장)"
+     ],
+     [
+      "다리",
+      226787,
+      "Feralheart Pants",
+      "T0.5 퀘스트 3단계"
+     ],
+     [
+      "발",
+      226781,
+      "Feralheart Sandals",
+      "T0.5 퀘스트 3단계"
+     ],
+     [
+      "반지",
+      16058,
+      "Fordring's Seal",
+      "퀘스트 「In Dreams」 · 서부 역병지대"
+     ],
+     [
+      "반지",
+      272407,
+      "Blessed Band Of Light",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "장신구",
+      272439,
+      "Serenity Field",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 125개"
+     ],
+     [
+      "장신구",
+      18470,
+      "Royal Seal of Eldre'Thalas",
+      "퀘스트 「The Emerald Dream」"
+     ],
+     [
+      "한손",
+      13360,
+      "Gift of the Elven Magi",
+      "스트라솔름 · 십자군사령관 다스로한"
+     ],
+     [
+      "보조장비",
+      19312,
+      "Lei Of The Lifegiver",
+      "스톰파이크 경비대 확고한 동맹"
+     ],
+     [
+      "양손",
+      812,
+      "Glowing Brightwood Staff",
+      "월드 드랍 (경매장)"
+     ],
+     [
+      "우상",
+      279250,
+      "Idol Of Swiftness",
+      "마법부여"
+     ]
+    ],
+    "tb": "레이드 전 BiS",
+    "wip": 1
+   },
+   "hunter/beast-mastery": {
+    "u": "https://www.method.gg/wow-forever/class-guides/beast-mastery-hunter/bis-gear-and-stats",
+    "d": "2026-11-29",
+    "by": "Method",
+    "p": "민첩 = 지능 > 힘 (특성 「신중한 조준」 있을 때)",
+    "g": {
+     "m": 8
+    },
+    "r": [
+     [
+      "머리",
+      252605,
+      "Black Dragonscale Helm",
+      "가죽세공"
+     ],
+     [
+      "목",
+      15411,
+      "Mark Of Fordring",
+      "퀘스트 「In Dreams」"
+     ],
+     [
+      "어깨",
+      18742,
+      "Stratholme Militia Shoulderguard",
+      "스트라솔름 · 귀속 착용 시(경매장)"
+     ],
+     [
+      "등",
+      13340,
+      "Cape Of The Black Baron",
+      "스트라솔름 · 남작 리븐데어"
+     ],
+     [
+      "가슴",
+      252483,
+      "Dawn Armor",
+      "가죽세공"
+     ],
+     [
+      "손목",
+      22011,
+      "Beastmaster's Bindings",
+      "T0.5 퀘스트 1단계"
+     ],
+     [
+      "손",
+      15063,
+      "Devilsaur Gauntlets",
+      "가죽세공"
+     ],
+     [
+      "허리",
+      22232,
+      "Marksman's Girdle",
+      "검은바위 첨탑 · 우로크 둠하울"
+     ],
+     [
+      "다리",
+      15062,
+      "Devilsaur Leggings",
+      "가죽세공"
+     ],
+     [
+      "발",
+      13967,
+      "Windreaver Greaves",
+      "스칼로맨스 · 사자 키르토노스"
+     ],
+     [
+      "양손",
+      250619,
+      "Legionite Glaive",
+      "대장기술"
+     ],
+     [
+      "원거리",
+      19107,
+      "Bloodseeker",
+      "월드 드랍 (경매장)"
+     ],
+     [
+      "반지",
+      272408,
+      "Cutthroat's Signet",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "반지",
+      19325,
+      "Don Julio's Band",
+      "알터랙 계곡 평판(스톰파이크 경비대) 확고한 동맹"
+     ],
+     [
+      "장신구",
+      13965,
+      "Blackhand's Breadth",
+      "퀘스트 「General Drakkisath's Demise」"
+     ],
+     [
+      "장신구",
+      22321,
+      "Heart Of Wyrmthalak",
+      "검은바위 첨탑 · 대군주 웜타라크"
+     ]
+    ],
+    "a": "m",
+    "n": [
+     "Method 글엔 적중 숫자가 없어요 — 앱 기준 8%"
+    ],
+    "tb": "레이드 전 BiS",
+    "wip": 1
+   },
+   "hunter/marksmanship": {
+    "u": "https://www.method.gg/wow-forever/class-guides/marksmanship-hunter/bis-gear-and-stats",
+    "d": "2026-11-29",
+    "by": "Method",
+    "p": "민첩 = 지능 > 힘 (「신중한 조준」 있을 때) · 없으면 민첩 > 힘 > 지능",
+    "g": {
+     "m": 8
+    },
+    "r": [
+     [
+      "머리",
+      252605,
+      "Black Dragonscale Helm",
+      "가죽세공"
+     ],
+     [
+      "목",
+      15411,
+      "Mark Of Fordring",
+      "퀘스트 「In Dreams」"
+     ],
+     [
+      "어깨",
+      18742,
+      "Stratholme Militia Shoulderguard",
+      "스트라솔름 · 귀속 착용 시(경매장)"
+     ],
+     [
+      "등",
+      13340,
+      "Cape Of The Black Baron",
+      "스트라솔름 · 남작 리븐데어"
+     ],
+     [
+      "가슴",
+      252483,
+      "Dawn Armor",
+      "가죽세공"
+     ],
+     [
+      "손목",
+      22011,
+      "Beastmaster's Bindings",
+      "T0.5 퀘스트 1단계"
+     ],
+     [
+      "손",
+      15063,
+      "Devilsaur Gauntlets",
+      "가죽세공"
+     ],
+     [
+      "허리",
+      22232,
+      "Marksman's Girdle",
+      "검은바위 첨탑 · 우로크 둠하울"
+     ],
+     [
+      "다리",
+      15062,
+      "Devilsaur Leggings",
+      "가죽세공"
+     ],
+     [
+      "발",
+      13967,
+      "Windreaver Greaves",
+      "스칼로맨스 · 사자 키르토노스"
+     ],
+     [
+      "양손",
+      250619,
+      "Legionite Glaive",
+      "대장기술"
+     ],
+     [
+      "원거리",
+      19107,
+      "Bloodseeker",
+      "월드 드랍 (경매장)"
+     ],
+     [
+      "반지",
+      272408,
+      "Cutthroat's Signet",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "반지",
+      19325,
+      "Don Julio's Band",
+      "알터랙 계곡 평판(스톰파이크 경비대) 확고한 동맹"
+     ],
+     [
+      "장신구",
+      13965,
+      "Blackhand's Breadth",
+      "퀘스트 「General Drakkisath's Demise」"
+     ],
+     [
+      "장신구",
+      22321,
+      "Heart Of Wyrmthalak",
+      "검은바위 첨탑 · 대군주 웜타라크"
+     ]
+    ],
+    "a": "m",
+    "n": [
+     "Method 글엔 적중 숫자가 없어요 — 앱 기준 8%",
+     "BiS 목록은 야수 사냥꾼과 같아요"
+    ],
+    "tb": "레이드 전 BiS",
+    "wip": 1
+   },
+   "hunter/survival": {
+    "u": "https://www.method.gg/wow-forever/class-guides/survival-hunter/bis-gear-and-stats",
+    "d": "2026-11-29",
+    "by": "Method",
+    "p": "민첩 = 지능 > 힘 (「신중한 조준」 있을 때) · 없으면 민첩 > 힘 > 지능",
+    "g": {
+     "m": 8
+    },
+    "r": [
+     [
+      "머리",
+      252605,
+      "Black Dragonscale Helm",
+      "가죽세공"
+     ],
+     [
+      "목",
+      15411,
+      "Mark Of Fordring",
+      "퀘스트 「In Dreams」"
+     ],
+     [
+      "어깨",
+      18742,
+      "Stratholme Militia Shoulderguard",
+      "스트라솔름 · 귀속 착용 시(경매장)"
+     ],
+     [
+      "등",
+      13340,
+      "Cape Of The Black Baron",
+      "스트라솔름 · 남작 리븐데어"
+     ],
+     [
+      "가슴",
+      252483,
+      "Dawn Armor",
+      "가죽세공"
+     ],
+     [
+      "손목",
+      22011,
+      "Beastmaster's Bindings",
+      "T0.5 퀘스트 1단계"
+     ],
+     [
+      "손",
+      15063,
+      "Devilsaur Gauntlets",
+      "가죽세공"
+     ],
+     [
+      "허리",
+      22232,
+      "Marksman's Girdle",
+      "검은바위 첨탑 · 우로크 둠하울"
+     ],
+     [
+      "다리",
+      15062,
+      "Devilsaur Leggings",
+      "가죽세공"
+     ],
+     [
+      "발",
+      13967,
+      "Windreaver Greaves",
+      "스칼로맨스 · 사자 키르토노스"
+     ],
+     [
+      "주장비",
+      1728,
+      "Teebu's Blazing Longsword",
+      "월드 드랍 (경매장)"
+     ],
+     [
+      "보조장비",
+      18392,
+      "Distracting Dagger",
+      "혈투의 전장 · 왕자 토르텔드린"
+     ],
+     [
+      "원거리",
+      19107,
+      "Bloodseeker",
+      "월드 드랍 (경매장)"
+     ],
+     [
+      "반지",
+      272408,
+      "Cutthroat's Signet",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "반지",
+      19325,
+      "Don Julio's Band",
+      "알터랙 계곡 평판(스톰파이크 경비대) 확고한 동맹"
+     ],
+     [
+      "장신구",
+      13965,
+      "Blackhand's Breadth",
+      "퀘스트 「General Drakkisath's Demise」"
+     ],
+     [
+      "장신구",
+      22321,
+      "Heart Of Wyrmthalak",
+      "검은바위 첨탑 · 대군주 웜타라크"
+     ]
+    ],
+    "a": "m",
+    "n": [
+     "Method 글엔 적중 숫자가 없어요 — 앱 기준 8%",
+     "야수 사냥꾼 목록과 근접 무기만 달라요"
+    ],
+    "tb": "레이드 전 BiS",
+    "wip": 1
+   },
+   "mage/arcane": {
+    "u": "https://www.method.gg/wow-forever/class-guides/arcane-mage/bis-gear-and-stats",
+    "d": "2026-12-02",
+    "by": "Method",
+    "p": "적중 > 주문력 > 치명타 > 주문 관통 > 가속 > 지능 > 정신력 > 체력",
+    "g": {
+     "s": 17
+    },
+    "r": [
+     [
+      "머리",
+      226935,
+      "Sorcerer's Crown",
+      "T0.5 퀘스트 4단계"
+     ],
+     [
+      "목",
+      22403,
+      "Nacreous Shell Necklace",
+      "스트라솔름 · 포병대장 윌리"
+     ],
+     [
+      "어깨",
+      226936,
+      "Sorcerer's Mantle",
+      "T0.5 퀘스트 3단계"
+     ],
+     [
+      "등",
+      272411,
+      "Arcanoweave Cloak",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "가슴",
+      14152,
+      "Robe Of The Archmage",
+      "재봉술 · 직접 만들기(획득 시 귀속)"
+     ],
+     [
+      "손목",
+      226929,
+      "Sorcerer's Bindings",
+      "T0.5 퀘스트 1단계"
+     ],
+     [
+      "손",
+      226930,
+      "Sorcerer's Gauntlets",
+      "T0.5 퀘스트 2단계"
+     ],
+     [
+      "허리",
+      18405,
+      "Belt Of The Archmage",
+      "재봉술 · 귀속 착용 시(경매장)"
+     ],
+     [
+      "다리",
+      226933,
+      "Sorcerer's Leggings",
+      "T0.5 퀘스트 3단계"
+     ],
+     [
+      "발",
+      226931,
+      "Sorcerer's Sandals",
+      "T0.5 퀘스트 3단계"
+     ],
+     [
+      "반지",
+      272406,
+      "Channeler's Ring",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "반지",
+      22339,
+      "Rune Band Of Wizardry",
+      "검은바위 첨탑 상층 · 군주 발타라크"
+     ],
+     [
+      "장신구",
+      272438,
+      "Weakness Analyzer",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 125개"
+     ],
+     [
+      "장신구",
+      13968,
+      "Eye Of The Beast",
+      "퀘스트 「General Drakkisath's Demise」",
+      "호드 퀘스트 보상이라 얼라이언스는 못 받아요"
+     ],
+     [
+      "주장비",
+      22383,
+      "Sageblade",
+      "대장기술 · 귀속 착용 시(경매장)"
+     ],
+     [
+      "보조장비",
+      19315,
+      "Therazane's Touch",
+      "스톰파이크 경비대 확고한 동맹"
+     ],
+     [
+      "마법봉",
+      13938,
+      "Bonecreeper Stylus",
+      "스칼로맨스 · 암흑스승 간들링"
+     ]
+    ],
+    "tb": "레이드 전 BiS",
+    "wip": 1
+   },
+   "mage/fire": {
+    "u": "https://www.method.gg/wow-forever/class-guides/fire-mage/bis-gear-and-stats",
+    "d": "2026-12-02",
+    "by": "Method",
+    "p": "적중 > 주문력 > 치명타 > 가속 > 주문 관통 > 지능 > 정신력 > 체력",
+    "g": {
+     "s": 17
+    },
+    "r": [
+     [
+      "머리",
+      226935,
+      "Sorcerer's Crown",
+      "T0.5 퀘스트 4단계"
+     ],
+     [
+      "목",
+      22403,
+      "Nacreous Shell Necklace",
+      "스트라솔름 · 포병대장 윌리"
+     ],
+     [
+      "어깨",
+      226936,
+      "Sorcerer's Mantle",
+      "T0.5 퀘스트 3단계"
+     ],
+     [
+      "등",
+      272411,
+      "Arcanoweave Cloak",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "가슴",
+      14152,
+      "Robe Of The Archmage",
+      "재봉술 · 직접 만들기(획득 시 귀속)"
+     ],
+     [
+      "손목",
+      226929,
+      "Sorcerer's Bindings",
+      "T0.5 퀘스트 1단계"
+     ],
+     [
+      "손",
+      226930,
+      "Sorcerer's Gauntlets",
+      "T0.5 퀘스트 2단계"
+     ],
+     [
+      "허리",
+      18405,
+      "Belt Of The Archmage",
+      "재봉술 · 귀속 착용 시(경매장)"
+     ],
+     [
+      "다리",
+      226933,
+      "Sorcerer's Leggings",
+      "T0.5 퀘스트 3단계"
+     ],
+     [
+      "발",
+      226931,
+      "Sorcerer's Sandals",
+      "T0.5 퀘스트 3단계"
+     ],
+     [
+      "반지",
+      272406,
+      "Channeler's Ring",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "반지",
+      22339,
+      "Rune Band Of Wizardry",
+      "검은바위 첨탑 상층 · 군주 발타라크"
+     ],
+     [
+      "장신구",
+      272438,
+      "Weakness Analyzer",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 125개"
+     ],
+     [
+      "장신구",
+      13968,
+      "Eye Of The Beast",
+      "퀘스트 「General Drakkisath's Demise」",
+      "호드 퀘스트 보상이라 얼라이언스는 못 받아요"
+     ],
+     [
+      "주장비",
+      22383,
+      "Sageblade",
+      "대장기술 · 귀속 착용 시(경매장)"
+     ],
+     [
+      "보조장비",
+      19311,
+      "Tome Of Fiery Arcana",
+      "스톰파이크 경비대 확고한 동맹"
+     ],
+     [
+      "마법봉",
+      13938,
+      "Bonecreeper Stylus",
+      "스칼로맨스 · 암흑스승 간들링"
+     ]
+    ],
+    "n": [
+     "비전 목록과 같고 보조장비만 달라요"
+    ],
+    "tb": "레이드 전 BiS",
+    "wip": 1
+   },
+   "mage/frost": {
+    "u": "https://www.method.gg/wow-forever/class-guides/frost-mage/bis-gear-and-stats",
+    "d": "2026-12-02",
+    "by": "Method",
+    "p": "적중 > 주문력 > 치명타 > 가속 > 지능 > 주문 관통 > 정신력 > 체력",
+    "g": {
+     "s": 17
+    },
+    "r": [
+     [
+      "머리",
+      226935,
+      "Sorcerer's Crown",
+      "T0.5 퀘스트 4단계"
+     ],
+     [
+      "목",
+      22403,
+      "Nacreous Shell Necklace",
+      "스트라솔름 · 포병대장 윌리"
+     ],
+     [
+      "어깨",
+      226936,
+      "Sorcerer's Mantle",
+      "T0.5 퀘스트 3단계"
+     ],
+     [
+      "등",
+      272411,
+      "Arcanoweave Cloak",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "가슴",
+      14152,
+      "Robe Of The Archmage",
+      "재봉술 · 직접 만들기(획득 시 귀속)"
+     ],
+     [
+      "손목",
+      226929,
+      "Sorcerer's Bindings",
+      "T0.5 퀘스트 1단계"
+     ],
+     [
+      "손",
+      226930,
+      "Sorcerer's Gauntlets",
+      "T0.5 퀘스트 2단계"
+     ],
+     [
+      "허리",
+      18405,
+      "Belt Of The Archmage",
+      "재봉술 · 귀속 착용 시(경매장)"
+     ],
+     [
+      "다리",
+      226933,
+      "Sorcerer's Leggings",
+      "T0.5 퀘스트 3단계"
+     ],
+     [
+      "발",
+      226931,
+      "Sorcerer's Sandals",
+      "T0.5 퀘스트 3단계"
+     ],
+     [
+      "반지",
+      272406,
+      "Channeler's Ring",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "반지",
+      22339,
+      "Rune Band Of Wizardry",
+      "검은바위 첨탑 상층 · 군주 발타라크"
+     ],
+     [
+      "장신구",
+      272438,
+      "Weakness Analyzer",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 125개"
+     ],
+     [
+      "장신구",
+      13968,
+      "Eye Of The Beast",
+      "퀘스트 「General Drakkisath's Demise」",
+      "호드 퀘스트 보상이라 얼라이언스는 못 받아요"
+     ],
+     [
+      "주장비",
+      22383,
+      "Sageblade",
+      "대장기술 · 귀속 착용 시(경매장)"
+     ],
+     [
+      "보조장비",
+      19310,
+      "Tome Of The Ice Lord",
+      "스톰파이크 경비대 확고한 동맹"
+     ],
+     [
+      "마법봉",
+      19108,
+      "Wand Of Biting Cold",
+      "알터랙 계곡 「스톰파이크의 영웅」 등급"
+     ]
+    ],
+    "n": [
+     "비전 목록과 같고 보조장비·마법봉만 달라요"
+    ],
+    "tb": "레이드 전 BiS",
+    "wip": 1
+   },
+   "rogue/assassination": {
+    "u": "https://www.method.gg/wow-forever/class-guides/assassination-rogue/bis-gear-and-stats",
+    "d": "2026-12-10",
+    "by": "Method",
+    "p": "무기 공격력 > 적중·숙련 > 민첩 > 치명타 > 힘 > 체력",
+    "g": {
+     "m": 8,
+     "e": [
+      6.5
+     ]
+    },
+    "r": [
+     [
+      "머리",
+      226829,
+      "Darkmantle Cap",
+      "T0.5 퀘스트 4단계"
+     ],
+     [
+      "목",
+      15411,
+      "Mark Of Fordring",
+      "퀘스트 「In Dreams」"
+     ],
+     [
+      "어깨",
+      15058,
+      "Stormshroud Shoulders",
+      "가죽세공"
+     ],
+     [
+      "등",
+      272414,
+      "Howler's Furs",
+      "픽스 시직스 상인 (녹슨 언더마인 레알)"
+     ],
+     [
+      "가슴",
+      226825,
+      "Darkmantle Tunic",
+      "T0.5 퀘스트 4단계"
+     ],
+     [
+      "손목",
+      226830,
+      "Darkmantle Bracers",
+      "T0.5 퀘스트 1단계"
+     ],
+     [
+      "손",
+      21278,
+      "Stormshroud Gloves",
+      "가죽세공"
+     ],
+     [
+      "허리",
+      272395,
+      "Assassin's Waistguard",
+      "픽스 시직스 상인 (녹슨 언더마인 레알)"
+     ],
+     [
+      "다리",
+      15057,
+      "Stormshroud Pants",
+      "가죽세공"
+     ],
+     [
+      "발",
+      226831,
+      "Darkmantle Footpads",
+      "T0.5 퀘스트 3단계"
+     ],
+     [
+      "반지",
+      19325,
+      "Don Julio's Band",
+      "알터랙 계곡 평판(스톰파이크 경비대) 확고한 동맹"
+     ],
+     [
+      "반지",
+      272408,
+      "Cutthroat's Signet",
+      "픽스 시직스 상인 (녹슨 언더마인 레알)"
+     ],
+     [
+      "장신구",
+      11815,
+      "Hand Of Justice",
+      "검은바위 나락 · 제왕 다그란 타우릿산"
+     ],
+     [
+      "장신구",
+      22321,
+      "Heart Of Wyrmthalak",
+      "검은바위 첨탑 · 대군주 웜타라크"
+     ],
+     [
+      "주장비",
+      12590,
+      "Felstriker",
+      "검은바위 첨탑 · 대족장 렌드 블랙핸드"
+     ],
+     [
+      "보조장비",
+      18392,
+      "Distracting Dagger",
+      "혈투의 전장 · 왕자 토르텔드린"
+     ],
+     [
+      "원거리",
+      18323,
+      "Satyr's Bow",
+      "혈투의 전장 · 제브림 쏜후프"
+     ]
+    ],
+    "a": "m",
+    "n": [
+     "Method 글엔 적중·숙련 숫자가 없어요 — 앱 기준 적중 8%, 숙련 6.5%"
+    ],
+    "tb": "레이드 전 BiS",
+    "wip": 1
+   },
+   "rogue/combat": {
+    "u": "https://www.method.gg/wow-forever/class-guides/combat-rogue/bis-gear-and-stats",
+    "d": "2026-12-10",
+    "by": "Method",
+    "p": "무기 공격력 > 적중·숙련 > 민첩 > 치명타 > 힘 > 체력",
+    "g": {
+     "m": 8,
+     "e": [
+      6.5
+     ]
+    },
+    "r": [
+     [
+      "머리",
+      226829,
+      "Darkmantle Cap",
+      "T0.5 퀘스트 4단계"
+     ],
+     [
+      "목",
+      15411,
+      "Mark Of Fordring",
+      "퀘스트 「In Dreams」"
+     ],
+     [
+      "어깨",
+      226826,
+      "Darkmantle Spaulders",
+      "T0.5 퀘스트 3단계"
+     ],
+     [
+      "등",
+      272414,
+      "Howler's Furs",
+      "픽스 시직스 상인 (녹슨 언더마인 레알)"
+     ],
+     [
+      "가슴",
+      252483,
+      "Dawn Armor",
+      "가죽세공"
+     ],
+     [
+      "손목",
+      226830,
+      "Darkmantle Bracers",
+      "T0.5 퀘스트 1단계"
+     ],
+     [
+      "손",
+      15063,
+      "Devilsaur Gauntlets",
+      "가죽세공"
+     ],
+     [
+      "허리",
+      272395,
+      "Assassin's Waistguard",
+      "픽스 시직스 상인 (녹슨 언더마인 레알)"
+     ],
+     [
+      "다리",
+      15062,
+      "Devilsaur Leggings",
+      "가죽세공"
+     ],
+     [
+      "발",
+      226831,
+      "Darkmantle Footpads",
+      "T0.5 퀘스트 3단계"
+     ],
+     [
+      "반지",
+      19325,
+      "Don Julio's Band",
+      "알터랙 계곡 평판(스톰파이크 경비대) 확고한 동맹"
+     ],
+     [
+      "반지",
+      272408,
+      "Cutthroat's Signet",
+      "픽스 시직스 상인 (녹슨 언더마인 레알)"
+     ],
+     [
+      "장신구",
+      11815,
+      "Hand Of Justice",
+      "검은바위 나락 · 제왕 다그란 타우릿산"
+     ],
+     [
+      "장신구",
+      22321,
+      "Heart Of Wyrmthalak",
+      "검은바위 첨탑 · 대군주 웜타라크"
+     ],
+     [
+      "주장비",
+      22384,
+      "Persuader",
+      "대장기술"
+     ],
+     [
+      "보조장비",
+      871,
+      "Flurry Axe",
+      "월드 드랍 (경매장)"
+     ],
+     [
+      "원거리",
+      18323,
+      "Satyr's Bow",
+      "혈투의 전장 · 제브림 쏜후프"
+     ]
+    ],
+    "a": "m",
+    "n": [
+     "Method 글엔 적중·숙련 숫자가 없어요 — 앱 기준 적중 8%, 숙련 6.5%"
+    ],
+    "tb": "레이드 전 BiS",
+    "wip": 1
+   },
+   "rogue/subtlety": {
+    "u": "https://www.method.gg/wow-forever/class-guides/subtlety-rogue/bis-gear-and-stats",
+    "d": "2026-12-10",
+    "by": "Method",
+    "p": "무기 공격력 > 적중·숙련 > 민첩 > 치명타 > 힘 > 체력",
+    "g": {
+     "m": 8,
+     "e": [
+      6.5
+     ]
+    },
+    "r": [
+     [
+      "머리",
+      226829,
+      "Darkmantle Cap",
+      "T0.5 퀘스트 4단계"
+     ],
+     [
+      "목",
+      15411,
+      "Mark Of Fordring",
+      "퀘스트 「In Dreams」"
+     ],
+     [
+      "어깨",
+      15058,
+      "Stormshroud Shoulders",
+      "가죽세공"
+     ],
+     [
+      "등",
+      272414,
+      "Howler's Furs",
+      "픽스 시직스 상인 (녹슨 언더마인 레알)"
+     ],
+     [
+      "가슴",
+      226825,
+      "Darkmantle Tunic",
+      "T0.5 퀘스트 4단계"
+     ],
+     [
+      "손목",
+      226830,
+      "Darkmantle Bracers",
+      "T0.5 퀘스트 1단계"
+     ],
+     [
+      "손",
+      21278,
+      "Stormshroud Gloves",
+      "가죽세공"
+     ],
+     [
+      "허리",
+      272395,
+      "Assassin's Waistguard",
+      "픽스 시직스 상인 (녹슨 언더마인 레알)"
+     ],
+     [
+      "다리",
+      15057,
+      "Stormshroud Pants",
+      "가죽세공"
+     ],
+     [
+      "발",
+      226831,
+      "Darkmantle Footpads",
+      "T0.5 퀘스트 3단계"
+     ],
+     [
+      "반지",
+      19325,
+      "Don Julio's Band",
+      "알터랙 계곡 평판(스톰파이크 경비대) 확고한 동맹"
+     ],
+     [
+      "반지",
+      272408,
+      "Cutthroat's Signet",
+      "픽스 시직스 상인 (녹슨 언더마인 레알)"
+     ],
+     [
+      "장신구",
+      11815,
+      "Hand Of Justice",
+      "검은바위 나락 · 제왕 다그란 타우릿산"
+     ],
+     [
+      "장신구",
+      22321,
+      "Heart Of Wyrmthalak",
+      "검은바위 첨탑 · 대군주 웜타라크"
+     ],
+     [
+      "주장비",
+      12590,
+      "Felstriker",
+      "검은바위 첨탑 · 대족장 렌드 블랙핸드"
+     ],
+     [
+      "보조장비",
+      18392,
+      "Distracting Dagger",
+      "혈투의 전장 · 왕자 토르텔드린"
+     ],
+     [
+      "원거리",
+      18323,
+      "Satyr's Bow",
+      "혈투의 전장 · 제브림 쏜후프"
+     ]
+    ],
+    "a": "m",
+    "n": [
+     "Method 글엔 적중·숙련 숫자가 없어요 — 앱 기준 적중 8%, 숙련 6.5%",
+     "BiS 목록은 암살과 같아요"
+    ],
+    "tb": "레이드 전 BiS",
+    "wip": 1
+   },
+   "shaman/elemental-combat": {
+    "u": "https://www.method.gg/wow-forever/class-guides/elemental-shaman/bis-gear-and-stats",
+    "d": "2026-12-08",
+    "by": "Method",
+    "p": "적중 > 주문력 > 가속 > 치명타 > 지능 > 5초당 마나 > 정신력",
+    "g": {
+     "s": 17
+    },
+    "r": [
+     [
+      "머리",
+      22097,
+      "Coif Of The Five Thunders",
+      "T0.5 퀘스트"
+     ],
+     [
+      "목",
+      22403,
+      "Nacreous Shell Necklace",
+      "스트라솔름 · 포병대장 윌리"
+     ],
+     [
+      "어깨",
+      22101,
+      "Pauldrons Of The Five Thunders",
+      "T0.5 퀘스트"
+     ],
+     [
+      "등",
+      272411,
+      "Arcanoweave Cloak",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "가슴",
+      22102,
+      "Vest Of The Five Thunders",
+      "T0.5 퀘스트"
+     ],
+     [
+      "손목",
+      22095,
+      "Bindings Of The Five Thunders",
+      "T0.5 퀘스트"
+     ],
+     [
+      "손",
+      22099,
+      "Gauntlets Of The Five Thunders",
+      "T0.5 퀘스트"
+     ],
+     [
+      "허리",
+      18405,
+      "Belt Of The Archmage",
+      "재봉술"
+     ],
+     [
+      "다리",
+      252486,
+      "Ironfeather Leggings",
+      "가죽세공"
+     ],
+     [
+      "발",
+      227007,
+      "Slippers Of The Five Thunders",
+      "T0.5 퀘스트"
+     ],
+     [
+      "반지",
+      272406,
+      "Channeler's Ring",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "반지",
+      22339,
+      "Rune Band Of Wizardry",
+      "검은바위 첨탑 상층 · 군주 발타라크"
+     ],
+     [
+      "장신구",
+      272438,
+      "Weakness Analyzer",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 125개"
+     ],
+     [
+      "장신구",
+      18465,
+      "Royal Seal Of Eldre'thalas",
+      "퀘스트 「Frost Shock and You」"
+     ],
+     [
+      "한손",
+      2243,
+      "Hand Of Edward The Odd",
+      "월드 드랍 (경매장)"
+     ],
+     [
+      "보조장비",
+      19315,
+      "Therazane's Touch",
+      "스톰파이크 경비대 확고한 동맹"
+     ],
+     [
+      "토템",
+      23199,
+      "Totem Of The Storm",
+      "월드 드랍 (경매장)"
+     ]
+    ],
+    "tb": "레이드 전 BiS",
+    "wip": 1
+   },
+   "shaman/enhancement": {
+    "u": "https://www.method.gg/wow-forever/class-guides/enhancement-shaman/bis-gear-and-stats",
+    "d": "2026-12-03",
+    "by": "Method",
+    "p": "적중 > 힘 > 지능 > 치명타·민첩 > 정신력·5초당 마나",
+    "g": {
+     "m": 8,
+     "s": 17
+    },
+    "r": [
+     [
+      "머리",
+      227021,
+      "Face Of The Five Thunders",
+      "T0.5 퀘스트"
+     ],
+     [
+      "목",
+      15411,
+      "Mark Of Fordring",
+      "퀘스트 「In Dreams」"
+     ],
+     [
+      "어깨",
+      227019,
+      "Spaulders Of The Five Thunders",
+      "T0.5 퀘스트"
+     ],
+     [
+      "등",
+      272411,
+      "Arcanoweave Cloak",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "가슴",
+      227024,
+      "Chain Of The Five Thunders",
+      "T0.5 퀘스트"
+     ],
+     [
+      "손목",
+      227017,
+      "Bands Of The Five Thunders",
+      "T0.5 퀘스트"
+     ],
+     [
+      "손",
+      227022,
+      "Fists Of The Five Thunders",
+      "T0.5 퀘스트"
+     ],
+     [
+      "허리",
+      227018,
+      "Girdle Of The Five Thunders",
+      "T0.5 퀘스트 (Method 표엔 재봉술로 적혀 있음)"
+     ],
+     [
+      "다리",
+      252606,
+      "Pristine Scorpid Leggings",
+      "가죽세공"
+     ],
+     [
+      "발",
+      14616,
+      "Bloodmail Boots",
+      "스칼로맨스 · 일반 몹"
+     ],
+     [
+      "반지",
+      272406,
+      "Channeler's Ring",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+     ],
+     [
+      "반지",
+      19325,
+      "Don Julio's Band",
+      "스톰파이크 경비대 확고한 동맹"
+     ],
+     [
+      "장신구",
+      22321,
+      "Heart Of Wyrmthalak",
+      "검은바위 첨탑 하층 · 대군주 웜타라크"
+     ],
+     [
+      "장신구",
+      11815,
+      "Hand Of Justice",
+      "검은바위 나락 · 제왕 다그란 타우릿산"
+     ],
+     [
+      "양손",
+      19323,
+      "The Unstoppable Force",
+      "스톰파이크 경비대 확고한 동맹"
+     ],
+     [
+      "토템",
+      22395,
+      "Totem Of Rage",
+      "검은바위 나락 · 마그무스"
+     ]
+    ],
+    "n": [
+     "적중은 8% 이상 — 피해 상당 부분이 주문이라 17%까지도 쓸모 있어요"
+    ],
+    "tb": "레이드 전 BiS",
+    "wip": 1
+   },
+   "shaman/restoration": {
+    "u": "https://www.icy-veins.com/wow-forever/restoration-shaman-healer-pve-gear-best-in-slot",
+    "d": "2026-11-23",
+    "by": "Icy Veins",
+    "p": "치유량 > 치명타 > 지능 > 정신력 > 5초당 마나",
+    "g": {},
+    "r": [
+     [
+      "머리",
+      252561,
+      "Living Crown",
+      "가죽세공"
+     ],
+     [
+      "어깨",
+      274222,
+      "Premier Linkmail Pauldrons",
+      "PvP 명예 계급 장비"
+     ],
+     [
+      "손",
+      12554,
+      "Hands of the Exalted Herald",
+      "검은바위 나락 · 제왕 다그란 타우릿산"
+     ],
+     [
+      "목",
+      18723,
+      "Animated Chain Necklace",
+      "스트라솔름 · 먹보 람스타인"
+     ],
+     [
+      "허리",
+      14553,
+      "Sash of Mercy",
+      "월드 드랍 (경매장)"
+     ],
+     [
+      "다리",
+      18386,
+      "Padre's Trousers",
+      "혈투의 전장 서쪽 · 일샨나 레이븐오크"
+     ],
+     [
+      "등",
+      18510,
+      "Hide of the Wild",
+      "가죽세공"
+     ],
+     [
+      "발",
+      274217,
+      "Premier Linkmail Walkers",
+      "PvP 명예 계급 장비"
+     ],
+     [
+      "가슴",
+      13346,
+      "Robes of the Exalted",
+      "스트라솔름 · 남작 리븐데어"
+     ],
+     [
+      "반지",
+      16058,
+      "Fordring's Seal",
+      "퀘스트 「In Dreams」 · 서부 역병지대"
+     ],
+     [
+      "반지",
+      22334,
+      "Band of Mending",
+      "스트라솔름 · 십자군사령관 다스로한"
+     ],
+     [
+      "장신구",
+      272439,
+      "Serenity Field",
+      "픽스 시직스 상인 (녹슨 언더마인 레알)"
+     ],
+     [
+      "손목",
+      13969,
+      "Loomguard Armbraces",
+      "스칼로맨스 · 사자 키르토노스"
+     ],
+     [
+      "장신구",
+      11819,
+      "Second Wind",
+      "검은바위 나락 · 골렘 군주 아젤마크"
+     ],
+     [
+      "주장비",
+      13360,
+      "Gift of the Elven Magi",
+      "스트라솔름 · 십자군사령관 다스로한"
+     ],
+     [
+      "보조장비",
+      19312,
+      "Lei of the Lifegiver",
+      "스톰파이크 경비대 확고한 동맹"
+     ],
+     [
+      "토템",
+      249398,
+      "Polished Driftwood Icon",
+      "마법부여"
+     ]
+    ],
+    "u2": "https://www.icy-veins.com/wow-forever/restoration-shaman-healer-pve-stat-priority",
+    "d2": "2026-11-04",
+    "n": [
+     "Icy Veins 글은 순위를 따로 매기지 않아요 — 글에 적힌 순서예요"
+    ],
+    "tb": "레이드 전 BiS",
+    "wip": 1
+   },
+   "warlock/affliction": {
+    "u": "https://www.method.gg/wow-forever/class-guides/affliction-warlock/bis-gear-and-stats",
+    "d": "2026-11-29",
+    "by": "Method",
+    "p": "적중 17%까지 > 주문력 > 암흑 주문력 > 주문 관통 > 치명타 > 지능 > 가속 > 5초당 마나 > 정신력",
+    "g": {
+     "s": 17
+    },
+    "r": [
+     [
+      "머리",
+      22267,
+      "Spellweaver's Turban",
+      "검은바위 첨탑 상층 · 사령관 드라키사스"
+     ],
+     [
+      "목",
+      18691,
+      "Dark Advisor's Pendant",
+      "스칼로맨스 · 벡투스"
+     ],
+     [
+      "어깨",
+      227808,
+      "Rugged Mantle Of The Timbermaw",
+      "재봉술"
+     ],
+     [
+      "등",
+      272411,
+      "Arcanoweave Cloak",
+      "픽스 시직스 상인 (녹슨 언더마인 레알)"
+     ],
+     [
+      "가슴",
+      14153,
+      "Robe Of The Void",
+      "재봉술"
+     ],
+     [
+      "손목",
+      19595,
+      "Dryad's Wrist Bindings",
+      "은빛날개 파수대 확고한 동맹"
+     ],
+     [
+      "손",
+      18407,
+      "Felcloth Gloves",
+      "재봉술"
+     ],
+     [
+      "허리",
+      18405,
+      "Belt Of The Archmage",
+      "재봉술"
+     ],
+     [
+      "다리",
+      22747,
+      "Outrider's Silk Leggings",
+      "은빛날개 파수대 확고한 동맹"
+     ],
+     [
+      "발",
+      10247,
+      "Master's Boots Of Shadow Wrath",
+      "월드 드랍 (경매장)"
+     ],
+     [
+      "반지",
+      12543,
+      "Songstone Of Ironforge",
+      "퀘스트 「The Princess's Surprise」 · 검은바위 나락"
+     ],
+     [
+      "반지",
+      22433,
+      "Don Mauricio's Band Of Domination",
+      "스칼로맨스 · 암흑스승 간들링"
+     ],
+     [
+      "장신구",
+      18467,
+      "Royal Seal Of Eldre'thalas",
+      "퀘스트 「Harnessing Shadows」"
+     ],
+     [
+      "장신구",
+      272438,
+      "Weakness Analyzer",
+      "픽스 시직스 상인 (녹슨 언더마인 레알)"
+     ],
+     [
+      "양손",
+      20069,
+      "Ironbark Staff",
+      "아라소르 연맹 확고한 동맹"
+     ],
+     [
+      "주장비",
+      18372,
+      "Blade Of The New Moon",
+      "혈투의 전장 · 이몰타르"
+     ],
+     [
+      "보조장비",
+      19309,
+      "Tome Of Shadow Force",
+      "아라소르 연맹 확고한 동맹"
+     ]
+    ],
+    "n": [
+     "주문 관통은 우두머리 저항이 0이 될 때까지"
+    ],
+    "tb": "레이드 전 BiS",
+    "wip": 1
+   },
+   "warlock/demonology": {
+    "u": "https://www.method.gg/wow-forever/class-guides/demonology-warlock/bis-gear-and-stats",
+    "d": "2026-11-29",
+    "by": "Method",
+    "p": "적중 17%까지 > 주문력 > 화염·암흑 주문력 > 주문 관통 > 치명타 > 가속 > 지능 > 5초당 마나 > 정신력",
+    "g": {
+     "s": 17
+    },
+    "r": [
+     [
+      "머리",
+      22267,
+      "Spellweaver's Turban",
+      "검은바위 첨탑 상층 · 사령관 드라키사스"
+     ],
+     [
+      "목",
+      18691,
+      "Dark Advisor's Pendant",
+      "스칼로맨스 · 벡투스"
+     ],
+     [
+      "어깨",
+      227808,
+      "Rugged Mantle Of The Timbermaw",
+      "재봉술"
+     ],
+     [
+      "등",
+      272411,
+      "Arcanoweave Cloak",
+      "픽스 시직스 상인 (녹슨 언더마인 레알)"
+     ],
+     [
+      "가슴",
+      14153,
+      "Robe Of The Void",
+      "재봉술"
+     ],
+     [
+      "손목",
+      19595,
+      "Dryad's Wrist Bindings",
+      "은빛날개 파수대 확고한 동맹"
+     ],
+     [
+      "손",
+      18407,
+      "Felcloth Gloves",
+      "재봉술"
+     ],
+     [
+      "허리",
+      18405,
+      "Belt Of The Archmage",
+      "재봉술"
+     ],
+     [
+      "다리",
+      22747,
+      "Outrider's Silk Leggings",
+      "은빛날개 파수대 확고한 동맹"
+     ],
+     [
+      "발",
+      10247,
+      "Master's Boots Of Shadow Wrath",
+      "월드 드랍 (경매장)"
+     ],
+     [
+      "반지",
+      12543,
+      "Songstone Of Ironforge",
+      "퀘스트 「The Princess's Surprise」 · 검은바위 나락"
+     ],
+     [
+      "반지",
+      22433,
+      "Don Mauricio's Band Of Domination",
+      "스칼로맨스 · 암흑스승 간들링"
+     ],
+     [
+      "장신구",
+      18467,
+      "Royal Seal Of Eldre'thalas",
+      "퀘스트 「Harnessing Shadows」"
+     ],
+     [
+      "장신구",
+      272438,
+      "Weakness Analyzer",
+      "픽스 시직스 상인 (녹슨 언더마인 레알)"
+     ],
+     [
+      "양손",
+      20069,
+      "Ironbark Staff",
+      "아라소르 연맹 확고한 동맹"
+     ],
+     [
+      "주장비",
+      18372,
+      "Blade Of The New Moon",
+      "혈투의 전장 · 이몰타르"
+     ],
+     [
+      "보조장비",
+      19309,
+      "Tome Of Shadow Force",
+      "아라소르 연맹 확고한 동맹"
+     ]
+    ],
+    "n": [
+     "주문 관통은 우두머리 저항이 0이 될 때까지",
+     "BiS 목록은 고통과 같아요"
+    ],
+    "tb": "레이드 전 BiS",
+    "wip": 1
+   },
+   "warlock/destruction": {
+    "u": "https://www.method.gg/wow-forever/class-guides/destruction-warlock/bis-gear-and-stats",
+    "d": "2026-11-29",
+    "by": "Method",
+    "p": "적중 17%까지 > 주문 관통 > 주문력 > 가속 > 화염 주문력 > 암흑 주문력 > 치명타 > 지능 > 5초당 마나 > 정신력",
+    "g": {
+     "s": 17
+    },
+    "r": [
+     [
+      "머리",
+      22267,
+      "Spellweaver's Turban",
+      "검은바위 첨탑 상층 · 사령관 드라키사스"
+     ],
+     [
+      "목",
+      18691,
+      "Dark Advisor's Pendant",
+      "스칼로맨스 · 벡투스"
+     ],
+     [
+      "어깨",
+      227808,
+      "Rugged Mantle Of The Timbermaw",
+      "재봉술"
+     ],
+     [
+      "등",
+      272411,
+      "Arcanoweave Cloak",
+      "픽스 시직스 상인 (녹슨 언더마인 레알)"
+     ],
+     [
+      "가슴",
+      14153,
+      "Robe Of The Void",
+      "재봉술"
+     ],
+     [
+      "손목",
+      18497,
+      "Sublime Wristguards",
+      "혈투의 전장 · 경비병 몰다르 · 경비병 슬립킥"
+     ],
+     [
+      "손",
+      18408,
+      "Inferno Gloves",
+      "재봉술"
+     ],
+     [
+      "허리",
+      18405,
+      "Belt Of The Archmage",
+      "재봉술"
+     ],
+     [
+      "다리",
+      13170,
+      "Skyshroud Leggings",
+      "검은바위 첨탑 하층 · 대군주 오모크"
+     ],
+     [
+      "발",
+      22231,
+      "Kayser's Boots Of Precision",
+      "검은바위 첨탑 하층 · 대장군 부네"
+     ],
+     [
+      "반지",
+      12543,
+      "Songstone Of Ironforge",
+      "퀘스트 「The Princess's Surprise」 · 검은바위 나락"
+     ],
+     [
+      "반지",
+      22433,
+      "Don Mauricio's Band Of Domination",
+      "스칼로맨스 · 암흑스승 간들링"
+     ],
+     [
+      "장신구",
+      18467,
+      "Royal Seal Of Eldre'thalas",
+      "퀘스트 「Harnessing Shadows」"
+     ],
+     [
+      "장신구",
+      272438,
+      "Weakness Analyzer",
+      "픽스 시직스 상인 (녹슨 언더마인 레알)"
+     ],
+     [
+      "양손",
+      944,
+      "Elemental Mage Staff",
+      "월드 드랍 (경매장)"
+     ],
+     [
+      "마법봉",
+      13938,
+      "Bonecreeper Stylus",
+      "스칼로맨스 · 암흑스승 간들링"
+     ]
+    ],
+    "n": [
+     "주문 관통은 우두머리 저항이 0이 될 때까지"
+    ],
+    "tb": "레이드 전 BiS",
+    "wip": 1
+   },
+   "priest/holy": {
+    "u": "https://www.method.gg/wow-forever/class-guides/holy-priest/bis-gear-and-stats",
+    "d": "2026-12-02",
+    "by": "Method",
+    "p": "치유량 ≥ 정신력 > 5초당 마나 > 지능 > 체력 > 치명타",
+    "g": {},
+    "r": [
+     [
+      "머리",
+      14140,
+      "Mooncloth Circlet",
+      "재봉술 · 귀속 착용 시(경매장)"
+     ],
+     [
+      "목",
+      18723,
+      "Animated Chain Necklace",
+      "스트라솔름 · 먹보 람스타인"
+     ],
+     [
+      "어깨",
+      14139,
+      "Mooncloth Shoulders",
+      "재봉술 · 귀속 착용 시(경매장)"
+     ],
+     [
+      "등",
+      18510,
+      "Hide of the Wild",
+      "가죽세공 · 귀속 착용 시(경매장)"
+     ],
+     [
+      "가슴",
+      14154,
+      "Truefaith Vestments",
+      "재봉술 · 직접 만들기(획득 시 귀속)"
+     ],
+     [
+      "손목",
+      19595,
+      "Dryad's Wrist Bindings",
+      "은빛날개 파수대 확고한 동맹"
+     ],
+     [
+      "손",
+      12554,
+      "Hands of the Exalted Herald",
+      "검은바위 나락 · 공주 모이라 브론즈비어드"
+     ],
+     [
+      "허리",
+      272394,
+      "Penitent's Cinch",
+      "픽스 시직스 상인 (녹슨 언더마인 레알)"
+     ],
+     [
+      "다리",
+      18386,
+      "Padre's Trousers",
+      "혈투의 전장 서쪽 · 일샨나 레이븐오크"
+     ],
+     [
+      "발",
+      275609,
+      "Swarmtender's Footpads",
+      "재봉술 · 세나리온 의회 우호 필요, 귀속 착용 시"
+     ],
+     [
+      "반지",
+      275983,
+      "Warden's Signet of Resolve",
+      "감시자 확고한 동맹"
+     ],
+     [
+      "반지",
+      16058,
+      "Fordring's Seal",
+      "퀘스트 「In Dreams」 · 서부 역병지대"
+     ],
+     [
+      "장신구",
+      19288,
+      "Darkmoon Card: Blue Dragon",
+      "다크문 축제 · 카드 묶음 반납"
+     ],
+     [
+      "장신구",
+      18469,
+      "Royal Seal of Eldre'Thalas",
+      "퀘스트 「Holy Bologna」 · 혈투의 전장"
+     ],
+     [
+      "한손",
+      13360,
+      "Gift of the Elven Magi",
+      "스트라솔름 · 십자군사령관 다스로한"
+     ],
+     [
+      "보조장비",
+      19312,
+      "Lei of the Lifegiver",
+      "스톰파이크 경비대 확고한 동맹"
+     ],
+     [
+      "양손",
+      812,
+      "Glowing Brightwood Staff",
+      "월드 드랍 (경매장)"
+     ],
+     [
+      "마법봉",
+      13938,
+      "Bonecreeper Stylus",
+      "스칼로맨스 · 암흑스승 간들링"
+     ]
+    ],
+    "n": [
+     "Method 글의 「능력치 우선순위」 칸은 아직 작성 중이라 표 위 설명을 따랐어요"
+    ],
+    "tb": "레이드 전 BiS",
+    "wip": 1
+   },
+   "priest/discipline": {
+    "u": "https://www.icy-veins.com/wow-forever/discipline-priest-healer-pve-gear-best-in-slot",
+    "d": "2026-12-06",
+    "by": "Icy Veins",
+    "p": "치유량 > 5초당 마나 > 지능 > 정신력 > 치명타",
+    "g": {},
+    "r": [
+     [
+      "머리",
+      22080,
+      "Virtuous Crown",
+      "T0.5 퀘스트"
+     ],
+     [
+      "목",
+      1443,
+      "Jeweled Amulet of Cainwyn",
+      "월드 드랍 (경매장)"
+     ],
+     [
+      "어깨",
+      14139,
+      "Mooncloth Shoulders",
+      "재봉술"
+     ],
+     [
+      "등",
+      18510,
+      "Hide of the Wild",
+      "가죽세공"
+     ],
+     [
+      "가슴",
+      22083,
+      "Virtuous Robe",
+      "T0.5 퀘스트"
+     ],
+     [
+      "손목",
+      226949,
+      "Virtuous Bracers",
+      "T0.5 퀘스트"
+     ],
+     [
+      "손",
+      226950,
+      "Virtuous Mitts",
+      "T0.5 퀘스트"
+     ],
+     [
+      "허리",
+      272394,
+      "Penitent's Cinch",
+      "픽스 시직스 상인 (녹슨 언더마인 레알)"
+     ],
+     [
+      "다리",
+      226946,
+      "Virtuous Skirt",
+      "T0.5 퀘스트"
+     ],
+     [
+      "발",
+      226952,
+      "Virtuous Sandals",
+      "T0.5 퀘스트"
+     ],
+     [
+      "반지",
+      22334,
+      "Band of Mending",
+      "스트라솔름 정문 · 다스로한 / 소토스와 자리엔 상자"
+     ],
+     [
+      "반지",
+      16058,
+      "Fordring's Seal",
+      "퀘스트 「In Dreams」"
+     ],
+     [
+      "장신구",
+      18469,
+      "Royal Seal of Eldre'Thalas",
+      "혈투의 전장 퀘스트"
+     ],
+     [
+      "장신구",
+      272439,
+      "Serenity Field",
+      "픽스 시직스 상인 (녹슨 언더마인 레알)"
+     ],
+     [
+      "양손",
+      812,
+      "Glowing Brightwood Staff",
+      "월드 드랍 (경매장)"
+     ],
+     [
+      "마법봉",
+      22254,
+      "Wand of Eternal Light",
+      "검은바위 나락"
+     ]
+    ],
+    "u2": "https://www.icy-veins.com/wow-forever/discipline-priest-healer-pve-stat-priority",
+    "d2": "2026-11-22",
+    "n": [
+     "정신력은 긴 전투에서만 지능보다 나아요",
+     "치유 치명타로 터지는 특성을 쓰면 치명타 값이 올라요"
+    ],
+    "tb": "레이드 전 BiS",
+    "wip": 1
+   }
+  },
+  "ko": {
+   "226957": "고결의 수도두건",
+   "20214": "의식의 송곳니",
+   "226773": "야생의정수 두건",
+   "226776": "야생의정수 조끼",
+   "226792": "야생의정수 모자",
+   "226801": "야생의정수 얼굴보호대",
+   "226804": "야생의정수 방어구",
+   "22101": "우레의 어깨갑옷",
+   "22095": "우레의 손목띠",
+   "22099": "우레의 건틀릿",
+   "227021": "우레의 안면",
+   "227019": "우레의 어깨덮개",
+   "227024": "우레의 사슬",
+   "227808": "단단한 나무구렁 어깨덧옷",
+   "22747": "수색병의 비단 다리보호구"
+  },
+  "rk": {
+   "278206": [
+    "꿈소환사의 안면",
+    "ability_creature_disease_04"
+   ],
+   "278212": [
+    "큰사슴의 어깨덧옷",
+    "inv_shoulder_19"
+   ],
+   "278215": [
+    "검은 가시의 외투",
+    "inv_misc_cape_01"
+   ],
+   "278207": [
+    "무쇠참나무 가슴보호갑",
+    "inv_chest_plate11"
+   ],
+   "278509": [
+    "빛 없는 하늘의 조끼",
+    "inv_chest_leather_02"
+   ],
+   "278210": [
+    "달의 자취 손목매듭",
+    "inv_bracer_07"
+   ],
+   "278213": [
+    "폭풍뿌리 손목띠",
+    "inv_bracer_02"
+   ],
+   "278205": [
+    "오랜 경계의 손보호대",
+    "inv_gauntlets_26"
+   ],
+   "278496": [
+    "별파괴자 건틀릿",
+    "inv_gauntlets_30"
+   ],
+   "278204": [
+    "야생지기의 장식끈",
+    "inv_belt_22"
+   ],
+   "278513": [
+    "몰락한 왕국의 허리띠",
+    "inv_belt_33"
+   ],
+   "278203": [
+    "달빛직조 다리보호구",
+    "inv_pants_cloth_02"
+   ],
+   "278211": [
+    "숲방랑자 발보호대",
+    "inv_boots_05"
+   ],
+   "278214": [
+    "뿌리파괴자 장화",
+    "inv_boots_plate_02"
+   ],
+   "278519": [
+    "봉헌의 반지",
+    "inv_jewelry_ring_56"
+   ],
+   "278208": [
+    "영원의 씨앗",
+    "spell_lifegivingseed"
+   ],
+   "278202": [
+    "꿈관통창",
+    "inv_polearm_2h_emeralddreamoutdoor_d_01"
+   ],
+   "278209": [
+    "반달라의 손아귀",
+    "inv_hand_1h_raidhyjalc60_d_01"
+   ],
+   "18202": [
+    "에스칸다르의 왼발톱",
+    "inv_misc_monsterclaw_04"
+   ],
+   "278237": [
+    "곪아가는 광기의 복면",
+    "inv_misc_bandana_01"
+   ],
+   "278247": [
+    "뒤틀린 재생의 두건",
+    "inv_helmet_06"
+   ],
+   "279484": [
+    "일곱 번째 환영의 어깨망토",
+    "inv_helmet_38"
+   ],
+   "278271": [
+    "부조리의 씨앗",
+    "inv_jewelry_necklace_01"
+   ],
+   "278270": [
+    "부패자의 외투",
+    "inv_cape_cloth_raidwarlockhyjalc60_d_01"
+   ],
+   "278236": [
+    "시든 가지의 로브",
+    "inv_chest_cloth_42"
+   ],
+   "278251": [
+    "역병껍질 갑옷",
+    "inv_chest_chain_04"
+   ],
+   "279486": [
+    "왕조의 가슴보호갑",
+    "inv_chest_plate13"
+   ],
+   "278250": [
+    "포자꽃 팔보호구",
+    "inv_bracer_12"
+   ],
+   "278239": [
+    "사그라드는 생명의 손장갑",
+    "inv_gauntlets_28"
+   ],
+   "279485": [
+    "속박 풀린 사념의 장갑",
+    "inv_gauntlets_70"
+   ],
+   "278240": [
+    "뿌리결속 요대",
+    "inv_belt_35"
+   ],
+   "278248": [
+    "잊힌 책무의 다리보호구",
+    "inv_pants_09"
+   ],
+   "278511": [
+    "칼도레이 저항군 다리보호구",
+    "inv_pants_06"
+   ],
+   "278238": [
+    "부패가시 발보호대",
+    "inv_boots_04"
+   ],
+   "278253": [
+    "몰락한 숲의 발덮개",
+    "inv_boots_plate_05"
+   ],
+   "278217": [
+    "위르라엔도르 - 부패의 분쇄기",
+    "inv_axe_2h_raidhyjalc60_d_01"
+   ],
+   "278273": [
+    "Roostkeeper's Visage",
+    "inv_helmet_17"
+   ],
+   "278280": [
+    "폭풍날개 머리장식",
+    "inv_helmet_32"
+   ],
+   "278546": [
+    "전격씨앗 아뮬렛",
+    "inv_jewelry_necklace_16"
+   ],
+   "278275": [
+    "깨어진 서약의 흉갑",
+    "inv_chest_chain_05"
+   ],
+   "278296": [
+    "Aerieguard Breastplate",
+    "inv_chest_plate14"
+   ],
+   "278277": [
+    "사냥지배자의 건틀릿",
+    "inv_gauntlets_28"
+   ],
+   "278272": [
+    "회복의 돌풍 허리띠",
+    "inv_belt_cloth_raidpriesthyjalc60_d_01"
+   ],
+   "278295": [
+    "위안의 바람 요대",
+    "inv_belt_17"
+   ],
+   "278294": [
+    "Dusksong Dungarees",
+    "inv_pants_08"
+   ],
+   "278220": [
+    "폭풍망령의 갈퀴발톱",
+    "inv_hand_1h_raidbarrowc60_d_01"
+   ],
+   "278219": [
+    "깃털폭풍 장궁",
+    "inv_bow_1h_raidhyjalc60_d_01"
+   ],
+   "278278": [
+    "야생 하늘의 성서",
+    "inv_misc_book_02"
+   ],
+   "278417": [
+    "진창감시 투구",
+    "ability_mount_whitedirewolf"
+   ],
+   "278421": [
+    "잃어버린 길의 어깨덮개",
+    "inv_shoulder_12"
+   ],
+   "278425": [
+    "인내하는 공포의 견갑",
+    "inv_shoulder_22"
+   ],
+   "278514": [
+    "지나간 왕좌들의 외투",
+    "inv_cape_mail_raidshamanhyjalc60_d_01"
+   ],
+   "278420": [
+    "보이지 않는 속삭임의 로브",
+    "inv_chest_cloth_39"
+   ],
+   "278422": [
+    "암울가죽 가슴보호대",
+    "inv_chest_plate07"
+   ],
+   "278413": [
+    "수렁매듭 반장갑",
+    "inv_gauntlets_16"
+   ],
+   "278418": [
+    "숨 막히는 건틀릿",
+    "inv_gauntlets_29"
+   ],
+   "278508": [
+    "마지막 선견자의 손등싸개",
+    "inv_gauntlets_23"
+   ],
+   "278510": [
+    "천둥의 자취 손보호대",
+    "inv_gauntlets_09"
+   ],
+   "278416": [
+    "희미해진 발자취의 허리띠",
+    "inv_belt_mail_raidshamanhyjalc60_d_01"
+   ],
+   "278424": [
+    "익사자의 요대",
+    "inv_belt_27"
+   ],
+   "278414": [
+    "안개추적자 다리보호구",
+    "inv_pants_05"
+   ],
+   "278503": [
+    "Boots of Hidden Tracks",
+    "inv_boots_cloth_15"
+   ],
+   "278426": [
+    "암울질주자의 반지",
+    "inv_jewelry_ring_08"
+   ],
+   "278419": [
+    "늙은 암울잠복자 눈",
+    "inv_elemental_primal_life"
+   ],
+   "278227": [
+    "공포수렁 손도끼",
+    "inv_axe_1h_raidhyjalc60_d_01"
+   ],
+   "278226": [
+    "잊힌 통곡의 마법봉",
+    "inv_wand_1h_raidhyjalc60_d_01"
+   ],
+   "278432": [
+    "빈 그릇의 투구",
+    "inv_helmet_13"
+   ],
+   "278504": [
+    "가랄리스의 악몽",
+    "spell_shadow_evileye"
+   ],
+   "278431": [
+    "텅 빈 신의 견갑",
+    "inv_shoulder_14"
+   ],
+   "278442": [
+    "가라앉은 어깨덮개",
+    "inv_shoulder_01"
+   ],
+   "278434": [
+    "망령가죽 팔보호구",
+    "inv_bracer_cloth_raidpriesthyjalc60_d_01"
+   ],
+   "278435": [
+    "심연의 손목매듭",
+    "inv_bracer_leather_raidroguehyjalc60_d_01"
+   ],
+   "278545": [
+    "새벽꽃 팔보호구",
+    "inv_bracer_03"
+   ],
+   "278428": [
+    "빙의의 덧띠",
+    "inv_belt_cloth_raidmagehyjalc60_d_01"
+   ],
+   "279491": [
+    "수사슴교감자의 장식띠",
+    "inv_belt_10"
+   ],
+   "278436": [
+    "빌린 살점의 다리보호구",
+    "inv_pants_03"
+   ],
+   "278439": [
+    "비석 발덮개",
+    "inv_boots_plate_09"
+   ],
+   "279492": [
+    "보슬비 장화",
+    "inv_boots_01"
+   ],
+   "278228": [
+    "후회의 미늘창",
+    "inv_polearm_2h_raidhyjalc60_d_01"
+   ],
+   "280206": [
+    "심연방랑자 거대망치",
+    "inv_mace_2h_raidbarrowc60_d_01"
+   ],
+   "278450": [
+    "망령교감자의 가면",
+    "inv_helmet_56"
+   ],
+   "278453": [
+    "속삭이는 사슬 아뮬렛",
+    "inv_jewelry_necklace_04"
+   ],
+   "278449": [
+    "잠들지 못하는 자의 튜닉",
+    "inv_chest_leather_03"
+   ],
+   "278445": [
+    "결속된 영혼의 완갑",
+    "inv_bracer_19"
+   ],
+   "278474": [
+    "애도의 다리갑옷",
+    "inv_pants_plate_03"
+   ],
+   "278229": [
+    "영혼 해체의 지팡이",
+    "inv_staff_2h_raidhyjalc60_d_01"
+   ],
+   "279028": [
+    "타락한 감시관의 어깨갑옷",
+    "inv_shoulder_22"
+   ],
+   "279029": [
+    "타락한 파수꾼의 어깨갑옷",
+    "inv_shoulder_22"
+   ],
+   "279030": [
+    "타락한 선구자의 어깨갑옷",
+    "inv_shoulder_22"
+   ],
+   "278302": [
+    "초승달 사냥의 왕관",
+    "inv_helmet_04"
+   ],
+   "278524": [
+    "달빛 수호자 전쟁투구",
+    "inv_helmet_43"
+   ],
+   "278299": [
+    "장막에 가려진 별의 로브",
+    "inv_shirt_17"
+   ],
+   "278307": [
+    "별을 빚는 자의 예복",
+    "inv_chest_cloth_14"
+   ],
+   "278300": [
+    "Astral Bindings",
+    "inv_bracer_08"
+   ],
+   "278310": [
+    "Gauntlets of Lunar Resolve",
+    "inv_gauntlets_30"
+   ],
+   "278303": [
+    "부서지는 별의 요대",
+    "inv_belt_plate_raidwarriorhyjalc60_d_01"
+   ],
+   "278309": [
+    "별똥별 다리보호구",
+    "inv_pants_leather_01"
+   ],
+   "278301": [
+    "위상걸음화",
+    "inv_boots_cloth_14"
+   ],
+   "278306": [
+    "Moonstep Slippers",
+    "inv_boots_cloth_03"
+   ],
+   "278311": [
+    "마지막 빛의 반지",
+    "inv_jewelry_ring_34"
+   ],
+   "278304": [
+    "이중성의 분광경",
+    "ability_druid_eclipse"
+   ],
+   "278221": [
+    "어스름 칼날",
+    "inv_sword_1h_raidhyjalc60_d_01"
+   ],
+   "278305": [
+    "창백한 빛의 마법봉",
+    "inv_wand_1h_raidhyjalc60_d_01"
+   ],
+   "278313": [
+    "Cowl of Winter's Grace",
+    "inv_helmet_21"
+   ],
+   "278318": [
+    "굳건한 신념의 머리장식",
+    "inv_helmet_23"
+   ],
+   "278312": [
+    "Frozen Shoulderpads",
+    "inv_shoulder_25"
+   ],
+   "278317": [
+    "활력의 외투",
+    "inv_cape_leather_raiddruidhyjalc60_d_01"
+   ],
+   "278541": [
+    "Vest of Unshackled Beasts",
+    "inv_chest_cloth_01"
+   ],
+   "278542": [
+    "꿈수액 손목보호구",
+    "inv_bracer_09"
+   ],
+   "278320": [
+    "알라로의 허리보호띠",
+    "inv_belt_31"
+   ],
+   "278319": [
+    "Leggings of the White Summit",
+    "inv_pants_10"
+   ],
+   "278480": [
+    "Foreststalker Treads",
+    "inv_boots_cloth_02"
+   ],
+   "278412": [
+    "백발백중의 망토",
+    "inv_cape_plate_raidwarriorhyjalc60_d_01"
+   ],
+   "278390": [
+    "Godhunter Grips",
+    "inv_gauntlets_19"
+   ],
+   "278389": [
+    "Wildweave Pants",
+    "inv_pants_07"
+   ],
+   "279040": [
+    "타락한 감시관의 장화",
+    "inv_boots_plate_04"
+   ],
+   "279041": [
+    "타락한 파수꾼의 장화",
+    "inv_boots_plate_04"
+   ],
+   "279042": [
+    "타락한 선구자의 장화",
+    "inv_boots_plate_04"
+   ],
+   "278443": [
+    "고대 의회의 다리보호구",
+    "inv_pants_mail_06"
+   ],
+   "278456": [
+    "Rootbinder's Boots",
+    "inv_boots_cloth_04"
+   ],
+   "278475": [
+    "Gorget of Remorse",
+    "inv_jewelry_necklace_12"
+   ],
+   "278394": [
+    "Drake Root Pauldrons",
+    "inv_shoulder_15"
+   ],
+   "278429": [
+    "Dreambound Husk",
+    "inv_chest_leather_06"
+   ],
+   "278473": [
+    "Sky-Shorn Bracers",
+    "inv_bracer_mail_raidhunterhyjalc60_d_01"
+   ],
+   "278464": [
+    "Gloves of Bitter Service",
+    "inv_gauntlets_21"
+   ],
+   "278405": [
+    "Despair's End",
+    "spell_nature_crystalball"
+   ],
+   "278615": [
+    "공허한 여왕의 왕관",
+    "inv_helmet_27"
+   ],
+   "278607": [
+    "서광의 견장",
+    "inv_shoulder_05"
+   ],
+   "278657": [
+    "깊은우물 손목보호대",
+    "inv_misc_desecrated_platebracer"
+   ],
+   "279493": [
+    "혹한울음의 지배",
+    "inv_gauntlets_32"
+   ],
+   "278616": [
+    "겨울가죽 허리끈",
+    "inv_belt_03"
+   ],
+   "278611": [
+    "지독한 한기의 다리보호대",
+    "inv_pants_mail_15"
+   ],
+   "278656": [
+    "설원질주자",
+    "inv_boots_cloth_16"
+   ],
+   "278555": [
+    "깊은흉터 손마디분쇄기",
+    ""
+   ],
+   "278666": [
+    "수정시위 뿔활",
+    "inv_bow_1h_raidbarrowc60_d_01"
+   ],
+   "277172": [
+    "타락한 한기포효 파편",
+    "inv_jewelcrafting_gem_10"
+   ],
+   "278960": [
+    "검은아귀의 왕관",
+    "inv_helmet_20"
+   ],
+   "278962": [
+    "불길털 모피",
+    "inv_cape_mail_raidhunterhyjalc60_d_01"
+   ],
+   "278947": [
+    "선조의 손",
+    "inv_gauntlets_07"
+   ],
+   "279497": [
+    "Warbelt of the Wildlord",
+    "inv_belt_24"
+   ],
+   "278958": [
+    "큰곰 다리보호대",
+    "inv_pants_14"
+   ],
+   "278961": [
+    "대지진의 발덮개",
+    "inv_boots_plate_04"
+   ],
+   "278669": [
+    "검은아귀 절단도끼",
+    "inv_axe_2h_raidbarrowc60_d_01"
+   ],
+   "278668": [
+    "덩굴발톱",
+    "inv_misc_monsterclaw_03"
+   ],
+   "278963": [
+    "장로의 토템",
+    "inv_relics_totemofrebirth"
+   ],
+   "277175": [
+    "타락한 얽힌발톱 파편",
+    "inv_misc_uncutgemsuperior6"
+   ],
+   "278660": [
+    "쌍송곳니 어깨덧옷",
+    "inv_shoulder_07"
+   ],
+   "278942": [
+    "무덤비단 어깨덧옷",
+    "inv_misc_bone_taurenskull_01"
+   ],
+   "278935": [
+    "진홍빛 송곳니 조끼",
+    "inv_chest_fur"
+   ],
+   "278938": [
+    "맹독죔쇠 건틀릿",
+    "inv_gauntlets_10"
+   ],
+   "278659": [
+    "그물엮음 장식띠",
+    "inv_belt_07"
+   ],
+   "278934": [
+    "공포로 자아낸 다리싸개",
+    "inv_pants_13"
+   ],
+   "279496": [
+    "혈족재봉사의 발덮개",
+    "inv_boots_plate_02"
+   ],
+   "278939": [
+    "매달린 실",
+    "spell_nature_web"
+   ],
+   "278664": [
+    "교수대 가지",
+    "inv_staff_2h_raidbarrowc60_d_01"
+   ],
+   "277174": [
+    "타락한 공포실거미 파편",
+    "inv_misc_gem_x4_rare_cut_blue"
+   ],
+   "278933": [
+    "성난 해일 펜던트",
+    "inv_jewelry_necklace_29"
+   ],
+   "278931": [
+    "물에 잠긴 달의 가슴보호갑",
+    "inv_chest_chain_11"
+   ],
+   "278661": [
+    "헥스칼리버",
+    "inv_sword_2h_raidbarrowc60_d_01"
+   ],
+   "277178": [
+    "타락한 슬픔 어린 파편",
+    "inv_jewelcrafting_gem_42"
+   ],
+   "278914": [
+    "수정심장 해골모자",
+    "inv_helmet_14"
+   ],
+   "278662": [
+    "끝없는 광채의 의복",
+    "inv_chest_cloth_12"
+   ],
+   "278918": [
+    "보석세공인의 손장갑",
+    "inv_gauntlets_17"
+   ],
+   "278919": [
+    "파동방랑자 장화",
+    "inv_boots_chain_05"
+   ],
+   "278921": [
+    "보랏빛 다이아몬드 반지",
+    "inv_jewelry_ring_09"
+   ],
+   "278614": [
+    "지층쐐기",
+    "inv_polearm_2h_raidbarrowc60_d_01"
+   ],
+   "278658": [
+    "수정 방벽 방패",
+    "inv_shield_1h_raidbarrowc60_d_01"
+   ],
+   "277179": [
+    "타락한 아메스랙스 파편",
+    "jewelcrafting_cut-standart-gem_color1"
+   ]
+  }
  }
 }
