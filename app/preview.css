@@ -1401,3 +1401,23 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 .pfqm{display:block;margin-top:3px;font-size:12px;color:var(--mute)}
 .pfqd{margin-top:6px}.pfqd>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--gold);padding:3px 0}
 .pfqd>summary::-webkit-details-marker{display:none}.pfqd>summary i{font-style:normal;transition:transform .15s}.pfqd[open]>summary i{transform:rotate(180deg)}
+/* 🏠 홈 정리(2026-12-12): 60 「만렙 할 일」 카드 · 플레이 일지 칩 줄 + 「예전 기록 보기」 · 지난 레벨별 할 일 접기 */
+.card.hq.hend .row{gap:10px}
+.card.hq.hend .row .gic.hei{width:26px;height:26px;margin:0;border-radius:6px}
+.card.hq.hend .row .hno.ok{width:26px;height:26px;margin:0;font-size:13px;background:#2e4a2a;color:#9be08f;box-shadow:0 0 0 1px #000,0 0 0 2px rgba(95,209,107,.35)}
+.card.hq.hend .row.dn .nm{color:#9d927c;font-family:inherit;font-size:13.5px;font-weight:600;text-shadow:none}
+.card.hq.hend .row.dn .sub{display:none}
+.card.hq.hend .row.nx{background:linear-gradient(90deg,rgba(232,192,106,.12),rgba(232,192,106,0) 70%);border-radius:8px;margin:0 -6px;padding-left:6px;padding-right:6px;width:calc(100% + 12px)}
+.card.hq.hend .row .tag{flex:none;margin:0}
+.hendf{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 0 6px;border-top:1px solid rgba(93,70,34,.45);font-size:12.5px}
+.hendf .lnk.mute{color:var(--mute)}
+.jlc .jlr{align-items:center}
+.jlc .jlr b{min-width:44px;text-align:center;padding:3px 0;border:1px solid #5d4622;border-radius:7px;background:rgba(0,0,0,.25);font:700 13px/1.2 var(--title);color:var(--gold)}
+.jlc .jlch{display:flex;flex-wrap:wrap;gap:4px}
+.jlc .jlch i{font-style:normal;font-size:12px;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#e6dcc5;white-space:nowrap}
+.jlc .jlch i.up{border-color:#7a5d26;color:var(--gold);background:rgba(232,192,106,.1)}
+.jlold,.msold{display:flex;align-items:center;gap:6px;width:100%;margin-top:6px;padding:8px 10px;border:1px dashed #5d4622;border-radius:9px;background:rgba(0,0,0,.2);color:var(--gold);font-size:13px;text-align:left}
+.jlold small,.msold small{color:var(--mute);font-size:12px}
+.jlold i,.msold i{margin-left:auto;font-style:normal;transition:transform .15s}
+.jlold[aria-expanded="true"] i,.msold[aria-expanded="true"] i{transform:rotate(180deg)}
+.jlop{margin-top:4px;opacity:.85}
