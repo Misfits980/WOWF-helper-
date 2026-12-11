@@ -4713,14 +4713,109 @@ function qwin(c,A,B){const [a0,tools]=qcut(A,'tools'),[a1,chain]=qcut(a0,'chain'
     return '<div class="qwin">'+a3+(T2.length?'<div class="qwt t3" role="tablist">'+T2.map(t=>'<button role="tab" aria-selected="'+(t[0]===k2)+'" class="'+(t[0]===k2?'on':'')+'" data-a="qtab" data-k="'+t[0]+'"><b>'+t[1]+'</b><small>'+esc(t[2]||' ')+'</small></button>').join('')+'</div><div class="qwp qwp-'+k2+'" role="tabpanel">'+(T2.find(t=>t[0]===k2)||[])[3]+'</div>':'')+'</div>'+b3}
   const k=T.some(t=>t[0]===ui.qtab)?ui.qtab:(T[0]||[])[0];
   return '<div class="qwin">'+a2+(T.length?'<div class="qwt" role="tablist">'+T.map(t=>'<button role="tab" aria-selected="'+(t[0]===k)+'" class="'+(t[0]===k?'on':'')+'" data-a="qtab" data-k="'+t[0]+'"><b>'+t[1]+'</b><small>'+esc(t[2]||' ')+'</small></button>').join('')+'</div><div class="qwp qwp-'+k+'" role="tabpanel">'+(T.find(t=>t[0]===k)||[])[3]+'</div>':'')+'</div>'+b3}
-function quest(c){const L=c.lv;if(ui.qmode==='route')ui.qmode='rec';const qm=ui.qmode||'rec';if(qm!=='atlas')ui.amForce=0;const q0=(ui.qsrch||'').trim();
+/* 🎯 퀘스트 탭 「추천·효율」 (사용자 2026-12-11 「자기 직업에 따라 퀘스트창에 이걸 먹으면 좋으니, 동선, 어떻게 하면 빨리 오르는지 효율표」
+   · 「60렙 되면 레벨업 동선은 필요 없으니 뒤로, 만렙 뒤 뭘 할지 퀘스트를 따로」):
+   60 전 = 🎁 좋은 보상(Method 직업 추천 템 중 퀘스트 보상 + 앞으로 몇 레벨 안에 내 장비가 좋아지는 퀘스트) · 🧭 동선(그 퀘스트를 지역·던전별 레벨 순서로) · ⚡ 효율표(방법 비교·던전 경험치 규칙·지금 레벨 지역별 퀘스트 경험치·경험치 더 받기)
+   60 = 🏁 만렙 할 일(레이드 입장 퀘스트·0.5티어·T1·평판 퀘스트·60 장비 퀘스트)이 먼저, ⚡ 레벨업 효율은 맨 뒤 · 60이 되면 퀘스트 탭도 이 칸부터(직접 고른 칸은 그대로)
+   장비 탭 로드맵 ③(레이드·BiS)과 겹치지 않게 여기는 퀘스트만 · 시간당 경험치 숫자는 공개된 측정이 없어 안 만듦(D_METH.eff 출처) */
+const EF_NO=/안퀴라즈|퀴라지/;
+function efQs(c,lo,hi){/* 받을 수 있고 안 끝낸 내 퀘스트 — 지역·던전·직업 퀘스트만(반복·전문기술·이벤트·PvP·레이드 빼고) */const out=[];if(!QDB)return out;
+  for(const q of QDB.values()){if(!q||!(q.k==='zone'||q.k==='dun'||q.k==='cls'))continue;const lv=q.lv||q.m||0;if(!lv||lv<lo||lv>hi||(q.m||0)>hi)continue;
+    if(q.rep||EF_NO.test(q.z||'')||EF_NO.test(q.n||'')||hordeQ(q.id)||!qdbOk(c,q)||mqDone(c,q)||exOut(c,q))continue;out.push(q)}return out}
+function efGrp(q){const D=dgOfQ(q.id)||(q.c==='던전'?DGS.find(d=>d.ko===zn(q.z||'')):null);return D?{k:'d:'+D.slug,nm:D.ko,dg:D.slug}:{k:'z:'+zn(q.z||''),nm:zn(q.z||'')||'어딘가',z:q.c==='던전'?'':zn(q.z||'')}}
+function efLock(c,q){if((q.m||0)>c.lv)return '🔒 '+mTxt(q);const pf=preFirst(c,q.id);return pf?(pf.n===q.n?'🔒 앞 단계 먼저':'🔒 먼저 「'+esc(pf.n)+'」'):''}
+function efWho(q){const g=q.g||[];return g[0]?esc(g[0])+(g[2]?' ('+esc(String(g[2]).replace(/\s+/g,''))+')':''):''}
+function efRow(c,q,n,sub){const lk=efLock(c,q);return '<button class="pcb efq'+(lk?' lk':'')+'" data-a="qopen" data-k="'+q.id+'">'+(n!=null?'<span class="n">'+n+'</span>':'')+'<span class="t"><b>['+(q.lv||'?')+'] '+esc(q.n)+'</b><span>'+[lk,sub].filter(Boolean).join(' · ')+'</span></span><span class="cv">›</span></button>'}
+function efUp(u){if(!u)return '';const S=SLOTS.find(s=>s[0]===u.s);return '🎁 '+itName(u.it)+(S?' <small class="mute">'+esc(S[1].replace(/ \d$/,''))+'</small>':'')+(u.two?' <small class="mute">둘째 특성</small>':'')}
+function efItQ(c,it){const ids=new Set([...(it.src||[]).map(i=>SRC[i]).filter(s=>s&&s.k===1).map(srcQid).filter(Boolean),...(IT_Q[it.id]||[])]);return [...ids].map(i=>QDB&&QDB.get(i)).filter(q=>q&&qdbOk(c,q)&&!hordeQ(q.id))}
+function efMgear(c){const M=typeof D_METH!=='undefined'&&D_METH.lv&&D_METH.lv[c.cls];return new Set(M&&M.gear?M.gear.map(g=>+g[1]):[])}
+/* 내 장비가 좋아지는 퀘스트 (lo~hi 레벨) — 레벨 순서, 아직 못 받는 건 뒤로 */
+function efGifts(c,lo,hi){return efQs(c,lo,hi).map(q=>({q,u:qUpIt(c,q.id)})).filter(x=>x.u).sort((a,b)=>(!!efLock(c,a.q))-(!!efLock(c,b.q))||(a.q.lv||0)-(b.q.lv||0)||b.u.g-a.u.g)}
+function efEqNote(c){return c.eq&&Object.keys(c.eq).length?'':'<p class="note">장비를 아직 안 불러와서 빈 칸과 비교했어요. 애드온으로 장비를 불러오면 정말 좋아지는 것만 남아요.</p>'}
+function efGift(c,R){const L=c.lv,M=typeof D_METH!=='undefined'&&D_METH.lv&&D_METH.lv[c.cls],C=CINFO[c.cls]||[],sp=specOf(c);let h='';
+  /* ① Method 직업 추천 템 중 퀘스트로 얻는 것 */
+  if(M&&M.gear){const rows=M.gear.filter(g=>g[0]>=L-6&&g[0]<=Math.max(L+15,30)).map(g=>{const it=IT.get(+g[1]);if(!it)return '';const qs=efItQ(c,it);if(!qs.length)return '';const own=ownSet(c,it)||qs.some(q=>mqDone(c,q));const q=qs.find(x=>!mqDone(c,x))||qs[0];
+      return '<li'+(g[0]>L+5?' class="far"':'')+'><b class="mlv">'+g[0]+'</b><button class="mit" data-a="info" data-k="'+it.id+'">'+itIcon(it)+itName(it)+'</button>'+(own?' <small class="mtag">✓ 있음</small>':'')+'<br><button class="lnk" data-a="qopen" data-k="'+q.id+'">퀘스트 「'+esc(q.n)+'」 ›</button> <small class="mute">'+esc(g[2]||'')+'</small></li>'}).filter(Boolean).slice(0,6);
+    if(rows.length)h+='<div class="card ktip kmeth efc"><h3>⭐ Method가 '+esc(C[0]||'')+'에게 추천하는 퀘스트 보상</h3><ul class="mlist">'+rows.join('')+'</ul><p class="mute src">'+mLink(M.u,'Method '+(C[0]||'')+' 레벨업 가이드')+' · '+esc(M.d||'')+'</p></div>'}
+  /* ② 앞으로 R레벨 안에 내 장비가 좋아지는 퀘스트 */
+  if(!RW_OK){rwLoad();return h+'<div class="card"><p class="note">퀘스트 보상 자료를 불러오는 중이에요…</p></div>'}
+  const hi=Math.min(60,L+R),G=efGifts(c,L-3,hi),MG=efMgear(c);
+  h+='<div class="card efc"><h3>🎁 '+(L>=60?'60에서':L+'~'+hi+'레벨에')+' 받으면 장비가 좋아지는 퀘스트 <small class="mute">'+G.length+'개</small></h3><p class="mute mp">'+esc((sp?sp.name+' ':'')+(C[0]||''))+' 기준 · 지금 장비보다 나은 보상만 · 누르면 받는 곳·할 일</p>'+efEqNote(c)
+    +(G.length?'<div class="pchainbox ok efbox">'+G.slice(0,14).map(x=>efRow(c,x.q,null,efUp(x.u)+(MG.has(x.u.it.id)?' <small class="mtag">Method 추천</small>':'')+' · '+esc(efGrp(x.q).nm))).join('')+'</div>'+(G.length>14?'<p class="mute mp">나머지 '+(G.length-14)+'개는 🧭 동선 칸에서 곳마다 묶어 봐요.</p>':''):'<p class="note">이 구간엔 지금 장비보다 나은 퀘스트 보상이 없어요.</p>')+'</div>';
+  /* ③ 다음 직업 퀘스트 (Method) */
+  if(M&&L<60){const cq=(M.cq||[]).filter(q=>q[0]>=L-2&&q[0]<60).slice(0,3);if(cq.length)h+='<div class="card ktip kmeth efc"><h3>🛡 다음 직업 퀘스트 <small class="mute">Method</small></h3><ul class="mlist">'+cq.map(q=>'<li'+(q[0]>L+5?' class="far"':'')+'><b class="mlv">'+q[0]+'</b>'+esc(q[1])+' <small class="'+(/건너/.test(q[2])?'mute':'mtag')+'">'+esc(q[2])+'</small>'+(q[3]?'<br><small class="mute">'+esc(q[3])+'</small>':'')+'</li>').join('')+'</ul><div class="mbtn"><button class="btn sm ghost" data-a="tab" data-k="class">직업 탭 레벨업 가이드 ›</button></div></div>'}
+  return h}
+/* 🧭 동선: 좋은 보상 퀘스트를 지역·던전별로, 지금 구간 지역 먼저, 그다음 레벨 순서 */
+function efRouteHtml(c,G,max){const L=c.lv;const S=(routeOf(c)||[]).find(s=>L>=s.a&&L<=s.b);const here=new Set(S?S.z.split(' · ').map(zn):[]);const M=new Map();
+  G.forEach(x=>{const g=efGrp(x.q);if(!M.has(g.k))M.set(g.k,Object.assign(g,{qs:[]}));M.get(g.k).qs.push(x)});
+  const A=[...M.values()].map(g=>{g.qs.sort((a,b)=>(!!efLock(c,a.q))-(!!efLock(c,b.q))||(a.q.m||0)-(b.q.m||0)||(a.q.lv||0)-(b.q.lv||0));g.lo=Math.min(...g.qs.map(x=>x.q.m||x.q.lv||0));g.hi=Math.max(...g.qs.map(x=>x.q.lv||0));g.lk=g.qs.every(x=>efLock(c,x.q));g.here=L<60&&!!g.z&&here.has(g.z);return g})
+    .sort((a,b)=>b.here-a.here||a.lk-b.lk||a.lo-b.lo||b.qs.length-a.qs.length);let n=0;
+  return A.slice(0,max||8).map((g,i)=>{const go=g.dg?'<button class="lnk" data-a="dgo" data-k="'+g.dg+'">던전 보기 ›</button>':g.z?'<button class="lnk" data-a="zq" data-k="'+esc(g.z)+'">지역 퀘스트 ›</button>':'';
+    return '<div class="efstop"><div class="efsh"><span><b>'+(g.dg?'🏰 ':'📍 ')+esc(g.nm)+'</b> <small class="mute">'+(g.lo&&g.lo!==g.hi?g.lo+'–'+g.hi:g.hi)+'레벨 · '+g.qs.length+'개'+(g.here?' · 지금 구간':'')+'</small></span>'+go+'</div>'
+      +g.qs.slice(0,6).map(x=>efRow(c,x.q,++n,efUp(x.u)+(efWho(x.q)?' · '+efWho(x.q):''))).join('')+(g.qs.length>6?'<p class="mute mp">이곳에 '+(g.qs.length-6)+'개 더 — 「'+(g.dg?'던전 보기':'지역 퀘스트')+'」에서 봐요</p>':'')+'</div>'}).join('')+(A.length>(max||8)?'<p class="mute mp">뒤쪽(레벨이 더 높거나 아직 잠긴 곳)에 '+(A.length-(max||8))+'군데 더 있어요.</p>':'')}
+function efRoute(c,R){const L=c.lv;if(!RW_OK){rwLoad();return '<div class="card"><p class="note">퀘스트 보상 자료를 불러오는 중이에요…</p></div>'}
+  const hi=Math.min(60,L+R),G=efGifts(c,L-3,hi);
+  return '<div class="card efc"><h3>🧭 좋은 보상 퀘스트 동선 <small class="mute">'+L+'~'+hi+'레벨</small></h3><p class="mute mp">지금 구간 지역부터, 그다음 낮은 레벨 순서로 묶었어요 · 번호 순서대로 받으면 돼요 · 받는 사람 (좌표)</p>'+efEqNote(c)
+    +(G.length?efRouteHtml(c,G,8):'<p class="note">이 구간엔 지금 장비보다 나은 퀘스트 보상이 없어요.</p>')
+    +(L<60?'<div class="mbtn"><button class="btn sm" data-a="efgo">레벨업 칸에서 장비 보상 동선으로 걷기 ›</button></div><p class="mute mp">레벨업 칸 「🎁 템 파밍」 계획으로 바꿔서, 지역 퀘스트와 섞은 단계별 길로 보여 줘요.</p>':'')+'</div>'}
+/* ⚡ 효율표 */
+function efSrc(E,k){const s=E.src&&E.src[k];return s?mLink(s[1],s[0])+' · '+esc(s[2]):''}
+function efXpTable(c){const L=c.lv;if(L>=60)return '';const Q=efQs(c,L-2,L+3);const M=new Map();
+  Q.forEach(q=>{if(efLock(c,q))return;const g=efGrp(q);if(!M.has(g.k))M.set(g.k,Object.assign(g,{n:0,xp:0,up:0}));const o=M.get(g.k);o.n++;o.xp+=qxpAt(q,L);if(RW_OK&&qUpIt(c,q.id))o.up++});
+  const A=[...M.values()].filter(o=>o.xp>0).sort((a,b)=>b.xp-a.xp).slice(0,6);if(!A.length)return '<p class="note">지금 바로 받을 수 있는 퀘스트가 근처 레벨에 없어요. 레벨업 칸 동선을 따라가 봐요.</p>';
+  return '<table class="eft"><thead><tr><th>곳</th><th>퀘스트</th><th>경험치</th><th>🎁</th></tr></thead><tbody>'+A.map(o=>'<tr><td>'+(o.dg?'<button class="lnk" data-a="dgo" data-k="'+o.dg+'">🏰 '+esc(o.nm)+'</button>':o.z?'<button class="lnk" data-a="zq" data-k="'+esc(o.z)+'">'+esc(o.nm)+'</button>':esc(o.nm))+'</td><td>'+o.n+'</td><td><b>'+(xpPct(o.xp,L)?xpPct(o.xp,L)+'%':o.xp.toLocaleString())+'</b>'+(xpPct(o.xp,L)?'<small class="mute"> '+o.xp.toLocaleString()+'</small>':'')+'</td><td>'+(o.up||'')+'</td></tr>').join('')+'</tbody></table>'
+    +'<p class="mute mp">'+(L-2)+'~'+(L+3)+'레벨 퀘스트 중 지금 받을 수 있는 것만 · 경험치 % = 지금 레벨을 올리는 데 드는 경험치 대비 · 퀘스트 보상 경험치만 더했어요(몹 경험치는 공개된 숫자가 없어요)</p>'}
+function efXp(c){const L=c.lv,E=(typeof D_METH!=='undefined'&&D_METH.eff)||{};const X=myXp(c),r=xpRate(c)||jlRate(c);let h='';
+  if(L>=60)h+='<div class="card efc"><p class="note">✓ 만렙이에요. 이 표는 다른 캐릭터를 키울 때 보면 돼요.</p></div>';
+  if(r&&L<60){const left=X?Math.max(1,Math.round((X.max-X.cur)/r*60)):0;h+='<div class="card efc efme"><h3>⏱ 내 속도 <small class="mute">애드온 기록</small></h3><p><b>시간당 경험치 '+Math.round(r).toLocaleString()+'</b>'+(xpPct(r,L)?' <small class="mute">(레벨의 '+xpPct(r,L)+'%)</small>':'')+(left?' · 다음 레벨까지 <b>약 '+(left>=90?Math.round(left/6)/10+'시간':left+'분')+'</b>':'')+'</p></div>'}
+  /* 방법 비교 */
+  const RK=['','가장 빠름','무난','느림','잠깐만'];
+  if(E.way)h+='<div class="card ktip kmeth efc"><h3>⚡ 빨리 오르는 방법 비교</h3><table class="eft efway"><thead><tr><th>방법</th><th>빠르기</th></tr></thead><tbody>'+E.way.map(w=>'<tr class="r'+w[1]+'"><td><b>'+esc(w[0])+'</b><br><small class="mute">'+esc(w[2])+'</small></td><td><span class="efrk r'+w[1]+'">'+(w[1]===1?'🥇 ':'')+RK[w[1]]+'</span></td></tr>').join('')+'</tbody></table><p class="mute mp">'+esc(E.wayNote||'')+'</p>'
+    +'<h4>🏰 던전 경험치 규칙</h4><ul>'+(E.dg||[]).map(d=>'<li>'+esc(d[0])+'</li>').join('')+'</ul><p class="mute src">'+efSrc(E,'dg')+' · '+efSrc(E,'ts')+'</p>'
+    +(L<58?'<div class="mbtn"><button class="btn sm ghost" data-a="mgo" data-k="gear:rm">지금 갈 던전 (장비 탭 로드맵) ›</button></div>':'')+'</div>';
+  /* 지금 레벨 어디서 */
+  if(L<60)h+='<div class="card efc"><h3>📊 '+L+'레벨, 어디 퀘스트가 경험치가 많나</h3>'+efXpTable(c)+'</div>';
+  /* 경험치 더 받기 */
+  if(E.boost){const rp=X?Math.round(X.rest/X.max*100):-1;
+    h+='<div class="card ktip kmeth efc"><h3>💤 경험치 더 받는 법</h3>'+(rp>=0&&L<60?'<p class="mp"><b>지금 휴식 경험치 '+rp+'%</b> '+(rp>=10?'— 쓰는 동안 몹 경험치 2배예요':'— 여관에서 접속을 끊으면 다시 쌓여요')+'</p>':'')
+      +'<ul class="efbst">'+E.boost.map((b,i)=>'<li><b>'+esc(b[0])+'</b> '+esc(b[1])+(E.boost[i+1]&&E.boost[i+1][2]===b[2]?'':' <small class="mute">'+efSrc(E,b[2])+'</small>')+'</li>').join('')+'</ul>'
+      +'<p class="mute mp">야영 버프·전문기술 야영 물건·레거시 포인트는 레벨업 칸 「💡 레벨업 팁」에 있어요.</p></div>'}
+  return h}
+/* 🏁 만렙 할 일 (퀘스트만 — 레이드·BiS는 장비 탭 로드맵 ③) */
+function efEnd(c){const L=c.lv,R=typeof D_METH!=='undefined'&&D_METH.road;if(!QDB){qdbLoad();return ldNote('qdb','퀘스트 자료를 불러오는 중…')}let h='';
+  const go=(k,t)=>'<button class="btn sm ghost" data-a="mgo" data-k="'+k+'">'+t+' ›</button>';const step=[];
+  if(R){const ub=mQp(c,R.ubrs.q),on=mQp(c,R.ony.q),X=mT1(c),P=c.t1q||{};const t1n=X&&X.T.q?X.T.q.filter(r=>(P[r[0]]|0)===3).length:0,t1N=X&&X.T.q?X.T.q.length:0;
+    const ok=p=>!!p&&p[0]===p[1];
+    step.push([ok(ub),'🔑 검은바위 첨탑 상층 열쇠 「승천의 인장」',mQpHtml(c,ub,R.ubrs.lv),'상층은 T1 머리·오닉시아 입장 마지막 단계·0.5티어에 필요해요. 파티에 한 명만 있어도 문이 열려요.']);
+    step.push([ok(on),'🐉 오닉시아 입장 「비룡불꽃 아뮬렛」',mQpHtml(c,on,R.ony.lv),'오닉시아 둥지(T1 머리 증표)에 들어가려면 있어야 해요.']);
+    step.push([false,'🧩 0.5티어 연계',' <small class="mute">'+((R.t05||{}).lv||58)+'레벨부터 · 4부</small>','0티어(60 던전 세트)를 내고 바꾸는 연계예요. 3·4부는 은빛 여명회 우호가 있어야 해요.']);
+    if(X&&X.T.q)step.push([t1N&&t1n===t1N,'🏆 T1 부위 퀘스트'+(X.st?' 「'+esc(X.st[0])+'」':''),' <small class="'+(t1N&&t1n===t1N?'mtag':'mute')+'">'+t1n+'/'+t1N+' 받음</small>','레이드 증표를 '+esc(X.T.npc||'')+'에게 내고 부위 퀘스트를 해요.'])}
+  if(step.length)h+='<div class="card ktip kmeth efc efend"><h3>🏁 만렙 뒤 할 퀘스트 <small class="mute">위에서부터 차례로</small></h3><ol class="efsteps">'+step.map(s=>'<li class="'+(s[0]?'dn':'')+'"><b>'+(s[0]?'✓ ':'')+s[1]+'</b>'+s[2]+'<br><small class="mute">'+s[3]+'</small></li>').join('')+'</ol><div class="mbtn"><button class="btn sm" data-a="qmode" data-k="tier">티어 칸에서 연계 단계별로 보기 ›</button></div>'
+    +(R?'<p class="mute src">'+mLink(R.ubrs.u,'Method 상층 열쇠')+' · '+mLink(R.ony.u,'Method 오닉시아 입장')+' · '+mLink((R.t05||{}).u,'Method 0.5티어')+'</p>':'')+'</div>';
+  /* 평판 퀘스트 */
+  const rep=[[529,'0.5티어 3·4부에 우호가 필요해요'],[2765,'제작 T1(어깨·손·다리·발)에 필요해요']].map(([id,why])=>{const F=FAC[id];if(!F)return '';const qs=facQ(id).filter(q=>!q.rep&&!FAC_RPT.has(q.id)&&!hordeQ(q.id)&&qdbOk(c,q)&&!exOut(c,q));const left=qs.filter(q=>!mqDone(c,q)).sort((a,b)=>(!!efLock(c,a))-(!!efLock(c,b))||rwOf(b,id)-rwOf(a,id)||(b.lv||0)-(a.lv||0));
+    return '<h4>🏅 '+esc(F.nm)+' <small class="'+(qs.length&&!left.length?'mtag':'mute')+'">'+(qs.length?(left.length?'남은 퀘스트 '+left.length+'개':'✓ 퀘스트 다 함'):'')+'</small></h4><p class="mute mp">'+esc(why)+'</p>'+(left.length?'<div class="pchainbox ok efbox">'+left.slice(0,5).map(q=>efRow(c,q,null,'+'+rwOf(q,id)+' 평판 · '+esc(zn(q.z||'')))).join('')+'</div>'+(left.length>5?'<p class="mute mp">'+(left.length-5)+'개 더 — 홈 「평판」에서 봐요</p>':''):'')}).join('');
+  h+='<div class="card efc"><h3>🏅 평판 퀘스트</h3>'+rep+'<p class="mute mp">감시자 평판은 퀘스트가 아니라 레이드 Barrow Deeps에서 올려요. 반복 반납은 홈 「평판」에 있어요.</p><div class="mbtn">'+go('home:rep','내 평판 보기')+'</div></div>';
+  /* 60 장비 퀘스트 */
+  if(!RW_OK){rwLoad();h+='<div class="card"><p class="note">퀘스트 보상 자료를 불러오는 중이에요…</p></div>'}
+  else{const G=efGifts(c,55,60);h+='<div class="card efc"><h3>🎁 60 던전·지역 장비 퀘스트 <small class="mute">'+G.length+'개</small></h3><p class="mute mp">지금 장비보다 나은 보상만 · 곳마다 묶었어요</p>'+efEqNote(c)+(G.length?efRouteHtml(c,G,6):'<p class="note">지금 장비보다 나은 퀘스트 보상이 더 없어요.</p>')+'</div>'}
+  h+='<div class="card efc"><p class="mp">레이드 템·BiS·T1 증표는 장비 탭 로드맵 ③에 모아 뒀어요.</p><div class="mbtn">'+go('gear:rm','장비 탭 로드맵')+'</div></div>';
+  return h}
+function effView(c){const L=c.lv;if(!QDB){qdbLoad();return ldNote('qdb','퀘스트 자료를 불러오는 중…')}
+  const T=L>=60?[['end','🏁 만렙 할 일'],['xp','⚡ 레벨업 효율']]:[['gift','🎁 좋은 보상'],['route','🧭 동선'],['xp','⚡ 효율표']].concat(L>=58?[['end','🏁 60 뒤 할 일']]:[]);
+  const ef=T.some(t=>t[0]===ui.ef)?ui.ef:T[0][0];const R=ui.efr||5;
+  let h='<div class="chips seg efchips">'+T.map(t=>'<button class="chip'+(ef===t[0]?' on':'')+'" data-a="ef" data-k="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>';
+  if((ef==='gift'||ef==='route')&&L<60)h+='<div class="efr"><span class="mute">범위</span>'+[[5,'앞으로 5레벨'],[10,'10레벨'],[60,'60까지']].map(r=>'<button class="chip sm'+(R===r[0]?' on':'')+'" data-a="efr" data-k="'+r[0]+'">'+r[1]+'</button>').join('')+'</div>';
+  return h+'<div class="efv">'+(ef==='end'?efEnd(c):ef==='route'?efRoute(c,R):ef==='xp'?efXp(c):efGift(c,R))+'</div>'}
+function quest(c){const L=c.lv;if(ui.qmode==='route')ui.qmode='rec';/* 60이 되면 「만렙 할 일」 칸부터(사용자 2026-12-11) — 직접 고른 칸은 그대로 */if(!ui._qpick){if(L>=60&&ui.qmode==='rec'){ui.qmode='eff';ui._qauto=1}else if(L<60&&ui._qauto&&ui.qmode==='eff'){ui.qmode='rec';ui._qauto=0}}const qm=ui.qmode||'rec';if(qm!=='atlas')ui.amForce=0;const q0=(ui.qsrch||'').trim();
   let h='<div class="wrap"><div class="qsearch"><span>'+qico('quest')+'</span><input class="inp" placeholder="퀘스트·장비·던전·NPC·지역 이름으로 찾기" value="'+esc(ui.qsrch||'')+'" data-c="qsrch">'+(q0?'<button class="x2" data-a="qsclr">✕</button>':'')+'</div>';
   h+='<div id="qsres">'+(q0?qSearchHtml(c,q0):'')+'</div><div id="qbody"'+(q0?' hidden':'')+'>';
-  h+='<div class="chips seg">'+[['rec','레벨업','img/qget.png'],['log','퀘스트창'+(c.ql&&Object.keys(c.ql).length?' '+Object.keys(c.ql).length:''),'img/qturn.png'],['atlas','지도','inv_misc_map_01'],['map','모든 퀘스트'+(()=>{const n=qNewN(c);return n?' <span class="n nw">새 '+n+'</span>':''})(),'inv_misc_map02'],['tier','티어'+(()=>{const P=c.t1q||{};const n=Object.values(P).filter(v=>v===3).length;return n?' '+n+'/6':''})(),'inv_helmet_15']].map(m=>'<button class="chip'+(qm===m[0]?' on':'')+'" data-a="qmode" data-k="'+m[0]+'">'+gic(m[2])+m[1]+'</button>').join('')+'</div>';
+  h+='<div class="chips seg">'+(L>=60?[['eff','만렙 할 일','inv_misc_head_dragon_01']]:[]).concat([['rec','레벨업','img/qget.png'],['log','퀘스트창'+(c.ql&&Object.keys(c.ql).length?' '+Object.keys(c.ql).length:''),'img/qturn.png'],['atlas','지도','inv_misc_map_01'],['map','모든 퀘스트'+(()=>{const n=qNewN(c);return n?' <span class="n nw">새 '+n+'</span>':''})(),'inv_misc_map02'],['tier','티어'+(()=>{const P=c.t1q||{};const n=Object.values(P).filter(v=>v===3).length;return n?' '+n+'/6':''})(),'inv_helmet_15']]).concat(L<60?[['eff','추천·효율','inv_misc_gift_02']]:[]).map(m=>'<button class="chip'+(qm===m[0]?' on':'')+'" data-a="qmode" data-k="'+m[0]+'">'+gic(m[2])+m[1]+'</button>').join('')+'</div>';
   const end='</div></div>';
   if(qm==='rec')return h+(PVE?qwin(c,recView(c),routeView(c,1)):recView(c)+routeView(c,1))+end;
   if(qm==='log')return h+logView(c)+end;
   if(qm==='tier')return h+tierView(c)+end;
+  if(qm==='eff')return h+effView(c)+end;
   if(qm==='map')return h+mapView(c)+end;
     if(qm==='atlas')return h+(mapSt(c)==='game'?gameView(c):amView(c))+end;
   ui.qmode='map';return h+mapView(c)+end}
@@ -6406,10 +6501,10 @@ function pfView(c){const P0=PROFS.find(p=>p.id===ui.pf)||PROFS.find(p=>(c.profs|
   h+=P.k==='g'||P.gather?pfNowG(c,P,sk,cap):pfNowC(c,P,sk,cap);
   /* 탭 */
   const sh=P.steps?pfShop(P,sk,pfTg(sk,cap)):null;const fv=pfFv(c,P);
-  const T=[['step','단계',(P.steps||P.gather||[]).length+'개'],P.steps?['shop','장보기',sh.need.size+'가지']:null,['learn','배우는 곳',''],['fv','포에버',fv.n?fv.n+'개':'']].filter(Boolean);
-  const k=T.some(t=>t[0]===ui.pftab)?ui.pftab:'step';
-  h+='<div class="qwt" role="tablist">'+T.map(t=>'<button role="tab" aria-selected="'+(t[0]===k)+'" class="'+(t[0]===k?'on':'')+'" data-a="pftab" data-k="'+t[0]+'"><b>'+t[1]+'</b><small>'+esc(t[2]||' ')+'</small></button>').join('')+'</div><div class="qwp" role="tabpanel">';
-  h+=k==='shop'?pfShopH(c,P,sk,cap,sh):k==='learn'?pfLearnH(c,P,sk,cap):k==='fv'?fv.h:pfStepsH(c,P,sk,cap);
+  const T=[['fast','빨리',sk>=300?'끝':(300-sk)+' 남음'],['step','단계',(P.steps||P.gather||[]).length+'개'],P.steps?['shop','장보기',sh.need.size+'가지']:null,['learn','배우는 곳',''],['fv','포에버',fv.n?fv.n+'개':'']].filter(Boolean);
+  const k=T.some(t=>t[0]===ui.pftab)?ui.pftab:'fast';
+  h+='<div class="qwt'+(T.length>4?' q5':'')+'" role="tablist">'+T.map(t=>'<button role="tab" aria-selected="'+(t[0]===k)+'" class="'+(t[0]===k?'on':'')+'" data-a="pftab" data-k="'+t[0]+'"><b>'+t[1]+'</b><small>'+esc(t[2]||' ')+'</small></button>').join('')+'</div><div class="qwp" role="tabpanel">';
+  h+=k==='fast'?pfFastH(c,P0,P,sk,cap,sh):k==='shop'?pfShopH(c,P,sk,cap,sh):k==='learn'?pfLearnH(c,P,sk,cap):k==='fv'?fv.h:pfStepsH(c,P,sk,cap);
   return h+'</div></div><p class="note">'+(P.msrc?'<a href="'+esc(P.src)+'" target="_blank" rel="noopener">Method '+esc(P.ko)+' 가이드 ↗</a> '+esc(P.md||'')+' 글 · ':'')+'<a href="'+esc(P0.src)+'" target="_blank" rel="noopener">'+esc(pfHost(P0.src))+' 루트 ↗</a> · 횟수는 실패까지 넣은 어림이에요 · 교관 위치는 Warcraft Tavern 포에버 정리</p>'}
 /* 제작: 지금 단계 · 남은 횟수 · 남은 만큼의 재료 · 다음 단계 · 등급 알림 */
 function pfNowC(c,P,sk,cap){const R=pfRem(P,sk,300);const cur=R.find(x=>x.n&&x.a<=Math.max(sk,1)&&sk<x.b)||R.find(x=>x.n);let h='<div class="scroll2 pfnow">';
@@ -6429,10 +6524,38 @@ function pfNowG(c,P,sk,cap){const G=P.gather||[];let i=G.length-1;while(i>0&&+G[
     h+='<div class="pfup'+(sk>=cap?' hit':'')+'"><b>'+(sk>=cap?cap+'에서 멈춰요 — ':'')+esc(PROF_RANK[r-1][0])+' 등급 배우기</b><small>레벨 '+rq[0]+' · 숙련 '+rq[1]+'부터 · '+(bk?esc(bk[4])+' — '+esc(bk[1])+' ('+esc(bk[2])+')':tr?esc(tr[0])+' ('+esc(tr[1])+')':'교관')+'</small></div>'}
   if(nx)h+='<div class="pfnx">숙련 '+nx[0]+'부터 · <b>'+esc(nx[1])+'</b> · '+esc(nx[2])+'</div>';
   return h+'</div>'}
+/* 빨리 탭: 남은 것 타일 · 등급 막대 · 빨리 올리는 순서(재료 → 도안 → 등급 → 모으는 곳 → 짝 기술) · 팁 */
+function pfFastH(c,P0,P,sk,cap,sh){const M=(typeof PROFS_M!=='undefined'&&PROFS_M[P0.id])||{};const F=M.fast||{};const done=sk>=300;let h='<div class="pfq">';
+  const R=P.steps?pfRem(P,sk,300).filter(x=>x.n):[];const nAll=R.reduce((a,x)=>a+x.n,0);const IT=R.filter(x=>x.s[6]&&x.s[6][0]==='i');
+  const ranks=PF_CAP.filter(x=>x>cap).length;const G=P.gather||[];const gn=G.find(g=>+g[0]>sk);
+  const TL=[[done?'끝':300-sk,'300까지','숙련'],P.steps?[nAll.toLocaleString(),'만들기','번']:[gn?+gn[0]-sk:'—','다음 대상까지',gn?'숙련':''],[ranks,'남은 등급 배우기','번'],P.steps?[IT.length,'미리 살 도안','개']:[(F.pair||[]).length,'같이 올릴 기술','개']];
+  h+='<div class="pfqt">'+TL.map(t=>'<div><span>'+t[1]+'</span><b>'+t[0]+'<small>'+t[2]+'</small></b></div>').join('')+'</div>';
+  /* 등급 막대 4개 — 장비 탭 적중 막대와 같은 모양 */
+  h+='<div class="pfqb">'+PROF_RANK.map((r,i)=>{const lo=i?PF_CAP[i-1]:0,hi=PF_CAP[i];const v=Math.max(0,Math.min(hi,sk)-lo);const f=v/(hi-lo);const st=f>=1?'full':sk<lo?'off':sk>=lo&&sk<hi&&cap===hi?'near':'low';
+    return '<div class="hcap '+st+'"><span>'+esc(r[0])+' <small>레벨 '+PF_REQ[i][0]+'</small></span><b>'+(st==='off'?'<small>'+lo+'–'+hi+'</small>':(lo+v)+'<small>/'+hi+'</small>')+'</b><i style="width:'+Math.round(f*100)+'%"></i></div>'}).join('')+'</div></div>';
+  if(done)return h+'<p class="note">다 올렸어요. 포에버 탭에서 캠프 물건·던전 도안을 보세요.</p>'+pfFastTips(F,M);
+  const L=[];
+  /* 1. 재료 먼저 */
+  if(sh&&sh.n){const vn=[...sh.need.keys()].filter(nm=>pfSrc(nm,P)[0]==='v').length;
+    L.push(['재료를 한 번에 사 두기',sk+' → '+pfTg(sk,cap)+' 재료 '+sh.need.size+'가지'+(vn?', 그중 상인 '+vn+'가지':'')+' · 장보기 탭에 목록이 있어요','<button class="btn sm ghost" data-a="pftab" data-k="shop">장보기 열기</button>'])}
+  /* 2. 도안 미리 */
+  if(P.steps)L.push(['도안 미리 사기',IT.length?IT.slice(0,4).map(x=>'<span class="pfqi"><span class="pic xs" style="background-image:url('+ICO(picoOf(x.s[2])||'inv_scroll_03')+')"></span>'+'<b>'+esc(String(x.s[2]).replace(/\s*\(.*$/,''))+'</b><small>숙련 '+(x.s[6].slice(1)||x.a)+(x.s[5]?' · '+esc(String(x.s[5]).split(' · ').filter(t=>/도안|조제법|설계도|요리법|옷본|주문식|상인|드랍|퀘스트/.test(t)).slice(0,1).join('')):'')+'</small></span>').join('')+(IT.length>4?'<small>그 밖 '+(IT.length-4)+'개는 배우는 곳 탭</small>':''):'남은 단계는 모두 교관에게서 배워요',''])
+  /* 3. 다음 등급 미리 */
+  if(cap<300){const r=PF_CAP.indexOf(cap)+2;const rq=PF_REQ[r-1];const bk=pfBook(P,r);const tr=bk?null:pfTr(c,P,r)[0];
+    L.push([esc(PROF_RANK[r-1][0])+' 등급은 '+rq[1]+'에 배우기','상한 '+cap+'에 닿기 전에 배워 두면 멈추지 않아요 · 레벨 '+rq[0]+(c.lv<rq[0]?' (지금 '+c.lv+')':'')+' · '+(bk?esc(bk[4])+' — '+esc(bk[1]):tr?esc(tr[0])+' ('+esc(tr[1])+')':'교관'),''])}
+  /* 4. 모으는 곳 */
+  const see=F.see&&PROFS.find(p=>p.id===F.see);const SG=see?pfRoute(see).gather||[]:[];
+  if(F.farm&&F.farm.length)L.push(['재료 모으는 곳','<span class="pfqf">'+F.farm.map(f=>'<span>'+(picoOf(f[0])?'<span class="pic xs" style="background-image:url('+ICO(picoOf(f[0]))+')"></span>':'')+'<b>'+esc(f[1])+'</b><em>'+esc(f[0])+'</em><small>'+esc(f[2])+'</small></span>').join('')+'</span>'+(F.fu?'<a class="lnk" href="'+esc(F.fu)+'" target="_blank" rel="noopener">Method '+esc(F.ft||'농사 경로')+' ↗</a>':''),'']);
+  else if(SG.length)L.push(['재료 모으는 곳 ('+esc(see.ko)+')','<span class="pfqf">'+SG.map(g=>'<span><b>'+esc(g[2])+'</b><em>'+esc(g[1])+'</em><small>'+esc(see.ko)+' 숙련 '+g[0]+'부터</small></span>').join('')+'</span>','']);
+  /* 5. 짝 기술 */
+  if((F.pair||[]).length)L.push(['같이 올리면 좋은 기술','<span class="pfqp">'+F.pair.map(id=>PROFS.find(p=>p.id===id)).filter(Boolean).map(p=>{const S=pfSk(c,p);return '<button class="pfnp sm" data-a="pf" data-k="'+p.id+'">'+pIco(p.id)+'<b>'+esc(p.ko)+'</b><small>'+(S.has?'내 숙련 '+S.v:'아직 안 배움')+'</small></button>'}).join('')+'</span>','']);
+  h+='<h4 class="pfg">빨리 올리는 순서</h4><ol class="pfqs">'+L.map(l=>'<li><div><b>'+l[0]+'</b><p>'+l[1]+'</p></div>'+(l[2]||'')+'</li>').join('')+'</ol>';
+  return h+pfFastTips(F,M)}
+function pfFastTips(F,M){const T=(F.tips||[]);return T.length?'<div class="pftip pfqtip"><b>빨리 올리는 팁</b>'+T.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div>':''}
 /* 단계 탭: 끝낸 단계는 접고, 지금 단계부터 */
 function pfStepsH(c,P,sk,cap){let h='';
   if(P.steps){const R=pfRem(P,sk,300);const done=R.filter(x=>!x.n);const row=x=>{const S=x.s;const now=x.n&&x.a<=Math.max(sk,1)&&sk<x.b;
-      return '<div class="pr2 pfr'+(now?' now':'')+(x.n?'':' done')+'"><span class="pl">'+x.a+'<i>–</i>'+x.b+'</span><span class="m"><span class="l1 pmk">'+pMade(S[2])+'<span class="cnt">'+(x.n&&x.n<S[3]?'남은 '+x.n+' / ':'')+S[3]+'번</span>'+(S[6]&&S[6][0]==='i'?'<span class="nt">도안</span>':'')+(S[5]?'<span class="nt">'+esc(S[5])+'</span>':'')+'</span><span class="pmats"><span class="pml">1번에</span>'+pMats(S[4])+'</span></span></div>'};
+      return '<div class="pr2 pfr'+(now?' now':'')+(x.n?'':' done')+'"><span class="pl">'+x.a+'<i>–</i>'+x.b+'</span><span class="m">'+(now?'<i class="pfrp"><i style="width:'+Math.round(100*(Math.max(sk,x.a)-x.a)/Math.max(1,x.b-x.a))+'%"></i></i>':'')+'<span class="l1 pmk">'+pMade(S[2])+'<span class="cnt">'+(x.n&&x.n<S[3]?'남은 '+x.n+' / ':'')+S[3]+'번</span>'+(S[6]&&S[6][0]==='i'?'<span class="nt">도안</span>':'')+(S[5]?'<span class="nt">'+esc(S[5])+'</span>':'')+'</span><span class="pmats"><span class="pml">1번에</span>'+pMats(S[4])+'</span></span></div>'};
     if(done.length)h+='<details class="pfdone"><summary>끝낸 단계 '+done.length+'개<i>⌄</i></summary>'+done.map(row).join('')+'</details>';
     const L=R.filter(x=>x.n);h+=L.slice(0,4).map(row).join('');if(L.length>4)h+='<details class="pfdone pflater"><summary>그 뒤 단계 '+(L.length-4)+'개 · '+L[4].a+'–300<i>⌄</i></summary>'+L.slice(4).map(row).join('')+'</details>'}
   if(P.gather)h+=P.gather.map((g,i,GA)=>'<div class="pr2 pfr'+(+g[0]<=sk&&!(GA[i+1]&&+GA[i+1][0]<=sk)?' now':'')+'"><span class="pl">'+g[0]+'</span><span class="m"><span class="l1"><b>'+esc(g[1])+'</b></span><span class="rg">'+esc(g[2])+'</span></span></div>').join('');
@@ -6905,9 +7028,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='goc'){ui.tab='class';ui.csec=k;render();window.scrollTo(0,0);return}
   if(a==='pf'){ui.pf=k;rerender(true);return}
   /* 🧭·🏆 Method 로드맵·티어 퀘스트 칸의 바로 가기(탭:하위) · T1 부위 진행 0~3 돌리기 */
-  if(a==='mgo'){const [t,sb]=String(k).split(':');if(!TABS.some(x=>x[0]===t))return;ui.tab=t;ui.amback=null;if(ui.amdgr){ui.amdgr=null;ui.am=null;ui.amstep=0}if(t==='quest'||t==='dungeon')qdbLoad();if(t!=='dungeon')ui.dg=dgRunOf(c);if(t==='quest'&&sb)ui.qmode=sb;else if(t==='gear'&&sb){ui.gsub=sb;ui.gslot=null}else if(t==='home'&&sb)ui.htab=sb;render();window.scrollTo(0,0);if(t==='home'&&sb)setTimeout(()=>{const e=document.querySelector('.pvtab');if(e)e.scrollIntoView({block:'start'})},50);return}
+  if(a==='mgo'){const [t,sb]=String(k).split(':');if(!TABS.some(x=>x[0]===t))return;ui.tab=t;ui.amback=null;if(ui.amdgr){ui.amdgr=null;ui.am=null;ui.amstep=0}if(t==='quest'||t==='dungeon')qdbLoad();if(t!=='dungeon')ui.dg=dgRunOf(c);if(t==='quest'&&sb){ui.qmode=sb;ui._qpick=1}else if(t==='gear'&&sb){ui.gsub=sb;ui.gslot=null}else if(t==='home'&&sb)ui.htab=sb;render();window.scrollTo(0,0);if(t==='home'&&sb)setTimeout(()=>{const e=document.querySelector('.pvtab');if(e)e.scrollIntoView({block:'start'})},50);return}
   if(a==='t1q'){if(!c)return;c.t1q=c.t1q||{};const v=((c.t1q[k]|0)+1)%4;if(v)c.t1q[k]=v;else delete c.t1q[k];if(!Object.keys(c.t1q).length)delete c.t1q;save();rerender(true);return}
-  if(a==='qmode'){ui.qmode=k;if(ui.amdgr){ui.amdgr=null;ui.am=null;ui.amstep=0}rerender(true);return}
+  if(a==='ef'){ui.ef=k;rerender(true);return}
+  if(a==='efr'){ui.efr=+k||5;rerender(true);return}
+  if(a==='efgo'){if(!c)return;c.plan='gear';ui.pz=null;ui.qmode='rec';ui._qpick=1;save();rerender(true);window.scrollTo(0,0);return}
+  if(a==='qmode'){ui.qmode=k;ui._qpick=1;if(ui.amdgr){ui.amdgr=null;ui.am=null;ui.amstep=0}rerender(true);return}
   if(a==='qz'){ui.qz=k;rerender(true);return}
   if(a==='mc'){ui.mc=k;ui.mz=null;rerender(true);return}
   /* 「모든 퀘스트」 종류 칸(새로 들어옴·지역·던전·…) */if(a==='mk'){ui.mk=k;ui.mz=null;rerender(true);return}
@@ -6983,7 +7109,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='mh'){ui.mhopen=ui.mhopen||{};const cur=b.closest('.st').classList.contains('open');ui.mhopen[k]=!cur;rerender(true);return}
   if(a==='myprof'){c.profs=c.profs||[];const i=c.profs.indexOf(k);if(i>=0)c.profs.splice(i,1);else{c.profs.push(k);if(c.profs.length>2&&!['요리','응급치료','낚시'].includes(k)){const pri=c.profs.filter(x=>!['요리','응급치료','낚시'].includes(x));if(pri.length>2)c.profs.splice(c.profs.indexOf(pri[0]),1)}}
     const d=b.closest('details.prf');if(d){ui.prfo=ui.prfo||{};ui.prfo[d.dataset.k]=1}save();rerender(true);toast(c.profs.length?'내 전문기술: '+c.profs.join(' · '):'전문기술 선택을 지웠어요');return}
-  if(a==='hgo'){ui.tab='quest';ui.qmode=k;rerender(true);window.scrollTo(0,0);return}
+  if(a==='hgo'){ui.tab='quest';ui.qmode=k;ui._qpick=1;rerender(true);window.scrollTo(0,0);return}
   if(a==='rmz'){ui.rmz=k;rerender(true);return}
   if(a==='hubgo'){ui.hopen={};ui.hfocus=k;
     const r=(ui._rmp||[]).find(x=>x.k===k);if(r&&ui.hall!==true&&r.n>3)ui.hall=true;rerender(true);
