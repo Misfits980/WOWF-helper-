@@ -1863,7 +1863,7 @@ function legBuildCard(c,where){const D=typeof D_LEG!=='undefined'?D_LEG:null;if(
   let cum=0;const dim=n>0&&can<tot;
   h+='<ol class="klgo">'+b.p.map(([k,v],i)=>{const nd=legNd(k),a=cum+1;cum+=v;const far=dim&&a>can,part=dim&&!far&&cum>can,rq=(D.req||{})[k];
       const fx=v>=nd[2]&&D.fx&&D.fx[k]?D.fx[k]:nd[3]+(v>1?' · '+v+'점':'');
-      return '<li class="'+(far?'far':'')+'"><span class="n">'+(i+1)+'</span><span class="m"><b>'+esc(nd[0])+' <em>'+v+(v<nd[2]?'/'+nd[2]:'')+'점</em></b><small>'+esc(fx)+'</small>'
+      return '<li class="'+(far?'far':'')+'"><span class="n">'+(i+1)+'</span><span class="m"><b>'+esc(nd[0])+' <em>'+v+'점'+(v<nd[2]?' <small>(최대 '+nd[2]+')</small>':'')+'</em></b><small>'+esc(fx)+'</small>'
         +(rq?'<small class="lk">🔒 '+esc(legNd(rq[0])[0])+' '+rq[1]+'점 뒤에 열려요</small>':'')+'<small class="en">'+esc(LGT[+k[0]]+' · '+((D.en||{})[k]||''))+'</small></span>'
         +'<span class="c">'+(a===cum?a:a+'–'+cum)+'<small>'+(far?'점수 생기면':part?'지금 '+(can-a+1)+'점만':'번째 점')+'</small></span></li>'}).join('')+'</ol>';
   if(b.why&&b.why.length)h+='<ul>'+b.why.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>';
