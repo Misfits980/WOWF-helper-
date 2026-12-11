@@ -416,7 +416,7 @@ details.qf summary::-webkit-details-marker{display:none}
 .srow .qlv{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:6px;min-width:30px;text-align:center;line-height:22px}
 .srow.done{opacity:.55}.srow .ok{color:#9fdcb0}
 .chips.seg{margin-bottom:10px}
-/* 좁은 폰(390·360): 퀘스트 탭 보기 칩(레벨업·퀘스트창·지도·지역 목록)이 줄보다 길어 「지역 목록」이 잘렸음 → 넘치면 줄바꿈 (넓은 화면은 그대로) */@media (max-width:560px){#app.t-quest .chips.seg{flex-wrap:wrap}}
+/* 퀘스트 탭 칩 줄은 한 줄로 옆으로 밀기(사용자 2026-12-12 「원래 슬라이딩 형식이었는데」) — 예전 좁은 폰 줄바꿈은 뺌. 넘치면 오른쪽 끝을 흐리게(app.js qChipsFix가 .ovr) */#app.t-quest .chips{overscroll-behavior-x:contain}#app.t-quest .chips.ovr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
 .nextln{display:flex;align-items:center;gap:10px;margin:10px 2px;font-size:13px;color:var(--mute)}
 .nextln b{color:var(--ink,#eee)}
 .rall{margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:10px}
@@ -2562,7 +2562,7 @@ h4.pfg{margin:12px 0 4px;font-size:13px;color:#e8c06a}h4.pfg small{font-weight:4
 .flt2.pft{flex-wrap:wrap}
 .pfmk p{margin:2px 0}
 /* 퀘스트 탭 「모든 퀘스트」: 종류 칸·새 퀘스트 표시·아직 자료에 없는 퀘스트 */
-.chips.qkc{margin-bottom:2px;flex-wrap:wrap;row-gap:6px}
+.chips.qkc{margin-bottom:2px}
 .chip .n.nw,.zr.mz .nw{color:#8bf08b;opacity:1}
 .qadd{flex:none;font-size:10.5px;font-weight:700;line-height:1.5;padding:0 5px;border-radius:6px;color:#8bf08b;border:1px solid #3f7a3c;background:#8bf08b14;white-space:nowrap}
 .zdiv{font-size:12.5px;color:var(--mute);margin:10px 2px 6px;font-weight:600}
@@ -2742,7 +2742,7 @@ h4.pfg{margin:12px 0 4px;font-size:13px;color:#e8c06a}h4.pfg small{font-weight:4
 .dgc li button{background:none;border:0;padding:2px 0;color:var(--txt);font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:1px;width:100%}
 .dgc li button b{font-size:12.5px;font-weight:600}.dgc li button b i{font-style:normal}.dgc li button small{color:var(--mute);font-size:11.5px}
 .dgc li.dn{opacity:.55}.dgc li.dn::marker{color:var(--good)}
-.dgl{margin:12px 0 2px;font-size:11.5px;line-height:1.55;color:var(--mute)}
+/* 맨 아래 설명 — 예전 이름 .dgl은 던전 고르는 줄의 세로 글씨(.dchips .dgl)와 겹쳐서 글이 세로로 나왔음 */.dgleg{margin:12px 0 2px;font-size:11.5px;line-height:1.55;color:var(--mute)}
 .dgall{margin:2px 0 0}.dgall>summary{cursor:pointer;font-size:12px;color:var(--gold);padding:3px 0;list-style:none}.dgall>summary::-webkit-details-marker{display:none}.dgall>summary::before{content:'▸ '}.dgall[open]>summary::before{content:'▾ '}
 /* 퀘스트 탭 「추천·효율」·「만렙 할 일」 (effView) */
 .efchips{margin:-2px 0 6px}
@@ -2783,3 +2783,21 @@ h4.pfg{margin:12px 0 4px;font-size:13px;color:#e8c06a}h4.pfg small{font-weight:4
 .ahrh .m small .ahtag,.ahrh .m small .ahhot{margin-top:3px}
 /* 평판 카드: 언제 받은 평판인지 */
 .card .hd h3 .rpw{font-size:11.5px;font-weight:400;color:var(--mute);margin-left:4px;white-space:nowrap}
+/* 👥 파티 준비표 (던전 탭 「퀘스트」 맨 위) · 예전 목록 접기(dqfold) — 2026-12-12 */
+.dpp-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}.dpp-h b{font-size:15px;color:var(--gold)}.dpp-h small{color:var(--mute);font-size:12px}
+.dpp-sum{display:flex;gap:6px;margin:8px 0 2px;flex-wrap:wrap}.dpp-sum span{font-size:12.5px;border-radius:999px;padding:3px 10px;border:1px solid var(--line);background:var(--panel2)}
+.dpp-sum .e{border-color:#7a3a30;color:#ffb0a5}.dpp-sum .o{border-color:#2f6a3c;color:#8af59a}.dpp-sum b{color:inherit;margin-left:2px}
+.dpp-g{margin-top:12px;border-left:3px solid var(--line);padding-left:9px}.dpp-gn{border-left-color:#c0584a}.dpp-gu{border-left-color:#6e675a}.dpp-gs{border-left-color:#3f9a55}
+.dpp-gh b{font-size:13.5px}.dpp-gh b em{font-style:normal;color:var(--gold);margin-left:2px}.dpp-gh small{display:block;color:var(--mute);font-size:11.5px;margin:1px 0 4px}
+.dpp-gn .dpp-gh b{color:#ffb0a5}.dpp-gs .dpp-gh b{color:#8af59a}.dpp-gu .dpp-gh b{color:#d8cfb8}
+.dpp-r{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;margin:4px 0;padding:7px 9px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--txt);font:inherit;text-align:left;cursor:pointer}
+.dpp-r>i{font-style:normal;flex:none;font-size:15px}.dpp-r .m{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.dpp-r .m b{font-size:13px;font-weight:600;overflow-wrap:anywhere}.dpp-r .m small{font-size:11.5px;color:var(--mute);overflow-wrap:anywhere}
+.dpp-r .w,.dpp-r .ok{flex:none;font-size:11px;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.dpp-r .w{color:#ffd27a;background:rgba(255,190,80,.12);border:1px solid rgba(255,190,80,.35)}.dpp-r .ok{color:#9fd0ff;border:1px solid #3b6f9a}
+.dpp-more>summary{cursor:pointer;color:#e0c47a;font-size:12.5px;padding:8px 2px;list-style:none}.dpp-more>summary::-webkit-details-marker{display:none}
+.dpp-note{margin:10px 0 0;font-size:12px;color:var(--mute);line-height:1.5}
+.dqfold>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;min-height:36px}.dqfold>summary::-webkit-details-marker{display:none}
+.dqfold>summary b{font-size:14.5px;color:#e6cf93}.dqfold>summary small{color:var(--mute);font-size:12px;flex:1 1 160px;min-width:0}
+.dqfold .dqoc{margin-left:auto;color:#e0c47a;font-size:18px;line-height:1;transition:transform .15s;align-self:center}.dqfold[open]>summary .dqoc{transform:rotate(180deg)}
+.dqfold>.card{margin:8px 0 0;padding:0;border:0;background:none;box-shadow:none}
