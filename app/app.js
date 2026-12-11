@@ -1493,7 +1493,7 @@ function cmpSearch(c){const q=(ui.csrch||'').replace(/\s+/g,'');if(q.length<1)re
 /* ===== 세트 장비 (wowf.io 툴팁의 세트 정보) ===== */
 let _SETS=null;var SETV=0;/* 게임 세트 자료(전투정보실)가 새로 오면 +1 → 세트 목록·적중 계산 다시 */function setsIdx(){if(_SETS)return _SETS;const byNm={};ITEMS.forEach(it=>{(byNm[it.nm]=byNm[it.nm]||[]).push(it)});const S=[];const of={};
   const ofn={};(typeof D_SETS!=='undefined'?D_SETS:[]).forEach(([n,parts,bon,tot])=>{const ps=parts.map(pn=>{const a=byNm[pn]||[];return a.sort((x,y)=>y.lv-x.lv)[0]||null});if(!ps.some(Boolean))return;const o={n,parts,ps,bon,tot,N:Math.max(tot||0,parts.length)/* 게임 툴팁 (0/N) — 부위 이름이 N개보다 적은 세트(숲지기 등)도 6 */,pk:new Map()};S.push(o);ps.forEach(it=>{if(it)of[it.id]=o});parts.forEach(pn=>{ofn[pn]=o})});
-  setBlk(S,of,ofn);setGame(S,of,ofn,byNm);
+  setBlk(S,of,ofn);setVar(S,of);setGame(S,of,ofn,byNm);
   _SETS={S,of,ofn,byNm};return _SETS}
 /* 포에버 새 번호 세트 조각 (사용자 2026-12-12 「세트템을 제대로 꼈는데 적용이 안 돼」): 같은 세트가 번호 8개쯤 이어서 나오는데,
    부위 몇 개는 고전 이름과 달라(고결의 장갑 → 고결의 반장갑) 이름으로 못 맞춰 0조각으로 셌음.
@@ -1506,6 +1506,16 @@ function setBlk(S,of,ofn){const pre=o=>{let p=o.parts[0]||'';for(const pn of o.p
         if(!x.nm.startsWith(P)||x.cs!==a.cs)break;const xo=ofn[x.nm];if(xo&&xo!==o)break;if(sls.has(x.sl))break;sls.add(x.sl);blk.push(x)}}
       blk.forEach(x=>done.add(x.id));const got=new Set(blk.filter(x=>ofn[x.nm]===o).map(x=>o.parts.indexOf(x.nm)));
       for(const x of blk){if(ofn[x.nm]===o)continue;const k=slOf.findIndex((s,i)=>s&&s===x.sl&&!got.has(i));if(k<0)continue;got.add(k);of[x.id]=o;o.pk.set(x.id,k)}}}}
+/* 포에버 변형 세트: 같은 이름(우레의·야생의정수 …)인데 번호 8개씩 따로 묶인 종류(직업 특성별 다른 세트)는 기준 조각이 없어 setBlk가 못 이음.
+   이미 이어진 세트와 앞말·갑옷 종류가 같고 아무 세트에도 안 든 포에버 조각을, 부위가 겹치지 않는 가까운 번호끼리 한 벌로 묶음.
+   효과 글은 자료가 없어 빈 칸(점수·능력치 0) — 전투정보실 세트 정보가 오면 setGame이 그 번호를 게임 세트로 덮음 */
+function setVar(S,of){const pre=o=>{let p=o.parts[0]||'';for(const pn of o.parts)while(p&&!pn.startsWith(p))p=p.slice(0,-1);const k=p.lastIndexOf(' ');return k>=2?p.slice(0,k+1):''};
+  const base=new Map();for(const id in of){if(+id<200000)continue;const o=of[id];if(o.g||o.v)continue;const it=IT.get(+id);if(it&&!base.has(o))base.set(o,it.cs)}
+  const PN=new Set(S.flatMap(y=>y.parts));const add=[];for(const [o,cs] of base){const P=pre(o);if(!P||/^최고급/.test(P))continue;
+    const L=ITEMS.filter(x=>x.id>=200000&&!of[x.id]&&x.cs===cs&&x.nm.startsWith(P)&&x.sl&&!PN.has(x.nm)).sort((x,y)=>x.id-y.id);
+    const G=[];let g=null;for(const x of L){if(!g||x.id-g.a>7||x.id-g.last>3||g.sl.has(x.sl)){g={a:x.id,last:x.id,sl:new Set(),it:[]};G.push(g)}g.sl.add(x.sl);g.it.push(x);g.last=x.id}
+    G.filter(g=>g.it.length>=2).forEach((g,i,A)=>{const v={n:o.n+' · 다른 종류'+(A.length>1?' '+(i+1):''),parts:g.it.map(x=>x.nm),ps:g.it,bon:[],tot:o.N,N:o.N,pk:new Map(),v:1};g.it.forEach((x,k)=>{of[x.id]=v;v.pk.set(x.id,k)});add.push(v)})}
+  S.push(...add)}
 /* 게임이 알려 준 세트 (전투정보실 불러오기가 장비마다 받아 둠 · data/armory/chars.json 의 sets): 조각 번호·효과 글이 게임 그대로라 가장 정확.
    같은 번호는 이걸 먼저 씀 · 같은 이름의 툴팁 세트(고전)는 목록에서 뺌 · 효과 능력치는 같은 글의 툴팁 세트 값을 쓰고, 없으면 setStJs */
 function setGame(S,of,ofn,byNm){if(typeof ARM==='undefined'||!ARM)return;const G={};for(const A of Object.values(ARM))for(const [k,g] of Object.entries((A&&A.sets)||{})){if(g&&Array.isArray(g.it)&&g.it.length&&(!G[k]||g.it.length>G[k].it.length))G[k]=g}
@@ -1588,7 +1598,7 @@ const ownSet=(c,it)=>{if(!it)return false;const o=setOfIt(it);if(o)return setOwn
 /* 세트 한 칸: 머리 줄은 「착용 N/M」(효과가 켜지는 수) · 가방·은행에만 있는 조각은 「가진 것」으로 따로 · 조각 칩 ✓ 착용 / 🎒 가방·은행 */
 function setHtml(c,o,full){const own=setOwnP(o,setAllIds(c)),wr=setOwnP(o,setEqIds(c));const have=own.size,wear=wr.size,N=o.N;
   let h='<div class="setc"><div class="seth"><b>🧩 '+esc(o.n)+(o.g?' <small class="setg">게임 기준</small>':'')+'</b><em>착용 '+wear+'/'+N+'</em>'+(have>wear?'<small class="mute">가진 것 '+have+'</small>':'')+'</div><div class="setp">'+o.parts.map((pn,i)=>{const it=o.ps[i];const on=wr.has(i),bg=!on&&own.has(i);const tx=(on?'✓ ':bg?'🎒 ':'')+esc(pn);return it?'<button class="setpi'+(on?' own':bg?' bag':'')+'" data-a="info" data-k="'+it.id+'">'+tx+'</button>':'<span class="setpi'+(on?' own':bg?' bag':'')+'">'+tx+'</span>'}).join('')+(N>o.parts.length?'<span class="setpi" title="게임엔 '+N+'조각인데 나머지 이름은 아직 자료에 없어요">+'+(N-o.parts.length)+' 자료 없음</span>':'')+'</div>';
-  if(full||have)h+='<div class="setb">'+o.bon.map(([n,t,st])=>'<p class="'+(wear>=n?'on':'')+'"><b>('+n+')</b> '+esc(setTx(t))+(st&&Object.keys(st).length?' <small>· '+(wear>=n?'능력치에 더함':'점수에 넣음')+'</small>':'')+'</p>').join('')+'</div>';
+  if(full||have)h+='<div class="setb">'+(o.v&&!o.bon.length?'<p class="mute">포에버에서 새로 나온 종류라 효과 글 자료가 아직 없어요. 효과는 게임에서 확인하세요.</p>':'')+o.bon.map(([n,t,st])=>'<p class="'+(wear>=n?'on':'')+'"><b>('+n+')</b> '+esc(setTx(t))+(st&&Object.keys(st).length?' <small>· '+(wear>=n?'능력치에 더함':'점수에 넣음')+'</small>':'')+'</p>').join('')+'</div>';
   return h+'</div>'}
 /* 가진 조각이 있는 세트 (번호로 세트를 찾으니 같은 세트가 두 번 안 나옴) — 착용 많은 순 */
 function setsMine(c){const ids=setAllIds(c);const M=new Set();for(const id of ids){const o=setOfIt(IT.get(+id));if(o)M.add(o)}const eq=setEqIds(c);return [...M].map(o=>({o,w:setOwnP(o,eq).size,h:setOwnP(o,ids).size})).sort((a,b)=>b.w-a.w||b.h-a.h)}
