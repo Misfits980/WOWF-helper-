@@ -61,6 +61,14 @@ function gearDiag(c,html,t){
   console.log('  배열 열쇠:',JSON.stringify(Object.entries(keys).sort((a,b)=>b[1]-a[1]).slice(0,30)));
   console.log('  api 주소:',JSON.stringify(api));
   for(const k of ['"items":','"reqLevel":','"sourceTable":','"picks":']){const i=t.indexOf(k);if(i>=0)console.log('  ',k,i,JSON.stringify(t.slice(Math.max(0,i-120),i+200)))}
+  // 배열의 배열(줄마다 칸 순서로 적는 새 모양) 찾기
+  for(const m of t.matchAll(/"([A-Za-z_]\w*)":\[\[/g)){let v;try{v=grabAt(t,m.index+m[0].length-2)}catch(e){continue}
+    if(!Array.isArray(v)||v.length<20)continue;
+    console.log('  표',m[1],'줄',v.length,'앞',JSON.stringify(t.slice(Math.max(0,m.index-500),m.index)));
+    for(const r of [v[0],v[1],v.find(x=>JSON.stringify(x).length>400)||v[2]])console.log('    줄',JSON.stringify(r).slice(0,900))}
+  for(const m of t.matchAll(/"([A-Za-z_]\w*)":\["[A-Za-z_]\w*"(?:,"[A-Za-z_]\w*"){3,40}\]/g))console.log('  이름 목록',m[0].slice(0,400))
+  const st=t.indexOf('"sourceTable":');if(st>=0){try{const v=grabAt(t,st+14);console.log('  sourceTable 줄',v.length,JSON.stringify(v.slice(0,3)),'kind 값',JSON.stringify([...new Set(v.map(x=>x.kind))]))}catch(e){}}
+  for(const k of ['kinds','sourceKinds','kindNames','cols','columns','fields','schema','itemCols','keys']){const v=grabVal(t,k);if(v)console.log('  ',k,JSON.stringify(v).slice(0,500))}
 }
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const U={},PK=[];let gearOk=true;
