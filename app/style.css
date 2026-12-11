@@ -2060,6 +2060,8 @@ html.fits,html.fits body{overscroll-behavior-y:none}
 .setp{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}
 .setpi{font-size:12px;padding:3px 8px;border-radius:7px;border:1px solid var(--line);background:none;color:var(--mute)}
 .setpi.own{color:#9fd59f;border-color:#3d6b3d}
+.setpi.bag{color:#d8cfb8;border-style:dashed}
+.seth small.mute{font-size:11.5px;white-space:nowrap}.seth .setg{font-size:10.5px;font-weight:600;color:#9fc3e8;border:1px solid #35506b;border-radius:6px;padding:1px 5px;margin-left:4px;vertical-align:1px}
 .setb p{margin:3px 0;font-size:12.5px;color:var(--mute)}.setb p.on{color:#9fd59f}.setb b{color:inherit}
 .rmr i.rk{font-style:normal;font-size:11px;color:#ffcf6a;border:1px solid #6b5420;border-radius:6px;padding:0 5px;margin-left:4px}
 .rpk{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 4px;padding:8px 10px;border-radius:10px;background:#1a2230;border:1px solid #2f4a66}
