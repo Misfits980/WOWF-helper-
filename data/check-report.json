@@ -1470,13 +1470,6 @@
    ]
   ],
   [
-   "검은장막의 바지",
-   [
-    "22007:forg",
-    "226827:forg"
-   ]
-  ],
-  [
    "검은장막의 어깨갑옷",
    [
     "22008:forg",
@@ -1581,6 +1574,13 @@
    [
     "226779:forg",
     "22111:forg"
+   ]
+  ],
+  [
+   "검은장막의 바지",
+   [
+    "226827:forg",
+    "22007:forg"
    ]
   ],
   [
@@ -4051,6 +4051,10 @@
    "야수왕의 손목띠"
   ],
   [
+   "226905",
+   "죽음의 안개 허리띠"
+  ],
+  [
    "226910",
    "죽음의 안개 다리보호구"
   ],
@@ -4109,6 +4113,10 @@
   [
    "226977",
    "성령의 손목띠"
+  ],
+  [
+   "226978",
+   "성령의 장식끈"
   ],
   [
    "226979",
@@ -4785,14 +4793,6 @@
   [
    "16951",
    "심판의 손목띠"
-  ],
-  [
-   "16952",
-   "심판의 허리띠"
-  ],
-  [
-   "16954",
-   "심판의 다리갑옷"
   ]
  ],
  "앱이 못 읽는 능력치 이름": [],
@@ -4808,21 +4808,6 @@
    ""
   ],
   [
-   "퀘스트 · Saving the Best for Last",
-   14,
-   ""
-  ],
-  [
-   "퀘스트 · Just Compensation",
-   12,
-   ""
-  ],
-  [
-   "퀘스트 · Anthion's Parting Words",
-   12,
-   ""
-  ],
-  [
    "상인 · Brother Zendraas",
    9,
    ""
@@ -4830,16 +4815,6 @@
   [
    "상인 · Brother Zendraas",
    7,
-   ""
-  ],
-  [
-   "퀘스트 · An Earnest Proposition",
-   6,
-   ""
-  ],
-  [
-   "퀘스트 · Armaments of War",
-   5,
    ""
   ],
   [
@@ -4856,11 +4831,6 @@
    "퀘스트 · Forged Steel",
    4,
    "호드"
-  ],
-  [
-   "퀘스트 · The Legend of Korrak",
-   3,
-   ""
   ],
   [
    "퀘스트 · The Savior of Kalimdor",
@@ -4978,47 +4948,7 @@
    ""
   ],
   [
-   "퀘스트 · Shards of the Felvine",
-   1,
-   ""
-  ],
-  [
-   "퀘스트 · The Eye of Command",
-   1,
-   ""
-  ],
-  [
-   "퀘스트 · Paragons of Power: The Haruspex's Belt",
-   1,
-   ""
-  ],
-  [
-   "퀘스트 · Paragons of Power: The Haruspex's Bracers",
-   1,
-   ""
-  ],
-  [
-   "퀘스트 · Paragons of Power: The Confessor's Bindings",
-   1,
-   ""
-  ],
-  [
-   "퀘스트 · The Argent Hold",
-   1,
-   ""
-  ],
-  [
-   "퀘스트 · The Darkreaver Menace",
-   1,
-   ""
-  ],
-  [
    "퀘스트 · Argent Dawn Gloves",
-   1,
-   ""
-  ],
-  [
-   "퀘스트 · The Forging of Quel'Serrar",
    1,
    ""
   ],
@@ -5029,41 +4959,6 @@
   ],
   [
    "퀘스트 · Darkmoon Elementals Deck",
-   1,
-   ""
-  ],
-  [
-   "퀘스트 · Paragons of Power: The Freethinker's Breastplate",
-   1,
-   ""
-  ],
-  [
-   "퀘스트 · Paragons of Power: The Augur's Hauberk",
-   1,
-   ""
-  ],
-  [
-   "퀘스트 · Paragons of Power: The Predator's Mantle",
-   1,
-   ""
-  ],
-  [
-   "퀘스트 · Paragons of Power: The Haruspex's Tunic",
-   1,
-   ""
-  ],
-  [
-   "퀘스트 · Paragons of Power: The Confessor's Mantle",
-   1,
-   ""
-  ],
-  [
-   "퀘스트 · Paragons of Power: The Demoniac's Robes",
-   1,
-   ""
-  ],
-  [
-   "퀘스트 · Paragons of Power: The Illusionist's Robes",
    1,
    ""
   ],
@@ -5158,6 +5053,16 @@
    "호드"
   ],
   [
+   "퀘스트 · The Darkreaver Menace",
+   1,
+   "호드"
+  ],
+  [
+   "퀘스트 · A More Fitting Reward",
+   1,
+   ""
+  ],
+  [
    "퀘스트 · Anthion's Parting Words",
    1,
    ""
@@ -5230,7 +5135,7 @@
    "급조한 폭풍소환사"
   ]
  ],
- "게임에 착용 레벨 제한 없는 장비": 1551,
+ "게임에 착용 레벨 제한 없는 장비": 1549,
  "진행 순서 없는 던전": [],
  "지도 없는 던전": [],
  "요약": {
@@ -5248,9 +5153,9 @@
   "게임 값(애드온) 없는 장비": 1000,
   "방어도 없는 방어구(탱커 점수에 0)": 300,
   "앱이 못 읽는 능력치 이름": 0,
-  "영어로 남은 얻는 곳 이름": 73,
+  "영어로 남은 얻는 곳 이름": 54,
   "고를 템이 1개뿐인 퀘스트(직업별 보상?)": 13,
-  "게임에 착용 레벨 제한 없는 장비": 1551,
+  "게임에 착용 레벨 제한 없는 장비": 1549,
   "진행 순서 없는 던전": 0,
   "지도 없는 던전": 0
  }
