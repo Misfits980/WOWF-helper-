@@ -4869,16 +4869,16 @@ function raidPrep(c){const B=typeof D_METH!=='undefined'&&D_METH.bis;if(!B||!B.s
   h+=mFoldD('rp1','<b>🎯 레이드 프리셋</b> <small class="mute">적중 목표 · 능력치 순서</small>',p+'<p class="mute src">'+esc(by)+' · '+mLink(E.u,E.by+' 원문')+(E.u2?' · '+mLink(E.u2,'능력치 글'):'')+'</p>',true);
   /* ② 레이드 전 BiS */
   const have=id=>Object.values(c.eq||{}).includes(id)?'eq':ownedOf(c,id);const HV={eq:'✓ 착용',bag:'✓ 가방',bank:'✓ 은행'};
-  const ids=E.r.map(r=>r[1]).filter(id=>id&&IT.get(id));const need=own?ids.filter(id=>!have(id)):[];const allW=need.length&&need.every(id=>isWish(c,id));const got=own?ids.length-need.length:0;
+  const NA=r=>/얼라이언스는 못 받아요/.test(r[4]||'');const ids=E.r.filter(r=>!NA(r)).map(r=>r[1]).filter(id=>id&&IT.get(id));const need=own?ids.filter(id=>!have(id)):[];const allW=need.length&&need.every(id=>isWish(c,id));const got=own?ids.length-need.length:0;
   const rows=E.r.map(r=>{const id=r[1],it=id&&IT.get(id),hv=own&&it&&have(id);
-    return '<li'+(hv?' class="own"':'')+'><b class="mlv">'+esc(r[0])+'</b>'+rpItem(id,r[2])+(hv?' <small class="mtag">'+HV[hv]+'</small>':'')+(own&&it&&!hv?'<button class="krst'+(isWish(c,id)?' on':'')+'" data-a="wish" data-k="'+id+'" aria-pressed="'+isWish(c,id)+'" aria-label="장비 목표로 찜">⭐</button>':'')
+    return '<li'+(hv?' class="own"':'')+'><b class="mlv">'+esc(r[0])+'</b>'+rpItem(id,r[2])+(hv?' <small class="mtag">'+HV[hv]+'</small>':'')+(own&&it&&!hv&&!NA(r)?'<button class="krst'+(isWish(c,id)?' on':'')+'" data-a="wish" data-k="'+id+'" aria-pressed="'+isWish(c,id)+'" aria-label="장비 목표로 찜">⭐</button>':'')
       +'<small class="mute krs">'+esc(r[3])+'</small>'+(r[4]?'<small class="krw">'+esc(r[4])+'</small>':'')+'</li>'}).join('');
   const b2=(own?'<p class="note">⭐ 찜하면 장비 목표가 돼요 — 로드맵 「🎯 부위별 목표 템」과 퀘스트 동선에 들어가요. 템을 누르면 어디서 얻는지 나와요.</p>':'<p class="note">템을 누르면 어디서 얻는지 나와요.</p>')
     +'<ul class="mlist krb">'+rows+'</ul>'
     +(own&&need.length?'<button class="btn sm'+(allW?' ghost':'')+' full" data-a="bisw" data-k="'+esc(k)+'">'+(allW?'BiS 찜 '+need.length+'개 빼기':'안 가진 BiS '+need.length+'개 전부 찜하기')+'</button>':'')
     +'<p class="note">1페이즈 레이드 BiS는 '+esc(E.by)+' 글에 아직 「작성 중」이에요. 채워지면 매주 확인 때 넣을게요 — 그 전엔 아래 레이드 템을 보세요.</p>'
     +'<p class="mute src">'+esc(E.by)+' 「'+esc(E.tb||'레이드 전 BiS')+'」 표 · 영어 이름만 있는 템은 아직 한글 이름을 못 찾은 것 · '+mLink(E.u,E.by+' 원문')+'</p>';
-  h+=mFoldD('rp2','<b>🛡 '+esc(E.tb||'레이드 전 BiS')+'</b> <small class="mute">'+E.r.length+'칸'+(own?' · '+got+'/'+ids.length+' 있음':'')+'</small>',b2,true);
+  h+=mFoldD('rp2','<b>🛡 '+esc(E.tb||'레이드 전 BiS')+'</b> <small class="mute">'+E.r.length+'칸'+(own?' · 가진 것 '+got+'개':'')+'</small>',b2,true);
   /* ③ 1페이즈 레이드 템 — 내 방어구 종류·목·등·반지·장신구·무기 + 내 T1 증표 */
   const R=D_METH.raid;if(R&&R.r){const ST=(D_METH.t1||{}).sets||{};const my=Object.keys(ST).find(x=>(ST[x][1]||[]).includes(cls));const AR=CL_ARMOR[cls];const G={a:{},w:{},u:{}};
     R.r.forEach(r=>r.b.forEach(b=>b.i.forEach(x=>{const s=x[2]||'';if(!s||/도안|조각|책|가방/.test(s))return;if(x[3]){if(x[3]!==my)return}else{const a=RP_ARM.find(t=>s.split(' ').includes(t));if(a&&a!==AR)return}
@@ -6787,7 +6787,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='specack'){c[ui.tab==='gear'&&dspView(c)._dsp===2?'specAck2':'specAck']=k;save();rerender(true);return}
   if(a==='rps'){rpKey(c);ui.rp.k=k;rerender(true);return}
   if(a==='rpc'){rpKey(c);const S=(D_CLS[k]||{specs:[]}).specs;ui.rp.k=k+'/'+(k===c.cls?c.spec:(S[0]||{}).id);rerender(true);return}
-  if(a==='bisw'){const E=D_METH.bis&&D_METH.bis.s[k];if(!E)return;const hv=id=>Object.values(c.eq||{}).includes(id)||!!ownedOf(c,id);const need=E.r.map(r=>r[1]).filter(id=>id&&IT.get(id)&&!hv(id));c.wish=c.wish||[];
+  if(a==='bisw'){const E=D_METH.bis&&D_METH.bis.s[k];if(!E)return;const hv=id=>Object.values(c.eq||{}).includes(id)||!!ownedOf(c,id);const need=E.r.filter(r=>!/얼라이언스는 못 받아요/.test(r[4]||'')).map(r=>r[1]).filter(id=>id&&IT.get(id)&&!hv(id));c.wish=c.wish||[];
     if(need.every(id=>c.wish.includes(id))){c.wish=c.wish.filter(id=>!need.includes(id));toast('BiS 찜 '+need.length+'개를 뺐어요')}else{const add=need.filter(id=>!c.wish.includes(id));c.wish.push(...add);toast('⭐ BiS '+add.length+'개 찜했어요 · 로드맵 「부위별 목표 템」에 들어가요')}save();rerender(true);return}
   if(a==='hitt'){c.hitT=k==='boss'?'boss':'mob';save();rerender(true);return}
   if(a==='unkok'){c.mq=c.mq||{};const id=+k,was=c.mq[id];const X=QDB&&QDB.get(id);c.mq[id]=1;if(c.unkL)delete c.unkL[id];save();toastUndo('「'+((X&&X.n)||'')+'」 끝냄으로 표시 · 이어지는 퀘스트를 단계에 넣었어요',()=>{const cc=me();if(!cc)return;if(was)cc.mq[id]=was;else delete cc.mq[id];save();rerender(true)});rerender(true);return}
