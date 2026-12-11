@@ -4114,8 +4114,8 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 .kmeth .mp{margin:2px 0;font-size:calc(13.5px*var(--fs,1));line-height:1.6}
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
-<script src="app-data.js?v=f5ff6987" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* va60003 @12/11 21:02 */
+<script src="app-data.js?v=2d7ad9e7" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
+<script>/* v101001 @12/12 00:22 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -4128,7 +4128,7 @@ const SBX=PVP||QA;
 const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);if(UI2&&typeof document!=='undefined')document.documentElement.classList.add('ui2');
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
-const BUILD='12/11 21:02';
+const BUILD='12/12 00:22';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -7001,7 +7001,7 @@ const goldTxt=cp=>{cp=Math.max(0,Math.floor(cp||0));const g=Math.floor(cp/10000)
 const AH_URL='https://raw.githubusercontent.com/Misfits980/WOWF-helper-/ah-data/';
 const AH_K=[1,5,20,50,100,200,500,1000],AH_OLD=6*36e5;
 let AHS=(()=>{try{const v=JSON.parse(localStorage.getItem(LSK('wowf_ahsv'))||'null');return v&&typeof v==='object'&&v.hs?v:{idx:null,hs:{}}}catch(e){return {idx:null,hs:{}}}})();
-let AH_AT=0,AH_BUSY=false,AH_ERR=0;
+let AH_AT=0,AH_BUSY=false,AH_ERR=0,AH_NONE=0;/* AH_NONE: 시세 가지(ah-data)가 아직 없음(404) — 블리자드 키를 넣기 전 */
 const ahSave=()=>{try{localStorage.setItem(LSK('wowf_ahsv'),JSON.stringify(AHS))}catch(e){}};
 /* 캐릭터 서버 이름: 애드온으로 불러온 서버(c.realm) → 전투정보실 연결(kr/이름-서버) */
 const ahRealm=c=>{if(!c)return '';if(c.realm)return c.realm;const a=String(c.arm||'').split('/')[1]||'';const i=a.indexOf('-');return i>0?a.slice(i+1):''};
@@ -7013,7 +7013,7 @@ function ahHouse(c){const I=AHS.idx;if(!I||!Array.isArray(I.h)||!I.h.length)retu
   return A.length===1?A[0]:null}
 /* 시세 받기: 앱 열 때 · 30분마다 · 다시 볼 때(10분 넘었으면) · 경매장을 고를 때 */
 async function ahFetch(force){if(AH_BUSY||(!force&&Date.now()-AH_AT<10*60e3))return;AH_BUSY=true;AH_AT=Date.now();let ch=false;
-  try{const r=await fetch(AH_URL+'index.json?t='+Math.floor(Date.now()/6e5),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const I=await r.json();if(!I||!Array.isArray(I.h))throw new Error('index');
+  try{const r=await fetch(AH_URL+'index.json?t='+Math.floor(Date.now()/6e5),{cache:'no-store'});if(!r.ok){AH_NONE=r.status===404?1:0;throw new Error('HTTP '+r.status)}const I=await r.json();if(!I||!Array.isArray(I.h))throw new Error('index');AH_NONE=0;
     if(!AHS.idx||AHS.idx.t!==I.t)ch=true;AHS.idx=I;
     const want=new Set();DB.list.forEach(x=>{const H=ahHouse(x);if(H)want.add(H.k)});
     for(const k of want){const H=I.h.find(h=>h.k===k);const B=AHS.hs[k];if(!H||(B&&B.t===H.t))continue;
@@ -7066,7 +7066,7 @@ const ahG=cp=>{cp=Math.max(0,Math.round(cp||0));const g=Math.floor(cp/10000),sv=
 const ahAge=t=>{const h=(Date.now()-t)/36e5;return h<1?Math.max(1,Math.round(h*60))+'분 전':h<48?Math.round(h)+'시간 전':Math.round(h/24)+'일 전'};
 /* 시세 상태 한 줄(장보기·견적 위): 어느 경매장 · 몇 분 전 · 못 받았으면 그렇다고 · 서버를 모르면 고르기 */
 function ahNote(c){const I=AHS.idx,H=ahHouse(c),P=H&&ahPick(c);const ic='<span class="ahi"></span>';
-  if(!I)return '<p class="ahn none">'+ic+'<span>'+(AH_ERR?'경매장 시세를 아직 받지 못했어요 · 잠시 뒤 다시 받아요':'경매장 시세를 받는 중…')+'</span></p>';
+  if(!I)return '<p class="ahn none">'+ic+'<span>'+(AH_NONE?'경매장 시세는 아직 연결 전이에요':AH_ERR?'경매장 시세를 아직 받지 못했어요 · 잠시 뒤 다시 받아요':'경매장 시세를 받는 중…')+'</span></p>';
   const A=(I.h||[]).filter(h=>h.f==='a');
   if(!H||ui.ahPk)return '<div class="ahn pick">'+ic+'<span>어느 서버 경매장 시세를 볼까요?'+(!H&&ahRealm(c)?' <small>(「'+esc(ahRealm(c))+'」 서버를 목록에서 못 찾았어요)</small>':'')+'<span class="ahhs">'+A.map(h=>'<button class="chip'+(H&&H.k===h.k?' on':'')+'" data-a="ahh" data-k="'+esc(h.k)+'">'+esc(ahHName(h))+'</button>').join('')+'</span></span></div>';
   if(!P)return '<p class="ahn none">'+ic+'<span>'+esc(ahHName(H))+' 경매장 시세를 받는 중…</span></p>';
@@ -8978,7 +8978,7 @@ function methRoad(c){const R=typeof D_METH!=='undefined'&&D_METH.road;if(!R)retu
   b2+='<h4>🔑 상층 열쇠 「승천의 인장」 '+mQpHtml(c,ub,R.ubrs.lv)+'</h4>'+tip(R.ubrs.pts)+'<p class="mute src">'+mLink(R.ubrs.u,'Method 상층 열쇠')+' · '+esc(R.ubrs.d)+'</p>';
   b2+='<h4>🐉 오닉시아 입장 「비룡불꽃 아뮬렛」 '+mQpHtml(c,on,R.ony.lv)+'</h4>'+tip(R.ony.pts)+'<p class="mute src">'+mLink(R.ony.u,'Method 오닉시아 입장')+' · '+esc(R.ony.d)+'</p>';
   b2+='<h4>🧩 0.5티어 연계 <small class="mute">'+(T05.lv||58)+'레벨부터</small></h4>'+tip((T05.pts||[]).slice(1))+'<div class="mbtn">'+go('quest:tier','티어 퀘스트 칸')+'</div><p class="mute src">'+mLink(T05.u,'Method 0티어·0.5티어')+' · '+esc(T05.d||'')+'</p>';
-  {const rp=[[529,'0.5티어 3·4부에 우호가 있어야 해요'],[2765,'제작 T1(어깨·손·다리·발)에 필요해요'],[2819,'레이드 인장 보상']].map(([id,why])=>{const F=FAC[id];return F?'<li><b>'+esc(F.nm)+'</b> — '+esc(why)+'<br><small class="mute">'+esc(F.how||'')+'</small></li>':''}).join('');
+  {const rp=[[529,'0.5티어 3·4부에 우호가 있어야 해요'],[2765,'제작 T1(어깨·손·다리·발)에 필요해요'],[2819,'레이드 인장 보상']].map(([id,why])=>{const F=FAC[id];return F?'<li><b>'+esc(F.nm)+'</b> — '+esc(why)+'<br><small class="mute">'+esc((F.how||'').split(' · ').filter(x=>!(/제작 T1/.test(why)&&/제작 T1/.test(x))).join(' · '))+'</small></li>':''}).join('');
     b2+='<h4>🏅 평판</h4><ul>'+rp+'</ul><div class="mbtn">'+go('home:rep','내 평판 보기')+'</div>'}
   /* ③ 60 레이드 */
   let b3=ul((R.raid||[]).map(r=>'<li><b>'+esc(r[0])+'</b> <small class="mute">'+esc(r[1])+'</small></li>'));
