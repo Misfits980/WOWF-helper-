@@ -1,7 +1,7 @@
 1~퀘스트 · 희귀 서적~/forever/quest/91777
 1~퀘스트 · 반납 기한 초과~/forever/quest/96800
 1~퀘스트 · 도서관의 친구~/forever/quest/78150
-1~퀘스트 · 젤토스의 뿔~
+1~퀘스트 · 젤토스의 뿔~/forever/quest/78307
 1~알카즈 감옥 · 퀘스트 보상~dg:alcaz-prison
 1~크롤도크 보루 · 퀘스트 보상~dg:kroldok-stronghold
 1~달라란 · 퀘스트 보상~dg:city-of-dalaran
@@ -334,8 +334,9 @@
 0~달라란 · 무덤 기사 아트렉시스~dg:city-of-dalaran
 0~스톰윈드 지하감옥 · 햄혹~dg:stockade
 0~가시덩굴 우리 · 루구그~dg:razorfen-kraul
-1~퀘스트 · 보스카의 눈~
+1~퀘스트 · 보스카의 눈~/forever/quest/78699
 1~퀘스트 · 반짝이는 초승달 목걸이~/forever/quest/98027
+1~퀘스트 · 가시덩굴 우리의 대모~/forever/quest/1101
 1~퀘스트 · 비밀결사대 암살자~/forever/quest/505
 3~드랍 · 가르넥 찰스컬~
 0~가시덩굴 우리 · 죽음의예언자 잘그바~dg:razorfen-kraul
@@ -364,7 +365,7 @@
 0~달라란 · 마나 포식자~dg:city-of-dalaran
 0~달라란 · 불안정한 파수꾼~dg:city-of-dalaran
 0~달라란 · 외면받는 린~dg:city-of-dalaran
-1~퀘스트 · 길 잃은 이의 안부~
+1~퀘스트 · 길 잃은 이의 안부~/forever/quest/88758
 1~퀘스트 · 바르톨로의 설인 모피 망토~/forever/quest/565
 3~드랍 · 사령관 펠스트롬~
 3~드랍 · 펜로스~
@@ -538,6 +539,7 @@
 1~퀘스트 · 현상수배: 감독관 말토류스~/forever/quest/7701
 1~퀘스트 · 불 공격!~/forever/quest/3463
 0~가라앉은 사원 · 아탈알라리온~dg:temple-of-atal-hakkar
+3~드랍 · 자에데나르 지옥사냥개~
 0~마라우돈 · 정원사 메슬로크~dg:maraudon
 0~마라우돈 · 녹시온~dg:maraudon
 0~마라우돈 · 칼날채찍~dg:maraudon
@@ -585,15 +587,29 @@
 0~검은바위 나락 · 플러거 스파즈링~dg:blackrock-depths
 1~퀘스트 · 룬매듭~/forever/quest/6031
 3~드랍 · 스칼로맨스 숙련사제~
-1~퀘스트 · 최고검투사의 징표~/forever/quest/7838
 8~상인 · 라흐라~
 7~상인 · 라흐라~
 1~퀘스트 · 트롤의 깃털~/forever/quest/8422
 1~퀘스트 · 북방의 마른가지일족~/forever/quest/8461
-1~퀘스트 · Just Compensation~
+1~퀘스트 · 정당한 보상~/forever/quest/8937
+1~퀘스트 · 정당한 보상~/forever/quest/8944
+1~퀘스트 · 정당한 보상~/forever/quest/8935
+1~퀘스트 · 정당한 보상~/forever/quest/8941
+1~퀘스트 · 정당한 보상~/forever/quest/8932
+1~퀘스트 · 정당한 보상~/forever/quest/8939
+1~퀘스트 · 정당한 보상~/forever/quest/8936
+1~퀘스트 · 정당한 보상~/forever/quest/8943
 3~드랍 · 파이너스 다크바이어~
 3~드랍 · 그리즐~
+1~퀘스트 · 정당한 보상~/forever/quest/8926
+1~퀘스트 · 정당한 보상~/forever/quest/8927
+1~퀘스트 · 정당한 보상~/forever/quest/8931
+1~퀘스트 · 정당한 보상~/forever/quest/8938
+1~퀘스트 · 정당한 보상~/forever/quest/8934
+1~퀘스트 · 정당한 보상~/forever/quest/8940
+1~퀘스트 · 정당한 보상~/forever/quest/8933
 1~모크바르의 퀘스트~
+1~퀘스트 · 정당한 보상~/forever/quest/8942
 1~Deliana의 퀘스트~
 1~퀘스트 · 예언자 잠말란~/forever/quest/1446
 6~상인 · Zippie Fizzbolt~
@@ -683,15 +699,17 @@
 0~스트라솔름: 후문 · 네룹엔칸~dg:stratholme-dead
 0~검은바위 첨탑 하층 · 대장군 부네~dg:lower-blackrock-spire
 0~스칼로맨스 · 학자 테올렌 크라스티노브~dg:scholomance
+0~스트라솔름: 후문 · 냉혈한 말레키~dg:stratholme-dead
 0~스트라솔름: 정문 · 기록관 갈포드~dg:stratholme-live
 0~스트라솔름: 후문 · 남작부인 아나스타리~dg:stratholme-dead
 0~스칼로맨스 · 현자 폴켈트~dg:scholomance
 0~스칼로맨스 · 들창어금니~dg:scholomance
+0~스트라솔름: 정문 · 발나자르~dg:stratholme-live
 0~스칼로맨스 · 사자 키르토노스~dg:scholomance
 0~스트라솔름: 후문 · 먹보 람스타인~dg:stratholme-dead
 0~혈투의 전장: 동쪽 · 칼날바람 알진~dg:dire-maul-east
 3~드랍 · 불가사의한 피조물~
-1~퀘스트 · Shards of the Felvine~
+1~퀘스트 · 악령덩굴 조각~/forever/quest/5526
 0~스칼로맨스 · 마르두크 블랙풀~dg:scholomance
 1~퀘스트 · 예킨야와의 대면~/forever/quest/8181
 1~퀘스트 · 현상 수배: 사막의 난폭자 죽음의 갈고리~/forever/quest/8283
@@ -722,7 +740,6 @@
 0~검은바위 첨탑 하층 · 흉포한 기즈룰~dg:lower-blackrock-spire
 0~검은바위 첨탑 상층 · 괴수~dg:upper-blackrock-spire
 0~검은바위 첨탑 상층 · 대족장 렌드 블랙핸드~dg:upper-blackrock-spire
-1~퀘스트 · The Eye of Command~
 0~혈투의 전장: 서쪽 · 츄지~dg:dire-maul-west
 1~혈투의 전장: 북쪽 · 퀘스트 보상~dg:dire-maul-north
 0~혈투의 전장: 북쪽~dg:dire-maul-north
@@ -734,11 +751,38 @@
 1~퀘스트 · Kezan's Taint~
 1~퀘스트 · Zandalarian Shadow Talisman~
 1~퀘스트 · The Maelstrom's Tendril~
-1~퀘스트 · Anthion's Parting Words~
-1~퀘스트 · Saving the Best for Last~
+1~퀘스트 · 안시온의 작별 인사~/forever/quest/8959
+1~퀘스트 · 안시온의 작별 인사~/forever/quest/9022
+1~퀘스트 · 은혜의 보답~/forever/quest/9006
+1~퀘스트 · 마지막 보은~/forever/quest/9013
+1~퀘스트 · 안시온의 작별 인사~/forever/quest/8956
+1~퀘스트 · 안시온의 작별 인사~/forever/quest/9020
+1~퀘스트 · 은혜의 보답~/forever/quest/9004
+1~퀘스트 · 마지막 보은~/forever/quest/9010
+1~퀘스트 · 은혜의 보답~/forever/quest/9000
+1~퀘스트 · 마지막 보은~/forever/quest/9008
+1~퀘스트 · 안시온의 작별 인사~/forever/quest/8952
+1~퀘스트 · 안시온의 작별 인사~/forever/quest/9017
+1~퀘스트 · 안시온의 작별 인사~/forever/quest/8953
+1~퀘스트 · 안시온의 작별 인사~/forever/quest/9018
+1~퀘스트 · 은혜의 보답~/forever/quest/9001
+1~퀘스트 · 마지막 보은~/forever/quest/9014
+1~퀘스트 · 은혜의 보답~/forever/quest/9005
+1~퀘스트 · 마지막 보은~/forever/quest/9012
+1~퀘스트 · 안시온의 작별 인사~/forever/quest/8958
+1~퀘스트 · 안시온의 작별 인사~/forever/quest/9021
+1~퀘스트 · 은혜의 보답~/forever/quest/9003
+1~퀘스트 · 마지막 보은~/forever/quest/9009
+1~퀘스트 · 안시온의 작별 인사~/forever/quest/8955
+1~퀘스트 · 안시온의 작별 인사~/forever/quest/9019
 3~드랍 · 제왕 다그란 타우릿산~
 1~퀘스트 · 영웅을 위한 전투 장비: 여명회에 약간 우호적~/forever/quest/9222
 3~드랍 · 발자폰~
+1~퀘스트 · 안시온의 작별 인사~/forever/quest/8951
+1~퀘스트 · 안시온의 작별 인사~/forever/quest/9016
+1~퀘스트 · 은혜의 보답~/forever/quest/9002
+1~퀘스트 · 안시온의 작별 인사~/forever/quest/8954
+1~퀘스트 · 안시온의 작별 인사~/forever/quest/8957
 6~PvP 보상~
 5~PvP 보상~
 7~PvP 보상~
@@ -748,11 +792,11 @@
 0~검은아귀 요새 · 꺾이지 않는 해골주둥이~dg:blackmaw-hold
 0~검은아귀 요새 · 마른아귀~dg:blackmaw-hold
 0~검은바위 첨탑 하층 · 수정 맹독거미~dg:lower-blackrock-spire
+1~스트라솔름: 후문 · 퀘스트 보상~dg:stratholme-dead
 1~스트라솔름: 정문 · 퀘스트 보상~dg:stratholme-live
 0~스트라솔름: 정문 · 우체국장 말로운~dg:stratholme-live
 0~스칼로맨스~dg:scholomance
 0~스트라솔름: 후문 · 남작 리븐데어~dg:stratholme-dead
-1~스트라솔름: 후문 · 퀘스트 보상~dg:stratholme-dead
 0~혈투의 전장: 서쪽 · 일샨나 레이븐오크~dg:dire-maul-west
 0~혈투의 전장: 서쪽 · 마술사 칼렌드리스~dg:dire-maul-west
 0~혈투의 전장: 서쪽 · 굽이나무 텐드리스~dg:dire-maul-west
@@ -766,9 +810,8 @@
 1~퀘스트 · 마력의 보물: 수렵꾼의 허리띠~/forever/quest/8066
 1~퀘스트 · 마력의 보물: 개혁가의 어깨보호대~/forever/quest/8072
 1~퀘스트 · 마력의 보물: 개혁가의 팔보호구~/forever/quest/8063
-1~퀘스트 · Paragons of Power: The Haruspex's Belt~
-1~퀘스트 · Paragons of Power: The Haruspex's Bracers~
-1~퀘스트 · Paragons of Power: The Confessor's Bindings~
+1~퀘스트 · 마력의 보물: 제사장의 팔보호구~/forever/quest/8057
+1~퀘스트 · 마력의 보물: 성자의 허리띠~/forever/quest/8070
 1~퀘스트 · 마력의 보물: 성자의 손목띠~/forever/quest/8061
 1~퀘스트 · 마력의 보물: 환영술사의 어깨보호대~/forever/quest/8068
 1~퀘스트 · 마력의 보물: 환영술사의 손목띠~/forever/quest/8060
@@ -781,44 +824,46 @@
 0~검은아귀 요새 · 장로 주술사 핏빛갈기~dg:blackmaw-hold
 0~검은아귀 요새 · 속박 풀린 영혼~dg:blackmaw-hold
 3~드랍 · 아주로우스~
-1~퀘스트 · Breastplate of the Chromatic Flight~
-1~퀘스트 · Legplates of the Chromatic Defier~
-1~퀘스트 · The Argent Hold~
+1~퀘스트 · 오색용군단 흉갑~/forever/quest/5166
+1~퀘스트 · 오색 파멸자의 다리갑옷~/forever/quest/5167
+1~퀘스트 · 여명회의 궤~/forever/quest/5265
 0~스트라솔름: 후문 · 뾰족바위~dg:stratholme-dead
-0~스트라솔름: 후문 · 냉혈한 말레키~dg:stratholme-dead
 0~스칼로맨스 · 암흑스승 간들링~dg:scholomance
 3~드랍 · 군주 신슬레이어~
 1~퀘스트 · 붉은십자군 예언자, 데메트리아~/forever/quest/6148
 1~퀘스트 · 질서 회복~/forever/quest/6187
 0~혈투의 전장: 서쪽 · 이몰타르~dg:dire-maul-west
 0~혈투의 전장: 서쪽 · 왕자 토르텔드린~dg:dire-maul-west
-1~퀘스트 · Garona: A Study on Stealth and Treachery~
-1~퀘스트 · Harnessing Shadows~
-1~퀘스트 · The Arcanist's Cookbook~
-1~퀘스트 · Holy Bologna: What the Light Won't Tell You~
-1~퀘스트 · The Emerald Dream...~
-1~퀘스트 · Frost Shock and You~
-1~퀘스트 · The Light and How To Swing It~
-1~퀘스트 · The Greatest Race of Hunters~
+1~퀘스트 · 가로나: 은신과 기만에 대한 연구~
+1~퀘스트 · 지배의 그림자~
+1~퀘스트 · 신비술사의 요리책~
+1~퀘스트 · 성스러운 볼로냐: 빛이 알려주지 않는 것들~
+1~퀘스트 · 에메랄드의 꿈...~
+1~퀘스트 · 냉기 충격과 주술~
+1~퀘스트 · 빛과 정의에 관하여~
+1~퀘스트 · 사냥꾼의 위대한 혈통~
 0~혈투의 전장: 북쪽 · 대장 크롬크러쉬~dg:dire-maul-north
 3~드랍 · 칼날바람~
 0~혈투의 전장: 서쪽 · 군주 헬누라스~dg:dire-maul-west
 0~스칼로맨스 · 죽음의 기사 다크리버~dg:scholomance
-1~퀘스트 · The Darkreaver Menace~
 1~퀘스트 · 지원자의 전투장비~/forever/quest/8548
 1~퀘스트 · 신념의 전투장비~/forever/quest/8574
 0~스칼로맨스 · 코르모크~dg:scholomance
 0~스트라솔름: 정문 · 소도스~dg:stratholme-live
 0~검은아귀 요새 · 바록스 블릭후프~dg:blackmaw-hold
-0~스트라솔름: 정문 · 발나자르~dg:stratholme-live
 0~검은바위 첨탑 상층 · 사령관 드라키사스~dg:upper-blackrock-spire
 1~검은바위 첨탑 상층 · 퀘스트 보상~dg:upper-blackrock-spire
 3~드랍 · 나락의 군주~
 1~혈투의 전장: 서쪽 · 퀘스트 보상~dg:dire-maul-west
 0~혈투의 전장: 북쪽 · 왕 고르독~dg:dire-maul-north
-1~퀘스트 · The Legend of Korrak~
+1~퀘스트 · 콜라크의 전설~/forever/quest/7181
+1~퀘스트 · 피의 광전사 콜라크~/forever/quest/7202
 3~드랍 · 얼음군주 로크홀라~
-1~퀘스트 · Armaments of War~
+1~퀘스트 · 전쟁 장비~/forever/quest/8376
+1~퀘스트 · 전쟁 장비~/forever/quest/8377
+1~퀘스트 · 전쟁 장비~/forever/quest/8378
+1~퀘스트 · 전쟁 장비~/forever/quest/8381
+1~퀘스트 · 전쟁 장비~/forever/quest/8379
 0~검은바위 첨탑 상층 · 군주 발타라크~dg:upper-blackrock-spire
 1~퀘스트 · Argent Dawn Gloves~
 0~구체자의 정원 · 티타노사우루스~dg:shapers-terrace
@@ -830,7 +875,7 @@
 0~구체자의 정원~dg:shapers-terrace
 3~드랍 · 지휘관 칼 필립스~
 3~드랍 · 마그마다르~
-1~퀘스트 · The Forging of Quel'Serrar~
+1~퀘스트 · 쿠엘세라 검 만들기~
 1~퀘스트 · For All To See~
 3~드랍 · 라그나로스~
 3~드랍 · 설퍼론 사자~
@@ -845,14 +890,14 @@
 3~드랍 · 검은날개 역술사~
 1~퀘스트 · 1200 Tickets - Amulet of the Darkmoon~
 1~퀘스트 · 마력의 보물: 구원자의 흉갑~/forever/quest/8079
-1~퀘스트 · Paragons of Power: The Freethinker's Breastplate~
-1~퀘스트 · Paragons of Power: The Augur's Hauberk~
-1~퀘스트 · Paragons of Power: The Predator's Mantle~
-1~퀘스트 · Paragons of Power: The Haruspex's Tunic~
-1~퀘스트 · Paragons of Power: The Confessor's Mantle~
+1~퀘스트 · 마력의 보물: 자유사상가의 흉갑~/forever/quest/8055
+1~퀘스트 · 마력의 보물: 점술가의 갑옷~/forever/quest/8075
+1~퀘스트 · 마력의 보물: 수렵꾼의 어깨보호대~/forever/quest/8067
+1~퀘스트 · 마력의 보물: 제사장의 튜닉~/forever/quest/8065
+1~퀘스트 · 마력의 보물: 성자의 어깨보호대~/forever/quest/8071
 3~드랍 · 주술사 진도~
-1~퀘스트 · Paragons of Power: The Demoniac's Robes~
-1~퀘스트 · Paragons of Power: The Illusionist's Robes~
+1~퀘스트 · 마력의 보물: 악령술사의 로브~/forever/quest/8077
+1~퀘스트 · 마력의 보물: 환영술사의 로브~/forever/quest/8069
 1~퀘스트 · A Collection of Heads~
 3~드랍 · 왕자 스칼레녹스~
 3~드랍 · 군주 스퀄~
@@ -865,7 +910,7 @@
 1~퀘스트 · The Qiraji Conqueror~
 1~퀘스트 · The Path of the Invoker~
 1~퀘스트 · The Grand Invoker~
-1~퀘스트 · Imperial Qiraji Armaments~
+1~퀘스트 · 제국의 퀴라지 무기~
 1~퀘스트 · 제국의 퀴라지 표장~
 1~퀘스트 · Conqueror's Crown~
 1~퀘스트 · Conqueror's Spaulders~
@@ -911,7 +956,6 @@
 1~퀘스트 · Avenger's Pauldrons~
 1~퀘스트 · Drape of Unyielding Strength~
 1~퀘스트 · Cape of Eternal Justice~
-1~퀘스트 · Ring of the Gathering Storm~
 1~퀘스트 · Cloak of the Unseen Path~
 1~퀘스트 · Cloak of Veiled Shadows~
 1~퀘스트 · Mace of Unending Life~
@@ -938,7 +982,18 @@
 1~퀘스트 · The Savior of Kalimdor~
 3~드랍 · 사령관 제란~
 3~드랍 · 병정 베크니스~
-1~퀘스트 · An Earnest Proposition~
+1~퀘스트 · 진지한 제안~/forever/quest/8912
+1~퀘스트 · 진지한 제안~/forever/quest/8920
+1~퀘스트 · 진지한 제안~/forever/quest/8910
+1~퀘스트 · 진지한 제안~/forever/quest/8917
+1~퀘스트 · 진지한 제안~/forever/quest/8906
+1~퀘스트 · 진지한 제안~/forever/quest/8914
+1~퀘스트 · 진지한 제안~/forever/quest/8907
+1~퀘스트 · 진지한 제안~/forever/quest/8915
+1~퀘스트 · 진지한 제안~/forever/quest/8911
+1~퀘스트 · 진지한 제안~/forever/quest/8919
+1~퀘스트 · 진지한 제안~/forever/quest/8909
+1~퀘스트 · 진지한 제안~/forever/quest/8916
 1~퀘스트 · 완벽한 독~/forever/quest/9023
 1~퀘스트 · Dreadnaught Breastplate~
 1~퀘스트 · Dreadnaught Legplates~
@@ -1027,6 +1082,10 @@
 3~드랍 · 사피론~
 3~드랍 · 켈투자드~
 3~드랍 · 공포의 암흑거미~
+1~퀘스트 · 진지한 제안~/forever/quest/8905
+1~퀘스트 · 진지한 제안~/forever/quest/8913
+1~퀘스트 · 진지한 제안~/forever/quest/8908
+1~퀘스트 · 진지한 제안~/forever/quest/8918
 7~상인 · 메일로쉬~
 8~상인 · 메일로쉬~
 5~상인 · 메일로쉬~

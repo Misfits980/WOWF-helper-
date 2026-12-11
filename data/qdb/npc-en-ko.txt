@@ -1170,14 +1170,14 @@ Deathguard Morris|죽음경비병 모리스
 Deathguard Cyrus|죽음경비병 키루스
 Anduin Wrynn|안두인 린
 Highlord Bolvar Fordragon|대영주 볼바르 폴드라곤
-Lady Katrana Prestor|여군주 카트라나 프레스톨
+Lady Katrana Prestor|여군주 오닉시아
 Grand Admiral Jes-Tereth|총사령관 제스테레스
 Mithras Ironhill|미트라 아이언힐
 Caledra Dawnbreeze|칼레드라 다운브리즈
 Maggot Eye|구더기눈
 Lord Gregor Lescovar|그레골 라스코발 경
 Marzon the Silent Blade|소리없는검객 마르존
-Stormwind Royal Guard|스톰윈드 왕실근위병
+Stormwind Royal Guard|오닉시아의 정예경비병
 Gilnid|길니드
 Greater Feral Spirit|상급 야수 정령
 Worg|검은늑대
@@ -1271,10 +1271,10 @@ Dalaran Wizard|달라란 마술사
 Rattlecage Skeleton|덜그럭거리는 해골
 Pyrewood Watcher|장작나무 마을 파수병
 Moonrage Watcher|달의분노일족 정찰꾼
-Moonrage Sentry|장작나무 마을 보초
+Moonrage Sentry|달의분노일족 보초
 Pyrewood Sentry|장작나무 마을 보초
 Pyrewood Elder|장작나무 마을 장로
-Moonrage Elder|장작나무 마을 장로
+Moonrage Elder|달의분노일족 장로
 Kelstrum Stonebreaker|켈스트럼 스톤브레이커
 Naga Explorer|나가 탐험가
 Vile Fin Oracle|썩은지느러미멀록 점쟁이
@@ -5628,7 +5628,7 @@ Emerald Dragon Whelp|새끼 에메랄드 용
 Deathly Usher|죽음의 안내인
 Battle Chicken|쌈닭
 Muck Splash|그을린 오염물
-Tyrion's Spybot|티리온의 첩보로봇
+Tyrion's Spybot|여사제 티리오나
 Sandfury Acolyte|성난모래부족 수행사제
 Sandfury Zealot|성난모래부족 광신도
 Muuran|무란
@@ -6425,7 +6425,7 @@ Enraged Panther|성난 퓨마
 Twizwick Sprocketgrind|트위직 스프로켓그라인드
 Fallen Hero|영웅의 넋
 Cannon Master Willey|포병대장 윌리
-Captured Arko'narin|사로잡힌 아르코나린
+Captured Arko'narin|아르코나린
 Roxxik|록시크
 Arko'narin|아르코나린
 Jessir Moonbow|제시 문보우
@@ -6885,7 +6885,7 @@ Wildpaw Alpha|자갈발일족 우두머리
 Kaya Flathoof|카야 플랫후프
 Makaba Flathoof|마카바 플랫후프
 Grundig Darkcloud|그룬디히 다크클라우드
-Doomguard|파멸의 수호병
+Doomguard|파멸수호병
 Maggran Earthbinder|마그그랜 어스바인더
 Mor'rogal|모르로갈
 Tsunaman|츄나만
@@ -9050,7 +9050,9 @@ Kackle|캐클
 Jixo Madrocket|지소 매드로켓
 Owen Thadd|오웬 사드
 Garion Wendell|가리온 웬델
+Omni Diffusion Armor|만능 분산 방어구
 Bulky Protective Ironweave|육중한 보호성 강철직조물
+Electrostatic Discharge Shielding|정전기 방전 차폐물
 Auxiliary Anti-Tamper Mechanism|보조 조작 방지 기계장치
 Carrodin|카로딘
 Harvest Golem V000-A|허수아비골렘 V000-A
@@ -9125,6 +9127,7 @@ Korsa|코르사
 Legashi Soulstealer|레가쉬 영혼강탈자
 Legashi Hellraiser|레가쉬 지옥소환사
 Legashi Blackguard|레가쉬 검은경비병
+Timbermaw Ally|나무구렁일족
 Graal|그랄
 Cauldron Imp|가마솥 임프
 Blackmaw Warrior|검은아귀 전사
@@ -9133,7 +9136,6 @@ Blackmaw Totemic|검은아귀 토템술사
 Blackmaw Pathfinder|검은아귀 길잡이
 Blackmaw Shaman|검은아귀 주술사
 Blackmaw Ursa|검은아귀 곰전사
-Timbermaw Ally|나무구렁일족
 Dockhand|부두 일꾼
 Commander Truesong|사령관 트루송
 Saria Fairmoon|사리아 페어문
@@ -9331,6 +9333,7 @@ Commander Cyclas|사령관 사이클라스
 Ayessa Dawnsinger|아에사 돈싱어
 Charles Worth|찰스 워스
 Dominique Stefano|도미니크 스테파노
+Linna Bruder|리나 브루더
 Harold Winston|해럴드 윈스톤
 Tiffany Cartier|티파니 까르티엘
 Angelique Butler|안젤리크 버틀러
@@ -9363,6 +9366,7 @@ Deadwood Totemic|마른가지일족 토템술사
 Peacekeeper Vaaniel|평화감시자 바니엘
 Thimble|골무
 Danarii Bellowveil|다나리 벨로베일
+Lily|릴리
 Lotheluum Starbreeze|로셀룸 스타브리즈
 Anathamaas Aetherwind|아나타마스 에테르윈드
 Emerii Tallgust|에메리 톨거스트
@@ -9376,6 +9380,7 @@ Halavuul Cragwind|할라불 크래그윈드
 Quel'ana Quickgale|퀠라나 퀵게일
 Antelariaa Cloudgaze|안텔라리아 클라우드게이즈
 Orsaan Dalewind|오르산 데일윈드
+Sprout|싹
 Alvarion Windfield|알바리온 윈드필드
 Iallion Featherfall|이알리온 페더폴
 Mazzogore|마조고어
@@ -9388,6 +9393,7 @@ Peacekeeper Elite|평화감시자 정예병
 Xy'aaria Streamrunner|자아리아 스트림러너
 Daeann Steelwind|대안 스틸윈드
 Wind Sprite|바람의 요마
+Sunny|맑음
 Butterscotch|버터스카치
 Kocha|코차
 Al'Aketh Stormchaser|알아케스 폭풍추격자
@@ -9557,6 +9563,7 @@ Ketharas|케타라스
 Belathaan Brightwish|벨라탄 브라이트위시
 Whispering Winds|속삭이는 바람
 Sairuh Maryla|사이루 메릴라
+Kaigy Maryla|카이기 메릴라
 Arcanist Laurain|비전술사 로레인
 Animated Broom|움직이는 빗자루
 Theresa Wolf|테레사 울프
@@ -9760,6 +9767,7 @@ Auctioneer Quickcoin|경매인 퀵코인
 Steamwheedle Courier|스팀휘들 급사
 Uninspected Shipment|미검수 화물
 Noruu|노루우
+Elaren Stargrove|엘라렌 스타그로브
 Hungry Crocolisk|굶주린 악어
 Isaac Chan|아이작 챈
 Reason|이성
@@ -9781,11 +9789,13 @@ Wildplains Huntress|야생평원 사냥꾼
 Komuk|코무크
 Dunston Willis|던스턴 윌리스
 Denaaris Stargale|데나리스 스타게일
+Cenarion Warden|세나리온 감시관
 Alaana Stormwalker|알라나 스톰워커
 Fuzzle|퍼즐
 Docile Galestrider|온순한 돌풍타조
 Redridge Thug|붉은마루 폭력배
 Ephram Barbaro|에프람 바바로
+Slumbering Druid|잠든 드루이드
 Alphonse Dumas|알퐁스 뒤마
 Lost Horse|길 잃은 말
 Converted Farmer|전향한 농부
@@ -9902,6 +9912,7 @@ Stitch Pinwizzle|스티치 핀위즐
 Bluebell|블루벨
 Suma Mossmane|수마 모스메인
 Marsh Crocolisk|습지악어
+Elder Crocolisk|늙은 악어
 Highland Spider|고원 거미
 Highland Lurker|고원 잠복꾼
 Highland Horror|고원 공포
@@ -9943,6 +9954,7 @@ Suspicious Adventurer|수상한 모험가
 Roosting Duskbat|둥지 짓는 그늘박쥐
 Bor'dorc|보르도르크
 Zelizax|젤리작스
+Twilight Peon|황혼의 일꾼
 The Ravenous|굶주린 자
 Corporal Adamore|하사관 애더모어
 Scout Raroul|정찰병 라룰
@@ -10014,6 +10026,7 @@ Magus Olvek|학자 올베크
 Galestrider Handler|돌풍타조 조련사
 Awakened Fel Ash Slime|깨어난 지옥 재 수액괴물
 Grimroot|암울뿌리
+Doraan|도란
 Highfeather Maverick|높은깃털 이단자
 Blackthorne Courier|검은가시 급사
 Daythor Brellan|데이소르 브렐란
@@ -10047,6 +10060,7 @@ Swift Umber Galestrider|날쌘 암갈색 돌풍타조
 Swift Stormy Galestrider|날쌘 폭풍 돌풍타조
 Swift Empyrean Galestrider|날쌘 창공 돌풍타조
 Kal'tinzan|칼틴잔
+Wild Chicken|야생 닭
 Brakk|브라크
 Kaga Wildhoof|카가 와일드후프
 Lyreena Duskblade|리리나 더스크블레이드
@@ -10221,6 +10235,7 @@ Child of Jai'vhanel|자이바넬의 자식
 Farholde Steed|파홀드 준마
 Credit|파수꾼 올빼미
 Deathstalker Masoj|죽음추적자 마소즈
+Executor Asharell|집행자 아샤렐
 Alfina Nightgaze|알피나 나이트게이즈
 Spellweaver Thaldris|주문술사 탈드리스
 Kenneth "Kirby" Millstead|"커비" 케네스 밀스테드
@@ -10267,7 +10282,7 @@ Golm|골름
 Falfaan Halfwind|팔판 하프윈드
 Elaria Anvilwind|엘라리아 앤빌윈드
 Taliaa Brightsky|탈리아 브라이트스카이
-Captive Fire Elemental|사로잡힌 불의 정령
+Renegade Fire Elemental|사로잡힌 불의 정령
 Ergaan Eastwind|에르간 이스트윈드
 Wendigo Shaman|웬디고 주술사
 Elder Wendigo|장로 웬디고
@@ -10420,6 +10435,8 @@ Teller Hanners|출납원 한너스
 Teller Althiellis|출납원 알시엘리스
 Teller Gee|출납원 지
 Paymaster Chang|경리 창
+Paymaster Amadi|경리 아마디
+Teller Plushner|출납원 플러쉬너
 High Order Dockmaster|고등 마법원 부두주임
 Windshapers Dockmaster|바람구체자 부두주임
 Brelinda McFarry|브렐린다 맥패리
@@ -10550,6 +10567,5 @@ Relathor Moonsong|렐라토르 문송
 Kroog|크루그
 Mopes (검은아귀 요새)|모페스
 Sabella No-Eyes (검은아귀 요새)|눈 없는 사벨라
-Tunnelweb Matriarch (검은아귀 요새)|땅굴그물 어미
 Old Rusthowl (하이잘 산)|늙은 녹슨울음
 Strashaz Enchantress (알카즈 감옥)|스트라샤즈 요술사
