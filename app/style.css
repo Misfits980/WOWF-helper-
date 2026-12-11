@@ -2715,3 +2715,65 @@ h4.pfg{margin:12px 0 4px;font-size:13px;color:#e8c06a}h4.pfg small{font-weight:4
 /* 전문기술 창 → 경매장 */
 .pfah{display:flex;align-items:center;gap:8px;width:100%;margin:8px 0 0;padding:8px 10px;border-radius:9px;border:1px solid #6b5427;background:linear-gradient(180deg,#2c2312,#1f170b);color:#f1e6cf;font-family:inherit;font-size:13px;font-weight:700;text-align:left;cursor:pointer}
 .pfah .ahi{flex:none;width:20px;height:20px;border-radius:4px;background:#3a2c14 url(https://wow.zamimg.com/images/wow/icons/medium/inv_misc_coin_02.jpg) center/cover;box-shadow:0 0 0 1px #6b5427}
+/* 📋 던전 퀘스트 동선 한눈에 (dqGuide) — 선행 → 받으러 가기 → 던전 안 → 반납, 공유 표시 */
+.dqg>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;min-height:36px}.dqg>summary::-webkit-details-marker{display:none}
+.dqg>summary b{font-size:15px;color:var(--gold)}.dqg>summary small{color:var(--mute);font-size:12px;flex:1 1 160px;min-width:0}
+.dqg .dqoc{margin-left:auto;color:#e0c47a;font-size:18px;line-height:1;transition:transform .15s;align-self:center}.dqg[open]>summary .dqoc{transform:rotate(180deg)}
+.dgshr{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.dgshr span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:var(--panel2);color:var(--txt)}.dgshr b{color:var(--gold)}
+.dgshr .sh-n{border-color:#7a3a30;color:#ffb0a5}.dgshr .sh-u{color:var(--mute)}
+.dgw{margin:6px 0 2px;font-size:12.5px;line-height:1.5;color:#ffb0a5;background:rgba(255,122,107,.08);border:1px solid rgba(255,122,107,.35);border-radius:10px;padding:6px 9px;overflow-wrap:anywhere}
+.dgw.u{color:var(--mute);background:var(--panel2);border-color:var(--line)}
+.dgs{margin-top:12px;border-top:1px solid rgba(201,160,74,.22);padding-top:8px}
+.dgsh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.dgsh .n{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:#3b2f17;color:#ffd75a;flex:none}
+.dgsh b{font-size:14px}.dgsh small{color:var(--mute);font-size:11.5px;min-width:0}
+.dgn{margin:2px 0 6px;font-size:12.5px;color:var(--mute)}
+.dgq{display:inline-flex;align-items:center;gap:4px;max-width:100%;margin:2px 4px 2px 0;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);font:inherit;font-size:12.5px;line-height:1.35;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.dgq i{font-style:normal;flex:none}.dgq.sh-n{border-color:#7a3a30}.dgq.dn{opacity:.5;text-decoration:line-through}.dgq.dn i{text-decoration:none}
+.dgz{margin:6px 0 8px}.dgz>b{display:block;font-size:13px;color:#f0cf74;margin-bottom:3px}.dgz>b small{color:var(--mute);font-weight:400;font-size:11.5px}
+.dgnp{display:flex;flex-direction:column;gap:2px;padding:4px 0 4px 10px;border-left:2px solid rgba(201,160,74,.3);margin:3px 0}
+.dgnp .who{font-size:12.5px;color:#d6bf86}.dgnp .who small{color:var(--mute);font-size:11.5px}.dgnp .qs{display:flex;flex-wrap:wrap}
+.dgnp.in{border-left-color:#3b6f9a}.dgnp.in .who{color:#9fd0ff}
+.dgz.aft>b{color:#8af59a}
+.dgc{border:1px solid rgba(255,159,67,.45);background:rgba(255,159,67,.06);border-radius:10px;padding:6px 8px;margin:6px 0}
+.dgct{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}.dgct small{color:#ffb36b;font-size:11.5px}
+.dgc ol{margin:4px 0 0;padding-left:20px}.dgc li{margin:2px 0;font-size:12.5px}.dgc li::marker{color:#ffb36b;font-weight:700}
+.dgc li button{background:none;border:0;padding:2px 0;color:var(--txt);font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:1px;width:100%}
+.dgc li button b{font-size:12.5px;font-weight:600}.dgc li button b i{font-style:normal}.dgc li button small{color:var(--mute);font-size:11.5px}
+.dgc li.dn{opacity:.55}.dgc li.dn::marker{color:var(--good)}
+.dgl{margin:12px 0 2px;font-size:11.5px;line-height:1.55;color:var(--mute)}
+.dgall{margin:2px 0 0}.dgall>summary{cursor:pointer;font-size:12px;color:var(--gold);padding:3px 0;list-style:none}.dgall>summary::-webkit-details-marker{display:none}.dgall>summary::before{content:'▸ '}.dgall[open]>summary::before{content:'▾ '}
+/* 퀘스트 탭 「추천·효율」·「만렙 할 일」 (effView) */
+.efchips{margin:-2px 0 6px}
+.efchips .chip{font-size:13px}
+.efr{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px;font-size:12px}
+.efr .chip{padding:3px 10px;font-size:12px}
+.efv .card.efc{margin-bottom:10px}
+.efc h3{font-size:15px;margin:0 0 4px}
+.efc h3 small{font-weight:400;font-size:12px}
+.efc h4{font-size:13.5px;margin:10px 0 2px}
+.efbox{margin:8px 0 4px}
+.efq.lk .t b{opacity:.75}
+.efq .t span .q0,.efq .t span .q1,.efq .t span .q2,.efq .t span .q3,.efq .t span .q4{font-weight:600}
+.efstop{border-top:1px solid var(--line);margin-top:8px;padding-top:6px}
+.efstop:first-of-type{border-top:0}
+.efsh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+.efsh>span{flex:1;min-width:0;font-size:13.5px}
+.efsh .lnk{font-size:12px;white-space:nowrap}
+.eft{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0 4px}
+.eft th{text-align:left;font-weight:600;color:var(--mute);font-size:11.5px;padding:3px 4px;border-bottom:1px solid var(--line)}
+.eft td{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:top}
+.eft td:not(:first-child){white-space:nowrap}
+.eft td small{font-size:11px;white-space:normal}
+.efway td:last-child{text-align:right}
+.efrk{display:inline-block;border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:700;background:var(--panel2);color:var(--mute)}
+.efrk.r1{background:#2d4a36;color:#9fdcb0}
+.efrk.r2{background:#3a301b;color:var(--gold)}
+.efrk.r3,.efrk.r4{background:#3a2622;color:#ffb0a3}
+.efsteps{margin:6px 0 8px;padding-left:20px}
+.efsteps li{margin:0 0 8px;font-size:13px}
+.efsteps li.dn>b{color:#9fdcb0}
+.efsteps li small{font-size:11.5px}
+.efbst{padding-left:18px;margin:6px 0}
+.efbst li{font-size:13px;margin-bottom:6px}
+.efbst li small{display:block;font-size:11px}
+.efme p{margin:4px 0;font-size:13.5px}
