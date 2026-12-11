@@ -1864,31 +1864,55 @@ const LGT=['전문 기술','모험','지혜'];
 function legNd(k){const [t,j]=String(k).split('-').map(Number);return D_LEG.tree[t].n[j]}
 function legBuild(c){const B=D_LEG.builds||[];return B.find(b=>b.k===c.legB)||B.find(b=>b.k===(c.lv<60?'lv':'raid'))||B[0]}
 function legBuildCard(c,where){const D=typeof D_LEG!=='undefined'?D_LEG:null;if(!D||!D.builds||!D.ch)return '';
+  /* 2026-12-12 사용자 「다시정리해줘 보기좋게」: 큰 타일·설명 3줄·막대 3개를 줄이고 「지금 찍을 것」 상자를 맨 위에. 빌드 칩은 「레벨업할 때」·「60·목적별」 두 줄, 설명·추정은 접기 */
   const n=D.ch.filter(x=>legDone(c,x)).length,can=Math.min(n,D.cap),b=legBuild(c),def=c.lv<60?'lv':'raid',C=CINFO[c.cls]||[];
   const P=c.legP||{},used=Object.values(P).reduce((s,v)=>s+(v||0),0),tot=b.p.reduce((s,x)=>s+x[1],0);
   const same=used===tot&&b.p.every(([k,v])=>(P[k]||0)===v);
-  const tile=(lb,v,s)=>'<div><span>'+lb+'</span><b>'+v+'</b><small>'+s+'</small></div>';
-  let h='<div class="card ktip kmeth klg"><h3>✨ 유산 포인트 어떻게 찍을까 <small class="mute">'+c.lv+'레벨 '+esc(C[0]||'')+'</small></h3>'
-   +'<div class="klgg">'+tile('계정 유산 점수',n+'<small>/'+D.ch.length+'</small>','앱이 아는 도전 기준')+tile('이 캐릭터가 찍을 점수',can+'<small>/'+D.cap+'</small>',used?'특전 계획 '+used+'점':'캐릭터마다 따로')+'</div>'
-   +'<ul class="klgh">'+(D.how||[]).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'
-   +'<h4>목적별 빌드 <small class="mute">'+(c.lv<60?'60 전이라 레벨업이 기본':'60이라 던전·레이드가 기본')+'</small></h4>'
-   +'<div class="flt2 klgb" role="tablist">'+D.builds.map(x=>'<button role="tab" aria-selected="'+(x===b)+'" class="'+(x===b?'on':'')+'" data-a="legb" data-k="'+x.k+'">'+x.ic+' '+esc(x.nm)+(x.k===def?' <small>추천</small>':'')+'</button>').join('')+'</div>';
+  const nm=k=>legNd(k)[0];
+  /* 앞에서부터 can점: 지금 찍을 것(now)과 그다음(nx) */
+  let left=can;const now=[];let nx=null;
+  b.p.forEach(([k,v])=>{if(left>0){const t=Math.min(left,v);now.push([k,t]);left-=t;if(t<v&&!nx)nx=[k,v-t,1]}else if(!nx)nx=[k,v,0]});
+  let h='<div class="card ktip kmeth klg"><h3>✨ 유산 포인트 찍는 법 <small class="mute">'+c.lv+'레벨 '+esc(C[0]||'')+'</small></h3>'
+   +'<div class="klgst"><span>계정 점수 <b>'+n+'</b>/'+D.ch.length+'</span><span>이 캐릭터 <b>'+can+'</b>/'+D.cap+'</span>'+(used?'<span>특전 계획 <b>'+used+'</b>점</span>':'')+'</div>';
+  /* 지금 찍을 것 */
+  h+='<div class="klgnow"><p class="t"><span class="k">지금</span>'+b.ic+' '+esc(b.nm)+' 빌드<small>'+esc(b.for)+'</small></p>';
+  if(now.length)h+='<p class="go">'+can+'점 찍을 수 있어요 → <b>'+now.map(([k,t])=>esc(nm(k))+' '+t+'점').join(' · ')+'</b></p>';
+  else if(c.lv<25)h+='<p class="go">첫 점은 보통 25레벨에 생겨요 → 생기면 <b>'+esc(nm(b.p[0][0]))+'</b>부터</p>';
+  else h+='<p class="go">앱에 끝낸 유산 도전이 아직 없어요 → 점수가 있으면 <b>'+esc(nm(b.p[0][0]))+'</b>부터</p>';
+  if(nx&&now.length)h+='<p class="sub">다음 점수는 '+esc(nm(nx[0]))+(nx[2]?' 나머지 ':' ')+nx[1]+'점</p>';
+  else if(now.length&&can>=tot)h+='<p class="sub">이 빌드를 다 찍을 수 있어요</p>';
+  (b.note||[]).forEach(t=>{h+='<p class="w">⚠️ '+esc(t)+'</p>'});
+  if(c.lv>=60)h+='<p class="sub">🔁 다시 찍기: 대도시 직업 교관 · 첫 초기화 10골드</p>';
+  h+='</div>';
+  /* 빌드 고르기 — 두 줄 */
+  const chip=x=>'<button role="tab" aria-selected="'+(x===b)+'" class="'+(x===b?'on':'')+'" data-a="legb" data-k="'+x.k+'">'+x.ic+' '+esc(x.nm.replace('레벨업 + ','+ '))+(x.k===def?' <small>추천</small>':'')+'</button>';
+  const G1=D.builds.filter(x=>/^lv/.test(x.k)),G2=D.builds.filter(x=>!/^lv/.test(x.k));
+  h+='<div class="klgbs" role="tablist" aria-label="목적별 빌드">'
+   +'<div class="klgbg"><span class="klgbl">레벨업할 때</span><div class="flt2 klgb">'+G1.map(chip).join('')+'</div></div>'
+   +'<div class="klgbg"><span class="klgbl">60·목적별</span><div class="flt2 klgb">'+G2.map(chip).join('')+'</div></div></div>';
+  /* 찍는 순서 */
   const tp=[0,1,2].map(t=>b.p.filter(([k])=>k[0]===String(t)).reduce((s,x)=>s+x[1],0));
-  h+='<p class="mp klgt"><b>'+b.ic+' '+esc(b.nm)+'</b> <span class="mute">'+esc(b.for)+'</span> <small class="'+(b.calc?'klgk a':'klgk')+'">'+(b.calc?'Method 특성 · 점수는 앱 계산':'Method 빌드 그대로')+'</small></p>'
-   +'<div class="klgbar">'+tp.map((v,t)=>'<div class="'+(v?'':'z')+'"><span>'+LGT[t]+'</span><i><u style="width:'+Math.round(v/D.cap*100)+'%"></u></i><b>'+v+'</b></div>').join('')+'</div>';
-  let cum=0;const dim=n>0&&can<tot;
-  h+='<ol class="klgo">'+b.p.map(([k,v],i)=>{const nd=legNd(k),a=cum+1;cum+=v;const far=dim&&a>can,part=dim&&!far&&cum>can,rq=(D.req||{})[k];
+  h+='<h4 class="klgoh">찍는 순서 <small class="mute">'+tp.map((v,t)=>v?LGT[t]+' '+v:'').filter(Boolean).join(' · ')+'점</small> <small class="'+(b.calc?'klgk a':'klgk')+'">'+(b.calc?'점수는 앱 계산':'Method 그대로')+'</small></h4>';
+  let cum=0,seenNx=false;
+  h+='<ol class="klgo">'+b.p.map(([k,v],i)=>{const nd=legNd(k),a=cum+1;cum+=v;const rq=(D.req||{})[k];
+      const st=cum<=can?'on':a<=can?'pt':!seenNx?(seenNx=true,'nx'):can?'dim':'';if(st==='pt')seenNx=true;
       const fx=v>=nd[2]&&D.fx&&D.fx[k]?D.fx[k]:nd[3]+(v>1?' · '+v+'점':'');
-      return '<li class="'+(far?'far':'')+'"><span class="n">'+(i+1)+'</span><span class="m"><b>'+esc(nd[0])+' <em>'+v+'점'+(v<nd[2]?' <small>(최대 '+nd[2]+')</small>':'')+'</em></b><small>'+esc(fx)+'</small>'
-        +(rq?'<small class="lk">🔒 '+esc(legNd(rq[0])[0])+' '+rq[1]+'점 뒤에 열려요</small>':'')+'<small class="en">'+esc(LGT[+k[0]]+' · '+((D.en||{})[k]||''))+'</small></span>'
-        +'<span class="c">'+(a===cum?a:a+'–'+cum)+'<small>'+(far?'점수 생기면':part?'지금 '+(can-a+1)+'점만':'번째 점')+'</small></span></li>'}).join('')+'</ol>';
-  if(b.why&&b.why.length)h+='<ul>'+b.why.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>';
-  (b.note||[]).forEach(t=>{h+='<p class="mp klgn">⚠️ '+esc(t)+'</p>'});
-  if(b.p.some(x=>x[0]==='2-6')&&c.cls in (D.reag||{})){const r=D.reag[c.cls];h+='<p class="mp">🧪 '+esc(C[0]||'')+'에게 재료 경제학: '+(r?esc(r)+((r.charCodeAt(r.length-1)-44032)%28>0&&r.charCodeAt(r.length-1)>=44032?'을':'를')+' 안 사도 돼요':'상인에게 사는 직업 재료가 거의 없어 1단계 캠프 물건 재료만 아껴요')+' <small class="mute">클래식 기준 추정</small></p>'}
-  if(b.calc)h+='<p class="mute klgc">ⓘ '+esc(b.calc)+'</p>';
-  h+='<div class="mbtn"><button class="btn sm'+(same?' ghost':'')+'" data-a="legset" data-k="'+b.k+'"'+(same?' disabled':'')+'>'+(same?'✓ 특전 계획이 이 빌드예요':'이 빌드로 특전 계획 채우기')+'</button>'+(where!=='fv'?'<button class="btn sm ghost" data-a="mgo" data-k="home:leg">유산 도전·특전 계획 ›</button>':'')+'</div>'
-   +'<p class="mp">🔁 '+esc(D.reset||'')+'</p>'
-   +mFoldD('lgfast','<b>점수 빨리 모으는 길</b> <small class="mute">Method</small>','<ul>'+(D.fast||[]).map(f=>'<li><b>'+esc(f[0])+'</b> — '+esc(f[1])+'</li>').join('')+'</ul>',false)
+      const tag=st==='on'?'✓ 지금':st==='pt'?'지금 '+(can-a+1)+'점':st==='nx'?'다음':'번째';
+      return '<li class="'+st+'"><span class="n">'+(st==='on'?'✓':i+1)+'</span><span class="m"><b>'+esc(nd[0])+' <em>'+v+'점</em>'+(v<nd[2]?' <small class="mx">최대 '+nd[2]+'</small>':'')+'</b><small>'+esc(fx)+'</small>'
+        +(rq?'<small class="lk">🔒 '+esc(nm(rq[0]))+' '+rq[1]+'점 뒤에 열려요</small>':'')+'</span>'
+        +'<span class="c">'+(a===cum?a:a+'–'+cum)+'<small>'+tag+'</small></span></li>'}).join('')+'</ol>';
+  if(b.why&&b.why.length)h+='<ul class="klgw">'+b.why.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>';
+  h+='<div class="mbtn"><button class="btn sm'+(same?' ghost':'')+'" data-a="legset" data-k="'+b.k+'"'+(same?' disabled':'')+'>'+(same?'✓ 특전 계획이 이 빌드예요':'이 빌드로 특전 계획 채우기')+'</button>'+(where!=='fv'?'<button class="btn sm ghost" data-a="mgo" data-k="home:leg">유산 도전·특전 계획 ›</button>':'')+'</div>';
+  /* 접기: 얻는 법 · 참고 */
+  h+=mFoldD('lgabout','<b>유산 포인트 얻는 법</b> <small class="mute">레벨이 아니라 도전</small>','<ul class="klgh">'+(D.how||[]).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'
+      +'<p class="mp"><b>점수 빨리 모으기</b> <small class="mute">Method</small></p><ul>'+(D.fast||[]).map(f=>'<li><b>'+esc(f[0])+'</b> — '+esc(f[1])+'</li>').join('')+'</ul>',false);
+  const ref=[];
+  if(b.p.some(x=>x[0]==='2-6')&&c.cls in (D.reag||{})){const r=D.reag[c.cls];ref.push('🧪 '+esc(C[0]||'')+'에게 재료 경제학: '+(r?esc(r)+((r.charCodeAt(r.length-1)-44032)%28>0&&r.charCodeAt(r.length-1)>=44032?'을':'를')+' 안 사도 돼요':'상인에게 사는 직업 재료가 거의 없어 1단계 캠프 물건 재료만 아껴요')+' <small class="mute">클래식 기준 추정</small>')}
+  if(b.calc)ref.push('ⓘ '+esc(b.calc));
+  if(c.lv<60)ref.push('🔁 '+esc(D.reset||''));
+  else ref.push('🔁 첫 초기화 뒤 값은 아직 몰라요');
+  ref.push('영어 이름: '+b.p.map(([k])=>esc(nm(k))+' '+esc((D.en||{})[k]||'')).join(' · '));
+  h+=mFoldD('lgref','<b>참고</b> <small class="mute">추정·초기화·영어 이름</small>','<ul class="klgr">'+ref.map(t=>'<li>'+t+'</li>').join('')+'</ul>',false)
    +'<p class="mute src">'+(D.bsrc||[]).map(x=>mLink(x[1],x[0])+' '+esc(String(x[2]).slice(5))).join(' · ')+' · 한글 이름은 블리자드 소개 글 · 실제 점수는 게임 유산 창(Y)이 정확해요</p></div>';
   return h}
 /* 캠핑 플래너 (data/guides/camp.json → D_CAMP): 요리 숙련으로 피울 수 있는 모닥불, 내 전문기술 캠프 물건 3단계, 역할별 추천·직업 버프와 겹침 — 미리보기 */
