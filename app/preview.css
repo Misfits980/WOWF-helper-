@@ -1309,9 +1309,12 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 .klg .klgnow p.sub{font-size:12.5px;color:#cfc6b4}
 .klg .klgnow p.w{font-size:12.5px;color:#f0cf5a}
 .klg .klgbs{margin:0 0 6px}
-.klg .klgbg{display:grid;grid-template-columns:60px minmax(0,1fr);gap:0 6px;align-items:start;margin:0 0 5px}
-.klg .klgbl{padding-top:7px;font-size:11.5px;line-height:1.25;color:var(--mute)}
-.klg .klgb{flex-wrap:wrap;margin:0}
+.klg .klgbg{margin:0 0 7px}
+.klg .klgbl{display:block;margin:0 0 4px;font-size:11.5px;color:var(--mute)}
+.klg .klgb{display:grid;gap:6px;margin:0}
+.klg .klgb.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.klg .klgb.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.klg .klgb button{min-width:0;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .klg .klgb button small{font-size:10.5px;color:#8fd18f}
 .klg .klgb button.on small{color:#bfe8b3}
 .klg h4.klgoh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:10px 0 2px}
