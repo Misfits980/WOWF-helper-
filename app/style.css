@@ -2585,3 +2585,38 @@ h4.pfg{margin:12px 0 4px;font-size:13px;color:#e8c06a}h4.pfg small{font-weight:4
 .qpr .t a{color:var(--blue);font-size:12px;margin-top:2px}
 .qpr .t .btn{align-self:flex-start;margin-top:4px}
 .qpr .lvb{flex:none}
+/* 퀘스트 탭 「추천·효율」·「만렙 할 일」 (effView) */
+.efchips{margin:-2px 0 6px}
+.efchips .chip{font-size:13px}
+.efr{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px;font-size:12px}
+.efr .chip{padding:3px 10px;font-size:12px}
+.efv .card.efc{margin-bottom:10px}
+.efc h3{font-size:15px;margin:0 0 4px}
+.efc h3 small{font-weight:400;font-size:12px}
+.efc h4{font-size:13.5px;margin:10px 0 2px}
+.efbox{margin:8px 0 4px}
+.efq.lk .t b{opacity:.75}
+.efq .t span .q0,.efq .t span .q1,.efq .t span .q2,.efq .t span .q3,.efq .t span .q4{font-weight:600}
+.efstop{border-top:1px solid var(--line);margin-top:8px;padding-top:6px}
+.efstop:first-of-type{border-top:0}
+.efsh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+.efsh>span{flex:1;min-width:0;font-size:13.5px}
+.efsh .lnk{font-size:12px;white-space:nowrap}
+.eft{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0 4px}
+.eft th{text-align:left;font-weight:600;color:var(--mute);font-size:11.5px;padding:3px 4px;border-bottom:1px solid var(--line)}
+.eft td{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:top}
+.eft td:not(:first-child){white-space:nowrap}
+.eft td small{font-size:11px;white-space:normal}
+.efway td:last-child{text-align:right}
+.efrk{display:inline-block;border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:700;background:var(--panel2);color:var(--mute)}
+.efrk.r1{background:#2d4a36;color:#9fdcb0}
+.efrk.r2{background:#3a301b;color:var(--gold)}
+.efrk.r3,.efrk.r4{background:#3a2622;color:#ffb0a3}
+.efsteps{margin:6px 0 8px;padding-left:20px}
+.efsteps li{margin:0 0 8px;font-size:13px}
+.efsteps li.dn>b{color:#9fdcb0}
+.efsteps li small{font-size:11.5px}
+.efbst{padding-left:18px;margin:6px 0}
+.efbst li{font-size:13px;margin-bottom:6px}
+.efbst li small{display:block;font-size:11px}
+.efme p{margin:4px 0;font-size:13.5px}
