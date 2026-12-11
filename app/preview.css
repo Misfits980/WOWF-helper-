@@ -1295,37 +1295,49 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 .kmeth ul.rlt1 small{display:block;font-size:12px}
 .kmeth details[data-k=rlt1]{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
 .kmeth .rlgo{display:block;margin:10px 0 4px;text-align:left}
-/* ✨ 유산 포인트 어떻게 찍을까 (app.js legBuildCard · 장비 탭 로드맵 · 홈 포에버 콘텐츠 「유산」, 2026-12-12) — 장비 탭 레이드 칸과 같은 금색 타일·막대 */
-.klg .klgg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 8px}
-.klg .klgg>div{min-width:0;padding:7px 10px;border-radius:7px;border:1px solid #5a4422;background:linear-gradient(180deg,#2b2117,#1a140d);box-shadow:inset 0 1px 0 rgba(255,220,160,.07),0 1px 0 #000}
-.klg .klgg span{display:block;font-size:12px;color:#e6c88a}
-.klg .klgg b{font-size:20px;color:var(--gold);font-variant-numeric:tabular-nums}.klg .klgg b small{font-size:12px;color:var(--mute);font-weight:400}
-.klg .klgg>div>small{display:block;font-size:11.5px;color:var(--mute);line-height:1.35}
-.klg ul.klgh li{font-size:13px}
-.klg .klgb{flex-wrap:wrap;margin:4px 0 8px}
+/* ✨ 유산 포인트 찍는 법 (app.js legBuildCard · 장비 탭 로드맵 · 홈 포에버 콘텐츠 「유산」)
+   2026-12-12 다시 정리(사용자 「다시정리해줘 보기좋게」): 맨 위 「지금」 금테 상자 → 빌드 칩 두 줄 → 찍는 순서 → 접기 둘 */
+.klg .klgst{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.klg .klgst span{font-size:12px;padding:3px 9px;border-radius:12px;border:1px solid #5a4422;background:linear-gradient(180deg,#2b2117,#1a140d);color:#e6c88a;font-variant-numeric:tabular-nums}
+.klg .klgst b{color:var(--gold);font-size:13px}
+.klg .klgnow{margin:0 0 10px;padding:10px 12px 11px;border-radius:9px;border:1px solid rgba(225,184,79,.6);background:linear-gradient(180deg,rgba(225,184,79,.15),rgba(225,184,79,.04));box-shadow:inset 0 1px 0 rgba(255,220,160,.1),0 1px 0 #000}
+.klg .klgnow p{margin:5px 0 0;font-size:13.5px;line-height:1.45}
+.klg .klgnow p.t{margin:0;font-size:15px;font-weight:700;line-height:1.35}
+.klg .klgnow p.t small{font-weight:400;font-size:12px;color:var(--mute);margin-left:6px}
+.klg .klgnow .k{display:inline-block;margin-right:7px;padding:1px 7px;border-radius:8px;background:#e1b84f;color:#1a140d;font-size:11px;font-weight:700;vertical-align:2px}
+.klg .klgnow p.go b{color:var(--gold)}
+.klg .klgnow p.sub{font-size:12.5px;color:#cfc6b4}
+.klg .klgnow p.w{font-size:12.5px;color:#f0cf5a}
+.klg .klgbs{margin:0 0 6px}
+.klg .klgbg{margin:0 0 7px}
+.klg .klgbl{display:block;margin:0 0 4px;font-size:11.5px;color:var(--mute)}
+.klg .klgb{display:grid;gap:6px;margin:0}
+.klg .klgb.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.klg .klgb.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.klg .klgb button{min-width:0;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .klg .klgb button small{font-size:10.5px;color:#8fd18f}
 .klg .klgb button.on small{color:#bfe8b3}
-.klg .klgt{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
-.klg .klgk{font-size:11px;padding:1px 7px;border-radius:9px;border:1px solid rgba(143,209,143,.4);color:#8fd18f}
+.klg h4.klgoh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:10px 0 2px}
+.klg .klgk{font-size:11px;font-weight:400;padding:1px 7px;border-radius:9px;border:1px solid rgba(143,209,143,.4);color:#8fd18f}
 .klg .klgk.a{border-color:rgba(232,180,60,.45);color:#e6c88a}
-.klg .klgbar{display:grid;gap:4px;margin:6px 0 8px}
-.klg .klgbar>div{display:grid;grid-template-columns:64px minmax(0,1fr) 24px;align-items:center;gap:8px;font-size:12.5px}
-.klg .klgbar span{color:#e6c88a}.klg .klgbar b{text-align:right;font-variant-numeric:tabular-nums}
-.klg .klgbar i{height:7px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
-.klg .klgbar u{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#c9772f,#e1b84f)}
-.klg .klgbar>div.z{opacity:.45}
-.klg ol.klgo{list-style:none;padding:0;margin:4px 0 8px}
-.klg ol.klgo>li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:start;gap:0 8px;margin:0;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)}
-.klg ol.klgo>li.far{opacity:.5}
-.klg .klgo .n{width:22px;height:22px;margin-top:1px;border-radius:50%;background:#e1b84f;color:#1a140d;font:700 12px/22px -apple-system,sans-serif;text-align:center}
+.klg ol.klgo{list-style:none;padding:0;margin:2px 0 6px}
+.klg ol.klgo>li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:start;gap:0 8px;margin:0;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.klg ol.klgo>li:last-child{border-bottom:0}
+.klg ol.klgo>li.dim{opacity:.6}
+.klg .klgo .n{width:22px;height:22px;margin-top:1px;border-radius:50%;border:1px solid #8a6a32;color:#e6c88a;font:700 12px/20px -apple-system,sans-serif;text-align:center;box-sizing:border-box}
+.klg .klgo li.on .n,.klg .klgo li.pt .n{background:#e1b84f;border-color:#e1b84f;color:#1a140d}
+.klg .klgo li.nx .n{border-color:var(--gold);color:var(--gold);box-shadow:0 0 0 2px rgba(225,184,79,.18)}
 .klg .klgo .m{min-width:0;display:flex;flex-direction:column;gap:1px}
 .klg .klgo .m b{font-size:14px}.klg .klgo .m b em{font-style:normal;color:var(--gold);font-size:13px;font-variant-numeric:tabular-nums}
+.klg .klgo .m b small.mx{font-size:11px;font-weight:400;color:var(--mute)}
 .klg .klgo .m small{font-size:12px;color:#cfc6b4;line-height:1.4}
-.klg .klgo .m small.lk{color:#e0a34f}.klg .klgo .m small.en{color:var(--mute);font-size:11px}
+.klg .klgo .m small.lk{color:#e0a34f}
 .klg .klgo .c{text-align:right;font-size:13px;color:#e6c88a;font-variant-numeric:tabular-nums;white-space:nowrap}
 .klg .klgo .c small{display:block;font-size:10.5px;color:var(--mute)}
-.klg .klgn{color:#f0cf5a}
-.klg .klgc{font-size:12px;line-height:1.5;margin:6px 0}
+.klg .klgo li.on .c small,.klg .klgo li.pt .c small{color:#8fd18f}
+.klg .klgo li.nx .c small{color:var(--gold)}
+.klg ul.klgw{margin:2px 0 4px}.klg ul.klgw li{font-size:12.5px;color:#cfc6b4}
+.klg ul.klgh li,.klg ul.klgr li{font-size:12.5px;line-height:1.5}
 .klg .mbtn{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
 .klg details.mfold{margin:6px 0 2px;border-top:1px solid var(--line);padding-top:6px}
 .legc .lgn.rq{opacity:.6}
