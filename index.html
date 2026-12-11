@@ -4561,7 +4561,7 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=b0fe0345" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v24c70a @12/12 08:12 */
+<script>/* vdbe46d @12/12 08:14 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -4575,7 +4575,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 /* 아이폰 상태 표시줄 높이 시험(주소에 ?sat=59): 컴퓨터 브라우저엔 상태 표시줄이 없어 위쪽 여백(--sat)을 직접 넣어 봄 */{const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/12 08:12';
+const BUILD='12/12 08:14';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -11186,7 +11186,7 @@ function klass(c0){if((c0.lv||1)>=40&&ui.dsp==='2'&&!dspOn(c0)){const r=c0;retur
   if(sec==='prof')h+=PVE?pfView(c):profView(c);
   /* 60 빌드(sp.bsrc)·보스전 순서와 후반(sp.open.src, openers.json)은 Method·Icy Veins — 나머지만 forg */
   const osrc=sp&&sp.open&&sp.open.src;
-  h+='<p class="note kn">출처: '+(sec==='rot'&&osrc?'보스전 순서·후반 = '+esc(osrc)+' · 기본 운영·초반 = '+(sp.lvg?esc(sp.lvg.src):'forg.gg 직업 가이드'):sec==='tal'&&sp&&sp.bsrc?'60 완성 빌드 = 위 안내에 적힌 가이드 · 그 밖은 forg.gg 직업 가이드':'forg.gg 직업 가이드 (Wowhead·Mobalytics 빌드 정리)')+' · 게임 업데이트로 바뀔 수 있어요</p>';
+  if(!(sec==='prof'&&PVE))h+='<p class="note kn">출처: '+(sec==='rot'&&osrc?'보스전 순서·후반 = '+esc(osrc)+' · 기본 운영·초반 = '+(sp.lvg?esc(sp.lvg.src):'forg.gg 직업 가이드'):sec==='tal'&&sp&&sp.bsrc?'60 완성 빌드 = 위 안내에 적힌 가이드 · 그 밖은 forg.gg 직업 가이드':'forg.gg 직업 가이드 (Wowhead·Mobalytics 빌드 정리)')+' · 게임 업데이트로 바뀔 수 있어요</p>';
   return h+'</div>'}
 
 /* ===== 직업: 특성 칸 (게임 특성 창처럼 3개 트리, 칸·선행 화살표) ===== */
@@ -11387,7 +11387,7 @@ function pfFastH(c,P0,P,sk,cap,sh){const M=(typeof PROFS_M!=='undefined'&&PROFS_
     L.push(['재료 미리 사 두기',pfTg(sk,cap)+'까지 '+sh.need.size+'가지'+(vn?' · 그중 상인 '+vn+'가지':''),'<button class="btn sm ghost" data-a="pftab" data-k="shop">장보기</button>'])}
   /* 2. 도안 미리 (필요할 때만) */
   if(IT.length){const src=x=>{const t=String(x.s[5]||'').split(' · ').find(t=>/^(도안|조제법|설계도|요리법|옷본|주문식|교본)/.test(t)||/^[^(]*퀘스트 보상/.test(t))||'';return t.replace(/^(도안|조제법|설계도|요리법|옷본|교본)\s*:\s*/,'').split(/\.\s/)[0]};
-    L.push(['도안 미리 사기',IT.slice(0,4).map(x=>{const w=src(x);return '<span class="pfqi"><span class="pic xs" style="background-image:url('+ICO(picoOf(x.s[2])||'inv_scroll_03')+')"></span><b>'+esc(String(x.s[2]).replace(/\s*\(.*$/,''))+'</b><em>'+(x.s[6].slice(1)||x.a)+'</em>'+(w?'<small>'+esc(w)+'</small>':'')+'</span>'}).join('')+(IT.length>4?'<small class="pfqm">그 밖 '+(IT.length-4)+'개는 배우는 곳 탭</small>':''),''])}
+    L.push(['도안 미리 사기',IT.slice(0,4).map(x=>{const w=src(x);return '<span class="pfqi"><span class="pic xs" style="background-image:url('+ICO(picoOf(x.s[2])||'inv_scroll_03')+')"></span><b>'+esc(String(x.s[2]).replace(/\s*\(.*$/,''))+'</b><em>숙련 '+(x.s[6].slice(1)||x.a)+'</em>'+(w?'<small>'+esc(w)+'</small>':'')+'</span>'}).join('')+(IT.length>4?'<small class="pfqm">그 밖 '+(IT.length-4)+'개는 배우는 곳 탭</small>':''),''])}
   /* 3. 다음 등급 미리 */
   if(cap<300){const r=PF_CAP.indexOf(cap)+2;const rq=PF_REQ[r-1];const bk=pfBook(P,r);const tr=bk?null:pfTr(c,P,r)[0];
     L.push([(sk>=rq[1]?'지금 ':'숙련 '+rq[1]+'에 ')+esc(PROF_RANK[r-1][0])+' 등급 배우기','레벨 '+rq[0]+(c.lv<rq[0]?' (지금 '+c.lv+')':'')+' · '+(bk?esc(bk[4])+' — '+esc(bk[1]):tr?esc(tr[0])+' ('+esc(tr[1])+')':'교관'),''])}
