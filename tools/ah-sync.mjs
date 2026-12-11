@@ -9,7 +9,7 @@
 //
 // 매물 하나하나·판매자는 남기지 않음. 나오는 곳(ah-out → 워크플로가 ah-data 가지에 덮어씀):
 //   index.json                 경매장 목록 {v:2, t, ns, h:[{k, f a·n·h, rs 규칙, nm, n 매물, ni 아이템, t 시세 시각, d 기록 일수, sn 받은 횟수, since}]}
-//   h-<k>.txt                  지금 시세: 아이템마다 「번호:개수:값,…:매물 수」(36진수, 「|」로 이음) · 값 = 싼 것부터 1·5·20·50·100·200·500·1000번째 한 개 값(코퍼)
+//   h-<k>.txt                  지금 시세: 아이템마다 「번호:개수:값,…:매물 수[:가장 비싼 값]」(36진수, 「|」로 이음) · 값 = 싼 것부터 1·5·20·50·100·200·500·1000번째 한 개 값(코퍼)
 //   s-<k>.txt                  쌓인 기록 요약: 「번호:평소 최저가:하루 팔림×10:어림표시:팔림 비율%:기록 일수:평균 매물:최근 14일 최저가(.로 이음):하루 팔린 금액」
 //   (ah-state/<k>.json.gz      다음 번에 이어 붙일 상태: 지난 매물 번호, 날마다 요약 30일 — 가지가 아니라 GitHub 캐시에 둠, 앱은 안 읽음)
 // 팔림은 어림: 지난번에 있던 매물이 남은 시간보다 먼저 사라졌으면 팔림(또는 취소)으로 셈, 재료는 개수가 줄면 팔림.
@@ -62,7 +62,9 @@ export function squeeze(...maps) {
     for (const [u, c] of L) { q += c; while (ki < K.length && q >= K[ki]) { out.push(u); ki++ } }
     if (!out.length) out.push(L[L.length - 1][0]);
     n += L.length;
-    parts.push(b36(id) + ':' + b36(q) + ':' + out.map(b36).join(',') + ':' + b36(L.length));
+    /* 다섯째 = 가장 비싼 매물 값(위 값들보다 비쌀 때만) — 앱 「이상한 매물」에서 평소보다 터무니없이 비싼 매물 찾기 */
+    const mx = L[L.length - 1][0];
+    parts.push(b36(id) + ':' + b36(q) + ':' + out.map(b36).join(',') + ':' + b36(L.length) + (mx > out[out.length - 1] ? ':' + b36(mx) : ''));
     S.set(id, { m: out[0], f: out[1] || out[0], q, n: L.length });
   }
   return { body: parts.join('|'), n, ni: parts.length, S };
