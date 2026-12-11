@@ -1828,7 +1828,8 @@ function legDone(c,x){const L=DB.list;if(x.g==='class'&&L.some(ch=>ch.cls===x.cl
   if(x.g==='dungeon'&&SPELUNK[x.sp]&&SPELUNK[x.sp][2].every(s=>L.some(ch=>spDone(ch,s))))return 2;
   return L.some(ch=>(ch.legC||{})[x.id])?1:0}
 function legLow(c,t,tier){const T=D_LEG.tree[t];const P=c.legP||{};return T.n.reduce((s,n,j)=>s+(n[1]<tier?(P[t+'-'+j]||0):0),0)}
-function legCard(c){const D=typeof D_LEG!=='undefined'?D_LEG:null;if(!D||!D.ch)return '';const st=D.ch.map(x=>legDone(c,x));const n=st.filter(Boolean).length;const nx=D.rw.find(r=>n<r[0]);const g=ui.legg||'all';
+function legCard(c){const D=typeof D_LEG!=='undefined'?D_LEG:null;if(!D||!D.ch)return '';return legBuildCard(c,'fv')+legCard0(c,D)}
+function legCard0(c,D){const st=D.ch.map(x=>legDone(c,x));const n=st.filter(Boolean).length;const nx=D.rw.find(r=>n<r[0]);const g=ui.legg||'all';
   let h='<div class="card legc"><div class="hd"><h3>유산</h3><span class="lbn"><b>'+n+'</b>/'+D.ch.length+'점</span></div>'
    +'<div class="lbt">'+D.rw.map(r=>'<span class="'+(n>=r[0]?'on':nx===r?'nx':'')+'"><b>'+r[0]+'점</b><small>'+esc(r[2])+'</small></span>').join('')+'</div>'
    +(nx?'<p class="note">다음 보상 「'+esc(nx[1])+'」까지 <b>'+(nx[0]-n)+'점</b></p>':'<p class="note">보상을 다 받았어요.</p>')
@@ -1837,9 +1838,43 @@ function legCard(c){const D=typeof D_LEG!=='undefined'?D_LEG:null;if(!D||!D.ch)r
   h+=GR.map(G=>'<div class="lgg"><h4>'+G[1]+'</h4>'+D.ch.map((x,i)=>[x,i]).filter(([x])=>x.g===G[0]).map(([x,i])=>'<div class="lgr s'+st[i]+'"><button class="lck" data-a="legck" data-k="'+x.id+'"'+(st[i]===2?' disabled':'')+' aria-pressed="'+(!!st[i])+'" aria-label="'+esc(x.ko)+' 했어요">'+(st[i]?'✓':'')+'</button><span class="m"><b>'+esc(x.ko)+'</b><small>'+esc(x.d)+(st[i]===2?' · 앱 기록으로 확인':'')+'</small></span></div>').join('')+'</div>').join('');
   /* 특전 계획 */
   const P=c.legP||{};const used=Object.values(P).reduce((s,v)=>s+(v||0),0);
-  h+='<div class="lgp"><div class="hd2"><h4>특전 계획 <small>이 캐릭터 '+used+'/'+D.cap+'점</small></h4><span><button class="btn sm ghost" data-a="legrec">레벨업 추천</button> <button class="btn sm ghost" data-a="legclr">비우기</button></span></div>'
-   +D.tree.map((T,t)=>'<div class="lgt"><b class="lgtn">'+esc(T.t)+' <small>'+T.n.reduce((s,_,j)=>s+(P[t+'-'+j]||0),0)+'점</small></b>'+[0,1,2].map(tier=>{const lock=legLow(c,t,tier)<D.tierNeed[tier];return '<div class="lgrow'+(lock?' lk':'')+'">'+(tier?'<i>'+D.tierNeed[tier]+'점 뒤</i>':'')+T.n.map((nd,j)=>nd[1]!==tier?'':'<button class="lgn'+((P[t+'-'+j]||0)>0?' on':'')+'" data-a="legp" data-k="'+t+'-'+j+'"'+(lock?' aria-disabled="true"':'')+'><b>'+esc(nd[0])+'</b><em>'+(P[t+'-'+j]||0)+'/'+nd[2]+'</em><small>'+esc(nd[3])+'</small></button>').join('')+'</div>'}).join('')+'</div>').join('')+'</div>';
+  h+='<div class="lgp"><div class="hd2"><h4>특전 계획 <small>이 캐릭터 '+used+'/'+D.cap+'점</small></h4><span><button class="btn sm ghost" data-a="legrec">레벨업 빌드</button> <button class="btn sm ghost" data-a="legclr">비우기</button></span></div>'
+   +D.tree.map((T,t)=>'<div class="lgt"><b class="lgtn">'+esc(T.t)+' <small>'+T.n.reduce((s,_,j)=>s+(P[t+'-'+j]||0),0)+'점</small></b>'+[0,1,2].map(tier=>{const lock=legLow(c,t,tier)<D.tierNeed[tier];return '<div class="lgrow'+(lock?' lk':'')+'">'+(tier?'<i>'+D.tierNeed[tier]+'점 뒤</i>':'')+T.n.map((nd,j)=>{if(nd[1]!==tier)return '';const rq=(D.req||{})[t+'-'+j];const rl=rq&&(P[rq[0]]||0)<rq[1];return '<button class="lgn'+((P[t+'-'+j]||0)>0?' on':'')+(rl&&!lock?' rq':'')+'" data-a="legp" data-k="'+t+'-'+j+'"'+(lock||rl?' aria-disabled="true"':'')+'><b>'+esc(nd[0])+'</b><em>'+(P[t+'-'+j]||0)+'/'+nd[2]+'</em><small>'+esc(nd[3])+'</small>'+(rq?'<small class="lgrq">🔒 '+esc(legNd(rq[0])[0])+' '+rq[1]+'점 뒤</small>':'')+'</button>'}).join('')+'</div>'}).join('')+'</div>').join('')+'</div>';
   return h+(D.note||[]).map(t=>'<p class="mute">'+esc(t)+'</p>').join('')+'<p class="mute src">도전 이름·조건은 게임 문구 정리 · 실제 점수는 게임 유산 창(Y)이 정확해요</p></div>'}
+/* ✨ 유산 포인트 어떻게 찍을까 (사용자 2026-12-12 「유산포인트 만렙이후 레벨업할때 어떻게 찍어야할지」·「만렙전 레벨업때 유산은?」)
+   Method 유산 빌드 글(10-08) 7가지 → data/guides/legacy.json builds (점수를 안 적은 곳은 calc = 앱 계산). 기본: 60 전 「레벨업」, 60 「던전·레이드」, 고르면 c.legB.
+   보이는 곳: 장비 탭 「로드맵」(🧭 레이드까지 할 일 아래) · 홈 「포에버 콘텐츠 → 유산」 맨 위. 「특전 계획 채우기」 = c.legP(아래 특전 계획과 같음) */
+const LGT=['전문 기술','모험','지혜'];
+function legNd(k){const [t,j]=String(k).split('-').map(Number);return D_LEG.tree[t].n[j]}
+function legBuild(c){const B=D_LEG.builds||[];return B.find(b=>b.k===c.legB)||B.find(b=>b.k===(c.lv<60?'lv':'raid'))||B[0]}
+function legBuildCard(c,where){const D=typeof D_LEG!=='undefined'?D_LEG:null;if(!D||!D.builds||!D.ch)return '';
+  const n=D.ch.filter(x=>legDone(c,x)).length,can=Math.min(n,D.cap),b=legBuild(c),def=c.lv<60?'lv':'raid',C=CINFO[c.cls]||[];
+  const P=c.legP||{},used=Object.values(P).reduce((s,v)=>s+(v||0),0),tot=b.p.reduce((s,x)=>s+x[1],0);
+  const same=used===tot&&b.p.every(([k,v])=>(P[k]||0)===v);
+  const tile=(lb,v,s)=>'<div><span>'+lb+'</span><b>'+v+'</b><small>'+s+'</small></div>';
+  let h='<div class="card ktip kmeth klg"><h3>✨ 유산 포인트 어떻게 찍을까 <small class="mute">'+c.lv+'레벨 '+esc(C[0]||'')+'</small></h3>'
+   +'<div class="klgg">'+tile('계정 유산 점수',n+'<small>/'+D.ch.length+'</small>','앱이 아는 도전 기준')+tile('이 캐릭터가 찍을 점수',can+'<small>/'+D.cap+'</small>',used?'특전 계획 '+used+'점':'캐릭터마다 따로')+'</div>'
+   +'<ul class="klgh">'+(D.how||[]).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'
+   +'<h4>목적별 빌드 <small class="mute">'+(c.lv<60?'60 전이라 레벨업이 기본':'60이라 던전·레이드가 기본')+'</small></h4>'
+   +'<div class="flt2 klgb" role="tablist">'+D.builds.map(x=>'<button role="tab" aria-selected="'+(x===b)+'" class="'+(x===b?'on':'')+'" data-a="legb" data-k="'+x.k+'">'+x.ic+' '+esc(x.nm)+(x.k===def?' <small>추천</small>':'')+'</button>').join('')+'</div>';
+  const tp=[0,1,2].map(t=>b.p.filter(([k])=>k[0]===String(t)).reduce((s,x)=>s+x[1],0));
+  h+='<p class="mp klgt"><b>'+b.ic+' '+esc(b.nm)+'</b> <span class="mute">'+esc(b.for)+'</span> <small class="'+(b.calc?'klgk a':'klgk')+'">'+(b.calc?'Method 특성 · 점수는 앱 계산':'Method 빌드 그대로')+'</small></p>'
+   +'<div class="klgbar">'+tp.map((v,t)=>'<div class="'+(v?'':'z')+'"><span>'+LGT[t]+'</span><i><u style="width:'+Math.round(v/D.cap*100)+'%"></u></i><b>'+v+'</b></div>').join('')+'</div>';
+  let cum=0;const dim=n>0&&can<tot;
+  h+='<ol class="klgo">'+b.p.map(([k,v],i)=>{const nd=legNd(k),a=cum+1;cum+=v;const far=dim&&a>can,part=dim&&!far&&cum>can,rq=(D.req||{})[k];
+      const fx=v>=nd[2]&&D.fx&&D.fx[k]?D.fx[k]:nd[3]+(v>1?' · '+v+'점':'');
+      return '<li class="'+(far?'far':'')+'"><span class="n">'+(i+1)+'</span><span class="m"><b>'+esc(nd[0])+' <em>'+v+(v<nd[2]?'/'+nd[2]:'')+'점</em></b><small>'+esc(fx)+'</small>'
+        +(rq?'<small class="lk">🔒 '+esc(legNd(rq[0])[0])+' '+rq[1]+'점 뒤에 열려요</small>':'')+'<small class="en">'+esc(LGT[+k[0]]+' · '+((D.en||{})[k]||''))+'</small></span>'
+        +'<span class="c">'+(a===cum?a:a+'–'+cum)+'<small>'+(far?'점수 생기면':part?'지금 '+(can-a+1)+'점만':'번째 점')+'</small></span></li>'}).join('')+'</ol>';
+  if(b.why&&b.why.length)h+='<ul>'+b.why.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>';
+  (b.note||[]).forEach(t=>{h+='<p class="mp klgn">⚠️ '+esc(t)+'</p>'});
+  if(b.p.some(x=>x[0]==='2-6')&&c.cls in (D.reag||{})){const r=D.reag[c.cls];h+='<p class="mp">🧪 '+esc(C[0]||'')+'에게 재료 경제학: '+(r?esc(r)+((r.charCodeAt(r.length-1)-44032)%28>0&&r.charCodeAt(r.length-1)>=44032?'을':'를')+' 안 사도 돼요':'상인에게 사는 직업 재료가 거의 없어 1단계 캠프 물건 재료만 아껴요')+' <small class="mute">클래식 기준 추정</small></p>'}
+  if(b.calc)h+='<p class="mute klgc">ⓘ '+esc(b.calc)+'</p>';
+  h+='<div class="mbtn"><button class="btn sm'+(same?' ghost':'')+'" data-a="legset" data-k="'+b.k+'"'+(same?' disabled':'')+'>'+(same?'✓ 특전 계획이 이 빌드예요':'이 빌드로 특전 계획 채우기')+'</button>'+(where!=='fv'?'<button class="btn sm ghost" data-a="mgo" data-k="home:leg">유산 도전·특전 계획 ›</button>':'')+'</div>'
+   +'<p class="mp">🔁 '+esc(D.reset||'')+'</p>'
+   +mFoldD('lgfast','<b>점수 빨리 모으는 길</b> <small class="mute">Method</small>','<ul>'+(D.fast||[]).map(f=>'<li><b>'+esc(f[0])+'</b> — '+esc(f[1])+'</li>').join('')+'</ul>',false)
+   +'<p class="mute src">'+(D.bsrc||[]).map(x=>mLink(x[1],x[0])+' '+esc(String(x[2]).slice(5))).join(' · ')+' · 한글 이름은 블리자드 소개 글 · 실제 점수는 게임 유산 창(Y)이 정확해요</p></div>';
+  return h}
 /* 캠핑 플래너 (data/guides/camp.json → D_CAMP): 요리 숙련으로 피울 수 있는 모닥불, 내 전문기술 캠프 물건 3단계, 역할별 추천·직업 버프와 겹침 — 미리보기 */
 function campCard(c){const D=typeof D_CAMP!=='undefined'?D_CAMP:null;if(!D||!D.profs)return '';const PL=c.profLv||{};const sk=p=>skOf(c,p);const mine=p=>(c.profs||[]).includes(p)||PL[p]!=null;
   const DGN=s=>{const d=DG&&DG[s];return d?d.ko:s};const drop=d=>d?'<button class="lnk" data-a="dgo" data-k="'+d[0]+'">'+esc(DGN(d[0]))+'</button> '+esc(d[1])+' 약 '+d[2]+'%':'';
@@ -2394,7 +2429,7 @@ function rmSrc(it){const u=rmUpQ().get(it.id);
 /* 바꾸는 퀘스트를 이 직업이 받을 수 있는지 (직업 표시 없으면 받을 수 있음으로) */
 const rmCls=(u,c)=>!u||!u.cls||!!(u.cls&(CLS_BIT[c.cls]||0));
 let RMP=null;
-const RM_SKIP=new Set(['t1q','setPick2','gcIn','ql','mq','dq','fq','lpos','notes','dgp','qp','dk','trn','xp','rsSkip','pdg','dgpOld','rsPlan','taxi','prepOff','repOn','pfSk','legDg','dgRuns','unkL','seenLv','qc','legP','fpk','dgrs','sess','rsBack','rpbd','ms','lib','legC','jl','fsT','fsName','fav','ahH','_dsp','tbud','recMap','plan','lgRoute','frsp','miniStyle','mapStyle','dsAct','amst','_t','gearOn','rmgAdd','imported','armAt','armTs','gold','cmp',/* 던전 공략 역할(myRole) — 로드맵 계획엔 안 쓰임: 역할 단추만 눌러도 계획을 다시 세고 던전 탭 🎯가 사라졌음 */'drole']);
+const RM_SKIP=new Set(['t1q','setPick2','gcIn','ql','mq','dq','fq','lpos','notes','dgp','qp','dk','trn','xp','rsSkip','pdg','dgpOld','rsPlan','taxi','prepOff','repOn','pfSk','legDg','dgRuns','unkL','seenLv','qc','legP','legB','fpk','dgrs','sess','rsBack','rpbd','ms','lib','legC','jl','fsT','fsName','fav','ahH','_dsp','tbud','recMap','plan','lgRoute','frsp','miniStyle','mapStyle','dsAct','amst','_t','gearOn','rmgAdd','imported','armAt','armTs','gold','cmp',/* 던전 공략 역할(myRole) — 로드맵 계획엔 안 쓰임: 역할 단추만 눌러도 계획을 다시 세고 던전 탭 🎯가 사라졌음 */'drole']);
 const rmKey=(c,mode)=>JSON.stringify([Object.keys(c).filter(k=>!RM_SKIP.has(k)).sort().map(k=>[k,c[k]]),mode,!!QDB,ITEMS.length,RWD.size,QD.size]);
 function rmPlan(c,mode){const key=rmKey(c,mode);if(RMP&&RMP[0]===key)return RMP[1];
   const UQ=rmUpQ();const byNm=new Map();ITEMS.forEach(i=>{if(i.sl&&!byNm.has(i.nm))byNm.set(i.nm,i)});
@@ -2687,7 +2722,7 @@ function rmView(c){if(!QDB){qdbLoad();return '<div class="card"><p class="note">
   const row=(slot,it)=>{const r=rmSrc(it);const h=have(it.id);const lv=R.eff.get(it.id)||obOf(it,mode)||it.lv;
     return '<button class="grmr'+(h?' own':'')+'" data-a="info" data-k="'+it.id+'">'+itIcon(it)+'<span class="m"><b>'+itName(it)+'</b><span>'+esc((SLOT_KO[slot]||'').replace(/ \d$/,''))+' · '+esc(r.t)+'</span></span><em>'+(h?'✓':lv>c.lv?lv:'')+'</em></button>'};
   /* 맨 위: 🎯 부위별 목표 템 · 🧩 0티어·0.5티어 준비 (2026-12-03) — 아래 기존 카드는 그대로 */
-  let h=methRoad(c)+rmGoalCard(c,R,mode)+rmTierCard(c)+'<div class="card grmh"><h3>🗺 60까지 장비 로드맵</h3><p class="note">'+esc((sp?sp.name+' ':'')+(CINFO[c.cls]||[])[0])+' · 구간마다 모을 것 · ✓ 있음 · 숫자 = 얻는 레벨</p></div>';
+  let h=methRoad(c)+legBuildCard(c,'rm')+rmGoalCard(c,R,mode)+rmTierCard(c)+'<div class="card grmh"><h3>🗺 60까지 장비 로드맵</h3><p class="note">'+esc((sp?sp.name+' ':'')+(CINFO[c.cls]||[])[0])+' · 구간마다 모을 것 · ✓ 있음 · 숫자 = 얻는 레벨</p></div>';
   if(!R.bands.length)h+='<div class="card"><p class="note">지금 장비보다 좋은 게 없어요.</p></div>';
   h+=gqCard(c,1);
   h+='<div class="grmw">'+R.bands.map((b,i)=>{const pl={};b.picks.forEach(p=>{const x=rmSrc(p.it).p;if(x)pl[x]=(pl[x]||0)+1});const P=Object.entries(pl).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
@@ -3744,11 +3779,11 @@ function restHtml(c){const L=c.lv,X=myXp(c);let h='';
 /* 레거시(포에버 계정 진척도): 캐릭터당 16점. 모험 트리 — 충분한 휴식 5 → 재능 5(그 트리 5점 뒤) → 모험의 전율 5.
    재능은 「특성 포인트를 10레벨보다 일찍(랭크마다 1레벨)」 받고 51점은 그대로라, 55레벨 무렵까지 늘 특성이 최대 5점 더 많음(15레벨 넘어서도 이득).
    셋째 줄(단골 승객·재료 경제학·집중 연구)은 그 트리에 10점을 먼저 넣어야 열림 → 16점으로는 레벨업 세 가지와 같이 못 찍음 */
-function legacyHtml(c){const L=c.lv;
-  const plan=[['충분한 휴식',5,'휴식 경험치가 4%씩 더 빨리, 더 많이 쌓여요(5점이면 20%)'],['재능',5,'특성 포인트를 일찍 받아요. 5점이면 5레벨부터, 55레벨 무렵까지 특성이 늘 5점 더 많아요'],['모험의 전율',5,'몹을 잡을 때마다 생명력·마나 1%씩 회복(5점이면 5%) → 쉬는 시간이 줄어요 (던전 제외)']];
+function legacyHtml(c){const L=c.lv;/* Method 유산 빌드 글(10-08) 「레벨업」: 첫 점 모험의 전율 → 충분한 휴식 → 재능 → 야전 의술 1 (예전엔 휴식·재능·전율 순서였음) */
+  const plan=[['모험의 전율',5,'몹을 잡을 때마다 생명력·마나 1%씩 회복(5점이면 5%) → 쉬는 시간이 줄어요 (던전 제외) · Method가 꼽은 첫 1점'],['충분한 휴식',5,'휴식 경험치가 4%씩 더 빨리, 더 많이 쌓여요(5점이면 20%)'],['재능',5,'특성 포인트를 일찍 받아요. 5점이면 5레벨부터 — 충분한 휴식 5점 뒤에 열려요'],['야전 의술',1,'붕대 약화 -5초 · 남는 1점']];
   const sp='<p class="mute">점수 얻는 곳(모두 65점): 직업마다 25·45·60레벨 27점 · 제작 전문기술 18점 · PvP 12점 · 탐험 2점 · 레이드 3점 · 던전 3점 — '+SPELUNK.map(S=>S[1]+' '+S[2].filter(x=>spDone(c,x)).length+'/'+S[2].length).join(' · ')+' (던전 화면에서 확인)</p>';
-  let n=0;return sp+'<p>레벨업용으로 이 순서로 찍으세요 (캐릭터당 16점까지):</p>'+plan.map(p=>{n+=p[1];return '<p><b>'+p[0]+' '+p[1]+'점</b> <span class="mute">누적 '+n+'</span><br><span class="mute">'+p[2]+'</span></p>'}).join('')
-   +'<p class="mute">재능은 모험 트리에 5점(충분한 휴식)을 먼저 찍어야 열려요. 남는 1점은 아무 첫 줄 특전에 넣어도 돼요. 단골 승객(비행 반값)·재료 경제학은 그 트리에 10점이 먼저 필요해서 이 셋과 같이 못 찍어요.</p>'}
+  let n=0;return sp+'<p>레벨업용으로 이 순서로 찍으세요 (캐릭터당 16점까지 · 계정 점수라 부캐도 처음부터):</p>'+plan.map(p=>{n+=p[1];return '<p><b>'+p[0]+' '+p[1]+'점</b> <span class="mute">누적 '+n+'</span><br><span class="mute">'+p[2]+'</span></p>'}).join('')
+   +'<p class="mute">60이 되면 재능은 효과가 없어요 — 직업 교관에서 다시 찍어 던전·레이드 빌드로 바꿔요(첫 10골드). 전문기술·평판·PvP 빌드는 장비 탭 「로드맵」 ✨ 유산 포인트 카드에 있어요. Method 유산 빌드 글 기준.</p>'}
 /* 비행 경로를 열었나: 애드온 이름(「마을, 지역」) 지역이 같거나, 직접 표시 */
 function fpKnown(c,f){if((c.fpk||{})[f[0]+'|'+f[1]])return 'm';if(!c.taxi)return false;/* 불러온 비행 경로는 띄어쓰기가 지워져 와서(붉은마루산맥) 띄어쓰기 없이 비교 */const sq=s=>{const t=String(s||'').replace(/\s+/g,'');const k=Object.keys(ZALIAS).find(x=>x.replace(/\s+/g,'')===t);return k?ZALIAS[k].replace(/\s+/g,''):t};const z=sq(f[1]);return c.taxi.some(t=>{const p=t.split(/,\s*/);return sq(p[p.length-1])===z||sq(p[0])===z})?'a':false}
 /* 몹 이름 → 그 몹이 떨구는 장비 (forg 출처 「드랍 · 몹」) */
@@ -4880,9 +4915,11 @@ function qwin(c,A,B){const [a0,tools]=qcut(A,'tools'),[a1,chain]=qcut(a0,'chain'
    60 = 🏁 만렙 할 일(레이드 입장 퀘스트·0.5티어·T1·평판 퀘스트·60 장비 퀘스트)이 먼저, ⚡ 레벨업 효율은 맨 뒤 · 60이 되면 퀘스트 탭도 이 칸부터(직접 고른 칸은 그대로)
    장비 탭 로드맵 ③(레이드·BiS)과 겹치지 않게 여기는 퀘스트만 · 시간당 경험치 숫자는 공개된 측정이 없어 안 만듦(D_METH.eff 출처) */
 const EF_NO=/안퀴라즈|퀴라지/;
+/* 클래식 후반 패치 퀘스트는 뺌(추정): 동부 역병지대 9000번대 = 희망의 빛 예배당·낙스라마스, 실리더스·타나리스 8500~8899 = 안퀴라즈 전쟁·모래 흐름의 홀. 0.5티어 연계(8900번대)는 Method에 있어 남김 */
+const efLate=q=>{if((q.lv||0)<58)return false;const i=q.id,z=q.z||'';if(z==='동부 역병지대')return i>=9000&&i<10000;if(z==='실리더스'||z==='타나리스')return i>=8500&&i<8900;return false};
 function efQs(c,lo,hi){/* 받을 수 있고 안 끝낸 내 퀘스트 — 지역·던전·직업 퀘스트만(반복·전문기술·이벤트·PvP·레이드 빼고) */const out=[];if(!QDB)return out;
   for(const q of QDB.values()){if(!q||!(q.k==='zone'||q.k==='dun'||q.k==='cls'))continue;const lv=q.lv||q.m||0;if(!lv||lv<lo||lv>hi||(q.m||0)>hi)continue;
-    if(q.rep||EF_NO.test(q.z||'')||EF_NO.test(q.n||'')||hordeQ(q.id)||!qdbOk(c,q)||mqDone(c,q)||exOut(c,q))continue;out.push(q)}return out}
+    if(q.rep||efLate(q)||EF_NO.test(q.z||'')||EF_NO.test(q.n||'')||hordeQ(q.id)||!qdbOk(c,q)||mqDone(c,q)||exOut(c,q))continue;out.push(q)}return out}
 function efGrp(q){const D=dgOfQ(q.id)||(q.c==='던전'?DGS.find(d=>d.ko===zn(q.z||'')):null);return D?{k:'d:'+D.slug,nm:D.ko,dg:D.slug}:{k:'z:'+zn(q.z||''),nm:zn(q.z||'')||'어딘가',z:q.c==='던전'?'':zn(q.z||'')}}
 function efLock(c,q){if((q.m||0)>c.lv)return '🔒 '+mTxt(q);const pf=preFirst(c,q.id);return pf?(pf.n===q.n?'🔒 앞 단계 먼저':'🔒 먼저 「'+esc(pf.n)+'」'):''}
 function efWho(q){const g=q.g||[];return g[0]?esc(g[0])+(g[2]?' ('+esc(String(g[2]).replace(/\s+/g,''))+')':''):''}
@@ -4954,7 +4991,7 @@ function efEnd(c){const L=c.lv,R=typeof D_METH!=='undefined'&&D_METH.road;if(!QD
   if(step.length)h+='<div class="card ktip kmeth efc efend"><h3>🏁 만렙 뒤 할 퀘스트 <small class="mute">위에서부터 차례로</small></h3><ol class="efsteps">'+step.map(s=>'<li class="'+(s[0]?'dn':'')+'"><b>'+(s[0]?'✓ ':'')+s[1]+'</b>'+s[2]+'<br><small class="mute">'+s[3]+'</small></li>').join('')+'</ol><div class="mbtn"><button class="btn sm" data-a="qmode" data-k="tier">티어 칸에서 연계 단계별로 보기 ›</button></div>'
     +(R?'<p class="mute src">'+mLink(R.ubrs.u,'Method 상층 열쇠')+' · '+mLink(R.ony.u,'Method 오닉시아 입장')+' · '+mLink((R.t05||{}).u,'Method 0.5티어')+'</p>':'')+'</div>';
   /* 평판 퀘스트 */
-  const rep=[[529,'0.5티어 3·4부에 우호가 필요해요'],[2765,'제작 T1(어깨·손·다리·발)에 필요해요']].map(([id,why])=>{const F=FAC[id];if(!F)return '';const qs=facQ(id).filter(q=>!q.rep&&!FAC_RPT.has(q.id)&&!hordeQ(q.id)&&qdbOk(c,q)&&!exOut(c,q));const left=qs.filter(q=>!mqDone(c,q)).sort((a,b)=>(!!efLock(c,a))-(!!efLock(c,b))||rwOf(b,id)-rwOf(a,id)||(b.lv||0)-(a.lv||0));
+  const rep=[[529,'0.5티어 3·4부에 우호가 필요해요'],[2765,'제작 T1(어깨·손·다리·발)에 필요해요']].map(([id,why])=>{const F=FAC[id];if(!F)return '';const qs=facQ(id).filter(q=>!q.rep&&q.k!=='raid'&&q.k!=='event'&&q.k!=='pvp'&&!efLate(q)&&!EF_NO.test(q.z||'')&&!FAC_RPT.has(q.id)&&!hordeQ(q.id)&&qdbOk(c,q)&&!exOut(c,q));const left=qs.filter(q=>!mqDone(c,q)).sort((a,b)=>(!!efLock(c,a))-(!!efLock(c,b))||rwOf(b,id)-rwOf(a,id)||(b.lv||0)-(a.lv||0));
     return '<h4>🏅 '+esc(F.nm)+' <small class="'+(qs.length&&!left.length?'mtag':'mute')+'">'+(qs.length?(left.length?'남은 퀘스트 '+left.length+'개':'✓ 퀘스트 다 함'):'')+'</small></h4><p class="mute mp">'+esc(why)+'</p>'+(left.length?'<div class="pchainbox ok efbox">'+left.slice(0,5).map(q=>efRow(c,q,null,'+'+rwOf(q,id)+' 평판 · '+esc(zn(q.z||'')))).join('')+'</div>'+(left.length>5?'<p class="mute mp">'+(left.length-5)+'개 더 — 홈 「평판」에서 봐요</p>':''):'')}).join('');
   h+='<div class="card efc"><h3>🏅 평판 퀘스트</h3>'+rep+'<p class="mute mp">감시자 평판은 퀘스트가 아니라 레이드 Barrow Deeps에서 올려요. 반복 반납은 홈 「평판」에 있어요.</p><div class="mbtn">'+go('home:rep','내 평판 보기')+'</div></div>';
   /* 60 장비 퀘스트 */
@@ -5309,6 +5346,7 @@ function methRoad(c){const R=typeof D_METH!=='undefined'&&D_METH.road;if(!R)retu
       if(cq.length)b1+='<h4>다음 직업 퀘스트</h4>'+ul(cq.slice(0,3).map(q=>'<li'+(q[0]>L+5?' class="far"':'')+'><b class="mlv">'+q[0]+'</b>'+esc(q[1])+' <small class="'+(/건너/.test(q[2])?'mute':'mtag')+'">'+esc(q[2])+'</small>'+(q[3]?' <small class="mute">'+esc(q[3])+'</small>':'')+'</li>'));
       if(gq.length)b1+='<h4>다음 추천 장비 <small class="mute">누르면 어디서 얻는지</small></h4>'+ul(gq.map(g=>mItLi(g,L)))}
     if(L<40&&!(M&&(M.cq||[]).some(q=>q[0]===40&&/공짜/.test((q[2]||'')+(q[3]||'')))))b1+='<p class="mp">🐴 40레벨 첫 탈것 — 골드를 미리 모아 두면 좋아요 · '+mLink(R.mount,'Method 탈것 가이드')+'</p>';
+    b1+='<p class="mp">✨ 유산 포인트: 계정에 점수가 있으면 지금 찍어요 — 레벨업 빌드는 모험의 전율부터 (Method)</p>';
     b1+='<div class="mbtn"><button class="btn sm ghost" data-a="tab" data-k="class">직업 탭 레벨업 가이드 ›</button>'+go('quest:rec','퀘스트 동선')+'</div>'}
   else b1='<p class="note">✓ 레벨업 구간은 지났어요.</p>';
   /* ② 58~60 준비 */
@@ -5323,6 +5361,7 @@ function methRoad(c){const R=typeof D_METH!=='undefined'&&D_METH.road;if(!R)retu
   let b3=ul((R.raid||[]).map(r=>'<li><b>'+esc(r[0])+'</b> <small class="mute">'+esc(r[1])+'</small></li>'));
   if(X&&X.T.q){const P=c.t1q||{};const n=X.T.q.filter(r=>(P[r[0]]|0)===3).length,tk=X.T.q.filter(r=>(P[r[0]]|0)>0&&(P[r[0]]|0)<3).length;
     b3+='<h4>🏆 내 T1'+(X.st?' 「'+esc(X.st[0])+'」':'')+' <small class="'+(n===6?'mtag':'mute')+'">'+n+'/6 받음'+(tk?' · 진행 중 '+tk:'')+'</small></h4><p class="mp">레이드에서 <b>'+esc(X.gn)+'</b> 증표 → '+esc(X.T.npc)+'(하이잘 산)에게 내고 부위 퀘스트 → 60 던전 한 판. 증표만으로는 안 바뀌어요.</p><div class="mbtn">'+go('quest:tier','티어 퀘스트 칸')+'<button class="btn sm ghost" data-a="tab" data-k="dungeon">레이드 템 목록 (던전 탭) ›</button></div>'}
+  {const LB=typeof D_LEG!=='undefined'&&(D_LEG.builds||[]).find(x=>x.k==='raid');if(LB)b3+='<h4>✨ 유산 포인트 다시 찍기</h4><p class="mp">60이 되면 레벨업 빌드의 재능은 효과가 없어요. 직업 교관에서 다시 찍어 던전·레이드 빌드('+LB.p.map(([k,v])=>legNd(k)[0]+' '+v).join(' · ')+')로 바꿔요.</p>'+(ui.tab==='gear'?'':'<div class="mbtn">'+go('home:leg','유산 포인트 찍는 법')+'</div>')}
   const S=(n,t,sub,done)=>'<b>'+(done?'✓ ':'')+n+'단계 · '+t+'</b> <small class="mute">'+sub+'</small>';
   return '<div class="card ktip kmeth mroad"><h3>🧭 '+esc(c.name||C[0]||'')+' 레이드까지 할 일</h3><p class="mute mp">'+L+'레벨 '+esc((sp?sp.name+' ':'')+(C[0]||''))+' · 지금 단계가 펼쳐져 있어요 · Method 글 '+esc(D_METH.read||'')+' 확인</p>'
     +mFoldD('rd1',S(1,'레벨업',L<58?L+' → 58레벨':'지났어요',L>=58),b1,stg===1)
@@ -7523,10 +7562,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='legg'){ui.legg=k;rerender(true);return}
   if(a==='legck'){/* 계정 도전: 어느 캐릭터에서 했어도 ✓라서, 풀 때는 모든 캐릭터에서 풂(고친 시각도 올려 연동에서 이기게) */const on=DB.list.some(ch=>(ch.legC||{})[k]);if(on){DB.list.forEach(ch=>{if(ch.legC&&ch.legC[k]){delete ch.legC[k];ch._t=Date.now()}})}else{c.legC=c.legC||{};c.legC[k]=1}save();rerender(true);return}
   if(a==='legclr'){c.legP={};save();rerender(true);return}
-  if(a==='legrec'){c.legP={'1-0':5,'1-3':5,'1-1':5};save();toast('충분한 휴식 5 · 재능 5 · 모험의 전율 5 — 1점 남아요');rerender(true);return}
+  if(a==='legrec'||a==='legset'){const b=(D_LEG.builds||[]).find(x=>x.k===(a==='legrec'?'lv':k));if(!b)return;c.legP={};b.p.forEach(([x,v])=>{c.legP[x]=v});c.legB=b.k;save();toast(b.nm+' 빌드로 채웠어요 · 게임 유산 창(Y)에서 이 순서로 찍어요');rerender(true);return}
+  if(a==='legb'){c.legB=k;save();rerender(true);return}
   if(a==='legp'){const [t,i]=k.split('-').map(Number);const T=D_LEG.tree[t],nd=T.n[i];c.legP=c.legP||{};const P=c.legP;const cur=P[k]||0;
     if(legLow(c,t,nd[1])<D_LEG.tierNeed[nd[1]]){toast('이 줄은 '+T.t+' 트리 앞줄에 '+D_LEG.tierNeed[nd[1]]+'점을 먼저 넣어야 열려요');return}
-    if(cur>=nd[2]){P[k]=0;[1,2].forEach(tier=>{if(legLow(c,t,tier)<D_LEG.tierNeed[tier])T.n.forEach((m,j)=>{if(m[1]===tier)P[t+'-'+j]=0})})}
+    {const rq=(D_LEG.req||{})[k];if(rq&&cur<nd[2]&&(P[rq[0]]||0)<rq[1]){toast(nd[0]+'은(는) '+legNd(rq[0])[0]+' '+rq[1]+'점을 먼저 찍어야 열려요');return}}
+    if(cur>=nd[2]){P[k]=0;[1,2].forEach(tier=>{if(legLow(c,t,tier)<D_LEG.tierNeed[tier])T.n.forEach((m,j)=>{if(m[1]===tier)P[t+'-'+j]=0})});/* 앞 특성을 빼면 그 뒤 특성도 */for(let z=0;z<2;z++)Object.entries(D_LEG.req||{}).forEach(([x,r])=>{if((P[r[0]]||0)<r[1])P[x]=0})}
     else{const used=Object.values(P).reduce((s,v)=>s+(v||0),0);if(used>=D_LEG.cap){toast('한 캐릭터는 '+D_LEG.cap+'점까지예요');return}P[k]=cur+1}
     Object.keys(P).forEach(x=>{if(!P[x])delete P[x]});save();rerender(true);return}
   if(a==='dvp'){ui.dvp=k;rerender(true);return}
