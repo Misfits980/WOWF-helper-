@@ -4344,7 +4344,7 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=108dc716" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* vb264b2 @12/12 03:17 */
+<script>/* v03d733 @12/12 03:22 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -4358,7 +4358,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 /* 아이폰 상태 표시줄 높이 시험(주소에 ?sat=59): 컴퓨터 브라우저엔 상태 표시줄이 없어 위쪽 여백(--sat)을 직접 넣어 봄 */{const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/12 03:17';
+const BUILD='12/12 03:22';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -9066,9 +9066,11 @@ function qwin(c,A,B){const [a0,tools]=qcut(A,'tools'),[a1,chain]=qcut(a0,'chain'
    60 = 🏁 만렙 할 일(레이드 입장 퀘스트·0.5티어·T1·평판 퀘스트·60 장비 퀘스트)이 먼저, ⚡ 레벨업 효율은 맨 뒤 · 60이 되면 퀘스트 탭도 이 칸부터(직접 고른 칸은 그대로)
    장비 탭 로드맵 ③(레이드·BiS)과 겹치지 않게 여기는 퀘스트만 · 시간당 경험치 숫자는 공개된 측정이 없어 안 만듦(D_METH.eff 출처) */
 const EF_NO=/안퀴라즈|퀴라지/;
+/* 클래식 후반 패치 퀘스트는 뺌(추정): 동부 역병지대 9000번대 = 희망의 빛 예배당·낙스라마스, 실리더스·타나리스 8500~8899 = 안퀴라즈 전쟁·모래 흐름의 홀. 0.5티어 연계(8900번대)는 Method에 있어 남김 */
+const efLate=q=>{if((q.lv||0)<58)return false;const i=q.id,z=q.z||'';if(z==='동부 역병지대')return i>=9000&&i<10000;if(z==='실리더스'||z==='타나리스')return i>=8500&&i<8900;return false};
 function efQs(c,lo,hi){/* 받을 수 있고 안 끝낸 내 퀘스트 — 지역·던전·직업 퀘스트만(반복·전문기술·이벤트·PvP·레이드 빼고) */const out=[];if(!QDB)return out;
   for(const q of QDB.values()){if(!q||!(q.k==='zone'||q.k==='dun'||q.k==='cls'))continue;const lv=q.lv||q.m||0;if(!lv||lv<lo||lv>hi||(q.m||0)>hi)continue;
-    if(q.rep||EF_NO.test(q.z||'')||EF_NO.test(q.n||'')||hordeQ(q.id)||!qdbOk(c,q)||mqDone(c,q)||exOut(c,q))continue;out.push(q)}return out}
+    if(q.rep||efLate(q)||EF_NO.test(q.z||'')||EF_NO.test(q.n||'')||hordeQ(q.id)||!qdbOk(c,q)||mqDone(c,q)||exOut(c,q))continue;out.push(q)}return out}
 function efGrp(q){const D=dgOfQ(q.id)||(q.c==='던전'?DGS.find(d=>d.ko===zn(q.z||'')):null);return D?{k:'d:'+D.slug,nm:D.ko,dg:D.slug}:{k:'z:'+zn(q.z||''),nm:zn(q.z||'')||'어딘가',z:q.c==='던전'?'':zn(q.z||'')}}
 function efLock(c,q){if((q.m||0)>c.lv)return '🔒 '+mTxt(q);const pf=preFirst(c,q.id);return pf?(pf.n===q.n?'🔒 앞 단계 먼저':'🔒 먼저 「'+esc(pf.n)+'」'):''}
 function efWho(q){const g=q.g||[];return g[0]?esc(g[0])+(g[2]?' ('+esc(String(g[2]).replace(/\s+/g,''))+')':''):''}
@@ -9140,7 +9142,7 @@ function efEnd(c){const L=c.lv,R=typeof D_METH!=='undefined'&&D_METH.road;if(!QD
   if(step.length)h+='<div class="card ktip kmeth efc efend"><h3>🏁 만렙 뒤 할 퀘스트 <small class="mute">위에서부터 차례로</small></h3><ol class="efsteps">'+step.map(s=>'<li class="'+(s[0]?'dn':'')+'"><b>'+(s[0]?'✓ ':'')+s[1]+'</b>'+s[2]+'<br><small class="mute">'+s[3]+'</small></li>').join('')+'</ol><div class="mbtn"><button class="btn sm" data-a="qmode" data-k="tier">티어 칸에서 연계 단계별로 보기 ›</button></div>'
     +(R?'<p class="mute src">'+mLink(R.ubrs.u,'Method 상층 열쇠')+' · '+mLink(R.ony.u,'Method 오닉시아 입장')+' · '+mLink((R.t05||{}).u,'Method 0.5티어')+'</p>':'')+'</div>';
   /* 평판 퀘스트 */
-  const rep=[[529,'0.5티어 3·4부에 우호가 필요해요'],[2765,'제작 T1(어깨·손·다리·발)에 필요해요']].map(([id,why])=>{const F=FAC[id];if(!F)return '';const qs=facQ(id).filter(q=>!q.rep&&!FAC_RPT.has(q.id)&&!hordeQ(q.id)&&qdbOk(c,q)&&!exOut(c,q));const left=qs.filter(q=>!mqDone(c,q)).sort((a,b)=>(!!efLock(c,a))-(!!efLock(c,b))||rwOf(b,id)-rwOf(a,id)||(b.lv||0)-(a.lv||0));
+  const rep=[[529,'0.5티어 3·4부에 우호가 필요해요'],[2765,'제작 T1(어깨·손·다리·발)에 필요해요']].map(([id,why])=>{const F=FAC[id];if(!F)return '';const qs=facQ(id).filter(q=>!q.rep&&q.k!=='raid'&&q.k!=='event'&&q.k!=='pvp'&&!efLate(q)&&!EF_NO.test(q.z||'')&&!FAC_RPT.has(q.id)&&!hordeQ(q.id)&&qdbOk(c,q)&&!exOut(c,q));const left=qs.filter(q=>!mqDone(c,q)).sort((a,b)=>(!!efLock(c,a))-(!!efLock(c,b))||rwOf(b,id)-rwOf(a,id)||(b.lv||0)-(a.lv||0));
     return '<h4>🏅 '+esc(F.nm)+' <small class="'+(qs.length&&!left.length?'mtag':'mute')+'">'+(qs.length?(left.length?'남은 퀘스트 '+left.length+'개':'✓ 퀘스트 다 함'):'')+'</small></h4><p class="mute mp">'+esc(why)+'</p>'+(left.length?'<div class="pchainbox ok efbox">'+left.slice(0,5).map(q=>efRow(c,q,null,'+'+rwOf(q,id)+' 평판 · '+esc(zn(q.z||'')))).join('')+'</div>'+(left.length>5?'<p class="mute mp">'+(left.length-5)+'개 더 — 홈 「평판」에서 봐요</p>':''):'')}).join('');
   h+='<div class="card efc"><h3>🏅 평판 퀘스트</h3>'+rep+'<p class="mute mp">감시자 평판은 퀘스트가 아니라 레이드 Barrow Deeps에서 올려요. 반복 반납은 홈 「평판」에 있어요.</p><div class="mbtn">'+go('home:rep','내 평판 보기')+'</div></div>';
   /* 60 장비 퀘스트 */
