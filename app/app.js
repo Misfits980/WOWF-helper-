@@ -4819,25 +4819,58 @@ function methLv(c,C,L){const M=typeof D_METH!=='undefined'&&D_METH.lv&&D_METH.lv
    +(M.prof?'<h4>전문기술</h4><p class="mp">'+rotHtml(C,M.prof,L)+'</p>':'')+(M.tip&&M.tip.length?'<h4>팁</h4>'+ul(M.tip):'')
    +'<p class="mute src">Method 와우 포에버 레벨업 가이드('+esc(M.d)+' 갱신)를 우리 말로 정리 · 얼라이언스에 맞는 것만 · '+mLink(M.u)+'</p>';
   return '<div class="card ktip kmeth">'+mFold('lv','<b>📘 Method 레벨업 가이드</b> <small class="mute">강점·특성·직업 퀘스트·레벨별 장비 · '+esc(M.d)+'</small>',body)+'</div>'}
-function methRaid(c){const R=typeof D_METH!=='undefined'&&D_METH.raid;if(!R||!R.r)return '';const T=D_METH.t1||{},ST=T.sets||{};
-  const my=Object.keys(ST).find(k=>(ST[k][1]||[]).includes(c.cls));
-  const row=x=>{const it=IT.get(+x[0]);const tk=x[3];const mine=tk&&tk===my;
-    const nm=it?'<button class="mit" data-a="info" data-k="'+it.id+'" aria-label="어디서 얻는지 보기">'+itIcon(it)+itName(it)+'</button>':'<span class="men">'+esc(x[1])+'</span>';
-    return '<li'+(tk&&!mine?' class="far"':'')+'>'+nm+' <small class="mute">'+esc(x[2]||'')+'</small>'+(tk&&ST[tk]?' <small class="'+(mine?'mtag':'mute')+'">'+esc(ST[tk][0])+' · '+(ST[tk][1]||[]).map(k=>MCLS[k]||k).join('·')+(mine?' ← 내 직업':'')+'</small>':'')+'</li>'};
-  const raids=R.r.map((r,ri)=>mFold('r'+ri,'<b>'+esc(r.n)+'</b>'+(r.en&&r.en!==r.n?' <small class="mute">'+esc(r.en)+'</small>':'')+' <small class="mute">우두머리 '+r.b.length+'</small>',
-    r.b.map((b,bi)=>mFold('r'+ri+'b'+bi,esc(b.n)+' <small class="mute">'+b.i.length+'개</small>','<ul class="mlist mraid">'+b.i.map(row).join('')+'</ul>','mboss')).join(''),'mraid0')).join('');
-  const t1=T.tok?'<h4>T1 세트 얻는 법'+(my?' <small class="mtag">내 직업 = '+esc(ST[my][0])+'</small>':'')+'</h4><ul class="mlist">'+T.tok.map(t=>'<li><b class="mlv">'+esc(t[0])+'</b>'+(/모름/.test(t[1])?'증표 나오는 우두머리는 아직 몰라요':esc(t[1])+' 증표')+' → '+esc(t[2])+' <small class="mute">퀘스트 '+esc(t[3])+'</small></li>').join('')+'</ul>'+(T.note&&T.note.length?'<ul>'+T.note.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+'<p class="mute src">T1 세트 · '+esc(T.d||'')+' · '+mLink(T.u)+'</p>':'';
-  const body='<p class="note">'+esc(R.note||'')+'</p>'+raids+t1+'<p class="mute src">Method 1페이즈 레이드 전리품('+esc(R.d)+') · '+mLink(R.u)+'</p>';
-  return '<div class="card ktip kmeth">'+mFold('raid','<b>🐉 1페이즈 레이드 전리품 · T1 세트</b> <small class="mute">하이잘 정상 · Barrow Deeps · 오닉시아 · Method '+esc(R.d)+'</small>',body)+'</div>'}
+/* 🐉 1페이즈 레이드 템 보기 — 던전 탭 「1페이즈 레이드 전리품」과 장비 탭 「레이드 → 레이드 템」이 같이 씀.
+   사용자 2026-12-12 「레이드 보기에 가시성이 불편하네 정리가 안된느낌이야」 — 예전엔 우두머리마다 모든 직업 템이 한 줄씩 길게 섞여 나옴 →
+   [내 것만|전부] · [부위별|우두머리별]로 나눠 보기(ui.rl). 부위별 = 부위 칩(개수)을 눌러 그 부위만 · 우두머리별 = 레이드 칩 → 우두머리 접기(내 것 개수·내 T1 증표).
+   내 것 = 내 방어구 종류·목·등·반지·장신구·내 T1 증표·쓸 수 있는 무기. Method 표에 천·가죽 같은 표시가 없는 방어구·무기는 넣되 「종류 ?」 */
+const RL_W=['검','도끼','둔기','단검','장창','지팡이','주먹','활','석궁','총','투척','마법봉','방패','성서','토템','우상'];
+const RL_OK={warrior:'검 도끼 둔기 단검 장창 지팡이 주먹 활 석궁 총 투척 방패',paladin:'검 도끼 둔기 장창 방패 성서',hunter:'검 도끼 단검 장창 지팡이 주먹 활 석궁 총 투척',rogue:'검 둔기 단검 주먹 활 석궁 총 투척',priest:'둔기 단검 지팡이 마법봉',shaman:'도끼 둔기 단검 지팡이 주먹 방패 토템',mage:'검 단검 지팡이 마법봉',warlock:'검 단검 지팡이 마법봉',druid:'둔기 단검 지팡이 주먹 우상'};
+const RL_ORD=['T1 증표','머리','목','어깨','등','가슴','손목','손','허리','다리','발','반지','장신구','무기','기타'];
+function rlList(cls){const R=D_METH.raid,ST=(D_METH.t1||{}).sets||{};const my=Object.keys(ST).find(k=>(ST[k][1]||[]).includes(cls));const AR=CL_ARMOR[cls];const ok=(RL_OK[cls]||'').split(' ');const cast=/^(priest|mage|warlock|druid|shaman|paladin)$/.test(cls);const L=[];
+  R.r.forEach((r,ri)=>r.b.forEach((b,bi)=>b.i.forEach(x=>{const s=(x[2]||'').replace(/^장착 무기 /,'');const p=s.split(' ');let k,t='',m=1;
+    if(x[3]){k='T1 증표';t=p[0];m=x[3]===my?1:0}
+    else if(!s||/도안|조각|책|가방/.test(s)){k='기타';t=s||'?';m=0}
+    else if(RP_SLOT8.includes(p[0])){k=p[0];t=RP_ARM.find(q=>p.includes(q))||'';m=t?(t===AR?1:0):2}
+    else if(['목','등','반지','장신구'].includes(p[0]))k=p[0];
+    else{k='무기';t=s;const it=IT.get(+x[0]),w=RL_W.find(q=>s.includes(q));
+      m=it?(usable(it,{cls},60)?1:0):w?(ok.includes(w)&&!(/양손/.test(s)&&w!=='지팡이'&&/^(rogue|priest|mage|warlock)$/.test(cls))?1:0):s==='보조장비'?(cast?1:0):/양손/.test(s)&&cls==='rogue'?0:2}
+    L.push({x,k,t,m,ri,bi,b:b.n})})));return {L,my,ST}}
+function raidLoot(c,cls){const R=D_METH.raid;const {L,my,ST}=rlList(cls);const V=ui.rl=ui.rl||{};const f=V.f==='a'?'a':'m',v=V.v==='b'?'b':'s';
+  const S=f==='m'?L.filter(o=>o.m):L.slice().sort((a,b)=>(a.m?a.m:3)-(b.m?b.m:3));const nm=L.filter(o=>o.m).length;
+  const ch=(k,lb,on)=>'<button class="chip'+(on?' on':'')+'" data-a="rlv" data-k="'+esc(k)+'" aria-pressed="'+!!on+'">'+lb+'</button>';
+  const what=o=>o.k==='T1 증표'?o.t+' 증표'+(ST[o.x[3]]?' → '+ST[o.x[3]][0]+' T1':''):o.k==='무기'||o.k==='기타'?o.t:o.k+(o.t?' '+o.t:'');
+  const row=(o,bb)=>'<li class="'+(o.m?'':'far')+(o.x[3]&&o.x[3]===my?' my':'')+'">'+rpItem(o.x[0],o.x[1])+'<small class="rlt">'+esc(bb?what(o):o.b+' · '+R.r[o.ri].n+(/^(무기|기타|T1 증표)$/.test(o.k)?' · '+what(o):''))+(o.m===2?' · 종류 ?':'')+(o.x[3]&&o.x[3]===my?' · 내 것':'')+'</small></li>';
+  let h='<div class="rlbar"><span class="chips">'+ch('f:m','내 것만 <small>'+nm+'</small>',f==='m')+ch('f:a','전부 <small>'+L.length+'</small>',f==='a')+'</span><span class="chips">'+ch('v:s','부위별',v==='s')+ch('v:b','우두머리별',v==='b')+'</span></div>';
+  if(v==='s'){const n={};S.forEach(o=>n[o.k]=(n[o.k]||0)+1);const K=RL_ORD.filter(k=>n[k]);const s=K.includes(V.s)?V.s:K[0];
+    h+='<div class="chips wr rlsl">'+K.map(k=>ch('s:'+k,esc(k)+' <small>'+n[k]+'</small>',k===s)).join('')+'</div>'
+      +'<ul class="mlist rll">'+S.filter(o=>o.k===s).map(o=>row(o,false)).join('')+'</ul>'}
+  else{const ri=R.r[V.r]?+V.r:0;
+    h+='<div class="chips wr rlsl">'+R.r.map((r,i)=>ch('r:'+i,esc(r.n)+' <small>'+S.filter(o=>o.ri===i).length+'</small>',i===ri)).join('')+'</div>'
+      +R.r[ri].b.map((b,bi)=>{const I=S.filter(o=>o.ri===ri&&o.bi===bi).sort((a,z)=>RL_ORD.indexOf(a.k)-RL_ORD.indexOf(z.k));const mt=I.find(o=>o.x[3]&&o.x[3]===my);
+        const sum='<b>'+esc(b.n)+'</b> <small class="mute">'+(f==='m'?'내 것 ':'')+I.length+'개</small>'+(mt?' <small class="mtag">내 T1 '+esc(mt.t)+'</small>':'');
+        return I.length?mFold('rlb'+ri+'_'+bi,sum,'<ul class="mlist rll">'+I.map(o=>row(o,true)).join('')+'</ul>','rlbs'):'<div class="rlb0">'+sum+'</div>'}).join('')}
+  return h}
+function t1How(c){const T=D_METH.t1||{},ST=T.sets||{};if(!T.tok)return '';const my=Object.keys(ST).find(k=>(ST[k][1]||[]).includes(c.cls));
+  return mFold('rlt1','<b>T1 세트 얻는 법</b>'+(my?' <small class="mtag">내 직업 = '+esc(ST[my][0])+'</small>':''),
+    '<p class="note">레이드에서 나온 증표를 '+esc(T.npc||'로렌 레이븐록')+'에게 가져가면 부위마다 퀘스트를 줘요. 퀘스트마다 60레벨 던전 하나를 돌아요.</p>'
+    +'<ul class="mlist rlt1">'+T.tok.map(t=>'<li><b class="mlv">'+esc(t[0])+'</b><span>'+(/모름/.test(t[1])?'<span class="mute">증표 우두머리 아직 모름</span>':esc(t[1]))+' → '+esc(t[2])+'<small class="mute">퀘스트 '+esc(t[3])+'</small></span></li>').join('')+'</ul>'
+    +(T.note||[]).filter(t=>/제작/.test(t)).map(t=>'<p class="note">'+esc(t)+'</p>').join('')
+    +(my?'<button class="lnk" data-a="mgo" data-k="quest:tier">퀘스트 탭 「티어」에서 진행 표시하기 ›</button>':'')
+    +'<p class="mute src">T1 세트 · '+esc(T.d||'')+' · '+mLink(T.u)+'</p>')}
+function methRaid(c){const R=typeof D_METH!=='undefined'&&D_METH.raid;if(!R||!R.r)return '';const n=rlList(c.cls).L.filter(o=>o.m).length;
+  const body=raidLoot(c,c.cls)+t1How(c)
+    +'<button class="lnk rlgo" data-a="mgo" data-k="gear:raid">내 특성 적중 목표 · 레이드 전 BiS는 장비 탭 「레이드」 ›</button>'
+    +'<p class="mute src">'+(R.note?esc(R.note)+' · ':'')+'Method 1페이즈 레이드 전리품('+esc(R.d)+') · '+mLink(R.u)+'</p>';
+  return '<div class="card ktip kmeth krl">'+mFold('raid','<b>🐉 1페이즈 레이드 전리품</b> <small class="mute">내 것 '+n+'개 · 하이잘 정상 · Barrow Deeps · 오닉시아</small>',body)+'</div>'}
 /* ⚔️ 레이드 준비 (사용자 2026-12-12 「레이드를 위해 적중이랑 그런 프리셋 그리고 아이템 bis추천도 준비해두자」) — 장비 탭 「레이드」.
    특성을 고르면 ① 레이드 우두머리 기준 목표(적중·주문 적중·숙련·방어 숙련 등)와 능력치 순서 = 프리셋, 내 특성이면 지금 값과 「레이드 우두머리 기준 켜기」(c.hitT, 바꿀 것 점수에 씀)
    ② 레이드 전 BiS 부위별 + 얻는 곳 (⭐ 찜 = 로드맵 「부위별 목표 템」, 눌러서 어디서 얻는지) ③ 1페이즈 레이드 템(내 방어구 종류·장신구·무기 · 능력치 미공개가 많아 순위 없음) · T1 증표.
+   화면(사용자 2026-12-12 「레이드 보기에 가시성이 불편하네 정리가 안된느낌이야」): 위에 칸 3개(🎯 프리셋 = 적중 지금/목표 · 🛡 BiS = 가진 개수 · 🐉 레이드 템 = 내 것 개수)를 눌러 하나씩 봄(ui.krt).
    자료: D_METH.bis (Method 직업 가이드 「Stats & BIS Gear」 · 수양 사제·복원 주술사는 Icy Veins) — 만드는 곳 /mnt/project-files/wowf-method/tools/method_bis.py. 다른 직업(친구 것)도 골라 볼 수 있음(ui.rp) */
 /* 캐릭터나 그 캐릭터의 특성이 바뀌면 내 특성으로 돌아감 (2026-12-12 실제 화면 점검) */
 function rpKey(c){if(!ui.rp||ui.rp.id!==c.id||ui.rp.s!==c.spec)ui.rp={id:c.id,s:c.spec,k:c.cls+'/'+c.spec};return ui.rp.k}
 const RP_ARM=['천','가죽','사슬','판금'];
 const RP_SLOT8=['머리','어깨','가슴','손목','손','허리','다리','발'];
-const RP_ORD=['T1 증표','머리','목','어깨','등','가슴','손목','손','허리','다리','발','반지','장신구'];
 function rpItem(id,en,q){const it=IT.get(+id);const B=D_METH.bis||{};
   if(it)return '<button class="mit" data-a="info" data-k="'+it.id+'" aria-label="어디서 얻는지 보기">'+itIcon(it)+itName(it)+'</button>';
   const rk=B.rk&&B.rk[id];if(rk)return '<span class="mit">'+(rk[1]?'<span class="ic q-e" style="background-image:url('+ICO(rk[1])+')"></span>':'')+'<span class="qe">'+esc(rk[0])+'</span></span>';
@@ -4845,53 +4878,49 @@ function rpItem(id,en,q){const it=IT.get(+id);const B=D_METH.bis||{};
 function raidPrep(c){const B=typeof D_METH!=='undefined'&&D_METH.bis;if(!B||!B.s)return '<div class="card"><p class="note">레이드 준비 자료가 없어요.</p></div>';
   const k=rpKey(c);const [cls,sp]=k.split('/');const E=B.s[k];const CL=D_CLS[cls]||{specs:[]};const own=cls===c.cls,mine=own&&sp===c.spec;
   const spn=(CL.specs.find(x=>x.id===sp)||{}).name||sp;const cn=(CINFO[cls]||[cls])[0];
-  let h='<div class="card ktip kmeth krp"><h3>⚔️ 레이드 준비 <small class="mute">'+esc(spn+' '+cn)+'</small></h3>'
-    +'<div class="chips krsp">'+CL.specs.map(s=>'<button class="chip'+(s.id===sp?' on':'')+'" data-a="rps" data-k="'+cls+'/'+s.id+'" aria-pressed="'+(s.id===sp)+'">'+esc(s.name)+(own&&s.id===c.spec?' <small>내 특성</small>':'')+'</button>').join('')+'</div>'
-    +mFold('rpcls','<small>'+(own?'다른 직업 보기 (친구 것)':'지금 '+esc(cn)+' 보는 중 · 다른 직업 보기')+'</small>','<div class="chips">'+Object.keys(CINFO).map(x=>'<button class="chip'+(x===cls?' on':'')+'" data-a="rpc" data-k="'+x+'">'+esc(CINFO[x][0])+(x===c.cls?' <small>내 직업</small>':'')+'</button>').join('')+'</div>');
+  let h='<div class="card ktip kmeth krp"><h3>⚔️ 레이드 준비 <small class="mute">'+esc(spn+' '+cn)+(own?'':' · 친구 것')+'</small></h3>'
+    +'<div class="chips krsp">'+CL.specs.map(s=>'<button class="chip'+(s.id===sp?' on':'')+'" data-a="krsp" data-k="'+cls+'/'+s.id+'" aria-pressed="'+(s.id===sp)+'">'+esc(s.name)+(own&&s.id===c.spec?' <small>내 특성</small>':'')+'</button>').join('')+'</div>'
+    +mFold('rpcls','<small>'+(own?'다른 직업 보기 (친구 것)':'지금 '+esc(cn)+' 보는 중 · 다른 직업 보기')+'</small>','<div class="chips wr">'+Object.keys(CINFO).map(x=>'<button class="chip'+(x===cls?' on':'')+'" data-a="krcl" data-k="'+x+'">'+esc(CINFO[x][0])+(x===c.cls?' <small>내 직업</small>':'')+'</button>').join('')+'</div>');
   if(!E)return h+'<p class="note">이 특성 자료가 아직 없어요.</p></div>';
-  /* ① 프리셋: 레이드 우두머리(63레벨) 기준 목표 */
-  const g=E.g||{};const hi=mine?hitInfo(c):null;const app=E.a?' <small class="mute">앱 기준</small>':'';
+  /* ① 프리셋: 레이드 우두머리(63레벨) 기준 목표 — 내 특성이면 막대(지금 값), 아니면 목표 칸 */
+  const g=E.g||{};const hi=mine?hitInfo(c):null;const app=E.a?'앱 기준':'';
   const bar=(nm,v,cap,u,note)=>{const unit=u===undefined?'%':u;const st=v>=cap?'full':v>=cap*.85?'near':'low';return '<div class="rpgb '+st+'"><span>'+nm+'</span><b>'+(unit?v+unit:v)+'</b><i><u style="width:'+Math.min(100,Math.max(0,v)/cap*100)+'%"></u></i><small>목표 '+(unit?cap+unit:'+'+cap)+(st==='full'?' · 다 찼어요':' · '+(+(cap-v).toFixed(1))+unit+' 남음')+(note?' · '+note:'')+'</small></div>'};
-  const T=[];const L1=(nm,t,x)=>T.push('<li><b class="krn">'+nm+'</b>'+t+(x||'')+'</li>');const B1=[];
+  const T=[];const L1=(nm,t,x)=>T.push('<div><span>'+nm+'</span><b>'+t+'</b>'+(x?'<small>'+x+'</small>':'')+'</div>');const B1=[];
   if(g.m){const nm=cls==='hunter'?'원거리 적중':'근접 적중';if(hi&&!hi.cast)B1.push(bar(nm,hi.hit,g.m));else L1(nm,g.m+'%',E.a==='m'?app:'')}
   if(g.s){if(hi&&hi.cast)B1.push(bar('주문 적중',hi.hit,g.s));else L1('주문 적중',g.s+'%',E.a==='s'?app:'')}
-  if(g.e){if(hi&&hi.phys)B1.push(bar('숙련 (회피 막힘 없애기)',hi.exp,g.e[0],'%',g.e[1]?'무기 막기까지 없애려면 '+g.e[1]+'%':''));else L1('숙련',g.e[0]+'%'+(g.e[1]?' · 무기 막기까지 '+g.e[1]+'%':''),E.a==='m'?app:'')}
-  if(g.df){if(mine){const d=(statTotals(c).def)||0;B1.push(bar('방어 숙련 (장비)',d,g.df-300,'','기본 300 + '+(g.df-300)+' = '+g.df+', 특성은 빼고 셈'))}else L1('방어 숙련',g.df+' <small class="mute">(기본 300 + 장비·특성 '+(g.df-300)+')</small>')}
-  if(g.av)L1('회피+무기 막기+방패 막기',g.av+'%',' <small class="mute">이만큼이면 강타를 안 맞아요</small>');
-  if(g.ar)L1('방어도 피해 감소',g.ar+'%가 끝');
-  if(!g.m&&!g.s)L1('적중','필요 없어요',' <small class="mute">치유 특성</small>');
-  let p='<p class="note">레이드 우두머리(63레벨) 기준'+(mine?' · 내 지금 값은 장비'+(RACE_HIT[c.race]?'+종족':'')+'+특성으로 셈':'')+'</p>'+B1.join('')+(T.length?'<ul class="mlist krt">'+T.join('')+'</ul>':'')
-    +'<p class="mp"><b>능력치 순서</b> '+esc(E.p)+'</p>'+(E.n&&E.n.length?'<ul>'+E.n.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'');
-  if(mine&&(g.m||g.s)&&!isTank(c)){const boss=hitBoss(c);p+=boss?'<p class="kron">✓ 레이드 우두머리 기준이 켜져 있어요 — 「바꿀 것」 점수가 목표를 넘은 적중을 낮게 쳐요 <button class="lnk" data-a="hitt" data-k="mob">2레벨 위 몹 기준으로</button></p>'
+  if(g.e){if(hi&&hi.phys)B1.push(bar('숙련 (회피 막힘 없애기)',hi.exp,g.e[0],'%',g.e[1]?'무기 막기까지 없애려면 '+g.e[1]+'%':''));else L1('숙련',g.e[0]+'%',(g.e[1]?'무기 막기까지 '+g.e[1]+'%':'')+(E.a==='m'?(g.e[1]?' · ':'')+app:''))}
+  if(g.df){if(mine){const d=(statTotals(c).def)||0;B1.push(bar('방어 숙련 (장비)',d,g.df-300,'','기본 300 + '+(g.df-300)+' = '+g.df+', 특성은 빼고 셈'))}else L1('방어 숙련',g.df,'기본 300 + 장비·특성 '+(g.df-300))}
+  if(g.av)L1('회피+막기 합',g.av+'%','이만큼이면 강타를 안 맞아요');
+  if(g.ar)L1('방어도 피해 감소',g.ar+'%','여기가 끝');
+  if(!g.m&&!g.s)L1('적중','필요 없어요','치유 특성');
+  let P='<p class="note">레이드 우두머리(63레벨) 기준'+(mine?' · 내 지금 값은 장비'+(RACE_HIT[c.race]?'+종족':'')+'+특성으로 셈':'')+'</p>'+B1.join('')+(T.length?'<div class="krg">'+T.join('')+'</div>':'')
+    +'<h4>능력치 순서</h4><ol class="krord">'+String(E.p||'').split(/\s*>\s*/).filter(Boolean).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>'+(E.n&&E.n.length?'<ul class="krnote">'+E.n.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'');
+  if(mine&&(g.m||g.s)&&!isTank(c)){const boss=hitBoss(c);P+=boss?'<p class="kron">✓ 레이드 우두머리 기준이 켜져 있어요 — 「바꿀 것」 점수가 목표를 넘은 적중을 낮게 쳐요 <button class="lnk" data-a="hitt" data-k="mob">2레벨 위 몹 기준으로</button></p>'
       :'<button class="btn sm full" data-a="hitt" data-k="boss">레이드 우두머리 기준으로 켜기</button><p class="note">지금은 2레벨 위 몹 기준이에요. 켜면 「바꿀 것」 점수가 레이드 목표('+(g.m||g.s)+'%)에 맞춰져요.</p>'}
-  else if(own&&!mine)p+='<p class="note">내 특성이 아니라 지금 값은 안 보여요.</p>';
+  else if(own&&!mine)P+='<p class="note">내 특성이 아니라 지금 값은 안 보여요.</p>';
   const by=E.by==='Method'?'Method '+spn+' '+cn+' 가이드 「능력치·BiS」('+E.d+' 갱신)':'Icy Veins '+spn+' '+cn+' 가이드('+E.d+' 갱신) — '+(k==='priest/discipline'?'Method에 수양 사제 글이 없어 대신 씀':'Method 글이 열리지 않아 대신 씀, 매주 확인 때 다시 봐요');
-  h+=mFoldD('rp1','<b>🎯 레이드 프리셋</b> <small class="mute">적중 목표 · 능력치 순서</small>',p+'<p class="mute src">'+esc(by)+' · '+mLink(E.u,E.by+' 원문')+(E.u2?' · '+mLink(E.u2,'능력치 글'):'')+'</p>',true);
-  /* ② 레이드 전 BiS */
+  P+='<p class="mute src">'+esc(by)+' · '+mLink(E.u,E.by+' 원문')+(E.u2?' · '+mLink(E.u2,'능력치 글'):'')+'</p>';
+  const tg=g.m||g.s;let pv='적중 '+tg+'%',pc='';if(!tg)pv='적중 필요 없음';else if(hi){const cap=hi.cast?g.s:g.m;if(cap){pv=hi.hit+' / '+cap+'%';pc=hi.hit>=cap?'full':hi.hit>=cap*.85?'near':'low'}}
+  /* ② 레이드 전 BiS — 방어구 / 목·등·반지·장신구 / 무기로 묶음, 찜 한꺼번에 버튼은 위에 */
   const have=id=>Object.values(c.eq||{}).includes(id)?'eq':ownedOf(c,id);const HV={eq:'✓ 착용',bag:'✓ 가방',bank:'✓ 은행'};
   const NA=r=>/얼라이언스는 못 받아요/.test(r[4]||'');const ids=E.r.filter(r=>!NA(r)).map(r=>r[1]).filter(id=>id&&IT.get(id));const need=own?ids.filter(id=>!have(id)):[];const allW=need.length&&need.every(id=>isWish(c,id));const got=own?ids.length-need.length:0;
-  const rows=E.r.map(r=>{const id=r[1],it=id&&IT.get(id),hv=own&&it&&have(id);
-    return '<li'+(hv?' class="own"':'')+'><b class="mlv">'+esc(r[0])+'</b>'+rpItem(id,r[2])+(hv?' <small class="mtag">'+HV[hv]+'</small>':'')+(own&&it&&!hv&&!NA(r)?'<button class="krst'+(isWish(c,id)?' on':'')+'" data-a="wish" data-k="'+id+'" aria-pressed="'+isWish(c,id)+'" aria-label="장비 목표로 찜">⭐</button>':'')
-      +'<small class="mute krs">'+esc(r[3])+'</small>'+(r[4]?'<small class="krw">'+esc(r[4])+'</small>':'')+'</li>'}).join('');
-  const b2=(own?'<p class="note">⭐ 찜하면 장비 목표가 돼요 — 로드맵 「🎯 부위별 목표 템」과 퀘스트 동선에 들어가요. 템을 누르면 어디서 얻는지 나와요.</p>':'<p class="note">템을 누르면 어디서 얻는지 나와요.</p>')
-    +'<ul class="mlist krb">'+rows+'</ul>'
-    +(own&&need.length?'<button class="btn sm'+(allW?' ghost':'')+' full" data-a="bisw" data-k="'+esc(k)+'">'+(allW?'BiS 찜 '+need.length+'개 빼기':'안 가진 BiS '+need.length+'개 전부 찜하기')+'</button>':'')
-    +'<p class="note">1페이즈 레이드 BiS는 '+esc(E.by)+' 글에 아직 「작성 중」이에요. 채워지면 매주 확인 때 넣을게요 — 그 전엔 아래 레이드 템을 보세요.</p>'
-    +'<p class="mute src">'+esc(E.by)+' 「'+esc(E.tb||'레이드 전 BiS')+'」 표 · 영어 이름만 있는 템은 아직 한글 이름을 못 찾은 것 · '+mLink(E.u,E.by+' 원문')+'</p>';
-  h+=mFoldD('rp2','<b>🛡 '+esc(E.tb||'레이드 전 BiS')+'</b> <small class="mute">'+E.r.length+'칸'+(own?' · 가진 것 '+got+'개':'')+'</small>',b2,true);
-  /* ③ 1페이즈 레이드 템 — 내 방어구 종류·목·등·반지·장신구·무기 + 내 T1 증표 */
-  const R=D_METH.raid;if(R&&R.r){const ST=(D_METH.t1||{}).sets||{};const my=Object.keys(ST).find(x=>(ST[x][1]||[]).includes(cls));const AR=CL_ARMOR[cls];const G={a:{},w:{},u:{}};
-    R.r.forEach(r=>r.b.forEach(b=>b.i.forEach(x=>{const s=x[2]||'';if(!s||/도안|조각|책|가방/.test(s))return;if(x[3]){if(x[3]!==my)return}else{const a=RP_ARM.find(t=>s.split(' ').includes(t));if(a&&a!==AR)return}
-      const w=!x[3]&&/무기|한손|양손|주장비|보조장비|원거리|마법봉|방패|성서|토템|우상|활|석궁|총|투척|지팡이/.test(s);const key=x[3]?'T1 증표':w?s:s.replace(/ (천|가죽|사슬|판금)$/,'');
-      /* 방어구인데 Method 표에 종류(천·가죽…)가 없는 템은 따로 — 내 직업이 못 입는 것일 수 있음 */const u=!x[3]&&!w&&RP_SLOT8.includes(s);const o=G[w?'w':u?'u':'a'];(o[key]=o[key]||[]).push([x,b.n,r.n])})));
-    const li=([x,bn,rn])=>'<li>'+rpItem(x[0],x[1])+'<small class="mute krs">'+esc(bn)+' · '+esc(rn)+(x[3]&&ST[x[3]]?' → '+esc(ST[x[3]][0])+' T1':'')+'</small></li>';
-    const grp=o=>Object.keys(o).sort((a,b)=>{const i=RP_ORD.indexOf(a),j=RP_ORD.indexOf(b);return (i<0?99:i)-(j<0?99:j)||a.localeCompare(b)}).map(s=>'<h4>'+esc(s)+' <small class="mute">'+o[s].length+'</small></h4><ul class="mlist">'+o[s].map(li).join('')+'</ul>').join('');
-    const n=Object.values(G.a).flat().length+Object.values(G.w).flat().length+Object.values(G.u).flat().length;
-    const b3='<p class="note">새 레이드 템은 능력치가 아직 공개 안 된 게 많아서 순위는 못 매겨요. '+esc(AR||'')+' 방어구·목·등·반지·장신구'+(my?'·내 T1 증표('+esc(ST[my][0])+')':'')+'만 모았어요.</p>'+grp(G.a)
-      +(Object.keys(G.u).length?mFold('rp3u','<b>종류를 아직 모르는 방어구</b> <small class="mute">'+Object.values(G.u).flat().length+'개 · Method 표에 천·가죽 같은 표시가 없어요</small>',grp(G.u)):'')+(Object.keys(G.w).length?mFold('rp3w','<b>무기·보조장비</b> <small class="mute">무기 종류는 표에 없는 것도 있어요 · 쓸 수 있는지 눌러서 확인</small>',grp(G.w)):'')
-      +(my?'<p class="note">T1 증표는 로렌 레이븐록 퀘스트로 세트 부위로 바꿔요 <button class="lnk" data-a="mgo" data-k="quest:tier">퀘스트 탭 「티어」 ›</button></p>':'')
-      +'<p class="mute src">Method 1페이즈 레이드 전리품('+esc(R.d)+') · 한글 이름은 앱 던전 자료에 있는 것만 · '+mLink(R.u)+'</p>';
-    h+=mFoldD('rp3','<b>🐉 1페이즈 레이드 템</b> <small class="mute">'+n+'개 · 순위 없음</small>',b3,false)}
+  const row=r=>{const id=r[1],it=id&&IT.get(id),hv=own&&it&&have(id);
+    return '<li'+(hv?' class="own"':'')+'><b class="mlv">'+esc(r[0])+'</b><span class="krbi">'+rpItem(id,r[2])+(hv?' <small class="mtag">'+HV[hv]+'</small>':'')+'</span>'+(own&&it&&!hv&&!NA(r)?'<button class="krst'+(isWish(c,id)?' on':'')+'" data-a="wish" data-k="'+id+'" aria-pressed="'+isWish(c,id)+'" aria-label="장비 목표로 찜">⭐</button>':'<i></i>')
+      +'<small class="mute krs">'+esc(r[3])+'</small>'+(r[4]?'<small class="krw">'+esc(r[4])+'</small>':'')+'</li>'};
+  const GI=s=>RP_SLOT8.includes(s)?0:['목','등','반지','장신구'].includes(s)?1:2;
+  const Bh=(own&&need.length?'<button class="btn sm'+(allW?' ghost':'')+' full" data-a="bisw" data-k="'+esc(k)+'">'+(allW?'BiS 찜 '+need.length+'개 빼기':'⭐ 안 가진 BiS '+need.length+'개 전부 찜하기')+'</button>':own&&ids.length?'<p class="kron">✓ 이 표의 BiS를 다 가졌어요</p>':'')
+    +'<p class="note">'+(own?'⭐ 찜하면 로드맵 「부위별 목표 템」에 들어가요 · ':'')+'템을 누르면 어디서 얻는지 나와요</p>'
+    +['방어구','목 · 등 · 반지 · 장신구','무기'].map((t,gi)=>{const rs=E.r.filter(r=>GI(r[0])===gi);return rs.length?'<h4>'+t+'</h4><ul class="mlist krb">'+rs.map(row).join('')+'</ul>':''}).join('')
+    +'<p class="mute src">'+esc(E.by)+' 「'+esc(E.tb||'레이드 전 BiS')+'」 표 · 1페이즈 레이드 BiS는 글에 아직 「작성 중」이라 채워지면 매주 확인 때 넣어요 · 영어 이름은 아직 한글 이름을 못 찾은 것 · '+mLink(E.u,E.by+' 원문')+'</p>';
+  const bv=own?got+' / '+ids.length+' 가짐':E.r.length+'칸';
+  /* ③ 1페이즈 레이드 템 — 던전 탭과 같은 보기(raidLoot) */
+  const RD=D_METH.raid;const ln=RD&&RD.r?rlList(cls).L.filter(o=>o.m).length:0;
+  const Lh=RD&&RD.r?'<p class="note">새 레이드 템은 능력치가 아직 공개 안 된 게 많아 순위는 없어요.</p>'+raidLoot(c,cls)
+      +'<button class="lnk rlgo" data-a="mgo" data-k="quest:tier">T1 증표 → 세트 바꾸는 퀘스트는 퀘스트 탭 「티어」 ›</button>'
+      +'<p class="mute src">Method 1페이즈 레이드 전리품('+esc(RD.d)+') · 한글 이름은 앱 던전 자료에 있는 것만 · '+mLink(RD.u)+'</p>':'<p class="note">레이드 템 자료가 아직 없어요.</p>';
+  const TB=[['p','🎯 프리셋',pv,pc],['b','🛡 BiS',bv,''],['l','🐉 레이드 템',(own?'내 것 ':'')+ln+'개','']];const tb=TB.some(t=>t[0]===ui.krt)?ui.krt:'p';
+  h+='<div class="krtab" role="tablist">'+TB.map(t=>'<button class="krtb'+(t[0]===tb?' on':'')+'" data-a="krtb" data-k="'+t[0]+'" role="tab" aria-selected="'+(t[0]===tb)+'"><span>'+t[1]+'</span><b class="'+t[3]+'">'+t[2]+'</b></button>').join('')+'</div>'
+    +'<div class="krbody">'+(tb==='p'?P:tb==='b'?Bh:Lh)+'</div>';
   return h+'</div>'}
 /* 🧭 레이드까지 할 일 (사용자 2026-12-11 「캐릭터들마다 어떻게 로드맵해야할지 최신」) — Method 최신 글(method.json road·t1·lv)을 지금 캐릭터의 레벨·직업·특성에 맞춰 세 단계로:
    ① 레벨업(지금 레벨 던전·다음 직업 퀘스트·추천 장비) ② 58~60 준비(60 던전·0티어·상층 열쇠·오닉시아 입장·0.5티어·평판) ③ 60 레이드(T1 증표 → 로렌 레이븐록 퀘스트 → 60 던전).
@@ -6785,8 +6814,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   /* 했는지 모르는 앞 퀘스트: 이미 했어요(끝냄 표시 · 되돌리기) · 나중에 · 다시 보기 */
   if(a==='specfix'){/* 둘째 특성 보기면 둘째 특성(spec2)·specAck2를 고침 — 예전엔 늘 첫째 특성을 바꿨음. 되돌리기는 이 캐릭터(id)에 */const two=ui.tab==='gear'&&dspView(c)._dsp===2,key=two?'spec2':'spec',ak=two?'specAck2':'specAck';const was=c[key],id=c.id;const C=D_CLS[c.cls];if(!C||!C.specs.some(x=>x.id===k))return;c[key]=k;delete c[ak];save();const S=C.specs.find(x=>x.id===k);toastUndo((S?S.name:k)+' 기준으로 추천해요',()=>{const cc=DB.list.find(x=>x&&x.id===id);if(!cc)return;cc[key]=was;save();rerender(true)});rerender(true);return}
   if(a==='specack'){c[ui.tab==='gear'&&dspView(c)._dsp===2?'specAck2':'specAck']=k;save();rerender(true);return}
-  if(a==='rps'){rpKey(c);ui.rp.k=k;rerender(true);return}
-  if(a==='rpc'){rpKey(c);const S=(D_CLS[k]||{specs:[]}).specs;ui.rp.k=k+'/'+(k===c.cls?c.spec:(S[0]||{}).id);rerender(true);return}
+  if(a==='krsp'){rpKey(c);ui.rp.k=k;rerender(true);return}
+  if(a==='krtb'){ui.krt=k;rerender(true);return}
+  if(a==='rlv'){const i=k.indexOf(':');ui.rl=ui.rl||{};ui.rl[k.slice(0,i)]=k.slice(i+1);rerender(true);return}
+  if(a==='krcl'){rpKey(c);const S=(D_CLS[k]||{specs:[]}).specs;ui.rp.k=k+'/'+(k===c.cls?c.spec:(S[0]||{}).id);rerender(true);return}
   if(a==='bisw'){const E=D_METH.bis&&D_METH.bis.s[k];if(!E)return;const hv=id=>Object.values(c.eq||{}).includes(id)||!!ownedOf(c,id);const need=E.r.filter(r=>!/얼라이언스는 못 받아요/.test(r[4]||'')).map(r=>r[1]).filter(id=>id&&IT.get(id)&&!hv(id));c.wish=c.wish||[];
     if(need.every(id=>c.wish.includes(id))){c.wish=c.wish.filter(id=>!need.includes(id));toast('BiS 찜 '+need.length+'개를 뺐어요')}else{const add=need.filter(id=>!c.wish.includes(id));c.wish.push(...add);toast('⭐ BiS '+add.length+'개 찜했어요 · 로드맵 「부위별 목표 템」에 들어가요')}save();rerender(true);return}
   if(a==='hitt'){c.hitT=k==='boss'?'boss':'mob';save();rerender(true);return}
