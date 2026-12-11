@@ -5292,7 +5292,7 @@ function dqPickList(c){const L=c.lv;const ds=DGS.filter(d=>dqOf(c,d).length);if(
   const fit=ds.filter(d=>gap(d)<=3).sort((a,b)=>a.lo-b.lo||a.hi-b.hi),rest=ds.filter(d=>gap(d)>3).sort((a,b)=>a.lo-b.lo||a.hi-b.hi);
   const row=d=>{const o=dqStat(c,d);const f=gap(d)<=3;return '<button class="zr mz'+(f?' fit':'')+'" data-a="dgo" data-k="'+d.slug+'" data-t="quest"><span class="lvb '+(f?'lv-y':L>d.hi?'lv-x':'')+'">'+(d.lo===d.hi?d.lo:d.lo+'–'+d.hi)+'</span><b>'+esc(d.ko)+'</b><span class="sub">퀘스트 '+o.n+'개'+(o.dn?' · '+o.dn+'개 끝냄':'')+(o.pre?' · ⚠️ 선행 필요 '+o.pre:'')+(o.ns?' · 🚫 각자 받기 '+o.ns:'')+(o.u?' · ❓ 공유 모름 '+o.u:'')+'</span></button>'};
   return '<div class="zdiv">📋 던전마다 보기 · 선행·동선·공유</div>'+(fit.length?fit.map(row).join(''):'<p class="dgn">지금 레벨에 맞는 던전은 없어요.</p>')+(rest.length?'<details class="dqoth" data-tg="dqpl"'+(ui.dqpl?' open':'')+'><summary><b>다른 레벨 던전 '+rest.length+'곳</b><small>레벨 순</small><span class="dqoc">⌄</span></summary>'+rest.map(row).join('')+'</details>':'')+'<div class="zdiv">받는 지역마다 보기</div>'}
-/* 👥 파티 준비표 (사용자 2026-12-12 「다시 정리하기」): 던전 탭 「퀘스트」 맨 위.
+/* 👥 파티 준비 (사용자 2026-12-12 「다시 정리하기」 → 「예전 카드를 다시 위로」): 던전 탭 「퀘스트」 맨 위 한 줄(🚫 각자 · ❓ 모름 · 🤝 한 명만 숫자), 누르면 펼침.
    끝내지 않은 퀘스트를 「🚫 각자 받아 와야 해요」「❓ 공유되는지 몰라요」「🤝 한 명만 받아도 돼요(👥 포함)」로 나누고, 줄마다 받는 곳 · 선행 남은 수 · 레벨 · 퀘스트창 상태
    공유 = 퀘스트 자료(QuestieDB 포에버) questFlags — 자료 없으면 지어내지 않고 ❓ */
 function dqPrep(c,d){if(!QDB){qdbLoad();return ''}const L=c.lv;
@@ -5308,17 +5308,17 @@ function dqPrep(c,d){if(!QDB){qdbLoad();return ''}const L=c.lv;
   const of=re=>Q.filter(q=>re.test(dqSh(q.id)));const hasP=Q.some(q=>dqSh(q.id)==='p');
   const G=[['n','🚫 각자 받아 와야 해요','공유가 안 돼요 · 파티원 모두 직접 받아요',of(/n/)],['u','❓ 공유되는지 몰라요','퀘스트 자료에 없어요 · 각자 받아 두면 확실해요',of(/u/)],
     ['s','🤝 한 명만 받아도 돼요','받은 사람이 파티원에게 나눠 줘요'+(hasP?' · 👥는 한 명이 시작하면 같이 할지 물어봐요':''),of(/[sp]/)]].filter(x=>x[3].length);
-  const one=of(/[sp]/).length,each=Q.length-one;
+  const one=of(/[sp]/).length;
   const grp=x=>{const R=x[3].slice().sort((a,b)=>ord(a)-ord(b)||(a.lv||0)-(b.lv||0));const N=6;
     return '<div class="dpp-g dpp-g'+x[0]+'"><div class="dpp-gh"><b>'+x[1]+' <em>'+R.length+'</em></b><small>'+x[2]+'</small></div>'+R.slice(0,N).map(row).join('')
      +(R.length>N?'<details class="dpp-more"><summary>나머지 '+(R.length-N)+'개 보기 ⌄</summary>'+R.slice(N).map(row).join('')+'</details>':'')+'</div>'};
-  return '<div class="card dpp"><div class="dpp-h"><b>👥 파티 준비표</b><small>들어가기 전에 누가 무엇을 받을지</small></div>'
-   +'<div class="dpp-sum">'+(each?'<span class="e">각자 받기 <b>'+each+'</b></span>':'')+(one?'<span class="o">한 명만 받아도 됨 <b>'+one+'</b></span>':'')+'</div>'
-   +G.map(grp).join('')+(one?'<p class="dpp-note">🤝 공유해도 선행이 남았거나 레벨이 모자란 파티원은 못 받아요. 퀘스트를 누르면 자세히 봐요.</p>':'<p class="dpp-note">퀘스트를 누르면 자세히 봐요.</p>')+'</div>'}
-/* 예전 목록 두 개는 접어 둠: 📜 하나씩 보기(설명·보상·끝냄 표시) · 🧭 지도 보며 한 곳씩 가기(이동 시간·레벨업 계획에 넣기) */
-function dqFold(c,d){const pk=dgPickCard(c,d);
-  const f=(k,t,sub,body)=>'<details class="card dqfold" data-tg="'+k+'"'+(ui[k]?' open':'')+'><summary><b>'+t+'</b><small>'+sub+'</small><span class="dqoc">⌄</span></summary>'+body+'</details>';
-  return f('dqmore','📜 퀘스트 하나씩 보기','설명·보상·끝냄 표시 · 받는 곳마다',dqList(c,d))+(pk?f('dqpk','🧭 지도 보며 한 곳씩 가기','이동 시간 · 레벨업 계획에 넣기',pk):'')}
+  const nN=of(/n/).length,nU=of(/u/).length;
+  return '<details class="card dpp" data-tg="dpp"'+(ui.dpp?' open':'')+'><summary class="dpp-h"><b>👥 파티 준비</b>'
+   +'<span class="dpp-sum">'+(nN?'<span class="e">🚫 각자 받기 <b>'+nN+'</b></span>':'')+(nU?'<span class="u">❓ 모름 <b>'+nU+'</b></span>':'')+(one?'<span class="o">🤝 한 명만 <b>'+one+'</b></span>':'')+'</span><span class="dqoc">⌄</span></summary>'
+   +G.map(grp).join('')+(one?'<p class="dpp-note">🤝 공유해도 선행이 남았거나 레벨이 모자란 파티원은 못 받아요. ❓는 각자 받아 두면 확실해요. 퀘스트를 누르면 자세히 봐요.</p>':'<p class="dpp-note">퀘스트를 누르면 자세히 봐요.</p>')+'</details>'}
+/* 🧭 지도 보며 한 곳씩 가기(이동 시간·레벨업 계획에 넣기)는 접어 둠 — 예전 퀘스트 카드(dqList)는 다시 펼쳐서 위에(사용자 2026-12-12 「예전 카드를 다시 위로」) */
+function dqFold(c,d){const pk=dgPickCard(c,d);if(!pk)return '';
+  return '<details class="card dqfold" data-tg="dqpk"'+(ui.dqpk?' open':'')+'><summary><b>🧭 지도 보며 한 곳씩 가기</b><small>이동 시간 · 레벨업 계획에 넣기</small><span class="dqoc">⌄</span></summary>'+pk+'</details>'}
 function dqGuide(c,d){if(!QDB){qdbLoad();return ''}
   const Q=dqOf(c,d).filter(q=>dqIsDone(c,q)||(c.ql||{})[q.id]||!qGone(c,+q.id));if(!Q.length)return '';
   const dn=q=>dqIsDone(c,q);
@@ -5360,7 +5360,7 @@ function dqGuide(c,d){if(!QDB){qdbLoad();return ''}
   const L=Q.filter(q=>!dn(q));const nsQ=L.filter(q=>dqSh(q.id)==='n');
   const shRow=L.length?'':'<p class="dgn">✓ 이 던전 퀘스트는 다 끝냈어요.</p>';
   const nPre=chs.reduce((t,o)=>t+o.qs.length,0);
-  return '<details class="card dqg" data-tg="dqg"'+(ui.dqg!==false?' open':'')+'><summary><b>📋 퀘스트 동선 한눈에</b><small>'+[Q.length+'개'+(Q.length-L.length?' · '+(Q.length-L.length)+'개 끝냄':''),nPre?'⚠️ 선행 필요 '+nPre:'',nsQ.length?'🚫 각자 받기 '+nsQ.length:''].filter(Boolean).join(' · ')+'</small><span class="dqoc">⌄</span></summary>'
+  return '<details class="card dqg" data-tg="dqg2"'+(ui.dqg2?' open':'')+'><summary><b>📋 퀘스트 동선 한눈에</b><small>'+[Q.length+'개'+(Q.length-L.length?' · '+(Q.length-L.length)+'개 끝냄':''),nPre?'⚠️ 선행 필요 '+nPre:'',nsQ.length?'🚫 각자 받기 '+nsQ.length:''].filter(Boolean).join(' · ')+'</small><span class="dqoc">⌄</span></summary>'
    +shRow+S.map((x,i)=>'<div class="dgs"><div class="dgsh"><span class="n">'+(i+1)+'</span><b>'+x.t+'</b><small>'+esc(x.sub)+'</small></div>'+x.body+'</div>').join('')
    +'<p class="dgleg">🤝 한 명이 받으면 파티원에게 나눠 줄 수 있어요 · 👥 한 명이 시작하면 파티원에게 같이 할지 물어봐요 · 🚫 각자 직접 받아야 해요 · ❓ 공유 자료 없음<br>퀘스트를 누르면 자세히 봐요. 선행·공유·받는 곳·반납은 퀘스트 자료(QuestieDB 포에버) 기준이고, 자료에 없는 선행은 여기 안 나와요.</p></details>'}
 function startTxt(s,kind){if(!s)return '아이템을 주워서 시작';/* 「X · 던전 안」: 받는 곳 줄과 겹치지 않게 NPC면 「던전 안 X에게」, 물건이면 「던전 안에서 「X」(으)로」 */{const m=s.match(/^(.+) · 던전 안$/);if(m&&!/^시작$/.test(m[1])&&kind)return kind==='npc'?'던전 안 '+m[1]+'에게 받아요':'던전 안에서 「'+m[1]+'」'+(w=>{const k=w.charCodeAt(w.length-1)-0xAC00;return k<0||k>=11172?'(으)로':k%28===0||k%28===8?'로':'으로'})(m[1])+' 시작해요'}/* NPC·좌표 없이 물건 이름만 있는 받는 곳(「이해의 조약」) — 예전엔 「받는 곳: 이해의 조약」이라 NPC처럼 보였음 */if(s==='아이템에서 시작')return '아이템을 주워서 시작해요';if(!/ · /.test(s))return '「'+s+'」 아이템을 주워서 시작해요';if(/^시작 · 던전 안/.test(s))return '던전 안에서 받아요';const m=s.match(/^시작 (.+) · 던전 안$/);if(m)return '던전 안 '+m[1]+'에게 받아요';if(/^시작 · /.test(s))return s.replace(/^시작 · /,'')+'에서 시작';return '받는 곳: '+s}
@@ -6717,7 +6717,7 @@ function dgDetail(c,d){const L=c.lv;const items=dgItems(c,d);
   if(dt==='quest'){const outN=DS.Q.filter(q=>dqPick(c,d,q)).length;const inN=DS.left.filter(q=>(dqIn(q)||!q.start)&&!(c.ql||{})[q.id]).length;const dn=DS.done.length;const nLg=dqOf(c,d).filter(q=>!dqIsDone(c,q)&&(c.ql||{})[q.id]).length,nRd=dqOf(c,d).filter(q=>!dqIsDone(c,q)&&(c.ql||{})[q.id]===2).length;
     if(dqOf(c,d).length)h+='<div class="qtop"><span class="ic" style="background-image:url('+ICO('inv_misc_note_01')+')"></span><span class="m"><b>'+(outN?'미리 받아 갈 퀘스트 '+outN+'개':DS.all?'던전 퀘스트 다 했어요':inN?'던전 안에서 받는 퀘스트':'지금 미리 받아 갈 퀘스트는 없어요')+'</b><small>'+[outN?'던전 들어가기 전에 받아 두세요':DS.all?'':inN?'들어가서 받아요':'',pcN?'⚠ 앞 연계가 필요한 퀘스트 '+pcN+'개':'',PV?(n=>n?'안에서 반납 '+n+'개(나오기 전에)':'')(dqOf(c,d).filter(q=>!dqIsDone(c,q)&&dqRetIn(q,d)).length):'',nLg?'🎒 퀘스트창에 '+nLg+'개'+(nRd?'(반납 가능 '+nRd+')':''):''].filter(Boolean).join(' · ')+'</small></span><span class="ok">끝냄 '+dn+'/'+DS.Q.length+'</span></div>'+(c.imported?'<p class="dqsync">🎮 게임에서 불러온 기록으로 표시했어요 · '+armAgo(c.imported.t)+' 불러옴</p>':'');
     /* 사용자 2026-12-12 「전이랑 큰 차이 없네」→「다시 정리하기」: 맨 위 👥 파티 준비표 → 📋 동선 한눈에 → 예전 목록(하나씩 보기·지도 따라 가기)은 접어 둠 */
-    h+=(dqOf(c,d).length?dqPrep(c,d)+dqGuide(c,d)+dqFold(c,d):'<p class="empty-st">이 던전 퀘스트가 없어요.</p>');return h+'</div>'}
+    h+=(dqOf(c,d).length?dqPrep(c,d)+'<div class="card">'+dqList(c,d)+'</div>'+dqGuide(c,d)+dqFold(c,d):'<p class="empty-st">이 던전 퀘스트가 없어요.</p>');return h+'</div>'}
   if(false)h+='<div class="card"><h3>📜 퀘스트 '+d.q.length+'개</h3>'+dqList(c,d)+'</div>';
   /* 2. 템: 맨 위 최고 템 → 거르기 → 보스별 2칸 */
   const lf=ui.lf||'good';const why=(it,b,cc)=>{cc=cc||c;const cur=eqIt(cc,b.s);const w=wOf(cc);return Object.keys(it.st).filter(k=>STAT_KO[k]&&(w[k]||0)>0&&!SHDUP(k,it.st)).map(k=>[k,(it.st[k]||0)-((cur&&cur.st[k])||0)]).filter(x=>x[1]>0).sort((x,y)=>y[1]*(w[y[0]]||0)-x[1]*(w[x[0]]||0)).slice(0,2).map(([k,v])=>STAT_KO[k].replace('무기 초당 공격력','DPS')+' +'+(k==='dps'?v.toFixed(1):Math.round(v))).join(' · ')};

@@ -2803,6 +2803,11 @@ h4.pfg{margin:12px 0 4px;font-size:13px;color:#e8c06a}h4.pfg small{font-weight:4
 .dqfold>summary b{font-size:14.5px;color:#e6cf93}.dqfold>summary small{color:var(--mute);font-size:12px;flex:1 1 160px;min-width:0}
 .dqfold .dqoc{margin-left:auto;color:#e0c47a;font-size:18px;line-height:1;transition:transform .15s;align-self:center}.dqfold[open]>summary .dqoc{transform:rotate(180deg)}
 .dqfold>.card{margin:8px 0 0;padding:0;border:0;background:none;box-shadow:none}
+/* 👥 파티 준비 한 줄(2026-12-12 「예전 카드를 다시 위로」): 숫자 칩만 보이고 누르면 준비표가 펼쳐짐 */
+.dpp>summary{list-style:none;cursor:pointer;min-height:36px;align-items:center;gap:6px 8px}.dpp>summary::-webkit-details-marker{display:none}
+.dpp>summary .dpp-sum{margin:0;flex:1 1 auto;min-width:0}.dpp-sum .u{border-color:#6e675a;color:#d8cfb8}
+.dpp .dqoc{margin-left:auto;color:#e0c47a;font-size:18px;line-height:1;transition:transform .15s}.dpp[open]>summary .dqoc{transform:rotate(180deg)}
+.dpp[open]>summary{margin-bottom:2px}
 /* 만렙 뒤 할 퀘스트(퀘스트 탭 만렙 할 일 → 할 일 목록): 레벨업 동선과 같은 단계 길 + 양피지 카드 — 사용자 2026-12-12 「글로만 정리되어 있어 레벨업 동선과 차이가 심해」 */
 .efjw>h3{margin-bottom:0}.efjy{margin-top:12px}
 .jn2.dn .c{border-color:#5cc24a}.jn2 .nb.ok{background:#5cc24a;color:#0d2a08}.jn2.dn small{color:#8fd47e}
