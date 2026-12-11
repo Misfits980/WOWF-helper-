@@ -1404,3 +1404,27 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 .pfqm{display:block;margin-top:3px;font-size:12px;color:var(--mute)}
 .pfqd{margin-top:6px}.pfqd>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--gold);padding:3px 0}
 .pfqd>summary::-webkit-details-marker{display:none}.pfqd>summary i{font-style:normal;transition:transform .15s}.pfqd[open]>summary i{transform:rotate(180deg)}
+
+/* 전문기술 「배우는 곳」 탭 — 다음 등급 카드 하나 + 등급 한 줄씩 */
+.pflx{margin:2px 0 4px;padding:11px 12px 10px;border-radius:12px;background:linear-gradient(180deg,#2a2011,#1b140b);box-shadow:inset 0 0 0 1px #6b5126,0 0 0 1px #000}
+.pflx.ok{box-shadow:inset 0 0 0 1px #c9a24a,0 0 0 1px #000,0 0 14px rgba(232,192,106,.18)}
+.pflx>.k{font-size:11.5px;color:var(--mute);letter-spacing:.02em}
+.pflx>h3{margin:2px 0 6px;font-size:19px;color:#ffd75a}.pflx>h3 small{margin-left:4px;font-size:13px;font-weight:400;color:#cfc4ad;font-variant-numeric:tabular-nums}
+.pflc{display:flex;flex-wrap:wrap;gap:5px}
+.pflc span{padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.pflc .y{color:#1b1206;background:linear-gradient(180deg,#ffd76a,#c9922e)}
+.pflc .n{color:#ffb38a;background:rgba(255,140,90,.10);box-shadow:inset 0 0 0 1px rgba(255,140,90,.45)}
+.pflm{margin:6px 0 0;font-size:12.5px;color:#cfc4ad}
+.pflx .pfbk{margin:6px 0 0;font-size:12.5px}
+.pflt{margin-top:8px}.pflk{display:block;margin-bottom:3px;font-size:11.5px;color:var(--mute)}
+.pflt .pfnp{display:flex;width:100%;padding:8px 11px;border-color:#8a6a2c;background:#241b10}
+.pflt .pfnp b{font-size:14.5px}.pflt .pfnp small{font-size:12px}
+.pfll{display:grid;gap:5px}
+.pflr{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:baseline;column-gap:8px;padding:7px 10px;border-radius:10px;background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 1px rgba(107,81,38,.40)}
+.pflr b{font-size:13.5px;color:#e8c06a}.pflr span{font-size:12px;color:#cfc4ad;font-variant-numeric:tabular-nums}
+.pflr em{justify-self:end;font-style:normal;font-size:11.5px;color:var(--mute)}
+.pflr small{grid-column:1/-1;margin-top:2px;font-size:11.5px;color:#a59d8c}
+.pflr.on{box-shadow:inset 0 0 0 1px #b8913e}.pflr.on b{color:#ffd75a}
+.pflr.on em{padding:1px 8px;border-radius:999px;font-weight:700;color:#1b1206;background:linear-gradient(180deg,#ffd76a,#c9922e)}
+.pflr.done{opacity:.5}.pflr.done em{color:#9fd18b}
+.pflrc{margin-top:10px}

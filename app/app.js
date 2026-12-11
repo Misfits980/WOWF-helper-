@@ -6812,9 +6812,10 @@ function pfShop(P,sk,to){const R=pfRem(P,sk,to).filter(x=>x.n);const need=new Ma
 /* 좌표가 지도 밖(던전 안 NPC는 자료에 -1,-1)이면 /way도 좌표 글자도 안 냄 */
 const pfWay=(z,xy)=>{const [x,y]=String(xy||'').split(',').map(Number);return isFinite(x)&&isFinite(y)&&x>0&&y>0&&x<100&&y<100?'/way '+z+' '+x.toFixed(1)+' '+y.toFixed(1):''};
 function pfNpc(r,cls){const w=pfWay(r[1],r[2]);return '<button class="pfnp'+(cls?' '+cls:'')+'"'+(w?' data-a="waycp" data-k="'+esc(w)+'"':'')+'><b>'+esc(r[0])+'</b><small>'+esc(r[1])+(r[4]&&r[4]!==r[1]?' · '+esc(r[4]):'')+(w?' · '+esc(String(r[2]).replace(',',', ')):'')+'</small></button>'}
-/* 등급 rank(1~4)을 가르치는 교관 — 지금 지역 → 대도시 순 */
+/* 등급 rank(1~4)을 가르치는 교관 — 지금 지역 → 내 종족 수도 → 다른 대도시 순 */
+const PF_HOME={human:'스톰윈드',dwarf:'아이언포지',gnome:'아이언포지',nightelf:'다르나서스'};
 function pfTr(c,P,rank){const L=((typeof D_PTR!=='undefined'&&D_PTR.tr)||{})[P.id]||[];const here=c.lpos&&c.lpos.z;const BIG=['스톰윈드','아이언포지','다르나서스'];
-  const o=r=>(r[1]===here?0:BIG.includes(r[1])?1+BIG.indexOf(r[1]):9);return L.filter(r=>(P.k==='g'?4:r[3])>=rank).slice().sort((a,b)=>o(a)-o(b))}
+  const home=PF_HOME[c.race];const o=r=>(r[1]===here?0:r[1]===home?1:BIG.includes(r[1])?2+BIG.indexOf(r[1]):9);return L.filter(r=>(P.k==='g'?4:r[3])>=rank).slice().sort((a,b)=>o(a)-o(b))}
 function pfBook(P,rank){return (((typeof D_PTR!=='undefined'&&D_PTR.book)||{})[P.id]||[]).find(b=>b[0]===rank)}
 const pfLearn=l=>!l?'':l==='a'?'처음부터 알아요':l[0]==='t'?'교관'+(l.length>1?' · 숙련 '+l.slice(1)+'쯤':''):'도안 필요'+(l.length>1?' · 숙련 '+l.slice(1):'');
 /* 던전 보스 도안 (DG[slug].rcp) 중 이 전문기술 것 */
@@ -6930,14 +6931,22 @@ function pfShopH(c,P,sk,cap,sh){const tg=pfTg(sk,cap);const cus=parseInt(ui.pft)
   const CL=[...G.v,...G.g,...G.x].map(r=>[r[0],c.bag?Math.max(0,r[1]-pfHave(c,r[0])):r[1]]).filter(r=>r[1]>0);
   const txt=P.ko+' '+sk+'→'+tg+' 장보기'+(c.bag?'(가방·은행 뺀 만큼)':'')+': '+(CL.length?CL.map(r=>r[0]+' '+r[1]).join(', '):'재료 다 있어요');
   return h+'<div class="pfcp"><button class="btn sm ghost" data-a="pfcopy" data-k="'+esc(txt)+'">목록 복사</button></div>'}
-/* 배우는 곳 탭: 등급마다 레벨·숙련 조건과 교관(책·퀘스트) · 도안이 필요한 단계 */
-function pfLearnH(c,P,sk,cap){let h='';
-  PROF_RANK.forEach((r,i)=>{const rank=i+1;const rq=PF_REQ[i];const bk=pfBook(P,rank);const T=bk?[]:pfTr(c,P,rank);const st=sk>=+r[2]?'done':cap===+r[2]||(i===0&&!sk)?'on':'';
-    h+='<div class="pfrk '+st+'"><div class="pfrh"><b>'+r[0]+'</b><span>'+r[1]+'–'+r[2]+'</span><small>레벨 '+rq[0]+(rq[1]?' · 숙련 '+rq[1]+'부터':'')+(c.lv<rq[0]?' · <em>지금 '+c.lv+'</em>':'')+'</small></div>'
-     +(bk?'<p class="pfbk">'+esc(bk[4])+'</p>'+pfNpc([bk[1],bk[2],bk[3],0,bk[5]]):'')+(T.length?'<div class="pfnps">'+T.slice(0,ui.pfall?99:4).map(t=>pfNpc(t)).join('')+'</div>'+(T.length>4&&!ui.pfall?'<button class="lnk" data-a="pfall">교관 '+T.length+'명 다 보기</button>':''):bk?'':'<p class="note">이 등급 교관 자료가 없어요</p>')+'</div>'});
-  if(P.k==='g')h+='<p class="note">채집 기술은 시작 지역 밖 교관이면 모든 등급을 가르쳐요.</p>';
+/* 배우는 곳 탭: 맨 위 「다음에 배울 등급」 카드(조건 · 가장 가까운 교관 1명, 나머지 접기) → 등급 한눈에(한 줄씩) → 도안 단계(접기) */
+function pfLearnH(c,P,sk,cap){let h='';const ni=!sk?0:PF_CAP.findIndex(x=>x>cap);
+  const who=(rank,bk,T)=>bk?bk[1]+' · '+bk[2]:T[0]?T[0][0]+' · '+T[0][1]:'';
+  if(ni<0)h+='<div class="pflx ok"><div class="k">배우는 곳</div><h3>장인까지 다 배웠어요</h3><p class="pflm">이제 포에버 탭에서 캠프 물건·던전 도안을 보세요</p></div>';
+  else{const r=PROF_RANK[ni],rq=PF_REQ[ni],rank=ni+1,bk=pfBook(P,rank),T=bk?[]:pfTr(c,P,rank);const lvOk=(c.lv||1)>=rq[0],skOk=sk>=rq[1],ok=lvOk&&skOk;
+    h+='<div class="pflx'+(ok?' ok':'')+'"><div class="k">다음에 배울 등급</div><h3>'+r[0]+' <small>'+r[1]+'–'+r[2]+'</small></h3>'
+     +'<div class="pflc"><span class="'+(lvOk?'y':'n')+'">레벨 '+rq[0]+(lvOk?' ✓':' · 지금 '+(c.lv||1))+'</span>'+(rq[1]?'<span class="'+(skOk?'y':'n')+'">숙련 '+rq[1]+(skOk?' ✓':' · '+(rq[1]-sk)+' 더')+'</span>':'')+'</div>'
+     +'<p class="pflm">'+(ok?'지금 가서 배울 수 있어요':!skOk&&!lvOk?'레벨 '+rq[0]+' · 숙련 '+rq[1]+'부터 배울 수 있어요':!skOk?'숙련 '+(rq[1]-sk)+'만 더 올리면 배울 수 있어요':'레벨 '+rq[0]+'부터 배울 수 있어요')+'</p>'
+     +(bk?'<p class="pfbk">'+esc(bk[4])+'</p><div class="pflt">'+pfNpc([bk[1],bk[2],bk[3],0,bk[5]])+'</div>':T.length?'<div class="pflt"><span class="pflk">가장 가까운 교관</span>'+pfNpc(T[0])+'</div>'
+       +(T.length>1?'<details class="pfqd"><summary>다른 교관 '+(T.length-1)+'명<i>⌄</i></summary><div class="pfnps">'+T.slice(1).map(t=>pfNpc(t,'sm')).join('')+'</div></details>':''):'<p class="note">이 등급 교관 자료가 없어요</p>')
+     +(P.k==='g'?'<p class="pflm">채집 기술은 시작 지역 밖 교관이면 모든 등급을 가르쳐요</p>':'')+'</div>'}
+  h+='<h4 class="pfg">등급 한눈에</h4><div class="pfll">'+PROF_RANK.map((r,i)=>{const rq=PF_REQ[i],rank=i+1,st=i<ni||ni<0?'done':i===ni?'on':'';
+    const bk=st?null:pfBook(P,rank),T=st||bk?[]:pfTr(c,P,rank);
+    return '<div class="pflr '+st+'"><b>'+r[0]+'</b><span>'+r[1]+'–'+r[2]+'</span><em>'+(st==='done'?'✓ 배움':st==='on'?'다음':'레벨 '+rq[0]+(rq[1]?' · 숙련 '+rq[1]:''))+'</em>'+(st?'':'<small>'+esc(who(rank,bk,T)||'교관 자료 없음')+'</small>')+'</div>'}).join('')+'</div>';
   const IT=(P.steps||[]).filter(s=>s[6]&&s[6][0]==='i');
-  if(IT.length){const D=pfDgRcp(P);h+='<h4 class="pfg">도안이 필요한 단계</h4>'+IT.map(s=>{const d=D.find(x=>pfBare(x.nm)===s[2]);return '<div class="pfi"><span class="m"><b>'+esc(s[2])+'</b><small>숙련 '+s[0]+'–'+s[1]+(s[6].length>1?' · 배우는 숙련 '+s[6].slice(1):'')+'</small></span><span class="q"><small>'+(d?'<button class="lnk" data-a="dgo" data-k="'+d.slug+'">'+esc(d.dg)+'</button> '+esc(d.boss)+(d.p!=null?' '+d.p+'%':''):'경매장·상인·드랍')+'</small></span></div>'}).join('')}
+  if(IT.length){const D=pfDgRcp(P);h+='<details class="pfqd pflrc"><summary>도안이 필요한 단계 '+IT.length+'개<i>⌄</i></summary>'+IT.map(s=>{const d=D.find(x=>pfBare(x.nm)===s[2]);return '<div class="pfi"><span class="m"><b>'+esc(s[2])+'</b><small>숙련 '+s[0]+'–'+s[1]+(s[6].length>1?' · 배우는 숙련 '+s[6].slice(1):'')+'</small></span><span class="q"><small>'+(d?'<button class="lnk" data-a="dgo" data-k="'+d.slug+'">'+esc(d.dg)+'</button> '+esc(d.boss)+(d.p!=null?' '+d.p+'%':''):'경매장·상인·드랍')+'</small></span></div>'}).join('')+'</details>'}
   return h}
 /* 포에버 탭: 캠프 물건 · 납품 호의 제작법 · 던전 보스 도안 · 이 루트의 포에버 신규 */
 function pfFv(c,P){const sk=pfSk(c,P).v||0;let h='',n=0;const DGN=s=>{const d=DG&&DG[s];return d?d.ko:s};
