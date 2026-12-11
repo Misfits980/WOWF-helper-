@@ -16,7 +16,8 @@ for(const l of lines){const [region,raw]=l.split('|').map(s=>s.trim());const slu
       console.log('모양 S:',JSON.stringify(Object.keys(S)));console.log('모양 character:',JSON.stringify(Object.keys(ch)));
       for(const k of Object.keys(ch))if(!['gear','specs'].includes(k))console.log('  ',k,'=',JSON.stringify(ch[k]).slice(0,300));
       for(const k of Object.keys(S))if(k!=='character')console.log('  S.',k,'=',JSON.stringify(S[k]).slice(0,300));
-      for(const sp of ['reputation','reputations']){try{const r2=await fetch(url+'/'+sp,{headers:{'user-agent':'Mozilla/5.0 (WOWF-helper armory sync; github.com/Misfits980/WOWF-helper-)','accept-language':'ko'}});const h2=r2.ok?await r2.text():'';
+      for(const sp of ['reputation']){try{const r2=await fetch(url+'/'+sp,{headers:{'user-agent':'Mozilla/5.0 (WOWF-helper armory sync; github.com/Misfits980/WOWF-helper-)','accept-language':'ko'}});const h2=r2.ok?await r2.text():'';
+        if(h2.includes('characterProfileInitialState')){const R=grabAt(h2,h2.indexOf('{',h2.indexOf('characterProfileInitialState')));console.log('  평판 S:',JSON.stringify(Object.keys(R)));for(const k of Object.keys(R))console.log('   R.',k,'=',JSON.stringify(R[k]).slice(0,k==='character'?200:2500))}
         console.log('  /'+sp,r2.status,'·',[...new Set([...h2.matchAll(/([A-Za-z]+InitialState)/g)].map(m=>m[1]))].join(','),'· 평판 글자',(h2.match(/평판/g)||[]).length,'· standing',(h2.match(/standing/gi)||[]).length)}catch(e){console.log('  /'+sp,'오류',e.message)}await sleep(1000)}
       console.log('하위 페이지:',JSON.stringify(sub),'· reputation 글자',(h.match(/reputation/gi)||[]).length,'· experience 글자',(h.match(/experience/gi)||[]).length,'· 평판',(h.match(/평판/g)||[]).length);}
     if(probe.length<1)probe.push(JSON.stringify(Object.keys(S))+'\n'+JSON.stringify(ch).slice(0,3000)+'\n'+JSON.stringify(Object.values(ch.gear||S.gear||{})[0]||{}).slice(0,6000));
