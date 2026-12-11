@@ -1,5 +1,6 @@
 :root{--bg:#15130f;--panel:#1f1c17;--panel2:#29251e;--line:#3a3429;--txt:#ece6d8;--mute:#a59d8c;--gold:#e8c06a;--gold2:#b8913f;--good:#5fd16b;--bad:#ff7a6b;--blue:#7cb8ff;--warn:#f0b04a;
---q-p:#9d9d9d;--q-c:#f0f0f0;--q-u:#2ee04a;--q-r:#3d8bff;--q-e:#b65cff;--q-l:#ff9a2e;--r:12px}
+--q-p:#9d9d9d;--q-c:#f0f0f0;--q-u:#2ee04a;--q-r:#3d8bff;--q-e:#b65cff;--q-l:#ff9a2e;--r:12px;
+/* 아이폰 상태 표시줄(시계·배터리) 높이 — 홈 화면 앱·사파리에서 위쪽이 그 밑에 깔리지 않게. 시험할 땐 주소에 ?sat=59 */--sat:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%}
 button,input,select{font:inherit;color:inherit}
@@ -14,7 +15,7 @@ h3{font-size:15px;margin:16px 0 6px;color:var(--gold)}
 .wrap{padding:0 14px}
 
 /* 상단 */
-.top{position:sticky;top:0;z-index:20;background:rgba(21,19,15,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:8px 12px calc(8px);display:flex;align-items:center;gap:10px}
+.top{position:sticky;top:0;z-index:20;background:rgba(21,19,15,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:calc(8px + var(--sat)) 12px 8px;display:flex;align-items:center;gap:10px}
 .who{display:flex;align-items:center;gap:8px;flex:1;min-width:0;background:none;border:0;padding:4px;border-radius:10px;text-align:left}
 .who:active{background:var(--panel)}
 .who .t{min-width:0}
@@ -83,7 +84,7 @@ button.row:active{background:var(--panel2)}
 .btn.sm{min-height:34px;padding:5px 12px;font-size:13px}
 
 /* 시작 화면 */
-.hero{padding:34px 18px 10px;text-align:center}
+.hero{padding:calc(34px + var(--sat)) 18px 10px;text-align:center}
 .hero h1{margin:6px 0 4px;font-size:28px;color:var(--gold);letter-spacing:-.5px}
 .hero p{margin:0;color:var(--mute)}
 .hero .logo{font-size:44px}
@@ -674,9 +675,9 @@ img.hic{width:20px;height:20px;vertical-align:-4px;margin-right:6px;object-fit:c
   /* 캐릭터 만들기(옆 메뉴 없음): 가운데로 — 예전엔 메뉴 자리 210px가 비고 카드가 창 오른쪽 끝에 붙었음 */#app.t-onb{max-width:720px;margin:0 auto;padding:0 0 32px}
   #app>.wrap,#app>.top,#app>.foot{max-width:1240px;margin-left:auto;margin-right:auto}
   .wrap{padding:0 24px}
-  .top{padding:10px 24px}
+  .top{padding:calc(10px + var(--sat)) 24px 10px}
   /* 왼쪽 메뉴 */
-  .tabs{left:0;top:0;bottom:0;right:auto;width:210px;flex-direction:column;justify-content:flex-start;border-top:0;border-right:1px solid var(--line);padding:18px 10px}
+  .tabs{left:0;top:0;bottom:0;right:auto;width:210px;flex-direction:column;justify-content:flex-start;border-top:0;border-right:1px solid var(--line);padding:calc(18px + var(--sat)) 10px 18px}
   .tabs::before{content:'와포 도우미';display:block;font-weight:800;color:var(--gold);font-size:18px;padding:6px 12px 18px}
   .tabs .in{flex-direction:column;gap:4px;max-width:none}
   .tabs button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;font-size:15px;padding:11px 14px;border-radius:10px}
@@ -698,7 +699,7 @@ img.hic{width:20px;height:20px;vertical-align:-4px;margin-right:6px;object-fit:c
 @media (min-width:1240px){
   /* 장비: 인형 왼쪽 고정 · 나머지 오른쪽 */
   .g2{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:22px;align-items:start}
-  .g2 .gL{position:sticky;top:76px}
+  .g2 .gL{position:sticky;top:calc(76px + var(--sat))}
   .g2 .gR>.chips:first-child{margin-top:10px}
   /* 퀘스트: 지금 할 일 + 레벨업 도우미 나란히 */
   .q2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
@@ -709,7 +710,7 @@ img.hic{width:20px;height:20px;vertical-align:-4px;margin-right:6px;object-fit:c
   #ampanel .card{margin:0;box-shadow:0 6px 22px rgba(0,0,0,.6)}
   /* 던전: 지도 왼쪽 고정 · 진행 순서 오른쪽 */
   .dg2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
-  .dg2 .dgL{position:sticky;top:76px}
+  .dg2 .dgL{position:sticky;top:calc(76px + var(--sat))}
   .dg2 .dgL:empty{display:none}.dg2:has(.dgL:empty){grid-template-columns:1fr}
 }
 @media (min-width:1500px){#app>.wrap,#app>.top,#app>.foot{max-width:1360px}}
@@ -842,7 +843,7 @@ button.pcs{cursor:pointer}
 .am.full .amap{height:100dvh;margin:0;border-radius:0;border:0}
 .am.full>.amhint{display:none}
 body.amfull{overflow:hidden}
-@media (min-width:1240px){.am.full{display:block}.am.full #ampanel{position:absolute;right:12px;top:60px;width:360px;max-height:calc(100dvh - 80px);z-index:8}}
+@media (min-width:1240px){.am.full{display:block}.am.full #ampanel{position:absolute;right:12px;top:calc(60px + var(--sat));width:360px;max-height:calc(100dvh - 80px);z-index:8}}
 #app .am.full .amap{height:100dvh;min-height:0}
 /* 연계 카드 요약 · 진행 막대 · 빠른 완료 · ⭐ */
 .chbar{height:5px;border-radius:3px;background:rgba(110,140,220,.18);margin:0 4px 8px;overflow:hidden}.chbar i{display:block;height:100%;background:linear-gradient(90deg,#5c7fd6,#9db4f2)}
@@ -1013,8 +1014,8 @@ p.nchl{border:0;font-size:12px}
 .foot .bld{opacity:.7;font-size:11px}
 .nbw .nb{width:100%;padding:3px 0;margin:-3px 0}
 /* 전체 화면 지도: 폰 상태바(시계) 밑으로 버튼이 숨지 않게 + 아래에 「작게 보기」 */
-.am.full .amtop{top:calc(8px + env(safe-area-inset-top))}
-.am.full .amctl{top:calc(8px + env(safe-area-inset-top))}
+.am.full .amtop{top:calc(8px + var(--sat))}
+.am.full .amctl{top:calc(8px + var(--sat))}
 .am.full .amctl button[data-am=full]{background:#3a2a14;border-color:var(--gold2)}
 .amexit{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;padding:9px 18px;border-radius:999px;border:1px solid var(--gold2);background:rgba(40,30,14,.94);color:var(--gold);font-size:14px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.5);font-family:inherit}
 .am.full .amcur{bottom:calc(64px + env(safe-area-inset-bottom))}
@@ -1577,7 +1578,7 @@ h2.hh small{font-size:13px;color:var(--mute);font-weight:600}
 .gzs button.on{border-color:#c9a227;color:#ffe08a}
 .gmrow{display:flex;justify-content:flex-end;margin:-2px 0 6px}
 .gmw{position:relative;margin:0 0 10px}
-.gmw.full{position:fixed;inset:0;z-index:60;background:#0d0a06;display:flex;align-items:center;justify-content:center;margin:0;padding:8px}
+.gmw.full{position:fixed;inset:0;z-index:60;background:#0d0a06;display:flex;align-items:center;justify-content:center;margin:0;padding:calc(8px + var(--sat)) 8px 8px}
 .gmw.full .gmap{width:100%;max-width:1100px}
 .gmap{position:relative;border-radius:12px;overflow:hidden;border:2px solid #5a4522;background:#2a2114;aspect-ratio:1024/683;box-shadow:0 2px 0 #0006}
 .gmap img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
@@ -1595,7 +1596,7 @@ h2.hh small{font-size:13px;color:var(--mute);font-weight:600}
 .gpo{position:absolute;transform:translate(-50%,-50%);width:9%;aspect-ratio:1.5;border-radius:50%;background:radial-gradient(#ff8a3d55,#ff8a3d22 60%,transparent 72%);border:1px dashed #ffb070aa;pointer-events:none;z-index:1}
 .gl{position:absolute;transform:translate(14px,-50%);font-size:10.5px;font-weight:800;color:#fff;white-space:nowrap;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 2px #000;pointer-events:none;z-index:2;max-width:40%;overflow:hidden;text-overflow:ellipsis}
 .gmf{position:absolute;right:8px;top:6px;background:#000a;color:#ffe08a;border:1px solid #c9a22788;border-radius:6px;font:inherit;font-size:11px;font-weight:700;padding:3px 8px;cursor:pointer;z-index:4}
-.gmw.full .gmf{top:14px;right:14px}
+.gmw.full .gmf{top:calc(14px + var(--sat));right:14px}
 .gmx{position:absolute;left:8px;bottom:8px;width:28px;height:28px;border-radius:50%;background:#000b;border:1px solid #6b5a33;color:#fff;cursor:pointer;z-index:4}
 .gmnav{position:absolute;right:8px;bottom:8px;display:flex;gap:6px;z-index:4}
 .gmnav button{width:38px;height:32px;border-radius:8px;background:#000b;border:1px solid #c9a22788;color:#ffe08a;font-size:14px;cursor:pointer}
@@ -1618,7 +1619,7 @@ h2.hh small{font-size:13px;color:var(--mute);font-weight:600}
 .gin .gl{transform:translate(calc(14px / var(--s)),-50%) scale(calc(1/var(--s)));transform-origin:0 50%}
 .gin svg polyline{stroke-width:2.5}
 .gmf2{position:absolute;right:86px;top:6px;background:#000a;color:#e7dcc0;border:1px solid #6b5a33;border-radius:6px;font:inherit;font-size:11px;font-weight:700;padding:3px 8px;cursor:pointer;z-index:4}
-.gmw.full .gmf2{top:14px;right:100px}
+.gmw.full .gmf2{top:calc(14px + var(--sat));right:100px}
 /* 레벨업 동선 다듬기 */
 .nh2 .mute b{color:var(--gold)}
 .rzc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 12px 2px}
@@ -1716,9 +1717,9 @@ h2.hh small{font-size:13px;color:var(--mute);font-weight:600}
 .rmpz small{color:var(--mute)}
 .gmap .gp.k-hub{background:#e8c06a;color:#1a140a;font-size:12px}
 .gmap .gp.hl{background:#fff;box-shadow:0 0 0 4px #ffe08aaa,0 1px 3px #000c;z-index:4}
-@media (min-width:1240px){.q2r{position:sticky;top:76px;max-height:calc(100vh - 90px);overflow:auto}.q2r>.card{margin-top:10px}}
+@media (min-width:1240px){.q2r{position:sticky;top:calc(76px + var(--sat));max-height:calc(100vh - 90px);overflow:auto}.q2r>.card{margin-top:10px}}
 .nwr .st.hlc{border-color:#e8c06a;box-shadow:0 0 0 1px #e8c06a55}
-@media (min-width:1240px){.rec2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}.rec2r{position:sticky;top:76px}.rec2r .gmrow{justify-content:flex-start;margin-top:0}}
+@media (min-width:1240px){.rec2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}.rec2r{position:sticky;top:calc(76px + var(--sat))}.rec2r .gmrow{justify-content:flex-start;margin-top:0}}
 .hpc .hpz{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .hpc .hpz span{font-size:12px;border:1px solid #2f6c99;color:#a9dcff;border-radius:999px;padding:2px 9px}
 .hpc .hpz b{color:#fff}
@@ -2138,7 +2139,7 @@ html,body{overscroll-behavior-x:none}
 .fsneed small{display:block;font-weight:400;color:var(--mute);font-size:11.5px;margin-top:2px}
 /* 📱 옆 화면 모드 */
 body.sidem{overflow:hidden}
-.sidev{position:fixed;inset:0;z-index:9000;overflow:auto;background:radial-gradient(circle at 50% 0,#2a2114,#100d09 70%);padding:calc(10px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.sidev{position:fixed;inset:0;z-index:9000;overflow:auto;background:radial-gradient(circle at 50% 0,#2a2114,#100d09 70%);padding:calc(10px + var(--sat)) 14px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
 .sidev .sdh{display:flex;align-items:center;gap:8px}
 .sidev .sdh b{font-size:15px;color:#f3e2b5;flex:none}
 .sidev .sdh span{flex:1;min-width:0;font-size:11.5px;color:var(--mute)}
