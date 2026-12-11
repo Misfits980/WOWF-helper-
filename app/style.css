@@ -2553,3 +2553,10 @@ h4.pfg{margin:12px 0 4px;font-size:13px;color:#e8c06a}h4.pfg small{font-weight:4
 .bdgt{display:grid;gap:6px;margin:10px 0 2px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .dgtr.bdr{padding:9px 12px;min-height:44px}.dgtr.bdr .bn{flex:1;min-width:0;font-size:14px;color:#f1e6cf;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dgtr.bdr:not(.on) .bn{color:#a59d8c;text-decoration:line-through;text-decoration-color:#6b5a3a}
 .dgtr.bdr .bq{flex:none;font-size:12.5px;color:#c8bda6;font-variant-numeric:tabular-nums}.dgtr.bdr .dt{font-size:13px;min-width:4.2em;text-align:right}
+/* 전문기술 루트 고르기(Method / 원래 루트) · 장보기 목표 숫자 · 목표까지 만들 것 */
+.flt2.pfrt{align-items:center;margin:6px 0 2px}.flt2.pfrt>span{font-size:12px;color:var(--mute);margin-right:2px}
+.flt2 .pftg{display:flex;align-items:center;gap:4px;height:30px;padding:0 4px 0 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute);font-size:12.5px}
+.flt2 .pftg.on{border-color:var(--gold2);color:var(--gold);background:#3a2c16}
+.flt2 .pftg input{width:54px;height:24px;border:0;border-radius:999px;background:rgba(255,255,255,.06);color:inherit;font:inherit;text-align:center}
+.flt2.pft{flex-wrap:wrap}
+.pfmk p{margin:2px 0}

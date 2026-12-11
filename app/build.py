@@ -1466,7 +1466,8 @@ def prof_ko(txt):
         return "'" + ''.join(p if re.match(r'^\s*(?:,|/|→|\(|\))\s*$', p) or not p else one(p) for p in parts) + "'"
     return re.sub(r"'((?:[^'\\]|\\.)*)'", tr, txt)
 
-PROFS_JS = prof_ko(rd(A / 'profs.js'))
+# profs_m.js = Method 전문기술 루트 (wowf-method/tools/method_prof.py 가 만듦) — 같은 번역·아이콘·재료 id 를 쓰려고 붙여서 넘김
+PROFS_JS = prof_ko(rd(A / 'profs.js') + ('\n' + rd(A / 'profs_m.js') if (A / 'profs_m.js').exists() else ''))
 # 전문기술 교관·책·재료 상인 (data/guides/prof-trainers.json 등급 + data/qdb/world.json pn 한글 이름·좌표) → D_PTR
 PTR = {'tr': {}, 'book': {}, 'sv': {}}
 _ptj = ROOT / 'data/guides/prof-trainers.json'

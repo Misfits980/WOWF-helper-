@@ -2562,6 +2562,13 @@ h4.pfg{margin:12px 0 4px;font-size:calc(13px*var(--fs,1));color:#e8c06a}h4.pfg s
 .bdgt{display:grid;gap:6px;margin:10px 0 2px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .dgtr.bdr{padding:9px 12px;min-height:44px}.dgtr.bdr .bn{flex:1;min-width:0;font-size:calc(14px*var(--fs,1));color:#f1e6cf;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dgtr.bdr:not(.on) .bn{color:#a59d8c;text-decoration:line-through;text-decoration-color:#6b5a3a}
 .dgtr.bdr .bq{flex:none;font-size:calc(12.5px*var(--fs,1));color:#c8bda6;font-variant-numeric:tabular-nums}.dgtr.bdr .dt{font-size:calc(13px*var(--fs,1));min-width:4.2em;text-align:right}
+/* 전문기술 루트 고르기(Method / 원래 루트) · 장보기 목표 숫자 · 목표까지 만들 것 */
+.flt2.pfrt{align-items:center;margin:6px 0 2px}.flt2.pfrt>span{font-size:calc(12px*var(--fs,1));color:var(--mute);margin-right:2px}
+.flt2 .pftg{display:flex;align-items:center;gap:4px;height:30px;padding:0 4px 0 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute);font-size:calc(12.5px*var(--fs,1))}
+.flt2 .pftg.on{border-color:var(--gold2);color:var(--gold);background:#3a2c16}
+.flt2 .pftg input{width:54px;height:24px;border:0;border-radius:999px;background:rgba(255,255,255,.06);color:inherit;font:inherit;text-align:center}
+.flt2.pft{flex-wrap:wrap}
+.pfmk p{margin:2px 0}
 
 /* ===================================================================
    와포 도우미 — 와우 게임 창 테마 (2026-11 대격변)
@@ -4107,8 +4114,8 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 .kmeth .mp{margin:2px 0;font-size:calc(13.5px*var(--fs,1));line-height:1.6}
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
-<script src="app-data.js?v=5c093818" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v03d0a1 @12/11 20:11 */
+<script src="app-data.js?v=f5ff6987" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
+<script>/* va60003 @12/11 21:02 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -4121,7 +4128,7 @@ const SBX=PVP||QA;
 const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);if(UI2&&typeof document!=='undefined')document.documentElement.classList.add('ui2');
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
-const BUILD='12/11 20:11';
+const BUILD='12/11 21:02';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -6164,7 +6171,7 @@ function fillPlan(c,quick){const t=Object.assign({},c,{eq:Object.assign({},c.eq|
   return P}
 /* 채우기 계획을 끝까지 적용했을 때 새로 채워지는 칸 수 (같은 칸을 채운 뒤 바꾼 것은 한 번) */
 function fillN(c,P){const e=Object.assign({},c.eq||{});for(const [s,id] of P){if(id==null)delete e[s];else e[s]=id}return Object.keys(e).filter(s=>e[s]&&!(c.eq||{})[s]).length}
-function myMatIds(c){const S=new Set();const mine=new Set(c.profs||[]);(typeof PROFS!=='undefined'?PROFS:[]).filter(p=>mine.has(p.ko)).forEach(p=>(p.steps||[]).forEach(st=>String(st[4]||'').split(/\s*,\s*|\s*\/\s*/).forEach(t=>{const nm=t.replace(/\s*\(.*\)$/,'').replace(/\s+\d+(?:~\d+)?(\s*등)?$/,'').trim();const id=(typeof D_MATID!=='undefined')&&(D_MATID[nm]||D_MATID[nm.replace(/\s*(꽃잎|잎사귀)$/,'')]);if(id)S.add(id);/* 재봉술 단계엔 두루마리만 적혀 있음 — 그 원재료 옷감(양모·비단 등)도 내 재료 */const cl=p.ko==='재봉술'&&/두루마리$/.test(nm)&&typeof D_MATID!=='undefined'&&D_MATID[nm.replace(/두루마리$/,'옷감')];/* 옷감으로 두루마리를 만드는 건 재봉술뿐 — 가죽세공 등은 두루마리 자체가 재료 */if(cl)S.add(cl)})));return S}
+function myMatIds(c){const S=new Set();const mine=new Set(c.profs||[]);(typeof PROFS!=='undefined'?PROFS:[]).filter(p=>mine.has(p.ko)).forEach(p=>(p.steps||[]).concat((typeof PROFS_M!=='undefined'&&PROFS_M[p.id]&&PROFS_M[p.id].steps)||[]).forEach(st=>String(st[4]||'').split(/\s*,\s*|\s*\/\s*/).forEach(t=>{const nm=t.replace(/\s*\(.*\)$/,'').replace(/\s+\d+(?:~\d+)?(\s*등)?$/,'').trim();const id=(typeof D_MATID!=='undefined')&&(D_MATID[nm]||D_MATID[nm.replace(/\s*(꽃잎|잎사귀)$/,'')]);if(id)S.add(id);/* 재봉술 단계엔 두루마리만 적혀 있음 — 그 원재료 옷감(양모·비단 등)도 내 재료 */const cl=p.ko==='재봉술'&&/두루마리$/.test(nm)&&typeof D_MATID!=='undefined'&&D_MATID[nm.replace(/두루마리$/,'옷감')];/* 옷감으로 두루마리를 만드는 건 재봉술뿐 — 가죽세공 등은 두루마리 자체가 재료 */if(cl)S.add(cl)})));return S}
 function questItemNames(c){const N=new Set();for(const id of Object.keys(c.ql||{})){const X=QDB&&QDB.get(+id);((X&&X.t)||[]).forEach(t=>{if(t[0]==='수집'&&t[1])N.add(t[1])});/* 아이템으로 시작한 퀘스트(장인의 계약서 등)는 그 아이템도 있어야 끝낼 수 있음 */if(X&&X.g&&X.g[3]==='item'&&X.g[0])N.add(X.g[0]);const d=QD.get(+id);((d&&d.wf&&d.wf.t)||[]).forEach(t=>{if(t[0])N.add(t[0])})}
   (ui._st||[]).forEach(s=>s.items.forEach(it=>(it.q.cnt||[]).forEach(o=>N.add(o[0]))));return N}
 /* 아이템 이름 → 그 아이템을 쓰는 퀘스트(모으기 목표 · 아이템으로 시작) — 가방 정리에서 「어느 퀘스트·몇 레벨」 보여 주기 */
@@ -10341,6 +10348,14 @@ function pfSk(c,P){const L=(c.profLv||{})[P.ko];const g=Array.isArray(L)?+L[0]||
 /* 게임 기록(최대 숙련)이 없으면 75·150·225에 딱 닿았을 때 아직 다음 등급을 안 배운 걸로 봄 */
 function pfCap(s,mx){return mx&&mx>=s?mx:PF_CAP.find(x=>x>=Math.max(1,s))||300}
 /* 남은 단계: 숙련 sk부터 to까지 몇 번씩 (단계 중간이면 남은 비율만큼) */
+/* 루트 고르기: Method(method.gg, 기본) / 원래 루트(metabot·timesaver). Method 가 덜 쓴 구간(대장기술 250~)은 원래 루트로 이어 붙임 */
+function pfRoute(P){const M=typeof PROFS_M!=='undefined'&&PROFS_M[P.id];if(!M||ui.pfr==='mb')return P;
+  const o=Object.assign({},P,{src:M.u,msrc:1,md:M.d});
+  if(M.steps){const end=Math.max(...M.steps.map(s=>+s[1]));const rest=(P.steps||[]).filter(s=>+s[1]>end).map(s=>{const a=Math.max(+s[0],end);const n=a>+s[0]?Math.max(1,Math.ceil(s[3]*(+s[1]-a)/(+s[1]-+s[0]))):s[3];return [a,s[1],s[2],n,s[4],(s[5]?s[5]+' · ':'')+pfHost(P.src)+' 루트',s[6]]});o.steps=M.steps.concat(rest)}
+  if(M.gather)o.gather=M.gather;o.tips=(M.tips||[]).concat(P.tips||[]);return o}
+function pfHost(u){return String(u||'').replace(/^https?:\/\/(www\.)?/,'').split(/[./]/)[0]||'원래'}
+/* 장보기 목표: 다음 등급(기본) / 225 / 300 / 직접 넣은 숫자 */
+function pfTg(sk,cap){const v=parseInt(ui.pft);if(ui.pft==='225')return Math.max(225,sk);if(v>0)return Math.max(sk,Math.min(300,v));return cap}
 function pfRem(P,sk,to){return (P.steps||[]).map((s,i)=>{const a=+s[0],b=+s[1];const lo=Math.max(a,sk),hi=Math.min(b,to);const f=hi>lo?(hi-lo)/(b-a):0;return {s,i,a,b,n:f>0?Math.max(1,Math.ceil(s[3]*f)):0}})}
 function pfShop(P,sk,to){const R=pfRem(P,sk,to).filter(x=>x.n);const need=new Map(),made=new Map();const add=(nm,q)=>need.set(nm,(need.get(nm)||0)+q);
   R.forEach(x=>{pfMats(x.s[4]).forEach(([nm,q])=>add(nm,q*x.n));made.set(x.s[2],(made.get(x.s[2])||0)+x.n)});
@@ -10359,7 +10374,7 @@ const pfLearn=l=>!l?'':l==='a'?'처음부터 알아요':l[0]==='t'?'교관'+(l.l
 /* 던전 보스 도안 (DG[slug].rcp) 중 이 전문기술 것 */
 function pfDgRcp(P){const out=[];if(typeof DG==='undefined'||!DG)return out;Object.entries(DG).forEach(([slug,g])=>(g.rcp||[]).forEach(r=>{if(r[3]===P.ko)out.push({slug,dg:g.ko,boss:r[0],nm:r[2],p:r[4]})}));return out}
 const pfBare=n=>String(n||'').replace(/^(도면|도안|조제법|제조법|주문식|설계도|요리법): /,'');
-function pfView(c){const P=PROFS.find(p=>p.id===ui.pf)||PROFS.find(p=>(c.profs||[]).includes(p.ko))||PROFS[0];
+function pfView(c){const P0=PROFS.find(p=>p.id===ui.pf)||PROFS.find(p=>(c.profs||[]).includes(p.ko))||PROFS[0];const P=pfRoute(P0);const HM=typeof PROFS_M!=='undefined'&&PROFS_M[P0.id];
   const mine=PROFS.filter(p=>(c.profs||[]).includes(p.ko)||pfSk(c,p).has);
   let h='<div class="kprof">'+PGRP.map(([g,ids])=>'<div class="kpg"><span class="kpl">'+g+'</span><div class="kpb">'+ids.map(id=>PROFS.find(p=>p.id===id)).filter(Boolean).map(p=>{const S=pfSk(c,p);return '<button class="'+(p===P?'on':'')+'" data-a="pf" data-k="'+p.id+'">'+pIco(p.id)+esc(p.ko)+(S.has?'<em class="pfn">'+S.v+'</em>':(c.profs||[]).includes(p.ko)?' ★':'')+'</button>'}).join('')+'</div></div>').join('')+'</div>';
   const S=pfSk(c,P);const sk=S.v||0;const cap=pfCap(sk,S.mx);const ri=PF_CAP.indexOf(cap);const RK=PROF_RANK[Math.max(0,ri)];const myp=(c.profs||[]).includes(P.ko);
@@ -10367,16 +10382,17 @@ function pfView(c){const P=PROFS.find(p=>p.id===ui.pf)||PROFS.find(p=>(c.profs||
   h+='<div class="qwin pfw"><div class="pfh">'+pIco(P.id)+'<span class="m"><b>'+esc(P.ko)+'</b><small>'+(S.has?esc(RK[0])+' 등급 · '+(S.g&&S.g>=S.m?'게임에서 불러옴':'직접 넣음'):'숙련도를 넣으면 지금 할 단계를 골라 줘요')+'</small></span>'
    +'<button class="btn sm '+(myp?'':'ghost')+' mypb" data-a="myprof" data-k="'+esc(P.ko)+'">'+(myp?'★ 내 것':'☆ 내 것으로')+'</button></div>'
    +'<div class="pfbar"><i style="width:'+(sk/3).toFixed(1)+'%"></i>'+PF_CAP.slice(0,3).map(x=>'<u style="left:'+(x/3).toFixed(1)+'%"></u>').join('')+'</div><div class="pfbl">'+PROF_RANK.map((r,i)=>'<span class="'+(i===ri?'on':i<ri?'done':'')+'">'+r[0]+'<small>'+r[2]+'</small></span>').join('')+'</div>'
-   +'<div class="pfsk"><span>내 숙련도</span><button data-a="pfsk" data-k="-5" aria-label="5 내리기">−5</button><input type="number" inputmode="numeric" min="0" max="300" value="'+(S.has?sk:'')+'" placeholder="0" data-c="pfsk" data-k="'+esc(P.ko)+'"><button data-a="pfsk" data-k="+5" aria-label="5 올리기">+5</button><small>/ '+cap+'</small></div>';
+   +'<div class="pfsk"><span>내 숙련도</span><button data-a="pfsk" data-k="-5" aria-label="5 내리기">−5</button><input type="number" inputmode="numeric" min="0" max="300" value="'+(S.has?sk:'')+'" placeholder="0" data-c="pfsk" data-k="'+esc(P.ko)+'"><button data-a="pfsk" data-k="+5" aria-label="5 올리기">+5</button><small>/ '+cap+'</small></div>'
+   +(HM?'<div class="flt2 pft pfrt"><span>루트</span>'+[['m','Method'],['mb',pfHost(P0.src)]].map(x=>'<button class="'+((ui.pfr==='mb'?'mb':'m')===x[0]?'on':'')+'" data-a="pfr" data-k="'+x[0]+'">'+esc(x[1])+'</button>').join('')+'</div>':'');
   /* 지금 할 일 (양피지) */
   h+=P.k==='g'||P.gather?pfNowG(c,P,sk,cap):pfNowC(c,P,sk,cap);
   /* 탭 */
-  const sh=P.steps?pfShop(P,sk,ui.pft==='300'?300:ui.pft==='225'?Math.max(225,sk):cap):null;const fv=pfFv(c,P);
+  const sh=P.steps?pfShop(P,sk,pfTg(sk,cap)):null;const fv=pfFv(c,P);
   const T=[['step','단계',(P.steps||P.gather||[]).length+'개'],P.steps?['shop','장보기',sh.need.size+'가지']:null,['learn','배우는 곳',''],['fv','포에버',fv.n?fv.n+'개':'']].filter(Boolean);
   const k=T.some(t=>t[0]===ui.pftab)?ui.pftab:'step';
   h+='<div class="qwt" role="tablist">'+T.map(t=>'<button role="tab" aria-selected="'+(t[0]===k)+'" class="'+(t[0]===k?'on':'')+'" data-a="pftab" data-k="'+t[0]+'"><b>'+t[1]+'</b><small>'+esc(t[2]||' ')+'</small></button>').join('')+'</div><div class="qwp" role="tabpanel">';
   h+=k==='shop'?pfShopH(c,P,sk,cap,sh):k==='learn'?pfLearnH(c,P,sk,cap):k==='fv'?fv.h:pfStepsH(c,P,sk,cap);
-  return h+'</div></div><p class="note"><a href="'+esc(P.src)+'" target="_blank" rel="noopener">원본 루트 ↗</a> · 횟수는 실패까지 넣은 어림이에요 · 교관 위치는 Warcraft Tavern 포에버 정리</p>'}
+  return h+'</div></div><p class="note">'+(P.msrc?'<a href="'+esc(P.src)+'" target="_blank" rel="noopener">Method '+esc(P.ko)+' 가이드 ↗</a> '+esc(P.md||'')+' 글 · ':'')+'<a href="'+esc(P0.src)+'" target="_blank" rel="noopener">'+esc(pfHost(P0.src))+' 루트 ↗</a> · 횟수는 실패까지 넣은 어림이에요 · 교관 위치는 Warcraft Tavern 포에버 정리</p>'}
 /* 제작: 지금 단계 · 남은 횟수 · 남은 만큼의 재료 · 다음 단계 · 등급 알림 */
 function pfNowC(c,P,sk,cap){const R=pfRem(P,sk,300);const cur=R.find(x=>x.n&&x.a<=Math.max(sk,1)&&sk<x.b)||R.find(x=>x.n);let h='<div class="scroll2 pfnow">';
   if(!cur)return h+'<div class="k">다 올렸어요</div><h3>'+esc(P.ko)+' 300</h3><div class="wh">이제 포에버 탭에서 캠프 물건·던전 도안을 보세요</div></div>';
@@ -10405,9 +10421,13 @@ function pfStepsH(c,P,sk,cap){let h='';
   if(P.tips)h+='<div class="pftip">'+P.tips.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div>';
   return h}
 /* 장보기 탭: 목표(다음 등급 / 225 / 300)까지 모자란 재료 — 상인 · 모으기 · 다른 전문기술 · 직접 만드는 중간 재료 */
-function pfShopH(c,P,sk,cap,sh){const tg=ui.pft==='300'?300:ui.pft==='225'?Math.max(225,sk):cap;
-  let h='<div class="flt2 pft">'+[['rank','다음 등급 '+cap],['225','225까지'],['300','300까지']].filter((x,i,A)=>!(x[0]==='225'&&(cap>=225||sk>=225))).map(x=>'<button class="'+((ui.pft||'rank')===x[0]?'on':'')+'" data-a="pft" data-k="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>';
+function pfShopH(c,P,sk,cap,sh){const tg=pfTg(sk,cap);const cus=parseInt(ui.pft)>0&&!['225','300'].includes(String(ui.pft));
+  let h='<div class="flt2 pft">'+[['rank','다음 등급 '+cap],['225','225까지'],['300','300까지']].filter((x,i,A)=>!(x[0]==='225'&&(cap>=225||sk>=225))).map(x=>'<button class="'+((ui.pft||'rank')===x[0]?'on':'')+'" data-a="pft" data-k="'+x[0]+'">'+x[1]+'</button>').join('')
+   +'<label class="pftg'+(cus?' on':'')+'">목표 <input type="number" inputmode="numeric" min="1" max="300" value="'+(cus?tg:'')+'" placeholder="숫자" data-c="pftg"></label></div>';
   if(!sh.n)return h+'<p class="note">이 구간은 다 올렸어요.</p>';
+  /* 목표까지 만들 것 — 구간마다 무엇을 몇 번 */
+  const MK=pfRem(P,sk,tg).filter(x=>x.n);
+  if(MK.length)h+='<h4 class="pfg">'+sk+' → '+tg+' 만들 것</h4><div class="pfin pfmk">'+MK.map(x=>'<p>'+(picoOf(x.s[2])?'<span class="pic xs" style="background-image:url('+ICO(picoOf(x.s[2]))+')"></span>':'')+'<b>'+esc(String(x.s[2]).replace(/\s*\(.*$/,''))+'</b> '+x.n+'번 <small>'+Math.max(x.a,sk)+'–'+Math.min(x.b,tg)+(x.s[6]&&x.s[6][0]==='i'?' · 도안':'')+'</small></p>').join('')+'</div>';
   const G={v:[],g:[],x:[]};[...sh.need].sort((a,b)=>b[1]-a[1]).forEach(([nm,q])=>{const s=pfSrc(nm,P);G[s[0]].push([nm,Math.ceil(q),s[1]])});
   /* 💰 경매장 시세가 있으면 줄마다 개당 값과 모자란 만큼 사는 값(어림), 위에 합계 — 상인 재료는 상인 값이라 빼고 셈 */
   const AHP=ahPick(c);let ahTot=0,ahNo=0,ahShort=0,ahN=0;
@@ -10959,6 +10979,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='qtab'){ui.qtab=k;rerender(true);return}
   if(a==='pftab'){ui.pftab=k;rerender(true);return}
   if(a==='pft'){ui.pft=k;rerender(true);return}
+  if(a==='pfr'){ui.pfr=k;rerender(true);return}
   if(a==='ahh'){const c=me();if(!c)return;if(!k){ui.ahPk=!ui.ahPk;rerender(true);return}c.ahH=k;ui.ahPk=false;save();ahFetch(true);rerender(true);return}
   if(a==='pfall'){ui.pfall=1;rerender(true);return}
   if(a==='pfcopy'){/* 복사가 안 되면 글을 보여 줌(친구 추천 복사와 같게) */(navigator.clipboard?navigator.clipboard.writeText(k):Promise.reject()).then(()=>toast('장보기 목록을 복사했어요'),()=>prompt('복사해서 쓰세요',k));return}
@@ -11160,6 +11181,7 @@ document.addEventListener('change',e=>{const t=e.target;const f=t.dataset.c;if(!
   if(f==='onb-lv'){ui.onb.lv=Math.max(1,Math.min(60,parseInt(t.value)||1));rerender(true);return}
   if(!c)return;
   if(f==='fav'){c.fav=Math.max(0,Math.min(99999,parseInt(t.value)||0));save();rerender(true);return}
+  if(f==='pftg'){const v=parseInt(t.value);ui.pft=isNaN(v)?'rank':String(Math.max(1,Math.min(300,v)));rerender(true);return}
   if(f==='pfsk'){c.pfSk=c.pfSk||{};const v=parseInt(t.value);if(isNaN(v))delete c.pfSk[t.dataset.k];else c.pfSk[t.dataset.k]=Math.max(0,Math.min(300,v));save();rerender(true);return}
   if(f==='lv'){setLv(c,t.value);rerender(true);return}
   if(f==='cname'){c.name=t.value.trim();save();rerender(true);return}
