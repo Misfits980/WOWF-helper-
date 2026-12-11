@@ -2820,7 +2820,7 @@ h4.pfg{margin:12px 0 4px;font-size:13px;color:#e8c06a}h4.pfg small{font-weight:4
 .efpt .m{font-size:13.5px;line-height:1.45;font-family:-apple-system,"Apple SD Gothic Neo",sans-serif}
 .efhow{margin-top:8px;border-top:1px dashed rgba(90,60,20,.3);padding-top:7px}.efhow summary{cursor:pointer;font-size:13px;font-weight:800;color:#6b4513;list-style:none}.efhow summary::-webkit-details-marker{display:none}.efhow summary::after{content:' ▾';color:#8a6a34}.efhow[open] summary::after{content:' ▴'}
 .efmore{margin:8px 0 0;font-size:11.5px;color:#7a6440}
-/* 아이콘 옆은 제목·왜?만, 번호 줄은 카드 폭 다 쓰기(좁은 폰) */.efsc>.ob4,.efsc>.efhow,.efsc>.efmore{margin-left:-52px}
+/* 아이콘 옆은 제목·왜?만, 번호 줄은 카드 폭 다 쓰기(좁은 폰) */.efsc>.ob4,.efsc>.efhow,.efsc>.efmore{margin-left:-52px}.efsc>.efjq{width:calc(100% + 52px)}
 .efft{display:flex;gap:6px;margin-top:12px;margin-left:-52px}.efft button{flex:1;height:40px;border-radius:9px;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer}
 .efft .q{border:1px solid #a8864a;background:none;color:#5a4120}.efft .q:disabled{opacity:.4;cursor:default}.efft .p{border:0;background:#4a3416;color:#f2d38a;box-shadow:inset 0 0 0 1px #2a1d0b}
 .efsrc{margin:8px 0 0 -52px;font-size:11px;color:#7a6440}.efsrc a{color:#8a4b10}
