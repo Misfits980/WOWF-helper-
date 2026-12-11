@@ -5020,17 +5020,30 @@ function efXp(c){const L=c.lv,E=(typeof D_METH!=='undefined'&&D_METH.eff)||{};co
       +'<ul class="efbst">'+E.boost.map((b,i)=>'<li><b>'+esc(b[0])+'</b> '+esc(b[1])+(E.boost[i+1]&&E.boost[i+1][2]===b[2]?'':' <small class="mute">'+efSrc(E,b[2])+'</small>')+'</li>').join('')+'</ul>'
       +'<p class="mute mp">야영 버프·전문기술 야영 물건·레거시 포인트는 레벨업 칸 「💡 레벨업 팁」에 있어요.</p></div>'}
   return h}
+/* 만렙 뒤 할 퀘스트 단계 길 + 양피지 카드 (efEnd 맨 위) */
+function efJourney(c,R){const P=c.t1q||{},X=mT1(c),T05=R.t05||{};const ub=mQp(c,R.ubrs.q),on=mQp(c,R.ony.q);const ok=p=>!!p&&p[0]===p[1];
+  const t1N=X&&X.T.q?X.T.q.length:0,t1n=t1N?X.T.q.filter(r=>(P[r[0]]|0)===3).length:0;
+  const S=[{ic:'inv_jewelry_ring_01',nm:'상층 열쇠',full:'검은바위 첨탑 상층 열쇠',sub:'「승천의 인장」',lv:R.ubrs.lv,p:ub,dn:ok(ub),ids:R.ubrs.q,pts:R.ubrs.pts,u:R.ubrs.u,ul:'Method 상층 열쇠',why:'상층은 T1 머리·오닉시아 입장 마지막 단계·0.5티어에 필요해요. 파티에 한 명만 있어도 문이 열려요.'},
+    {ic:'inv_jewelry_talisman_11',nm:'오닉시아',full:'오닉시아 입장',sub:'「비룡불꽃 아뮬렛」',lv:R.ony.lv,p:on,dn:ok(on),ids:R.ony.q,pts:R.ony.pts,u:R.ony.u,ul:'Method 오닉시아 입장',why:'오닉시아 둥지(T1 머리 증표)에 들어가려면 있어야 해요.'},
+    {ic:'inv_chest_plate03',nm:'0.5티어',full:'0.5티어 연계',sub:'4부 연계',lv:T05.lv||58,dn:false,pts:T05.pts,u:T05.u,ul:'Method 0.5티어',why:'0티어(60 던전 세트)를 내고 바꾸는 연계예요. 3·4부는 은빛 여명회 우호가 있어야 해요.'}];
+  if(t1N)S.push({ic:'inv_helmet_15',nm:'T1 부위',full:'T1 부위 퀘스트',sub:X.st?'「'+X.st[0]+'」 세트':'',lv:60,dn:t1n===t1N,t1:1,n:t1n,N:t1N,u:X.T.u,ul:'Method T1 세트',why:'레이드 증표를 '+(X.T.npc||'')+'에게 내고 부위 퀘스트를 해요.'});
+  const all=S.every(s=>s.dn);const cur=all?S.length-1:S.findIndex(s=>!s.dn);let si=+ui.efst;if(!(si>=0&&si<S.length))si=cur;const s=S[si];
+  const pr=x=>x.t1?x.n+'/'+x.N:x.p?(x.dn?'끝냄':x.p[0]+'/'+x.p[1]):x.lv+'레벨~';
+  let h='<div class="card efc efjw"><h3>🏁 만렙 뒤 할 퀘스트 <small class="mute">왼쪽부터 차례로</small></h3><div class="jy2 efjy">'+S.map((x,i)=>'<button class="jn2'+(i===cur&&!all?' now':'')+(i===si&&(i!==cur||all)?' sel':'')+(x.dn?' dn':'')+'" data-a="efst" data-k="'+i+'" aria-pressed="'+(i===si)+'"><span class="c" style="background-image:url('+ICO(x.ic)+')"></span>'+(x.dn?'<span class="nb ok">✓</span>':i===cur?'<span class="nb">지금</span>':'')+'<b>'+esc(x.nm)+'</b><small>'+pr(x)+'</small></button>').join('')+'</div>';
+  h+='<div class="scroll2 efsc"><span class="efm" style="background-image:url('+ICO(s.ic)+')"></span><div class="k">'+(si+1)+'단계'+(s.dn?' · ✓ 끝냈어요':si===cur?' · 지금 할 일':'')+'</div><h3>'+esc(s.full)+'</h3><div class="wh">'+esc(s.sub)+' · '+(s.t1?s.n+'/'+s.N+' 받음':s.p?(s.dn?'✓ 끝냈어요':s.lv+'레벨부터 · '+s.p[0]+'/'+s.p[1]+' 끝냄'):s.lv+'레벨부터')+'</div><div class="efwhy"><b>왜?</b> '+esc(s.why)+'</div>';
+  if(s.ids&&QDB){const Q=s.ids.map((id,i)=>[QDB.get(id),i]).filter(x=>x[0]);const dn=Q.filter(x=>mqDone(c,x[0])),nd=Q.filter(x=>!mqDone(c,x[0]));const SH=6;
+    if(dn.length)h+='<div class="ob4 q2 efdn"><span class="stn on">✓</span><span class="m"><b class="qnm">'+dn.length+'개 끝냈어요</b><small>'+esc(dn.slice(-2).map(x=>x[0].n).join(' · '))+(dn.length>2?' 외':'')+'</small></span></div>';
+    h+=nd.slice(0,SH).map((x,k)=>{const q=x[0],g=q.g||[];return '<button class="ob4 q2 efjq'+(k===0?' nx':'')+'" data-a="qopen" data-k="'+q.id+'"><span class="stn '+(k===0?'t-do':'t-get')+'">'+(x[1]+1)+'</span><span class="m"><b class="qnm">'+esc(q.n)+'</b><small>'+(q.m?q.m+'레벨부터 · ':'')+esc([g[0],g[1]||q.z||''].filter(Boolean).join(' · '))+(k===0?' · <b class="efnx">다음</b>':'')+'</small></span><span class="efgo">›</span></button>'}).join('');
+    if(nd.length>SH)h+='<p class="efmore">뒤에 '+(nd.length-SH)+'개 더 · 티어 칸에서 다 볼 수 있어요</p>'}
+  else if(s.t1){h+=X.T.q.map((r,i)=>{const [sl,,,,qn,dg]=r;const st=P[sl]|0;return '<div class="ob4 q2'+(st===3?' ck':'')+'"><button class="stn '+(st===3?'on':st?'t-do':'t-get')+'" data-a="t1q" data-k="'+esc(sl)+'" aria-label="'+esc(sl)+' 진행 바꾸기">'+(st===3?'✓':i+1)+'</button><span class="m"><b class="qnm">'+esc(sl)+'</b><small>'+esc(T1S[st])+' · 「'+esc(qn)+'」'+(dg?' · '+esc(dg):'')+'</small></span></div>'}).join('')+'<p class="efmore">번호를 누르면 아직 → 증표 → 퀘스트 중 → 받았어요로 바뀌어요</p>'}
+  if(s.pts&&s.pts.length){const ol=s.pts.map((t,i)=>'<div class="ob4 q2 efpt"><span class="stn sm">'+(i+1)+'</span><span class="m">'+esc(t)+'</span></div>').join('');h+=s.ids?'<details class="efhow"><summary>📜 하는 법 '+s.pts.length+'가지</summary>'+ol+'</details>':ol}
+  h+='<div class="efft"><button class="q" data-a="efst" data-k="'+(si-1)+'"'+(si?'':' disabled')+'>‹ 이전</button><button class="q" data-a="qmode" data-k="tier">티어 칸</button>'+(si<S.length-1?'<button class="p" data-a="efst" data-k="'+(si+1)+'">다음 단계 ›</button>':'')+'</div>'+(s.u?'<p class="efsrc">'+mLink(s.u,s.ul)+'</p>':'')+'</div></div>';
+  return h}
 /* 🏁 만렙 할 일 (퀘스트만 — 레이드·BiS는 장비 탭 로드맵 ③) */
 function efEnd(c){const L=c.lv,R=typeof D_METH!=='undefined'&&D_METH.road;if(!QDB){qdbLoad();return ldNote('qdb','퀘스트 자료를 불러오는 중…')}let h='';
-  const go=(k,t)=>'<button class="btn sm ghost" data-a="mgo" data-k="'+k+'">'+t+' ›</button>';const step=[];
-  if(R){const ub=mQp(c,R.ubrs.q),on=mQp(c,R.ony.q),X=mT1(c),P=c.t1q||{};const t1n=X&&X.T.q?X.T.q.filter(r=>(P[r[0]]|0)===3).length:0,t1N=X&&X.T.q?X.T.q.length:0;
-    const ok=p=>!!p&&p[0]===p[1];
-    step.push([ok(ub),'🔑 검은바위 첨탑 상층 열쇠 「승천의 인장」',mQpHtml(c,ub,R.ubrs.lv),'상층은 T1 머리·오닉시아 입장 마지막 단계·0.5티어에 필요해요. 파티에 한 명만 있어도 문이 열려요.']);
-    step.push([ok(on),'🐉 오닉시아 입장 「비룡불꽃 아뮬렛」',mQpHtml(c,on,R.ony.lv),'오닉시아 둥지(T1 머리 증표)에 들어가려면 있어야 해요.']);
-    step.push([false,'🧩 0.5티어 연계',' <small class="mute">'+((R.t05||{}).lv||58)+'레벨부터 · 4부</small>','0티어(60 던전 세트)를 내고 바꾸는 연계예요. 3·4부는 은빛 여명회 우호가 있어야 해요.']);
-    if(X&&X.T.q)step.push([t1N&&t1n===t1N,'🏆 T1 부위 퀘스트'+(X.st?' 「'+esc(X.st[0])+'」':''),' <small class="'+(t1N&&t1n===t1N?'mtag':'mute')+'">'+t1n+'/'+t1N+' 받음</small>','레이드 증표를 '+esc(X.T.npc||'')+'에게 내고 부위 퀘스트를 해요.'])}
-  if(step.length)h+='<div class="card ktip kmeth efc efend"><h3>🏁 만렙 뒤 할 퀘스트 <small class="mute">위에서부터 차례로</small></h3><ol class="efsteps">'+step.map(s=>'<li class="'+(s[0]?'dn':'')+'"><b>'+(s[0]?'✓ ':'')+s[1]+'</b>'+s[2]+'<br><small class="mute">'+s[3]+'</small></li>').join('')+'</ol><div class="mbtn"><button class="btn sm" data-a="qmode" data-k="tier">티어 칸에서 연계 단계별로 보기 ›</button></div>'
-    +(R?'<p class="mute src">'+mLink(R.ubrs.u,'Method 상층 열쇠')+' · '+mLink(R.ony.u,'Method 오닉시아 입장')+' · '+mLink((R.t05||{}).u,'Method 0.5티어')+'</p>':'')+'</div>';
+  const go=(k,t)=>'<button class="btn sm ghost" data-a="mgo" data-k="'+k+'">'+t+' ›</button>';
+  /* 만렙 뒤 할 퀘스트: 레벨업 동선처럼 위엔 단계 길(동그란 아이콘), 아래엔 고른 단계의 양피지 카드(번호 줄) — 사용자 2026-12-12 「할 일 목록이 글로만 있어서 레벨업 동선과 차이가 너무 심해」 */
+  if(R)h+=efJourney(c,R);
   /* 평판 퀘스트 */
   const rep=[[529,'0.5티어 3·4부에 우호가 필요해요'],[2765,'제작 T1(어깨·손·다리·발)에 필요해요']].map(([id,why])=>{const F=FAC[id];if(!F)return '';const qs=facQ(id).filter(q=>!q.rep&&q.k!=='raid'&&q.k!=='event'&&q.k!=='pvp'&&!efLate(q)&&!EF_NO.test(q.z||'')&&!FAC_RPT.has(q.id)&&!hordeQ(q.id)&&qdbOk(c,q)&&!exOut(c,q));const left=qs.filter(q=>!mqDone(c,q)).sort((a,b)=>(!!efLock(c,a))-(!!efLock(c,b))||rwOf(b,id)-rwOf(a,id)||(b.lv||0)-(a.lv||0));
     return '<h4>🏅 '+esc(F.nm)+' <small class="'+(qs.length&&!left.length?'mtag':'mute')+'">'+(qs.length?(left.length?'남은 퀘스트 '+left.length+'개':'✓ 퀘스트 다 함'):'')+'</small></h4><p class="mute mp">'+esc(why)+'</p>'+(left.length?'<div class="pchainbox ok efbox">'+left.slice(0,5).map(q=>efRow(c,q,null,'+'+rwOf(q,id)+' 평판 · '+esc(zn(q.z||'')))).join('')+'</div>'+(left.length>5?'<p class="mute mp">'+(left.length-5)+'개 더 — 홈 「평판」에서 봐요</p>':''):'')}).join('');
@@ -7411,6 +7424,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='mgo'){const [t,sb]=String(k).split(':');if(!TABS.some(x=>x[0]===t))return;ui.tab=t;ui.amback=null;if(ui.amdgr){ui.amdgr=null;ui.am=null;ui.amstep=0}if(t==='quest'||t==='dungeon')qdbLoad();if(t!=='dungeon')ui.dg=dgRunOf(c);if(t==='quest'&&sb){ui.qmode=sb;ui._qpick=1}else if(t==='gear'&&sb){ui.gsub=sb;ui.gslot=null}else if(t==='home'&&sb)ui.htab=sb;render();window.scrollTo(0,0);if(t==='home'&&sb)setTimeout(()=>{const e=document.querySelector('.pvtab');if(e)e.scrollIntoView({block:'start'})},50);return}
   if(a==='t1q'){if(!c)return;c.t1q=c.t1q||{};const v=((c.t1q[k]|0)+1)%4;if(v)c.t1q[k]=v;else delete c.t1q[k];if(!Object.keys(c.t1q).length)delete c.t1q;save();rerender(true);return}
   if(a==='ef'){ui.ef=k;rerender(true);return}
+  if(a==='efst'){const n=+k;if(n>=0)ui.efst=n;rerender(true);return}
   if(a==='efr'){ui.efr=+k||5;rerender(true);return}
   if(a==='efgo'){if(!c)return;c.plan='gear';ui.pz=null;ui.qmode='rec';ui._qpick=1;save();rerender(true);window.scrollTo(0,0);return}
   if(a==='qmode'){ui.qmode=k;ui._qpick=1;if(ui.amdgr){ui.amdgr=null;ui.am=null;ui.amstep=0}rerender(true);return}
