@@ -10,6 +10,7 @@
 // 매물 하나하나·판매자는 남기지 않음. 나오는 곳(ah-out → 워크플로가 ah-data 가지에 덮어씀):
 //   index.json                 경매장 목록 {v:2, t, ns, h:[{k, f a·n·h, rs 규칙, nm, n 매물, ni 아이템, t 시세 시각, d 기록 일수, sn 받은 횟수, since}]}
 //   h-<k>.txt                  지금 시세: 아이템마다 「번호:개수:값,…:매물 수[:가장 비싼 값]」(36진수, 「|」로 이음) · 값 = 싼 것부터 1·5·20·50·100·200·500·1000번째 한 개 값(코퍼)
+//   names.txt                  한국어 이름: 앱 아이템 목록에 없거나 영어로만 있는 아이템 「번호|이름|등급|아이콘|상인 판매가|종류」(아래 koNames)
 //   s-<k>.txt                  쌓인 기록 요약: 「번호:평소 최저가:하루 팔림×10:어림표시:팔림 비율%:기록 일수:평균 매물:최근 14일 최저가(.로 이음):하루 팔린 금액」
 //   (ah-state/<k>.json.gz      다음 번에 이어 붙일 상태: 지난 매물 번호, 날마다 요약 30일 — 가지가 아니라 GitHub 캐시에 둠, 앱은 안 읽음)
 // 팔림은 어림: 지난번에 있던 매물이 남은 시간보다 먼저 사라졌으면 팔림(또는 취소)으로 셈, 재료는 개수가 줄면 팔림.
@@ -225,6 +226,7 @@ async function doHouse(h, ns) {
     st.L[f.k] = objOf(f.M); st.lm[f.k] = f.lm; st.sg[f.k] = f.sg;
   }
   const S = squeeze(...feeds.map(f => f.M));
+  for (const it of S.S.keys()) SEEN.add(it);
   const CI = new Set(); for (const f of feeds) if (f.k === 'c') for (const v of f.M.values()) CI.add(v[0]);
   for (const [it, x] of S.S) { const A = acc(it); A.m.push(x.m); A.f.push(x.f); A.q.push(x.q); A.n.push(x.n); if (CI.has(it)) A.c = 1 }
   Md.n++; st.sn++; if (!st.since) st.since = t;
@@ -255,6 +257,61 @@ function carry(k) {
   }
 }
 
+/* 한국어 이름 (2026-12-12 사용자 「한국어로 바꿔줘」): 앱 아이템 목록(data/qdb/item-bag.txt)에 없거나 영어로만 있는 경매장·제작 아이템을
+   블리자드 아이템 API(정적 네임스페이스, ko_KR)로 받아 names.txt에 모음 → 앱 ahIt 가 item-bag 이름 대신 씀
+   names.txt 한 줄 「번호|이름|등급|아이콘|상인 판매가|종류」 · 못 찾은 건 「번호||||||못 찾은 날」(7일 동안 다시 안 물음) · 지난번 것(ah-prev/names.txt)을 이어 받음 */
+const SEEN = new Set();                              // 이번에 받은 경매장들에 나온 아이템
+const QI = { POOR: 0, COMMON: 1, UNCOMMON: 2, RARE: 3, EPIC: 4, LEGENDARY: 5, ARTIFACT: 6, HEIRLOOM: 7 };
+const NAME_MAX = +(process.env.AH_NAME_MAX || 1500); // 한 번에 물어볼 최대 개수
+const hasKo = s => /[가-힣]/.test(s || '');
+export function readNames(file) {
+  const M = new Map();
+  let t = ''; try { t = fs.readFileSync(file, 'utf8') } catch (e) { return M }
+  for (const l of t.split('\n')) { const f = l.split('|'); const id = +f[0]; if (!id) continue; M.set(id, { nm: f[1] || '', q: f[2] ? +f[2] : 1, ic: f[3] || '', sell: +f[4] || 0, cls: f[5] ? +f[5] : -1, miss: +f[6] || 0 }) }
+  return M;
+}
+export function namesText(M) {
+  return [...M.keys()].sort((a, b) => a - b).map(id => { const x = M.get(id); return (x.nm ? [id, x.nm, x.q, x.ic, x.sell || '', x.cls >= 0 ? x.cls : ''] : [id, '', '', '', '', '', x.miss]).join('|').replace(/\|+$/, '') }).join('\n');
+}
+function wantIds() {
+  const ROOT = process.env.AH_ROOT || '.';
+  const bag = new Map();
+  try { for (const l of fs.readFileSync(ROOT + '/data/qdb/item-bag.txt', 'utf8').split('\n')) { const f = l.split('|'); if (f[0]) bag.set(+f[0], f[1] || '') } } catch (e) { console.log('item-bag.txt 없음 — 이름은 건너뜀'); return null }
+  const ids = new Set(SEEN);
+  try { for (const l of fs.readFileSync(ROOT + '/data/ah-craft.txt', 'utf8').split('\n')) { const f = l.split('|'); if (!+f[0]) continue; ids.add(+f[0]); for (const x of (f[5] || '').split(',')) { const i = +x.split('*')[0]; if (i) ids.add(i) } } } catch (e) {}
+  /* 경매장에 지금 나온 것부터(화면에 바로 보임) → 제작법 아이템 */
+  return [...ids].filter(id => !hasKo(bag.get(id))).sort((a, b) => (SEEN.has(b) - SEEN.has(a)) || a - b);
+}
+async function koNames(ns) {
+  const M = readNames(PREV + '/names.txt');
+  const want = wantIds(); if (!want) return M;
+  const today = dayOf(Date.now());
+  const ask = want.filter(id => { const p = M.get(id); return !p || (!p.nm && today - p.miss >= 7) }).slice(0, NAME_MAX);
+  console.log('한국어 이름: 필요', want.length, '· 이번에 물어볼 것', ask.length);
+  if (!ask.length) return M;
+  /* 정적 네임스페이스 찾기: 리넨 옷감(2589)이 나오는 곳 — 포에버 새 아이템은 포에버 쪽에만 있음 */
+  const ok = [];
+  for (const s of [...new Set([ns.replace(/^dynamic-/, 'static-'), 'static-classic1x-' + R, 'static-classic-' + R])]) {
+    const j = await get('/data/wow/item/2589', s); console.log('  정적', s, j && j.name ? '→ ' + j.name : '없음'); if (j && typeof j.name === 'string') ok.push(s);
+  }
+  if (!ok.length) { console.log('  아이템 이름을 받을 곳이 없어요 — 건너뜀'); return M }
+  let got = 0, miss = 0; const ex = [];
+  for (const id of ask) {
+    let j = null, s0 = '';
+    for (const s of ok) { j = await get('/data/wow/item/' + id, s); if (j && typeof j.name === 'string' && j.name.trim()) { s0 = s; break } j = null }
+    if (!j) { M.set(id, { nm: '', q: 1, ic: '', sell: 0, cls: -1, miss: today }); miss++; continue }
+    const m = await get('/data/wow/media/item/' + id, s0);
+    const a = m && Array.isArray(m.assets) ? m.assets.find(x => x && x.key === 'icon') : null;
+    const ic = a && a.value ? String(a.value).split('/').pop().replace(/\.(jpg|png)$/i, '').replace(/[^a-z0-9_]/gi, '') : '';
+    const nm = j.name.replace(/[|\r\n]/g, ' ').trim();
+    M.set(id, { nm, q: QI[j.quality && j.quality.type] ?? 1, ic, sell: +j.sell_price || 0, cls: j.item_class && j.item_class.id != null ? +j.item_class.id : -1, miss: 0 });
+    got++; if (ex.length < 6) ex.push(id + ' ' + nm);
+    await sleep(25);
+  }
+  console.log('  받음', got, '· 못 찾음', miss, ex.length ? '· 예: ' + ex.join(' / ') : '');
+  return M;
+}
+
 async function main() {
   const id = process.env.BNET_ID, sec = process.env.BNET_SECRET;
   if (!id || !sec) { console.log('BNET_ID · BNET_SECRET 키가 아직 없어요 (저장소 Settings → Secrets and variables → Actions). 이번엔 건너뛰어요.'); return 0 }
@@ -274,8 +331,17 @@ async function main() {
     await sleep(300);
   }
   if (!fresh) { if (same) { console.log('새 시세가 아직 없어요 (블리자드가 1시간에 한 번 새로 냄)'); fs.rmSync(OUT, { recursive: true, force: true }); return 2 } throw new Error('받은 경매장이 하나도 없어요') }
-  fs.writeFileSync(OUT + '/index.json', JSON.stringify({ v: 2, t: Date.now(), region: R, ns, h: H }));
-  fs.writeFileSync(OUT + '/README.md', '와포 도우미 경매장 시세 (tools/ah-sync.mjs · 블리자드 개발자 API)\nh-*.txt 지금 시세 · s-*.txt 쌓인 기록 요약 (이어 붙일 상태는 GitHub 캐시)\n');
+  /* 한국어 이름 — 실패해도 시세는 올림(지난번 이름 파일을 그대로 옮김) */
+  let nmv = '';
+  try {
+    const nt = namesText(await koNames(ns));
+    if (nt) { fs.writeFileSync(OUT + '/names.txt', nt + '\n'); let hh = 0; for (let i = 0; i < nt.length; i++) hh = (hh * 31 + nt.charCodeAt(i)) % 2147483647; nmv = hh.toString(36) }
+  } catch (e) {
+    console.log('한국어 이름 오류', String(e && e.message || e));
+    if (fs.existsSync(PREV + '/names.txt')) { fs.copyFileSync(PREV + '/names.txt', OUT + '/names.txt'); nmv = (prev && prev.nmv) || 'p' }
+  }
+  fs.writeFileSync(OUT + '/index.json', JSON.stringify(Object.assign({ v: 2, t: Date.now(), region: R, ns, h: H }, nmv ? { nmv } : {})));
+  fs.writeFileSync(OUT + '/README.md', '와포 도우미 경매장 시세 (tools/ah-sync.mjs · 블리자드 개발자 API)\nh-*.txt 지금 시세 · s-*.txt 쌓인 기록 요약 · names.txt 한국어 이름(블리자드 아이템 API) (이어 붙일 상태는 GitHub 캐시)\n');
   return 0;
 }
 if (import.meta.url === 'file://' + process.argv[1] || process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) main().then(c => process.exit(c || 0)).catch(e => { console.error(String(e && e.stack || e)); process.exit(1) });
