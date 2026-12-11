@@ -85,6 +85,30 @@
    "하이잘의 수호자 평판",
    "https://www.method.gg/wow-forever/guardians-of-hyjal-reputation-guide-and-all-item-rewards-in-wow-forever",
    "2026-12-10"
+  ],
+  [
+   "dglv",
+   "던전 레벨표·던전 경험치",
+   "https://www.method.gg/wow-forever/wow-forever-dungeon-xp-explained-and-all-dungeons-by-level",
+   "2026-11-14"
+  ],
+  [
+   "ubrs",
+   "검은바위 첨탑 상층 열쇠(승천의 인장)",
+   "https://www.method.gg/wow-forever/how-to-get-the-seal-of-ascension-for-upper-blackrock-spire-in-wow-forever",
+   "2026-11-30"
+  ],
+  [
+   "ony",
+   "오닉시아 입장(비룡불꽃 아뮬렛)",
+   "https://www.method.gg/wow-forever/onyxias-lair-attunement-in-wow-forever-how-to-get-the-drakefire-amulet",
+   "2026-11-23"
+  ],
+  [
+   "t05",
+   "0티어·0.5티어 연계",
+   "https://www.method.gg/wow-forever/dungeon-tier-sets-and-full-tier-dungeon-set-quest-chain-guide-in-wow-forever",
+   "2026-12-07"
   ]
  ],
  "lv": {
@@ -2584,7 +2608,663 @@
    "어깨·손·다리·발은 제작 T1도 있어요: 하이잘의 수호자 평판 + Malleable Essence of Nature, 귀속 착용 시(경매장 거래 가능)"
   ],
   "u": "https://www.method.gg/wow-forever/all-wow-forever-tier-one-raid-sets-sources-and-quests",
-  "d": "2026-12-10"
+  "d": "2026-12-10",
+  "npcEn": "Loren Ravenlock",
+  "loc": "하이잘 산 탑의 우체통 옆 (여관 우체통이 아니에요)",
+  "rule": [
+   "레이드에서 나오는 건 T1 부위가 아니라 「타락한 증표」예요. 증표만 내면 안 바뀌어요",
+   "증표를 로렌 레이븐록(Loren Ravenlock)에게 가져가면 그 부위 퀘스트를 줘요",
+   "퀘스트마다 60레벨 던전 하나를 처음부터 끝까지 돌아야 해요 (어깨는 스트라솔름 정문·후문 둘 다)",
+   "세트는 6부위인데 세트 효과는 5부위까지라 한 칸은 다른 템을 껴도 돼요",
+   "증표는 직업 묶음마다 달라요 — Warden(사냥꾼·마법사·드루이드) · Harbinger(전사·주술사·흑마법사) · Sentinel(성기사·도적·사제)"
+  ],
+  "slots": [
+   "머리",
+   "어깨",
+   "가슴",
+   "손",
+   "다리",
+   "발"
+  ],
+  "spec": {
+   "mage": {
+    "*": [
+     "Manaflare",
+     [
+      "Crown",
+      "Mantle",
+      "Robes",
+      "Gloves",
+      "Pants",
+      "Boots"
+     ]
+    ]
+   },
+   "warlock": {
+    "*": [
+     "Demonheart",
+     [
+      "Skullcap",
+      "Spaulders",
+      "Robes",
+      "Gloves",
+      "Leggings",
+      "Boots"
+     ]
+    ]
+   },
+   "priest": {
+    "discipline": [
+     "Conviction",
+     [
+      "Halo",
+      "Pauldrons",
+      "Robes",
+      "Handguards",
+      "Leggings",
+      "Boots"
+     ]
+    ],
+    "holy": [
+     "Conviction",
+     [
+      "Halo",
+      "Pauldrons",
+      "Robes",
+      "Handguards",
+      "Leggings",
+      "Boots"
+     ]
+    ],
+    "shadow-magic": [
+     "Conviction",
+     [
+      "Crown",
+      "Mantle",
+      "Garb",
+      "Gloves",
+      "Pants",
+      "Treads"
+     ]
+    ]
+   },
+   "druid": {
+    "balance": [
+     "Grovekeeper",
+     [
+      "Cowl",
+      "Shoulderpads",
+      "Vest",
+      "Grips",
+      "Trousers",
+      "Stompers"
+     ]
+    ],
+    "feral-cat": [
+     "Grovekeeper",
+     [
+      "Antlers",
+      "Mantle",
+      "Leathers",
+      "Mitts",
+      "Kilt",
+      "Sandals"
+     ]
+    ],
+    "feral-bear": [
+     "Grovekeeper",
+     [
+      "Headdress",
+      "Spaulders",
+      "Armor",
+      "Gauntlets",
+      "Leggings",
+      "Treads"
+     ]
+    ],
+    "restoration": [
+     "Grovekeeper",
+     [
+      "Cover",
+      "Pauldrons",
+      "Chestguard",
+      "Handguards",
+      "Legguards",
+      "Boots"
+     ]
+    ]
+   },
+   "hunter": {
+    "*": [
+     "Wildstalker's",
+     [
+      "Helm",
+      "Spaulders",
+      "Breastplate",
+      "Gauntlets",
+      "Legguards",
+      "Greaves"
+     ]
+    ]
+   },
+   "rogue": {
+    "*": [
+     "Grimstitch",
+     [
+      "Mask",
+      "Spaulders",
+      "Chestpiece",
+      "Gloves",
+      "Pants",
+      "Boots"
+     ]
+    ]
+   },
+   "warrior": {
+    "arms": [
+     "Glory",
+     [
+      "Helm",
+      "Shoulders",
+      "Breastplate",
+      "Gauntlets",
+      "Legplates",
+      "Greaves"
+     ]
+    ],
+    "fury": [
+     "Glory",
+     [
+      "Helm",
+      "Shoulders",
+      "Breastplate",
+      "Gauntlets",
+      "Legplates",
+      "Greaves"
+     ]
+    ],
+    "protection": [
+     "Glory",
+     [
+      "Greathelm",
+      "Pauldrons",
+      "Chestguard",
+      "Handguards",
+      "Legguards",
+      "Sabatons"
+     ]
+    ]
+   },
+   "paladin": {
+    "holy": [
+     "Justice",
+     [
+      "Headpiece",
+      "Epaulets",
+      "Tunic",
+      "Gloves",
+      "Legplates",
+      "Treads"
+     ]
+    ],
+    "protection": [
+     "Justice",
+     [
+      "Greathelm",
+      "Pauldrons",
+      "Chestguard",
+      "Handguards",
+      "Legguards",
+      "Sabatons"
+     ]
+    ],
+    "retribution": [
+     "Justice",
+     [
+      "Crown",
+      "Spaulders",
+      "Breastplate",
+      "Gauntlets",
+      "Leggings",
+      "Greaves"
+     ]
+    ]
+   },
+   "shaman": {
+    "elemental-combat": [
+     "Spiritcaller",
+     [
+      "Headdress",
+      "Mantle",
+      "Embrace",
+      "Gloves",
+      "Kilt",
+      "Boots"
+     ]
+    ],
+    "enhancement": [
+     "Spiritcaller",
+     [
+      "Crown",
+      "Spaulders",
+      "Armor",
+      "Grips",
+      "Leggings",
+      "Treads"
+     ]
+    ],
+    "restoration": [
+     "Spiritcaller",
+     [
+      "Helmet",
+      "Epaulets",
+      "Breastplate",
+      "Gauntlets",
+      "Pants",
+      "Greaves"
+     ]
+    ]
+   }
+  },
+  "q": [
+   [
+    "머리",
+    "Corrupted Helm",
+    "오닉시아 (오닉시아의 둥지)",
+    {
+     "w": 279031,
+     "s": 279032,
+     "h": 279033
+    },
+    "The Eyes Of The Spire",
+    "검은바위 첨탑 상층",
+    [
+     "upper-blackrock-spire"
+    ],
+    "던전 한 판 끝까지"
+   ],
+   [
+    "어깨",
+    "Corrupted Pauldrons",
+    "Kathris the Haunted (하이잘 정상)",
+    {
+     "w": 279028,
+     "s": 279029,
+     "h": 279030
+    },
+    "The Weight Of The World",
+    "스트라솔름 정문·후문",
+    [
+     "stratholme-live",
+     "stratholme-dead"
+    ],
+    "정문·후문 둘 다 끝까지"
+   ],
+   [
+    "가슴",
+    "Corrupted Chestguard",
+    "The Wild King (하이잘 정상)",
+    {
+     "w": 279024,
+     "s": 279025,
+     "h": 279026
+    },
+    "Heart of Flesh, Heart of Stone",
+    "구체자의 정원",
+    [
+     "shapers-terrace"
+    ],
+    "던전 한 판 끝까지"
+   ],
+   [
+    "손",
+    "Corrupted Gloves",
+    "",
+    {},
+    "Blood Pact",
+    "혈투의 전장: 서쪽",
+    [
+     "dire-maul-west"
+    ],
+    "던전 한 판 끝까지"
+   ],
+   [
+    "다리",
+    "Corrupted Leggings",
+    "",
+    {},
+    "A Kingly Tribute",
+    "혈투의 전장: 북쪽",
+    [
+     "dire-maul-north"
+    ],
+    "던전 한 판 끝까지"
+   ],
+   [
+    "발",
+    "Corrupted Boots",
+    "Tracker Stillwind (하이잘 정상)",
+    {
+     "w": 279040,
+     "s": 279041,
+     "h": 279042
+    },
+    "The Path Of Frost",
+    "스칼로맨스",
+    [
+     "scholomance"
+    ],
+    "던전 한 판 끝까지"
+   ]
+  ],
+  "craft": {
+   "slots": [
+    "어깨",
+    "손",
+    "다리",
+    "발"
+   ],
+   "prof": {
+    "천": "재봉술",
+    "가죽": "가죽세공",
+    "사슬": "가죽세공",
+    "판금": "대장기술"
+   },
+   "pts": [
+    "하이잘의 수호자 평판과 Malleable Essence of Nature가 있어야 만들어요 (몇 개인지는 Method도 아직 안 적었어요)",
+    "도안마다 첫 장(다리 쪽)은 우호부터, 나머지 평판 단계는 Method도 아직 몰라요",
+    "귀속 착용 시라 경매장에서 사고팔 수 있어요",
+    "제작 T1은 1부위만 낄 수 있어요 · 하이잘의 수호자 매우 존경 Rousing Seed Pod를 쓰면 2부위"
+   ]
+  }
+ },
+ "road": {
+  "dglv": {
+   "u": "https://www.method.gg/wow-forever/wow-forever-dungeon-xp-explained-and-all-dungeons-by-level",
+   "d": "2026-11-14",
+   "l": [
+    [
+     "hall-of-thanes",
+     13,
+     18,
+     "아이언포지 왕좌의 방 아래 · 포에버 새 던전"
+    ],
+    [
+     "ruins-of-lordaeron",
+     15,
+     20,
+     "포에버 새 던전"
+    ],
+    [
+     "deadmines",
+     17,
+     20,
+     ""
+    ],
+    [
+     "wailing-caverns",
+     18,
+     24,
+     ""
+    ],
+    [
+     "shadowfang-keep",
+     21,
+     26,
+     ""
+    ],
+    [
+     "blackfathom-deeps",
+     23,
+     28,
+     ""
+    ],
+    [
+     "whelgar-excavation",
+     24,
+     29,
+     "포에버 새 던전"
+    ],
+    [
+     "stockade",
+     25,
+     29,
+     ""
+    ],
+    [
+     "city-of-dalaran",
+     28,
+     33,
+     "포에버 새 던전 · 힐스브래드에서 입장 퀘스트 먼저"
+    ],
+    [
+     "gnomeregan",
+     29,
+     34,
+     ""
+    ],
+    [
+     "razorfen-kraul",
+     30,
+     38,
+     ""
+    ],
+    [
+     "sm-graveyard",
+     30,
+     38,
+     ""
+    ],
+    [
+     "sm-library",
+     33,
+     41,
+     ""
+    ],
+    [
+     "sm-armory",
+     36,
+     44,
+     ""
+    ],
+    [
+     "sm-cathedral",
+     38,
+     46,
+     ""
+    ],
+    [
+     "drowned-city",
+     35,
+     40,
+     "포에버 새 던전"
+    ],
+    [
+     "uldaman",
+     37,
+     45,
+     ""
+    ],
+    [
+     "razorfen-downs",
+     37,
+     45,
+     ""
+    ],
+    [
+     "zul-farrak",
+     40,
+     47,
+     ""
+    ],
+    [
+     "kroldok-stronghold",
+     40,
+     45,
+     "포에버 새 던전"
+    ],
+    [
+     "maraudon",
+     45,
+     51,
+     ""
+    ],
+    [
+     "alcaz-prison",
+     48,
+     53,
+     "포에버 새 던전"
+    ],
+    [
+     "temple-of-atal-hakkar",
+     50,
+     55,
+     ""
+    ],
+    [
+     "blackrock-depths",
+     52,
+     60,
+     ""
+    ],
+    [
+     "blackmaw-hold",
+     55,
+     60,
+     "포에버 새 던전"
+    ],
+    [
+     "lower-blackrock-spire",
+     57,
+     60,
+     ""
+    ],
+    [
+     "upper-blackrock-spire",
+     60,
+     60,
+     "파티에 상층 열쇠가 있어야 해요"
+    ],
+    [
+     "shapers-terrace",
+     58,
+     60,
+     "포에버 새 던전"
+    ],
+    [
+     "dire-maul-east",
+     58,
+     60,
+     ""
+    ],
+    [
+     "dire-maul-west",
+     60,
+     60,
+     ""
+    ],
+    [
+     "dire-maul-north",
+     60,
+     60,
+     ""
+    ],
+    [
+     "stratholme-live",
+     58,
+     60,
+     ""
+    ],
+    [
+     "stratholme-dead",
+     58,
+     60,
+     ""
+    ],
+    [
+     "scholomance",
+     58,
+     60,
+     ""
+    ]
+   ],
+   "tip": [
+    "던전만 돌면 퀘스트보다 느려요 — 지역 퀘스트를 하고 그 지역 던전을 섞는 게 가장 빨라요",
+    "던전 퀘스트는 파티 전에 다 받아 두고 서로 공유해요",
+    "파티에 레벨이 한참 높은 사람이 있으면 그 몹은 아무도 경험치를 못 받아요"
+   ]
+  },
+  "ubrs": {
+   "u": "https://www.method.gg/wow-forever/how-to-get-the-seal-of-ascension-for-upper-blackrock-spire-in-wow-forever",
+   "d": "2026-11-30",
+   "lv": 57,
+   "q": [
+    4742,
+    4743
+   ],
+   "pts": [
+    "검은바위 첨탑 하층 대군주 오모크·대장군 부네·대군주 웜타라크에게서 보석 3개 + 하층 아무 몹에게서 「장식 없는 승천의 인장」(잘 나와요)",
+    "먼지진흙 습지 남쪽 끝 동굴(오닉시아 둥지 입구 뒤)의 엠버스트라이프 — 3명 이상, 치유사 1명",
+    "바닥에 인장을 놓고 → 피 10%에서 구슬로 조종 → 그 불길로 인장을 벼리고 → 처치",
+    "파티에 한 명만 있어도 상층 문이 열려요 · 상층은 T1 머리 퀘스트·오닉시아 입장 마지막 단계·0.5티어에 필요해요"
+   ]
+  },
+  "ony": {
+   "u": "https://www.method.gg/wow-forever/onyxias-lair-attunement-in-wow-forever-how-to-get-the-drakefire-amulet",
+   "d": "2026-11-23",
+   "lv": 48,
+   "q": [
+    4182,
+    4183,
+    4184,
+    4185,
+    4186,
+    4223,
+    4224,
+    4241,
+    4242,
+    4264,
+    4282,
+    4322,
+    6402,
+    6403,
+    6501,
+    6502
+   ],
+   "pts": [
+    "불타는 평원 모건의 망루에서 시작(48부터, 「꼬깃꼬깃한 쪽지」부터는 50)",
+    "검은바위 나락에서 윈저 탈옥 호위 — 파티를 다 모은 뒤 반납해요",
+    "스톰윈드 가장무도회 → 여명의 설원 마즈소릴 동굴 아래 파란 룬에서 헬레",
+    "마지막: 검은바위 첨탑 상층 사령관 드라키사스의 피 → 마즈소릴 → 「비룡불꽃 아뮬렛」 (얼라이언스 6~10시간)",
+    "오닉시아는 T1 머리 증표가 나오는 곳이라 꼭 해 둬요"
+   ]
+  },
+  "t05": {
+   "u": "https://www.method.gg/wow-forever/dungeon-tier-sets-and-full-tier-dungeon-set-quest-chain-guide-in-wow-forever",
+   "d": "2026-12-07",
+   "lv": 58,
+   "pts": [
+    "0티어(던전 세트 8부위)는 60 던전에서 모아요 — 머리 스칼로맨스 · 가슴 첨탑 상층 · 다리 스트라솔름 후문, 나머지는 직업마다 달라요",
+    "0.5티어는 0티어 부위를 내고 바꾸는 4부 연계 — 1부 손목(아이언포지 델리아나) · 2부 허리·손 · 3부 발·다리·어깨 · 4부 가슴·머리",
+    "3·4부는 은빛 여명회 우호(Honored)가 있어야 해요",
+    "다 하면 약 600~700골드, 12~20시간 · 끝내면 유산 점수 1"
+   ]
+  },
+  "raid": [
+   [
+    "하이잘 정상",
+    "T1 어깨·가슴·발 증표 · 하이잘의 수호자 평판 우두머리마다 275"
+   ],
+   [
+    "Barrow Deeps",
+    "감시자 평판 우두머리마다 770 → 평판 단계마다 인장"
+   ],
+   [
+    "오닉시아의 둥지",
+    "T1 머리 증표 · 비룡불꽃 아뮬렛이 있어야 들어가요"
+   ]
+  ],
+  "mount": "https://www.method.gg/wow-forever/how-to-get-a-mount-in-wow-forever-cost-requirement-and-mount-options"
  },
  "rep": {
   "2819": {

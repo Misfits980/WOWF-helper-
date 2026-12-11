@@ -1747,9 +1747,9 @@ function chgCard(c){const now=Date.now(),D=864e5;const L=CHG.filter(x=>(x[1]==='
 /* 🧪 미리보기 홈: 아래쪽 카드(마을·변경·사냥 기록·일지·메모·평판·애드온)를 한 장에 탭으로 → 스크롤 짧게, 내용은 그대로 */
 const pvHm=m=>m<60?m+'분':Math.floor(m/60)+'시간'+(m%60?' '+m%60+'분':'');
 /* 홈 「포에버 콘텐츠」: 포에버에만 있는 것들을 한 탭에 — 일정·새 지역·도서관 책·캠핑·납품·유산 (미리보기) */
-const FV_SUB=[['raid','일정'],['zone','새 지역'],['lib','도서관 책'],['camp','캠핑'],['dlv','납품·호의'],['leg','유산']];
+const FV_SUB=[['raid','일정'],['road','레이드까지'],['zone','새 지역'],['lib','도서관 책'],['camp','캠핑'],['dlv','납품·호의'],['leg','유산']];
 function dDay(ds){const t=new Date();const a=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate());const [y,m,d]=ds.split('-').map(Number);return Math.round((Date.UTC(y,m-1,d)-a)/864e5)}
-function fvCard(c){const k=FV_SUB.some(x=>x[0]===ui.fvs)?ui.fvs:'raid';const F={raid:schedCard,zone:zoneCard,lib:libCard,camp:campCard,dlv:dlvCard,leg:legCard}[k];
+function fvCard(c){const k=FV_SUB.some(x=>x[0]===ui.fvs)?ui.fvs:'raid';const F={road:methRoad,raid:schedCard,zone:zoneCard,lib:libCard,camp:campCard,dlv:dlvCard,leg:legCard}[k];
   const ev=(typeof D_SCHED!=='undefined'&&D_SCHED.ev||[]).find(e=>dDay(e.d)>=0);
   return '<div class="flt2 fvs" role="tablist">'+FV_SUB.map(([x,t])=>'<button role="tab" aria-selected="'+(x===k)+'" class="'+(x===k?'on':'')+'" data-a="fvs" data-k="'+x+'">'+t+(x==='raid'&&ev?' <small>D-'+dDay(ev.d)+'</small>':'')+'</button>').join('')+'</div>'+(F?F(c):'')}
 function schedCard(c){const D=typeof D_SCHED!=='undefined'?D_SCHED:null;if(!D||!D.ev)return '';const E=D.ev.filter(e=>dDay(e.d)>=-7);if(!E.length)return '<div class="card schc"><p class="note">다가오는 일정이 아직 없어요.</p></div>';
@@ -2348,7 +2348,7 @@ function rmSrc(it){const u=rmUpQ().get(it.id);
 /* 바꾸는 퀘스트를 이 직업이 받을 수 있는지 (직업 표시 없으면 받을 수 있음으로) */
 const rmCls=(u,c)=>!u||!u.cls||!!(u.cls&(CLS_BIT[c.cls]||0));
 let RMP=null;
-const RM_SKIP=new Set(['setPick2','gcIn','ql','mq','dq','fq','lpos','notes','dgp','qp','dk','trn','xp','rsSkip','pdg','dgpOld','rsPlan','taxi','prepOff','repOn','pfSk','legDg','dgRuns','unkL','seenLv','qc','legP','fpk','dgrs','sess','rsBack','rpbd','ms','lib','legC','jl','fsT','fsName','fav','ahH','_dsp','tbud','recMap','plan','lgRoute','frsp','miniStyle','mapStyle','dsAct','amst','_t','gearOn','rmgAdd','imported','armAt','armTs','gold','cmp',/* 던전 공략 역할(myRole) — 로드맵 계획엔 안 쓰임: 역할 단추만 눌러도 계획을 다시 세고 던전 탭 🎯가 사라졌음 */'drole']);
+const RM_SKIP=new Set(['t1q','setPick2','gcIn','ql','mq','dq','fq','lpos','notes','dgp','qp','dk','trn','xp','rsSkip','pdg','dgpOld','rsPlan','taxi','prepOff','repOn','pfSk','legDg','dgRuns','unkL','seenLv','qc','legP','fpk','dgrs','sess','rsBack','rpbd','ms','lib','legC','jl','fsT','fsName','fav','ahH','_dsp','tbud','recMap','plan','lgRoute','frsp','miniStyle','mapStyle','dsAct','amst','_t','gearOn','rmgAdd','imported','armAt','armTs','gold','cmp',/* 던전 공략 역할(myRole) — 로드맵 계획엔 안 쓰임: 역할 단추만 눌러도 계획을 다시 세고 던전 탭 🎯가 사라졌음 */'drole']);
 const rmKey=(c,mode)=>JSON.stringify([Object.keys(c).filter(k=>!RM_SKIP.has(k)).sort().map(k=>[k,c[k]]),mode,!!QDB,ITEMS.length,RWD.size,QD.size]);
 function rmPlan(c,mode){const key=rmKey(c,mode);if(RMP&&RMP[0]===key)return RMP[1];
   const UQ=rmUpQ();const byNm=new Map();ITEMS.forEach(i=>{if(i.sl&&!byNm.has(i.nm))byNm.set(i.nm,i)});
@@ -2641,7 +2641,7 @@ function rmView(c){if(!QDB){qdbLoad();return '<div class="card"><p class="note">
   const row=(slot,it)=>{const r=rmSrc(it);const h=have(it.id);const lv=R.eff.get(it.id)||obOf(it,mode)||it.lv;
     return '<button class="grmr'+(h?' own':'')+'" data-a="info" data-k="'+it.id+'">'+itIcon(it)+'<span class="m"><b>'+itName(it)+'</b><span>'+esc((SLOT_KO[slot]||'').replace(/ \d$/,''))+' · '+esc(r.t)+'</span></span><em>'+(h?'✓':lv>c.lv?lv:'')+'</em></button>'};
   /* 맨 위: 🎯 부위별 목표 템 · 🧩 0티어·0.5티어 준비 (2026-12-03) — 아래 기존 카드는 그대로 */
-  let h=rmGoalCard(c,R,mode)+rmTierCard(c)+'<div class="card grmh"><h3>🗺 60까지 장비 로드맵</h3><p class="note">'+esc((sp?sp.name+' ':'')+(CINFO[c.cls]||[])[0])+' · 구간마다 모을 것 · ✓ 있음 · 숫자 = 얻는 레벨</p></div>';
+  let h=methRoad(c)+rmGoalCard(c,R,mode)+rmTierCard(c)+'<div class="card grmh"><h3>🗺 60까지 장비 로드맵</h3><p class="note">'+esc((sp?sp.name+' ':'')+(CINFO[c.cls]||[])[0])+' · 구간마다 모을 것 · ✓ 있음 · 숫자 = 얻는 레벨</p></div>';
   if(!R.bands.length)h+='<div class="card"><p class="note">지금 장비보다 좋은 게 없어요.</p></div>';
   h+=gqCard(c,1);
   h+='<div class="grmw">'+R.bands.map((b,i)=>{const pl={};b.picks.forEach(p=>{const x=rmSrc(p.it).p;if(x)pl[x]=(pl[x]||0)+1});const P=Object.entries(pl).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
@@ -4673,10 +4673,11 @@ function qwin(c,A,B){const [a0,tools]=qcut(A,'tools'),[a1,chain]=qcut(a0,'chain'
 function quest(c){const L=c.lv;if(ui.qmode==='route')ui.qmode='rec';const qm=ui.qmode||'rec';if(qm!=='atlas')ui.amForce=0;const q0=(ui.qsrch||'').trim();
   let h='<div class="wrap"><div class="qsearch"><span>'+qico('quest')+'</span><input class="inp" placeholder="퀘스트·장비·던전·NPC·지역 이름으로 찾기" value="'+esc(ui.qsrch||'')+'" data-c="qsrch">'+(q0?'<button class="x2" data-a="qsclr">✕</button>':'')+'</div>';
   h+='<div id="qsres">'+(q0?qSearchHtml(c,q0):'')+'</div><div id="qbody"'+(q0?' hidden':'')+'>';
-  h+='<div class="chips seg">'+[['rec','레벨업','img/qget.png'],['log','퀘스트창'+(c.ql&&Object.keys(c.ql).length?' '+Object.keys(c.ql).length:''),'img/qturn.png'],['atlas','지도','inv_misc_map_01'],['map','지역 목록','inv_misc_map02']].map(m=>'<button class="chip'+(qm===m[0]?' on':'')+'" data-a="qmode" data-k="'+m[0]+'">'+gic(m[2])+m[1]+'</button>').join('')+'</div>';
+  h+='<div class="chips seg">'+[['rec','레벨업','img/qget.png'],['log','퀘스트창'+(c.ql&&Object.keys(c.ql).length?' '+Object.keys(c.ql).length:''),'img/qturn.png'],['atlas','지도','inv_misc_map_01'],['map','지역 목록','inv_misc_map02'],['tier','티어'+(()=>{const P=c.t1q||{};const n=Object.values(P).filter(v=>v===3).length;return n?' '+n+'/6':''})(),'inv_helmet_15']].map(m=>'<button class="chip'+(qm===m[0]?' on':'')+'" data-a="qmode" data-k="'+m[0]+'">'+gic(m[2])+m[1]+'</button>').join('')+'</div>';
   const end='</div></div>';
   if(qm==='rec')return h+(PVE?qwin(c,recView(c),routeView(c,1)):recView(c)+routeView(c,1))+end;
   if(qm==='log')return h+logView(c)+end;
+  if(qm==='tier')return h+tierView(c)+end;
   if(qm==='map')return h+mapView(c)+end;
     if(qm==='atlas')return h+(mapSt(c)==='game'?gameView(c):amView(c))+end;
   ui.qmode='map';return h+mapView(c)+end}
@@ -4827,6 +4828,77 @@ function methRaid(c){const R=typeof D_METH!=='undefined'&&D_METH.raid;if(!R||!R.
   const t1=T.tok?'<h4>T1 세트 얻는 법'+(my?' <small class="mtag">내 직업 = '+esc(ST[my][0])+'</small>':'')+'</h4><ul class="mlist">'+T.tok.map(t=>'<li><b class="mlv">'+esc(t[0])+'</b>'+(/모름/.test(t[1])?'증표 나오는 우두머리는 아직 몰라요':esc(t[1])+' 증표')+' → '+esc(t[2])+' <small class="mute">퀘스트 '+esc(t[3])+'</small></li>').join('')+'</ul>'+(T.note&&T.note.length?'<ul>'+T.note.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+'<p class="mute src">T1 세트 · '+esc(T.d||'')+' · '+mLink(T.u)+'</p>':'';
   const body='<p class="note">'+esc(R.note||'')+'</p>'+raids+t1+'<p class="mute src">Method 1페이즈 레이드 전리품('+esc(R.d)+') · '+mLink(R.u)+'</p>';
   return '<div class="card ktip kmeth">'+mFold('raid','<b>🐉 1페이즈 레이드 전리품 · T1 세트</b> <small class="mute">하이잘 정상 · Barrow Deeps · 오닉시아 · Method '+esc(R.d)+'</small>',body)+'</div>'}
+/* 🧭 레이드까지 할 일 (사용자 2026-12-11 「캐릭터들마다 어떻게 로드맵해야할지 최신」) — Method 최신 글(method.json road·t1·lv)을 지금 캐릭터의 레벨·직업·특성에 맞춰 세 단계로:
+   ① 레벨업(지금 레벨 던전·다음 직업 퀘스트·추천 장비) ② 58~60 준비(60 던전·0티어·상층 열쇠·오닉시아 입장·0.5티어·평판) ③ 60 레이드(T1 증표 → 로렌 레이븐록 퀘스트 → 60 던전).
+   보이는 곳: 장비 탭 「로드맵」 맨 위 · 홈 「포에버 콘텐츠 → 레이드까지」. 퀘스트 끝냄은 앱 퀘스트 기록(mqDone), T1 부위 진행은 c.t1q[부위] 0~3(퀘스트 탭 「티어」에서 바꿈) */
+function mT1(c){const T=typeof D_METH!=='undefined'&&D_METH.t1;if(!T||!T.sets)return null;const g=Object.keys(T.sets).find(k=>(T.sets[k][1]||[]).includes(c.cls))||'';const S=(T.spec||{})[c.cls];const st=S?(S[c.spec]||S['*']||Object.values(S)[0]):null;return {T,g,gn:g?T.sets[g][0]:'',st}}
+const T1S=['○ 아직','🎟 증표 있음','📜 퀘스트 중','✓ 받았어요'];
+const CL_ARMOR={mage:'천',priest:'천',warlock:'천',rogue:'가죽',druid:'가죽',hunter:'사슬',shaman:'사슬',warrior:'판금',paladin:'판금'};
+/* 퀘스트 연계 진행 [끝낸 수, 전체, 다음 퀘스트] — 퀘스트 자료가 아직 없으면 null */
+function mQp(c,ids){if(!QDB)return null;const Q=(ids||[]).map(i=>QDB.get(i)).filter(Boolean);if(!Q.length)return null;const nd=Q.filter(q=>!mqDone(c,q));return [Q.length-nd.length,Q.length,nd[0]||null]}
+function mFoldD(k,sum,body,def,cls){ui.mf=ui.mf||{};const o=k in ui.mf?ui.mf[k]:def;return '<details class="mfold '+(cls||'')+'" data-k="'+k+'"'+(o?' open':'')+'><summary>'+sum+'</summary>'+body+'</details>'}
+function mDgLi(d,L){const D=DG[d[0]];if(!D)return '';const inr=L>=d[1]&&L<=d[2];return '<li'+(d[1]>L+3?' class="far"':'')+'><b class="mlv">'+d[1]+(d[2]!==d[1]?'–'+d[2]:'')+'</b><button class="mit" data-a="dgo" data-k="'+d[0]+'">'+esc(D.ko)+' ›</button>'+(inr?' <small class="mtag">지금</small>':'')+(d[3]?' <small class="mute">'+esc(d[3])+'</small>':'')+'</li>'}
+function mItLi(g,L){const it=IT.get(+g[1]);return '<li'+(g[0]>L+5?' class="far"':'')+'><b class="mlv">'+g[0]+'</b>'+(it?'<button class="mit" data-a="info" data-k="'+it.id+'" aria-label="어디서 얻는지 보기">'+itIcon(it)+itName(it)+'</button>':'<span class="men">'+esc(g[3]||'#'+g[1])+'</span>')+' <small class="mute">'+esc(g[2]||'')+'</small></li>'}
+function mQpHtml(c,P,lv){if(!P)return '<small class="mute">'+lv+'레벨부터</small>';const [n,N,q]=P;return '<small class="'+(n===N?'mtag':'mute')+'">'+(n===N?'✓ 끝냈어요':lv+'레벨부터 · '+n+'/'+N+' 끝냄')+'</small>'+(q?' <button class="lnk" data-a="qopen" data-k="'+q.id+'">다음: 「'+esc(q.n)+'」 ›</button>':'')}
+function methRoad(c){const R=typeof D_METH!=='undefined'&&D_METH.road;if(!R)return '';const L=c.lv,M=D_METH.lv&&D_METH.lv[c.cls],X=mT1(c),sp=specOf(c),C=CINFO[c.cls]||[];
+  const ul=a=>{a=a.filter(Boolean);return a.length?'<ul class="mlist">'+a.join('')+'</ul>':''};const tip=a=>(a&&a.length)?'<ul>'+a.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'';
+  const go=(k,t)=>'<button class="btn sm ghost" data-a="mgo" data-k="'+k+'">'+t+' ›</button>';const DL=(R.dglv&&R.dglv.l)||[];
+  const stg=L<58?1:L<60?2:3;
+  /* ① 레벨업 */
+  let b1='';
+  if(L<58){const now=DL.filter(d=>L>=d[1]-1&&L<=d[2]&&d[1]<57),nx=DL.filter(d=>d[1]>L+1&&d[1]<=L+8&&d[1]<57).slice(0,3);
+    b1+='<h4>지금 갈 던전 <small class="mute">퀘스트 하고 그 지역 던전 섞기</small></h4>'+(ul(now.map(d=>mDgLi(d,L)))||'<p class="note">지금 레벨에 맞는 던전이 없어요 — 퀘스트로 올려요.</p>')+(nx.length?'<h4>다음 던전</h4>'+ul(nx.map(d=>mDgLi(d,L))):'')+tip(R.dglv&&R.dglv.tip);
+    if(M){const cq=(M.cq||[]).filter(q=>q[0]>=L-2&&q[0]<60),gq=(M.gear||[]).filter(g=>g[0]>L).slice(0,4);
+      if(cq.length)b1+='<h4>다음 직업 퀘스트</h4>'+ul(cq.slice(0,3).map(q=>'<li'+(q[0]>L+5?' class="far"':'')+'><b class="mlv">'+q[0]+'</b>'+esc(q[1])+' <small class="'+(/건너/.test(q[2])?'mute':'mtag')+'">'+esc(q[2])+'</small>'+(q[3]?' <small class="mute">'+esc(q[3])+'</small>':'')+'</li>'));
+      if(gq.length)b1+='<h4>다음 추천 장비 <small class="mute">누르면 어디서 얻는지</small></h4>'+ul(gq.map(g=>mItLi(g,L)))}
+    if(L<40&&!(M&&(M.cq||[]).some(q=>q[0]===40&&/공짜/.test((q[2]||'')+(q[3]||'')))))b1+='<p class="mp">🐴 40레벨 첫 탈것 — 골드를 미리 모아 두면 좋아요 · '+mLink(R.mount,'Method 탈것 가이드')+'</p>';
+    b1+='<div class="mbtn"><button class="btn sm ghost" data-a="tab" data-k="class">직업 탭 레벨업 가이드 ›</button>'+go('quest:rec','퀘스트 동선')+'</div>'}
+  else b1='<p class="note">✓ 레벨업 구간은 지났어요.</p>';
+  /* ② 58~60 준비 */
+  const ub=mQp(c,R.ubrs.q),on=mQp(c,R.ony.q),T05=R.t05||{};
+  let b2='<h4>60 던전 돌며 0티어 모으기</h4>'+ul(DL.filter(d=>d[1]>=52).map(d=>mDgLi(d,L)))+tip((T05.pts||[]).slice(0,1))+'<div class="mbtn">'+go('gear:rm','장비 로드맵 0티어')+'</div>';
+  b2+='<h4>🔑 상층 열쇠 「승천의 인장」 '+mQpHtml(c,ub,R.ubrs.lv)+'</h4>'+tip(R.ubrs.pts)+'<p class="mute src">'+mLink(R.ubrs.u,'Method 상층 열쇠')+' · '+esc(R.ubrs.d)+'</p>';
+  b2+='<h4>🐉 오닉시아 입장 「비룡불꽃 아뮬렛」 '+mQpHtml(c,on,R.ony.lv)+'</h4>'+tip(R.ony.pts)+'<p class="mute src">'+mLink(R.ony.u,'Method 오닉시아 입장')+' · '+esc(R.ony.d)+'</p>';
+  b2+='<h4>🧩 0.5티어 연계 <small class="mute">'+(T05.lv||58)+'레벨부터</small></h4>'+tip((T05.pts||[]).slice(1))+'<div class="mbtn">'+go('quest:tier','티어 퀘스트 칸')+'</div><p class="mute src">'+mLink(T05.u,'Method 0티어·0.5티어')+' · '+esc(T05.d||'')+'</p>';
+  {const rp=[[529,'0.5티어 3·4부에 우호가 있어야 해요'],[2765,'제작 T1(어깨·손·다리·발)에 필요해요'],[2819,'레이드 인장 보상']].map(([id,why])=>{const F=FAC[id];return F?'<li><b>'+esc(F.nm)+'</b> — '+esc(why)+'<br><small class="mute">'+esc(F.how||'')+'</small></li>':''}).join('');
+    b2+='<h4>🏅 평판</h4><ul>'+rp+'</ul><div class="mbtn">'+go('home:rep','내 평판 보기')+'</div>'}
+  /* ③ 60 레이드 */
+  let b3=ul((R.raid||[]).map(r=>'<li><b>'+esc(r[0])+'</b> <small class="mute">'+esc(r[1])+'</small></li>'));
+  if(X&&X.T.q){const P=c.t1q||{};const n=X.T.q.filter(r=>(P[r[0]]|0)===3).length,tk=X.T.q.filter(r=>(P[r[0]]|0)>0&&(P[r[0]]|0)<3).length;
+    b3+='<h4>🏆 내 T1'+(X.st?' 「'+esc(X.st[0])+'」':'')+' <small class="'+(n===6?'mtag':'mute')+'">'+n+'/6 받음'+(tk?' · 진행 중 '+tk:'')+'</small></h4><p class="mp">레이드에서 <b>'+esc(X.gn)+'</b> 증표 → '+esc(X.T.npc)+'(하이잘 산)에게 내고 부위 퀘스트 → 60 던전 한 판. 증표만으로는 안 바뀌어요.</p><div class="mbtn">'+go('quest:tier','티어 퀘스트 칸')+'<button class="btn sm ghost" data-a="tab" data-k="dungeon">레이드 템 목록 (던전 탭) ›</button></div>'}
+  const S=(n,t,sub,done)=>'<b>'+(done?'✓ ':'')+n+'단계 · '+t+'</b> <small class="mute">'+sub+'</small>';
+  return '<div class="card ktip kmeth mroad"><h3>🧭 '+esc(c.name||C[0]||'')+' 레이드까지 할 일</h3><p class="mute mp">'+L+'레벨 '+esc((sp?sp.name+' ':'')+(C[0]||''))+' · 지금 단계가 펼쳐져 있어요 · Method 글 '+esc(D_METH.read||'')+' 확인</p>'
+    +mFoldD('rd1',S(1,'레벨업',L<58?L+' → 58레벨':'지났어요',L>=58),b1,stg===1)
+    +mFoldD('rd2',S(2,'58~60 준비','60 던전 · 상층 열쇠 · 오닉시아 입장 · 0.5티어 · 평판',!!(ub&&on&&ub[0]===ub[1]&&on[0]===on[1])),b2,stg===2||stg===3)
+    +mFoldD('rd3',S(3,'60 레이드','하이잘 정상 · Barrow Deeps · 오닉시아 → T1',false),b3,stg===3)
+    +'<p class="mute src">Method 와우 포에버 글을 우리 말로 정리 · 얼라이언스 기준 · '+mLink((R.dglv||{}).u,'Method 던전 레벨표')+'</p></div>'}
+/* 🏆 퀘스트 탭 「티어」 (사용자 2026-12-11 「티어퀘스트도 따로 퀘스트칸에 만들어서 해야 한다는 점까지」):
+   T1 부위마다 증표 → 로렌 레이븐록 퀘스트 → 60 던전 · 진행 단추(c.t1q) · 제작 T1 · 레이드 전에 꼭 할 퀘스트(상층 열쇠·오닉시아 입장) · 0티어·0.5티어(장비 로드맵 카드 그대로) */
+function mChain(c,key,title,O){const P=mQp(c,O.q);let body='<ul>'+(O.pts||[]).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>';
+  if(P){body+='<div class="pchainbox'+(P[0]===P[1]?' ok':'')+'"><b>'+(P[0]===P[1]?'✓ 다 끝냈어요':'연계 '+P[1]+'단계 · '+P[0]+' 끝냄')+'</b>'+O.q.map((id,i)=>{const q=QDB.get(id);if(!q)return '';const dn=mqDone(c,q);return '<button class="pcb'+(dn?' done':'')+'" data-a="qopen" data-k="'+id+'"><span class="n">'+(dn?'✓':i+1)+'</span><span class="t"><b>['+(q.lv||'?')+'] '+esc(q.n)+'</b><span>'+esc(q.z||'')+(q.g&&q.g[0]?' · '+esc(q.g[0]):'')+'</span></span><span class="cv">›</span></button>'}).join('')+'</div>'}
+  else body+='<p class="note">퀘스트 자료를 불러오는 중이에요…</p>';
+  body+='<p class="mute src">'+mLink(O.u)+' · '+esc(O.d||'')+'</p>';
+  return mFoldD(key,'<b>'+title+'</b> '+(P?'<small class="'+(P[0]===P[1]?'mtag':'mute')+'">'+(P[0]===P[1]?'✓ 끝냄':O.lv+'레벨부터 · '+P[0]+'/'+P[1])+'</small>':''),body,!!P&&P[0]<P[1]&&c.lv>=O.lv)}
+function tierView(c){if(!QDB)qdbLoad();const X=mT1(c);const R=typeof D_METH!=='undefined'&&D_METH.road;if(!X||!X.T.q)return '<div class="card"><p class="note">티어 자료를 불러오지 못했어요.</p></div>';
+  const {T,g,gn,st}=X;const L=c.lv,P=c.t1q||{},sp=specOf(c),C=CINFO[c.cls]||[];const n=T.q.filter(r=>(P[r[0]]|0)===3).length;
+  const gl=(k,v)=>'<div class="grml"><span>'+k+'</span>'+v+'</div>';
+  let h='<div class="card ktip kmeth mtier"><h3>🏆 T1 세트는 퀘스트를 해야 받아요</h3><p class="mp">'+(st?'내 세트 <b>'+esc(st[0])+'</b> ('+esc((sp?sp.name+' ':'')+(C[0]||''))+') · ':'')+'증표 <b>'+esc(gn)+'</b> · <b class="'+(n===6?'mtag':'')+'">'+n+'/6</b> 받음</p>'
+    +'<ul>'+(T.rule||[]).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul><p class="mp">📍 <b>'+esc(T.npc)+'</b> ('+esc(T.npcEn||'')+') · '+esc(T.loc||'하이잘 산')+'</p>'
+    +(L<60?'<p class="note">T1은 60레벨 레이드부터예요. 지금은 아래 「레이드 전에 꼭 할 퀘스트」와 0티어부터 챙겨요.</p>':'')+'</div>';
+  h+='<div class="card kmeth mtq"><h3>부위마다 할 일 <small class="mute">단추를 누르면 진행이 바뀌어요</small></h3>'+T.q.map((r,i)=>{const [sl,tk,boss,ids,qn,dn,slugs,todo]=r;const s=P[sl]|0;const tid=ids&&ids[g];const it=tid&&IT.get(tid);const pc=st?st[1][i]:'';
+      const tok=it?'<button class="mit" data-a="info" data-k="'+tid+'">'+itIcon(it)+itName(it)+'</button>':'<span class="men">'+esc(tk+' of the '+gn)+'</span>';
+      const dg=(slugs||[]).filter(x=>DG[x]).map(x=>'<button class="lnk" data-a="dgo" data-k="'+x+'">'+esc(DG[x].ko)+' ›</button>').join(' ');
+      return '<div class="grmsc t1r s'+s+'"><div class="grmsh"><b>'+esc(sl)+(pc?' · '+esc(st[0]+' '+pc):'')+'</b><button class="spk'+(s?' on':'')+'" data-a="t1q" data-k="'+esc(sl)+'">'+T1S[s]+'</button></div>'
+        +gl('① 증표',tok+' · '+(boss?esc(boss):'<span class="mute">나오는 우두머리는 Method도 아직 몰라요</span>'))
+        +gl('② 퀘스트','「'+esc(qn)+'」 — '+esc(T.npc)+'에게 증표를 내고 받아요')
+        +gl('③ 던전',esc(dn)+' · '+esc(todo)+(dg?' · '+dg:''))+'</div>'}).join('')
+    +'<p class="mute src">'+mLink(T.u,'Method T1 세트')+' · '+esc(T.d||'')+' · 부위·퀘스트 이름은 한글이 아직 없어 영어로 둬요</p></div>';
+  {const K=T.craft;if(K){const ar=CL_ARMOR[c.cls];h+='<div class="card ktip kmeth"><h3>🔨 제작 T1 <small class="mute">'+esc((K.slots||[]).join('·'))+'만</small></h3>'+(ar&&K.prof&&K.prof[ar]?'<p class="mp">내 세트는 '+esc(ar)+' → <b>'+esc(K.prof[ar])+'</b>로 만들어요</p>':'')+'<ul>'+(K.pts||[]).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>'}}
+  if(R){h+='<div class="card ktip kmeth"><h3>🔑 레이드 전에 꼭 할 퀘스트</h3><p class="mp">T1 머리 퀘스트는 검은바위 첨탑 상층, 머리 증표는 오닉시아에서 나와요 — 둘 다 이 퀘스트가 있어야 들어가요.</p>'
+    +mChain(c,'tq-ubrs','상층 열쇠 「승천의 인장」',R.ubrs)+mChain(c,'tq-ony','오닉시아 입장 「비룡불꽃 아뮬렛」',R.ony)+'</div>';
+    const T05=R.t05||{};h+='<div class="card ktip kmeth"><h3>🧩 0티어 · 0.5티어</h3><ul>'+(T05.pts||[]).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul><p class="mute src">'+mLink(T05.u,'Method 0티어·0.5티어')+' · '+esc(T05.d||'')+'</p></div>'}
+  if(PVE&&QDB){try{h+=rmTierCard(c)}catch(e){}}
+  return '<div class="mtierw">'+h+'</div>'}
 addEventListener('toggle',e=>{const t=e.target;if(t.classList&&t.classList.contains('mfold')){ui.mf=ui.mf||{};ui.mf[t.dataset.k]=t.open}},true);
 function dungeon(c){const L=c.lv;
   /* 저절로 고른 던전(ui.dga = [던전, 고를 때 레벨])은 레벨이 바뀌면 새 추천으로 다시 고름 — 직접 고른 던전(dgo)은 그대로. 예전엔 20레벨에 고른 던전이 45레벨에도 남았음 */
@@ -6677,6 +6749,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='skx'){ui.skx=ui.skx||{};ui.skx[k]=!ui.skx[k];rerender(true);return}
   if(a==='goc'){ui.tab='class';ui.csec=k;render();window.scrollTo(0,0);return}
   if(a==='pf'){ui.pf=k;rerender(true);return}
+  /* 🧭·🏆 Method 로드맵·티어 퀘스트 칸의 바로 가기(탭:하위) · T1 부위 진행 0~3 돌리기 */
+  if(a==='mgo'){const [t,sb]=String(k).split(':');if(!TABS.some(x=>x[0]===t))return;ui.tab=t;ui.amback=null;if(ui.amdgr){ui.amdgr=null;ui.am=null;ui.amstep=0}if(t==='quest'||t==='dungeon')qdbLoad();if(t!=='dungeon')ui.dg=dgRunOf(c);if(t==='quest'&&sb)ui.qmode=sb;else if(t==='gear'&&sb){ui.gsub=sb;ui.gslot=null}else if(t==='home'&&sb)ui.htab=sb;render();window.scrollTo(0,0);if(t==='home'&&sb)setTimeout(()=>{const e=document.querySelector('.pvtab');if(e)e.scrollIntoView({block:'start'})},50);return}
+  if(a==='t1q'){if(!c)return;c.t1q=c.t1q||{};const v=((c.t1q[k]|0)+1)%4;if(v)c.t1q[k]=v;else delete c.t1q[k];if(!Object.keys(c.t1q).length)delete c.t1q;save();rerender(true);return}
   if(a==='qmode'){ui.qmode=k;if(ui.amdgr){ui.amdgr=null;ui.am=null;ui.amstep=0}rerender(true);return}
   if(a==='qz'){ui.qz=k;rerender(true);return}
   if(a==='mc'){ui.mc=k;ui.mz=null;rerender(true);return}
