@@ -2619,7 +2619,7 @@ function rmSrc(it){const u=rmUpQ().get(it.id);
 /* 바꾸는 퀘스트를 이 직업이 받을 수 있는지 (직업 표시 없으면 받을 수 있음으로) */
 const rmCls=(u,c)=>!u||!u.cls||!!(u.cls&(CLS_BIT[c.cls]||0));
 let RMP=null;
-const RM_SKIP=new Set(['t1q','setPick2','gcIn','ql','mq','dq','fq','lpos','notes','dgp','qp','dk','trn','xp','rsSkip','pdg','dgpOld','rsPlan','taxi','prepOff','repOn','pfSk','legDg','dgRuns','unkL','seenLv','qc','legP','legB','fpk','dgrs','sess','rsBack','rpbd','ms','lib','legC','jl','fsT','fsName','fav','ahH','_dsp','tbud','recMap','plan','lgRoute','frsp','miniStyle','mapStyle','dsAct','amst','_t','gearOn','rmgAdd','imported','armAt','armTs','gold','cmp',/* 던전 공략 역할(myRole) — 로드맵 계획엔 안 쓰임: 역할 단추만 눌러도 계획을 다시 세고 던전 탭 🎯가 사라졌음 */'drole']);
+const RM_SKIP=new Set(['t1q','bisPick','setPick2','gcIn','ql','mq','dq','fq','lpos','notes','dgp','qp','dk','trn','xp','rsSkip','pdg','dgpOld','rsPlan','taxi','prepOff','repOn','pfSk','legDg','dgRuns','unkL','seenLv','qc','legP','legB','fpk','dgrs','sess','rsBack','rpbd','ms','lib','legC','jl','fsT','fsName','fav','ahH','_dsp','tbud','recMap','plan','lgRoute','frsp','miniStyle','mapStyle','dsAct','amst','_t','gearOn','rmgAdd','imported','armAt','armTs','gold','cmp',/* 던전 공략 역할(myRole) — 로드맵 계획엔 안 쓰임: 역할 단추만 눌러도 계획을 다시 세고 던전 탭 🎯가 사라졌음 */'drole']);
 const rmKey=(c,mode)=>JSON.stringify([Object.keys(c).filter(k=>!RM_SKIP.has(k)).sort().map(k=>[k,c[k]]),mode,!!QDB,ITEMS.length,RWD.size,QD.size]);
 function rmPlan(c,mode){const key=rmKey(c,mode);if(RMP&&RMP[0]===key)return RMP[1];
   const UQ=rmUpQ();const byNm=new Map();ITEMS.forEach(i=>{if(i.sl&&!byNm.has(i.nm))byNm.set(i.nm,i)});
@@ -2782,8 +2782,10 @@ function rmGoals(c,R){const w=wOf(c);const UQ=rmUpQ();const out={};const used=ne
   const W=[...new Set((c.wish||[]).map(Number))].map(id=>IT.get(id)).filter(it=>it&&it.sl&&usable(it,c,60)&&rmCls(UQ.get(it.id),c));
   const ok=(it,sl)=>{const S=SLOTS.find(s=>s[0]===sl);if(!S[2].includes(it.sl))return false;if(sl==='off'&&(it.sl==='1h'||it.sl==='oh'&&it.cs!=='4.6'))return DW.has(c.cls);return true};
   const pr={ring1:'ring2',ring2:'ring1',trink1:'trink2',trink2:'trink1'};
+  /* c.bisPick[칸] = 로드맵 「바꾸기」로 고른 내 BiS(번호) · 0 = 그 칸은 추천대로(찜 무시) — 2026-12-12 */const BP=c.bisPick||{};
   for(const [sl] of SLOTS){if(sl==='off'&&out.main&&out.main.it.sl==='2h')continue;
-    const x=W.length?W.filter(it=>!used.has(it.id)&&ok(it,sl)).map(it=>({it,s:sc(it,sl,w,null)})).sort((a,b)=>b.s-a.s)[0]:null;
+    {const pk=BP[sl]&&IT.get(+BP[sl]);if(pk&&!used.has(pk.id)&&ok(pk,sl)&&usable(pk,c,60)){out[sl]={it:pk,wish:1};used.add(pk.id);continue}}
+    const x=W.length&&BP[sl]!==0?W.filter(it=>!used.has(it.id)&&ok(it,sl)).map(it=>({it,s:sc(it,sl,w,null)})).sort((a,b)=>b.s-a.s)[0]:null;
     if(x){out[sl]={it:x.it,wish:1};used.add(x.it.id);continue}
     const f=[R.final[sl],pr[sl]&&R.final[pr[sl]]].map(id=>id&&IT.get(id)).find(it=>it&&!used.has(it.id));if(f){out[sl]={it:f,wish:0};used.add(f.id)}}
   return out}
@@ -2829,14 +2831,29 @@ function rmgSp(c,s1,s2){const sw=s1!==s2&&c.spec===s2&&c.spec2===s1;/* 기록 �
 const rmgIn=(c,X,cv)=>!!(X.q||X.dg.length)&&(!X.q||(!!c.gearOn&&gqS(c)===((cv&&cv._dsp)||1)))&&X.dg.every(s=>(c.pdg||[]).includes(s));
 function rmGoalCard(c,R,mode){if(!PVE||!QDB)return '';const {rows,X}=rmGoalSet(c,R,mode);if(!rows.length)return '';const on=rmgIn(c,X,c);const L=c.lv;
   const rowH=r=>{const o=r.o;const sd=r.h?'':o.k==='dg'&&o.dg?'<button class="spk" data-a="dgo" data-k="'+o.dg+'">던전 ›</button>':o.q?'<button class="spk" data-a="qopen" data-k="'+o.q+'">퀘스트 ›</button>':'';
-    const b='<button class="grmr'+(r.h?' own':'')+'" data-a="info" data-k="'+r.it.id+'">'+itIcon(r.it)+'<span class="m"><b>'+(r.w?'⭐ ':'')+itName(r.it)+'</b><span>'+esc((SLOT_KO[r.s]||'').replace(/ \d$/,''))+' · '+esc(o.t.join(' · '))+'</span></span><em>'+(r.h?'✓':'')+'</em></button>';
-    return sd?'<div class="grmpk on">'+b+sd+'</div>':b};
+    /* 2026-12-12 사용자 「자율성을 추천해 줘, 자신만의 BiS 창도 있을 수 있으니」 → 줄마다 「내 BiS」/「추천」 표시 + 바꾸기(후보 5개 ⭐ · 직접 찾기 · 추천으로 되돌리기) */
+    const tag=r.w?'<i class="rmgt me">내 BiS</i>':'<i class="rmgt">추천</i>';const xo=ui.rmgx===r.s;
+    const b='<button class="grmr'+(r.h?' own':'')+'" data-a="info" data-k="'+r.it.id+'">'+itIcon(r.it)+'<span class="m"><b>'+(r.w?'⭐ ':'')+itName(r.it)+'</b><span>'+tag+esc((SLOT_KO[r.s]||'').replace(/ \d$/,''))+' · '+esc(o.t.join(' · '))+'</span></span><em>'+(r.h?'✓':'')+'</em></button>';
+    const xb='<button class="spk rmgxb'+(xo?' on':'')+'" data-a="rmgx" data-k="'+r.s+'" aria-expanded="'+xo+'">'+(xo?'닫기':'바꾸기')+'</button>';
+    return '<div class="grmpk on rmgrow">'+b+'<span class="rmgbt">'+sd+xb+'</span></div>'+(xo?rmgAlt(c,r,mode):'')};
   const nh=rows.filter(r=>!r.h),now=nh.filter(r=>r.o.lv<=L),later=nh.filter(r=>r.o.lv>L).sort((a,b)=>a.o.lv-b.o.lv),own=rows.filter(r=>r.h);
   return '<div class="card grmgo" id="rm-goal"><div class="grmsh"><b>🎯 부위별 목표 템</b>'+((X.q||X.dg.length)&&!(on&&!rmgBtn(c))/* 다 들어가 있는데 이 단추로 넣은 게 없으면(직접 넣어 둔 것) 빼기 단추 없이 「들어가 있어요」만 — 섞는 특성만 적어 둔 기록(s:2 — 카드로 켜거나 맞바꾼 뒤)은 넣은 것이 아님: 예전엔 「빼기」가 떠도 눌러서 아무것도 안 바뀌었음 */?'<button class="btn sm'+(on?' ghost':'')+'" data-a="rmgon">'+(on?'동선에서 빼기':'동선에 넣기')+'</button>':'')+'</div>'
-    +'<p class="note">칸마다 ⭐ 찜한 템, 없으면 60레벨 목표 · '+own.length+'/'+rows.length+' 모음'+(X.dg.length?' · 던전 '+X.dg.length+'곳':'')+(on?' · 레벨업 동선에 들어가 있어요':'')+'</p>'
+    +'<p class="note">추천은 참고예요 · 칸마다 「바꾸기」로 내 BiS를 정하면 그게 목표가 돼요 · 내 BiS '+rows.filter(r=>r.w).length+'칸 · '+own.length+'/'+rows.length+' 모음'+(X.dg.length?' · 던전 '+X.dg.length+'곳':'')+(on?' · 레벨업 동선에 들어가 있어요':'')+'</p>'
     +(now.length?'<p class="grmsub">지금 얻을 수 있어요</p>'+now.map(rowH).join(''):'')
     +(later.length?'<p class="grmsub">레벨이 더 필요해요</p>'+later.map(rowH).join(''):'')
     +(own.length?'<details class="grmbon"><summary>✓ 이미 있는 것 '+own.length+'칸</summary>'+own.map(rowH).join('')+'</details>':'')+'</div>'}
+/* 목표 템 바꾸기 칸: 60에 낄 수 있는 후보(점수 순 5개) — 가이드 BiS(D_METH.bis)는 표시 · ⭐ 목표로 = 이 칸 찜을 이것 하나로 */
+function rmgAlt(c,r,mode){const c60=Object.assign({},c,{lv:60});const E=typeof D_METH!=='undefined'&&D_METH.bis&&D_METH.bis.s&&D_METH.bis.s[c.cls+'/'+c.spec];const gb=new Set(E&&E.r?E.r.map(x=>+(Array.isArray(x)?x[1]:x)).filter(Boolean):[]);
+  let L=[];try{L=cands(c60,r.s,60,'all').sort((a,b)=>b.s-a.s)}catch(e){L=[]}
+  const seen=new Set();const top=[];for(const x of L){if(seen.has(x.it.nm))continue;seen.add(x.it.nm);top.push(x);if(top.length>=5)break}
+  /* 가이드 BiS(이 칸 부위) — 점수 5등 안에 없어도 넣음 */{const S=SLOTS.find(x=>x[0]===r.s);[...gb].map(id=>IT.get(id)).filter(it=>it&&S&&S[2].includes(it.sl)&&!top.some(x=>x.it.id===it.id)).forEach(it=>top.splice(1,0,{it}))}
+  if(!top.some(x=>x.it.id===r.it.id))top.unshift({it:r.it});
+  const W=new Set((c.wish||[]).map(Number));
+  return '<div class="rmgxp"><p class="grmsub">'+esc((SLOT_KO[r.s]||'').replace(/ \d$/,''))+' 후보 · 60레벨 점수 순'+(top.some(x=>gb.has(x.it.id))?' · 📘 = 가이드 BiS':'')+'</p>'
+    +top.map(x=>{const me=x.it.id===r.it.id;const w=W.has(x.it.id);return '<div class="grmpk'+(me?' on':'')+'"><button class="grmr" data-a="info" data-k="'+x.it.id+'">'+itIcon(x.it)+'<span class="m"><b>'+(gb.has(x.it.id)?'📘 ':'')+itName(x.it)+'</b><span>'+esc(srcTxt?srcTxt(x.it):'')+'</span></span><em></em></button>'
+      +(me&&r.w?'<span class="spk on">내 BiS</span>':'<button class="spk" data-a="rmgw" data-k="'+r.s+'|'+x.it.id+'">'+(me?'추천 그대로':'⭐ 목표로')+'</button>')+'</div>'}).join('')
+    +'<div class="rmgxf"><button class="btn sm ghost" data-a="slot" data-k="'+r.s+'">🔍 다른 템 찾기</button>'+(r.w?'<button class="btn sm ghost" data-a="rmgw0" data-k="'+r.s+'|'+r.it.id+'">↺ 추천으로 되돌리기</button>':'')+'</div>'
+    +'<p class="note">다른 템은 찾아서 ⭐ 찜하면 이 칸 목표가 돼요</p></div>'}
 /* 🧩 0티어·0.5티어 준비 (2026-12-03 사용자 「0티어셋 0.5티어셋 준비할 때 어떻게 해야 하는지 가이드라인」)
    0.5티어 = 내 직업 전용 세트 중 부위 모두가 장비를 내고 바꾸는 퀘스트 보상(rmUpQ)인 세트 · 0티어 = 그 퀘스트에 내는 부위의 세트(부위 이름으로 이어짐).
    바꾸는 퀘스트 = 0티어 부위를 수집 목표로 둔 내 직업·종족 퀘스트(QDB) · 연계 = 그중 앞 연계가 가장 긴 것의 연계를 내 직업판으로(chMy).
@@ -8054,6 +8071,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='t1q'){if(!c)return;c.t1q=c.t1q||{};const v=((c.t1q[k]|0)+1)%4;if(v)c.t1q[k]=v;else delete c.t1q[k];if(!Object.keys(c.t1q).length)delete c.t1q;save();rerender(true);return}
   if(a==='ef'){ui.ef=k;rerender(true);return}
   if(a==='rdst'){const n=+k;if(n>=0&&n<3)ui.rdst=n;rerender(true);return}
+  if(a==='rmgx'){ui.rmgx=ui.rmgx===k?null:k;rerender(true);return}
+  if(a==='rmgw'||a==='rmgw0'){const [sl,id]=String(k).split('|');const it=IT.get(+id);if(!it||!SLOTS.some(x=>x[0]===sl))return;c.bisPick=Object.assign({},c.bisPick);
+    /* 찜 목록은 건드리지 않음(찜·비교 칸에 쓰는 것) — 이 칸 목표만 c.bisPick으로 */
+    if(a==='rmgw0'){c.bisPick[sl]=0;toast('이 칸은 다시 추천대로 해요')}else{c.bisPick[sl]=+id;toast('⭐ '+it.nm+' · 이 칸 내 BiS로 했어요')}
+    ui.rmgx=null;save();rerender(true);return}
   if(a==='rmsub'){const [t,v]=String(k).split(':');if(['gear','set'].includes(t)&&['goal','tier','band','set','rep','fin'].includes(v)){ui.rmsub=Object.assign({},ui.rmsub,{[t]:v})}rerender(true);return}
   if(a==='rmtab'){if(['do','gear','leg','set'].includes(k))ui.rmtab=k;rerender(true);const t=document.querySelector('.rmtabs');if(t){const hd=document.querySelector('header,.top,.hdr');const y=t.getBoundingClientRect().top+scrollY-((hd&&hd.offsetHeight)||70)-8;if(scrollY>y)scrollTo({top:y})}return}
   if(a==='rmjump'){const el=document.getElementById(k);if(el){if(el.tagName==='DETAILS')el.open=true;const hd=document.querySelector('header,.top,.hdr');const y=el.getBoundingClientRect().top+scrollY-((hd&&hd.offsetHeight)||70)-8;scrollTo({top:y,behavior:'smooth'})}return}
