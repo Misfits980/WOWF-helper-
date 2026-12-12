@@ -2978,7 +2978,7 @@ h3 .ahx{font-size:calc(11px*var(--fs,1));font-family:var(--body,inherit)}
 @media (max-width:400px){.ahrw.ahbr .ahrh .v{max-width:36%}.ahstp button{width:28px}}
 /* 🕒 언제 팔까 색 표 */
 .ahhm{display:grid;grid-template-columns:22px repeat(6,minmax(0,1fr));gap:3px;margin-top:9px}
-.ahhm>span{font-size:calc(10px*var(--fs,1));color:var(--mute);text-align:center;align-self:center}.ahhm>span.y{text-align:left;color:#c9bda2}
+.ahhm>span{font-size:calc(10px*var(--fs,1));color:var(--mute);text-align:center;align-self:center;border:0;background:none;box-shadow:none;padding:0;min-width:0;height:auto}.ahhm>span.hy{text-align:left;color:#c9bda2}
 .ahhm>i{display:flex;align-items:center;justify-content:center;height:24px;border-radius:5px;font-style:normal;font-size:calc(10px*var(--fs,1));font-weight:700;color:#f1e6cf;font-variant-numeric:tabular-nums}
 .ahhm>i.u{background:rgba(255,110,90,var(--a))}.ahhm>i.d{background:rgba(90,150,255,var(--a))}
 .ahhm>i.e{background:repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 4px,rgba(255,255,255,.015) 4px 8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
@@ -5002,7 +5002,7 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=82e6b2e1" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* vfa2f8c @12/12 10:58 */
+<script>/* vc1f348 @12/12 11:01 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -5016,7 +5016,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 /* 아이폰 상태 표시줄 높이 시험(주소에 ?sat=59): 컴퓨터 브라우저엔 상태 표시줄이 없어 위쪽 여백(--sat)을 직접 넣어 봄 */{const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/12 10:58';
+const BUILD='12/12 11:01';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -8564,8 +8564,8 @@ const ahCellNm=i=>AH_WD[Math.floor(i/6)]+'요일 '+AH_HB[i%6];
 function ahHeat(p,cnt,lbl){const V=p.filter(v=>v>0);const dev=Math.max(.01,...V.map(v=>Math.abs(v-1)));const fill=V.length;const days=new Set(p.map((v,i)=>v>0?Math.floor(i/6):-1).filter(x=>x>=0)).size;
   let best=-1,worst=-1;p.forEach((v,i)=>{if(!(v>0))return;if(best<0||v>p[best])best=i;if(worst<0||v<p[worst])worst=i});
   const pc=v=>{const x=Math.round((v-1)*1000)/10;return (x>0?'+':x<0?'−':'')+Math.abs(x)+'%'};
-  let h='<div class="ahhm"><span></span>'+AH_HB.map(t=>'<span class="x">'+t.replace('시','')+'</span>').join('');
-  AH_WO.forEach(d=>{h+='<span class="y">'+AH_WD[d]+'</span>';for(let b=0;b<6;b++){const i=d*6+b,v=p[i];
+  let h='<div class="ahhm"><span></span>'+AH_HB.map(t=>'<span class="hx">'+t.replace('시','')+'</span>').join('');
+  AH_WO.forEach(d=>{h+='<span class="hy">'+AH_WD[d]+'</span>';for(let b=0;b<6;b++){const i=d*6+b,v=p[i];
     if(!(v>0)){h+='<i class="e" title="'+ahCellNm(i)+' · 기록 없음"></i>';continue}const a=(.14+.62*Math.min(1,Math.abs(v-1)/dev)).toFixed(2);
     h+='<i class="'+(v>=1?'u':'d')+(i===best?' bs':'')+(i===worst?' ws':'')+'" style="--a:'+a+'" title="'+ahCellNm(i)+' · 평소보다 '+pc(v)+(cnt&&cnt[i]?' · '+cnt[i]+'번 확인':'')+'">'+(Math.abs(v-1)>=.005?pc(v).replace('%',''):'')+'</i>'}});
   h+='</div>';

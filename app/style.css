@@ -2969,7 +2969,7 @@ h3 .ahx{font-size:11px;font-family:var(--body,inherit)}
 @media (max-width:400px){.ahrw.ahbr .ahrh .v{max-width:36%}.ahstp button{width:28px}}
 /* 🕒 언제 팔까 색 표 */
 .ahhm{display:grid;grid-template-columns:22px repeat(6,minmax(0,1fr));gap:3px;margin-top:9px}
-.ahhm>span{font-size:10px;color:var(--mute);text-align:center;align-self:center}.ahhm>span.y{text-align:left;color:#c9bda2}
+.ahhm>span{font-size:10px;color:var(--mute);text-align:center;align-self:center;border:0;background:none;box-shadow:none;padding:0;min-width:0;height:auto}.ahhm>span.hy{text-align:left;color:#c9bda2}
 .ahhm>i{display:flex;align-items:center;justify-content:center;height:24px;border-radius:5px;font-style:normal;font-size:10px;font-weight:700;color:#f1e6cf;font-variant-numeric:tabular-nums}
 .ahhm>i.u{background:rgba(255,110,90,var(--a))}.ahhm>i.d{background:rgba(90,150,255,var(--a))}
 .ahhm>i.e{background:repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 4px,rgba(255,255,255,.015) 4px 8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
