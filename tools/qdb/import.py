@@ -200,9 +200,9 @@ for f in glob.glob(f'{QZ}/Localization/Translations/Zones/*.lua'):
         k = re.search(r'\["koKR"\]\s*=\s*"((?:\\.|[^"])*)"', m.group(2))
         if k:
             ZKO[m.group(1)] = k.group(1)
-# Questie 한글 번역의 오타 바로잡기 (게임 표기는 「먼지진흙 습지대」)
+# Questie 한글 번역의 오타 바로잡기 (게임 표기는 「먼지진흙 습지대」·「스트라솔름」)
 for _k, _v in list(ZKO.items()):
-    ZKO[_k] = _v.replace('슾지대', '습지대').replace("Temple of Ahn'Qiraj", '안퀴라즈 사원')
+    ZKO[_k] = _v.replace('슾지대', '습지대').replace('스트라솔룸', '스트라솔름').replace("Temple of Ahn'Qiraj", '안퀴라즈 사원')
 ZEN = {}
 zl = rd(f'{QZ}/Localization/lookups/lookupZones.lua')
 zl = zl[zl.find('l10n.zoneLookup = {'):]
