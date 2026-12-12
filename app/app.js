@@ -1502,6 +1502,103 @@ function eqScore(c){const w=wOf(c);const eq={};SLOTS.forEach(([sl])=>{const it=e
 function hitFix(c,w){const h=hitInfo(c);const fh=hitF(h,c);if(fh===1&&h.hit<h.cap-1)return 0;let I=0,Ia=0;SLOTS.forEach(([sl])=>{const it=eqIt(c,sl);const v=it?(it.st.hit||0)+(c.cls==='hunter'?it.st.rhit||0:0):0;Ia+=v;if(!offLocked(c,sl))I+=v});if(!(I>0)||!(fh>0))return 0;
   const wh=((w.hit||0)+(w.shit||0))/fh;const B=h.hit-Ia;let E=0;const d=.05;for(let x=B;x<B+I-1e-9;x+=d){const st=Math.min(d,B+I-x);E+=st*hitF(Object.assign({},h,{hit:x+st/2}),c)}return wh*(E-fh*I)}
 function frScore(fc){const w=wOf(fc);return Object.entries(fc.eq).reduce((a,[s,id])=>a+sc(IT.get(id),s,w),0)+setScoreEq(fc.eq,w)}
+/* ===== ✨ 마부 (장비 탭 하위 칸 · 2026-12-12 사용자 「장비에서 마부 추천이랑 마부를 어디서 얻는지 어떻게 하는지 그 칸을 나눠서 정리해줘 · 글만 있으면 안 된다」)
+   ⭐ 추천: 부위마다 지금 점수 기준(장비 탭과 같은 wOf)으로 제일 좋은 마부 · 근접·방어 전담 무기는 가이드 추천 성전사(효과형, 점수 안 셈)
+   📍 얻는 곳: 교관(배우는 값) · 상인(내 진영만, 평판 단계는 게임 자료 rep-items) · 드롭(지역·몹) · 경매장 주문식 최저가
+   🛠️ 하는 법: 마법부여 숙련 · 도구 · 재료(가방·은행 가진 것 빼고 경매장 시세) · 마법부여사에게 부탁하는 법
+   자료: data/ench.json (build.py _ench — wythic 제작법 + 포에버 마부 수치 rankedboost) · 이 칸을 열 때만 받음
+   포에버에 없는 레이드(화산 심장부·안퀴라즈)에서만 나오는 주문식은 「지금은 못 얻어요」로 두고 추천에서 뺌 */
+let ENCH=null,ENCH_LD=false;
+function enchLoad(force){if(ENCH||ENCH_LD||!dTry('ench',force))return;ENCH_LD=true;dGet('data/ench.json?v='+D_VER.ench,'json').then(j=>{ENCH=j&&j.e?j:{e:[],m:{},n:{}};ENCH_LD=false;delete DERR.ench;if(me()&&ui.tab==='gear')dRedraw()}).catch(()=>{ENCH_LD=false;DERR.ench=Date.now();if(me()&&ui.tab==='gear')dRedraw()})}
+const EN_TAB=[['rec','⭐','추천'],['src','📍','얻는 곳'],['how','🛠️','하는 법']];
+const EN_ORG={de:'추출',herb:'약초',mine:'채광',drop:'몹',vendor:'상인',craft:'제작',object:'상자',skin:'무두질',quest:'퀘스트'};
+const enIsEn=c=>(c.profs||[]).includes('마법부여')||(c.profLv||{})['마법부여']!=null;
+const enOk=e=>e.c!=null||(e.rc||[]).some(r=>!r.x);
+const enOld=e=>e.c==null&&(e.rc||[]).length>0&&e.rc.every(r=>r.x);
+/* 이 캐릭터가 마부할 칸: 목·등·가슴·손목·손·발 + 낀 무기(양손이면 양손 마부도) · 보조 칸은 방패·보조 무기·보조장비에 따라 */
+function enSlots(c){const S=[['neck','ne','목'],['back','ba','등'],['chest','ch','가슴'],['wrist','wr','손목'],['hands','ha','손'],['feet','fe','발']].map(([k,g,l])=>({k,g:[g],l,it:eqIt(c,k)}));
+  const m=eqIt(c,'main');S.push({k:'main',g:m&&m.sl==='2h'?['w1','w2']:['w1'],l:m&&m.sl==='2h'?'양손 무기':'주무기',it:m,wp:1});
+  const o=offLocked(c,'off')?null:eqIt(c,'off');if(o){if(o.cs==='4.6')S.push({k:'off',g:['sd'],l:'방패',it:o});else if(/^2\./.test(o.cs||''))S.push({k:'off',g:['w1'],l:'보조 무기',it:o,wp:1});else S.push({k:'off',g:['oh'],l:'보조장비',it:o})}
+  return S}
+/* 마부 점수: 장비 점수와 같은 무게 · 무기 공격력은 낀 무기 속도로 나눠 초당 공격력 · 치명타는 근접·주문 중 큰 쪽 */
+function enSc(c,e,w,S){const st=e.st;if(!st)return 0;let s=0;for(const k in st){const v=st[k];
+  if(k==='wd'){const it=S.it;const slot=S.k==='off'?'off':'main';const spd=it?mhSpd(it):0;s+=spd>0?v/spd*dpsW(it,slot,w):0;continue}
+  if(k==='crit'){s+=v*Math.max(w.crit||0,w.scrit||0);continue}s+=v*(w[k]||0)}return s}
+/* 근접·방어 전담 무기에는 성전사(가이드 추천) — 사냥꾼(근접 무기는 능력치용)·야성 드루이드(변신하면 무기를 안 씀)는 능력치로 */
+const enProc=c=>/근접 딜|탱커/.test(ROLE[c.cls+'/'+c.spec]||'')&&c.cls!=='hunter'&&!/^feral/.test(c.spec||'');
+function enRec(c,S,w){const L=ENCH.e.filter(e=>S.g.includes(e.s));
+  const sc=L.filter(e=>e.st).map(e=>({e,s:enSc(c,e,w,S),ok:enOk(e)})).filter(x=>x.s>.05).sort((a,b)=>b.s-a.s||a.e.k-b.e.k);
+  const ok=sc.filter(x=>x.ok);const cru=S.wp&&S.it&&enProc(c)?L.find(e=>e.n==='성전사'&&enOk(e)):null;
+  /* 점수 오르는 게 없으면(치유사 망토 등) 방어도 마부를 기본으로 */
+  const arm=!cru&&!ok.length?L.filter(e=>e.st&&e.st.armor&&enOk(e)).sort((a,b)=>b.st.armor-a.st.armor).slice(0,3).map(e=>({e,s:0,a:1})):[];
+  const opts=(cru?[{e:cru,s:0,p:1}]:[]).concat(ok,arm).slice(0,7);const top=opts[0]||null;
+  const pk=(ui.enPk||{})[S.k];const pick=opts.find(x=>x.e.i===pk)||top;
+  return {top,pick,opts,old:sc.filter(x=>!x.ok&&enOld(x.e)&&(!ok[0]||x.s>ok[0].s)).slice(0,1)}}
+function enFx(e){if(!e.st)return e.x?e.x[1]:'';const st=e.st;return Object.keys(st).filter(k=>!(k==='heal'&&st.sp===st.heal)).map(k=>{const v=st[k];
+  if(k==='wd')return '무기 공격력 +'+v;if(k==='sp')return (st.heal===v?'주문력':'주문 공격력')+' +'+v;if(k==='crit')return '치명타·극대화 +'+v+'%';
+  const nm=STAT_KO[k]||k;return /%$/.test(nm)?nm.replace(' %','')+' +'+v+'%':nm+' +'+v}).join(' · ')}
+const enIc=e=>'<span class="enic'+(e.x&&e.x[0]==='p'?' p':'')+'"></span>';
+const enTag=e=>(e.w===1?'<i class="entg new">포에버 새 마부</i>':'');
+/* 얻는 곳 줄: [종류, 아이콘, 이름표, 굵은 글, 작은 글] */
+const enHorde=c=>HORDE_RC.test(c.race||'');
+function enVend(c,ids){const H=enHorde(c);return (ids||[]).map(v=>[v,ENCH.n[v]]).filter(([,n])=>n&&(!n[2]||n[2]==='AH'||n[2]===(H?'H':'A')))}
+function enRepNow(c,fid,st){const r=repCur(c,fid);if(!r||r.val==null)return '';const S=REP_ST.find(x=>r.val>=x[2]&&r.val<x[3]);if(!S)return '';return S[0]>=st?'지금 '+S[1]+' ✓':'지금 '+S[1]}
+function enSrc(c,e){const R=[];const uq=a=>[...new Set(a.filter(Boolean))];
+  if(e.c!=null)R.push(['tr','🎓','교관','마법부여 교관에게 배워요','배우는 값 '+ahG(e.c)+' · 숙련 '+e.k+'부터']);
+  (e.rc||[]).forEach(r=>{
+    if(r.x){R.push(['no','🚫','지금은 못 얻어요',uq(r.d.map(d=>d[0])).join('·')+'에서만 나와요','이 레이드는 포에버에 아직 없어요']);return}
+    const V=enVend(c,r.v);V.forEach(([,n])=>R.push(['vd','🛒','상인',n[0]+(n[1]?' · '+n[1]:''),[n[3]||'',n[4]!=null?n[4]+', '+n[5]:''].filter(Boolean).join(' ')||'위치 자료 없음']));
+    if((r.v||[]).length&&!V.length)R.push(['vd','🛒','상인','반대 진영 상인만 팔아요',(r.v||[]).map(v=>(ENCH.n[v]||[])[3]).filter(Boolean).slice(0,2).join('·')]);
+    if(r.rp){const S=REP_ST.find(x=>x[0]===r.rp[1]);R.push(['rp','🤝','평판',facNm(r.rp[0],c)+' '+(S?S[1]:'')+' 이상',enRepNow(c,r.rp[0],r.rp[1])||'상인에게서 사려면 평판이 필요해요'])}
+    (r.d||[]).forEach(d=>R.push(d[0]==='월드 드랍'?['wd','🌍','월드 드롭','레벨 맞는 몹에게서 가끔 나와요','어디서나 · 운이 좋아야 해요']:['dr','⚔️','드롭',d[0]||'몹',d[1]?d[1]+'에게서':'']));
+    const o=r.o||[];if(o.includes(2)&&!(r.d||[]).length)R.push(['dr','⚔️','드롭','몹에게서 나와요','어느 몹인지 자료가 없어요']);
+    if(o.includes(4))R.push(['qs','📜','퀘스트','퀘스트 보상','']);if(o.includes(16))R.push(['fs','🎣','낚시','낚시로 건지는 상자에서','']);if(o.includes(21))R.push(['pp','🧤','소매치기','도적 소매치기로','']);
+    const A=r.i?ahGet(c,r.i):null;if(A&&!A.none)R.push(['ah','💰','경매장','주문식 최저 '+ahG(A.u),'매물 '+A.q+'개 · '+ahAge(A.t)]);
+  });
+  if(!R.length)R.push(['no','❔','자료 없음','얻는 곳 자료가 아직 없어요','']);return R}
+/* 재료: 가방·은행 가진 것 빼고 경매장에서 사는 값 */
+function enMats(c,e){const M=ENCH.m||{};const P=ahPick(c);let tot=0,miss=0,need=0;
+  const ch=(e.r||[]).map(([id,q])=>{const m=M[id]||['재료 '+id,'',1,[]];const hv=((c.bag||{})[id]||0)+((c.bank||{})[id]||0);const buy=Math.max(0,q-hv);
+    let pr='';if(P&&buy>0){need++;const A=ahGet(c,id);const C=A&&!A.none?ahCost(A,buy):null;if(C&&!C.short){tot+=C.cost;pr='<b class="enpr">'+ahG(C.cost)+'</b>'}else{miss++;pr='<b class="enpr no">'+(A&&A.none?'매물 없음':C&&C.short?'매물 모자람':'시세 없음')+'</b>'}}
+    const og=(m[3]||[]).map(k=>EN_ORG[k]).filter(Boolean)[0];
+    return '<span class="enmat'+(hv>=q?' have':'')+'">'+(m[1]?'<span class="pic xs" style="background-image:url('+ICO(m[1])+')"></span>':'')+'<span class="mn"><span class="'+(AH_QC[m[2]]||'qc')+'">'+esc(m[0])+'</span><em>×'+q+'</em>'+(og?'<small>'+og+'</small>':'')+'</span>'+(hv?'<b class="hv">가진 것 '+hv+'</b>':'')+pr+'</span>'}).join('');
+  return {h:ch,tot,miss,need,P}}
+/* 칸 머리: 낀 템 아이콘 · 칸 이름 · 마부 이름 */
+function enHead(S,x){return '<div class="enhd">'+(S.it?itIcon(S.it):'<span class="ic empty">–</span>')+'<span class="m"><b>'+esc(S.l)+'</b><small>'+(S.it?itName(S.it):'비어 있음')+'</small></span>'+(x?'<span class="enwho">'+enIc(x.e)+'<b>'+esc(x.e.n)+'</b></span>':'')+'</div>'}
+function enRow(S,x,top,on){const e=x.e;return '<button class="enrow'+(on?' on':'')+'" data-a="enpk" data-k="'+S.k+':'+e.i+'">'+enIc(e)+'<span class="m"><b>'+esc(e.n)+enTag(e)+'</b><small>'+esc(enFx(e))+'</small></span><span class="r">'+(x.p?'<b class="enp">효과형</b>':x.a?'<b class="enp">방어도</b>':'<b class="gp">+'+gNum(x.s)+'</b><small>점</small>')+'</span>'+(top?'<i class="enbd">⭐ 추천</i>':'')+'</button>'}
+function enView(c){if(!ENCH){enchLoad();return '<div class="card"><p class="note">'+(DERR.ench?'마부 자료를 못 받았어요. 인터넷을 확인하고 <button class="lnk" data-a="enretry">다시 받기</button>':'마부 자료를 불러오는 중…')+'</p></div>'}
+  const w=wOf(c);const sp=specOf(c);const tab=EN_TAB.some(t=>t[0]===ui.enTab)?ui.enTab:'rec';
+  const AS=enSlots(c).map(S=>Object.assign(S,{R:enRec(c,S,w)}));const SL=AS.filter(S=>S.R.pick),NO=AS.filter(S=>!S.R.pick);
+  const isEn=enIsEn(c),myLv=(c.profLv||{})['마법부여'];
+  let h='<div class="ensg">'+EN_TAB.map(t=>'<button class="'+(tab===t[0]?'on':'')+'" data-a="ensub" data-k="'+t[0]+'"><i>'+t[1]+'</i><span>'+t[2]+'</span></button>').join('')+'</div>';
+  if(!SL.length)return h+'<div class="card"><p class="note">마부할 칸을 찾지 못했어요. 장비를 넣으면 칸마다 추천이 나와요.</p></div>';
+  if(tab==='rec'){const sum=SL.reduce((a,S)=>a+(S.R.pick.p?0:S.R.pick.s),0);
+    h+='<div class="card enintro"><div class="enbig"><span class="enic lg"></span><span class="m"><b>칸마다 제일 좋은 마부</b><small>'+esc(sp?sp.name:'')+' 점수 기준 · 장비 탭 점수와 같아요</small></span><span class="r"><b class="gp">+'+gNum(sum)+'</b><small>점 다 하면</small></span></div>'
+      +'<p class="note">칸을 눌러 다른 마부를 고르면 <b>얻는 곳</b>·<b>하는 법</b>도 그 마부로 바뀌어요.'+((c.lv||1)<60?' 레벨업 중엔 템을 자주 바꾸니 숙련이 낮은(재료가 싼) 마부도 괜찮아요.':'')+'</p></div>';
+    SL.forEach(S=>{const R=S.R;const op=(ui.enOpen||{})[S.k];const rest=R.opts.filter(x=>x.e.i!==R.pick.e.i);
+      h+='<div class="card enc">'+enHead(S)+enRow(S,R.pick,R.top&&R.pick.e.i===R.top.e.i,1)
+        +(R.pick.p?'<p class="note ennote">근접·방어 무기는 성전사가 가이드 추천이에요(효과형이라 점수엔 안 들어가요).</p>':R.pick.a?'<p class="note ennote">이 칸은 점수 오르는 마부가 없어서 방어도 마부를 골랐어요.</p>':'')
+        +(rest.length?(op?'<div class="enalts">'+rest.map(x=>enRow(S,x,R.top&&x.e.i===R.top.e.i,0)).join('')+'</div>':'')+'<button class="lnk enmore" data-a="enopen" data-k="'+S.k+'">'+(op?'접기 ▲':'다른 마부 '+rest.length+'개 보기 ▾')+'</button>':'')
+        +(R.old.length?'<p class="mute enold">🚫 '+esc(R.old[0].e.n)+'(+'+gNum(R.old[0].s)+'점)은 포에버에 없는 레이드 주문식이라 뺐어요</p>':'')+'</div>'});
+    if(NO.length)h+='<div class="card enc ennone"><div class="enhd"><span class="ic empty">🤷</span><span class="m"><b>'+NO.map(S=>esc(S.l)).join(' · ')+'</b><small>'+esc(sp?sp.name:'')+'에게 점수 오르는 마부가 없어요 · 채집·가속 같은 효과형만 있어요</small></span></div>'
+      +NO.filter(S=>S.R.old.length).map(S=>'<p class="mute enold">🚫 '+esc(S.l)+': '+esc(S.R.old[0].e.n)+'(+'+gNum(S.R.old[0].s)+'점)은 포에버에 없는 레이드 주문식이에요</p>').join('')+'</div>';
+    return h}
+  if(tab==='src'){h+='<div class="card enintro"><p class="note">마부를 배우는 곳이에요. 마법부여사가 아니면 <b>배울 필요 없이</b> 「하는 법」처럼 부탁하면 돼요.</p><div class="enlg"><i class="enb tr">🎓 교관</i><i class="enb vd">🛒 상인</i><i class="enb dr">⚔️ 드롭</i><i class="enb rp">🤝 평판</i><i class="enb ah">💰 경매장</i></div></div>';
+    SL.forEach(S=>{const e=S.R.pick.e;const rc=(e.rc||[]).find(r=>!r.x)||(e.rc||[])[0];
+      h+='<div class="card enc">'+enHead(S,S.R.pick)+(rc&&e.c==null?'<p class="enrn">📜 <span class="'+(AH_QC[rc.q]||'qc')+'">'+esc(rc.n)+'</span></p>':'')
+        +'<div class="ensrcs">'+enSrc(c,e).map(r=>'<div class="ensrc"><i class="enb '+r[0]+'">'+r[1]+' '+r[2]+'</i><span class="m"><b>'+(/<span/.test(r[3])?r[3]:esc(r[3]))+'</b>'+(r[4]?'<small>'+(/<span/.test(r[4])?r[4]:esc(r[4]))+'</small>':'')+'</span></div>').join('')+'</div></div>'});
+    return h}
+  /* 하는 법 */
+  let all=0,allMiss=0;const cards=SL.map(S=>{const e=S.R.pick.e;const M=enMats(c,e);all+=M.tot;allMiss+=M.miss;
+    const skOk=isEn&&myLv!=null?myLv>=e.k:null;
+    return '<div class="card enc">'+enHead(S,S.R.pick)+'<ol class="ensteps">'
+      +'<li><i>1</i><span class="m"><b>마법부여 숙련 '+e.k+'</b><small>'+((e.t||[]).length?'🪄 도구 · '+esc(e.t.join(' · ')):'도구 자료 없음')+'</small></span>'+(skOk===true?'<em class="ok">내 숙련 '+myLv+' ✓</em>':skOk===false?'<em class="no">내 숙련 '+myLv+' · '+(e.k-myLv)+' 더</em>':'')+'</li>'
+      +'<li><i>2</i><span class="m"><b>재료 모으기</b><span class="enmats">'+(M.h||'<small class="mute">재료 자료 없음</small>')+'</span>'+(M.P&&M.need?'<small>모자란 것 경매장에서 사면 약 '+ahG(M.tot)+(M.miss?' · '+M.miss+'가지는 값 몰라서 빼고':'')+'</small>':M.P&&(e.r||[]).length?'<small class="okt">재료가 다 있어요 ✓</small>':'')+'</span></li>'
+      +'<li><i>3</i><span class="m"><b>'+(isEn&&skOk!==false?'직접 걸기':'마법부여사에게 부탁')+'</b><small>'+(isEn&&skOk!==false?'주문식을 배우고 재료가 있으면 '+esc(S.l)+' 칸 템에 바로 걸어요':'재료를 모아 「마부 해 주실 분」을 찾아요 · 거래창 「거래하지 않음」 칸에 템을 올려요')+'</small></span></li>'
+      +'</ol></div>'});
+  h+='<div class="card enintro">'+ahNote(c)+(ahPick(c)?'<div class="enbig"><span class="enic lg"></span><span class="m"><b>추천 마부 재료 다 사면</b><small>가방·은행에 있는 건 빼고 셌어요'+(allMiss?' · '+allMiss+'가지는 값 몰라서 빼고':'')+'</small></span><span class="r">'+ahG(all)+'</span></div>':'')
+    +'<details class="enfaq"><summary>🙋 마법부여사가 아니면 어떻게 해요?</summary><ol class="ensteps sm"><li><i>1</i><span class="m"><b>재료 모으기</b><small>아래 칸마다 나온 재료를 경매장에서 사거나 모아요</small></span></li><li><i>2</i><span class="m"><b>마법부여사 찾기</b><small>교역 채널·도시에서 「마부 해 주실 분」을 찾아요</small></span></li><li><i>3</i><span class="m"><b>거래창에 올리기</b><small>재료를 건네고, 마부할 템을 거래창 맨 아래 「거래하지 않음」 칸에 올리면 거기에 걸어 줘요</small></span></li><li><i>4</i><span class="m"><b>수고비</b><small>조금 드리는 경우가 많아요</small></span></li></ol></details></div>';
+  return h+cards.join('')}
 function frView(c){const ks=frList(c);if(!ARM_OK)return '<p class="note">전투정보실 자료를 불러오는 중…</p>';
   if(!ks.length)return '<div class="card"><p class="note">전투정보실에 등록된 친구가 없어요. data/armory/chars.txt에 이름을 넣으면 20분마다 불러와요.</p></div>';
   ui.fropen=ui.fropen||{};const mw=wOf(c);
@@ -3044,13 +3141,14 @@ function gear(c){/* 퀘스트 자료가 있어야 다른 직업·호드·이미 
   h+='</div><div class="gR">';
   const cmpN=(c.cmp||[]).length;
   /* 가방 자료가 없는 캐릭터의 「내 가방」(가방 있는 캐릭터에서 바꾸고 왔거나 새로고침으로 이어 볼 때)은 「바꿀 것」으로 — 예전엔 아무 칸도 안 켜진 채 가져오기 카드만 보였음 */if(ui.gsub==='soon'||ui.gsub==='stat'||ui.gsub==='bag'&&!c.bag)ui.gsub='up';const gs=ui.gslot&&!offLocked(c,ui.gslot)?'me':(ui.gsub||'up');
-  const gTabs=[['up','img/ui-shield.png','바꿀 것',RL.rows.length]].concat(PVE?[['rm','inv_misc_map_01','로드맵','']]:[]).concat(c.bag?[['bag','inv_misc_bag_08','내 가방',bagAll(c).filter(x=>x.ok&&x.g>.5).length||'']]:[]).concat([['cmp','img/ui-target.png','찜·비교',((c.wish||[]).length+cmpN)||''],['fr','spell_holy_prayeroffortitude','친구',frList(c).length||'']]).concat(PVE?[['raid','inv_misc_head_dragon_01','레이드','']]:[]);
-  h+='<div class="gsub'+(gTabs.length>5?' g6':gTabs.length>4?' g5':'')+'">'+gTabs.map(x=>'<button class="'+(gs===x[0]?'on':'')+'" data-a="gsub" data-k="'+x[0]+'">'+gic(x[1],'lg')+'<span>'+x[2]+(x[3]!==''&&x[3]!==undefined?' <b>'+x[3]+'</b>':'')+'</span></button>').join('')+'</div>';
+  const gTabs=[['up','img/ui-shield.png','바꿀 것',RL.rows.length]].concat(PVE?[['rm','inv_misc_map_01','로드맵','']]:[]).concat(c.bag?[['bag','inv_misc_bag_08','내 가방',bagAll(c).filter(x=>x.ok&&x.g>.5).length||'']]:[]).concat([['cmp','img/ui-target.png','찜·비교',((c.wish||[]).length+cmpN)||''],['fr','spell_holy_prayeroffortitude','친구',frList(c).length||'']]).concat(PVE?[['raid','inv_misc_head_dragon_01','레이드','']]:[]).concat([['ench','trade_engraving','마부','']]);
+  h+='<div class="gsub'+(gTabs.length>6?' g7':gTabs.length>5?' g6':gTabs.length>4?' g5':'')+'">'+gTabs.map(x=>'<button class="'+(gs===x[0]?'on':'')+'" data-a="gsub" data-k="'+x[0]+'">'+gic(x[1],'lg')+'<span>'+x[2]+(x[3]!==''&&x[3]!==undefined?' <b>'+x[3]+'</b>':'')+'</span></button>').join('')+'</div>';
   if(gs==='rm'&&PVE){/* 받기 필터는 장비 탭 안에서만(할 일·유산 칸엔 상관없음) */h+=rmView(c,'<div class="gopt">'+'<span class="gseg">'+IFIL.map(o=>'<button class="'+((ui.ifil||'ok')===o[0]?'on':'')+'" data-a="ifil" data-k="'+o[0]+'" title="'+esc(o[2]||'')+'"><span>'+o[1]+'</span></button>').join('')+'</span></div>');return h+'</div></div>'}
   if(gs==='raid'&&PVE){h+=raidPrep(c);return h+'</div></div>'}
   if(gs==='cmp'){h+=cmpView(c);return h+'</div></div>'}
   if(gs==='bag'){h+=bagView(c);return h+'</div></div>'}
   if(gs==='fr'){h+=frView(c);return h+'</div></div>'}
+  if(gs==='ench'){h+=enView(c);return h+'</div></div>'}
   if(gs==='up'||gs==='me'){const seg=(a,cur,opts)=>'<span class="gseg">'+opts.map(o=>'<button class="'+(cur===o[0]?'on':'')+'" data-a="'+a+'" data-k="'+o[0]+'" title="'+esc(o[2]||'')+'">'+gic(o[3])+'<span>'+o[1]+'</span></button>').join('')+'</span>';
     h+=specMis(c)+'<div class="gopt">'+dspSeg(c)+seg('ifil',ui.ifil||'ok',IFIL)
       +(isTank(c)?seg('tmode',c.tmode||'bal',TMODE):gmOther(c)?'<span class="gmnote" title="이 특성은 힐 기준으로 추천해요">'+gic('img/role-dp.png')+'사냥은 '+(c._dsp===2?'첫째':'둘째')+' 특성('+esc(((D_CLS[c.cls].specs.find(x=>x.id===gmOther(c)))||{}).name||'')+')</span>':(W[c.cls]||{})[c.spec]&&W[c.cls][c.spec].heal&&SOLO[c.cls]?seg('gmode',c.gmode||'heal',[['heal','힐','파티·던전','img/role-hl.png'],['solo','사냥','혼자 레벨업','img/role-dp.png']]):c.cls==='warrior'&&c.spec==='fury'?seg('wset',c.wset==='2h'?'2h':'dw',WSET):'')+'</div>'}
@@ -8337,6 +8435,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='prepdg'){const O=c.prepOff=c.prepOff||{};if(O[k])delete O[k];else{if(!(ui._pdgs||[]).some(d=>d!==k&&!O[d])){toast('던전 하나는 남겨 두세요');return}O[k]=1}save();rerender(true);return}
   if(a==='rtgm'){ui.rtgm=1;rerender(true);return}
   if(a==='gsub'){ui.gsub=k;ui.gslot=null;ui.gmore=0;rerender(true);return}
+  /* ✨ 마부 칸: 안쪽 칸(추천·얻는 곳·하는 법) · 칸마다 고른 마부 · 다른 마부 펼치기 · 자료 다시 받기 */
+  if(a==='ensub'){ui.enTab=k;rerender(true);return}
+  if(a==='enpk'){const [sl,id]=String(k).split(':');ui.enPk=Object.assign({},ui.enPk,{[sl]:+id});rerender(true);return}
+  if(a==='enopen'){ui.enOpen=Object.assign({},ui.enOpen,{[k]:!(ui.enOpen||{})[k]});rerender(true);return}
+  if(a==='enretry'){enchLoad(true);rerender(true);return}
   if(a==='gmore'){ui.gmore=1;rerender(true);return}
   if(a==='cmpadd'){const id=+k;c.cmp=c.cmp||[];const i=c.cmp.indexOf(id);if(i>=0){c.cmp.splice(i,1);toast('비교에서 뺐어요')}else{c.cmp.push(id);if(c.cmp.length>3)c.cmp.shift();toast('⚖ 비교에 담았어요 ('+c.cmp.length+'/3) · 장비 › 비교')}save();rerender(true);return}
   if(a==='cmpgo'){ui.sheet=null;ui.tab='gear';ui.gsub='cmp';ui.gslot=null;render();window.scrollTo(0,0);return}
@@ -8547,7 +8650,7 @@ document.addEventListener('input',e=>{const t=e.target;if(t.dataset.c==='onb-nam
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&(e.target.dataset.c==='lv'||e.target.dataset.c==='onb-lv'))e.target.blur()});
 /* 단추처럼 쓰는 칸(role=button: 레벨업 「이 구간 퀘스트로 바뀌는 장비」 줄 등)도 Enter·스페이스로 누름 */
 document.addEventListener('keydown',e=>{const t=e.target;if((e.key!=='Enter'&&e.key!==' ')||!t||!t.getAttribute||t.getAttribute('role')!=='button'||!t.dataset||!t.dataset.a||/^(BUTTON|A|INPUT|TEXTAREA|SELECT|SUMMARY)$/.test(t.tagName))return;e.preventDefault();t.click()});
-try{const v=JSON.parse(sessionStorage.getItem(LSK('wfh_view'))||'null');if(v&&['home','gear','quest','dungeon','class','ah'].includes(v.tab)){ui.tab=v.tab;if(v.qmode)ui.qmode=v.qmode;if(typeof v.htab==='string')ui.htab=v.htab;if(typeof v.fvs==='string')ui.fvs=v.fvs;if(v.dr&&typeof v.dr==='object'&&!Array.isArray(v.dr)){const o={};Object.keys(v.dr).forEach(i=>{if(typeof v.dr[i]==='string'&&DG[v.dr[i]])o[i]=v.dr[i]});ui.dgRun=o}if(v.dg&&(v.tab==='dungeon'||(ui.dgRun||{})[(me()||{}).id]===v.dg/* 이 창에서 도는 던전은 다른 탭에서 새로고침해도 */)){ui.dg=v.dg;if(v.dga)ui.dga=[v.dg,v.dga]}{const c0=me();if(c0&&v.ci===c0.id){if(['up','rm','bag','cmp','fr'].includes(v.gsub))ui.gsub=v.gsub;if(v.dsp==='2')ui.dsp='2';if(['now','60','me'].includes(v.tlv))ui.tlv=v.tlv;if(MC_ORDER.includes(v.mc))ui.mc=v.mc;if(QK.some(x=>x[0]===v.mk))ui.mk=v.mk;/* 지역 키는 그릴 때 지역 목록(Z)에 있어야 씀(mapView) */if(typeof v.mz==='string'&&v.mz.includes('|'))ui.mz=v.mz;if(['near','now','left','all'].includes(v.mf))ui.mf=v.mf}}NAVW='새로고침 복원';if(v.tab==='quest'||v.tab==='dungeon')qdbLoad();if(v.tab==='dungeon')dggLoad()}}catch(e){}
+try{const v=JSON.parse(sessionStorage.getItem(LSK('wfh_view'))||'null');if(v&&['home','gear','quest','dungeon','class','ah'].includes(v.tab)){ui.tab=v.tab;if(v.qmode)ui.qmode=v.qmode;if(typeof v.htab==='string')ui.htab=v.htab;if(typeof v.fvs==='string')ui.fvs=v.fvs;if(v.dr&&typeof v.dr==='object'&&!Array.isArray(v.dr)){const o={};Object.keys(v.dr).forEach(i=>{if(typeof v.dr[i]==='string'&&DG[v.dr[i]])o[i]=v.dr[i]});ui.dgRun=o}if(v.dg&&(v.tab==='dungeon'||(ui.dgRun||{})[(me()||{}).id]===v.dg/* 이 창에서 도는 던전은 다른 탭에서 새로고침해도 */)){ui.dg=v.dg;if(v.dga)ui.dga=[v.dg,v.dga]}{const c0=me();if(c0&&v.ci===c0.id){if(['up','rm','bag','cmp','fr','ench'].includes(v.gsub))ui.gsub=v.gsub;if(v.dsp==='2')ui.dsp='2';if(['now','60','me'].includes(v.tlv))ui.tlv=v.tlv;if(MC_ORDER.includes(v.mc))ui.mc=v.mc;if(QK.some(x=>x[0]===v.mk))ui.mk=v.mk;/* 지역 키는 그릴 때 지역 목록(Z)에 있어야 씀(mapView) */if(typeof v.mz==='string'&&v.mz.includes('|'))ui.mz=v.mz;if(['near','now','left','all'].includes(v.mf))ui.mf=v.mf}}NAVW='새로고침 복원';if(v.tab==='quest'||v.tab==='dungeon')qdbLoad();if(v.tab==='dungeon')dggLoad()}}catch(e){}
 /* 앱 아이콘 꾹 눌러 바로가기(manifest shortcuts): ./?go=rec|side|gear|imp */
 {const go=new URLSearchParams(location.search).get('go');if(go){try{/* go만 지움 — ?qa(시험용 칸)는 남겨 새로고침해도 시험 칸 */history.replaceState(null,'',location.pathname+location.search.replace(/([?&])go=[^&#]*&?/,'$1').replace(/[?&]$/,'')+location.hash)}catch(e){}
   if(me()){if(go==='rec'||go==='side'){ui.tab='quest';ui.qmode='rec';ui.sheet=null}else if(go==='gear'){ui.tab='gear';ui.sheet=null}else if(go==='imp'){ui.sheet='imp'}if(ui.tab!=='dungeon')ui.dg=dgRunOf(me())/* 새로고침 복원이 던전 탭에서 보던 칩을 넣어도 다른 탭으로 열면 이 창의 도는 던전 */

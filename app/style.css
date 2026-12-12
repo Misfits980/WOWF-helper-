@@ -3115,3 +3115,57 @@ button.ahrcp{cursor:pointer}button.ahrcp:active{background:rgba(255,255,255,.04)
   #app.t-ah .ahpfc{flex-wrap:wrap;overflow:visible}
   #app.t-ah .ahseg.r7 button{font-size:12px;letter-spacing:-.3px}
 }
+/* ===== ✨ 마부 칸 (장비 탭 · enView) — 안쪽 칸 3개 · 칸마다 카드 · 얻는 곳 배지 · 하는 법 단계 */
+.gsub.g7{grid-auto-flow:row;grid-template-columns:repeat(4,1fr)}
+.ensg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 4px}
+.ensg button{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--mute);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.ensg button i{font-style:normal;font-size:17px;filter:grayscale(.7);opacity:.8}
+.ensg button.on{background:#3a2c16;color:var(--gold);border-color:var(--gold2)}
+.ensg button.on i{filter:none;opacity:1}
+.enic{display:inline-block;flex:none;width:30px;height:30px;border-radius:8px;background:#111 url(https://wow.zamimg.com/images/wow/icons/medium/inv_enchant_formulagood_01.jpg) center/cover;border:1px solid #6a5426;box-shadow:0 0 6px rgba(232,192,106,.25)}
+.enic.p{background-image:url(https://wow.zamimg.com/images/wow/icons/medium/spell_holy_weaponmastery.jpg);border-color:#8a6a2a}
+.enic.lg{width:40px;height:40px;border-radius:10px}
+.enintro .enbig{display:flex;align-items:center;gap:10px}
+.enbig .m,.enhd .m,.enrow .m,.ensrc .m,.ensteps .m{display:flex;flex-direction:column;min-width:0;flex:1}
+.enbig .m b{font-size:15px}.enbig .m small,.enhd .m small,.enrow .m small{color:var(--mute);font-size:12px}
+.enbig .r{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none}.enbig .r small{color:var(--mute);font-size:11px}
+.enintro .note{margin:8px 0 0}
+.enhd{display:flex;align-items:center;gap:10px}
+.enhd .m b{font-size:14.5px}.enhd .m small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.enwho{display:flex;align-items:center;gap:6px;flex:none;max-width:48%;padding:3px 8px 3px 3px;border-radius:999px;background:var(--bg);border:1px solid var(--gold2)}
+.enwho .enic{width:24px;height:24px;border-radius:6px}.enwho b{font-size:12.5px;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.enrow{position:relative;display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;padding:9px 10px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font:inherit;text-align:left;cursor:pointer}
+.enrow.on{border-color:var(--gold2);background:#2a2114;box-shadow:inset 0 0 0 1px rgba(232,192,106,.25)}
+.enrow .m b{font-size:14px;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.enrow .r{display:flex;align-items:baseline;gap:2px;flex:none}.enrow .r small{color:var(--mute);font-size:11px}
+.enrow .enp{font-size:11.5px;font-weight:800;color:#ffd27a;border:1px solid #8a6a2a;border-radius:6px;padding:0 6px;line-height:20px}
+.enbd{position:absolute;top:-8px;right:10px;font-style:normal;font-size:10.5px;font-weight:800;color:#1a140a;background:var(--gold);border-radius:999px;padding:1px 7px}
+.entg{font-style:normal;font-size:10px;font-weight:700;border-radius:5px;padding:0 5px;line-height:16px}.entg.new{color:#9cc8ff;border:1px solid #3b5f8a}
+.enalts .enrow{margin-top:10px;padding:7px 10px}.enalts .enrow .enic{width:26px;height:26px}
+.enmore{display:block;margin:8px auto 0;font-size:12.5px}
+.ennote{margin:6px 2px 0;font-size:12px}
+.enold{margin:6px 2px 0;font-size:11.5px}
+.enlg{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.enb{flex:none;font-style:normal;font-size:11.5px;font-weight:700;border-radius:7px;padding:2px 7px;white-space:nowrap;border:1px solid var(--line);color:var(--txt);background:var(--bg)}
+.enb.tr{color:#8bf08b;border-color:#3f7a3c}.enb.vd{color:#ffd27a;border-color:#8a6a2a}.enb.dr{color:#ff9a6a;border-color:#7a4a32}.enb.wd{color:#c7a3ff;border-color:#5a4383}
+.enb.rp{color:#9cc8ff;border-color:#3b5f8a}.enb.ah{color:var(--gold);border-color:var(--gold2)}.enb.no{color:var(--mute)}.enb.qs,.enb.fs,.enb.pp{color:#d8ccad}
+.enrn{margin:8px 0 0;font-size:12.5px}
+.ensrcs{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.ensrc{display:flex;align-items:flex-start;gap:8px;padding:7px 8px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.ensrc .enb{min-width:74px;text-align:center}
+.ensrc .m b{font-size:13.5px;font-weight:700}.ensrc .m small{color:var(--mute);font-size:12px}
+.ensteps{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ensteps li{display:flex;align-items:flex-start;gap:9px}
+.ensteps li>i{flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:800;color:#1a140a;background:var(--gold)}
+.ensteps .m b{font-size:13.5px}.ensteps .m small{color:var(--mute);font-size:12px;margin-top:2px}.ensteps .okt{color:#8bf08b}
+.ensteps em{flex:none;font-style:normal;font-size:11.5px;font-weight:700;border-radius:7px;padding:1px 7px;white-space:nowrap}.ensteps em.ok{color:#8bf08b;border:1px solid #3f7a3c}.ensteps em.no{color:#ff9a6a;border:1px solid #7a4a32}
+.ensteps.sm li>i{width:20px;height:20px;font-size:11px}
+.enmats{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.enmat{display:inline-flex;align-items:center;flex-wrap:wrap;gap:3px;padding:3px 7px 3px 3px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:12.5px;line-height:1.3;max-width:100%}
+.enmat.have{border-color:#3f7a3c}
+.enmat .mn{display:inline-flex;align-items:baseline;gap:3px}
+.enmat em{font-style:normal;color:var(--gold);font-weight:700;font-size:12px}
+.enmat small{color:var(--mute);font-size:10.5px}
+.enmat .hv{font-size:10.5px;color:#8bf08b}
+.enmat .enpr{font-size:11.5px;font-weight:600;margin-left:2px}.enmat .enpr.no{color:var(--mute);font-weight:400;font-size:10.5px}
+.enfaq{margin-top:10px}.enfaq summary{cursor:pointer;font-size:13px;font-weight:700;color:#d8ccad}

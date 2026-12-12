@@ -361,6 +361,174 @@ def _rcp():
     return rcp, mat, npc
 
 
+# 마부 효과 (포에버 수치 · rankedboost WoW Forever 마부 가이드, 2026-12-12 확인) — 점수용 능력치 · 효과형은 글만(점수 안 셈)
+# 키: 앱 STAT_KO 와 같음 · wd = 무기 공격력(앱에서 무기 속도로 나눠 초당 공격력) · crit 은 앱에서 치명타·주문 극대화 중 큰 쪽 무게
+_EN_FX = {
+    'Bracer': {'Inferior Stamina': {'sta': 2}, 'Minor Stamina': {'sta': 3}, 'Minor Spirit': {'spi': 3}, 'Minor Agility': {'agi': 3}, 'Minor Strength': {'str': 3},
+               'Minor Intellect': {'int': 3}, 'Minor Deflect': {'def': 3}, 'Minor Healing Power': {'heal': 8, 'sp': 3}, 'Lesser Stamina': {'sta': 4}, 'Lesser Spirit': {'spi': 4},
+               'Lesser Strength': {'str': 4}, 'Lesser Agility': {'agi': 4}, 'Lesser Intellect': {'int': 3}, 'Lesser Healing Power': {'heal': 16, 'sp': 6},
+               'Stamina': {'sta': 5}, 'Spirit': {'spi': 5}, 'Strength': {'str': 5}, 'Intellect': {'int': 5}, 'Agility': {'agi': 5},
+               'Greater Strength': {'str': 7}, 'Greater Agility': {'agi': 7}, 'Greater Stamina': {'sta': 7}, 'Greater Intellect': {'int': 7}, 'Greater Spirit': {'spi': 7},
+               'Deflection': {'def': 7}, 'Superior Strength': {'str': 9}, 'Superior Agility': {'agi': 9}, 'Superior Stamina': {'sta': 9}, 'Superior Intellect': {'int': 9},
+               'Superior Spirit': {'spi': 9}, 'Superior Deflection': {'def': 9}, 'Mana Regeneration': {'mp5': 4}, 'Healing Power': {'heal': 24, 'sp': 8},
+               'Greater Spellpower': {'sp': 16, 'heal': 16}},
+    'Chest': {'Inferior Stamina': {'sta': 2}, 'Minor Intellect': {'int': 2}, 'Lesser Stamina': {'sta': 3}, 'Lesser Intellect': {'int': 3}, 'Stamina': {'sta': 4},
+              'Intellect': {'int': 4}, 'Greater Stamina': {'sta': 6}, 'Greater Intellect': {'int': 6}, 'Superior Stamina': {'sta': 8}, 'Superior Intellect': {'int': 8},
+              'Major Stamina': {'sta': 10}, 'Major Intellect': {'int': 10},
+              'Minor Stats': {k: 1 for k in ('str', 'agi', 'sta', 'int', 'spi')}, 'Lesser Stats': {k: 2 for k in ('str', 'agi', 'sta', 'int', 'spi')},
+              'Stats': {k: 3 for k in ('str', 'agi', 'sta', 'int', 'spi')}, 'Greater Stats': {k: 4 for k in ('str', 'agi', 'sta', 'int', 'spi')}},
+    'Cloak': {'Minor Protection': {'armor': 10}, 'Lesser Protection': {'armor': 20}, 'Defense': {'armor': 30}, 'Greater Defense': {'armor': 60}, 'Superior Defense': {'armor': 70},
+              'Minor Agility': {'agi': 3}, 'Lesser Agility': {'agi': 3}, 'Agility': {'agi': 5}, 'Dodge': {'dodge': 1}},
+    'Gloves': {'Agility': {'agi': 7}, 'Strength': {'str': 7}, 'Greater Agility': {'agi': 10}, 'Greater Strength': {'str': 10}, 'Superior Agility': {'agi': 15},
+               'Superior Strength': {'str': 15}, 'Fire Power': {'fire': 20}, 'Frost Power': {'frost': 20}, 'Shadow Power': {'shadow': 20}, 'Arcane Power': {'arcane': 20},
+               'Holy Power': {'holy': 20}, 'Natural Power': {'nature': 20}, 'Healing Power': {'heal': 35, 'sp': 12}},
+    'Boots': {'Minor Agility': {'agi': 3}, 'Minor Stamina': {'sta': 3}, 'Lesser Agility': {'agi': 4}, 'Lesser Stamina': {'sta': 4}, 'Lesser Spirit': {'spi': 4},
+              'Agility': {'agi': 5}, 'Stamina': {'sta': 5}, 'Spirit': {'spi': 5}, 'Greater Agility': {'agi': 7}, 'Greater Stamina': {'sta': 7}},
+    'Shield': {'Minor Stamina': {'sta': 3}, 'Lesser Stamina': {'sta': 5}, 'Stamina': {'sta': 7}, 'Greater Stamina': {'sta': 9}, 'Excellent Stamina': {'sta': 12},
+               'Lesser Spirit': {'spi': 3}, 'Spirit': {'spi': 5}, 'Greater Spirit': {'spi': 7}, 'Superior Spirit': {'spi': 9}, 'Lesser Protection': {'armor': 30},
+               'Lesser Block': {'blockp': 2}, 'Critical Strike': {'crit': 1}},
+    'Weapon': {'Minor Striking': {'wd': 1}, 'Lesser Striking': {'wd': 2}, 'Striking': {'wd': 3}, 'Greater Striking': {'wd': 4}, 'Superior Striking': {'wd': 5},
+               'Strength': {'str': 15}, 'Agility': {'agi': 15}, 'Mighty Intellect': {'int': 22}, 'Mighty Spirit': {'spi': 22}, 'Spell Power': {'sp': 30, 'heal': 30},
+               'Healing Power': {'heal': 55, 'sp': 19}, "Winter's Might": {'frost': 15}},
+    '2H Weapon': {'Minor Impact': {'wd': 4}, 'Lesser Impact': {'wd': 5}, 'Impact': {'wd': 6}, 'Greater Impact': {'wd': 7}, 'Superior Impact': {'wd': 9},
+                  'Lesser Intellect': {'int': 5}, 'Lesser Spirit': {'spi': 5}, 'Major Intellect': {'int': 9}, 'Major Spirit': {'spi': 9}, 'Lesser Strength': {'str': 15},
+                  'Strength': {'str': 25}, 'Agility': {'agi': 25}, 'Mighty Spell Power': {'sp': 55, 'heal': 55}, 'Spellblasting': {'sp': 65, 'heal': 65},
+                  'Mighty Healing Power': {'heal': 100, 'sp': 34}},
+    'Necklace': {'Strength': {'str': 5}, 'Agility': {'agi': 5}, 'Spell Power': {'sp': 6, 'heal': 6}, 'Healing Power': {'heal': 11, 'sp': 4}},
+    'Off-Hand': {'Superior Intellect': {'int': 9}, 'Wisdom': {'int': 6, 'spi': 5}, 'Excellent Spirit': {'spi': 12}},
+}
+# 효과형·기타 마부: [종류, 설명] · 종류 p 효과형(무기 발동 등) · r 저항 · u 채집·낚시·이동 같은 편의 · a 흡수
+_EN_TX = {
+    ('Weapon', 'Crusader'): ['p', '공격할 때 가끔 잠깐 힘이 크게 오르고 생명력을 조금 회복해요'],
+    ('Weapon', 'Fiery Weapon'): ['p', '공격할 때 가끔 화염 피해 40'],
+    ('Weapon', 'Icy Chill'): ['p', '공격할 때 가끔 대상의 공격·이동 속도를 늦춰요'],
+    ('Weapon', 'Lifestealing'): ['p', '공격할 때 가끔 대상의 생명력을 빼앗아 회복해요'],
+    ('Weapon', 'Unholy Weapon'): ['p', '공격할 때 가끔 암흑 피해를 주고 대상의 공격력을 낮춰요'],
+    ('Weapon', 'Demonslaying'): ['p', '악마를 칠 때 가끔 기절시키고 피해를 줘요'],
+    ('Weapon', 'Minor Beastslayer'): ['p', '야수에게 주는 피해 +2'], ('Weapon', 'Lesser Beastslayer'): ['p', '야수에게 주는 피해 +6'],
+    ('Weapon', 'Lesser Elemental Slayer'): ['p', '정령에게 주는 피해 +6'],
+    ('Weapon', 'Insight'): ['p', '포에버 새 마부 · 효과는 게임 툴팁에서 확인해 주세요'], ('Weapon', 'Recovery'): ['p', '포에버 새 마부 · 효과는 게임 툴팁에서 확인해 주세요'],
+    ('Weapon', 'Revelation'): ['p', '포에버 새 마부 · 효과는 게임 툴팁에서 확인해 주세요'],
+    ('Chest', 'Minor Absorption'): ['a', '가끔 피해를 조금 흡수해요'], ('Chest', 'Lesser Absorption'): ['a', '가끔 피해를 흡수해요'], ('Chest', 'Absorption'): ['a', '가끔 피해를 흡수해요'],
+    ('Cloak', 'Minor Resistance'): ['r', '모든 저항 +2'], ('Cloak', 'Resistance'): ['r', '모든 저항 +3'], ('Cloak', 'Greater Resistance'): ['r', '모든 저항 +5'],
+    ('Cloak', 'Lesser Fire Resistance'): ['r', '화염 저항 +10'], ('Cloak', 'Fire Resistance'): ['r', '화염 저항 +12'], ('Cloak', 'Lesser Shadow Resistance'): ['r', '암흑 저항 +10'],
+    ('Cloak', 'Greater Fire Resistance'): ['r', '화염 저항 +15'], ('Cloak', 'Greater Nature Resistance'): ['r', '자연 저항 +15'],
+    ('Cloak', 'Stealth'): ['u', '은신이 조금 더 잘 돼요'], ('Cloak', 'Subtlety'): ['u', '위협 수준 2% 줄어요'],
+    ('Shield', 'Frost Resistance'): ['r', '냉기 저항 +8'],
+    ('Gloves', 'Minor Haste'): ['u', '공격·시전 속도 +1%'], ('Gloves', 'Threat'): ['u', '위협 수준 +2% (방어 전담에게)'],
+    ('Gloves', 'Fishing'): ['u', '낚시 +2'], ('Gloves', 'Herbalism'): ['u', '약초채집 +2'], ('Gloves', 'Mining'): ['u', '채광 +2'], ('Gloves', 'Skinning'): ['u', '무두질 +5'],
+    ('Gloves', 'Advanced Mining'): ['u', '채광 +5'], ('Gloves', 'Advanced Herbalism'): ['u', '약초채집 +5'], ('Gloves', 'Advanced Skinning'): ['u', '무두질 +10'],
+    ('Gloves', 'Riding Skill'): ['u', '탈것 속도가 조금 올라요'], ('Gloves', 'Lotus Claw'): ['u', '약초채집 편의 마부 · 효과는 게임 툴팁에서 확인해 주세요'],
+    ('Boots', 'Minor Speed'): ['u', '이동 속도 4% 빨라요'], ('Boots', 'Speed'): ['u', '이동 속도 8% 빨라요'],
+    ('Bracer', 'Lesser Deflection'): ['u', '방어 숙련이 올라요 · 수치는 게임 툴팁에서 확인해 주세요'],
+    ('Necklace', 'Deflection'): ['u', '방어 숙련이 올라요 · 수치는 게임 툴팁에서 확인해 주세요'],
+    ('2H Weapon', 'Lesser Agility'): ['u', '민첩성이 올라요 · 수치는 게임 툴팁에서 확인해 주세요'],
+}
+_EN_SL = {'Bracer': 'wr', 'Chest': 'ch', 'Cloak': 'ba', 'Gloves': 'ha', 'Boots': 'fe', 'Weapon': 'w1', '2H Weapon': 'w2', 'Shield': 'sd', 'Off-Hand': 'oh', 'Necklace': 'ne'}
+# 한국어 이름이 자료에 없는 포에버 새 마부 (같은 계열 이름에 맞춤)
+_EN_KO = {'Enchant 2H Weapon - Lesser Agility': '양손 무기 마법부여 - 하급 민첩성', 'Enchant 2H Weapon - Lesser Strength': '양손 무기 마법부여 - 하급 힘',
+          'Enchant 2H Weapon - Strength': '양손 무기 마법부여 - 힘', 'Enchant 2H Weapon - Mighty Healing Power': '양손 무기 마법부여 - 강력한 치유력',
+          'Enchant 2H Weapon - Mighty Spell Power': '양손 무기 마법부여 - 강력한 주문력'}
+_EN_Z = {41: '죽음의 고개'}
+_EN_OLDR = {'화산 심장부', '검은날개 둥지', '줄구룹', '안퀴라즈 사원', '안퀴라즈 폐허', '낙스라마스'}
+
+
+def _ench():
+    """장비 탭 「✨ 마부」 (2026-12-12 사용자 「마부 추천이랑 어디서 얻는지 어떻게 하는지 칸을 나눠서」, 앱 enchLoad · data/ench.json)
+    e [{i 주문 번호, s 부위, n 짧은 이름, f 전체 이름, k 숙련도, st 능력치, x [종류, 설명], w 새·바뀐 마부, c 교관 비용(동, 교관에게 배우면), o 배우는 법 코드,
+        r [[재료 번호, 개수]], t 도구, rc [{i 주문식 번호, n 이름, q 등급, k 숙련, o 코드, d [[지역, 몹]], v [상인 번호], rp [세력, 단계]}]}]
+    m {재료 번호: [이름, 아이콘, 등급, 얻는 법 종류]} · n {상인 번호: [이름, 직함, 진영, 지역, x, y]}"""
+    rp_ = ROOT / 'data' / 'wythic' / 'recipes.json'
+    if not rp_.exists():
+        return {'e': [], 'm': {}, 'n': {}}
+    pf = (json.loads(rd(rp_)).get('profs') or {}).get('enchanting') or {}
+    NPC_ = json.loads(rd(Q / 'recipe-npcs.json')) if (Q / 'recipe-npcs.json').exists() else {}
+    REP = {}
+    if (Q / 'rep-items.txt').exists():
+        for l in rd(Q / 'rep-items.txt').splitlines():
+            f = l.split('|')
+            if len(f) >= 3 and f[0].isdigit():
+                REP[int(f[0])] = [int(f[1]), int(f[2])]
+    SUB = {'Enchanter': '마법부여사', 'Supply Officer': '보급관', 'Quartermaster': '병참장교'}
+    mats = pf.get('mats') or {}
+    E, M, N = [], {}, {}
+    for sp in pf.get('spells') or []:
+        nm = sp.get('name') or ''
+        m = re.match(r'Enchant (.+?) - (.+)$', nm)
+        if not m or m.group(1) not in _EN_SL:
+            continue
+        grp, en = m.group(1), m.group(2)
+        ko = sp.get('nameKo') or ''
+        if not re.search('[가-힣]', ko):
+            ko = _EN_KO.get(nm, '')
+        if not ko:
+            continue
+        o = {'i': sp['id'], 's': _EN_SL[grp], 'n': ko.split(' - ', 1)[-1].strip(), 'f': ko, 'k': sp.get('learnedat') or 0}
+        st = (_EN_FX.get(grp) or {}).get(en)
+        if st:
+            o['st'] = st
+        tx = _EN_TX.get((grp, en))
+        if tx:
+            o['x'] = tx
+        if not st and not tx:
+            continue
+        if sp.get('status') in ('new', 'updated'):
+            o['w'] = 1 if sp['status'] == 'new' else 2
+        src = list(sp.get('source') or [])
+        if 6 in src and sp.get('trainingcost') is not None:
+            o['c'] = sp['trainingcost']
+        if src:
+            o['o'] = src
+        o['r'] = [[x['id'], x.get('qty') or 1] for x in sp.get('reagents') or [] if x.get('id')]
+        if sp.get('tools'):
+            t = [t if isinstance(t, str) else (t.get('nameKo') or t.get('name') or '') for t in sp['tools']]
+            t = [x for x in t if x and re.search('[가-힣]', x)]
+            if t:
+                o['t'] = t
+        rcs = []
+        for rc in sp.get('recipes') or []:
+            rn = rc.get('nameKo') or ''
+            if not re.search('[가-힣]', rn):
+                rn = '주문식: ' + ko
+            vs = [str(v) for v in rc.get('npcs') or [] if str(v) in NPC_]
+            for v in vs:
+                r_ = NPC_[v]
+                N[v] = [r_[0], SUB.get(r_[1], r_[1] if re.search('[가-힣]', r_[1] or '') else '').replace('\xa0', ' ')] + r_[2:]
+            d = []
+            for x in rc.get('sources') or []:
+                z = x.get('zone') or _EN_Z.get(x.get('z')) or ''
+                mob = x.get('npc') or ''
+                if vs and (not re.search('[가-힣]', mob) or any(NPC_[v][0] == mob for v in vs)):
+                    continue  # 상인으로 이미 나옴 (영어 이름 Gorhak 같은 것 포함)
+                if z or mob:
+                    d.append([z, mob if re.search('[가-힣]', mob) else ''])
+            r = {'i': rc.get('id') or 0, 'n': rn, 'q': rc.get('quality') or 1, 'k': rc.get('skill') or 0}
+            if rc.get('source'):
+                r['o'] = rc['source']
+            if d:
+                r['d'] = d[:5]
+            if vs:
+                r['v'] = vs[:8]
+            if r['i'] in REP:
+                r['rp'] = REP[r['i']]
+            # 포에버에 없는 레이드(화산 심장부·안퀴라즈 등, 11/23 용현 결정: 포에버 레이드는 Barrow Deeps·하이잘 정상·오닉시아)에서만 나오는 주문식
+            if d and not vs and all(z in _EN_OLDR for z, _ in d) and not set(r.get('o') or []) - {2}:
+                r['x'] = 1
+            # 이름만 있고 아무 출처도 없는 주문식(교관에게 배우는 것과 이름이 같은 묶음 등)은 빼요
+            if r.get('o') or d or vs:
+                rcs.append(r)
+        if rcs:
+            o['rc'] = rcs[:3]
+        E.append(o)
+        for x in o['r']:
+            mm = mats.get(str(x[0])) or {}
+            if mm and str(x[0]) not in M:
+                M[str(x[0])] = [mm.get('nameKo') or mm.get('name') or '', mm.get('icon') or '', mm.get('quality') or 1,
+                                [k for k in dict.fromkeys(g.get('k') for g in mm.get('origin') or []) if k][:3]]
+    print('마부', len(E), '· 재료', len(M), '· 상인', len(N))
+    return {'e': E, 'm': M, 'n': N}
+
+
 def _ahcraft():
     """경매장 「팔면 이득」 제작법 (앱 홈 → 경매장, 열 때만 받음): data/wythic/recipes.json 의 만드는 물건이 있는 제작법 전부
     한 줄 = 만든 물건|최소 개수|최대 개수|전문기술|배우는 숙련|재료*개수,…|상인 재료(번호,… · ~번호 = 상인도 팔지만 다른 데서도 얻음) — 상인 값은 앱에서 되팔이 값 × 4(어림)"""
@@ -2365,6 +2533,9 @@ _RC3 = _rcp()
 (ROOT / 'data' / 'rcp.json').write_text(json.dumps({'r': _RC3[0], 'm': _RC3[1], 'n': _RC3[2]}, ensure_ascii=False, separators=(',', ':'), sort_keys=True), encoding='utf-8')
 (ROOT / 'data' / 'tip.json').write_text(json.dumps(_tips(), ensure_ascii=False, separators=(',', ':'), sort_keys=True), encoding='utf-8')
 DVER = {k: fp(v) for k, v in {'rcp': 'data/rcp.json', 'tip': 'data/tip.json', 'fq': 'data/forg/quests.jsonl', 'rw': 'data/forg/rewards.jsonl', 'qdb': 'data/qdb/quests.jsonl', 'dgg': 'data/forg/dungeon-guide.json', 'm3': 'data/guides/dungeon-maps3d.json', 'rp': 'data/guides/dungeon-replays.json', 'fdt': 'data/guides/fdt-map.json', 'world': 'data/qdb/world.json', 'wy': 'data/wythic/dungeons.json', 'bag': 'data/qdb/item-bag.txt'}.items()}
+# 장비 탭 「✨ 마부」 (data/ench.json, 앱 enchLoad — 마부 칸을 열 때만 받음)
+(ROOT / 'data' / 'ench.json').write_text(json.dumps(_ench(), ensure_ascii=False, separators=(',', ':'), sort_keys=True), encoding='utf-8')
+DVER['ench'] = fp('data/ench.json')
 # 경매장 「팔면 이득」 제작법 (data/ah-craft.txt, 앱 ahCraftLoad)
 (ROOT / 'data' / 'ah-craft.txt').write_text(_ahcraft(), encoding='utf-8')
 DVER['ahc'] = fp('data/ah-craft.txt')
