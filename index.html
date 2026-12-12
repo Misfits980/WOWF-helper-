@@ -4874,10 +4874,15 @@ button.mr2li{cursor:pointer}
 .grmcv{flex:none;font-style:normal;color:var(--mute);transition:transform .15s}
 details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 .klghd{margin-bottom:6px}
+/* 🧭 로드맵 탭 4개 (2026-12-12 「로드맵이 너무 길어」) — 장비 탭 「바꿀 것…」 줄 바로 아래 */
+.rmtabs{margin:6px 0 8px}
+.rmtabs button .gic.lg{width:26px;height:26px}
+.rmsub{margin:2px 0 8px}
+.rmsub button.on{border-color:#e8c06a;background:linear-gradient(#4a3818,#2e2412);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(232,192,106,.35)}
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=4d710e69" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* vc2ff9f @12/12 10:48 */
+<script>/* vb67c47 @12/12 10:52 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -4891,7 +4896,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 /* 아이폰 상태 표시줄 높이 시험(주소에 ?sat=59): 컴퓨터 브라우저엔 상태 표시줄이 없어 위쪽 여백(--sat)을 직접 넣어 봄 */{const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/12 10:48';
+const BUILD='12/12 10:52';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -7786,13 +7791,14 @@ function rmTierCard(c){if(!PVE||!QDB)return '';const T=rmTier(c);if(!T)return ''
   const sum=L<60?[T.base&&lv0<99?'0티어 '+lv0+'레벨부터':'',lv5?'0.5티어 '+lv5+'레벨부터':''].filter(Boolean).join(' · ')+' 준비':[T.base?'0티어 '+n0+'/'+N0:'','0.5티어 '+n5+'/'+ups.length].filter(Boolean).join(' · ')+' 모음';
   return '<details id="rm-tier" class="card grmb fold grmtier"'+(ui.grmtier?' open':'')+' data-tg="grmtier"><summary class="grmbh"><b>🧩 0티어·0.5티어 준비</b><small>'+esc(sum)+'</small></summary>'
     +(G.length?'<p class="grmsub">순서</p>'+G.map((g,i)=>'<div class="grml"><span>'+(i+1)+'</span>'+g+'</div>').join(''):'')+body+'</details>'}
-function rmView(c){if(!QDB){qdbLoad();return '<div class="card"><p class="note">퀘스트 자료를 불러오는 중이에요…</p></div>'}
+function rmView(c,opt){if(!QDB){qdbLoad();return '<div class="card"><p class="note">퀘스트 자료를 불러오는 중이에요…</p></div>'}
   const mode=ui.ifil||'ok';const R=rmPlan(c,mode);const have=id=>Object.values(c.eq||{}).includes(id)||!!ownedOf(c,id);const sp=specOf(c);
   const row=(slot,it)=>{const r=rmSrc(it);const h=have(it.id);const lv=R.eff.get(it.id)||obOf(it,mode)||it.lv;
     return '<button class="grmr'+(h?' own':'')+'" data-a="info" data-k="'+it.id+'">'+itIcon(it)+'<span class="m"><b>'+itName(it)+'</b><span>'+esc((SLOT_KO[slot]||'').replace(/ \d$/,''))+' · '+esc(r.t)+'</span></span><em>'+(h?'✓':lv>c.lv?lv:'')+'</em></button>'};
   /* 맨 위: 🎯 부위별 목표 템 · 🧩 0티어·0.5티어 준비 (2026-12-03) — 아래 기존 카드는 그대로 */
   /* 2026-12-12 정돈: 맨 위 바로 가기 칩(카드마다 id) · 🎯 로드맵 템 퀘스트는 목표 템 바로 아래 · 🗺 단계는 번호 동그라미+모음 막대 · 60에서 목표 템과 거의 같은 단계는 접음 */
-  const L=c.lv;const leg=legBuildCard(c,'rm');let h=methRoad(c)+(leg?'<div id="rm-leg">'+leg+'</div>':'')+rmGoalCard(c,R,mode)+gqCard(c,1)+rmTierCard(c);
+  /* 2026-12-12 사용자 「로드맵이 너무 길어」 → 탭 4개(할 일 · 장비 · 유산 · 세트·평판)로 나눠 한 번에 한 칸만 */
+  const L=c.lv;const leg=legBuildCard(c,'rm');const T={do:methRoad(c),leg:leg?'<div id="rm-leg">'+leg+'</div>':''};const P={goal:rmGoalCard(c,R,mode)+gqCard(c,1),tier:rmTierCard(c)};let h='';
   const gIds=new Set(PVE&&QDB&&L>=60?Object.values(rmGoals(c,R)||{}).map(g=>g&&g.it&&g.it.id).filter(Boolean):[]);
   h+='<div class="card grmh" id="rm-band"><h3>🗺 60까지 장비 로드맵</h3><p class="note">'+esc((sp?sp.name+' ':'')+(CINFO[c.cls]||[])[0])+' · 구간마다 모을 것 · ✓ 있음 · 숫자 = 얻는 레벨</p></div>';
   if(!R.bands.length)h+='<div class="card"><p class="note">지금 장비보다 좋은 게 없어요.</p></div>';
@@ -7802,6 +7808,7 @@ function rmView(c){if(!QDB){qdbLoad();return '<div class="card"><p class="note">
       const hd='<span class="grmn'+(got===b.picks.length&&got?' ok':'')+'">'+(got===b.picks.length&&got?'✓':i+1)+'</span><span class="m"><b>'+lv+'</b><small>'+esc(dup?'🎯 부위별 목표 템과 거의 같아요 · '+b.picks.length+'칸':P.join(' · ')+(got?' · '+got+'/'+b.picks.length+' 있음':' · '+b.picks.length+'칸'))+'</small>'+mrBar(got,b.picks.length)+'</span>';
       const body=b.picks.map(p=>row(p.slot,p.it)).join('');
       return i<2&&!dup?'<div class="card grmb"><div class="grmbh grmbh2">'+hd+'</div>'+body+'</div>':'<details class="card grmb fold"><summary class="grmbh grmbh2">'+hd+'<i class="grmcv">⌄</i></summary>'+body+'</details>'}).join('')+'</div>';
+  P.band=h;h='';
   /* 티어 세트: 로드맵·마지막 목표에 들어간 세트 + 그 세트로 바꾸는 바탕 세트 + 이미 모으는 세트 */
   {const {S}=setsIdx();const fin=new Set(Object.values(R.final));const inPlan=new Set(R.bands.flatMap(b=>b.picks.map(p=>p.it.id)).concat([...fin]));const UQ=rmUpQ();
     /* 세트는 부위 이름으로 묶임(같은 이름 다른 번호 — 포에버 새 부위) */const inNm=new Set([...inPlan].map(id=>IT.get(id)&&IT.get(id).nm).filter(Boolean));const c60=Object.assign({},c,{lv:60});const bonOn=so=>so&&so.k>0&&so.o.bon.some(([n])=>n<=so.k);/* 최종 목표에 든 부위(fp)로 효과가 켜지나(사용자 결정 2026-12-03 「최종 목표 기준」) */const bonF=so=>!!so&&bonOn({k:(so.fp||so.use).length,o:so.o});
@@ -7825,6 +7832,7 @@ function rmView(c){if(!QDB){qdbLoad();return '<div class="card"><p class="note">
       else{note=up?'장비를 내고 바꾸는 세트':isBase?'던전에서 모으는 세트':'';body=o.ps.map(it=>it?row(slOf(it),it):'').join('')}
       return '<div class="grmsc"><div class="grmsh"><b>'+esc(o.n)+'</b><em>'+n+'/'+o.N+'</em></div>'+(note?'<p class="note">'+esc(note)+'</p>':'')+body
         +'<details class="grmbon"><summary>세트 효과</summary>'+o.bon.map(([k,t2])=>'<p class="'+(n>=k?'on':'')+'"><b>('+k+')</b> '+esc(t2)+'</p>').join('')+'</details></div>'}).join('')+'</div>'}
+  P.set=h;h='';
   /* 🏅 평판으로 얻는 것 */
   {const RP=rmRep(c,R,mode);const nf=x=>Math.round(x).toLocaleString();
     if(RP.length)h+='<div class="card grmrep" id="rm-rep"><h3>🏅 평판으로 얻는 것</h3>'+RP.map(f=>{const nowT=f.cur?repNm(f.st)+' '+nf(f.val-(REP_ST.find(x=>x[0]===f.st)||[0,'',0])[2])+'/'+nf((REP_ST.find(x=>x[0]===f.st)||[0,'',0,1])[3]-(REP_ST.find(x=>x[0]===f.st)||[0,'',0])[2]):'지금 평판 모름';
@@ -7837,13 +7845,20 @@ function rmView(c){if(!QDB){qdbLoad();return '<div class="card"><p class="note">
       const canOn=f.fid&&f.F&&!f.F.pvp&&!f.F.craft;const onF=!!(c.repOn||{})[f.fid];
       return '<div class="grmsc"><div class="grmsh"><b>'+esc(f.fac)+'</b><em>'+esc(repNm(f.target))+' 필요</em></div><p class="note">'+esc(nowT)+(f.need>0&&f.cur?' · '+nf(f.need)+' 남음':'')+'</p>'
         +f.items.map(x=>row(Object.keys(R.final).find(k=>R.final[k]===x.it.id)||slOf2(x.it),x.it)).join('')+lines.join('')+(canOn?'<button class="btn sm'+(onF?' ghost':'')+' grmon" data-a="rpon" data-k="'+f.fid+'">'+(onF?'평판 퀘스트 동선에서 빼기':'평판 퀘스트 동선에 넣기')+'</button>':'')+'</div>'}).join('')+'</div>'}
+  P.rep=h;h='';
   /* 부위별 최종 목표 (60) */
   {const F=SLOTS.filter(([sl])=>R.final[sl]&&IT.get(R.final[sl]));const n=F.filter(([sl])=>have(R.final[sl])).length;
     if(F.length)h+='<details id="rm-fin" class="card grmfin fold"'+(ui.grmfin?' open':'')+' data-tg="grmfin"><summary><b>✅ 60레벨 최종 목표</b> <small class="mute">'+n+'/'+F.length+' 모음</small></summary>'+F.map(([sl])=>row(sl,IT.get(R.final[sl]))).join('')+'</details>'}
 
-  /* 바로 가기 칩: 있는 카드만 */
-  const NAV=[['rm-road','🧭','할 일'],['rm-leg','✨','유산'],['rm-goal','🎯','목표 템'],['rm-tier','🧩','0.5티어'],['rm-band','🗺','단계'],['rm-set','🛡','세트'],['rm-rep','🏅','평판'],['rm-fin','✅','60 목표']].filter(x=>h.includes('id="'+x[0]+'"'));
-  return (NAV.length>2?'<div class="rmnav">'+NAV.map(x=>'<button data-a="rmjump" data-k="'+x[0]+'"><i>'+x[1]+'</i>'+x[2]+'</button>').join('')+'</div>':'')+h}
+  P.fin=h;
+  /* 2026-12-12 사용자 「버튼마다 보여줘 그 밑에 계속 있어서 하지 말고」 → 장비·세트 칸 안의 작은 버튼도 누른 것만 보임 */
+  const SUB={gear:[['goal','🎯','목표 템'],['tier','🧩','0.5티어'],['band','🗺','단계']],set:[['set','🛡','세트'],['rep','🏅','평판'],['fin','✅','60 목표']]};
+  ['gear','set'].forEach(k=>{SUB[k]=SUB[k].filter(x=>P[x[0]]);T[k]=SUB[k].length?1:''});
+  const TB=[['do','ability_warrior_charge','할 일'],['gear','img/ui-shield.png','장비'],['leg','inv_misc_book_11','유산'],['set','inv_chest_plate03','세트·평판']].filter(x=>T[x[0]]);
+  const tb=TB.some(x=>x[0]===ui.rmtab)?ui.rmtab:'do';let body=T[tb];
+  if(SUB[tb]){const S=SUB[tb];const sk=(ui.rmsub||{})[tb];const cur=S.some(x=>x[0]===sk)?sk:S[0][0];/* 세트·60 목표는 접힌 카드라 그 칸만 볼 땐 펼침 */
+    body=(tb==='gear'?(opt||''):'')+(S.length>1?'<div class="rmnav rmsub">'+S.map(x=>'<button class="'+(cur===x[0]?'on':'')+'" data-a="rmsub" data-k="'+tb+':'+x[0]+'"><i>'+x[1]+'</i>'+x[2]+'</button>').join('')+'</div>':'')+P[cur].replace(/(<details id="rm-(?:fin|tier)" class="[^"]*")(?: open)?/,'$1 open')}
+  return '<div class="ksec rmtabs" role="tablist">'+TB.map(x=>'<button role="tab" aria-selected="'+(tb===x[0])+'" class="'+(tb===x[0]?'on':'')+'" data-a="rmtab" data-k="'+x[0]+'">'+gic(x[1],'lg')+'<span>'+x[2]+'</span></button>').join('')+'</div>'+body}
 function gear(c){/* 퀘스트 자료가 있어야 다른 직업·호드·이미 끝낸 퀘스트 보상을 거름 (장비 탭에서 새로고침·바로가기로 바로 열 때도) → 다 받으면 qdbLoad가 다시 그림 */if(!QDB)qdbLoad();/* 툴팁 코드 길 안내(S)도 퀘스트 탭과 같은 동선이 되게 비행 경로·여관 자료(WLD)도 받음 */if(!WLD)wldLoad();const L=c.lv,w=wOf(c);const C=CINFO[c.cls];const sp=specOf(c);
   {const oc=dspOther(c);ui._both=oc?new Set(SLOTS.flatMap(([s])=>offLocked(oc,s)?[]:bestFor(oc,s,L,ui.ifil||'ok').slice(0,6).map(x=>x.it.id))):null}
   const ups=new Set(SLOTS.map(x=>x[0]).filter(s=>!offLocked(c,s)&&bestFor(c,s,L,ui.ifil).length));
@@ -7870,7 +7885,7 @@ function gear(c){/* 퀘스트 자료가 있어야 다른 직업·호드·이미 
   /* 가방 자료가 없는 캐릭터의 「내 가방」(가방 있는 캐릭터에서 바꾸고 왔거나 새로고침으로 이어 볼 때)은 「바꿀 것」으로 — 예전엔 아무 칸도 안 켜진 채 가져오기 카드만 보였음 */if(ui.gsub==='soon'||ui.gsub==='stat'||ui.gsub==='bag'&&!c.bag)ui.gsub='up';const gs=ui.gslot&&!offLocked(c,ui.gslot)?'me':(ui.gsub||'up');
   const gTabs=[['up','img/ui-shield.png','바꿀 것',RL.rows.length]].concat(PVE?[['rm','inv_misc_map_01','로드맵','']]:[]).concat(c.bag?[['bag','inv_misc_bag_08','내 가방',bagAll(c).filter(x=>x.ok&&x.g>.5).length||'']]:[]).concat([['cmp','img/ui-target.png','찜·비교',((c.wish||[]).length+cmpN)||''],['fr','spell_holy_prayeroffortitude','친구',frList(c).length||'']]).concat(PVE?[['raid','inv_misc_head_dragon_01','레이드','']]:[]);
   h+='<div class="gsub'+(gTabs.length>5?' g6':gTabs.length>4?' g5':'')+'">'+gTabs.map(x=>'<button class="'+(gs===x[0]?'on':'')+'" data-a="gsub" data-k="'+x[0]+'">'+gic(x[1],'lg')+'<span>'+x[2]+(x[3]!==''&&x[3]!==undefined?' <b>'+x[3]+'</b>':'')+'</span></button>').join('')+'</div>';
-  if(gs==='rm'&&PVE){h+='<div class="gopt">'+'<span class="gseg">'+IFIL.map(o=>'<button class="'+((ui.ifil||'ok')===o[0]?'on':'')+'" data-a="ifil" data-k="'+o[0]+'" title="'+esc(o[2]||'')+'"><span>'+o[1]+'</span></button>').join('')+'</span></div>'+rmView(c);return h+'</div></div>'}
+  if(gs==='rm'&&PVE){/* 받기 필터는 장비 탭 안에서만(할 일·유산 칸엔 상관없음) */h+=rmView(c,'<div class="gopt">'+'<span class="gseg">'+IFIL.map(o=>'<button class="'+((ui.ifil||'ok')===o[0]?'on':'')+'" data-a="ifil" data-k="'+o[0]+'" title="'+esc(o[2]||'')+'"><span>'+o[1]+'</span></button>').join('')+'</span></div>');return h+'</div></div>'}
   if(gs==='raid'&&PVE){h+=raidPrep(c);return h+'</div></div>'}
   if(gs==='cmp'){h+=cmpView(c);return h+'</div></div>'}
   if(gs==='bag'){h+=bagView(c);return h+'</div></div>'}
@@ -10613,7 +10628,7 @@ function methRoad(c){const R=typeof D_METH!=='undefined'&&D_METH.road;if(!R)retu
     if(X&&X.T.q){b+='<p class="mr2h">🏆 내 T1'+(X.st?' 「'+esc(X.st[0])+'」':'')+' <small>'+t1n+'/'+t1N+' 받음 · 점을 누르면 진행이 바뀌어요</small></p><div class="mr2t1">'+X.T.q.map(r=>{const v=P1[r[0]]|0;return '<button class="v'+v+'" data-a="t1q" data-k="'+esc(r[0])+'" aria-label="'+esc(r[0])+' 진행 바꾸기"><span>'+(v===3?'✓':v===2?'📜':v===1?'🎟':'')+'</span><b>'+esc(r[0])+'</b><small>'+esc(T1S[v].replace(/^\S+ /,''))+'</small></button>'}).join('')+'</div>'
       +'<div class="mr2ex"><p>레이드에서 <b>'+esc(X.gn)+'</b> 증표 → '+esc(X.T.npc)+'(하이잘 산)에게 내고 부위 퀘스트 → 60 던전 한 판</p></div>'}
     {const LB=typeof D_LEG!=='undefined'&&(D_LEG.builds||[]).find(x=>x.k==='raid');if(LB)b+='<div class="mr2ex"><p>✨ 60이 되면 유산 포인트를 던전·레이드 빌드('+LB.p.map(([k,v])=>legNd(k)[0]+' '+v).join(' · ')+')로 다시 찍어요 — 재능은 60에서 효과가 없어요</p></div>'}
-    b+='<div class="efft">'+go('quest:tier','티어 퀘스트 칸')+'<button class="q" data-a="tab" data-k="dungeon">레이드 템 목록 ›</button>'+(ui.tab==='gear'?'':go('home:leg','유산 찍는 법'))+'</div>'}
+    b+='<div class="efft">'+go('quest:tier','티어 퀘스트 칸')+'<button class="q" data-a="tab" data-k="dungeon">레이드 템 목록 ›</button>'+(ui.tab==='gear'?'<button class="q" data-a="rmtab" data-k="leg">유산 찍는 법 ›</button>':go('home:leg','유산 찍는 법'))+'</div>'}
   return '<div class="card mroad mr2" id="rm-road"><div class="mr2hd"><span class="mr2i lg" style="background-image:url('+ICO('classicon_'+c.cls)+')"></span><span class="m"><b>'+esc(c.name||C[0]||'')+'의 레이드까지 로드맵</b><small>'+L+'레벨 '+esc((sp?sp.name+' ':'')+(C[0]||''))+' · 단계를 눌러 봐요</small></span></div>'
     +'<div class="jy2 efjy">'+ST.map((x,i)=>'<button class="jn2'+(i===stg&&!x.dn?' now':'')+(i===si&&i!==stg?' sel':'')+(x.dn?' dn':'')+'" data-a="rdst" data-k="'+i+'" aria-pressed="'+(i===si)+'"><span class="c" style="background-image:url('+ICO(x.ic)+')"></span>'+(x.dn?'<span class="nb ok">✓</span>':i===stg?'<span class="nb">지금</span>':'')+'<b>'+(i+1)+'. '+esc(x.nm)+'</b><small>'+esc(x.sm)+'</small></button>').join('')+'</div>'
     +'<div class="scroll2 efsc mr2sc"><span class="efm" style="background-image:url('+ICO(s.ic)+')"></span><div class="k">'+(si+1)+'단계'+(s.dn?' · ✓ 끝냈어요':si===stg?' · 지금 할 일':'')+'</div><h3>'+esc(s.full)+'</h3><div class="efwhy">'+esc(s.why)+'</div><div class="mr2b">'+b+'</div>'
@@ -12605,6 +12620,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='t1q'){if(!c)return;c.t1q=c.t1q||{};const v=((c.t1q[k]|0)+1)%4;if(v)c.t1q[k]=v;else delete c.t1q[k];if(!Object.keys(c.t1q).length)delete c.t1q;save();rerender(true);return}
   if(a==='ef'){ui.ef=k;rerender(true);return}
   if(a==='rdst'){const n=+k;if(n>=0&&n<3)ui.rdst=n;rerender(true);return}
+  if(a==='rmsub'){const [t,v]=String(k).split(':');if(['gear','set'].includes(t)&&['goal','tier','band','set','rep','fin'].includes(v)){ui.rmsub=Object.assign({},ui.rmsub,{[t]:v})}rerender(true);return}
+  if(a==='rmtab'){if(['do','gear','leg','set'].includes(k))ui.rmtab=k;rerender(true);const t=document.querySelector('.rmtabs');if(t){const hd=document.querySelector('header,.top,.hdr');const y=t.getBoundingClientRect().top+scrollY-((hd&&hd.offsetHeight)||70)-8;if(scrollY>y)scrollTo({top:y})}return}
   if(a==='rmjump'){const el=document.getElementById(k);if(el){if(el.tagName==='DETAILS')el.open=true;const hd=document.querySelector('header,.top,.hdr');const y=el.getBoundingClientRect().top+scrollY-((hd&&hd.offsetHeight)||70)-8;scrollTo({top:y,behavior:'smooth'})}return}
   if(a==='efst'){const n=+k;if(n>=0)ui.efst=n;rerender(true);return}
   if(a==='efr'){ui.efr=+k||5;rerender(true);return}
