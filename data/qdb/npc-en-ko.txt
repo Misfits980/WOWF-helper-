@@ -168,7 +168,7 @@ Morganth|모건스
 Stitches|누더기
 Verner Osgood|베르너 오스구드
 Imp|임프
-Felhunter|지옥사냥개
+Felhunter|무엇인가
 Murloc Flesheater|멀록 청소부
 Redridge Mongrel|붉은마루일족 싸움꾼
 Redridge Poacher|붉은마루일족 밀렵꾼
@@ -1170,7 +1170,7 @@ Deathguard Morris|죽음경비병 모리스
 Deathguard Cyrus|죽음경비병 키루스
 Anduin Wrynn|안두인 린
 Highlord Bolvar Fordragon|대영주 볼바르 폴드라곤
-Lady Katrana Prestor|여군주 오닉시아
+Lady Katrana Prestor|여군주 카트라나 프레스톨
 Grand Admiral Jes-Tereth|총사령관 제스테레스
 Mithras Ironhill|미트라 아이언힐
 Caledra Dawnbreeze|칼레드라 다운브리즈
@@ -5110,7 +5110,7 @@ Bloodmage Lynnore|혈법사 린노어
 Suffering Highborne|괴로워하는 명가의 원혼
 Anguished Highborne|고통받는 명가의 원혼
 Goblin Land Mine|고블린 지뢰
-Dark Whelpling|작은 암흑 새끼용
+Dark Whelpling|무엇인가
 Crimson Whelpling|작은 붉은 새끼용
 Emerald Whelpling|작은 에메랄드 새끼용
 Bronze Whelpling|작은 청동 새끼용
@@ -5122,7 +5122,7 @@ Dart Frog|황소개구리
 Island Frog|섬개구리
 Great Horned Owl|큰뿔부엉이
 Snowy Owl|흰부엉이
-Hawk Owl|솔부엉이
+Hawk Owl|무엇인가
 Eagle Owl|솔부엉이
 Cottontail Rabbit|솜꼬리토끼
 Spotted Rabbit|점박이토끼
@@ -5321,7 +5321,7 @@ Sharpbeak's Father|뾰족부리 아빠
 Sharpbeak's Mother|뾰족부리 엄마
 Thyn'tel Bladeweaver|신텔 블레이드위버
 Dark Iron Land Mine|검은무쇠단 지뢰
-Thelsamar Mountaineer|무엇인가
+Thelsamar Mountaineer|텔사마 산악경비대
 Edana Hatetalon|에다나 헤이트탈론
 Sul'lithuz Sandcrawler|모래집게 술리투즈
 Protector of the People|민병대원
@@ -6347,7 +6347,7 @@ Zul'Brin Warpbranch|줄브린 워프브랜치
 Ranger Lord Hawkspear|순찰대장 호크스피어
 Gish the Unmoving|부동의 기쉬
 Lord Darkscythe|군주 다크사이드
-Deathspeaker Selendre|죽음의전령사 셀렌드레
+Deathspeaker Selendre|죽음전령사 셀렌드레
 High General Abbendis|고위사령관 아벤디스
 Farmer Dalson|농부 달슨
 High Executor Derrington|고위집행관 델링턴
@@ -6425,7 +6425,7 @@ Enraged Panther|성난 퓨마
 Twizwick Sprocketgrind|트위직 스프로켓그라인드
 Fallen Hero|영웅의 넋
 Cannon Master Willey|포병대장 윌리
-Captured Arko'narin|아르코나린
+Captured Arko'narin|사로잡힌 아르코나린
 Roxxik|록시크
 Arko'narin|아르코나린
 Jessir Moonbow|제시 문보우
@@ -9023,6 +9023,7 @@ Sandra Bartan|산드라 바르탄
 Afsaneh Asrar|아프사네 아스라르
 Isirami Fairwind|이시라미 페어윈드
 Galkara the Assassin|암살자 갈카라
+Coira Longrifle|코이라 롱라이플
 Dalaran Citizen|달라란 시민
 Alfred Copperworth|알프레드 코퍼워스
 Archmage Tenaj|대마법사 테나즈
@@ -9034,6 +9035,7 @@ Conjurer Weinhaus|창조술사 바인하우스
 Bakor the Gangly|호리호리한 바코르
 Geffon the Unruly|말썽꾼 지폰
 Orphan Matron Aria|보육원 원장님 아리아
+Kaye Toogie|카이 투기
 Shandy Glossgleam|섄디 글로스글림
 Tiala Whitemane|티알라 화이트메인
 Fayran Elthas|페이란 엘서스
@@ -9144,6 +9146,7 @@ Storm Bay Tidecaller|폭풍 만 파도소환사
 Razorgill|서슬아가미
 Berdun Cliffbrew|버던 클리프브루
 Reagent Bot|재료 로봇
+Alpine Chipmunk|고산다람쥐
 Elfin Rabbit|요정토끼
 Sebelia|세벨리아
 Toron Rockhoof|토론 록후프
@@ -9236,6 +9239,7 @@ Eternal Sentry|영원의 보초병
 Legion Hulk|군단 거한
 Forgotten Soldier|잊혀진 병사
 Yala Windwatcher|얄라 윈드워처
+Brave Bentzel|용감한 벤첼
 Rustleaf Fox|녹슨잎 여우
 Skunk|스컹크
 Wildbreath Chimaerok|야생숨결 키메로크
@@ -9243,6 +9247,7 @@ Mountain Squallclimber|산악 돌풍등반자
 Nightsaber Guardian|밤호랑이 수호자
 Morqhan Arkanev|모르칸 아르카네브
 Fenwick Togglespring|펜윅 토글스프링
+Wennzut Togglespring|웬주트 토글스프링
 Blackthorne Cultist|검은가시 이교도
 Odd Child|특이한 아이
 Barkskin Cub|새끼 나무껍질
@@ -9315,6 +9320,9 @@ Living Lightning|살아 있는 번개
 Wind Hollow|바람의 유령
 Strange Hermit|수상한 은둔자
 Ornery Galestrider|심술궂은 돌풍타조
+Brock|브록
+Korben|코르벤
+Dallas|댈러스
 Josie|조시
 Tyrus Blackhorn|타이러스 블랙혼
 Illaya Amberwind|일라야 앰버윈드
@@ -9339,6 +9347,7 @@ Tiffany Cartier|티파니 까르티엘
 Angelique Butler|안젤리크 버틀러
 Vanessa Sellers|바네사 셀러스
 Jepetto Joybuzz|제페토 조이버즈
+Rueben Lauren|루벤 로렌
 Sheddle Glossgleam|쉐들 글로스글림
 Taleen Shimmerthread|탈린 시머스레드
 Fenn Fairweather|펜 페어웨더
@@ -9380,6 +9389,7 @@ Halavuul Cragwind|할라불 크래그윈드
 Quel'ana Quickgale|퀠라나 퀵게일
 Antelariaa Cloudgaze|안텔라리아 클라우드게이즈
 Orsaan Dalewind|오르산 데일윈드
+Munchies|먼치스
 Sprout|싹
 Alvarion Windfield|알바리온 윈드필드
 Iallion Featherfall|이알리온 페더폴
@@ -9617,6 +9627,7 @@ Fritz Fizzle|프리츠 피즐
 Daniel Stitchsong|대니얼 스티치송
 Mivin Shadowweave|미빈 섀도위브
 Huey Sunnydale|휴이 서니데일
+Basket of Alchemy Goods|연금술용품 바구니
 Dianne Softstep|다이앤 소프트스텝
 Rog'mar Trainee|로그마 훈련생
 Twilight Fanatic|황혼의 광신자
@@ -9822,6 +9833,7 @@ Gul'gash|굴가쉬
 Mika Darby|미카 다비
 Mosh'gra|모쉬그라
 Ivory Galestrider|상아빛 돌풍타조
+Unknown|무엇인가
 Wheatley|휘틀리
 Martha Wellsworth|마사 웰스워스
 Paige Armstrong|페이지 암스트롱
@@ -10035,7 +10047,6 @@ Blackthorne Adept|검은가시 숙련병
 Dead Orc|죽은 오크
 Marn Euhorn|마른 유혼
 Aisarra Nightmeadow|아이사라 나이트메도우
-Unknown|무엇인가
 Earthseer Farsen|대지선견자 파르센
 Farsen's Totem|파르센의 토템
 Afadra Dunwall|아파드라 던월
@@ -10094,6 +10105,7 @@ Juvenile Paletusk|어린 창백엄니
 Valiant Watcher|용맹한 감시자
 Warden|감시관
 Pa'zula|파줄라
+Ofalo Stonesnow|오팔로 스톤스노우
 Pexmit|펙스미트
 Turroc|투로크
 Paige|페이지
@@ -10298,6 +10310,7 @@ Corporal Twohig|하사관 투히그
 Stormscale Beastmistress|폭풍비늘 야수조련사
 Plagued Cockroach|역병 걸린 바퀴벌레
 Undercity Cockroach|언더시티 바퀴벌레
+Jungle Boa|밀림 보아뱀
 Valaquenia|발라퀘니아
 Aeigelyges|에이겔리게스
 Shen'dorei Windwell|셴도레이 바람샘
@@ -10352,12 +10365,15 @@ Talisara Valewind|탈리사라 베일윈드
 Crimeon|크리메온
 Tyler Samuels|타일러 새뮤얼스
 Turlethion Moonrage|툴레시온 문레이지
+Highborne Spirit|명가 영혼
 High Order Messenger|고등 마법원 전령
 Ice Elemental|얼음 정령
 Deepscar Brute|깊은상처 투사
 Deepscar Yeti|깊은상처 설인
 Coldrasp|서리울음
 Hyjal Protector|하이잘 수호병
+Countess Bunidict|여백작 버니딕트
+Count Ash Bunnington|백작 애쉬 베닝턴
 Bub|버브
 Yiyo Nightwalker|이요 나이트워커
 Kitzy Werkblaster|키치 워크블래스터
@@ -10383,6 +10399,7 @@ Rosie|로지
 Battlesmith Vaelgrim|전투대장장이 밸그림
 Stormwind City Defender|스톰윈드 파수병
 Stormwind Harbor Defender|스톰윈드 항구 파수병
+Larkin Smokethorn|라킨 스모크쏜
 Elyquen Starwatch|엘리퀜 스타워치
 Belarysa Moonveil|벨라리사 문베일
 Eviatar Achitov|에비아타르 아치토브
@@ -10401,6 +10418,7 @@ Ironforge Protector|아이언포지 수호병
 Annabella Junelight|안나벨라 준라이트
 Rayla|레일라
 Bob McNaught|밥 맥노트
+Zeth Darkleaf|제스 다크리프
 Cordy|코디
 Xaya|자야
 Elderwild Alliance Defender|세월숲 얼라이언스 파수병
@@ -10414,6 +10432,9 @@ Magus Fansy Goodbringer|학자 팬시 굿브링어
 Bitty Frostflinger|비티 프로스트플링어
 Furious Astranaar Sentinel|분노한 아스트라나르 파수꾼
 Furious Auberdine Sentinel|분노한 아우버다인 파수꾼
+Furious Darnassus Sentinel|분노한 다르나서스 파수꾼
+Archivist Delv Fortuz|기록관 델브 포르투즈
+Dalaran Adept|달라란 숙련마법사
 Furious Brave|분노한 용사
 Furious Dolanaar Sentinel|분노한 돌라나르 파수꾼
 Gadgetzan Enforcer|가젯잔 집행자
@@ -10526,6 +10547,7 @@ Kyle the Frenzied|광포한 카일
 Ahab Wheathoof|아합 윗후프
 SI:7 Agent|SI:7 요원
 Jamis Nulink|제이미스 널링크
+Dwyer|드위어
 Haggard-Looking Man|초췌한 남자
 Gevreka|게브레카
 Brenth Arder|브렌스 아더
@@ -10554,6 +10576,7 @@ Morty|모티
 Fungal Bloom|곰팡이 번식
 Mountaineer Cornelius|산악경비대원 코넬리우스
 Velician|벨리시안
+Tobyn Leister|토빈 레이스터
 Ravaging Storm Elemental|성난 폭풍의 정령
 Ravaging Quake Elemental|성난 지진의 정령
 Ravaging Flood Elemental|성난 홍수의 정령
