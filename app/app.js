@@ -2846,9 +2846,10 @@ function rmGoalCard(c,R,mode){if(!PVE||!QDB)return '';const {rows,X}=rmGoalSet(c
 function rmgAlt(c,r,mode){const c60=Object.assign({},c,{lv:60});const E=typeof D_METH!=='undefined'&&D_METH.bis&&D_METH.bis.s&&D_METH.bis.s[c.cls+'/'+c.spec];const gb=new Set(E&&E.r?E.r.map(x=>+(Array.isArray(x)?x[1]:x)).filter(Boolean):[]);
   let L=[];try{L=cands(c60,r.s,60,'all').sort((a,b)=>b.s-a.s)}catch(e){L=[]}
   const seen=new Set();const top=[];for(const x of L){if(seen.has(x.it.nm))continue;seen.add(x.it.nm);top.push(x);if(top.length>=5)break}
+  /* 가이드 BiS(이 칸 부위) — 점수 5등 안에 없어도 넣음 */{const S=SLOTS.find(x=>x[0]===r.s);[...gb].map(id=>IT.get(id)).filter(it=>it&&S&&S[2].includes(it.sl)&&!top.some(x=>x.it.id===it.id)).forEach(it=>top.splice(1,0,{it}))}
   if(!top.some(x=>x.it.id===r.it.id))top.unshift({it:r.it});
   const W=new Set((c.wish||[]).map(Number));
-  return '<div class="rmgxp"><p class="grmsub">'+esc((SLOT_KO[r.s]||'').replace(/ \d$/,''))+' 후보 · 60레벨 점수 순'+(gb.size?' · 📘 = 가이드 BiS':'')+'</p>'
+  return '<div class="rmgxp"><p class="grmsub">'+esc((SLOT_KO[r.s]||'').replace(/ \d$/,''))+' 후보 · 60레벨 점수 순'+(top.some(x=>gb.has(x.it.id))?' · 📘 = 가이드 BiS':'')+'</p>'
     +top.map(x=>{const me=x.it.id===r.it.id;const w=W.has(x.it.id);return '<div class="grmpk'+(me?' on':'')+'"><button class="grmr" data-a="info" data-k="'+x.it.id+'">'+itIcon(x.it)+'<span class="m"><b>'+(gb.has(x.it.id)?'📘 ':'')+itName(x.it)+'</b><span>'+esc(srcTxt?srcTxt(x.it):'')+'</span></span><em></em></button>'
       +(me&&r.w?'<span class="spk on">내 BiS</span>':'<button class="spk" data-a="rmgw" data-k="'+r.s+'|'+x.it.id+'">'+(me?'추천 그대로':'⭐ 목표로')+'</button>')+'</div>'}).join('')
     +'<div class="rmgxf"><button class="btn sm ghost" data-a="slot" data-k="'+r.s+'">🔍 다른 템 찾기</button>'+(r.w?'<button class="btn sm ghost" data-a="rmgw0" data-k="'+r.s+'|'+r.it.id+'">↺ 추천으로 되돌리기</button>':'')+'</div>'
