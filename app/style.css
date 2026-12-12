@@ -3172,7 +3172,7 @@ button.ahrcp{cursor:pointer}button.ahrcp:active{background:rgba(255,255,255,.04)
 
 /* 마부 추천 기준 표시 (📘 메소드 · 📊 점수) · 머리·다리·어깨 강화템 */
 .enwhy{font-style:normal;font-size:10px;font-weight:700;border-radius:5px;padding:0 5px;margin-right:5px;line-height:16px;display:inline-block;color:var(--mute);border:1px solid var(--line)}
-.enwhy.m{color:#ffcf8a;border-color:#7a5a24;background:rgba(232,160,60,.08)}
+.enwhy.mm{color:#ffcf8a;border-color:#7a5a24;background:rgba(232,160,60,.08)}
 .enkr{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px 10px;border-radius:11px;border:1px solid var(--line);background:var(--bg)}
 .enkr .m{display:flex;flex-direction:column;min-width:0;flex:1}.enkr .m b{font-size:14px}.enkr .m small{color:var(--mute);font-size:12px;margin-top:2px}
 .enkl{font-style:normal;flex:none;width:38px;text-align:center;font-size:11.5px;font-weight:800;color:var(--gold);border:1px solid #6a5226;border-radius:8px;line-height:24px}

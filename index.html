@@ -3181,7 +3181,7 @@ button.ahrcp{cursor:pointer}button.ahrcp:active{background:rgba(255,255,255,.04)
 
 /* 마부 추천 기준 표시 (📘 메소드 · 📊 점수) · 머리·다리·어깨 강화템 */
 .enwhy{font-style:normal;font-size:calc(10px*var(--fs,1));font-weight:700;border-radius:5px;padding:0 5px;margin-right:5px;line-height:16px;display:inline-block;color:var(--mute);border:1px solid var(--line)}
-.enwhy.m{color:#ffcf8a;border-color:#7a5a24;background:rgba(232,160,60,.08)}
+.enwhy.mm{color:#ffcf8a;border-color:#7a5a24;background:rgba(232,160,60,.08)}
 .enkr{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px 10px;border-radius:11px;border:1px solid var(--line);background:var(--bg)}
 .enkr .m{display:flex;flex-direction:column;min-width:0;flex:1}.enkr .m b{font-size:calc(14px*var(--fs,1))}.enkr .m small{color:var(--mute);font-size:calc(12px*var(--fs,1));margin-top:2px}
 .enkl{font-style:normal;flex:none;width:38px;text-align:center;font-size:calc(11.5px*var(--fs,1));font-weight:800;color:var(--gold);border:1px solid #6a5226;border-radius:8px;line-height:24px}
@@ -5169,7 +5169,7 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=035550c9" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* vfca23f @12/13 03:50 */
+<script>/* v8b5e96 @12/13 03:54 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -5183,7 +5183,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 /* 아이폰 상태 표시줄 높이 시험(주소에 ?sat=59): 컴퓨터 브라우저엔 상태 표시줄이 없어 위쪽 여백(--sat)을 직접 넣어 봄 */{const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/13 03:50';
+const BUILD='12/13 03:54';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -6750,7 +6750,7 @@ function enMats(c,e){const M=ENCH.m||{};const P=ahPick(c);let tot=0,miss=0,need=
 /* 칸 머리: 낀 템 아이콘 · 칸 이름 · 마부 이름 */
 function enHead(S,x){return '<div class="enhd">'+(S.it?itIcon(S.it):'<span class="ic empty">–</span>')+'<span class="m"><b>'+esc(S.l)+'</b><small>'+(S.it?itName(S.it):'비어 있음')+'</small></span>'+(x?'<span class="enwho">'+enIc(x.e)+'<b>'+esc(x.e.n)+'</b></span>':'')+'</div>'}
 /* 추천마다 어디 기준인지 작게: 📘 메소드 추천·대안 · 📊 점수 기준 */
-const enWhy=x=>x.m===1?'<i class="enwhy m">📘 메소드 추천</i>':x.m===2?'<i class="enwhy m">📘 메소드 대안</i>':x.m===3?'<i class="enwhy m">📘 '+esc(x.lb)+'</i>':x.m===0?'<i class="enwhy">📊 점수 기준</i>':x.p?'<i class="enwhy">⚔️ 근접 무기 기본</i>':'';
+const enWhy=x=>x.m===1?'<i class="enwhy mm">📘 메소드 추천</i>':x.m===2?'<i class="enwhy mm">📘 메소드 대안</i>':x.m===3?'<i class="enwhy mm">📘 '+esc(x.lb)+'</i>':x.m===0?'<i class="enwhy">📊 점수 기준</i>':x.p?'<i class="enwhy">⚔️ 근접 무기 기본</i>':'';
 function enRow(S,x,top,on){const e=x.e;return '<button class="enrow'+(on?' on':'')+'" data-a="enpk" data-k="'+S.k+':'+e.i+'">'+enIc(e)+'<span class="m"><b>'+esc(e.n)+enTag(e)+'</b><small>'+enWhy(x)+esc(enFx(e))+'</small></span><span class="r">'+(x.a?'<b class="enp">방어도</b>':e.st&&e.st.armor&&x.s<.05?'<b class="enp">방어도</b>':!e.st||x.p?'<b class="enp">'+(e.x&&e.x[0]==='r'?'저항':'효과형')+'</b>':'<b class="gp">+'+gNum(x.s)+'</b><small>점</small>')+'</span>'+(top?'<i class="enbd">⭐ 추천</i>':'')+'</button>'}
 /* 메소드가 1순위로 꼽았는데 뺀 마부: 어디서만 나오는지 */
 const enEun=w=>{const k=String(w||'').trim().slice(-1).charCodeAt(0)-0xAC00;return k<0||k>=11172?'은(는)':k%28?'은':'는'};
@@ -6773,7 +6773,7 @@ function enView(c){if(!ENCH){enchLoad();return '<div class="card"><p class="note
         +(R.old.length?'<p class="mute enold">🚫 '+esc(R.old[0].e.n)+enEun(R.old[0].e.n)+'(+'+gNum(R.old[0].s)+'점) 포에버에 없는 레이드 주문식이라 뺐어요</p>':'')+'</div>'});
     /* 머리·다리·어깨: 마부 대신 붙이는 강화템 (메소드 표) */
     if(M0){const KR=[['hd','머리'],['lg','다리'],['sh','어깨']].map(([k,l])=>{const L=(M0.t[k]||[]).filter(x=>typeof x==='string').map(enKit);if(!L.length)return '';const now=L.find(x=>!x[2]),t=L[0];const it=now||t;
-        return '<div class="enkr"><i class="enkl">'+l+'</i><span class="m"><b>'+esc(it[0])+'</b><small><i class="enwhy m">📘 메소드 '+(it===t?'추천':'대안')+'</i>'+esc(it[1])+'</small>'+(t[2]?'<small class="mute">🚫 메소드 1순위 '+esc(t[0])+enEun(t[0])+' '+esc(t[2])+'이라 포에버엔 아직 없어요</small>':'')+'</span></div>'}).join('');
+        return '<div class="enkr"><i class="enkl">'+l+'</i><span class="m"><b>'+esc(it[0])+'</b><small><i class="enwhy mm">📘 메소드 '+(it===t?'추천':'대안')+'</i>'+esc(it[1])+'</small>'+(t[2]?'<small class="mute">🚫 메소드 1순위 '+esc(t[0])+enEun(t[0])+' '+esc(t[2])+'이라 포에버엔 아직 없어요</small>':'')+'</span></div>'}).join('');
       if(KR)h+='<div class="card enc enkit"><div class="enhd"><span class="ic empty">🎩</span><span class="m"><b>머리·다리·어깨</b><small>마부가 안 되는 칸 · 대신 붙이는 강화템이에요</small></span></div>'+KR+'</div>'}
     if(NO.length)h+='<div class="card enc ennone"><div class="enhd"><span class="ic empty">🤷</span><span class="m"><b>'+NO.map(S=>esc(S.l)).join(' · ')+'</b><small>'+esc(sp?sp.name:'')+'에게 점수 오르는 마부가 없어요 · 채집·가속 같은 효과형만 있어요</small></span></div>'
       +NO.map(S=>S.R.mold&&S.R.mold.length?'<p class="mute enold">🚫 '+esc(S.l)+': 메소드 1순위 '+esc(S.R.mold[0].n)+enEun(S.R.mold[0].n)+' 주문식이 '+esc(enOldWhere(S.R.mold[0]))+'에서만 나와 지금은 못 구해요</p>':S.R.old.length?'<p class="mute enold">🚫 '+esc(S.l)+': '+esc(S.R.old[0].e.n)+enEun(S.R.old[0].e.n)+'(+'+gNum(S.R.old[0].s)+'점) 포에버에 없는 레이드 주문식이에요</p>':'').join('')+'</div>';

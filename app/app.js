@@ -1578,7 +1578,7 @@ function enMats(c,e){const M=ENCH.m||{};const P=ahPick(c);let tot=0,miss=0,need=
 /* 칸 머리: 낀 템 아이콘 · 칸 이름 · 마부 이름 */
 function enHead(S,x){return '<div class="enhd">'+(S.it?itIcon(S.it):'<span class="ic empty">–</span>')+'<span class="m"><b>'+esc(S.l)+'</b><small>'+(S.it?itName(S.it):'비어 있음')+'</small></span>'+(x?'<span class="enwho">'+enIc(x.e)+'<b>'+esc(x.e.n)+'</b></span>':'')+'</div>'}
 /* 추천마다 어디 기준인지 작게: 📘 메소드 추천·대안 · 📊 점수 기준 */
-const enWhy=x=>x.m===1?'<i class="enwhy m">📘 메소드 추천</i>':x.m===2?'<i class="enwhy m">📘 메소드 대안</i>':x.m===3?'<i class="enwhy m">📘 '+esc(x.lb)+'</i>':x.m===0?'<i class="enwhy">📊 점수 기준</i>':x.p?'<i class="enwhy">⚔️ 근접 무기 기본</i>':'';
+const enWhy=x=>x.m===1?'<i class="enwhy mm">📘 메소드 추천</i>':x.m===2?'<i class="enwhy mm">📘 메소드 대안</i>':x.m===3?'<i class="enwhy mm">📘 '+esc(x.lb)+'</i>':x.m===0?'<i class="enwhy">📊 점수 기준</i>':x.p?'<i class="enwhy">⚔️ 근접 무기 기본</i>':'';
 function enRow(S,x,top,on){const e=x.e;return '<button class="enrow'+(on?' on':'')+'" data-a="enpk" data-k="'+S.k+':'+e.i+'">'+enIc(e)+'<span class="m"><b>'+esc(e.n)+enTag(e)+'</b><small>'+enWhy(x)+esc(enFx(e))+'</small></span><span class="r">'+(x.a?'<b class="enp">방어도</b>':e.st&&e.st.armor&&x.s<.05?'<b class="enp">방어도</b>':!e.st||x.p?'<b class="enp">'+(e.x&&e.x[0]==='r'?'저항':'효과형')+'</b>':'<b class="gp">+'+gNum(x.s)+'</b><small>점</small>')+'</span>'+(top?'<i class="enbd">⭐ 추천</i>':'')+'</button>'}
 /* 메소드가 1순위로 꼽았는데 뺀 마부: 어디서만 나오는지 */
 const enEun=w=>{const k=String(w||'').trim().slice(-1).charCodeAt(0)-0xAC00;return k<0||k>=11172?'은(는)':k%28?'은':'는'};
@@ -1601,7 +1601,7 @@ function enView(c){if(!ENCH){enchLoad();return '<div class="card"><p class="note
         +(R.old.length?'<p class="mute enold">🚫 '+esc(R.old[0].e.n)+enEun(R.old[0].e.n)+'(+'+gNum(R.old[0].s)+'점) 포에버에 없는 레이드 주문식이라 뺐어요</p>':'')+'</div>'});
     /* 머리·다리·어깨: 마부 대신 붙이는 강화템 (메소드 표) */
     if(M0){const KR=[['hd','머리'],['lg','다리'],['sh','어깨']].map(([k,l])=>{const L=(M0.t[k]||[]).filter(x=>typeof x==='string').map(enKit);if(!L.length)return '';const now=L.find(x=>!x[2]),t=L[0];const it=now||t;
-        return '<div class="enkr"><i class="enkl">'+l+'</i><span class="m"><b>'+esc(it[0])+'</b><small><i class="enwhy m">📘 메소드 '+(it===t?'추천':'대안')+'</i>'+esc(it[1])+'</small>'+(t[2]?'<small class="mute">🚫 메소드 1순위 '+esc(t[0])+enEun(t[0])+' '+esc(t[2])+'이라 포에버엔 아직 없어요</small>':'')+'</span></div>'}).join('');
+        return '<div class="enkr"><i class="enkl">'+l+'</i><span class="m"><b>'+esc(it[0])+'</b><small><i class="enwhy mm">📘 메소드 '+(it===t?'추천':'대안')+'</i>'+esc(it[1])+'</small>'+(t[2]?'<small class="mute">🚫 메소드 1순위 '+esc(t[0])+enEun(t[0])+' '+esc(t[2])+'이라 포에버엔 아직 없어요</small>':'')+'</span></div>'}).join('');
       if(KR)h+='<div class="card enc enkit"><div class="enhd"><span class="ic empty">🎩</span><span class="m"><b>머리·다리·어깨</b><small>마부가 안 되는 칸 · 대신 붙이는 강화템이에요</small></span></div>'+KR+'</div>'}
     if(NO.length)h+='<div class="card enc ennone"><div class="enhd"><span class="ic empty">🤷</span><span class="m"><b>'+NO.map(S=>esc(S.l)).join(' · ')+'</b><small>'+esc(sp?sp.name:'')+'에게 점수 오르는 마부가 없어요 · 채집·가속 같은 효과형만 있어요</small></span></div>'
       +NO.map(S=>S.R.mold&&S.R.mold.length?'<p class="mute enold">🚫 '+esc(S.l)+': 메소드 1순위 '+esc(S.R.mold[0].n)+enEun(S.R.mold[0].n)+' 주문식이 '+esc(enOldWhere(S.R.mold[0]))+'에서만 나와 지금은 못 구해요</p>':S.R.old.length?'<p class="mute enold">🚫 '+esc(S.l)+': '+esc(S.R.old[0].e.n)+enEun(S.R.old[0].e.n)+'(+'+gNum(S.R.old[0].s)+'점) 포에버에 없는 레이드 주문식이에요</p>':'').join('')+'</div>';
