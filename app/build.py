@@ -370,7 +370,8 @@ def _ahcraft():
     P = json.loads(rd(rp)).get('profs') or {}
     PK = {'alchemy': '연금술', 'blacksmithing': '대장기술', 'enchanting': '마법부여', 'engineering': '기계공학', 'leatherworking': '가죽세공',
           'tailoring': '재봉술', 'cooking': '요리', 'first-aid': '응급치료', 'mining': '채광'}
-    out, seen = [], set()
+    out, seen, RC = [], set(), {}
+    cl = lambda t: re.sub(r'[|\n;]', ' ', str(t or '')).strip()
     for slug, pf in P.items():
         mats = pf.get('mats') or {}
         for sp in pf.get('spells') or []:
@@ -382,10 +383,27 @@ def _ahcraft():
             seen.add((iid, slug))
             org = lambda i: [o.get('k') for o in (mats.get(str(i)) or {}).get('origin') or []]
             ven = [('' if set(org(i)) == {'vendor'} else '~') + str(i) for i, _ in rg if 'vendor' in org(i)]
+            # 2026-12-12 「도안들도 다있는거지?」: 배우는 곳 — T = 교관(또는 처음부터 앎) · 도안 아이템 번호들
+            tr = 'T' if (6 in (sp.get('source') or []) or sp.get('auto') or sp.get('trainers')) else ''
+            rids = []
+            for r in sp.get('recipes') or []:
+                if not r.get('id'):
+                    continue
+                rids.append(str(r['id']))
+                if r['id'] not in RC:
+                    S = [x for x in r.get('sources') or [] if x.get('zone') or x.get('npc')]
+                    w = ''
+                    if S:
+                        a = S[0]
+                        w = cl(a.get('npc')) + (' (' + cl(a.get('zone')) + ')' if a.get('npc') and a.get('zone') else cl(a.get('zone')) if not a.get('npc') else '')
+                        if len(S) > 1:
+                            w += ' 외 %d곳' % (len(S) - 1)
+                    RC[r['id']] = '|'.join(['R', str(r['id']), cl(r.get('nameKo') or r.get('name')), re.sub(r'^inv_scroll_0([4-9])$', r's\1', '' if r.get('icon') == 'inv_scroll_03' else cl(r.get('icon'))),
+                                            str(r.get('quality') or 1), '.'.join(str(x) for x in r.get('source') or []), w])
             out.append('|'.join([str(iid), str(cr.get('min') or 1), str(cr.get('max') or cr.get('min') or 1), PK.get(slug, slug), str(sp.get('learnedat') or 0),
-                                 ','.join('%d*%d' % (i, q) for i, q in rg), ','.join(ven)]))
-    print('경매장 제작법', len(out))
-    return '\n'.join(out) + '\n'
+                                 ','.join('%d*%d' % (i, q) for i, q in rg), ','.join(ven), tr, ','.join(rids)]))
+    print('경매장 제작법', len(out), '도안', len(RC))
+    return '\n'.join(out + [RC[k] for k in sorted(RC)]) + '\n'
 
 
 def _tips():

@@ -3001,7 +3001,7 @@ h3 .ahx{font-size:11px;font-family:var(--body,inherit)}
   #app.t-ah .ahhn>.ahi{width:44px;height:44px;border-radius:10px}
   #app.t-ah .ahhn b{font-size:19px}
   #app.t-ah .ahtl b{font-size:19px}
-  #app.t-ah .ahsg2{display:grid;grid-template-columns:5fr 4fr;gap:8px;margin:14px 0 12px}
+  #app.t-ah .ahsg2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 12px}
   #app.t-ah .ahseg button{min-height:54px;font-size:12.5px;cursor:pointer}
   #app.t-ah .ahseg button:not(.on):hover{color:#f1e6cf;background:rgba(255,255,255,.04)}
   .ahbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(370px,440px);gap:18px;align-items:start}
@@ -3023,3 +3023,58 @@ h3 .ahx{font-size:11px;font-family:var(--body,inherit)}
   .ahhm>i{height:28px;font-size:10.5px}
 }
 @media (min-width:1400px){.ahbody{grid-template-columns:minmax(0,1fr) minmax(400px,480px)}}
+
+/* ── 2026-12-12 「4개다하고」: 칸 12개(6+6) · 도안 · 숙련 비용 · 되팔기 · 골드 기록 ── */
+.ahseg.r6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.ahseg.r6 button{font-size:11px;letter-spacing:-.4px;padding-left:1px;padding-right:1px}
+.ahseg.r6b{background:#140f0a;border-color:#4a3a22}
+@media (max-width:370px){.ahseg.r6 button{font-size:10.2px;letter-spacing:-.6px}.ahseg.r6 .ahsi{width:17px;height:17px}}
+/* 배우는 법 칩 */
+.ahlrn{display:inline-block;margin:3px 5px 0 0;padding:0 6px;border-radius:999px;font-style:normal;font-size:10.5px;font-weight:700;line-height:1.6}
+.ahlrn.t{color:#a9cbff;background:rgba(127,178,255,.13)}
+.ahlrn.r{color:#e8c06a;background:rgba(201,162,74,.15)}
+.ahlrn.pb{color:#8ee597;background:rgba(95,209,107,.12)}
+.ahlrw{margin-top:-2px}
+.ahlr1{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin:7px 0 0}.ahlr1 .ahlrn{margin:0}.ahlr1 small{font-size:11.5px;color:var(--mute)}
+.ahrcl{display:flex;flex-direction:column;gap:4px;margin-top:8px;padding-top:7px;border-top:1px dashed rgba(107,81,38,.5)}
+.ahrct{font-size:11.5px;font-weight:700;color:#e8c06a}
+.ahrcp{display:flex;align-items:center;gap:8px;width:100%;padding:5px 7px;border:0;border-radius:8px;background:rgba(0,0,0,.25);box-shadow:inset 0 0 0 1px rgba(107,81,38,.35);color:inherit;font:inherit;text-align:left}
+button.ahrcp{cursor:pointer}button.ahrcp:active{background:rgba(255,255,255,.04)}
+.ahrcp .ahic{width:26px;height:26px;border-radius:6px;flex:none}
+.ahrcp .m{flex:1;min-width:0;display:flex;flex-direction:column}.ahrcp .m b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ahrcp .m small{font-size:10.5px;color:var(--mute);line-height:1.35}
+.ahrcp .v{flex:none;display:flex;flex-direction:column;align-items:flex-end;text-align:right;line-height:1.3}.ahrcp .v b{font-size:12.5px;color:var(--gold)}.ahrcp .v small{font-size:10px;color:var(--mute)}.ahrcp .v em{font-style:normal;font-size:10.5px;font-weight:700;color:#8ee597}
+/* 숙련 비용 */
+.ahtl>div.warn b{color:#f5c26b}
+.ahrk{display:flex;flex-direction:column;gap:4px;margin-top:4px}
+.ahrk>div{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;background:rgba(0,0,0,.22)}
+.ahrk>div.nx{background:rgba(201,162,74,.12);box-shadow:inset 0 0 0 1px rgba(201,162,74,.45)}
+.ahrk u{flex:none;width:10px;height:10px;border-radius:3px}
+.ahrk .m{flex:1;min-width:0;display:flex;flex-direction:column}.ahrk .m b{font-size:12.5px;color:#f1e6cf}.ahrk .m b i{font-style:normal;margin-left:4px;padding:0 6px;border-radius:999px;font-size:10px;color:#1d1408;background:var(--gold)}.ahrk .m small{font-size:10.5px;color:var(--mute)}
+.ahrk em{flex:none;font-style:normal;font-size:13px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.ahgo{display:flex;align-items:center;gap:10px;width:100%;margin:8px 0 2px;padding:9px 11px;border:1px solid #4a3920;border-radius:10px;background:linear-gradient(180deg,#221a11,#18120b);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ahgo .pic{width:30px;height:30px;flex:none}.ahgo .m{flex:1;min-width:0;display:flex;flex-direction:column}.ahgo .m b{font-size:13px;color:var(--gold)}.ahgo .m small{font-size:11px;color:var(--mute)}.ahgoa{flex:none;font-size:20px;color:var(--gold)}
+.ahemp>.pic{width:38px;height:38px;margin-bottom:4px}
+/* 골드 기록 */
+.ahgw{margin:4px 0 2px;padding:9px 10px 8px;border-radius:10px;background:linear-gradient(180deg,#1d160d,#15100a);box-shadow:0 0 0 1px #000,inset 0 0 0 1px #3d3122}
+.ahgw .ahopt{justify-content:space-between;margin-bottom:6px}.ahgn{font-size:11px;color:var(--mute)}
+.ahgg{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:130px auto;gap:2px 8px}
+.ahgg.none{display:flex;align-items:center;justify-content:center;height:90px;border-radius:8px;background:rgba(0,0,0,.2);text-align:center}.ahgg.none small{font-size:12px;color:var(--mute)}
+.ahggy{display:flex;flex-direction:column;justify-content:space-between;padding:2px 0;font-size:10.5px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.ahggp{position:relative;border-left:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);background:repeating-linear-gradient(180deg,transparent 0 31px,rgba(255,255,255,.04) 31px 32px)}
+.ahggp svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ahggp .a{fill:rgba(232,192,106,.14);stroke:none}.ahggp .l{fill:none;stroke:#e8c06a;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.ahgg.dn .ahggp .a{fill:rgba(255,122,107,.12)}.ahgg.dn .ahggp .l{stroke:#ff9a8a}
+.ahggp i{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#1d160d;box-shadow:0 0 0 2px #e8c06a}
+.ahgg.dn .ahggp i{box-shadow:0 0 0 2px #ff9a8a}
+.ahggx{grid-column:2;display:flex;justify-content:space-between;font-size:10.5px;color:var(--mute)}
+.ahgoal{margin-top:8px}.ahgi{font-size:16px;line-height:1}
+.ahwq.ahgq{grid-template-columns:repeat(5,minmax(0,1fr))}.ahgq .ahwc b{font-size:11.5px;letter-spacing:-.3px}
+.ahgch>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:5px 8px;border-radius:8px;background:rgba(0,0,0,.2)}
+.ahgch>div.me{box-shadow:inset 0 0 0 1px rgba(201,162,74,.5)}
+.ahgch .v{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25}.ahgch .v small{font-size:10.5px}.ahgch .v .up{color:var(--good)}.ahgch .v .dn{color:var(--bad)}
+@media (min-width:1000px){
+  #app.t-ah .ahseg.r6 button{font-size:12px;letter-spacing:-.2px}
+  #app.t-ah .ahgg{grid-template-rows:220px auto}
+  #app.t-ah .ahgold{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(330px,1fr);gap:18px;align-items:start}
+  #app.t-ah .ahgold .ahgoal{margin-top:2px}
+}
