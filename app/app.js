@@ -1948,7 +1948,8 @@ function legBuildCard(c,where){const D=typeof D_LEG!=='undefined'?D_LEG:null;if(
   /* 앞에서부터 can점: 지금 찍을 것(now)과 그다음(nx) */
   let left=can;const now=[];let nx=null;
   b.p.forEach(([k,v])=>{if(left>0){const t=Math.min(left,v);now.push([k,t]);left-=t;if(t<v&&!nx)nx=[k,v-t,1]}else if(!nx)nx=[k,v,0]});
-  let h='<div class="card ktip kmeth klg"><h3>✨ 유산 포인트 찍는 법 <small class="mute">'+c.lv+'레벨 '+esc(C[0]||'')+'</small></h3>'
+  /* 머리는 로드맵 맨 위 카드와 같은 모양(동그란 아이콘 + 제목 + 작은 줄) — 2026-12-12 로드맵 정돈 */
+  let h='<div class="card ktip kmeth klg"><div class="mr2hd klghd"><span class="mr2i lg" style="background-image:url('+ICO('inv_misc_book_11')+')"></span><span class="m"><b>✨ 유산 포인트 찍는 법</b><small>'+c.lv+'레벨 '+esc(C[0]||'')+' · 레벨이 아니라 도전으로 모아요</small></span></div>'
    +'<div class="klgst"><span>계정 점수 <b>'+n+'</b>/'+D.ch.length+'</span><span>이 캐릭터 <b>'+can+'</b>/'+D.cap+'</span>'+(used?'<span>특전 계획 <b>'+used+'</b>점</span>':'')+'</div>';
   /* 16칸 그림: 빌드 순서대로 특전마다 한 묶음, 찍을 수 있는 칸은 금색, 다음 특전은 금테 — 아래 번호는 「찍는 순서」 번호 */
   {let cum0=0,nxi=-1;const G=b.p.map(([k,v],i)=>{const a=cum0;cum0+=v;if(nxi<0&&cum0>can)nxi=i;return [k,v,a]});

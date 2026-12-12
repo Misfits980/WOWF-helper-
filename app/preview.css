@@ -1593,3 +1593,4 @@ button.mr2li{cursor:pointer}
 .grmn.ok{background:#3f7a2a;color:#fff;box-shadow:0 0 0 2px #5cc24a}
 .grmcv{flex:none;font-style:normal;color:var(--mute);transition:transform .15s}
 details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
+.klghd{margin-bottom:6px}
