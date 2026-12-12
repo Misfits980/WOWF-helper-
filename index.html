@@ -4685,7 +4685,7 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=b0fe0345" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* vff88ad @12/12 08:54 */
+<script>/* v35503a @12/12 09:37 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -4699,7 +4699,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 /* 아이폰 상태 표시줄 높이 시험(주소에 ?sat=59): 컴퓨터 브라우저엔 상태 표시줄이 없어 위쪽 여백(--sat)을 직접 넣어 봄 */{const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/12 08:54';
+const BUILD='12/12 09:37';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -7909,7 +7909,9 @@ const ahIt=id=>{if(!AHMM||AHMB!==BAGDB){AHMM=new Map();AHMB=BAGDB}if(AHMM.has(id
   if(K&&(!b||!/[가-힣]/.test(b.nm)))r=b?Object.assign({},b,{nm:K.nm,ic:b.ic||K.ic,sell:b.sell||K.sell}):{nm:K.nm,q:K.q,cls:K.cls,sell:K.sell,ic:K.ic};
   AHMM.set(id,r);return r};
 const ahNm=id=>{const b=ahIt(id);return b?b.nm:'아이템 '+id};
-const ahIco=id=>{const b=ahIt(id);return '<span class="ahic '+(b?AH_QC[b.q]||'qc':'qc')+'"'+(b&&b.ic?' style="background-image:url('+ICO(b.ic)+')"':'')+'></span>'};
+/* 아이콘: 이름(zamimg) · 포에버 새 아이콘은 블리자드 그림 주소(names.txt, render.worldofwarcraft.com)만 그대로 씀 */
+const ahIcU=ic=>/^https:\/\/render\.worldofwarcraft\.com\/[a-z0-9-]+\/icons\/\d+\/[a-z0-9_]+\.(jpg|png)$/i.test(ic)?ic:/^[a-z0-9_]+$/i.test(ic)&&!/^\d+$/.test(ic)?ICO(ic):'';
+const ahIco=id=>{const b=ahIt(id);const u=b&&b.ic?ahIcU(b.ic):'';return '<span class="ahic '+(b?AH_QC[b.q]||'qc':'qc')+'"'+(u?' style="background-image:url('+u+')"':'')+'></span>'};
 /* 상인 값(어림): 되팔이 값 × 4 · 되팔이 값이 없으면 0(모름) */
 const ahVend=id=>{const b=ahIt(id);return b&&b.sell>0?b.sell*4:0};
 /* 아이템 하나: 지금 매물(cu)·통계(st)·평소 대비(r = 지금 최저 ÷ 평소) */

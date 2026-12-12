@@ -273,6 +273,7 @@ export function readNames(file) {
 export function namesText(M) {
   return [...M.keys()].sort((a, b) => a - b).map(id => { const x = M.get(id); return (x.nm ? [id, x.nm, x.q, x.ic, x.sell || '', x.cls >= 0 ? x.cls : ''] : [id, '', '', '', '', '', x.miss]).join('|').replace(/\|+$/, '') }).join('\n');
 }
+const hashOf = t => { let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 2147483647; return h.toString(36) };
 function wantIds() {
   const ROOT = process.env.AH_ROOT || '.';
   const bag = new Map();
@@ -282,27 +283,39 @@ function wantIds() {
   /* 경매장에 지금 나온 것부터(화면에 바로 보임) → 제작법 아이템 */
   return [...ids].filter(id => !hasKo(bag.get(id))).sort((a, b) => (SEEN.has(b) - SEEN.has(a)) || a - b);
 }
+/* 아이템 그림: 이름이 있으면 이름(앱이 zamimg에서), 번호뿐이면 블리자드 그림 주소 그대로(render.worldofwarcraft.com만) */
+async function iconOf(id, ns) {
+  const m = await get('/data/wow/media/item/' + id, ns);
+  const a = m && Array.isArray(m.assets) ? m.assets.find(x => x && x.key === 'icon') : null;
+  const v = a && typeof a.value === 'string' ? a.value : '';
+  const mm = v.match(/^https:\/\/render\.worldofwarcraft\.com\/[a-z0-9-]+\/icons\/\d+\/([a-z0-9_]+)\.(jpg|png)$/i);
+  if (!mm) return '';
+  return /^\d+$/.test(mm[1]) ? v : mm[1].toLowerCase();
+}
 async function koNames(ns) {
   const M = readNames(PREV + '/names.txt');
   const want = wantIds(); if (!want) return M;
   const today = dayOf(Date.now());
   const ask = want.filter(id => { const p = M.get(id); return !p || (!p.nm && today - p.miss >= 7) }).slice(0, NAME_MAX);
-  console.log('한국어 이름: 필요', want.length, '· 이번에 물어볼 것', ask.length);
-  if (!ask.length) return M;
+  /* 아이콘 고치기: 예전엔 그림 번호만 남겼는데(zamimg는 번호로 못 찾음) → 블리자드 그림 주소를 다시 받음 */
+  const fix = [...M].filter(([, x]) => x.nm && /^\d+$/.test(x.ic)).map(([id]) => id).slice(0, NAME_MAX);
+  console.log('한국어 이름: 필요', want.length, '· 이번에 물어볼 것', ask.length, '· 아이콘 다시 받기', fix.length);
+  if (!ask.length && !fix.length) return M;
   /* 정적 네임스페이스 찾기: 리넨 옷감(2589)이 나오는 곳 — 포에버 새 아이템은 포에버 쪽에만 있음 */
   const ok = [];
   for (const s of [...new Set([ns.replace(/^dynamic-/, 'static-'), 'static-classic1x-' + R, 'static-classic-' + R])]) {
     const j = await get('/data/wow/item/2589', s); console.log('  정적', s, j && j.name ? '→ ' + j.name : '없음'); if (j && typeof j.name === 'string') ok.push(s);
   }
   if (!ok.length) { console.log('  아이템 이름을 받을 곳이 없어요 — 건너뜀'); return M }
+  let fixed = 0;
+  for (const id of fix) { const ic = await iconOf(id, ok[0]); if (ic) { M.get(id).ic = ic; fixed++ } await sleep(20) }
+  if (fix.length) console.log('  아이콘 다시 받음', fixed, '/', fix.length);
   let got = 0, miss = 0; const ex = [];
   for (const id of ask) {
     let j = null, s0 = '';
     for (const s of ok) { j = await get('/data/wow/item/' + id, s); if (j && typeof j.name === 'string' && j.name.trim()) { s0 = s; break } j = null }
     if (!j) { M.set(id, { nm: '', q: 1, ic: '', sell: 0, cls: -1, miss: today }); miss++; continue }
-    const m = await get('/data/wow/media/item/' + id, s0);
-    const a = m && Array.isArray(m.assets) ? m.assets.find(x => x && x.key === 'icon') : null;
-    const ic = a && a.value ? String(a.value).split('/').pop().replace(/\.(jpg|png)$/i, '').replace(/[^a-z0-9_]/gi, '') : '';
+    const ic = await iconOf(id, s0);
     const nm = j.name.replace(/[|\r\n]/g, ' ').trim();
     M.set(id, { nm, q: QI[j.quality && j.quality.type] ?? 1, ic, sell: +j.sell_price || 0, cls: j.item_class && j.item_class.id != null ? +j.item_class.id : -1, miss: 0 });
     got++; if (ex.length < 6) ex.push(id + ' ' + nm);
@@ -330,12 +343,28 @@ async function main() {
     else { if (r && r.same) same++; if (old) { H.push(old); carry(h.k) } }
     await sleep(300);
   }
-  if (!fresh) { if (same) { console.log('새 시세가 아직 없어요 (블리자드가 1시간에 한 번 새로 냄)'); fs.rmSync(OUT, { recursive: true, force: true }); return 2 } throw new Error('받은 경매장이 하나도 없어요') }
+  if (!fresh) {
+    if (same) {
+      /* 시세는 그대로여도 한국어 이름·아이콘을 새로 받았으면 이름 파일만 바꿔 올림 (이름 기능이 다음 새 시세까지 안 기다리게) */
+      let nt = '', old = '';
+      try { nt = namesText(await koNames(ns)) } catch (e) { console.log('한국어 이름 오류', String(e && e.message || e)) }
+      try { old = fs.readFileSync(PREV + '/names.txt', 'utf8').trim() } catch (e) {}
+      if (nt && nt !== old && prev && Array.isArray(prev.h)) {
+        fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
+        for (const f of fs.readdirSync(PREV)) if (/^[hs]-[\w-]+\.txt$|^README\.md$/.test(f)) fs.copyFileSync(PREV + '/' + f, OUT + '/' + f);
+        fs.writeFileSync(OUT + '/names.txt', nt + '\n');
+        fs.writeFileSync(OUT + '/index.json', JSON.stringify(Object.assign({}, prev, { nmv: hashOf(nt) })));
+        console.log('시세는 그대로 · 한국어 이름 파일만 새로 올려요'); return 0;
+      }
+      console.log('새 시세가 아직 없어요 (블리자드가 1시간에 한 번 새로 냄)'); fs.rmSync(OUT, { recursive: true, force: true }); return 2;
+    }
+    throw new Error('받은 경매장이 하나도 없어요');
+  }
   /* 한국어 이름 — 실패해도 시세는 올림(지난번 이름 파일을 그대로 옮김) */
   let nmv = '';
   try {
     const nt = namesText(await koNames(ns));
-    if (nt) { fs.writeFileSync(OUT + '/names.txt', nt + '\n'); let hh = 0; for (let i = 0; i < nt.length; i++) hh = (hh * 31 + nt.charCodeAt(i)) % 2147483647; nmv = hh.toString(36) }
+    if (nt) { fs.writeFileSync(OUT + '/names.txt', nt + '\n'); nmv = hashOf(nt) }
   } catch (e) {
     console.log('한국어 이름 오류', String(e && e.message || e));
     if (fs.existsSync(PREV + '/names.txt')) { fs.copyFileSync(PREV + '/names.txt', OUT + '/names.txt'); nmv = (prev && prev.nmv) || 'p' }

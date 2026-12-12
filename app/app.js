@@ -3221,7 +3221,9 @@ const ahIt=id=>{if(!AHMM||AHMB!==BAGDB){AHMM=new Map();AHMB=BAGDB}if(AHMM.has(id
   if(K&&(!b||!/[가-힣]/.test(b.nm)))r=b?Object.assign({},b,{nm:K.nm,ic:b.ic||K.ic,sell:b.sell||K.sell}):{nm:K.nm,q:K.q,cls:K.cls,sell:K.sell,ic:K.ic};
   AHMM.set(id,r);return r};
 const ahNm=id=>{const b=ahIt(id);return b?b.nm:'아이템 '+id};
-const ahIco=id=>{const b=ahIt(id);return '<span class="ahic '+(b?AH_QC[b.q]||'qc':'qc')+'"'+(b&&b.ic?' style="background-image:url('+ICO(b.ic)+')"':'')+'></span>'};
+/* 아이콘: 이름(zamimg) · 포에버 새 아이콘은 블리자드 그림 주소(names.txt, render.worldofwarcraft.com)만 그대로 씀 */
+const ahIcU=ic=>/^https:\/\/render\.worldofwarcraft\.com\/[a-z0-9-]+\/icons\/\d+\/[a-z0-9_]+\.(jpg|png)$/i.test(ic)?ic:/^[a-z0-9_]+$/i.test(ic)&&!/^\d+$/.test(ic)?ICO(ic):'';
+const ahIco=id=>{const b=ahIt(id);const u=b&&b.ic?ahIcU(b.ic):'';return '<span class="ahic '+(b?AH_QC[b.q]||'qc':'qc')+'"'+(u?' style="background-image:url('+u+')"':'')+'></span>'};
 /* 상인 값(어림): 되팔이 값 × 4 · 되팔이 값이 없으면 0(모름) */
 const ahVend=id=>{const b=ahIt(id);return b&&b.sell>0?b.sell*4:0};
 /* 아이템 하나: 지금 매물(cu)·통계(st)·평소 대비(r = 지금 최저 ÷ 평소) */
