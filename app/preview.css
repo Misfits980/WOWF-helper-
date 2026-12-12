@@ -1599,3 +1599,11 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 .rmtabs button .gic.lg{width:26px;height:26px}
 .rmsub{margin:2px 0 8px}
 .rmsub button.on{border-color:#e8c06a;background:linear-gradient(#4a3818,#2e2412);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(232,192,106,.35)}
+/* 🎯 목표 템 「내 BiS / 추천」 · 바꾸기 (2026-12-12 「자율성을 추천해 줘」) */
+.rmgt{display:inline-block;font-style:normal;font-size:10.5px;font-weight:700;line-height:1;padding:3px 6px;margin-right:5px;border-radius:8px;border:1px solid #5d4a28;color:#c9b48a;vertical-align:1px}
+.rmgt.me{border-color:#e8c06a;color:#1b140a;background:linear-gradient(#f2d27a,#d4a53f)}
+.rmgrow{align-items:center}
+.rmgbt{display:flex;flex-direction:column;gap:4px;flex:none}
+.rmgxb.on{border-color:#e8c06a;color:var(--gold)}
+.rmgxp{margin:2px 0 10px 10px;padding:8px 10px;border-left:2px solid #e8c06a;border-radius:0 10px 10px 0;background:rgba(232,192,106,.06)}
+.rmgxf{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
