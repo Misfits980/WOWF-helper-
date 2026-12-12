@@ -1397,7 +1397,9 @@ const wishMark=(c,id)=>isWish(c,id)?'<span class="wsh">⭐</span>':'';
 function itActs(c,id){const on=(c.cmp||[]).includes(id),w=isWish(c,id);return '<div class="cmpa"><button class="btn sm '+(w?'':'ghost')+'" data-a="wish" data-k="'+id+'">'+(w?'⭐ 찜함':'☆ 찜하기')+'</button><button class="btn sm ghost" data-a="cmpadd" data-k="'+id+'">'+(on?'⚖ 비교에서 빼기':'⚖ 비교에 담기')+'</button><button class="btn sm ghost" data-a="info" data-k="'+id+'">ⓘ 얻는 곳</button></div>'}
 /* ===== 장비 비교: 최대 3개 나란히 (지금 착용 장비와도) ===== */
 function cmpSlot(it,c){/* 이미 낀 템은 낀 칸 (반지 2에 낀 템이 반지 1과 견줘지던 것) */const es=c.eq&&SLOTS.find(([q])=>c.eq[q]===it.id);if(es)return es[0];const b=bestSlot(it,c);if(b)return b.s;const S=SLOTS.find(x=>x[2].includes(it.sl));return S?S[0]:null}
-function cmpW(c){const C=D_CLS[c.cls];const csp=(ui.cmpsp&&C.specs.some(x=>x.id===ui.cmpsp))?ui.cmpsp:c.spec;/* 둘째 특성 점수는 둘째 특성 페이지(tal2)로 */return {csp,w:wOf(Object.assign({},c,{spec:csp},csp!==c.spec&&dspOn(c)&&csp===c.spec2?{tal:c.tal2||null,_dsp:2,_spec1:c.spec}:{}))}}
+/* 비교 「점수 기준」 특성으로 본 캐릭터 (내 특성이면 그대로) — 칸 버튼 +숫자와 칸 눌러 담는 추천도 이 기준 (예전엔 기준을 「복원」으로 바꿔도 칸 숫자·추천은 내 특성 그대로라 표와 안 맞았음) */
+function cmpC(c){const C=D_CLS[c.cls];const csp=(ui.cmpsp&&C.specs.some(x=>x.id===ui.cmpsp))?ui.cmpsp:c.spec;if(csp===c.spec)return c;/* 둘째 특성 점수는 둘째 특성 페이지(tal2)로 */return Object.assign({},c,{spec:csp},dspOn(c)&&csp===c.spec2?{tal:c.tal2||null,_dsp:2,_spec1:c.spec}:{})}
+function cmpW(c){const cc=cmpC(c);return {csp:cc.spec,w:wOf(cc)}}
 function cmpBasis(c,csp){const C=D_CLS[c.cls];const role=ROLE[c.cls+'/'+csp]||'';const src=WSRC[c.cls+'/'+csp]||'';
   return '<div class="cmpb2"><span class="k">점수 기준</span><div class="cmpsp">'+C.specs.map(x=>{const r=ROLE[c.cls+'/'+x.id]||'';return '<button class="'+(x.id===csp?'on':'')+'" data-a="cmpsp" data-k="'+x.id+'">'+(RLEMO[r]||'')+esc(x.name)+'</button>'}).join('')+'</div>'
    +'<p class="mute cmpsrc">'+(/시뮬레이터/.test(src)?'⚔️ 딜러: <b>wowsims 포에버 시뮬레이터</b> 능력치 가치':role==='치유'?'💚 힐러: <b>치유량·지능·정신력·5초당 마나</b> 위주':role==='탱커'?'🛡️ 탱커: 방어도·체력·방어 위주':'forg 기본표')+(csp!==c.spec?' · <span class="warn">내 전문화가 아닌 기준</span>':'')+'</p></div>'}
@@ -1462,8 +1464,8 @@ function cmpView(c){const {csp,w}=cmpW(c);const ids=(c.cmp||[]).filter(id=>IT.ge
   let h=wishView(c)+'<div class="card cmpc"><h3>⚖️ 장비 비교</h3>'+cmpBasis(c,csp);
   /* 칸 골라 후보 3개 자동으로 담기 */
   /* 칸을 한 번 누르면 「지금 장비 + 추천 3개」 바로 비교 (드롭다운 없이) */
-  const SL=SLOT_ORDER().filter(s=>!offLocked(c,s));
-  h+='<div class="cslh">칸을 누르면 <b>지금 장비와 추천 3개</b>를 바로 비교해요</div><div class="csl">'+SL.map(s=>{const it=eqIt(c,s);const b=bestFor(c,s,L,ui.ifil)[0];const own=c.bag&&bagAll(c).some(x=>x.ok&&x.slot===s&&x.g>.5);
+  const SL=SLOT_ORDER().filter(s=>!offLocked(c,s));const cc=cmpC(c);
+  h+='<div class="cslh">칸을 누르면 <b>지금 장비와 추천 3개</b>를 바로 비교해요</div><div class="csl">'+SL.map(s=>{const it=eqIt(c,s);const b=bestFor(cc,s,L,ui.ifil)[0];const own=c.bag&&bagAll(c).some(x=>x.ok&&x.slot===s&&x.g>.5);
     return '<button class="'+(ui.cmpslot===s&&ids.length?'on':'')+'" data-a="cmpslot" data-k="'+s+'" title="'+SLOT_KO[s]+'">'+(it?'<span class="ic q-'+it.q+'" style="background-image:url('+(it.icUrl||ICO(it.ic))+')"></span>':'<span class="ic empty">'+SLOT_KO[s].replace(/ \d/,'').slice(0,2)+'</span>')+'<small>'+SLOT_KO[s]+'</small>'+(b?'<em>+'+(b.g>=10?Math.round(b.g):b.g.toFixed(1))+'</em>':'')+(own?'<i>🎒</i>':'')+'</button>'}).join('')+'</div>'
    +'<input class="inp csr" placeholder="🔍 이름으로 찾아서 담기" value="'+esc(ui.csrch||'')+'" data-c="csrch"><div id="csres">'+cmpSearch(c)+'</div>';
   if(!ids.length)return h+'<p class="note">숫자(+12) = 그 칸에서 가장 좋은 추천이 얼마나 좋아지는지 · 🎒 = 내 가방·은행에 더 좋은 템이 있어요</p></div>';
@@ -3034,7 +3036,7 @@ function gear(c){/* 퀘스트 자료가 있어야 다른 직업·호드·이미 
   let h='<div class="wrap g2"><div class="gL"><details class="dollf"'+((isPC()||(ui.dollf??PV))?' open':'')+' data-tg="dollf"><summary><span class="ic" style="background-image:url('+ICO('classicon_'+c.cls)+')"></span><b>내 장비 칸</b><small>착용 '+nEq+'/'+nAll+' · 점수 <b class="gscs">'+myS+'</b>'+(nUp?' · <em>▲ '+nUp+'칸 더 좋은 게 있어요</em>':'')+'</small><span class="chev">⌄</span></summary><div class="armory"><div class="acol">'+DOLL_L.map(s=>dollCell(c,s,ups,bb)).join('')+'</div>'
    +'<div class="amid"><span class="ic xl" style="background-image:url('+ICO('classicon_'+c.cls)+')"></span><b style="color:'+C[1]+'">'+esc(c.name||C[0])+'</b><small>레벨 '+L+' '+esc((sp?sp.name+' ':'')+C[0])+'</small>'
    +'<div class="gsc" title="착용 장비 능력치 × 내 전문화 점수표를 모두 더한 값"><b>'+myS+'</b><span>장비 점수</span>'+(upS>=1?'<em>추천대로 바꾸면 +'+upS+'</em>':'')+'</div>'
-   +'<div class="ast">'+keys.map(k=>'<div><span>'+STAT_KO[k].replace(' 주문력','')+'</span><b>'+(/%$/.test(STAT_KO[k])?Math.round((tot[k]||0)*10)/10:Math.round(tot[k]||0))+'</b></div>'/* % 능력치는 소수 한 자리 — 정수로 반올림해 바로 아래 적중 상한 칸(7.5%)과 8로 달랐음 */).join('')+'</div>'+hitCapHtml(c)
+   +'<div class="ast">'+keys.map(k=>{/* 적중 %는 바로 아래 적중 막대와 같은 값(장비+종족+특성) — 예전엔 칸은 장비만 2, 막대는 드워프 1% 더해 3으로 달랐음 */const hi=k==='hit'&&!isTank(c)?hitInfo(c):null;const v=hi&&!hi.cast?hi.hit:(/%$/.test(STAT_KO[k])?Math.round((tot[k]||0)*10)/10:Math.round(tot[k]||0));return '<div><span>'+STAT_KO[k].replace(' 주문력','')+'</span><b>'+v+'</b></div>'}/* % 능력치는 소수 한 자리 — 정수로 반올림해 바로 아래 적중 상한 칸(7.5%)과 8로 달랐음 */).join('')+'</div>'+hitCapHtml(c)
    +(PV&&!nFill?'':'<button class="btn sm ghost" data-a="autofill" style="margin-top:8px">추천으로 빈 칸 채우기'+(PV?' ('+nFill+'칸)':'')+'</button>')+'</div>'
    +'<div class="acol">'+DOLL_R.map(s=>dollCell(c,s,ups,bb)).join('')+'</div></div>'
    +'<div class="abot">'+DOLL_B.map(s=>dollCell(c,s,ups,bb)).join('')+'</div>';
@@ -8340,8 +8342,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='cmpgo'){ui.sheet=null;ui.tab='gear';ui.gsub='cmp';ui.gslot=null;render();window.scrollTo(0,0);return}
   if(a==='cmpsp'){ui.cmpsp=k;rerender(true);return}
   if(a==='cmpq'){const P=String(k).split(':');/* 셋째 칸 = 점수 기준 특성(던전 템 탭 특성별 칸) · 장비 탭 둘째 특성 화면에서 열면 둘째 특성 — 예전엔 첫째 특성 점수로 열렸음 */if(P[2])ui.cmpsp=P[2];else if(ui.tab==='gear'&&dspOn(me()))ui.cmpsp=dspView(me()).spec;ui.sheet='cmp:'+P[0]+':'+P[1];rerender(true);return}
-  if(a==='cmpslot'){const own=c.bag?bagAll(c).filter(x=>x.ok&&fits(x.it,k,c)&&x.g>.5).map(x=>x.it.id):[];const rec=bestFor(c,k,c.lv,ui.ifil).map(x=>x.it.id).filter(id=>!own.includes(id));
-    let L=own.slice(0,1).concat(rec).slice(0,3);if(!L.length){const cur=eqIt(c,k);const alt=cands(c,k,c.lv,ui.ifil).filter(x=>!cur||x.it.id!==cur.id).sort((a,b)=>b.s-a.s).slice(0,2).map(x=>x.it.id);
+  if(a==='cmpslot'){const cc=cmpC(c);const own=c.bag&&cc===c?bagAll(c).filter(x=>x.ok&&fits(x.it,k,c)&&x.g>.5).map(x=>x.it.id):[];const rec=bestFor(cc,k,c.lv,ui.ifil).map(x=>x.it.id).filter(id=>!own.includes(id));
+    let L=own.slice(0,1).concat(rec).slice(0,3);if(!L.length){const cur=eqIt(c,k);const alt=cands(cc,k,c.lv,ui.ifil).filter(x=>!cur||x.it.id!==cur.id).sort((a,b)=>b.s-a.s).slice(0,2).map(x=>x.it.id);
       /* 낀 템도 후보도 없는 칸(사용자 결정 2026-12-04 「비교 목록 그대로」): 보던 비교를 비우지 않고 알림만 — 예전엔 「지금 게 제일 좋아요 👍」와 함께 비교 목록이 빈 채로 저장됐음 */if(!cur&&!alt.length){toast(SLOT_KO[k]+' · 이 레벨엔 낄 후보가 없어요');return}
       L=alt.length?alt:[cur.id];toast(SLOT_KO[k]+' · 지금 게 제일 좋아요 👍 '+(alt.length?'다음 후보와 견줘요':''))}ui.cmpslot=k;c.cmp=L;save();rerender(true);
     setTimeout(()=>{const t=document.querySelector('.cmpc .cmpt,.cmpc table');if(t&&t.getBoundingClientRect().top>innerHeight-80)t.scrollIntoView({behavior:'smooth',block:'start'})},30);return}
