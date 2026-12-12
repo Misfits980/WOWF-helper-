@@ -2872,6 +2872,13 @@ h3 .ahx{font-size:11px;font-family:var(--body,inherit)}
 .dpp>summary .dpp-sum{margin:0;flex:1 1 auto;min-width:0}.dpp-sum .u{border-color:#6e675a;color:#d8cfb8}
 .dpp .dqoc{margin-left:auto;color:#e0c47a;font-size:18px;line-height:1;transition:transform .15s}.dpp[open]>summary .dqoc{transform:rotate(180deg)}
 .dpp[open]>summary{margin-bottom:2px}
+/* 사용자 2026-12-12 「6개 다 고치기」: ⑤ 공략·템·퀘스트 칸을 머리줄 밑에 붙임(--toph = 머리줄 높이, JS topH) · ③ 퀘스트 카드 둘째 줄 한 줄 · ④ 지금 할 수 있는 것 거르기 · ⑥ 파티원에게 보낼 글 복사 */
+.tabs3{position:sticky;top:var(--toph,60px);z-index:15;box-shadow:0 6px 10px -8px rgba(0,0,0,.7)}
+.dql3 .qf .qn .t2.gv{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flt2.dqflt{margin:2px 0 8px}.flt2.dqflt button{height:34px;font-size:13px;font-weight:700}
+.dqnone{padding:22px 10px;line-height:1.6}
+.dpp-cp{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 8px;width:100%;margin:8px 0 10px;padding:10px 12px;border-radius:10px;border:1px solid var(--gold2);background:#3a2c16;color:var(--gold);font-family:inherit;cursor:pointer}
+.dpp-cp b{font-size:14px}.dpp-cp small{font-size:11.5px;color:#cdb58a}.dpp-cp:active{transform:translateY(1px)}
 /* 만렙 뒤 할 퀘스트(퀘스트 탭 만렙 할 일 → 할 일 목록): 레벨업 동선과 같은 단계 길 + 양피지 카드 — 사용자 2026-12-12 「글로만 정리되어 있어 레벨업 동선과 차이가 심해」 */
 .efjw>h3{margin-bottom:0}.efjy{margin-top:12px}
 .jn2.dn .c{border-color:#5cc24a}.jn2 .nb.ok{background:#5cc24a;color:#0d2a08}.jn2.dn small{color:#8fd47e}
