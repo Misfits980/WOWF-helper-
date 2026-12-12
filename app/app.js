@@ -3285,7 +3285,8 @@ function ahBig(k,id,st,ref){const L=ahGraph(k,id);const R=AH_GR.find(x=>x[0]===u
   if(L===undefined)return h+'<div class="ahbg ld"><p class="ahche">그래프를 불러오는 중…</p></div></div>';
   if(L===null)return h+old()+'</div>';
   const Hh0=(AHS.idx&&AHS.idx.h||[]).find(h=>h.k===k);const now=Date.now(),te=Math.max(Hh0&&Hh0.t||0,L.length?L[L.length-1][0]:0)||now,P=L.filter(p=>p[0]>=te-R[2]);/* 기간은 마지막 시세 시각부터 거꾸로 — 시세 받기가 늦어져도 그래프가 비지 않게 */
-  if(P.length<2){const more=L.length>=2&&R[0]!=='m';return h+'<div class="ahbg"><p class="ahche">'+(L.length<2?'아직 기록이 '+L.length+'번뿐이에요 · 몇 시간 뒤 다시 보세요':'이 기간엔 기록이 적어요'+(more?' · 더 긴 기간을 눌러 보세요':''))+'</p></div></div>'}
+  if(L.length<2)return h+(st&&st.tr.filter(v=>v>0).length>=2?old()+'<p class="ahche sm">시세를 몇 번 더 받으면 자세한 그래프로 바뀌어요</p>':'<div class="ahbg"><p class="ahche">시세를 몇 번 더 받으면 그래프가 나와요</p></div>')+'</div>';
+  if(P.length<2){const more=R[0]!=='m';return h+'<div class="ahbg"><p class="ahche">이 기간엔 기록이 적어요'+(more?' · 더 긴 기간을 눌러 보세요':'')+'</p></div></div>'}
   const V=P.map(p=>p[1]);let lo=Math.min(...V),hi=Math.max(...V);const showRef=ref>0&&ref>=lo*.5&&ref<=hi*1.6;if(showRef){lo=Math.min(lo,ref);hi=Math.max(hi,ref)}
   const pad=(hi-lo)*.12||hi*.05||1;lo=Math.max(0,lo-pad);hi+=pad;const t0=P[0][0],t1=P[P.length-1][0],W=300,Hh=120;
   const x=t=>t1>t0?(t-t0)/(t1-t0)*W:W/2,y=v=>Hh-(v-lo)/(hi-lo)*Hh;

@@ -2757,6 +2757,7 @@ h4.pfg{margin:12px 0 4px;font-size:13px;color:#e8c06a}h4.pfg small{font-weight:4
 .ahhi{top:-2px}.ahlo{bottom:-2px}
 .ahbg.ld,.ahbg:not(:has(svg)){display:flex;align-items:center;justify-content:center;height:84px}
 .ahche{margin:0;padding:10px 4px;font-size:12px;line-height:1.45;color:var(--mute);text-align:center}
+.ahche.sm{padding:4px 4px 0;font-size:11px}
 .ahch .ahchx{margin-top:4px}
 .ahgl{display:flex;flex-wrap:wrap;gap:4px 12px;margin:5px 0 1px;font-size:11px;color:var(--mute)}
 .ahgl>span:first-child{font-weight:700}

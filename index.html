@@ -2766,6 +2766,7 @@ h4.pfg{margin:12px 0 4px;font-size:calc(13px*var(--fs,1));color:#e8c06a}h4.pfg s
 .ahhi{top:-2px}.ahlo{bottom:-2px}
 .ahbg.ld,.ahbg:not(:has(svg)){display:flex;align-items:center;justify-content:center;height:84px}
 .ahche{margin:0;padding:10px 4px;font-size:calc(12px*var(--fs,1));line-height:1.45;color:var(--mute);text-align:center}
+.ahche.sm{padding:4px 4px 0;font-size:calc(11px*var(--fs,1))}
 .ahch .ahchx{margin-top:4px}
 .ahgl{display:flex;flex-wrap:wrap;gap:4px 12px;margin:5px 0 1px;font-size:calc(11px*var(--fs,1));color:var(--mute)}
 .ahgl>span:first-child{font-weight:700}
@@ -4747,7 +4748,7 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=4d710e69" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v114f9c @12/12 10:21 */
+<script>/* vfa44bd @12/12 10:24 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -4761,7 +4762,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 /* 아이폰 상태 표시줄 높이 시험(주소에 ?sat=59): 컴퓨터 브라우저엔 상태 표시줄이 없어 위쪽 여백(--sat)을 직접 넣어 봄 */{const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/12 10:21';
+const BUILD='12/12 10:24';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -8035,7 +8036,8 @@ function ahBig(k,id,st,ref){const L=ahGraph(k,id);const R=AH_GR.find(x=>x[0]===u
   if(L===undefined)return h+'<div class="ahbg ld"><p class="ahche">그래프를 불러오는 중…</p></div></div>';
   if(L===null)return h+old()+'</div>';
   const Hh0=(AHS.idx&&AHS.idx.h||[]).find(h=>h.k===k);const now=Date.now(),te=Math.max(Hh0&&Hh0.t||0,L.length?L[L.length-1][0]:0)||now,P=L.filter(p=>p[0]>=te-R[2]);/* 기간은 마지막 시세 시각부터 거꾸로 — 시세 받기가 늦어져도 그래프가 비지 않게 */
-  if(P.length<2){const more=L.length>=2&&R[0]!=='m';return h+'<div class="ahbg"><p class="ahche">'+(L.length<2?'아직 기록이 '+L.length+'번뿐이에요 · 몇 시간 뒤 다시 보세요':'이 기간엔 기록이 적어요'+(more?' · 더 긴 기간을 눌러 보세요':''))+'</p></div></div>'}
+  if(L.length<2)return h+(st&&st.tr.filter(v=>v>0).length>=2?old()+'<p class="ahche sm">시세를 몇 번 더 받으면 자세한 그래프로 바뀌어요</p>':'<div class="ahbg"><p class="ahche">시세를 몇 번 더 받으면 그래프가 나와요</p></div>')+'</div>';
+  if(P.length<2){const more=R[0]!=='m';return h+'<div class="ahbg"><p class="ahche">이 기간엔 기록이 적어요'+(more?' · 더 긴 기간을 눌러 보세요':'')+'</p></div></div>'}
   const V=P.map(p=>p[1]);let lo=Math.min(...V),hi=Math.max(...V);const showRef=ref>0&&ref>=lo*.5&&ref<=hi*1.6;if(showRef){lo=Math.min(lo,ref);hi=Math.max(hi,ref)}
   const pad=(hi-lo)*.12||hi*.05||1;lo=Math.max(0,lo-pad);hi+=pad;const t0=P[0][0],t1=P[P.length-1][0],W=300,Hh=120;
   const x=t=>t1>t0?(t-t0)/(t1-t0)*W:W/2,y=v=>Hh-(v-lo)/(hi-lo)*Hh;
