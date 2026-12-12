@@ -2,7 +2,11 @@
 // 블리자드 개발자 API(경매장과 같은 키 BNET_ID · BNET_SECRET, GitHub Secrets에만 둠)의 아이템 세트 목록을 통째로 받아
 // 앱이 읽는 data/game-sets.json 으로 줄임. 세트 조각 번호·이름과 효과 글이 게임 그대로라, 앱은 이걸 먼저 씀(어림 묶음보다 앞).
 //
-// 나오는 파일: {v:1, t 받은 시각, ns 네임스페이스, n 세트 수, s:{세트번호:[세트 이름, [[조각 번호, 조각 이름]…], [[필요 개수, 효과 글]…]]}}
+// 나오는 파일: {v:1, t 받은 시각, ns 네임스페이스, n 세트 수, s:{세트번호:[세트 이름, [[조각 번호, 조각 이름]…], [[필요 개수, 효과 글]…]]},
+//   x:{템 번호:세트 번호} 세트 목록엔 없지만 그 세트로 세는 다른 번호(포에버는 한 부위에 번호가 여럿 — 「고결의 반장갑」 226950 도 1675번 세트),
+//   no:[템 번호…] 세트 이름을 닮았지만 세트가 아닌 템}
+// 세트 목록(index)에 없는 세트(정령의 방어구 187 등)는 템 정보(preview_item.set)에서 채움.
+// 물어볼 템: app-data.js 의 포에버 번호(200000 이상) 템 중 세트 이름 첫 낱말(「고결의 」)로 시작하는 것
 // 끝나는 값: 0 → 씀(또는 키가 없어서 건너뜀) · 1 → 오류(지난 파일은 그대로)
 // 시험: SETS_API · SETS_OAUTH 에 가짜 서버 주소를 넣고 돌림
 import fs from 'node:fs';
@@ -63,14 +67,45 @@ async function main() {
     }
   }
   await Promise.all(Array.from({ length: 6 }, worker));
+  // 템마다 세트 확인 (같은 세트 다른 번호 · 목록에 없는 세트)
+  const X = {}, NO = [];let more = 0;
+  try {
+    const vm = await import('node:vm');const c = {};vm.createContext(c);vm.runInContext(fs.readFileSync('app-data.js', 'utf8'), c);
+    const IT = String(vm.runInContext('typeof D_ITEMS==="string"?D_ITEMS:""', c));const DS = vm.runInContext('typeof D_SETS!=="undefined"?D_SETS:[]', c);
+    const P = [...new Set([...DS.map(x => x[0]), ...Object.values(S).map(g => g[0])].filter(nm => nm && nm.includes(' ')).map(nm => nm.split(' ')[0] + ' '))];
+    const Q = IT.split('\n').map(l => l.split('|')).filter(f => +f[0] >= 200000 && P.some(p => (f[f.length - 2] || '').startsWith(p))).map(f => +f[0]);
+    const inS = new Map();for (const [sid, g] of Object.entries(S)) for (const [id] of g[1]) inS.set(id, +sid);
+    // 템 정보에 세트가 실제로 실려 오는지 먼저 확인(세트 목록에 있는 포에버 조각 하나) — 안 실려 오면 「세트 아님」은 믿을 수 없어서 안 씀
+    let noOK = false;{const k = [...inS.keys()].find(x => x >= 200000) || [...inS.keys()][0];const d = k && await get('/data/wow/item/' + k, ns);noOK = !!(d && d.preview_item && d.preview_item.set && d.preview_item.set.item_set);console.log('템 정보에 세트가 실려 옴:', noOK, '(' + k + ')')}
+    let j = 0;
+    async function w2() {
+      while (j < Q.length) {
+        const id = Q[j++];if (inS.has(id)) continue;
+        const d = await get('/data/wow/item/' + id, ns);await sleep(40);
+        if (!d) continue;const st = d.preview_item && d.preview_item.set;
+        if (!st || !st.item_set) { if (noOK) NO.push(id); continue }
+        const sid = +st.item_set.id;if (!sid) continue;
+        if (!S[sid]) {
+          const it = (st.items || []).map(x => { const o = x.item || x;return [+o.id || 0, txt(o.name)] }).filter(x => x[0]);
+          const fx = (st.effects || []).map(e => [+e.required_count || 0, txt(e.display_string)]).filter(e => e[0] > 0 && e[1]).sort((a, b) => a[0] - b[0]);
+          S[sid] = [txt(st.item_set.name), it, fx];more++;for (const [x] of it) inS.set(x, sid);
+        }
+        if (!S[sid][1].some(x => x[0] === id)) X[id] = sid;
+      }
+    }
+    await Promise.all(Array.from({ length: 6 }, w2));
+    NO.sort((a, b) => a - b);
+    console.log('템 확인', Q.length, '· 다른 번호', Object.keys(X).length, '· 세트 아님', NO.length, '· 목록 밖 세트 더함', more);
+    for (const [id, sid] of Object.entries(X).slice(0, 8)) console.log('  예:', id, '→', sid, S[sid] && S[sid][0]);
+  } catch (e) { console.log('템 확인 건너뜀', e.message || e) }
   const n = Object.keys(S).length;
   console.log('받음', n, '· 못 받음', miss, '· 효과 없는 세트', noFx);
   // 확인용: 포에버 새 세트 하나(고결의 의복 1675 — 전투정보실에서 본 번호)
   if (S[1675]) console.log('예: 1675', S[1675][0], S[1675][1].map(x => x[0]).join(','), '|', S[1675][2].map(x => x.join(' ')).join(' / ').slice(0, 300));
   if (n < Math.max(20, ids.length * 0.8)) throw new Error('너무 적게 받음 (' + n + '/' + ids.length + ') — 지난 파일 그대로 둠');
-  const out = { v: 1, t: new Date().toISOString(), ns, n, s: S };
+  const out = { v: 1, t: new Date().toISOString(), ns, n, s: S, x: X, no: NO };
   // 세트 내용이 그대로면 시각만 바뀐 파일은 안 씀(쓸데없는 커밋 방지)
-  try { const P = JSON.parse(fs.readFileSync(OUT, 'utf8')); if (P && JSON.stringify(P.s) === JSON.stringify(S) && P.ns === ns) { console.log('바뀐 것 없음'); return 0 } } catch (e) { }
+  try { const P = JSON.parse(fs.readFileSync(OUT, 'utf8')); if (P && P.ns === ns && JSON.stringify([P.s, P.x, P.no]) === JSON.stringify([S, X, NO])) { console.log('바뀐 것 없음'); return 0 } } catch (e) { }
   fs.mkdirSync(OUT.replace(/\/[^/]+$/, ''), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(out));
   console.log('씀', OUT, fs.statSync(OUT).size, '바이트');
