@@ -407,8 +407,9 @@ _EN_TX = {
     ('Weapon', 'Demonslaying'): ['p', '악마를 칠 때 가끔 기절시키고 피해를 줘요'],
     ('Weapon', 'Minor Beastslayer'): ['p', '야수에게 주는 피해 +2'], ('Weapon', 'Lesser Beastslayer'): ['p', '야수에게 주는 피해 +6'],
     ('Weapon', 'Lesser Elemental Slayer'): ['p', '정령에게 주는 피해 +6'],
-    ('Weapon', 'Insight'): ['p', '포에버 새 마부 · 효과는 게임 툴팁에서 확인해 주세요'], ('Weapon', 'Recovery'): ['p', '포에버 새 마부 · 효과는 게임 툴팁에서 확인해 주세요'],
-    ('Weapon', 'Revelation'): ['p', '포에버 새 마부 · 효과는 게임 툴팁에서 확인해 주세요'],
+    # 포에버 새 무기 마부 효과 (method.gg WoW Forever 「List of All Consumables and Enchants」, 2026-12-12 확인)
+    ('Weapon', 'Insight'): ['p', '주문을 쓸 때 가끔 10초 동안 정신력 2배'], ('Weapon', 'Recovery'): ['p', '공격이 막기·회피당하면 최대 생명력의 5% 회복'],
+    ('Weapon', 'Revelation'): ['p', '주문 극대화가 안 터지면 가끔 다음 주문 극대화 확률 +100%'],
     ('Chest', 'Minor Absorption'): ['a', '가끔 피해를 조금 흡수해요'], ('Chest', 'Lesser Absorption'): ['a', '가끔 피해를 흡수해요'], ('Chest', 'Absorption'): ['a', '가끔 피해를 흡수해요'],
     ('Cloak', 'Minor Resistance'): ['r', '모든 저항 +2'], ('Cloak', 'Resistance'): ['r', '모든 저항 +3'], ('Cloak', 'Greater Resistance'): ['r', '모든 저항 +5'],
     ('Cloak', 'Lesser Fire Resistance'): ['r', '화염 저항 +10'], ('Cloak', 'Fire Resistance'): ['r', '화염 저항 +12'], ('Cloak', 'Lesser Shadow Resistance'): ['r', '암흑 저항 +10'],
@@ -432,6 +433,132 @@ _EN_KO = {'Enchant 2H Weapon - Lesser Agility': '양손 무기 마법부여 - �
 _EN_Z = {41: '죽음의 고개'}
 _EN_OLDR = {'화산 심장부', '검은날개 둥지', '줄구룹', '안퀴라즈 사원', '안퀴라즈 폐허', '낙스라마스'}
 
+# 메소드 부위별 마부 추천 (method.gg WoW Forever 직업 가이드 「Enchants & Consumables」, 2026-12-12~13 확인 · 2026-12-12 사용자 「사제는 통찰 막 이런 거 쓰는데 메소드에선 저걸 추천하는 거야?」)
+# 칸: ne 목 · ba 등 · ch 가슴 · wr 손목 · ha 손 · fe 발 · w 무기('1:' 한손 마부 · '2:' 양손 마부, 적힌 순서대로) · ow 보조 무기 · sd 방패 · oh 보조장비 · hd 머리 · lg 다리 · sh 어깨
+# 앞쪽이 메소드 1순위, 뒤는 대안 · '@이름' = 마부가 아닌 강화템(영석·방어구 키트·어깨 강화) · 능력치 이름만 적힌 칸(Stamina 등)은 그 칸에서 지금 얻을 수 있는 제일 높은 단계로
+_EN_MG = {
+    'arms-warrior': {'w': ['1:Crusader'], 'hd': ['@Lesser Arcanum of Voracity'], 'lg': ['@Lesser Arcanum of Voracity'], 'ne': ['Strength', 'Agility'], 'ba': ['Agility'],
+                     'ch': ['Greater Stats'], 'wr': ['Superior Strength'], 'ha': ['Superior Strength'], 'fe': ['Minor Speed']},
+    'protection-warrior': {'w': ['1:Crusader'], 'hd': ['@Lesser Arcanum of Constitution'], 'lg': ['@Lesser Arcanum of Constitution'], 'ne': ['Agility'], 'ba': ['Agility'],
+                           'ch': ['Greater Stats'], 'wr': ['Superior Stamina'], 'ha': ['Superior Agility'], 'fe': ['Minor Speed']},
+    'holy-paladin': {'w': ['1:Healing Power'], 'sd': ['Critical Strike'], 'hd': ['@Arcanum of Focus'], 'lg': ['@Arcanum of Focus'], 'ne': ['Healing Power'],
+                     'sh': ['@Chromatic Mantle of the Dawn'], 'ba': ['Greater Resistance'], 'ch': ['Major Intellect'], 'wr': ['Healing Power'], 'ha': ['Healing Power'],
+                     'fe': ['@Mystic Rugged Armor Kit']},
+    'protection-paladin': {'w': ['1:Crusader', '1:Fiery Weapon'], 'sd': ['Lesser Block'], 'hd': ['@Arcanum of Rapidity'], 'lg': ['@Mystic Rugged Armor Kit', '@Arcanum of Rapidity'],
+                           'ne': ['Deflection', 'Spell Power'], 'ba': ['Minor Agility'], 'ch': ['Greater Stats', '@Mystic Rugged Armor Kit'],
+                           'wr': ['Superior Deflection', 'Greater Spellpower', 'Stamina'], 'ha': ['Holy Power', '@Mystic Rugged Armor Kit'], 'fe': ['Stamina', 'Greater Agility']},
+    'retribution-paladin': {'w': ['1:Crusader', '2:Spellblasting'], 'hd': ['@Lesser Arcanum of Voracity'], 'lg': ['@Lesser Arcanum of Voracity'], 'ne': ['Strength', 'Spell Power'],
+                            'ba': ['Minor Agility'], 'ch': ['Greater Stats'], 'wr': ['Superior Strength'], 'ha': ['Greater Strength', 'Holy Power'], 'fe': ['Greater Agility']},
+    'beast-mastery-hunter': {'w': ['2:Agility', '1:Agility'], 'hd': ['@Lesser Arcanum of Voracity'], 'lg': ['@Lesser Arcanum of Voracity'], 'ne': ['Agility'],
+                             'ba': ['Agility', 'Subtlety'], 'ch': ['Greater Stats', 'Stats'], 'wr': ['Superior Agility', 'Greater Agility'],
+                             'ha': ['Superior Agility', 'Agility'], 'fe': ['Minor Speed', 'Greater Agility']},
+    'survival-hunter': {'w': ['1:Crusader', '2:Agility', '1:Agility'], 'ow': ['1:Agility'], 'hd': ['@Arcanum of Rapidity', '@Lesser Arcanum of Voracity'],
+                        'lg': ['@Arcanum of Rapidity', '@Lesser Arcanum of Voracity'], 'ne': ['Agility'], 'ba': ['Agility', 'Subtlety'], 'ch': ['Greater Stats', 'Stats'],
+                        'wr': ['Superior Agility', 'Greater Agility'], 'ha': ['Superior Agility', 'Agility'], 'fe': ['Minor Speed', 'Greater Agility']},
+    'rogue': {'w': ['1:Crusader'], 'ow': ['1:Agility'], 'hd': ['@Core Armor Kit'], 'lg': ['@Core Armor Kit'], 'ne': ['Agility'], 'ba': ['Agility'], 'ch': ['Greater Stats'],
+              'wr': ['Superior Agility'], 'ha': ['Superior Agility'], 'fe': ['Minor Speed']},
+    'holy-priest': {'w': ['1:Healing Power', '1:Mighty Spirit', '2:Major Intellect'], 'hd': ['@Prophetic Aura', '@Arcanum of Focus', '@Lesser Arcanum of Resilience'],
+                    'lg': ['@Prophetic Aura', '@Arcanum of Focus', '@Lesser Arcanum of Resilience'],
+                    'sh': ['@Zandalar Signet of Serenity', '@Chromatic Mantle of the Dawn', '@Flame Mantle of the Dawn'],
+                    'ba': ['Subtlety', 'Greater Fire Resistance', 'Greater Resistance'], 'ch': ['Greater Stats', '@Mystic Rugged Armor Kit', 'Major Intellect'],
+                    'wr': ['Healing Power', 'Mana Regeneration', 'Superior Spirit'], 'ha': ['Healing Power', '@Mystic Rugged Armor Kit', 'Minor Haste'],
+                    'fe': ['Minor Speed', 'Spirit', '@Mystic Rugged Armor Kit']},
+    'shadow-priest': {'w': ['2:Mighty Spell Power', '1:Revelation'], 'hd': ['@Arcanum of Focus'], 'lg': ['@Arcanum of Focus', '@Mystic Rugged Armor Kit'],
+                      'sh': ['@Chromatic Mantle of the Dawn'], 'ne': ['Spell Power'], 'ba': ['Greater Resistance', 'Subtlety'], 'ch': ['@Mystic Rugged Armor Kit', 'Greater Stats'],
+                      'wr': ['Greater Spellpower'], 'ha': ['@Mystic Rugged Armor Kit'], 'fe': ['Speed', '@Mystic Rugged Armor Kit']},
+    'elemental-shaman': {'w': ['1:Revelation'], 'hd': ['@Arcanum of Focus'], 'lg': ['@Arcanum of Focus'], 'ne': ['Spell Power'], 'ba': ['Subtlety'],
+                         'ch': ['@Mystic Rugged Armor Kit'], 'wr': ['Greater Spellpower'], 'ha': ['Natural Power'], 'fe': ['@Mystic Rugged Armor Kit']},
+    'enhancement-shaman': {'w': ['1:Crusader'], 'hd': ['@Arcanum of Focus'], 'lg': ['@Forceful Rugged Armor Kit'], 'ne': ['Strength'], 'ba': ['Subtlety'],
+                           'ch': ['Greater Stats'], 'wr': ['Superior Strength'], 'ha': ['Minor Haste', 'Superior Strength'], 'fe': ['@Forceful Rugged Armor Kit']},
+    'restoration-shaman': {'w': ['1:Healing Power', '2:Mighty Healing Power'], 'hd': ['@Arcanum of Focus'], 'lg': ['@Arcanum of Focus'], 'ne': ['Healing Power'],
+                           'ba': ['Subtlety'], 'ch': ['@Mystic Rugged Armor Kit'], 'wr': ['Healing Power'], 'ha': ['Healing Power'], 'fe': ['@Mystic Rugged Armor Kit']},
+    'arcane-mage': {'w': ['2:Spellblasting', '1:Revelation'], 'oh': ['Wisdom'], 'hd': ['@Arcanum of Focus'], 'lg': ['@Arcanum of Focus'], 'ne': ['Spell Power'],
+                    'ba': ['Superior Defense'], 'ch': ['@Mystic Rugged Armor Kit'], 'wr': ['Greater Spellpower'], 'ha': ['Arcane Power'], 'fe': ['@Mystic Rugged Armor Kit']},
+    'fire-mage': {'w': ['2:Spellblasting', '1:Revelation'], 'oh': ['Wisdom'], 'hd': ['@Arcanum of Focus'], 'lg': ['@Arcanum of Focus'], 'ne': ['Spell Power'],
+                  'ba': ['Superior Defense'], 'ch': ['@Mystic Rugged Armor Kit'], 'wr': ['Greater Spellpower'], 'ha': ['@Mystic Rugged Armor Kit'], 'fe': ['@Mystic Rugged Armor Kit']},
+    'warlock': {'w': ['2:Spellblasting', '1:Spell Power'], 'hd': ['@Hoodoo Hex'], 'sh': ['@Power of the Scourge'], 'lg': ['@Mystic Thick Armor Kit'], 'ne': ['Spell Power'],
+                'ba': ['Subtlety', 'Greater Resistance'], 'ch': ['Major Intellect', 'Greater Stats'], 'wr': ['Greater Spellpower', 'Superior Intellect'],
+                'ha': ['Shadow Power'], 'fe': ['Minor Speed', 'Greater Stamina']},
+    'balance-druid': {'w': ['2:Spellblasting', '2:Mighty Spell Power', '1:Spell Power'], 'hd': ['@Arcanum of Focus'], 'lg': ['@Arcanum of Focus', '@Mystic Rugged Armor Kit'],
+                      'ne': ['Spell Power'], 'ba': ['Subtlety', 'Greater Resistance'], 'ch': ['@Mystic Rugged Armor Kit', 'Greater Stats'], 'wr': ['Greater Spellpower'],
+                      'ha': ['Arcane Power'], 'fe': ['Speed', '@Mystic Rugged Armor Kit']},
+    'feral-dps-druid': {'w': ['1:Crusader'], 'hd': ['@Lesser Arcanum of Voracity', '@Lesser Arcanum of Constitution'], 'lg': ['@Lesser Arcanum of Voracity', '@Lesser Arcanum of Constitution'],
+                        'ne': ['Agility', 'Strength'], 'ba': ['Lesser Agility'], 'ch': ['@Forceful Rugged Armor Kit', 'Greater Stats'], 'wr': ['Greater Agility', 'Superior Strength'],
+                        'ha': ['Superior Strength', 'Superior Agility'], 'fe': ['Greater Agility']},
+    'feral-tank-druid': {'w': ['1:Recovery', '2:Strength', '2:Impact'], 'hd': ['@Lesser Arcanum of Voracity'], 'sh': ['@Chromatic Mantle of the Dawn'], 'ne': ['Deflection', 'Strength'],
+                         'ba': ['Defense', 'Agility', 'Dodge'], 'ch': ['@Wild Leather Armor Kit', '@Rugged Armor Kit', 'Stamina'], 'wr': ['Deflection', 'Stamina', 'Strength'],
+                         'ha': ['@Wild Leather Armor Kit', '@Rugged Armor Kit', 'Strength'], 'lg': ['@Wild Leather Armor Kit', '@Rugged Armor Kit'],
+                         'fe': ['Speed', '@Wild Leather Armor Kit', '@Rugged Armor Kit']},
+    'restoration-druid': {'w': ['2:Mighty Healing Power', '1:Insight'], 'oh': ['Excellent Spirit'], 'hd': ['@Lesser Arcane Amalgamation'], 'lg': ['@Lesser Arcane Amalgamation'],
+                          'ne': ['Healing Power'], 'sh': ['@Chromatic Mantle of the Dawn'], 'ba': ['Greater Resistance', 'Subtlety'], 'ch': ['Major Intellect', 'Greater Stats'],
+                          'wr': ['Healing Power', 'Superior Intellect'], 'ha': ['Healing Power'], 'fe': ['Spirit', 'Greater Stamina']},
+}
+# 앱 전문화 → 메소드 표 [표, 앱에 보일 이름] · 메소드에 수양 사제 표는 없어서 신성 사제 표로
+_EN_MS = {'warrior/arms': ['arms-warrior', '무기 전사'], 'warrior/fury': ['arms-warrior', '분노 전사'], 'warrior/protection': ['protection-warrior', '방어 전사'],
+          'paladin/holy': ['holy-paladin', '신성 성기사'], 'paladin/protection': ['protection-paladin', '보호 성기사'], 'paladin/retribution': ['retribution-paladin', '징벌 성기사'],
+          'hunter/beast-mastery': ['beast-mastery-hunter', '야수 사냥꾼'], 'hunter/marksmanship': ['beast-mastery-hunter', '사격 사냥꾼'], 'hunter/survival': ['survival-hunter', '생존 사냥꾼'],
+          'rogue/assassination': ['rogue', '암살 도적'], 'rogue/combat': ['rogue', '전투 도적'], 'rogue/subtlety': ['rogue', '잠행 도적'],
+          'priest/discipline': ['holy-priest', '신성 사제(수양 표는 없어요)'], 'priest/holy': ['holy-priest', '신성 사제'], 'priest/shadow-magic': ['shadow-priest', '암흑 사제'],
+          'shaman/elemental-combat': ['elemental-shaman', '정기 주술사'], 'shaman/enhancement': ['enhancement-shaman', '고양 주술사'], 'shaman/restoration': ['restoration-shaman', '복원 주술사'],
+          'mage/arcane': ['arcane-mage', '비전 마법사'], 'mage/fire': ['fire-mage', '화염 마법사'], 'mage/frost': ['fire-mage', '냉기 마법사'],
+          'warlock/affliction': ['warlock', '고통 흑마법사'], 'warlock/demonology': ['warlock', '악마 흑마법사'], 'warlock/destruction': ['warlock', '파괴 흑마법사'],
+          'druid/balance': ['balance-druid', '조화 드루이드'], 'druid/feral-cat': ['feral-dps-druid', '야성 드루이드(표범)'], 'druid/feral-bear': ['feral-tank-druid', '야성 드루이드(곰)'],
+          'druid/restoration': ['restoration-druid', '회복 드루이드']}
+# 포에버에만 있는 마부 중 메소드가 다른 전문화에 추천하는 것 (사제: 통찰 — 메소드 회복 드루이드 표)
+_EN_MX = {'priest/discipline': {'w': [['1:Insight', '메소드 회복 드루이드 추천']]}, 'priest/holy': {'w': [['1:Insight', '메소드 회복 드루이드 추천']]}}
+# 마부 아닌 강화템: [한국어 이름(자료에 없으면 영어), 종류, 지금 못 구하는 까닭(「…이라 포에버엔 아직 없어요」 앞말, 없으면 '')] · 줄구룹·낙스라마스·화산 심장부는 포에버에 없음(11/23 용현 결정)
+_EN_KIT = {
+    'Arcanum of Focus': ['집중의 영석', '머리·다리 영석', ''], 'Arcanum of Rapidity': ['신속의 영석', '머리·다리 영석', ''],
+    'Lesser Arcanum of Voracity': ['하급 탐욕의 영약', '머리·다리 영약', ''], 'Lesser Arcanum of Constitution': ['하급 골격의 영약', '머리·다리 영약', ''],
+    'Lesser Arcanum of Resilience': ['하급 탄력의 영약', '머리·다리 영약 · 화염 저항', ''], 'Lesser Arcane Amalgamation': ['Lesser Arcane Amalgamation', '포에버 새 머리·다리 강화템', ''],
+    'Mystic Rugged Armor Kit': ['신비한 튼튼한 방어구 키트', '가죽세공 키트 · 주문력·방어도', ''], 'Mystic Thick Armor Kit': ['신비한 두꺼운 방어구 키트', '가죽세공 키트', ''],
+    'Forceful Rugged Armor Kit': ['강인한 튼튼한 방어구 키트', '가죽세공 키트', ''], 'Wild Leather Armor Kit': ['야생 가죽 방어구 키트', '가죽세공 키트', ''],
+    'Rugged Armor Kit': ['튼튼한 방어구 키트', '가죽세공 키트', ''], 'Core Armor Kit': ['화산 방어구 키트', '가죽세공 키트', '도안이 화산 심장부 보상'],
+    'Chromatic Mantle of the Dawn': ['여명의 오색 장막', '어깨 강화 · 은빛 여명회 평판', ''], 'Flame Mantle of the Dawn': ['여명의 화염 장막', '어깨 강화 · 은빛 여명회 평판', ''],
+    'Prophetic Aura': ['예언의 기운', '머리·다리 강화템', '줄구룹 보상'], 'Hoodoo Hex': ['어둠의 마력', '머리 강화템', '줄구룹 보상'],
+    'Zandalar Signet of Serenity': ['잔달라 평온의 인장', '어깨 강화', '줄구룹 평판 보상'], 'Power of the Scourge': ['마력의 스컬지석', '어깨 강화', '낙스라마스 보상'],
+}
+_EN_FAM = {'Stamina', 'Strength', 'Agility', 'Intellect', 'Spirit', 'Defense', 'Impact', 'Striking', 'Deflection'}
+_EN_GRP = {'ne': ['Necklace'], 'ba': ['Cloak'], 'ch': ['Chest'], 'wr': ['Bracer'], 'ha': ['Gloves'], 'fe': ['Boots'], 'sd': ['Shield'], 'oh': ['Off-Hand']}
+
+
+def _ench_method(E, EN):
+    """메소드 표를 마부 번호로: mt {표: {칸: [마부 번호 또는 'k번호']}} · mk [[이름, 종류, 못 구하는 까닭]] · ms {전문화: [표, 이름]} · mx {전문화: {칸: [[번호, 출처]]}}"""
+    byid = {e['i']: e for e in E}
+    ok = lambda e: e.get('c') is not None or any(not r.get('x') for r in e.get('rc') or [])
+    KK, MK, miss = {}, [], []
+
+    def kit(nm):
+        if nm not in KK:
+            KK[nm] = len(MK)
+            MK.append(_EN_KIT.get(nm) or [nm, '강화템', ''])
+            if nm not in _EN_KIT:
+                miss.append('@' + nm)
+        return 'k%d' % KK[nm]
+
+    def one(sl, nm):
+        if nm.startswith('@'):
+            return kit(nm[1:])
+        g = ['2H Weapon' if nm[:2] == '2:' else 'Weapon'] if sl in ('w', 'ow') else _EN_GRP[sl]
+        nm = nm[2:] if sl in ('w', 'ow') else nm
+        hit = [EN[(gg, nm)] for gg in g if (gg, nm) in EN]
+        if nm in _EN_FAM:  # 능력치 이름만 → 같은 계열 중 지금 얻을 수 있는 제일 높은 단계
+            fam = [(sum(byid[i].get('st', {}).values()), i) for (gg, en), i in EN.items() if gg in g and (en == nm or en.endswith(' ' + nm)) and ok(byid[i])]
+            if fam:
+                hit = [max(fam)[1]]
+        if not hit:
+            miss.append(sl + ':' + nm)
+            return None
+        return hit[0]
+
+    MT = {}
+    for gk, T in _EN_MG.items():
+        MT[gk] = {sl: [x for x in (one(sl, n) for n in L) if x is not None] for sl, L in T.items()}
+    MX = {sk: {sl: [[one(sl, n), lb] for n, lb in L] for sl, L in T.items()} for sk, T in _EN_MX.items()}
+    if miss:
+        print('  메소드 표에서 못 찾은 이름:', ', '.join(sorted(set(miss))))
+    return MT, MK, dict(_EN_MS), MX
+
 
 def _ench():
     """장비 탭 「✨ 마부」 (2026-12-12 사용자 「마부 추천이랑 어디서 얻는지 어떻게 하는지 칸을 나눠서」, 앱 enchLoad · data/ench.json)
@@ -451,7 +578,7 @@ def _ench():
                 REP[int(f[0])] = [int(f[1]), int(f[2])]
     SUB = {'Enchanter': '마법부여사', 'Supply Officer': '보급관', 'Quartermaster': '병참장교'}
     mats = pf.get('mats') or {}
-    E, M, N = [], {}, {}
+    E, M, N, EN = [], {}, {}, {}
     for sp in pf.get('spells') or []:
         nm = sp.get('name') or ''
         m = re.match(r'Enchant (.+?) - (.+)$', nm)
@@ -464,6 +591,7 @@ def _ench():
         if not ko:
             continue
         o = {'i': sp['id'], 's': _EN_SL[grp], 'n': ko.split(' - ', 1)[-1].strip(), 'f': ko, 'k': sp.get('learnedat') or 0}
+        EN.setdefault((grp, en), sp['id'])
         st = (_EN_FX.get(grp) or {}).get(en)
         if st:
             o['st'] = st
@@ -525,8 +653,10 @@ def _ench():
             if mm and str(x[0]) not in M:
                 M[str(x[0])] = [mm.get('nameKo') or mm.get('name') or '', mm.get('icon') or '', mm.get('quality') or 1,
                                 [k for k in dict.fromkeys(g.get('k') for g in mm.get('origin') or []) if k][:3]]
-    print('마부', len(E), '· 재료', len(M), '· 상인', len(N))
-    return {'e': E, 'm': M, 'n': N}
+    EN = {k: v for k, v in EN.items() if any(e['i'] == v for e in E)}
+    MT, MK, MS, MX = _ench_method(E, EN)
+    print('마부', len(E), '· 재료', len(M), '· 상인', len(N), '· 메소드 표', len(MT))
+    return {'e': E, 'm': M, 'n': N, 'mt': MT, 'mk': MK, 'ms': MS, 'mx': MX}
 
 
 def _ahcraft():

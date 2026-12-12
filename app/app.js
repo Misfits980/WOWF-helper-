@@ -1526,14 +1526,26 @@ function enSc(c,e,w,S){const st=e.st;if(!st)return 0;let s=0;for(const k in st){
   if(k==='crit'){s+=v*Math.max(w.crit||0,w.scrit||0);continue}s+=v*(w[k]||0)}return s}
 /* 근접·방어 전담 무기에는 성전사(가이드 추천) — 사냥꾼(근접 무기는 능력치용)·야성 드루이드(변신하면 무기를 안 씀)는 능력치로 */
 const enProc=c=>/근접 딜|탱커/.test(ROLE[c.cls+'/'+c.spec]||'')&&c.cls!=='hunter'&&!/^feral/.test(c.spec||'');
-function enRec(c,S,w){const L=ENCH.e.filter(e=>S.g.includes(e.s));
+/* 메소드 표(method.gg WoW Forever 직업 가이드 「Enchants & Consumables」, 2026-12-12~13 확인 · data/ench.json mt·mk·ms·mx) — 칸마다 메소드 1순위부터, 표에 없는 칸만 점수 기준 */
+const enBy=i=>(ENCH.by||(ENCH.by=Object.fromEntries(ENCH.e.map(e=>[e.i,e]))))[i];
+const enKit=k=>(ENCH.mk||[])[+String(k).slice(1)]||['','',''];
+function enMeth(c){const k=(ENCH.ms||{})[c.cls+'/'+c.spec];return k?{g:k[0],lb:k[1],t:(ENCH.mt||{})[k[0]]||{},x:(ENCH.mx||{})[c.cls+'/'+c.spec]||{}}:null}
+const enMSl=S=>S.k==='main'?'w':S.k==='off'?(S.g[0]==='sd'?'sd':S.g[0]==='oh'?'oh':'ow'):S.g[0];
+function enMList(M,S){const sl=enMSl(S);let L=M.t[sl];if(!L&&sl==='ow')L=(M.t.w||[]).filter(x=>typeof x==='number'&&(enBy(x)||{}).s==='w1');return L||[]}
+function enRec(c,S,w){const L=ENCH.e.filter(e=>S.g.includes(e.s));const M=enMeth(c);
   const sc=L.filter(e=>e.st).map(e=>({e,s:enSc(c,e,w,S),ok:enOk(e)})).filter(x=>x.s>.05).sort((a,b)=>b.s-a.s||a.e.k-b.e.k);
-  const ok=sc.filter(x=>x.ok);const cru=S.wp&&S.it&&enProc(c)?L.find(e=>e.n==='성전사'&&enOk(e)):null;
+  const ok=sc.filter(x=>x.ok);const ML=(M?enMList(M,S):[]).filter(x=>typeof x!=='number'||S.g.includes((enBy(x)||{}).s));const kit0=typeof ML[0]==='string'?enKit(ML[0]):null;
+  /* 메소드 마부: 적힌 순서 · 포에버에 없는 레이드 주문식뿐인 건 빼고 따로 알려요 */
+  const mo=[],mold=[];ML.forEach((x,i)=>{if(typeof x!=='number')return;const e=enBy(x);if(!e||!S.g.includes(e.s))return;
+    if(enOld(e)){if(!mo.length)mold.push(e);return}mo.push({e,s:enSc(c,e,w,S),m:i===0?1:2})});
+  ((M&&M.x[enMSl(S)])||[]).forEach(([x,lb])=>{const e=enBy(x);if(e&&S.g.includes(e.s)&&!enOld(e)&&!mo.some(o=>o.e.i===x))mo.push({e,s:enSc(c,e,w,S),m:3,lb})});
+  const cru=!ML.length&&S.wp&&S.it&&enProc(c)?L.find(e=>e.n==='성전사'&&enOk(e)):null;
   /* 점수 오르는 게 없으면(치유사 망토 등) 방어도 마부를 기본으로 */
-  const arm=!cru&&!ok.length?L.filter(e=>e.st&&e.st.armor&&enOk(e)).sort((a,b)=>b.st.armor-a.st.armor).slice(0,3).map(e=>({e,s:0,a:1})):[];
-  const opts=(cru?[{e:cru,s:0,p:1}]:[]).concat(ok,arm).slice(0,7);const top=opts[0]||null;
+  const arm=!mo.length&&!cru&&!ok.length?L.filter(e=>e.st&&e.st.armor&&enOk(e)).sort((a,b)=>b.st.armor-a.st.armor).slice(0,3).map(e=>({e,s:0,a:1})):[];
+  const head=mo.length?mo:cru?[{e:cru,s:0,p:1}]:[];
+  const opts=head.concat(ok.filter(x=>!head.some(o=>o.e.i===x.e.i)).map(x=>({e:x.e,s:x.s,m:0})),arm).slice(0,7);const top=opts[0]||null;
   const pk=(ui.enPk||{})[S.k];const pick=opts.find(x=>x.e.i===pk)||top;
-  return {top,pick,opts,old:sc.filter(x=>!x.ok&&enOld(x.e)&&(!ok[0]||x.s>ok[0].s)).slice(0,1)}}
+  return {top,pick,opts,M,kit0,mold,old:ML.length?[]:sc.filter(x=>!x.ok&&enOld(x.e)&&(!ok[0]||x.s>ok[0].s)).slice(0,1)}}
 function enFx(e){if(!e.st)return e.x?e.x[1]:'';const st=e.st;return Object.keys(st).filter(k=>!(k==='heal'&&st.sp===st.heal)).map(k=>{const v=st[k];
   if(k==='wd')return '무기 공격력 +'+v;if(k==='sp')return (st.heal===v?'주문력':'주문 공격력')+' +'+v;if(k==='crit')return '치명타·극대화 +'+v+'%';
   const nm=STAT_KO[k]||k;return /%$/.test(nm)?nm.replace(' %','')+' +'+v+'%':nm+' +'+v}).join(' · ')}
@@ -1565,23 +1577,34 @@ function enMats(c,e){const M=ENCH.m||{};const P=ahPick(c);let tot=0,miss=0,need=
   return {h:ch,tot,miss,need,P}}
 /* 칸 머리: 낀 템 아이콘 · 칸 이름 · 마부 이름 */
 function enHead(S,x){return '<div class="enhd">'+(S.it?itIcon(S.it):'<span class="ic empty">–</span>')+'<span class="m"><b>'+esc(S.l)+'</b><small>'+(S.it?itName(S.it):'비어 있음')+'</small></span>'+(x?'<span class="enwho">'+enIc(x.e)+'<b>'+esc(x.e.n)+'</b></span>':'')+'</div>'}
-function enRow(S,x,top,on){const e=x.e;return '<button class="enrow'+(on?' on':'')+'" data-a="enpk" data-k="'+S.k+':'+e.i+'">'+enIc(e)+'<span class="m"><b>'+esc(e.n)+enTag(e)+'</b><small>'+esc(enFx(e))+'</small></span><span class="r">'+(x.p?'<b class="enp">효과형</b>':x.a?'<b class="enp">방어도</b>':'<b class="gp">+'+gNum(x.s)+'</b><small>점</small>')+'</span>'+(top?'<i class="enbd">⭐ 추천</i>':'')+'</button>'}
+/* 추천마다 어디 기준인지 작게: 📘 메소드 추천·대안 · 📊 점수 기준 */
+const enWhy=x=>x.m===1?'<i class="enwhy m">📘 메소드 추천</i>':x.m===2?'<i class="enwhy m">📘 메소드 대안</i>':x.m===3?'<i class="enwhy m">📘 '+esc(x.lb)+'</i>':x.m===0?'<i class="enwhy">📊 점수 기준</i>':x.p?'<i class="enwhy">⚔️ 근접 무기 기본</i>':'';
+function enRow(S,x,top,on){const e=x.e;return '<button class="enrow'+(on?' on':'')+'" data-a="enpk" data-k="'+S.k+':'+e.i+'">'+enIc(e)+'<span class="m"><b>'+esc(e.n)+enTag(e)+'</b><small>'+enWhy(x)+esc(enFx(e))+'</small></span><span class="r">'+(x.a?'<b class="enp">방어도</b>':e.st&&e.st.armor&&x.s<.05?'<b class="enp">방어도</b>':!e.st||x.p?'<b class="enp">'+(e.x&&e.x[0]==='r'?'저항':'효과형')+'</b>':'<b class="gp">+'+gNum(x.s)+'</b><small>점</small>')+'</span>'+(top?'<i class="enbd">⭐ 추천</i>':'')+'</button>'}
+/* 메소드가 1순위로 꼽았는데 뺀 마부: 어디서만 나오는지 */
+const enEun=w=>{const k=String(w||'').trim().slice(-1).charCodeAt(0)-0xAC00;return k<0||k>=11172?'은(는)':k%28?'은':'는'};
+const enOldWhere=e=>[...new Set((e.rc||[]).flatMap(r=>(r.d||[]).map(d=>d[0])).filter(Boolean))].join('·')||'포에버에 없는 레이드';
 function enView(c){if(!ENCH){enchLoad();return '<div class="card"><p class="note">'+(DERR.ench?'마부 자료를 못 받았어요. 인터넷을 확인하고 <button class="lnk" data-a="enretry">다시 받기</button>':'마부 자료를 불러오는 중…')+'</p></div>'}
   const w=wOf(c);const sp=specOf(c);const tab=EN_TAB.some(t=>t[0]===ui.enTab)?ui.enTab:'rec';
-  const AS=enSlots(c).map(S=>Object.assign(S,{R:enRec(c,S,w)}));const SL=AS.filter(S=>S.R.pick),NO=AS.filter(S=>!S.R.pick);
+  const AS=enSlots(c).map(S=>Object.assign(S,{R:enRec(c,S,w)}));const SL=AS.filter(S=>S.R.pick),NO=AS.filter(S=>!S.R.pick);const M0=enMeth(c);
   const isEn=enIsEn(c),myLv=(c.profLv||{})['마법부여'];
   let h='<div class="ensg">'+EN_TAB.map(t=>'<button class="'+(tab===t[0]?'on':'')+'" data-a="ensub" data-k="'+t[0]+'"><i>'+t[1]+'</i><span>'+t[2]+'</span></button>').join('')+'</div>';
   if(!SL.length)return h+'<div class="card"><p class="note">마부할 칸을 찾지 못했어요. 장비를 넣으면 칸마다 추천이 나와요.</p></div>';
   if(tab==='rec'){const sum=SL.reduce((a,S)=>a+(S.R.pick.p?0:S.R.pick.s),0);
-    h+='<div class="card enintro"><div class="enbig"><span class="enic lg"></span><span class="m"><b>칸마다 제일 좋은 마부</b><small>'+esc(sp?sp.name:'')+' 점수 기준 · 장비 탭 점수와 같아요</small></span><span class="r"><b class="gp">+'+gNum(sum)+'</b><small>점 다 하면</small></span></div>'
+    h+='<div class="card enintro"><div class="enbig"><span class="enic lg"></span><span class="m"><b>칸마다 제일 좋은 마부</b><small>'+(M0?'📘 메소드 '+esc(M0.lb)+' 표 기준 · 표에 없는 칸은 점수 기준':esc(sp?sp.name:'')+' 점수 기준 · 장비 탭 점수와 같아요')+'</small></span><span class="r"><b class="gp">+'+gNum(sum)+'</b><small>점 다 하면</small></span></div>'
       +'<p class="note">칸을 눌러 다른 마부를 고르면 <b>얻는 곳</b>·<b>하는 법</b>도 그 마부로 바뀌어요.'+((c.lv||1)<60?' 레벨업 중엔 템을 자주 바꾸니 숙련이 낮은(재료가 싼) 마부도 괜찮아요.':'')+'</p></div>';
     SL.forEach(S=>{const R=S.R;const op=(ui.enOpen||{})[S.k];const rest=R.opts.filter(x=>x.e.i!==R.pick.e.i);
       h+='<div class="card enc">'+enHead(S)+enRow(S,R.pick,R.top&&R.pick.e.i===R.top.e.i,1)
-        +(R.pick.p?'<p class="note ennote">근접·방어 무기는 성전사가 가이드 추천이에요(효과형이라 점수엔 안 들어가요).</p>':R.pick.a?'<p class="note ennote">이 칸은 점수 오르는 마부가 없어서 방어도 마부를 골랐어요.</p>':'')
+        +(R.kit0?'<p class="note ennote">📘 메소드는 이 칸에 마부 대신 <b>'+esc(R.kit0[0])+'</b>('+esc(R.kit0[1].split(' · ')[0])+')부터 꼽아요.'+(R.kit0[2]?' '+esc(R.kit0[2])+'이라 지금은 못 구해요.':'')+' 마부로는 '+(R.pick.m===2||R.pick.m===3?'메소드 대안':'점수 기준')+'이에요.</p>':'')
+        +(R.mold.length?'<p class="mute enold">🚫 메소드 1순위 '+esc(R.mold[0].n)+enEun(R.mold[0].n)+' 주문식이 '+esc(enOldWhere(R.mold[0]))+'에서만 나와 지금은 못 구해요</p>':'')
+        +(R.pick.a?'<p class="note ennote">이 칸은 점수 오르는 마부가 없어서 방어도 마부를 골랐어요.</p>':'')
         +(rest.length?(op?'<div class="enalts">'+rest.map(x=>enRow(S,x,R.top&&x.e.i===R.top.e.i,0)).join('')+'</div>':'')+'<button class="lnk enmore" data-a="enopen" data-k="'+S.k+'">'+(op?'접기 ▲':'다른 마부 '+rest.length+'개 보기 ▾')+'</button>':'')
-        +(R.old.length?'<p class="mute enold">🚫 '+esc(R.old[0].e.n)+'(+'+gNum(R.old[0].s)+'점)은 포에버에 없는 레이드 주문식이라 뺐어요</p>':'')+'</div>'});
+        +(R.old.length?'<p class="mute enold">🚫 '+esc(R.old[0].e.n)+enEun(R.old[0].e.n)+'(+'+gNum(R.old[0].s)+'점) 포에버에 없는 레이드 주문식이라 뺐어요</p>':'')+'</div>'});
+    /* 머리·다리·어깨: 마부 대신 붙이는 강화템 (메소드 표) */
+    if(M0){const KR=[['hd','머리'],['lg','다리'],['sh','어깨']].map(([k,l])=>{const L=(M0.t[k]||[]).filter(x=>typeof x==='string').map(enKit);if(!L.length)return '';const now=L.find(x=>!x[2]),t=L[0];const it=now||t;
+        return '<div class="enkr"><i class="enkl">'+l+'</i><span class="m"><b>'+esc(it[0])+'</b><small><i class="enwhy m">📘 메소드 '+(it===t?'추천':'대안')+'</i>'+esc(it[1])+'</small>'+(t[2]?'<small class="mute">🚫 메소드 1순위 '+esc(t[0])+enEun(t[0])+' '+esc(t[2])+'이라 포에버엔 아직 없어요</small>':'')+'</span></div>'}).join('');
+      if(KR)h+='<div class="card enc enkit"><div class="enhd"><span class="ic empty">🎩</span><span class="m"><b>머리·다리·어깨</b><small>마부가 안 되는 칸 · 대신 붙이는 강화템이에요</small></span></div>'+KR+'</div>'}
     if(NO.length)h+='<div class="card enc ennone"><div class="enhd"><span class="ic empty">🤷</span><span class="m"><b>'+NO.map(S=>esc(S.l)).join(' · ')+'</b><small>'+esc(sp?sp.name:'')+'에게 점수 오르는 마부가 없어요 · 채집·가속 같은 효과형만 있어요</small></span></div>'
-      +NO.filter(S=>S.R.old.length).map(S=>'<p class="mute enold">🚫 '+esc(S.l)+': '+esc(S.R.old[0].e.n)+'(+'+gNum(S.R.old[0].s)+'점)은 포에버에 없는 레이드 주문식이에요</p>').join('')+'</div>';
+      +NO.map(S=>S.R.mold&&S.R.mold.length?'<p class="mute enold">🚫 '+esc(S.l)+': 메소드 1순위 '+esc(S.R.mold[0].n)+enEun(S.R.mold[0].n)+' 주문식이 '+esc(enOldWhere(S.R.mold[0]))+'에서만 나와 지금은 못 구해요</p>':S.R.old.length?'<p class="mute enold">🚫 '+esc(S.l)+': '+esc(S.R.old[0].e.n)+enEun(S.R.old[0].e.n)+'(+'+gNum(S.R.old[0].s)+'점) 포에버에 없는 레이드 주문식이에요</p>':'').join('')+'</div>';
     return h}
   if(tab==='src'){h+='<div class="card enintro"><p class="note">마부를 배우는 곳이에요. 마법부여사가 아니면 <b>배울 필요 없이</b> 「하는 법」처럼 부탁하면 돼요.</p><div class="enlg"><i class="enb tr">🎓 교관</i><i class="enb vd">🛒 상인</i><i class="enb dr">⚔️ 드롭</i><i class="enb rp">🤝 평판</i><i class="enb ah">💰 경매장</i></div></div>';
     SL.forEach(S=>{const e=S.R.pick.e;const rc=(e.rc||[]).find(r=>!r.x)||(e.rc||[])[0];
