@@ -3755,7 +3755,7 @@ function ahGoldG(L,per){const ns=Date.now()/1000;const from=per==='a'?(L.length?
   const X=t=>((t-t0)/(t1-t0)*100).toFixed(2),Y=v=>(6+(1-(v-lo)/(hi-lo))*86).toFixed(2);const pts=P.map(x=>X(x[0])+','+Y(x[1])).join(' ');
   const dt=s=>{const d=new Date(s*1000);return (d.getMonth()+1)+'/'+d.getDate()};const up=V[V.length-1]>=V[0];
   return '<div class="ahgg'+(up?'':' dn')+'"><div class="ahggy"><span>'+goldShort(hi)+'</span><span>'+goldShort(lo)+'</span></div><div class="ahggp"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="M0,100 L'+pts.split(' ').join(' L')+' L'+X(P[P.length-1][0])+',100 Z"/><polyline class="l" points="'+pts+'"/></svg>'
-    +P.slice(pre?1:0).map(x=>'<i style="left:'+X(x[0])+'%;top:'+Y(x[1])+'%" title="'+dt(x[0])+' '+goldShort(x[1])+'"></i>').join('')+'</div><div class="ahggx"><span>'+dt(t0)+'</span><span>'+dt(t1)+'</span></div></div>'}
+    +P.slice(pre?1:0).filter((x,i,A)=>A.length<=40||i===A.length-1).map(x=>'<i style="left:'+X(x[0])+'%;top:'+Y(x[1])+'%" title="'+dt(x[0])+' '+goldShort(x[1])+'"></i>').join('')+'</div><div class="ahggx"><span>'+dt(t0)+'</span><span>'+dt(t1)+'</span></div></div>'}
 /* 화면 시험(?ahdemo)에서 골드가 없으면 예시(가짜) 기록으로 그래프를 보여 줌 · 저장 안 함 */
 const ahGlDemo=c=>{const ns=Math.floor(Date.now()/1000);const gl=[];for(let i=0;i<25;i++)gl.push([ns-Math.round((30-i*1.25)*86400),Math.round((800+i*26+Math.sin(i*1.7)*60)*1e4)]);return Object.assign({},c,{gl,gold:gl[gl.length-1][1],gGoal:c.gGoal!=null?c.gGoal:2e7})};
 function ahGoldV(c,k,S){if(AH_DEMO&&c.gold==null&&!ahGlOf(c).length)c=ahGlDemo(c);const L=ahGlOf(c);const last=L[L.length-1]||null;const now=c.gold!=null?+c.gold||0:last?last[1]:null;
@@ -3763,10 +3763,10 @@ function ahGoldV(c,k,S){if(AH_DEMO&&c.gold==null&&!ahGlOf(c).length)c=ahGlDemo(c
   const ns=Date.now()/1000;const w0=L.length>1?ahGlAt(L,ns-7*86400):null;const wk=w0&&last&&w0!==last?now-w0[1]:null;const wd=w0?Math.max(1,Math.round((ns-w0[0])/86400)):7;
   const a0=L.length>1?ahGlAt(L,ns-30*86400):null;const sp=a0&&last?(last[0]-a0[0])/86400:0;const day=sp>=.5?(last[1]-a0[1])/sp:null;
   const bagV=(c.bag&&Object.keys(c.bag).length)||(c.bank&&Object.keys(c.bank).length)?ahBagAll(c,k,S).A.reduce((s,x)=>s+x.best,0):null;
-  let h='<div class="ahgold"><div class="ahgl"><div class="ahsum"><div class="ahsumh"><span>지금 가진 골드<small>'+(last?'마지막 기록 '+armAgo(last[0]*1000)+' · ':'')+esc(c.name||'')+'</small></span><b>'+ahG(now)+'</b></div>'
+  let h='<div class="ahgold"><div class="ahgdl"><div class="ahsum"><div class="ahsumh"><span>지금 가진 골드<small>'+(last?'마지막 기록 '+armAgo(last[0]*1000)+' · ':'')+esc(c.name||'')+'</small></span><b>'+ahG(now)+'</b></div>'
     +'<div class="ahtl"><div class="'+(wk==null?'':wk>=0?'ok':'warn')+'"><b>'+(wk==null?'—':ahSgn(wk))+'</b><span>'+(wd>=7?'1주':wd+'일')+' 변화</span></div><div class="'+(day==null?'':day>=0?'ok':'warn')+'"><b>'+(day==null?'—':ahSgn(day))+'</b><span>하루 평균</span></div><div><b>'+(bagV==null?'—':goldShort(now+bagV))+'</b><span>'+(bagV==null?'가방 연동 전':'가방까지 재산')+'</span></div></div></div>';
   const per=['w','m','a'].includes(ui.ahgp)?ui.ahgp:'m';
-  h+='<div class="ahgw"><div class="ahopt"><span class="ahsg">'+[['w','1주'],['m','한 달'],['a','전체']].map(([x,t])=>'<button class="'+(x===per?'on':'')+'" data-a="ahgp" data-k="'+x+'">'+t+'</button>').join('')+'</span><small class="ahgn">기록 '+L.length+'개</small></div>'+ahGoldG(L,per)+'</div></div><div class="ahgr">';
+  h+='<div class="ahgw"><div class="ahopt"><span class="ahsg">'+[['w','1주'],['m','한 달'],['a','전체']].map(([x,t])=>'<button class="'+(x===per?'on':'')+'" data-a="ahgp" data-k="'+x+'">'+t+'</button>').join('')+'</span><small class="ahgn">기록 '+L.length+'개</small></div>'+ahGoldG(L,per)+'</div></div><div class="ahgdr">';
   const G=+c.gGoal||0;const Q=[100,500,1000,5000];
   h+='<div class="ahwbx ahgoal"><div class="ahwbh"><span class="ahgi">🎯</span><b>목표 골드</b>'+(G?'<button class="lnk" data-a="ahggx">지우기</button>':'')+'</div>';
   if(G){const pc=Math.min(100,now/G*100);const left=Math.max(0,G-now);
