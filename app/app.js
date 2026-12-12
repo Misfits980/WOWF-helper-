@@ -3748,7 +3748,7 @@ function amFitP(P,zmax,leg){const el=document.getElementById('amap');if(!el||!P|
 function amFit(FO){const el=document.getElementById('amap');const W=el?el.clientWidth:380,H=el?el.clientHeight:420;const P=amFitPts(FO);
   const xs=P.map(p=>p.x),ys=P.map(p=>p.y);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
   const ph=window.matchMedia&&matchMedia('(min-width:1000px)').matches?0:.5;/* 폰은 아래 절반이 정보 칸 */
-  const s=Math.min((W-90)/Math.max(60,x1-x0),(H*(1-ph)-90)/Math.max(60,y1-y0));const z=Math.max(W<600?.4:1.2,Math.min(3.3,3+Math.log2(s)));const s2=2**(z-3);
+  const s=Math.min((W-90)/Math.max(60,x1-x0),(H*(1-ph)-90)/Math.max(60,y1-y0));const z=Math.max(W<600?.4:1.2,Math.min(3.3,s>0?3+Math.log2(s):-9));const s2=2**(z-3);
   return {c:P[0].c,z,cx:(x0+x1)/2,cy:(y0+y1)/2+(H*ph/2)/s2}}
 function amLegend(F){const r=(ic,t)=>'<li><span class="lgi">'+ic+'</span>'+t+'</li>';
   return '<div class="amleg'+(ui.amleg?' on':'')+'" data-am="legx"><b>지도 표시 <small>눌러서 닫기</small></b><ul>'
@@ -3797,7 +3797,7 @@ const AM_CN={ek:'동부 왕국',ka:'칼림도어'};
 function amInit(){const el=document.getElementById('amap');if(!el)return;const c=me();if(!c)return;const F=amF();
   const st={el,L:el.querySelector('.amL'),P:el.querySelector('.amP'),pts:amPoints(c),route:F.rt?amRoute(c):[],drag:null,ptr:new Map(),tap:0};AM=st;
   const NT={ek:[[3,5],[5,10],[10,19],[20,38]],ka:[[4,6],[7,12],[13,23],[25,40]]};
-  const clamp=()=>{const A=ui.am,T=ATL[A.c];A.z=Math.max(-1.2,Math.min(3.6,A.z))/* -1.2: 폰에서 대륙 끝에서 끝까지 가는 그리폰 구간이 한 화면에 들어오게 */;A.cx=Math.max(0,Math.min(T.w,A.cx));A.cy=Math.max(0,Math.min(T.h,A.cy))};
+  const clamp=()=>{const A=ui.am,T=ATL[A.c];/* 지도 칸이 아주 작거나 숨겨졌을 때 맞추기 계산이 숫자가 아니게 나와도 지도가 멈추지 않게 */if(!isFinite(A.z))A.z=1.2;if(!isFinite(A.cx))A.cx=T.w/2;if(!isFinite(A.cy))A.cy=T.h/2;A.z=Math.max(-1.2,Math.min(3.6,A.z))/* -1.2: 폰에서 대륙 끝에서 끝까지 가는 그리폰 구간이 한 화면에 들어오게 */;A.cx=Math.max(0,Math.min(T.w,A.cx));A.cy=Math.max(0,Math.min(T.h,A.cy))};
   function draw(){clamp();const A=ui.am,T=ATL[A.c],W=el.clientWidth,H=el.clientHeight,s=2**(A.z-3),left=A.cx-W/2/s,top=A.cy-H/2/s;
     /* 지도 그림: 화면 밀도(레티나)에 맞춰 더 선명한 단계를 일찍 받고, 이미 받은 칸은 그대로 두고 자리만 옮김(깜빡임·흐림 줄임).
        맨 아래엔 0단계(작은 전체 그림)를 깔아 새 칸이 오기 전에도 빈칸이 안 보이게 함 */
@@ -5218,7 +5218,7 @@ function efUp(u){if(!u)return '';const S=SLOTS.find(s=>s[0]===u.s);return '🎁 
 function efItQ(c,it){const ids=new Set([...(it.src||[]).map(i=>SRC[i]).filter(s=>s&&s.k===1).map(srcQid).filter(Boolean),...(IT_Q[it.id]||[])]);return [...ids].map(i=>QDB&&QDB.get(i)).filter(q=>q&&qdbOk(c,q)&&!hordeQ(q.id))}
 function efMgear(c){const M=typeof D_METH!=='undefined'&&D_METH.lv&&D_METH.lv[c.cls];return new Set(M&&M.gear?M.gear.map(g=>+g[1]):[])}
 /* 내 장비가 좋아지는 퀘스트 (lo~hi 레벨) — 레벨 순서, 아직 못 받는 건 뒤로 */
-function efGifts(c,lo,hi){return efQs(c,lo,hi).map(q=>({q,u:qUpIt(c,q.id)})).filter(x=>x.u).sort((a,b)=>(!!efLock(c,a.q))-(!!efLock(c,b.q))||(a.q.lv||0)-(b.q.lv||0)||b.u.g-a.u.g)}
+function efGifts(c,lo,hi){const seen=new Set();/* 이름·보상이 똑같은 퀘스트(예: 셴드랄라의 보물 두 번호)는 한 번만 */return efQs(c,lo,hi).map(q=>({q,u:qUpIt(c,q.id)})).filter(x=>{if(!x.u)return false;const k=x.q.n+'|'+(x.u.it.id||x.u.it.n);if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>(!!efLock(c,a.q))-(!!efLock(c,b.q))||(a.q.lv||0)-(b.q.lv||0)||b.u.g-a.u.g)}
 function efEqNote(c){return c.eq&&Object.keys(c.eq).length?'':'<p class="note">장비를 아직 안 불러와서 빈 칸과 비교했어요. 애드온으로 장비를 불러오면 정말 좋아지는 것만 남아요.</p>'}
 function efGift(c,R){const L=c.lv,M=typeof D_METH!=='undefined'&&D_METH.lv&&D_METH.lv[c.cls],C=CINFO[c.cls]||[],sp=specOf(c);let h='';
   /* ① Method 직업 추천 템 중 퀘스트로 얻는 것 */
