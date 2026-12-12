@@ -1992,11 +1992,11 @@ function legBuildCard(c,where){const D=typeof D_LEG!=='undefined'?D_LEG:null;if(
    const pct=(a,z)=>Math.max(0,Math.min(100,Math.round(a/z*100)));
    h+='<div class="klgnx"><div class="klgnh"><b>📈 점수 더 얻기</b><span>'+(can<D.cap?'하나에 +1점':'이 캐릭터는 다 찼어요')+'</span></div>';
    if(NX.length)h+='<ul class="klgnl">'+NX.map(x=>'<li><span class="i" aria-hidden="true">'+x.ic+'</span><span class="m"><b>'+esc(x.nm)+'</b>'
-      +(x.pr?'<span class="pg"><span class="bar"><i style="width:'+pct(x.pr[0],x.pr[1])+'%"></i></span><small>'+esc(x.sub)+'</small></span>':'<small>'+esc(x.sub)+'</small>')+'</span>'
-      +(x.id?'<button class="tg b" data-a="legck" data-k="'+x.id+'" aria-label="'+esc(x.nm)+' 했어요">✓ 했어요</button>':'<span class="tg a" title="앱 기록으로 자동으로 세요">+1점</span>')+'</li>').join('')+'</ul>';
+      +(x.pr?'<span class="pg"><span class="kbar"><i style="width:'+pct(x.pr[0],x.pr[1])+'%"></i></span><small>'+esc(x.sub)+'</small></span>':'<small>'+esc(x.sub)+'</small>')+'</span>'
+      +(x.id?'<button class="ktg b" data-a="legck" data-k="'+x.id+'" aria-label="'+esc(x.nm)+' 했어요">✓ 했어요</button>':'<span class="ktg a" title="앱 기록으로 자동으로 세요">+1점</span>')+'</li>').join('')+'</ul>';
    if(R.length){let prev=0;
     h+='<div class="klgtw"><div class="klgnh s"><b>🎁 계정 보상</b><span>계정 점수 '+n+'</span></div><div class="klgtr" role="img" aria-label="계정 보상 '+R.length+'개 중 '+R.filter(r=>n>=r[0]).length+'개 받음">'
-     +R.map(r=>{const f=pct(n-prev,r[0]-prev);prev=r[0];return '<span class="st'+(n>=r[0]?' on':r===rw?' nx':'')+'"><span class="ln"><i style="width:'+f+'%"></i></span><span class="nd">'+(RI[r[2]]||'🎁')+'</span><small><b>'+r[0]+'</b>'+esc(r[2])+'</small></span>'}).join('')+'</div>'
+     +R.map(r=>{const f=pct(n-prev,r[0]-prev);prev=r[0];return '<span class="rws'+(n>=r[0]?' on':r===rw?' nx':'')+'"><span class="ln"><i style="width:'+f+'%"></i></span><span class="nd">'+(RI[r[2]]||'🎁')+'</span><small><b>'+r[0]+'</b>'+esc(r[2])+'</small></span>'}).join('')+'</div>'
      +'<p class="klgrn">'+(rw?'<b>'+(rw[0]-n)+'점</b> 더 모으면 <b>'+esc(rsh(rw))+'</b>':'계정 보상 '+R.length+'개를 모두 받았어요')+'</p></div>'}
    h+='</div>'}
   /* 접기 하나: 얻는 법 · 빨리 모으기 · 이 빌드를 고른 이유 · 참고 */
