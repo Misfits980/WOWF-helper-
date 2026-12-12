@@ -1992,11 +1992,11 @@ function legBuildCard(c,where){const D=typeof D_LEG!=='undefined'?D_LEG:null;if(
    const pct=(a,z)=>Math.max(0,Math.min(100,Math.round(a/z*100)));
    h+='<div class="klgnx"><div class="klgnh"><b>📈 점수 더 얻기</b><span>'+(can<D.cap?'하나에 +1점':'이 캐릭터는 다 찼어요')+'</span></div>';
    if(NX.length)h+='<ul class="klgnl">'+NX.map(x=>'<li><span class="i" aria-hidden="true">'+x.ic+'</span><span class="m"><b>'+esc(x.nm)+'</b>'
-      +(x.pr?'<span class="pg"><span class="bar"><i style="width:'+pct(x.pr[0],x.pr[1])+'%"></i></span><small>'+esc(x.sub)+'</small></span>':'<small>'+esc(x.sub)+'</small>')+'</span>'
-      +(x.id?'<button class="tg b" data-a="legck" data-k="'+x.id+'" aria-label="'+esc(x.nm)+' 했어요">✓ 했어요</button>':'<span class="tg a" title="앱 기록으로 자동으로 세요">+1점</span>')+'</li>').join('')+'</ul>';
+      +(x.pr?'<span class="pg"><span class="kbar"><i style="width:'+pct(x.pr[0],x.pr[1])+'%"></i></span><small>'+esc(x.sub)+'</small></span>':'<small>'+esc(x.sub)+'</small>')+'</span>'
+      +(x.id?'<button class="ktg b" data-a="legck" data-k="'+x.id+'" aria-label="'+esc(x.nm)+' 했어요">✓ 했어요</button>':'<span class="ktg a" title="앱 기록으로 자동으로 세요">+1점</span>')+'</li>').join('')+'</ul>';
    if(R.length){let prev=0;
     h+='<div class="klgtw"><div class="klgnh s"><b>🎁 계정 보상</b><span>계정 점수 '+n+'</span></div><div class="klgtr" role="img" aria-label="계정 보상 '+R.length+'개 중 '+R.filter(r=>n>=r[0]).length+'개 받음">'
-     +R.map(r=>{const f=pct(n-prev,r[0]-prev);prev=r[0];return '<span class="st'+(n>=r[0]?' on':r===rw?' nx':'')+'"><span class="ln"><i style="width:'+f+'%"></i></span><span class="nd">'+(RI[r[2]]||'🎁')+'</span><small><b>'+r[0]+'</b>'+esc(r[2])+'</small></span>'}).join('')+'</div>'
+     +R.map(r=>{const f=pct(n-prev,r[0]-prev);prev=r[0];return '<span class="rws'+(n>=r[0]?' on':r===rw?' nx':'')+'"><span class="ln"><i style="width:'+f+'%"></i></span><span class="nd">'+(RI[r[2]]||'🎁')+'</span><small><b>'+r[0]+'</b>'+esc(r[2])+'</small></span>'}).join('')+'</div>'
      +'<p class="klgrn">'+(rw?'<b>'+(rw[0]-n)+'점</b> 더 모으면 <b>'+esc(rsh(rw))+'</b>':'계정 보상 '+R.length+'개를 모두 받았어요')+'</p></div>'}
    h+='</div>'}
   /* 접기 하나: 얻는 법 · 빨리 모으기 · 이 빌드를 고른 이유 · 참고 */
@@ -5332,6 +5332,14 @@ function dqRetIn(q,d){const o=QDB&&QDB.get(+q.id);return !!(o&&o.r&&d&&o.r[1]&&(
    돌려주는 값: 아직 안 끝낸 가장 앞 단계 {x, n(몇 번째), of(전체 단계), lg(퀘스트창 1·2)} · 연계 줄이 없으면 바로 앞 단계 */
 function dqFirstStep(c,id){const P=preChain(id,c);for(let i=0;i<P.length;i++){const X=QDB.get(P[i]);if(X&&!mqDone(c,X))return {x:X,n:i+1,of:P.length+1,lg:(c.ql||{})[P[i]]||0}}const f=preFirst(c,id);return f?{x:f,n:0,of:0,lg:(c.ql||{})[f.id]||0}:null}
 function dqFsTxt(fs){return '먼저 '+(fs.n?fs.n+'/'+fs.of+' ':'')+'「'+fs.x.n+'」'+(fs.lg===2?' 🔔':fs.lg?' 🎒':'')}
+/* 카드 둘째 줄은 한 줄로(사용자 2026-12-12 「6개 다 고치기」 3번): 「먼저 1/16 「X」 · NPC · 지역 좌표」가 두 줄로 꺾이고 「1/16」이 무슨 뜻인지 몰랐음 → 「먼저 「X」 · 지역」, 좌표·단계는 펼친 카드에 */
+function dqFsShort(fs){const g=dqNpc(fs.x.id,'g');return '먼저 「'+fs.x.n+'」'+(fs.lg===2?' 🔔':fs.lg?' 🎒':'')+(g&&g.z?' · '+g.z:'')}
+function gvShort(id){const g=dqNpc(id,'g');return g&&g.n?(g.it?'「'+g.n+'」 줍기':g.n)+(g.z?' · '+g.z:''):''}
+/* 지금 할 수 있는 던전 퀘스트: 퀘스트창에 있거나, 앞 연계·레벨·전문기술이 다 되고 아직 받을 수 있는 것(앞 퀘스트 반납 뒤에 열리는 것 빼고) */
+function dqNow(c,d,q){if(dqIsDone(c,q))return false;if((c.ql||{})[q.id])return true;const X=QDB&&QDB.get(+q.id);const m2=X&&!X.mEst?X.m||0:0;if(Math.max(q.min||0,m2)>c.lv)return false;
+  if(dqFirstStep(c,+q.id))return false;if(X&&skOut(c,X)&&!exOut(c,Object.assign({},X,{sk:null})))return false;if(qGone(c,+q.id))return false;return !dqAft(c,d,q)}
+function dqFlt(c,d){if(!PVE)return '';const L=dqOf(c,d).filter(q=>!dqIsDone(c,q));if(!L.length)return '';const n=L.filter(q=>dqNow(c,d,q)).length;const f=ui.dqf==='now'?'now':'all';
+  return '<div class="flt2 dqflt">'+[['all','전부 보기'],['now','✅ 지금 할 수 있는 것 '+n]].map(x=>'<button class="'+(f===x[0]?'on':'')+'" data-a="dqf" data-k="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>'}
 function dqZoneOf(q,fid){if(fid){const X=QDB&&QDB.get(+fid);const d=QD.get(+fid)||{};const g=d.g&&d.g[0]?d.g:(X&&X.g);if(g&&g[1]){let n=g[0];if(n&&latin(n)&&d.g){const k=npcKo(d,'g');if(k&&!latin(k))n=k}return {z:g[1],n:n||''}}}
   const d=QD.get(+q.id)||{};const X=QDB&&QDB.get(+q.id);const g=d.g&&d.g[0]?d.g:(X&&X.g);let z=g&&g[1],n=g&&g[0];
   if(!z){const m=(q.start||'').match(/^(.+?) · (.+?)(?: [\d.]+, [\d.]+)?$/);if(m){n=n||m[1];z=m[2]}}if(n&&latin(n)&&d.g){const k=npcKo(d,'g');if(k&&!latin(k))n=k}/* NPC 없이 물건 이름만(검은바위 첨탑 「블랙핸드의 명령서」): 물건으로 시작 */if(!z&&q.start&&!/ · /.test(q.start))return {z:'물건을 주워서 시작',n:q.start};return {z:z||'그 밖',n:n||''}}
@@ -5360,16 +5368,18 @@ function dqList(c,d,flat){const L=c.lv;const dq=c.dq||{};
     const extra=(q.boss.length?'<p class="npc">🎯 던전 안 목표: <b>'+q.boss.map(b=>esc(b.replace(/^(\d+) /,'$1번 '))).join(', ')+'</b></p>':'')+((()=>{const G=(QD.get(q.id)||{}).g;return G&&G[0]&&!inside})()||sGv?'':'<p class="npc">'+esc((()=>{let t=startTxt(q.start,(QX&&QX.g&&QX.g[3])||(/아이템/.test(((QD.get(q.id)||{}).g||[])[0]||'')?'item':''));const o=QD.get(q.id);if(o&&o.g&&latin(o.g[0])){const k=npcKo(o,'g');if(k&&!latin(k))t=t.split(o.g[0]).join(k)}return t})())+'</p>');
     const rwHtml=rw.length?'<div class="rgrid">'+rw.map(it=>'<button class="rt2" data-a="info" data-k="'+it.id+'">'+itIcon(it)+'<span class="rn q'+it.q+'">'+esc(it.nm)+'</span></button>').join('')+'</div>':'';
     const body=(chainOf(q.id)||((QD.get(q.id)||{}).ch||[]).length>1?'':preChainBox(c,q.id))+parch(c,q.id,{nm:q.nm,obj:q.obj,place:inside?'던전 안에서 시작':'던전 외부 시작',tags,extra,rwHtml,done:dn,kind:'dq',ck:String(q.id),pre:q.pre,gv:sGv||(!(QD.get(q.id)||{}).g&&!q.start?'시작 아이템':'')});
-    return qFold({key:'d'+q.id,done:dn,lock:lock||gone||sk,lv:q.lv,nm:q.nm,body,fs:!!(pf&&!af),sub2:pf&&!af?dqFsTxt(pf)+(gvLine(pf.x.id)?' · '+gvLine(pf.x.id):''):PVE?(af?'「'+af.nm+'」 반납 뒤 · '+gvLine(+q.id):inside?(q.boss.length?'던전 안에서 받아요 · '+q.boss.slice(0,2).map(b=>b.replace(/^(\d+) /,'$1번 ')).join(', '):'던전 안에서 받아요'):gvLine(+q.id)):'',sub3:PVE&&QDB&&!dn?(QX&&QX.ns?'🚫 공유 안 돼요':QX&&QX.pa?'👥 파티 같이 받기':QX&&QX.sh?'🤝 공유 돼요':'❓ 공유 자료 없음'):'',side:(rw.some(it=>usable(it,c)&&((bestSlot(it,c)||{}).g||0)>.01)?'<span class="qstar" title="나한테 좋은 장비 보상">⭐</span>':'')+(lg?'<span class="dqlg'+(lg===2?' rdy':'')+'">'+(lg===2?'🔔 반납 가능':'🎒 받음')+'</span>':'')+(dn&&(c.mq||{})[q.id]&&!(c.dq||{})[q.id]?'<span class="dqlg gm">🎮 게임에서 끝냄</span>':'')+(pc.length&&!dn&&!lg&&!gone?'<span class="pcw'+(pcl?'':' ok')+'">'+(pcl?'⚠️ 앞 연계 '+pcl+'개':'✓ 연계 끝')+'</span>':'')+(q.cls?'<span class="qcls">'+esc((CINFO[c.cls]||[''])[0])+' 직업</span>':'')})};/* 앱은 얼라이언스 전용이라 「얼라이언스」 표시는 뺌 */
+    return qFold({key:'d'+q.id,done:dn,lock:lock||gone||sk,lv:q.lv,nm:q.nm,body,fs:!!(pf&&!af),sub2:pf&&!af?dqFsShort(pf):PVE?(af?'「'+af.nm+'」 반납 뒤'+(gvShort(+q.id)?' · '+gvShort(+q.id):''):inside?(q.boss.length?'던전 안에서 받아요 · '+q.boss.slice(0,2).map(b=>b.replace(/^(\d+) /,'$1번 ')).join(', '):'던전 안에서 받아요'):gvShort(+q.id)||gvLine(+q.id)):'',sub3:PVE&&QDB&&!dn?(QX&&QX.ns?'🚫 공유 안 돼요':QX&&QX.pa?'👥 파티 같이 받기':QX&&QX.sh?'🤝 공유 돼요':'❓ 공유 자료 없음'):'',side:(rw.some(it=>usable(it,c)&&((bestSlot(it,c)||{}).g||0)>.01)?'<span class="qstar" title="나한테 좋은 장비 보상">⭐</span>':'')+(lg?'<span class="dqlg'+(lg===2?' rdy':'')+'">'+(lg===2?'🔔 반납 가능':'🎒 받음')+'</span>':'')+(dn&&(c.mq||{})[q.id]&&!(c.dq||{})[q.id]?'<span class="dqlg gm">🎮 게임에서 끝냄</span>':'')+(pc.length&&!dn&&!lg&&!gone?'<span class="pcw'+(pcl?'':' ok')+'">'+(pcl?'⚠️ 앞 연계 '+pcl+'개':'✓ 연계 끝')+'</span>':'')+(q.cls?'<span class="qcls">'+esc((CINFO[c.cls]||[''])[0])+' 직업</span>':'')})};/* 앱은 얼라이언스 전용이라 「얼라이언스」 표시는 뺌 */
   /* 다른 직업 퀘스트는 목록·던전 준비·보상 추천에서 뺌(dqOf) — 몇 개 뺐는지만 */
   /* 다른 직업 퀘스트는 맨 아래 접힌 칸에만 — 볼 수는 있게 (사용자 2026-11-29: 「굳이 보여야 하나 싶지만 밑에 빼 두는 게 낫겠다」) · 끝냄 표시·⭐·던전 준비·추천엔 안 들어감 */
   const oth=d.q.filter(q=>q.side!=='horde'&&q.cls&&!(q.cls&(CLS_BIT[c.cls]||0)));const ck=Object.keys(CLS_BIT);const cn=q=>ck.filter(k=>q.cls&CLS_BIT[k]).map(k=>(CINFO[k]||[k])[0]).join('·');const ci=q=>ck.findIndex(k=>q.cls&CLS_BIT[k]);
   const othP=oth.length?'<details class="dqoth" data-tg="dqoth"'+(ui.dqoth?' open':'')+'><summary><b>다른 직업 퀘스트 '+oth.length+'개</b><small>내 직업이 아니라 못 받아요 · 보상도 추천에 안 나와요</small><span class="dqoc">⌄</span></summary>'
     +oth.slice().sort((x,y)=>(ci(x)-ci(y))||((x.lv||0)-(y.lv||0))).map(q=>{const rw=q.rw.map(id=>IT.get(id)).filter(Boolean);const n=cn(q);const inside=dqIn(q)||!q.start;
       const rwHtml=rw.length?'<div class="rgrid">'+rw.map(it=>'<button class="rt2" data-a="info" data-k="'+it.id+'">'+itIcon(it)+'<span class="rn q'+it.q+'">'+esc(it.nm)+'</span></button>').join('')+'</div>':'';
-      return qFold({key:'do'+q.id,lock:true,lv:q.lv,nm:q.nm,body:parch(c,q.id,{nm:q.nm,obj:q.obj,place:inside?'던전 안에서 시작':'던전 외부 시작',tags:'<span class="tag aft">'+esc(n)+' 전용 · '+esc(clsWa(c))+' 못 받아요</span>',extra:'',rwHtml,kind:'dq',ck:String(q.id),pre:q.pre,oth:1}),sub2:PVE?gvLine(+q.id):'',side:'<span class="qcls oth">'+esc(n)+'</span>'})}).join('')+'</details>':'';
+      return qFold({key:'do'+q.id,lock:true,lv:q.lv,nm:q.nm,body:parch(c,q.id,{nm:q.nm,obj:q.obj,place:inside?'던전 안에서 시작':'던전 외부 시작',tags:'<span class="tag aft">'+esc(n)+' 전용 · '+esc(clsWa(c))+' 못 받아요</span>',extra:'',rwHtml,kind:'dq',ck:String(q.id),pre:q.pre,oth:1}),sub2:PVE?gvShort(+q.id)||gvLine(+q.id):'',side:'<span class="qcls oth">'+esc(n)+'</span>'})}).join('')+'</details>':'';
   if(flat)return dqOf(c,d).map(row).join('');
-  if(PVE)return '<div class="dql3">'+[['1','밖에서 받기','들어가기 전에 받아 두세요',outQ,'o'],['2','던전 안에서 받기','안에서 받고 바로 해요',inQ,'i'],['3','나와서 이어 받기','앞 퀘스트를 반납해야 열려요 · 첫 판 전에는 못 받아요',aftQ,'a']].filter(x=>x[3].length).map(x=>'<div class="dql dql-'+x[4]+'"><div class="dqlh"><span class="n">'+x[0]+'</span><b>'+x[1]+'</b><small>'+x[3].length+'개 · '+x[2]+'</small></div>'+(x[4]==='o'?dqZones(c,x[3],row):x[3].map(row).join(''))+'</div>').join('')+'</div>'+othP;
+  /* 「✅ 지금 할 수 있는 것」(사용자 2026-12-12 「6개 다 고치기」 4번): 끝낸 것·앞 연계 남은 것·레벨 모자란 것·이제 못 받는 것·앞 퀘스트 반납 뒤 것은 숨김 */const fNow=PVE&&ui.dqf==='now';const F=a=>fNow?a.filter(q=>dqNow(c,d,q)):a;
+  if(fNow&&!F(outQ).length&&!F(inQ).length&&!F(aftQ).length)return '<p class="empty-st dqnone">지금 바로 할 수 있는 퀘스트가 없어요.<br>「전부 보기」에서 앞 연계와 레벨을 확인하세요.</p>';
+  if(PVE)return '<div class="dql3">'+[['1','밖에서 받기','들어가기 전에 받아 두세요',F(outQ),'o'],['2','던전 안에서 받기','안에서 받고 바로 해요',F(inQ),'i'],['3','나와서 이어 받기','앞 퀘스트를 반납해야 열려요 · 첫 판 전에는 못 받아요',F(aftQ),'a']].filter(x=>x[3].length).map(x=>'<div class="dql dql-'+x[4]+'"><div class="dqlh"><span class="n">'+x[0]+'</span><b>'+x[1]+'</b><small>'+x[3].length+'개 · '+x[2]+'</small></div>'+(x[4]==='o'?dqZones(c,x[3],row):x[3].map(row).join(''))+'</div>').join('')+'</div>'+(fNow?'':othP);
   return (outQ.length?'<h3>던전 가기 전에 받기</h3>'+dqZones(c,outQ,row):'')+(inQ.length?'<h3>던전 안에서 시작</h3>'+inQ.map(row).join(''):'')
    +(aftQ.length?'<h3>던전 끝나고 이어서</h3><p class="note dqaft">앞 퀘스트를 던전 안에서 끝내고 반납해야 받을 수 있어요. 첫 판 전에는 못 받아요.</p>'+aftQ.map(row).join(''):'')+othP}
 /* ===== 📋 던전 퀘스트 한눈에 (사용자 2026-12-12: 「던전퀘스트 동선 및 어떤 선행퀘를 해야하는지 정리」 · 「공유 가능한지 안 가능한지」)
@@ -5395,12 +5405,22 @@ function dqPickList(c){const L=c.lv;const ds=DGS.filter(d=>dqOf(c,d).length);if(
 /* 👥 파티 준비 (사용자 2026-12-12 「다시 정리하기」 → 「예전 카드를 다시 위로」): 던전 탭 「퀘스트」 맨 위 한 줄(🚫 각자 · ❓ 모름 · 🤝 한 명만 숫자), 누르면 펼침.
    끝내지 않은 퀘스트를 「🚫 각자 받아 와야 해요」「❓ 공유되는지 몰라요」「🤝 한 명만 받아도 돼요(👥 포함)」로 나누고, 줄마다 받는 곳 · 선행 남은 수 · 레벨 · 퀘스트창 상태
    공유 = 퀘스트 자료(QuestieDB 포에버) questFlags — 자료 없으면 지어내지 않고 ❓ */
+/* 받는 곳 글(👥 파티 준비·📤 보낼 글): 던전 안 · 앞 퀘스트 반납 뒤 · NPC(물건) · 지역 좌표 */
+function dqWhere(c,d,q){if(dqIn(q)||!q.start)return q.boss.length?'던전 안에서 받아요 · '+q.boss[0].replace(/^(\d+) /,'$1번 '):'던전 안에서 받아요';const af=dqAfter(d,q,c);const g=dqNpc(q.id,'g');
+  const at=g&&g.n?(g.it?'「'+g.n+'」 줍기'+(g.dr?'('+g.dr+')':''):g.n)+(g.z?' · '+g.z+(g.xy?' '+g.xy:''):''):(q.start||'');return af?'「'+af.nm+'」 반납 뒤'+(at?' · '+at:''):at}
+function dqOrd(c,d,q){return dqIn(q)||!q.start?1:dqAfter(d,q,c)?2:0}
+/* 📤 파티원에게 보낼 글(사용자 2026-12-12 「6개 다 고치기」 6번): 디스코드·카톡에 붙여 넣는 글. 파티원 것이라 내가 끝낸 퀘스트도 넣고 직업 퀘스트는 뺌.
+   공유 묶음은 화면의 👥 파티 준비와 같은 기준(퀘스트 자료 questFlags, 없으면 ❓) · 선행은 전체 단계 수 */
+function dqPrepTxt(c,d){const Q=dqOf(c,d).filter(q=>!q.cls);
+  const of=re=>Q.filter(q=>re.test(dqSh(q.id))).sort((a,b)=>dqOrd(c,d,a)-dqOrd(c,d,b)||(a.lv||0)-(b.lv||0));
+  const ln=q=>{const X=QDB&&QDB.get(+q.id);const pl=X?preChain(q.id,c).length:0;const mn=Math.max(q.min||0,X&&!X.mEst?X.m||0:0);const w=dqWhere(c,d,q);const k=dqSh(q.id);
+    const tl=[pl?'선행 '+pl+'단계':'',mn>d.lo?mn+'레벨부터':'',(k==='s'||k==='p')&&(c.ql||{})[q.id]&&!dqIsDone(c,q)?'내가 있어요 · 나눠 줄게요':''].filter(Boolean);
+    return '- '+(q.lv?'['+q.lv+'] ':'')+q.nm+(w?' · '+w:'')+(tl.length?' ('+tl.join(' · ')+')':'')};
+  const G=[['🚫 각자 받아 와야 해요 (공유 안 돼요)',of(/n/)],['❓ 공유되는지 몰라요 (각자 받아 두면 확실해요)',of(/u/)],['🤝 한 명만 받아도 돼요 (받은 사람이 나눠 줘요)',of(/[sp]/)]].filter(x=>x[1].length);
+  return '['+d.ko+' · Lv '+d.lo+'–'+d.hi+'] 던전 퀘스트 준비\n'+(G.length?G.map(x=>'\n'+x[0]+'\n'+x[1].map(ln).join('\n')).join('\n'):'\n이 던전 퀘스트가 없어요.')+'\n\n와포 도우미 '+location.origin+location.pathname}
 function dqPrep(c,d){if(!QDB){qdbLoad();return ''}const L=c.lv;
   const Q=dqOf(c,d).filter(q=>!dqIsDone(c,q)&&((c.ql||{})[q.id]||!qGone(c,+q.id)));if(!Q.length)return '';
-  const inside=q=>dqIn(q)||!q.start;
-  const where=q=>{if(inside(q))return q.boss.length?'던전 안에서 받아요 · '+q.boss[0].replace(/^(\d+) /,'$1번 '):'던전 안에서 받아요';const af=dqAfter(d,q,c);const g=dqNpc(q.id,'g');
-    const at=g&&g.n?(g.it?'「'+g.n+'」 줍기'+(g.dr?'('+g.dr+')':''):g.n)+(g.z?' · '+g.z+(g.xy?' '+g.xy:''):''):(q.start||'');return af?'「'+af.nm+'」 반납 뒤'+(at?' · '+at:''):at};
-  const ord=q=>inside(q)?1:dqAfter(d,q,c)?2:0;
+  const where=q=>dqWhere(c,d,q),ord=q=>dqOrd(c,d,q);
   const row=q=>{const k=dqSh(q.id);const X=QDB.get(+q.id);const pl=X?preChain(q.id,c).filter(i=>!mqDone(c,QDB.get(i))).length:0;const lg=(c.ql||{})[q.id];const mn=Math.max(q.min||0,X&&!X.mEst?X.m||0:0);
     const side=lg?'<span class="ok">'+(lg===2?'🔔 반납 가능':'🎒 받음')+'</span>':pl?'<span class="w">⚠️ 선행 '+pl+'개</span>':mn>L?'<span class="w">'+mn+'레벨부터</span>':'';
     const inner='<i title="'+DQ_SH[k][1]+'">'+DQ_SH[k][0]+'</i><span class="m"><b>'+(q.lv?'['+q.lv+'] ':'')+esc(q.nm)+'</b><small>'+esc(where(q))+'</small></span>'+side;
@@ -5415,6 +5435,7 @@ function dqPrep(c,d){if(!QDB){qdbLoad();return ''}const L=c.lv;
   const nN=of(/n/).length,nU=of(/u/).length;
   return '<details class="card dpp" data-tg="dpp"'+(ui.dpp?' open':'')+'><summary class="dpp-h"><b>👥 파티 준비</b>'
    +'<span class="dpp-sum">'+(nN?'<span class="e">🚫 각자 받기 <b>'+nN+'</b></span>':'')+(nU?'<span class="u">❓ 모름 <b>'+nU+'</b></span>':'')+(one?'<span class="o">🤝 한 명만 <b>'+one+'</b></span>':'')+'</span><span class="dqoc">⌄</span></summary>'
+   +'<button class="dpp-cp" data-a="dqcopy" data-k="'+d.slug+'"><b>📤 파티원에게 보낼 글 복사</b><small>디스코드·카톡에 붙여 넣기</small></button>'
    +G.map(grp).join('')+(one?'<p class="dpp-note">🤝 공유해도 선행이 남았거나 레벨이 모자란 파티원은 못 받아요. ❓는 각자 받아 두면 확실해요. 퀘스트를 누르면 자세히 봐요.</p>':'<p class="dpp-note">퀘스트를 누르면 자세히 봐요.</p>')+'</details>'}
 /* 🧭 지도 보며 한 곳씩 가기(이동 시간·레벨업 계획에 넣기)는 접어 둠 — 예전 퀘스트 카드(dqList)는 다시 펼쳐서 위에(사용자 2026-12-12 「예전 카드를 다시 위로」) */
 function dqFold(c,d){const pk=dgPickCard(c,d);if(!pk)return '';
@@ -5457,10 +5478,10 @@ function dqGuide(c,d){if(!QDB){qdbLoad();return ''}
   if(retQ.length||aft.length)sec('나와서 반납하기',retQ.length+'개'+(aft.length?' · 이어 받기 '+aft.length+'개':''),gHtml(grp(retQ,'r'))
     +(aft.length?'<div class="dgz aft"><b>↪ 반납하면 이어서 받아요 <small>첫 판 전엔 못 받아요 · 다시 들어가요</small></b>'+aft.map(q=>{const af=dqAfter(d,q,c);const g=dqNpc(q.id,'g');return '<div class="dgnp"><span class="who">「'+esc(af.nm)+'」 반납 뒤'+(g&&g.n?' · '+esc(g.n)+(g.z?' <small>'+esc(g.z)+'</small>':''):'')+'</span><span class="qs">'+qb(q)+'</span></div>'}).join('')+'</div>':''));
   /* 공유 칩·🚫 각자 받기·❓ 안내는 맨 위 👥 파티 준비표(dqPrep)로 옮김 — 여기선 퀘스트 칩 앞 표시와 맨 아래 설명만 */
-  const L=Q.filter(q=>!dn(q));const nsQ=L.filter(q=>dqSh(q.id)==='n');
+  const L=Q.filter(q=>!dn(q));
   const shRow=L.length?'':'<p class="dgn">✓ 이 던전 퀘스트는 다 끝냈어요.</p>';
-  const nPre=chs.reduce((t,o)=>t+o.qs.length,0);
-  return '<details class="card dqg" data-tg="dqg2"'+(ui.dqg2?' open':'')+'><summary><b>📋 퀘스트 동선 한눈에</b><small>'+[Q.length+'개'+(Q.length-L.length?' · '+(Q.length-L.length)+'개 끝냄':''),nPre?'⚠️ 선행 필요 '+nPre:'',nsQ.length?'🚫 각자 받기 '+nsQ.length:''].filter(Boolean).join(' · ')+'</small><span class="dqoc">⌄</span></summary>'
+  /* 요약 줄엔 숫자 대신 순서만 — 「11개 · ⚠️ 선행 7 · 🚫 4」가 위 칸들과 되풀이됐음(사용자 2026-12-12 「6개 다 고치기」 2번) */
+  return '<details class="card dqg" data-tg="dqg2"'+(ui.dqg2?' open':'')+'><summary><b>📋 퀘스트 동선 한눈에</b><small>선행 → 받으러 가기 → 던전 안 → 반납 순서</small><span class="dqoc">⌄</span></summary>'
    +shRow+S.map((x,i)=>'<div class="dgs"><div class="dgsh"><span class="n">'+(i+1)+'</span><b>'+x.t+'</b><small>'+esc(x.sub)+'</small></div>'+x.body+'</div>').join('')
    +'<p class="dgleg">🤝 한 명이 받으면 파티원에게 나눠 줄 수 있어요 · 👥 한 명이 시작하면 파티원에게 같이 할지 물어봐요 · 🚫 각자 직접 받아야 해요 · ❓ 공유 자료 없음<br>퀘스트를 누르면 자세히 봐요. 선행·공유·받는 곳·반납은 퀘스트 자료(QuestieDB 포에버) 기준이고, 자료에 없는 선행은 여기 안 나와요.</p></details>'}
 function startTxt(s,kind){if(!s)return '아이템을 주워서 시작';/* 「X · 던전 안」: 받는 곳 줄과 겹치지 않게 NPC면 「던전 안 X에게」, 물건이면 「던전 안에서 「X」(으)로」 */{const m=s.match(/^(.+) · 던전 안$/);if(m&&!/^시작$/.test(m[1])&&kind)return kind==='npc'?'던전 안 '+m[1]+'에게 받아요':'던전 안에서 「'+m[1]+'」'+(w=>{const k=w.charCodeAt(w.length-1)-0xAC00;return k<0||k>=11172?'(으)로':k%28===0||k%28===8?'로':'으로'})(m[1])+' 시작해요'}/* NPC·좌표 없이 물건 이름만 있는 받는 곳(「이해의 조약」) — 예전엔 「받는 곳: 이해의 조약」이라 NPC처럼 보였음 */if(s==='아이템에서 시작')return '아이템을 주워서 시작해요';if(!/ · /.test(s))return '「'+s+'」 아이템을 주워서 시작해요';if(/^시작 · 던전 안/.test(s))return '던전 안에서 받아요';const m=s.match(/^시작 (.+) · 던전 안$/);if(m)return '던전 안 '+m[1]+'에게 받아요';if(/^시작 · /.test(s))return s.replace(/^시작 · /,'')+'에서 시작';return '받는 곳: '+s}
@@ -6810,14 +6831,14 @@ function dgDetail(c,d){const L=c.lv;const items=dgItems(c,d);
   const nU=new Set([...myUps,...myUps2,...qrUps].map(x=>x.it.id)).size;
   /* ⚠ 앞 연계 수 = 줄마다 ⚠️가 붙는 것과 같은 기준(끝냄·퀘스트창에 있음·더는 못 받음 빼고) */const DS=dgState(c,d);const pcN=DS.left.filter(q=>!(c.ql||{})[q.id]&&preChain(q.id,c).some(i=>!mqDone(c,QDB.get(i)))).length;
   let h='<div class="wrap"><div class="dhero2"><img src="'+DG_IMG(d.slug)+'" alt="" onerror="this.remove()"><div class="dt"><h2>'+esc(d.ko)+'</h2><small>'+esc(d.en)+'</small><div class="meta"><span class="pill lvp">Lv '+d.lo+'–'+d.hi+'</span>'+(d.soon?'<span class="pill soonp">🚧 개방 예정</span>':'')+(d.loc?'<span class="pill"><span class="ic" style="background-image:url('+ICO('inv_misc_map_01')+')"></span>'+esc(d.loc)+'</span>':'')+'<span class="pill"><span class="ic" style="background-image:url('+ICO('inv_misc_bone_humanskull_01')+')"></span>보스 '+/* 보스 목록(공략 탭) 수 — 드랍 칸(보스 외 드랍·희귀 드랍·선택 보스)까지 세서 예전엔 목록보다 많았음 */(d.bosses.length||order.filter(x=>x!=='기타').length)+'</span></div></div></div>';
-  const dt=ui.dtab||'route';h+=dgQBanner(c,d)+spCard(c,d);
-  h+='<div class="tabs3">'+[['route','inv_misc_map02','공략',''],['loot','inv_misc_bag_10','템',nU?'⭐'+nU:''],['quest','inv_misc_note_01','퀘스트',(()=>{const lf=DS.left.length;/* 「⚠6」이 경고 6개처럼 읽혀서: 남은 수와 앞 연계 수를 따로 */return !DS.Q.length?'':!lf?'✓':'<span class="bl">남은 </span>'+lf+(pcN?' · ⚠'+pcN:'')})(),(()=>{const lf=DS.left.length;return lf?'남은 퀘스트 '+lf+'개'+(pcN?' · 앞 연계가 필요한 퀘스트 '+pcN+'개':''):''})()]].map(x=>'<button class="'+(dt===x[0]?'on':'')+'" data-a="dtab" data-k="'+x[0]+'"><span class="ic" style="background-image:url('+ICO(x[1])+')"></span>'+x[2]+(x[3]!==''?' <em'+(x[4]?' title="'+x[4]+'"':'')+'>'+x[3]+'</em>':'')+'</button>').join('')+'</div>';
+  const dt=ui.dtab||'route';/* 퀘스트 칸에선 위 요약 카드(📜 퀘스트 먼저 받고 가세요)를 뺌 — 아래 qtop과 같은 숫자가 되풀이되고 퀘스트까지 멀었음(사용자 2026-12-12 「6개 다 고치기」 1·2번) */h+=(dt==='quest'?'':dgQBanner(c,d))+spCard(c,d);
+  h+='<div class="tabs3">'+[['route','inv_misc_map02','공략',''],['loot','inv_misc_bag_10','템',nU?'⭐'+nU:''],['quest','inv_misc_note_01','퀘스트',(()=>{const lf=DS.left.length;/* 「⚠6」이 경고 6개처럼 읽혀서: 남은 수와 앞 연계 수를 따로 */return !DS.Q.length?'':!lf?'✓':'<span class="bl">남은 </span>'+lf})(),(()=>{const lf=DS.left.length;return lf?'남은 퀘스트 '+lf+'개'+(pcN?' · 앞 연계가 필요한 퀘스트 '+pcN+'개':''):''})()]].map(x=>'<button class="'+(dt===x[0]?'on':'')+'" data-a="dtab" data-k="'+x[0]+'"><span class="ic" style="background-image:url('+ICO(x[1])+')"></span>'+x[2]+(x[3]!==''?' <em'+(x[4]?' title="'+x[4]+'"':'')+'>'+x[3]+'</em>':'')+'</button>').join('')+'</div>';
   if(dt==='route')return h+dgRoute(c,d,dgTargets(c,d,dt))+'</div>';
   /* 1. 퀘스트 */
   if(dt==='quest'){const outN=DS.Q.filter(q=>dqPick(c,d,q)).length;const inN=DS.left.filter(q=>(dqIn(q)||!q.start)&&!(c.ql||{})[q.id]).length;const dn=DS.done.length;const nLg=dqOf(c,d).filter(q=>!dqIsDone(c,q)&&(c.ql||{})[q.id]).length,nRd=dqOf(c,d).filter(q=>!dqIsDone(c,q)&&(c.ql||{})[q.id]===2).length;
-    if(dqOf(c,d).length)h+='<div class="qtop"><span class="ic" style="background-image:url('+ICO('inv_misc_note_01')+')"></span><span class="m"><b>'+(outN?'미리 받아 갈 퀘스트 '+outN+'개':DS.all?'던전 퀘스트 다 했어요':inN?'던전 안에서 받는 퀘스트':'지금 미리 받아 갈 퀘스트는 없어요')+'</b><small>'+[outN?'던전 들어가기 전에 받아 두세요':DS.all?'':inN?'들어가서 받아요':'',pcN?'⚠ 앞 연계가 필요한 퀘스트 '+pcN+'개':'',PV?(n=>n?'안에서 반납 '+n+'개(나오기 전에)':'')(dqOf(c,d).filter(q=>!dqIsDone(c,q)&&dqRetIn(q,d)).length):'',nLg?'🎒 퀘스트창에 '+nLg+'개'+(nRd?'(반납 가능 '+nRd+')':''):''].filter(Boolean).join(' · ')+'</small></span><span class="ok">끝냄 '+dn+'/'+DS.Q.length+'</span></div>'+(c.imported?'<p class="dqsync">🎮 게임에서 불러온 기록으로 표시했어요 · '+armAgo(c.imported.t)+' 불러옴</p>':'');
+    if(dqOf(c,d).length)h+='<div class="qtop"><span class="ic" style="background-image:url('+ICO('inv_misc_note_01')+')"></span><span class="m"><b>'+(outN?'미리 받아 갈 퀘스트 '+outN+'개':DS.all?'던전 퀘스트 다 했어요':inN?'던전 안에서 받는 퀘스트':'지금 미리 받아 갈 퀘스트는 없어요')+'</b><small>'+[outN?'던전 들어가기 전에 받아 두세요':DS.all?'':inN?'들어가서 받아요':'',PV?(n=>n?'안에서 반납 '+n+'개(나오기 전에)':'')(dqOf(c,d).filter(q=>!dqIsDone(c,q)&&dqRetIn(q,d)).length):'',nLg?'🎒 퀘스트창에 '+nLg+'개'+(nRd?'(반납 가능 '+nRd+')':''):''].filter(Boolean).join(' · ')+'</small></span><span class="ok">끝냄 '+dn+'/'+DS.Q.length+'</span></div>'+(c.imported?'<p class="dqsync">🎮 게임에서 불러온 기록으로 표시했어요 · '+armAgo(c.imported.t)+' 불러옴</p>':'');
     /* 사용자 2026-12-12 「전이랑 큰 차이 없네」→「다시 정리하기」: 맨 위 👥 파티 준비표 → 📋 동선 한눈에 → 예전 목록(하나씩 보기·지도 따라 가기)은 접어 둠 */
-    h+=(dqOf(c,d).length?dqPrep(c,d)+'<div class="card">'+dqList(c,d)+'</div>'+dqGuide(c,d)+dqFold(c,d):'<p class="empty-st">이 던전 퀘스트가 없어요.</p>');return h+'</div>'}
+    h+=(dqOf(c,d).length?dqPrep(c,d)+dqFlt(c,d)+'<div class="card">'+dqList(c,d)+'</div>'+dqGuide(c,d)+dqFold(c,d):'<p class="empty-st">이 던전 퀘스트가 없어요.</p>');return h+'</div>'}
   if(false)h+='<div class="card"><h3>📜 퀘스트 '+d.q.length+'개</h3>'+dqList(c,d)+'</div>';
   /* 2. 템: 맨 위 최고 템 → 거르기 → 보스별 2칸 */
   const lf=ui.lf||'good';const why=(it,b,cc)=>{cc=cc||c;const cur=eqIt(cc,b.s);const w=wOf(cc);return Object.keys(it.st).filter(k=>STAT_KO[k]&&(w[k]||0)>0&&!SHDUP(k,it.st)).map(k=>[k,(it.st[k]||0)-((cur&&cur.st[k])||0)]).filter(x=>x[1]>0).sort((x,y)=>y[1]*(w[y[0]]||0)-x[1]*(w[x[0]]||0)).slice(0,2).map(([k,v])=>STAT_KO[k].replace('무기 초당 공격력','DPS')+' +'+(k==='dps'?v.toFixed(1):Math.round(v))).join(' · ')};
@@ -7442,7 +7463,7 @@ function render(){{const c1=me();/* 던전 탭을 탭 단추 말고 다른 길(�
     +(ui.sheet?'<div class="sheet-bg" data-a="bg"><div class="sheet"><div class="grab"></div>'+(ui.sheet==='chars'?charsSheet():ui.sheet==='stuck'?stuckSheet(c):ui.sheet==='imp'?impSheet(c):ui.sheet==='wfr'?wfrSheet(c):ui.sheet.startsWith('note:')?noteSheet(c,ui.sheet.slice(5)):ui.sheet==='bkask'?bkAskSheet():ui.sheet.startsWith('info:')?infoSheet(c,ui.sheet.slice(5)):ui.sheet.startsWith('q:')?questSheet(c,ui.sheet.slice(2)):ui.sheet.startsWith('dgend:')?dgEndSheet(c,ui.sheet.slice(6)):ui.sheet.startsWith('cmp:')?cmpSheet(c,ui.sheet.split(':')[1],ui.sheet.split(':')[2]):slotSheet(ui.tab==='gear'?dspView(c):c,ui.sheet.slice(5)))+'</div></div>':''))
   setTabs(true);
   if(ui.side&&c)app.insertAdjacentHTML('beforeend','<div class="sidev">'+sideView(c)+'</div>');
-  if(ui.tab==='quest'&&ui.qmode==='atlas')amInit();if(me()&&!ui.onb)navLog();fitsCheck();mmFix();pvtbFade();qChipsFix()}
+  if(ui.tab==='quest'&&ui.qmode==='atlas')amInit();if(me()&&!ui.onb)navLog();fitsCheck();mmFix();pvtbFade();qChipsFix();topH()}
 /* 퀘스트 탭 칩 줄은 한 줄로 옆으로 밀어 봄(사용자 2026-12-12 「원래 슬라이딩 형식」) — 다시 그려도 밀어 둔 자리를 지키고, 고른 칩이 밖에 있으면 보이게, 더 있으면 오른쪽 끝을 흐리게 */
 function qChipsFix(t){const L=t?[t]:[...document.querySelectorAll('#app.t-quest .chips')];const S=t?null:ui._qcs;if(!t)ui._qcs=null;L.forEach((b,i)=>{if(!t){if(S&&S[i]!=null)b.scrollLeft=S[i];const on=b.querySelector('.chip.on');if(on){const x=on.getBoundingClientRect().left-b.getBoundingClientRect().left+b.scrollLeft;if(x<b.scrollLeft)b.scrollLeft=Math.max(0,x-24);else if(x+on.offsetWidth>b.scrollLeft+b.clientWidth)b.scrollLeft=x+on.offsetWidth-b.clientWidth+24}}const m=b.scrollWidth-b.clientWidth;b.classList.toggle('ovr',m>1&&b.scrollLeft<m-1)})}
 /* 작은 지도: 가장자리 핀의 이름표가 칸 밖으로 잘리면 안쪽으로 밀기 */
@@ -7490,6 +7511,11 @@ function fKey(el){if(!el||el===document.body||!el.closest||!el.closest('#app'))r
   if(t==='INPUT'&&/^(checkbox|radio)$/.test(el.type)&&el.dataset.c)return 'input[data-c="'+E(el.dataset.c)+'"]'+(el.dataset.k!=null?'[data-k="'+E(el.dataset.k)+'"]':'');return null}
 const fVis=el=>{try{return el.matches(':focus-visible')}catch(e){return false}};
 function fGo(sel,i){const L=document.querySelectorAll('#app '+sel);const n=L[i]||L[0];if(n)try{n.focus({preventScroll:true})}catch(e){}return !!n}
+/* 던전 공략·템·퀘스트 칸(.tabs3)을 머리줄 바로 밑에 붙이려고 머리줄 높이를 --toph로(사용자 2026-12-12 「6개 다 고치기」 5번 — 스크롤하면 탭이 사라졌음) */
+function topH(){const t=document.querySelector('.top');if(!t)return;const h=Math.round(t.getBoundingClientRect().height);if(h&&h!==topH.h){topH.h=h;document.documentElement.style.setProperty('--toph',h+'px')}}
+window.addEventListener('resize',()=>{topH.h=0;topH()});
+/* 탭을 바꿨을 때 이미 탭 줄 아래로 내려와 있으면 탭 줄 자리로 올림(새 칸 중간이 보이지 않게) · force면 늘 */
+function dtabTop(force){const t=document.querySelector('.tabs3');if(!t)return;const p=t.previousElementSibling;const y0=(p?p.getBoundingClientRect().bottom:t.getBoundingClientRect().top-10)+window.scrollY+10-(topH.h||0);if(force||window.scrollY>y0+1)window.scrollTo(0,Math.max(0,y0))}
 function rerender(keepScroll){const y=window.scrollY;const sh=document.querySelector('.sheet');const sy=sh?sh.scrollTop:0;const ae=document.activeElement;const fk=fKey(ae);const fi=fk?[...document.querySelectorAll('#app '+fk)].indexOf(ae):0;const kb=fk&&fVis(ae);
   render();if(keepScroll){window.scrollTo(0,y);vpFix()}const s2=document.querySelector('.sheet');if(s2&&keepScroll)s2.scrollTop=sy;
   if(s2&&!sh){if(kb){ui._fOpen=[fk,fi];const x=s2.querySelector('.x,button');if(x)try{x.focus({preventScroll:true})}catch(e){}}}else if(!s2&&sh&&ui._fOpen){const o=ui._fOpen;ui._fOpen=null;if(!fk||!fGo(fk,fi))fGo(o[0],o[1])}else if(fk&&document.activeElement===document.body)fGo(fk,Math.max(0,fi))}
@@ -7669,7 +7695,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='sycp'){const t=syLink();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('링크를 복사했어요 · 다른 기기에서 열면 연결돼요'),()=>{prompt('이 링크를 복사하세요',t)});return}
   if(a==='syqr'){ui.syqr=!ui.syqr;rerender(true);return}
   if(a==='bkin'){const t=document.querySelector('[data-c=bkin]');if(t&&t.value.trim())bkImport(t.value,k);else toast('코드를 먼저 붙여 넣으세요');return}
-  if(a==='dtab'){ui.dtab=k;rerender(true);return}
+  if(a==='dtab'){ui.dtab=k;rerender(true);dtabTop();return}
+  if(a==='dqf'){ui.dqf=k;rerender(true);dtabTop();return}
+  if(a==='dqcopy'){const d0=DG[k];if(!c||!d0)return;const t=dqPrepTxt(c,d0);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('복사했어요 · 디스코드·카톡에 붙여 넣으세요')).catch(()=>{prompt('복사해서 쓰세요',t)});return}
   if(a==='lf'){ui.lf=k;rerender(true);return}
   if(a==='legdg'){c.legDg=c.legDg||{};if(c.legDg[k])delete c.legDg[k];else c.legDg[k]=Date.now();save();toast(c.legDg[k]?'✓ 깼음으로 표시했어요':'표시를 지웠어요');rerender(true);return}
   if(a==='rk'){c.dk=c.dk||{};const m=c.dk[ui.dg]=c.dk[ui.dg]||{};if(!m._s)m._s=Date.now();dgRunSet(c,ui.dg);if(m[k])delete m[k];else{m[k]=Date.now();toast('✓ '+k+' 잡음')}save();rerender(true);return}
@@ -7736,7 +7764,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='hub'){ui.hopen=ui.hopen||{};const st=b.closest('.st');const cur=st?st.classList.contains('open'):!!ui.hopen[k];ui.hopen[k]=!cur;rerender(true);return}
   if(a==='mzgo'){ui.tab='quest';ui.qmode='map';ui.mc=k.split('|')[0];ui.mz=k;ui.mf='all';ui.sheet=null;render();window.scrollTo(0,0);return}
   if(a==='goz'){ui.tab='quest';ui.qmode='map';ui.mz='?|'+k;ui.mc=null;ui.mf='near';ui.sheet=null;render();window.scrollTo(0,0);return}
-  if(a==='dgo'){const fromChip=b.classList.contains('dchip');const sx=fromChip?document.querySelector('.dchips').scrollLeft:0;ui.tab='dungeon';if(ui.dg!==k){ui.stopen={};ui.dfloor=0}ui.dg=k;/* 퀘스트 탭 던전 목록에서: 그 던전 「퀘스트」 칸으로 바로 */if(b.dataset.t){ui.dtab=b.dataset.t;const c0=me();if(c0)ui._dgPv=c0.id+'|'+k}ui.dga=null;ui.sheet=null;render();window.scrollTo(0,0);const dc=document.querySelector('.dchips');if(dc){if(fromChip)dc.scrollLeft=sx;else{const on=dc.querySelector('.on');if(on)dc.scrollLeft=on.offsetLeft-20}}return}
+  if(a==='dgo'){const fromChip=b.classList.contains('dchip');const sx=fromChip?document.querySelector('.dchips').scrollLeft:0;ui.tab='dungeon';if(ui.dg!==k){ui.stopen={};ui.dfloor=0}ui.dg=k;/* 퀘스트 탭 던전 목록에서: 그 던전 「퀘스트」 칸으로 바로 */if(b.dataset.t){ui.dtab=b.dataset.t;const c0=me();if(c0)ui._dgPv=c0.id+'|'+k}ui.dga=null;ui.sheet=null;render();window.scrollTo(0,0);if(b.dataset.t)dtabTop(true);const dc=document.querySelector('.dchips');if(dc){if(fromChip)dc.scrollLeft=sx;else{const on=dc.querySelector('.on');if(on)dc.scrollLeft=on.offsetLeft-20}}return}
   if(a==='dgback'){ui.dg=null;render();window.scrollTo(0,0);return}
   if(a==='dgf'){ui.dgf=k;rerender(true);return}
   if(a==='upf'){ui.upf=k||null;rerender(true);return}
