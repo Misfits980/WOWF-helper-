@@ -3181,7 +3181,7 @@ function nchain(c,id,more){ui.nch=ui.nch||{};const open=!!ui.nch[id];
 /* 애드온에서 가져온 경험치 (그 레벨일 때만 유효) */
 const goldTxt=cp=>{cp=Math.max(0,Math.floor(cp||0));const g=Math.floor(cp/10000),sv=Math.floor(cp%10000/100),cu=cp%100;return (g?'<b class="gg">'+g+'</b>골드 ':'')+(g||sv?'<b class="gs">'+sv+'</b>실버 ':'')+(g?'':'<b class="gc">'+cu+'</b>코퍼')};
 /* ===== 💰 경매장 시세 =====
-   GitHub 작업(.github/workflows/ah.yml · tools/ah-sync.mjs)이 1시간마다 블리자드 개발자 API에서 포에버 경매장을 받아 ah-data 가지에 올림
+   GitHub 작업(.github/workflows/ah.yml · tools/ah-sync.mjs)이 30분마다 확인해서 새 시세(약 1시간마다)를 블리자드 개발자 API에서 포에버 경매장을 받아 ah-data 가지에 올림
    (전투정보실 불러오기와 같은 방식, 키는 GitHub Secrets에만): index.json = 경매장 목록 {t, h:[{k 연결서버-경매장, f a·n·h, rl 서버 이름들, n 매물, ni 아이템, t}]}
    h-<k>.txt = 아이템마다 「번호:매물 개수:값,값,…」(36진수, 「|」로 이음) · 값 = 싼 것부터 1·5·20·50·100·200·500·1000번째 한 개 값(코퍼)
    앱은 내 캐릭터들 서버의 얼라이언스 경매장만 받아 이 기기에 둠(wowf_ahsv) · 연동으로 안 보내도 기기마다 같은 자료를 받음 */
@@ -3641,12 +3641,12 @@ function ahWhenV(c,k,S,H){const wk=H&&H.wk;let h='';
   if(!ids.length)[...M.entries()].sort((a,b)=>(b[1].n||0)-(a[1].n||0)).slice(0,8).forEach(([id])=>add(id));
   h+='<h4 class="ahh4">아이템마다 보기 <small>누르면 그 아이템의 요일·시간 표가 나와요</small></h4><div class="ahls">'+ids.slice(0,12).map(id=>{const o=ahOne(k,id,S);const w=ahWl(c)[id];
     return ahRow(c,k,S,id,(o.cu?ahG(ahWV(o.cu)):'<i>매물 없음</i>')+(o.st?'<small>평소 '+goldShort(o.ref)+'</small>':''),(w?'⭐ 관심':(c.bag||{})[id]||(c.bank||{})[id]?'🎒 내 아이템':'매물 많은 것')+(o.cu?' · 매물 '+(o.cu.n||'?')+'건':''),'')}).join('')+'</div>';
-  return h+'<p class="ahfn">빨강 = 평소보다 비쌈(팔기 좋음) · 파랑 = 쌈(사기 좋음) · 시세는 하루 2~3번, 받을 때마다 1시간 간격으로 6번 모아서 비어 있는 칸이 있어요 · 기록이 쌓일수록 정확해져요</p>'}
+  return h+'<p class="ahfn">빨강 = 평소보다 비쌈(팔기 좋음) · 파랑 = 쌈(사기 좋음) · 시세는 30분마다 확인해서 새로 나올 때(약 1시간마다) 모아요 · 12월 12일 전 기록은 하루 2~3번만 모아서 비어 있는 칸이 있어요 · 기록이 쌓일수록 정확해져요</p>'}
 /* 아직 시세가 없을 때: 무엇을 보게 되는지 */
 function ahIntro(){const T=[['inv_misc_spyglass_02','시세 찾기','지금 최저값과 평소 값, 가격 그래프'],['inv_misc_note_01','가격 변화','하루·1주 동안 많이 오르고 내린 것'],['inv_misc_coin_02','팔면 이득','제작품 팔 값에서 재료 값을 뺀 순위'],['inv_misc_bag_10','잘 팔리는 것','사라진 매물로 어림한 하루 판매량'],['ability_hunter_snipershot','허위매물 체크','평소보다 터무니없는 값의 매물']];
   return '<div class="ahw"><div class="ahhd intro"><div class="ahhn"><span class="ahi"></span><span><b>경매장 시세 · 판매 분석</b><small>'+(AH_NONE?'시세 연결을 준비하고 있어요':AH_ERR?'시세를 아직 받지 못했어요 · 잠시 뒤 다시 받아요':'시세를 받는 중…')+'</small></span></div></div>'
     +'<div class="ahint">'+T.map(([ic,t,s])=>'<div><span class="ahic" style="background-image:url('+ICO(ic)+')"></span><b>'+t+'</b><small>'+s+'</small></div>').join('')+'</div>'
-    +'<p class="note">연결되면 1시간 간격으로 한국 포에버 경매장 시세를 모아요. 기록이 쌓일수록 평소 값과 판매량 어림이 정확해져요.</p></div>'}
+    +'<p class="note">연결되면 30분마다 확인해서 한국 포에버 경매장 새 시세를 모아요. 기록이 쌓일수록 평소 값과 판매량 어림이 정확해져요.</p></div>'}
 /* 위쪽 띠: 어느 경매장 · 몇 분 전 · 매물·아이템·기록 일수 */
 function ahHead(c,H,P){const old=Date.now()-P.e.t>AH_OLD;const ch=ahChoices();const d=H.d||0;
   return '<div class="ahhd"><div class="ahhn"><span class="ahi"></span><span><b>'+esc(ahHName(H))+' 경매장</b><small class="'+(old?'old':'')+'">'+ahAge(P.e.t)+' 시세'+(old?' · 늦어지고 있어요':'')+'</small></span>'+(ch.length>1?'<button class="lnk" data-a="ahh" data-k="">바꾸기</button>':'')+'</div>'
