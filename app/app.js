@@ -1926,15 +1926,15 @@ function legBuild(c){const B=D_LEG.builds||[];return B.find(b=>b.k===c.legB)||B.
 /* 2026-12-12 사용자 「조금더 업그레이드」: 이 캐릭터가 가까이 있는 유산 도전 3개(점수 더 얻기). 앱 기록으로 아는 것(직업 레벨·전문기술·던전)은 남은 양을, 모르는 것(PvP·레이드·이야기)은 「했어요」 버튼 */
 function legNext(c,D){const C=CINFO[c.cls]||[],out=[],dn=x=>legDone(c,x),cn=k=>(CINFO[k]||[])[0]||k;
   const oc=D.ch.find(x=>x.g==='class'&&x.cls===c.cls&&!dn(x));
-  if(oc&&oc.lv>c.lv)out.push({s:(oc.lv-c.lv)*2,ic:'⬆️',nm:oc.ko,sub:(C[0]||'')+' '+oc.lv+'레벨까지 '+(oc.lv-c.lv)+'레벨'});
+  if(oc&&oc.lv>c.lv)out.push({s:(oc.lv-c.lv)*2,ic:'⬆️',nm:oc.ko,sub:c.lv+' / '+oc.lv+'레벨 · '+(oc.lv-c.lv)+' 남음',pr:[c.lv,oc.lv]});
   const alt=D.ch.filter(x=>x.g==='class'&&x.lv===25&&x.cls!==c.cls&&!dn(x));
-  if(alt.length&&c.lv>=25)out.push({s:12,ic:'👥',nm:'다른 직업 부캐 25레벨',sub:'아직 없는 직업 '+alt.slice(0,3).map(x=>cn(x.cls)).join('·')+(alt.length>3?' 외 '+(alt.length-3):'')+' · 직업마다 1점'});
+  if(alt.length&&c.lv>=25){const all=D.ch.filter(x=>x.g==='class'&&x.lv===25&&x.cls!==c.cls).length;out.push({s:12,ic:'👥',nm:'다른 직업 부캐 25레벨',sub:'아직 '+alt.slice(0,3).map(x=>cn(x.cls)).join('·')+(alt.length>3?' 외 '+(alt.length-3):'')+' · 직업마다',pr:[all-alt.length,all]})}
   [...new Set(D.ch.filter(x=>x.g==='prof').map(x=>x.prof))].forEach(pf=>{const v=skOf(c,pf);if(!v)return;const x=D.ch.find(y=>y.g==='prof'&&y.prof===pf&&!dn(y));if(!x||x.sk<=v)return;
-    out.push({s:(x.sk-v)/10,ic:'🔨',nm:x.ko,sub:pf+' '+v+' → '+x.sk+' · '+(x.sk-v)+' 남음'})});
+    out.push({s:(x.sk-v)/10,ic:'🔨',nm:x.ko,sub:pf+' '+v+' / '+x.sk+' · '+(x.sk-v)+' 남음',pr:[v,x.sk]})});
   const dg=s=>DGS.find(z=>z.slug===s);
   D.ch.filter(x=>x.g==='dungeon'&&!dn(x)).forEach(x=>{const S=typeof SPELUNK!=='undefined'&&SPELUNK[x.sp];if(!S)return;const rem=S[2].filter(sl=>!DB.list.some(ch=>spDone(ch,sl)));
     if(!rem.length||rem.some(sl=>{const d=dg(sl);return d&&d.lo>c.lv}))return;
-    out.push({s:rem.length*3,ic:'🏰',nm:x.ko,sub:S[1]+' 던전 '+(S[2].length-rem.length)+'/'+S[2].length+' · 남은 곳 '+rem.slice(0,3).map(sl=>{const d=dg(sl);return d?d.ko:sl}).join('·')+(rem.length>3?' 외 '+(rem.length-3):'')})});
+    out.push({s:rem.length*3,ic:'🏰',nm:x.ko,sub:(S[2].length-rem.length)+' / '+S[2].length+'곳 · 남은 곳 '+rem.slice(0,3).map(sl=>{const d=dg(sl);return d?d.ko:sl}).join('·')+(rem.length>3?' 외 '+(rem.length-3):''),pr:[S[2].length-rem.length,S[2].length]})});
   /* 앱이 모르는 도전: [가까운 정도, 아이콘, 몇 레벨부터] */
   const MAN={46:[8,'⚔️',10],63:[5,'🐉',60],64:[6,'🌲',60],65:[6,'🦉',60],58:[9,'📜',58],59:[25,'🧭',50]};
   Object.keys(MAN).forEach(id=>{const x=D.ch.find(y=>y.id===+id),m=MAN[id];if(!x||dn(x)||c.lv<m[2])return;out.push({s:m[0],ic:m[1],nm:x.g==='pvp'?'PvP '+x.ko.replace(/\s*레벨$/,'계급'):x.ko,sub:x.d,id:x.id})});
@@ -1982,24 +1982,38 @@ function legBuildCard(c,where){const D=typeof D_LEG!=='undefined'?D_LEG:null;if(
       return '<li class="'+st+'"><span class="n">'+(st==='on'?'✓':i+1)+'</span><span class="m"><b>'+esc(nd[0])+' <em>'+v+'점</em>'+(v<nd[2]?' <small class="mx">최대 '+nd[2]+'</small>':'')+'</b><small>'+esc(fx)+'</small>'
         +(rq?'<small class="lk">🔒 '+esc(nm(rq[0]))+' '+rq[1]+'점 뒤에 열려요</small>':'')+'</span>'
         +'<span class="c"><span class="pp" aria-label="'+v+'점 중 '+fill+'점">'+Array.from({length:v},(_,j)=>'<i'+(j<fill?' class="f"':'')+'></i>').join('')+'</span>'+(tag?'<small>'+tag+'</small>':'')+'</span></li>'}).join('')+'</ol>';
-  if(b.why&&b.why.length)h+='<ul class="klgw">'+b.why.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>';
-  h+='<div class="mbtn"><button class="btn sm'+(same?' ghost':'')+'" data-a="legset" data-k="'+b.k+'"'+(same?' disabled':'')+'>'+(same?'✓ 특전 계획이 이 빌드예요':'이 빌드로 특전 계획 채우기')+'</button>'+(where!=='fv'?'<button class="btn sm ghost" data-a="mgo" data-k="home:leg">유산 도전·특전 계획 ›</button>':'')+'</div>';
+  /* 2026-12-12 사용자 「두번째사진이 정말 맘에안드네 정리안된느낌」: 아랫부분을 한 모양으로 — 버튼 두 칸 같은 너비,
+     📈 칸은 머리줄 + 도전 타일(아이콘 동그라미 · 진행 막대 · 오른쪽 같은 크기 알약) + 🎁 계정 보상 길(4단계),
+     설명 줄·얻는 법·참고는 접기 하나로, 출처는 상자 없이 한 줄 */
+  h+='<div class="klgbt'+(where==='fv'?' one':'')+'"><button class="btn sm'+(same?' ghost':'')+'" data-a="legset" data-k="'+b.k+'"'+(same?' disabled':'')+'>'+(same?'✓ 특전 계획이 이 빌드예요':'이 빌드로 특전 계획 채우기')+'</button>'+(where!=='fv'?'<button class="btn sm ghost" data-a="mgo" data-k="home:leg">유산 도전·특전 계획 ›</button>':'')+'</div>';
   /* 📈 점수 더 얻기 */
-  {const NX=legNext(c,D),rw=(D.rw||[]).find(r=>n<r[0]);
-   if(NX.length||rw)h+='<div class="klgnx"><h4 class="klgoh">📈 점수 더 얻기 <small class="mute">'+(can<D.cap?'가까운 도전 · 하나에 1점':'이 캐릭터는 다 찼어요 · 계정 보상용')+'</small></h4>'
-     +(rw?'<p class="klgrw"><span>🎁 <b>'+(rw[0]-n)+'점</b> 더 모으면 계정 보상</span><small>'+esc(rw[1])+' ('+esc(rw[2])+') · '+rw[0]+'점 보상</small></p>':'')
-     +(NX.length?'<ul class="klgnl">'+NX.map(x=>'<li><span class="i">'+x.ic+'</span><span class="m"><b>'+esc(x.nm)+'</b><small>'+esc(x.sub)+'</small></span>'+(x.id?'<button class="btn sm ghost" data-a="legck" data-k="'+x.id+'" aria-label="'+esc(x.nm)+' 했어요">했어요</button>':'<span class="p">+1</span>')+'</li>').join('')+'</ul>':'')+'</div>'}
-  /* 접기: 얻는 법 · 참고 */
-  h+=mFoldD('lgabout','<b>유산 포인트 얻는 법</b> <small class="mute">레벨이 아니라 도전</small>','<ul class="klgh">'+(D.how||[]).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'
-      +'<p class="mp"><b>점수 빨리 모으기</b> <small class="mute">Method</small></p><ul>'+(D.fast||[]).map(f=>'<li><b>'+esc(f[0])+'</b> — '+esc(f[1])+'</li>').join('')+'</ul>',false);
+  {const NX=legNext(c,D),R=D.rw||[],rw=R.find(r=>n<r[0]);
+   const RI={'장난감':'🎯','애완동물':'🐻','휘장':'🎽','탈것':'🐎'},rsh=r=>String(r[1]).replace(/^총집에 든 복제\s*/,'');
+   const pct=(a,z)=>Math.max(0,Math.min(100,Math.round(a/z*100)));
+   h+='<div class="klgnx"><div class="klgnh"><b>📈 점수 더 얻기</b><span>'+(can<D.cap?'하나에 +1점':'이 캐릭터는 다 찼어요')+'</span></div>';
+   if(NX.length)h+='<ul class="klgnl">'+NX.map(x=>'<li><span class="i" aria-hidden="true">'+x.ic+'</span><span class="m"><b>'+esc(x.nm)+'</b>'
+      +(x.pr?'<span class="pg"><span class="kbar"><i style="width:'+pct(x.pr[0],x.pr[1])+'%"></i></span><small>'+esc(x.sub)+'</small></span>':'<small>'+esc(x.sub)+'</small>')+'</span>'
+      +(x.id?'<button class="ktg b" data-a="legck" data-k="'+x.id+'" aria-label="'+esc(x.nm)+' 했어요">✓ 했어요</button>':'<span class="ktg a" title="앱 기록으로 자동으로 세요">+1점</span>')+'</li>').join('')+'</ul>';
+   if(R.length){let prev=0;
+    h+='<div class="klgtw"><div class="klgnh s"><b>🎁 계정 보상</b><span>계정 점수 '+n+'</span></div><div class="klgtr" role="img" aria-label="계정 보상 '+R.length+'개 중 '+R.filter(r=>n>=r[0]).length+'개 받음">'
+     +R.map(r=>{const f=pct(n-prev,r[0]-prev);prev=r[0];return '<span class="rws'+(n>=r[0]?' on':r===rw?' nx':'')+'"><span class="ln"><i style="width:'+f+'%"></i></span><span class="nd">'+(RI[r[2]]||'🎁')+'</span><small><b>'+r[0]+'</b>'+esc(r[2])+'</small></span>'}).join('')+'</div>'
+     +'<p class="klgrn">'+(rw?'<b>'+(rw[0]-n)+'점</b> 더 모으면 <b>'+esc(rsh(rw))+'</b>':'계정 보상 '+R.length+'개를 모두 받았어요')+'</p></div>'}
+   h+='</div>'}
+  /* 접기 하나: 얻는 법 · 빨리 모으기 · 이 빌드를 고른 이유 · 참고 */
   const ref=[];
   if(b.p.some(x=>x[0]==='2-6')&&c.cls in (D.reag||{})){const r=D.reag[c.cls];ref.push('🧪 '+esc(C[0]||'')+'에게 재료 경제학: '+(r?esc(r)+((r.charCodeAt(r.length-1)-44032)%28>0&&r.charCodeAt(r.length-1)>=44032?'을':'를')+' 안 사도 돼요':'상인에게 사는 직업 재료가 거의 없어 1단계 캠프 물건 재료만 아껴요')+' <small class="mute">클래식 기준 추정</small>')}
   if(b.calc)ref.push('ⓘ '+esc(b.calc));
   if(c.lv<60)ref.push('🔁 '+esc(D.reset||''));
   else ref.push('🔁 첫 초기화 뒤 값은 아직 몰라요');
-  ref.push('영어 이름: '+b.p.map(([k])=>esc(nm(k))+' '+esc((D.en||{})[k]||'')).join(' · '));
-  h+=mFoldD('lgref','<b>참고</b> <small class="mute">추정·초기화·영어 이름</small>','<ul class="klgr">'+ref.map(t=>'<li>'+t+'</li>').join('')+'</ul>',false)
-   +'<p class="mute src">'+(D.bsrc||[]).map(x=>mLink(x[1],x[0])+' '+esc(String(x[2]).slice(5))).join(' · ')+' · 한글 이름은 블리자드 소개 글 · 실제 점수는 게임 유산 창(Y)이 정확해요</p></div>';
+  ref.push('🔤 영어 이름: '+b.p.map(([k])=>esc(nm(k))+' '+esc((D.en||{})[k]||'')).join(' · '));
+  ref.push('📝 한글 이름은 블리자드 소개 글 · 실제 점수는 게임 유산 창(Y)이 정확해요');
+  const sec=(t,body)=>'<div class="klgms"><p class="mp"><b>'+t+'</b></p>'+body+'</div>';
+  h+=mFoldD('lgmore','<b>📖 얻는 법 · 참고</b> <small class="mute">도전 종류 · 빨리 모으기 · 추정</small>',
+      sec('유산 포인트 얻는 법','<ul class="klgh">'+(D.how||[]).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>')
+     +sec('점수 빨리 모으기 <small class="mute">Method</small>','<ul class="klgh">'+(D.fast||[]).map(f=>'<li><b>'+esc(f[0])+'</b> — '+esc(f[1])+'</li>').join('')+'</ul>')
+     +(b.why&&b.why.length?sec('이 빌드를 고른 이유','<ul class="klgh">'+b.why.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'):'')
+     +sec('참고','<ul class="klgr">'+ref.map(t=>'<li>'+t+'</li>').join('')+'</ul>'),false,'klgmf')
+   +'<p class="klgsrc">출처 '+(D.bsrc||[]).map(x=>mLink(x[1],x[0])+' <small>'+esc(String(x[2]).slice(5))+'</small>').join(' · ')+'</p></div>';
   return h}
 /* 캠핑 플래너 (data/guides/camp.json → D_CAMP): 요리 숙련으로 피울 수 있는 모닥불, 내 전문기술 캠프 물건 3단계, 역할별 추천·직업 버프와 겹침 — 미리보기 */
 function campCard(c){const D=typeof D_CAMP!=='undefined'?D_CAMP:null;if(!D||!D.profs)return '';const PL=c.profLv||{};const sk=p=>skOf(c,p);const mine=p=>(c.profs||[]).includes(p)||PL[p]!=null;
@@ -3306,14 +3320,14 @@ function ahMoveV(c,k,S,H){const per=ui.ahmp==='c7'?'c7':'c1',cat=ui.ahcat||'all'
   if(!any){const hrs=H.since?Math.max(0,(H.t-H.since)/36e5):0;const bar=(t,s,v)=>'<div class="ahwt"><span><b>'+t+'</b><small>'+s+'</small></span><em><i style="width:'+Math.min(100,Math.round(v*100))+'%"></i></em></div>';
     return h+'<div class="ahemp"><span class="ahic" style="background-image:url('+ICO('inv_misc_note_01')+')"></span><b>가격 변화는 기록이 더 쌓이면 나와요</b><small>지금과 하루 전·1주 전 시장가를 비교해요</small>'
       +bar('하루 비교',hrs>=24?'곧 나와요':'하루 전 기록까지 '+Math.max(1,Math.ceil(24-hrs))+'시간쯤',hrs/24)+bar('1주 비교',(H.d||1)>=7?'곧 나와요':'7일 중 '+(H.d||1)+'일째',(H.d||1)/7)+'</div>'}
-  const M=ahMap(k);const L=[...S.entries()].filter(([id,st])=>{const b=ahIt(id);return b&&st[per]!=null&&st.cf>=1&&ahRef(st)>=50&&(cat==='all'||CT[cat](b.cls))});
+  const M=ahMap(k);const L=[...S.entries()].filter(([id,st])=>{const b=ahIt(id);return b&&M.has(id)&&st[per]!=null&&st.cf>=1&&ahRef(st)>=50&&(cat==='all'||CT[cat](b.cls))});/* 지금 매물이 없는 것은 「지금 값」이 옛 값이라 뺌 */
   const up=L.filter(x=>x[1][per]>=5).sort((a,b)=>b[1][per]-a[1][per]),dn=L.filter(x=>x[1][per]<=-5).sort((a,b)=>a[1][per]-b[1][per]);
   h+='<div class="ahmvt"><div class="ahup"><b>▲ '+up.length+'</b><span>오른 것</span></div><div class="ahdn"><b>▼ '+dn.length+'</b><span>내린 것</span></div><div class="ahfl"><b>'+(L.length-up.length-dn.length)+'</b><span>그대로</span></div></div>';
   const N=ui.ahN||8;const row=([id,st])=>{const v=st[per],cu=M.get(id);return ahRow(c,k,S,id,'<b class="'+ahUD(v)+'">'+ahPc(v)+'</b><small>'+(cu?goldShort(ahNowV(cu,st)):'매물 없음')+'</small>','평소 '+goldShort(ahRef(st))+' · '+ahDots(st.cf)+(cu?' 매물 '+(cu.n||'?')+'건':''),'',ahMini(st.mi,v))};
   const sec=(cls,t,A)=>'<h4 class="ahh4 '+cls+'">'+t+' <small>'+A.length+'개</small></h4>'+(A.length?'<div class="ahls">'+A.slice(0,N).map(row).join('')+'</div>':'<p class="note">'+(per==='c1'?'하루':'1주')+' 동안 5% 넘게 '+(cls==='ahup'?'오른':'내린')+' 게 없어요</p>');
   h+=sec('ahup','많이 오른 것',up)+sec('ahdn','많이 내린 것',dn);
   if(up.length>N||dn.length>N)h+='<button class="hmore" data-a="ahmvn">더 보기 ⌄</button>';
-  return h+'<p class="ahfn">비교 값 = 시장가(싼 쪽 매물 묶음 평균, 튀는 값 뺌) · 정확도 '+ahDots(1)+' 보통 이상만 보여요 · 정확도는 7일 동안 확인한 번수·쌓인 날짜·매물 수·값이 얼마나 들쭉날쭉한지로 매겨요</p>'}
+  return h+'<p class="ahfn">비교 값 = 시장가(싼 쪽 매물 묶음 평균, 튀는 값 뺌) · 지금 매물이 있는 것만 · 정확도 '+ahDots(1)+' 보통 이상만 보여요 · 정확도는 7일 동안 확인한 번수·쌓인 날짜·매물 수·값이 얼마나 들쭉날쭉한지로 매겨요</p>'}
 /* 칸 아이콘(선 그림) */
 function ahSvgI(x){const P={find:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',move:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',craft:'<ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5M5 11.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/>',hot:'<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.6 1 2.6 2 3 .5-3-.5-5.5.5-8z"/>',fake:'<path d="M5 21V4M5 4h12l-2.5 4.5L17 13H5"/>'}[x]||'';
   return '<svg class="ahsi" viewBox="0 0 24 24" aria-hidden="true">'+P+'</svg>'}

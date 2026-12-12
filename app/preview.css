@@ -1336,7 +1336,6 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 .klg .klgo .c small{display:block;font-size:10.5px;color:var(--mute)}
 .klg .klgo li.on .c small,.klg .klgo li.pt .c small{color:#8fd18f}
 .klg .klgo li.nx .c small{color:var(--gold)}
-.klg ul.klgw{margin:2px 0 4px}.klg ul.klgw li{font-size:12.5px;color:#cfc6b4}
 .klg ul.klgh li,.klg ul.klgr li{font-size:12.5px;line-height:1.5}
 .klg .mbtn{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
 .klg details.mfold{margin:6px 0 2px;border-top:1px solid var(--line);padding-top:6px}
@@ -1355,16 +1354,48 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 .klg .klgo .pp i{width:8px;height:8px;border-radius:50%;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px #6b5126}
 .klg .klgo .pp i.f{background:#e1b84f;box-shadow:0 0 0 1px #000}
 .klg .klgo li.nx .pp i{box-shadow:inset 0 0 0 1px var(--gold)}
-.klg .klgnx{margin:10px 0 4px;padding:8px 10px 6px;border-radius:9px;background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 1px rgba(107,81,38,.55)}
-.klg .klgnx h4.klgoh{margin:0 0 4px}
-.klg .klgrw{display:flex;flex-direction:column;gap:1px;margin:0 0 4px;font-size:13px;color:#e6dcc6}.klg .klgrw b{color:var(--gold)}.klg .klgrw small{font-size:11.5px;color:var(--mute)}
-.klg ul.klgnl{list-style:none;margin:0;padding:0}
-.klg ul.klgnl>li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:0 8px;padding:7px 0;border-top:1px solid rgba(255,255,255,.06)}
-.klg ul.klgnl .i{font-size:17px;text-align:center}
-.klg ul.klgnl .m{min-width:0;display:flex;flex-direction:column;gap:1px}
-.klg ul.klgnl .m b{font-size:13.5px}.klg ul.klgnl .m small{font-size:12px;color:#cfc6b4;line-height:1.4}
-.klg ul.klgnl .p{min-width:30px;padding:2px 7px;border-radius:9px;border:1px solid rgba(143,209,143,.45);color:#8fd18f;font-size:12px;font-weight:700;text-align:center}
-.klg ul.klgnl .btn{white-space:nowrap}
+/* 2026-12-12 아랫부분 다시 정리(사용자 「두번째사진이 정말 맘에안드네 정리안된느낌」):
+   버튼 두 칸 같은 너비 · 📈 칸은 머리줄 + 도전 타일(아이콘 동그라미·진행 막대·같은 크기 알약) + 🎁 계정 보상 길 · 접기 하나 · 출처 한 줄 */
+.klg .klgbt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0 4px}
+.klg .klgbt.one{grid-template-columns:minmax(0,1fr)}
+.klg .klgbt .btn{width:100%;min-width:0;margin:0;justify-content:center;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.klg .klgnx{margin:10px 0 6px;padding:10px 10px 9px;border-radius:10px;background:linear-gradient(180deg,#231a10,#19130c);border:1px solid #5d4622;box-shadow:inset 0 1px 0 rgba(255,214,140,.08),0 1px 0 #000}
+.klg .klgnh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px}
+.klg .klgnh b{font-size:14.5px;color:#f2e6c8}
+.klg .klgnh span{font-size:11px;padding:2px 8px;border-radius:10px;border:1px solid rgba(143,209,143,.4);color:#8fd18f;white-space:nowrap}
+.klg .klgnh.s{margin:0 0 4px}.klg .klgnh.s b{font-size:13px}
+.klg .klgnh.s span{border-color:#5a4422;color:#e6c88a;font-variant-numeric:tabular-nums}
+.klg ul.klgnl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.klg ul.klgnl>li{display:grid;grid-template-columns:34px minmax(0,1fr) 72px;align-items:center;gap:0 9px;margin:0;padding:7px 8px;border-radius:9px;background:rgba(0,0,0,.25);box-shadow:inset 0 0 0 1px rgba(107,81,38,.45)}
+.klg ul.klgnl .i{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;background:radial-gradient(circle at 50% 35%,#3a2c19,#17110a);box-shadow:inset 0 0 0 1px #8a6a32,0 1px 0 #000}
+.klg ul.klgnl .m{min-width:0;display:flex;flex-direction:column;gap:3px}
+.klg ul.klgnl .m b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.klg ul.klgnl .m small{font-size:11.5px;color:#cfc6b4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.klg ul.klgnl .pg{display:flex;align-items:center;gap:7px;min-width:0}
+.klg ul.klgnl .kbar{flex:0 0 60px;height:6px;border-radius:3px;background:rgba(0,0,0,.45);box-shadow:inset 0 0 0 1px #4a3920;overflow:hidden}
+.klg ul.klgnl .kbar i{display:block;height:100%;position:static;background:linear-gradient(90deg,#c08a2e,#ffd86e)}
+.klg ul.klgnl .pg small{min-width:0}
+.klg .ktg{display:flex;align-items:center;justify-content:center;width:72px;height:28px;box-sizing:border-box;margin:0;padding:0;border-radius:14px;font-family:inherit;font-size:12px;font-weight:700;line-height:1;white-space:nowrap}
+.klg .ktg.a{border:1px solid rgba(143,209,143,.45);color:#8fd18f;background:rgba(143,209,143,.07)}
+.klg button.ktg.b{border:1px solid rgba(225,184,79,.7);color:#f0d488;background:linear-gradient(180deg,rgba(225,184,79,.2),rgba(225,184,79,.06));cursor:pointer}
+.klg button.ktg.b:active{transform:translateY(1px)}
+.klg .klgtw{margin:10px 0 0;padding-top:9px;border-top:1px solid rgba(255,255,255,.07)}
+.klg .klgtr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:2px 18px 0 2px}
+.klg .klgtr .rws{position:relative;display:flex;flex-direction:column;align-items:flex-end;min-width:0}
+.klg .klgtr .ln{position:absolute;left:0;right:15px;top:13px;height:4px;border-radius:2px;background:rgba(0,0,0,.45);box-shadow:inset 0 0 0 1px #4a3920;overflow:hidden}
+.klg .klgtr .ln i{display:block;height:100%;position:static;background:linear-gradient(90deg,#c08a2e,#ffd86e)}
+.klg .klgtr .nd{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;background:#17110a;box-shadow:inset 0 0 0 1px #5a4422;filter:grayscale(.8);opacity:.7}
+.klg .klgtr .rws.on .nd{background:linear-gradient(#ffd86e,#c08a2e);box-shadow:0 0 0 1px #000;filter:none;opacity:1}
+.klg .klgtr .rws.nx .nd{box-shadow:inset 0 0 0 2px var(--gold),0 0 6px rgba(225,184,79,.4);filter:none;opacity:1}
+.klg .klgtr small{width:64px;margin:4px -17px 0 0;font-size:10.5px;line-height:1.2;color:var(--mute);text-align:center;white-space:nowrap}
+.klg .klgtr small b{display:block;font-size:11.5px;color:#a8977a;font-variant-numeric:tabular-nums}
+.klg .klgtr .rws.on small,.klg .klgtr .rws.nx small{color:#e6dcc6}
+.klg .klgtr .rws.on small b,.klg .klgtr .rws.nx small b{color:var(--gold)}
+.klg .klgrn{margin:8px 0 0;font-size:12.5px;color:#cfc6b4;text-align:center}
+.klg .klgrn b{color:var(--gold)}
+.klg details.klgmf .klgms p.mp{margin:8px 0 2px;font-size:13px}
+.klg .klgsrc{margin:8px 0 0;font-size:11px;line-height:1.55;color:var(--mute)}
+.klg .klgsrc small{font-size:10.5px;opacity:.85}
 .legc .lgn.rq{opacity:.6}
 .legc .lgn small.lgrq{color:#e0a34f}
 /* ===================================================================
