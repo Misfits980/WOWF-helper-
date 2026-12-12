@@ -3706,7 +3706,7 @@ function ahSkillV(c,k,S){if(typeof PROFS==='undefined'||typeof pfShop!=='functio
   if(X.sk>=300)return h+'<div class="ahemp">'+pIco(P0.id)+'<b>'+esc(P0.ko)+' 300 다 올렸어요</b><small>이제 「팔면 이득」에서 남는 제작을 찾아보세요</small><button class="btn sm" data-a="ahv" data-k="craft">팔면 이득 보기</button></div>';
   const tot=X.tot;const nx=X.seg[0];
   h+='<div class="ahsum"><div class="ahsumh"><span>'+esc(P0.ko)+' '+X.sk+' → 300 재료 값<small>가방·은행에 있는 건 빼고'+(X.P.msrc?' · Method 루트':'')+' · 어림</small></span><b>'+ahG(tot)+'</b></div>'
-    +'<div class="ahtl"><div><b>'+X.all.length+'</b><span>재료 가지</span></div><div class="'+(X.save?'ok':'')+'"><b>'+goldShort(X.save)+'</b><span>가진 걸로 아낌</span></div><div class="'+(X.unk?'warn':'')+'"><b>'+X.unk+'</b><span>값 모름</span></div></div>';
+    +'<div class="ahtl"><div><b>'+X.all.length+'</b><span>재료 가지</span></div><div class="'+(X.save?'ok':'')+'"><b>'+(X.save?goldShort(X.save):'없음')+'</b><span>가진 걸로 아낌</span></div><div class="'+(X.unk?'warn':'')+'"><b>'+X.unk+'</b><span>값 모름</span></div></div>';
   if(tot>0)h+='<div class="ahsb">'+X.seg.filter(s=>s.cost>0).map(s=>'<i style="width:'+(s.cost/tot*100).toFixed(1)+'%;background:'+AH_RKC[s.ri]+'"></i>').join('')+'</div>';
   h+='<div class="ahrk">'+X.seg.map(s=>'<div class="'+(s===nx?'nx':'')+'"><u style="background:'+AH_RKC[s.ri]+'"></u><span class="m"><b>'+esc(PROF_RANK[s.ri][0])+(s===nx?' <i>다음 등급</i>':'')+'</b><small>'+s.a+'–'+s.b+' · '+s.n.toLocaleString()+'번 만들기'+(s.unk?' · 값 모름 '+s.unk+'가지':'')+'</small></span><em>'+goldShort(s.cost)+'</em></div>').join('')+'</div></div>';
   h+='<button class="ahgo" data-a="gopf" data-k="'+P0.id+'">'+pIco(P0.id)+'<span class="m"><b>전문기술 탭에서 단계 보기</b><small>무엇을 몇 번 만드는지 · 배우는 곳</small></span><span class="ahgoa">›</span></button>';
@@ -3756,7 +3756,9 @@ function ahGoldG(L,per){const ns=Date.now()/1000;const from=per==='a'?(L.length?
   const dt=s=>{const d=new Date(s*1000);return (d.getMonth()+1)+'/'+d.getDate()};const up=V[V.length-1]>=V[0];
   return '<div class="ahgg'+(up?'':' dn')+'"><div class="ahggy"><span>'+goldShort(hi)+'</span><span>'+goldShort(lo)+'</span></div><div class="ahggp"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="M0,100 L'+pts.split(' ').join(' L')+' L'+X(P[P.length-1][0])+',100 Z"/><polyline class="l" points="'+pts+'"/></svg>'
     +P.slice(pre?1:0).map(x=>'<i style="left:'+X(x[0])+'%;top:'+Y(x[1])+'%" title="'+dt(x[0])+' '+goldShort(x[1])+'"></i>').join('')+'</div><div class="ahggx"><span>'+dt(t0)+'</span><span>'+dt(t1)+'</span></div></div>'}
-function ahGoldV(c,k,S){const L=ahGlOf(c);const last=L[L.length-1]||null;const now=c.gold!=null?+c.gold||0:last?last[1]:null;
+/* 화면 시험(?ahdemo)에서 골드가 없으면 예시(가짜) 기록으로 그래프를 보여 줌 · 저장 안 함 */
+const ahGlDemo=c=>{const ns=Math.floor(Date.now()/1000);const gl=[];for(let i=0;i<25;i++)gl.push([ns-Math.round((30-i*1.25)*86400),Math.round((800+i*26+Math.sin(i*1.7)*60)*1e4)]);return Object.assign({},c,{gl,gold:gl[gl.length-1][1],gGoal:c.gGoal!=null?c.gGoal:2e7})};
+function ahGoldV(c,k,S){if(AH_DEMO&&c.gold==null&&!ahGlOf(c).length)c=ahGlDemo(c);const L=ahGlOf(c);const last=L[L.length-1]||null;const now=c.gold!=null?+c.gold||0:last?last[1]:null;
   if(now==null)return '<div class="ahemp"><span class="ahic" style="background-image:url('+ICO('inv_misc_coin_01')+')"></span><b>골드가 아직 연동 전이에요</b><small>애드온으로 캐릭터를 불러오면 그때마다 골드를 적어 두고 그래프로 보여 드려요</small><button class="btn sm" data-a="goaddon">불러오는 방법 보기</button></div>';
   const ns=Date.now()/1000;const w0=L.length>1?ahGlAt(L,ns-7*86400):null;const wk=w0&&last&&w0!==last?now-w0[1]:null;const wd=w0?Math.max(1,Math.round((ns-w0[0])/86400)):7;
   const a0=L.length>1?ahGlAt(L,ns-30*86400):null;const sp=a0&&last?(last[0]-a0[0])/86400:0;const day=sp>=.5?(last[1]-a0[1])/sp:null;
