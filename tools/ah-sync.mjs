@@ -9,10 +9,14 @@
 //
 // 매물 하나하나·판매자는 남기지 않음. 나오는 곳(ah-out → 워크플로가 ah-data 가지에 덮어씀):
 //   index.json                 경매장 목록 {v:2, t, ns, h:[{k, f a·n·h, rs 규칙, nm, n 매물, ni 아이템, t 시세 시각, d 기록 일수, sn 받은 횟수, since}]}
-//   h-<k>.txt                  지금 시세: 아이템마다 「번호:개수:값,…:매물 수[:가장 비싼 값]」(36진수, 「|」로 이음) · 값 = 싼 것부터 1·5·20·50·100·200·500·1000번째 한 개 값(코퍼)
+//   h-<k>.txt                  지금 시세: 아이템마다 「번호:개수:값,…:매물 수[:가장 비싼 값[:시장가]]」(36진수, 「|」로 이음) · 값 = 싼 것부터 1·5·20·50·100·200·500·1000번째 한 개 값(코퍼)
+//                              시장가 = 튀는 값을 뺀 대표 값(아래 mval) — 최저가와 같으면 안 적음
 //   names.txt                  한국어 이름: 앱 아이템 목록에 없거나 영어로만 있는 아이템 「번호|이름|등급|아이콘|상인 판매가|종류」(아래 koNames)
-//   s-<k>.txt                  쌓인 기록 요약: 「번호:평소 최저가:하루 팔림×10:어림표시:팔림 비율%:기록 일수:평균 매물:최근 14일 최저가(.로 이음):하루 팔린 금액」
-//   (ah-state/<k>.json.gz      다음 번에 이어 붙일 상태: 지난 매물 번호, 날마다 요약 30일 — 가지가 아니라 GitHub 캐시에 둠, 앱은 안 읽음)
+//   s-<k>.txt                  쌓인 기록 요약: 「번호:평소 최저가:하루 팔림×10:어림표시:팔림 비율%:기록 일수:평균 매물:최근 14일 최저가(.로 이음):하루 팔린 금액
+//                                :하루 전보다 %:1주 전보다 %:정확도 0~3:7일 동안 본 횟수:평소 시장가:작은 그래프 값(.로 이음)」(뒤 여섯 칸은 2026-12-12 더함)
+//   g-<k>-<b>.txt              가격 그래프(아이템 번호 % gb = b 로 나눈 묶음, 앱이 펼칠 때만 받음): 「@기준시각|번호:시각.시장가,시각.시장가,…|…」
+//                              시각 = 기준시각부터 10분 단위 · 최근 48시간은 받을 때마다, 7일까지는 6시간 묶음 가운데 값, 그 전(30일까지)은 하루 가운데 값
+//   (ah-state/<k>.json.gz      다음 번에 이어 붙일 상태: 지난 매물 번호, 날마다 요약 30일, 받을 때마다 시장가 7일 — 가지가 아니라 GitHub 캐시에 둠, 앱은 안 읽음)
 // 팔림은 어림: 지난번에 있던 매물이 남은 시간보다 먼저 사라졌으면 팔림(또는 취소)으로 셈, 재료는 개수가 줄면 팔림.
 //   같은 개수로 같거나 싼 값에 새로 올라온 매물이 있으면 다시 올린 것으로 보고 뺌.
 //
@@ -37,6 +41,8 @@ const SHORT_GAP = 2.5;                       // 이보다 가까운 두 시세�
 const RSMAP = Object.assign({ 110: ['pvp', 'a'], 111: ['normal', 'a'], 112: ['hc', 'a'], 113: ['pvp', 'h'], 114: ['normal', 'h'], 115: ['hc', 'h'], 116: ['pvp', 'n'], 117: ['normal', 'n'], 118: ['hc', 'n'], 119: ['rp', 'a'], 120: ['rp', 'h'], 121: ['rp', 'n'], 123: ['rppvp', 'a'], 124: ['rppvp', 'h'], 125: ['rppvp', 'n'] }, (() => { try { return JSON.parse(process.env.AH_MAP || '{}') } catch (e) { return {} } })());
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const b36 = n => Math.max(0, Math.round(n)).toString(36);
+const p36 = v => v ? parseInt(v, 36) || 0 : 0;
+const H6 = 6 * 36e5;
 const dayOf = t => Math.floor((t + KST) / DAY);
 const med = a => { if (!a.length) return 0; const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2 };
 const facOf = (id, name) => /얼라이언스|alliance/i.test(name || '') ? 'a' : /호드|horde/i.test(name || '') ? 'h' : /블랙워터|blackwater|중립|neutral/i.test(name || '') ? 'n' : id === 2 ? 'a' : id === 6 ? 'h' : id === 7 ? 'n' : '';
@@ -52,7 +58,24 @@ export function listings(arr) {
   }
   return M;
 }
-/* 지금 시세 한 줄씩: 「번호:개수:값,…:매물 수」 + 아이템마다 최저가·5번째 값·개수·매물 수 */
+/* 시장가 (2026-12-12 「정확도도 올려야해」): 싼 것부터 전체 개수의 15%(적어도 1개)를 담고, 30%까지는 값이 20% 넘게 뛰기 전까지 더 담음
+   → 그 안에서 평균 ± 1.5 표준편차 밖(미끼로 싸게 건 1개, 혼자 비싼 것)을 빼고 개수로 평균 · L = 싼 순 [한 개 값, 개수] */
+export function mval(L) {
+  if (!L.length) return 0;
+  const Q = L.reduce((a, x) => a + x[1], 0);
+  const lo = Math.max(1, Math.ceil(Q * .15)), hi = Math.max(lo, Math.floor(Q * .3));
+  const T = []; let c = 0, prev = 0;
+  for (const [u, q] of L) {
+    if (c >= hi || (c >= lo && prev && u > prev * 1.2)) break;
+    const n = Math.min(q, hi - c); T.push([u, n]); c += n; prev = u;
+  }
+  const wm = A => { let s = 0, w = 0; for (const [u, n] of A) { s += u * n; w += n } return w ? s / w : 0 };
+  const mu = wm(T); let vr = 0, w = 0; for (const [u, n] of T) { vr += (u - mu) * (u - mu) * n; w += n }
+  const sd = Math.sqrt(vr / Math.max(1, w));
+  const K2 = sd > 0 ? T.filter(([u]) => Math.abs(u - mu) <= 1.5 * sd) : T;
+  return Math.round(wm(K2.length ? K2 : T)) || L[0][0];
+}
+/* 지금 시세 한 줄씩: 「번호:개수:값,…:매물 수」 + 아이템마다 최저가·5번째 값·개수·매물 수·시장가 */
 export function squeeze(...maps) {
   const P = new Map();
   for (const M of maps) for (const [, [it, q, u]] of M) { if (!(u > 0)) continue; let L = P.get(it); if (!L) P.set(it, L = []); L.push([u, q]) }
@@ -64,9 +87,9 @@ export function squeeze(...maps) {
     if (!out.length) out.push(L[L.length - 1][0]);
     n += L.length;
     /* 다섯째 = 가장 비싼 매물 값(위 값들보다 비쌀 때만) — 앱 「이상한 매물」에서 평소보다 터무니없이 비싼 매물 찾기 */
-    const mx = L[L.length - 1][0];
-    parts.push(b36(id) + ':' + b36(q) + ':' + out.map(b36).join(',') + ':' + b36(L.length) + (mx > out[out.length - 1] ? ':' + b36(mx) : ''));
-    S.set(id, { m: out[0], f: out[1] || out[0], q, n: L.length });
+    const mx = L[L.length - 1][0], mv = mval(L);
+    parts.push(b36(id) + ':' + b36(q) + ':' + out.map(b36).join(',') + ':' + b36(L.length) + (mx > out[out.length - 1] || mv !== out[0] ? ':' + (mx > out[out.length - 1] ? b36(mx) : '') + (mv !== out[0] ? ':' + b36(mv) : '') : ''));
+    S.set(id, { m: out[0], f: out[1] || out[0], q, n: L.length, mv });
   }
   return { body: parts.join('|'), n, ni: parts.length, S };
 }
@@ -164,12 +187,57 @@ function saveState(k, st) {
 }
 const mapOf = o => new Map(Object.entries(o || {}));
 const objOf = M => Object.fromEntries(M);
-/* 하루치 모은 것 → 한 줄 [날, 최저가 가운데, 5번째 값 가운데, 평균 개수, 평균 매물 수, 팔림(가까운), 팔림(먼), 기한 끝남, 팔린 금액(가까운), 팔린 금액(먼), 재료 여부, 팔린 매물 수] */
-const fin = (day, x) => [day, Math.round(med(x.m)), Math.round(med(x.f)), Math.round(x.q.reduce((a, b) => a + b, 0) / Math.max(1, x.q.length)), Math.round(x.n.reduce((a, b) => a + b, 0) / Math.max(1, x.n.length)), x.ss, x.sl, x.ex, x.sv, x.lv, x.c ? 1 : 0, x.sc];
-const newAcc = () => ({ m: [], f: [], q: [], n: [], ss: 0, sl: 0, ex: 0, sv: 0, lv: 0, sc: 0, c: 0 });
+/* 하루치 모은 것 → 한 줄 [날, 최저가 가운데, 5번째 값 가운데, 평균 개수, 평균 매물 수, 팔림(가까운), 팔림(먼), 기한 끝남, 팔린 금액(가까운), 팔린 금액(먼), 재료 여부, 팔린 매물 수, 시장가 가운데, 본 횟수] */
+const fin = (day, x) => [day, Math.round(med(x.m)), Math.round(med(x.f)), Math.round(x.q.reduce((a, b) => a + b, 0) / Math.max(1, x.q.length)), Math.round(x.n.reduce((a, b) => a + b, 0) / Math.max(1, x.n.length)), x.ss, x.sl, x.ex, x.sv, x.lv, x.c ? 1 : 0, x.sc, x.v && x.v.length ? Math.round(med(x.v)) : 0, x.m.length];
+const newAcc = () => ({ m: [], f: [], q: [], n: [], v: [], ss: 0, sl: 0, ex: 0, sv: 0, lv: 0, sc: 0, c: 0 });
 
+/* 가격 그래프 점 (2026-12-12 「그래프로 가격이 얼마 올랐는지」): 아이템마다 [시각(ms), 시장가] 시간 순
+   최근 48시간 = 받을 때마다 · 그 전 7일(오늘 포함 7일째 날 0시부터) = 6시간 묶음의 가운데 값 · 더 전(30일까지) = 하루 가운데 값 */
+export function seriesOf(st, today, t) {
+  const cut = (today - 6) * DAY - KST, near = t - 48 * 36e5;
+  const SM = new Map(), add = (id, tt, v) => { let L = SM.get(id); if (!L) SM.set(id, L = []); L.push([tt, v]) };
+  for (const [id, rows] of Object.entries(st.H || {})) for (const r of rows) if (r[0] < today - 6 && r[12] > 0) add(+id, r[0] * DAY - KST + DAY / 2, r[12]);
+  const B = new Map();
+  for (const [pt, s] of st.P || []) {
+    if (pt < cut || pt > t) continue;
+    const bk = Math.floor((pt + KST) / H6);
+    for (const e of String(s).split('|')) {
+      const i = e.indexOf(':'); if (i < 1) continue;
+      const id = p36(e.slice(0, i)), v = p36(e.slice(i + 1)); if (!id || !v) continue;
+      if (pt >= near) { add(id, pt, v); continue }
+      let G = B.get(id); if (!G) B.set(id, G = new Map());
+      let x = G.get(bk); if (!x) G.set(bk, x = { ts: [], vs: [] });
+      x.ts.push(pt); x.vs.push(v);
+    }
+  }
+  for (const [id, G] of B) for (const x of G.values()) add(id, Math.round(x.ts.reduce((a, b) => a + b, 0) / x.ts.length), Math.round(med(x.vs)));
+  for (const L of SM.values()) L.sort((a, b) => a[0] - b[0]);
+  return SM;
+}
+/* 오르내림: 지금(마지막 4시간 가운데) ÷ 하루 전(18~30시간 전 가운데, 없으면 12~40시간 사이 가장 가까운 점) · 1주 전(5.5~8.5일 전 가운데) */
+export function movesOf(L, t) {
+  if (!L || !L.length) return null;
+  const last = L[L.length - 1][0]; if (t - last > 30 * 36e5) return null;
+  const win = (a, b) => L.filter(p => p[0] >= a && p[0] <= b).map(p => p[1]);
+  const cur = med(win(last - 4 * 36e5, last));
+  let o1 = win(last - 30 * 36e5, last - 18 * 36e5);
+  if (!o1.length) { const tg = last - 24 * 36e5; const C = L.filter(p => p[0] <= last - 12 * 36e5 && p[0] >= last - 40 * 36e5).sort((a, b) => Math.abs(a[0] - tg) - Math.abs(b[0] - tg)); if (C.length) o1 = [C[0][1]] }
+  const o7 = win(last - 8.5 * DAY, last - 5.5 * DAY);
+  const pc = o => o.length && med(o) > 0 ? Math.max(-99, Math.min(999, Math.round((cur / med(o) - 1) * 100))) : null;
+  return { cur, c1: pc(o1), c7: pc(o7) };
+}
+/* 정확도 0~3: 7일 동안 본 횟수 · 기록 날 수 · 평균 매물 수 · 받을 때마다 값이 얼마나 들쭉날쭉한지(이웃한 점 차이의 가운데 ÷ 값) */
+export function accOf(ns7, days, an, L, t) {
+  if (ns7 < 3 || an < 1.5) return 0;
+  let g = 1;
+  if (ns7 >= 8 && days >= 2 && an >= 3) g = 2;
+  if (ns7 >= 24 && days >= 5 && an >= 5) g = 3;
+  const V = (L || []).filter(p => p[0] >= t - 7 * DAY).map(p => p[1]);
+  if (V.length >= 4) { const d = []; for (let i = 1; i < V.length; i++) d.push(Math.abs(V[i] - V[i - 1])); const j = med(d) / Math.max(1, med(V)); if (j > .25) g = Math.min(g, 1); else if (j > .12) g = Math.min(g, 2) }
+  return g;
+}
 /* 날마다 기록 → 앱용 요약 한 줄 */
-function statLine(id, rows, M, today) {
+function statLine(id, rows, M, today, L, t) {
   const last = d => rows.filter(r => r[0] > today - d);
   const D14 = last(14);
   const mins = D14.map(r => r[1]).filter(v => v > 0);
@@ -185,7 +253,29 @@ function statLine(id, rows, M, today) {
   const st = hs >= 3 && sc + ex >= 3 ? Math.round(sc / (sc + ex) * 100) : -1;
   const qa = D7.length ? D7.reduce((a, r) => a + r[3], 0) / D7.length : 0;
   const tr = []; for (let d = today - 13; d <= today; d++) { const r = rows.find(x => x[0] === d); tr.push(r && r[1] > 0 ? b36(r[1]) : '') }
-  return [b36(id), b36(typ), spd < 0 ? '' : b36(spd * 10), fl, st < 0 ? '' : st, new Set(rows.map(r => r[0])).size, b36(qa), tr.join('.').replace(/\.+$/, ''), spd < 0 ? '' : b36(svd)].join(':');
+  /* 2026-12-12 더함: 오르내림 · 정확도 · 평소 시장가 · 작은 그래프 */
+  const days = new Set(rows.map(r => r[0])).size;
+  const ns7 = D7.reduce((a, r) => a + (r[13] || (r[1] > 0 ? 1 : 0)), 0);
+  const an = D7.length ? D7.reduce((a, r) => a + r[4], 0) / D7.length : 0;
+  const mvD = D14.map(r => r[12]).filter(v => v > 0);
+  const mo = movesOf(L, t), cf = accOf(ns7, days, an, L, t);
+  return { id, mo, cf, L, f: [b36(id), b36(typ), spd < 0 ? '' : b36(spd * 10), fl, st < 0 ? '' : st, days, b36(qa), tr.join('.').replace(/\.+$/, ''), spd < 0 ? '' : b36(svd),
+    mo && mo.c1 != null ? mo.c1 : '', mo && mo.c7 != null ? mo.c7 : '', cf, ns7, mvD.length ? b36(med(mvD)) : '', ''] };
+}
+/* 작은 그래프 값: 하루·1주 많이 오른/내린 것 위쪽(정확도 1 넘는 것)만 — 앱 「가격 변화」 목록용 · 파일이 커지지 않게 */
+export function addMinis(R, t, top) {
+  const pick = new Set(), ok = R.filter(x => x.mo && x.cf >= 1);
+  for (const k of ['c1', 'c7']) {
+    const A = ok.filter(x => x.mo[k] != null && Math.abs(x.mo[k]) >= 5);
+    A.filter(x => x.mo[k] > 0).sort((a, b) => b.mo[k] - a.mo[k]).slice(0, top).forEach(x => pick.add(x));
+    A.filter(x => x.mo[k] < 0).sort((a, b) => a.mo[k] - b.mo[k]).slice(0, top).forEach(x => pick.add(x));
+  }
+  for (const x of pick) {
+    const P = x.L.filter(p => p[0] >= t - 7 * DAY); const n = Math.min(12, P.length), out = [];
+    for (let i = 0; i < n; i++) out.push(b36(P[Math.round(i * (P.length - 1) / Math.max(1, n - 1))][1]));
+    if (out.length >= 2) x.f[14] = out.join('.');
+  }
+  return pick.size;
 }
 
 /* 집 하나: 받기 → 팔림 어림 → 오늘 모은 것에 더하기 → 파일 */
@@ -228,30 +318,45 @@ async function doHouse(h, ns) {
   const S = squeeze(...feeds.map(f => f.M));
   for (const it of S.S.keys()) SEEN.add(it);
   const CI = new Set(); for (const f of feeds) if (f.k === 'c') for (const v of f.M.values()) CI.add(v[0]);
-  for (const [it, x] of S.S) { const A = acc(it); A.m.push(x.m); A.f.push(x.f); A.q.push(x.q); A.n.push(x.n); if (CI.has(it)) A.c = 1 }
+  for (const [it, x] of S.S) { const A = acc(it); A.m.push(x.m); A.f.push(x.f); A.q.push(x.q); A.n.push(x.n); (A.v = A.v || []).push(x.mv); if (CI.has(it)) A.c = 1 }
   Md.n++; st.sn++; if (!st.since) st.since = t;
+  /* 받을 때마다 시장가 한 줄 (그래프용, 7일만) */
+  st.P = (st.P || []).filter(p => p[0] >= (today - 6) * DAY - KST && p[0] < t);
+  st.P.push([t, [...S.S].map(([it, x]) => b36(it) + ':' + b36(x.mv)).join('|')]);
   /* 오래된 날 버림 */
   for (const id of Object.keys(st.H)) { st.H[id] = st.H[id].filter(r => r[0] > today - KEEP); if (!st.H[id].length) delete st.H[id] }
   for (const d of Object.keys(st.M)) if (+d <= today - KEEP) delete st.M[d];
   /* 앱용 요약: 지난날 + 오늘 모은 것 */
   const ids = new Set([...Object.keys(st.H), ...Object.keys(st.T.I)]);
-  const lines = [];
+  const SM = seriesOf(st, today, t);
+  const R = [];
   for (const id of [...ids].map(Number).sort((a, b) => a - b)) {
     const rows = (st.H[id] || []).concat(st.T.I[id] ? [fin(today, st.T.I[id])] : []);
-    const l = statLine(id, rows, st.M, today); if (l) lines.push(l);
+    const l = statLine(id, rows, st.M, today, SM.get(id), t); if (l) R.push(l);
   }
+  const nm = addMinis(R, t, 120);
+  const lines = R.map(x => x.f.join(':').replace(/:+$/, ''));
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(OUT + '/h-' + h.k + '.txt', S.body);
   fs.writeFileSync(OUT + '/s-' + h.k + '.txt', lines.join('|'));
+  /* 가격 그래프 묶음 파일 — 점이 2개 넘는 아이템만 */
+  const gb = S.ni > 4000 ? 32 : S.ni > 1500 ? 16 : S.ni > 500 ? 8 : 4;
+  const GB = Array.from({ length: gb }, () => []);
+  let T0 = Infinity; for (const L of SM.values()) if (L.length >= 2 && L[0][0] < T0) T0 = L[0][0];
+  T0 = Number.isFinite(T0) ? Math.floor(T0 / 6e5) : 0;
+  let gl = 0;
+  for (const [id, L] of [...SM].sort((a, b) => a[0] - b[0])) if (L.length >= 2) GB[id % gb].push(b36(id) + ':' + L.map(p => b36(Math.round(p[0] / 6e5) - T0) + '.' + b36(p[1])).join(','));
+  for (let i = 0; i < gb; i++) { const tx = '@' + b36(T0) + (GB[i].length ? '|' + GB[i].join('|') : ''); gl += tx.length; fs.writeFileSync(OUT + '/g-' + h.k + '-' + i + '.txt', tx) }
   saveState(h.k, st);
   const days = new Set(Object.keys(st.M).map(Number)).size;
   let hs7 = 0; for (let d = today - 6; d <= today; d++) { const m = st.M[d]; if (m) for (const k of ['a', 'c']) if (m[k]) hs7 += m[k][0] }
-  console.log('  아이템', S.ni, '· 기록', days + '일', '· 받은 횟수', st.sn, '· 요약', lines.length, '줄', '· 파일', S.body.length + lines.join('|').length, '글자');
-  return { k: h.k, ah: h.ah, f: h.f, rs: h.rs, nm: h.nm, rl: h.rl, n: S.n, ni: S.ni, t, d: days, sn: st.sn, hs7: Math.round(hs7 * 10) / 10, since: st.since };
+  console.log('  아이템', S.ni, '· 기록', days + '일', '· 받은 횟수', st.sn, '· 요약', lines.length, '줄', '· 파일', S.body.length + lines.join('|').length, '글자', '· 그래프', gb, '묶음', gl, '글자 · 작은 그래프', nm, '개', '· 시장가 기록', st.P.length, '번');
+  return { k: h.k, ah: h.ah, f: h.f, rs: h.rs, nm: h.nm, rl: h.rl, n: S.n, ni: S.ni, t, d: days, sn: st.sn, hs7: Math.round(hs7 * 10) / 10, since: st.since, gb, gp: st.P.length };
 }
 /* 이번에 못 받은 집은 지난 파일을 그대로 옮김(가지를 덮어써도 사라지지 않게) */
 function carry(k) {
-  for (const f of ['h-' + k + '.txt', 's-' + k + '.txt']) {
+  let G = []; try { G = fs.readdirSync(PREV).filter(f => f.startsWith('g-' + k + '-') && f.endsWith('.txt')) } catch (e) {}
+  for (const f of ['h-' + k + '.txt', 's-' + k + '.txt', ...G]) {
     const s = PREV + '/' + f; if (!fs.existsSync(s)) continue;
     fs.mkdirSync(OUT, { recursive: true }); fs.copyFileSync(s, OUT + '/' + f);
   }
@@ -351,7 +456,7 @@ async function main() {
       try { old = fs.readFileSync(PREV + '/names.txt', 'utf8').trim() } catch (e) {}
       if (nt && nt !== old && prev && Array.isArray(prev.h)) {
         fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
-        for (const f of fs.readdirSync(PREV)) if (/^[hs]-[\w-]+\.txt$|^README\.md$/.test(f)) fs.copyFileSync(PREV + '/' + f, OUT + '/' + f);
+        for (const f of fs.readdirSync(PREV)) if (/^[hsg]-[\w-]+\.txt$|^README\.md$/.test(f)) fs.copyFileSync(PREV + '/' + f, OUT + '/' + f);
         fs.writeFileSync(OUT + '/names.txt', nt + '\n');
         fs.writeFileSync(OUT + '/index.json', JSON.stringify(Object.assign({}, prev, { nmv: hashOf(nt) })));
         console.log('시세는 그대로 · 한국어 이름 파일만 새로 올려요'); return 0;
@@ -370,7 +475,7 @@ async function main() {
     if (fs.existsSync(PREV + '/names.txt')) { fs.copyFileSync(PREV + '/names.txt', OUT + '/names.txt'); nmv = (prev && prev.nmv) || 'p' }
   }
   fs.writeFileSync(OUT + '/index.json', JSON.stringify(Object.assign({ v: 2, t: Date.now(), region: R, ns, h: H }, nmv ? { nmv } : {})));
-  fs.writeFileSync(OUT + '/README.md', '와포 도우미 경매장 시세 (tools/ah-sync.mjs · 블리자드 개발자 API)\nh-*.txt 지금 시세 · s-*.txt 쌓인 기록 요약 · names.txt 한국어 이름(블리자드 아이템 API) (이어 붙일 상태는 GitHub 캐시)\n');
+  fs.writeFileSync(OUT + '/README.md', '와포 도우미 경매장 시세 (tools/ah-sync.mjs · 블리자드 개발자 API)\nh-*.txt 지금 시세 · s-*.txt 쌓인 기록 요약 · g-*.txt 가격 그래프(묶음) · names.txt 한국어 이름(블리자드 아이템 API) (이어 붙일 상태는 GitHub 캐시)\n');
   return 0;
 }
 if (import.meta.url === 'file://' + process.argv[1] || process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) main().then(c => process.exit(c || 0)).catch(e => { console.error(String(e && e.stack || e)); process.exit(1) });

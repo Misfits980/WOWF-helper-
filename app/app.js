@@ -1015,7 +1015,7 @@ let chx=chainOf(id);
   else{h+=preBlock(id,base.pre);const fb=QDB?forkBox(c,id):'';if(fb)h+='<div class="prech ok"><b>🔗 연계 퀘스트의 첫 단계예요</b>'+fb.replace('<div class="pcfork">','<div class="pcfork top">')+'</div>'}{const X=QDB&&QDB.get(id);const xl=X&&!mqDone(c,X)?exLine(c,X):'';if(xl)h+='<p class="exn">⚖️ '+esc(xl)+'</p>'}h+='<p class="npc">'+QMK.g+(g&&(g[3]==='item'||XG&&XG.g&&XG.g[3]==='item'&&XG.g[0]===g[0])?' 시작: 가방의 <b>'+esc(npcKo(d,'g'))+'</b> 쓰기'+(XG&&XG.m>1?' <small class="mute">('+mTxt(XG)+' 쓸 수 있어요)</small>':''):' 받는 곳: <b>'+esc(g?npcKo(d,'g'):(base.gv||'—'))+'</b>')+(g&&g[1]?' · '+esc(placeTxt(g[1],g[2],id)):(base.xy?' ('+esc(base.xy.replace(',',', '))+')':''))+'</p>';
   if(base.extra)h+=base.extra;
   {const TS=tasksOf(d,obj);if(TS.length)h+='<h5>챙길 것 · 할 일</h5><ul class="ptask">'+TS.map(t=>{const drop=(t.drop||'').replace(/ ?그 밖 지역$/,'').trim();const unit=t.type==='처치'?'마리':'개';
-    return '<li>'+(T_IC[t.type]||'•')+' <b>'+esc(t.nm)+(t.cnt?' '+t.cnt+unit:'')+'</b> '+(T_KO[t.type]||t.type)+(drop?'<br><span>'+(t.type==='수집'?'떨구는 몹: ':'')+esc(drop)+'</span>':'')+(t.where?'<br><span>많은 곳 '+esc(qWhere(id,t.nm,t.where))+'</span>':(()=>{const J=GJP(id,TS.indexOf(t)+1)||(TS.length===1?GJP(id):null);return J&&J[0]?'<br><span>📍 내가 한 곳 '+esc(J[0][0]+' '+J[0][1]+', '+J[0][2])+' <small>(애드온 기록)</small></span>':''})())+'</li>'}).join('')+'</ul>';if(!TS.length){const J=GJP(id);if(J&&J[0])h+='<p class="npc">📍 내가 목표를 한 곳: <b>'+esc(J[0][0]+' '+J[0][1]+', '+J[0][2])+'</b> <small>(애드온 기록)</small></p>'}}
+    return '<li>'+(T_IC[t.type]||'•')+' <b>'+esc(t.nm)+(t.cnt?' '+t.cnt+unit:'')+'</b> '+(T_KO[t.type]||t.type)+ahQTag(me(),t)+(drop?'<br><span>'+(t.type==='수집'?'떨구는 몹: ':'')+esc(drop)+'</span>':'')+(t.where?'<br><span>많은 곳 '+esc(qWhere(id,t.nm,t.where))+'</span>':(()=>{const J=GJP(id,TS.indexOf(t)+1)||(TS.length===1?GJP(id):null);return J&&J[0]?'<br><span>📍 내가 한 곳 '+esc(J[0][0]+' '+J[0][1]+', '+J[0][2])+' <small>(애드온 기록)</small></span>':''})())+'</li>'}).join('')+'</ul>';if(!TS.length){const J=GJP(id);if(J&&J[0])h+='<p class="npc">📍 내가 목표를 한 곳: <b>'+esc(J[0][0]+' '+J[0][1]+', '+J[0][2])+'</b> <small>(애드온 기록)</small></p>'}}
   if(d.r&&d.r[0]&&!d.r[3])h+='<p class="npc">'+QMK.r+' 반납하는 곳: <b>'+esc(npcKo(d,'r'))+'</b>'+(d.r[1]?' · '+esc(placeTxt(d.r[1],d.r[2],id)):'')+'</p>';
   else if(d.r&&d.r[3])h+='<p class="npc">'+QMK.r+' 반납하는 곳: 받은 NPC에게 다시</p>';
   /* 반납 NPC 자료가 없는 퀘스트(24개, 그중 장인의 계약서 17개): 빈칸으로 두지 않고 근거대로 — 설명에 「지도에 표시된 장소」면 정해진 NPC 없음, 아니면 자료에 없음 */
@@ -1146,8 +1146,8 @@ const repTag=(it,c)=>{const g=repGate(it,c);return g&&!g.ok?'<span class="lkt re
 /* 짧은 값(목록 칩): 1골드 넘으면 골드만, 아니면 실버, 아니면 코퍼 */
 const goldShort=cp=>{cp=Math.max(0,Math.round(cp||0));return cp>=10000?(cp>=1e5?Math.round(cp/1e4).toLocaleString('en-US'):Math.round(cp/1e3)/10)+'골드':cp>=100?Math.round(cp/100)+'실버':cp+'코퍼'};
 /* 경매장·운 템 칩에 시세 붙이기(시세가 있을 때만) */
-const luckAh=(it,c,k)=>{if(!c||!(k==='ah'||k==='world'||k==='unknown'))return '';const A=ahGet(c,it.id);return A&&!A.none?' · 최저 '+goldShort(A.u):''};
-const luckTag=(it,c)=>{if(c&&ownedOf(c,it.id))return '';if(c&&inLogQ(it,c))return '<span class="lkt log">📜 퀘스트창에 있어요</span>';const k=srcKind(it,c);return repTag(it,c)+(k==='sure'?'':'<span class="lkt '+k+'">'+({raid:'⚔️ 레이드',pvp:'🏳️ 명예·전장 평판 상인',ev:'🎪 행사 때만 (다크문 축제·투기장)',soon:'🚧 개방 예정 던전',ah:bindOf(it)==='p'?'🔨 직접 제작':'💰 경매장·제작',world:'🎲 아무 몹에서 (운)',unknown:'❓ 나오는 곳 몰라요',none:'❓ 얻는 곳 정보 없음'})[k]+luckAh(it,c,k)+'</span>')};
+/* 2026-12-12: 시세는 칩 옆 경매장 칩(ahTagIt)으로 — 사고팔 수 있는 템이면 출처와 상관없이 값 · 매물 없음 */const luckAh=()=>'';
+const luckTag=(it,c)=>{if(c&&ownedOf(c,it.id))return '';if(c&&inLogQ(it,c))return '<span class="lkt log">📜 퀘스트창에 있어요</span>';const k=srcKind(it,c);return repTag(it,c)+(k==='sure'?'':'<span class="lkt '+k+'">'+({raid:'⚔️ 레이드',pvp:'🏳️ 명예·전장 평판 상인',ev:'🎪 행사 때만 (다크문 축제·투기장)',soon:'🚧 개방 예정 던전',ah:bindOf(it)==='p'?'🔨 직접 제작':'💰 경매장·제작',world:'🎲 아무 몹에서 (운)',unknown:'❓ 나오는 곳 몰라요',none:'❓ 얻는 곳 정보 없음'})[k]+luckAh(it,c,k)+'</span>')+ahTagIt(it,c)};
 /* 추천 기준: q 퀘스트만(던전 퀘스트 빼고) · dg 던전만(던전 보스·던전 퀘스트) · ok 퀘스트+던전(퀘스트·던전·상인·이름 있는 몹, 기본) · rd 레이드까지(ok + 레이드 보스·레이드 퀘스트) · all 전체(경매장·월드 드랍·명예 상인까지)
    레이드·명예 상인 출처는 build.py가 4번째 칸(r·p)으로 표시 */
 let DQSET=null;const dqSet=()=>DQSET||(DQSET=new Set(DGS.flatMap(d=>d.q.map(q=>+q.id))));
@@ -1622,8 +1622,8 @@ function srcParts(c,it){let h=fstOf(it)?'<p class="note">📋 능력치는 forg 
   /* 💰 경매장 시세(1시간마다 블리자드 API): 매물이 있으면 최저가·개수 · 없으면 경매장에서 구하는 템(월드 드랍·착용 시 귀속 제작)만 「없었어요」 */
   {const A=ahGet(c,it.id);const ahy=it.src.some(i=>SRC[i]&&(SRC[i].k===2||(SRC[i].k===4&&bindOf(it)!=='p')));
     /* 평소 값(지난 2주 하루 최저값의 가운데) · 지금 비싼지 싼지 — 경매장 통계(s-<k>.txt)를 받은 뒤에만 */
-    const AP=A&&ahPick(c),ST=AP&&ahStats(AP.k),s1=ST&&ST.get(it.id),V=s1&&A&&!A.none?ahVerdict({cu:{p:A.p},st:s1,r:A.u/s1.ty}):null;
-    if(A&&!A.none)parts.push('<div class="src ahs"><b>💰 경매장</b><div class="nm"><span>최저 '+ahG(A.u)+' · 매물 '+A.q.toLocaleString()+'개</span></div><div class="sub">'+(s1?'평소 '+ahG(s1.ty)+(V&&V[0]!=='n'&&V[0]!=='ok'?' · '+esc(V[1].split(' · ')[0]):'')+' · ':'')+(A.p[1]?'5번째로 싼 것 '+ahG(A.p[1])+' · ':'')+'시세 '+ahAge(A.t)+(A.nt?' · 중립 경매장':'')+'</div></div>');
+    const AP=A&&ahPick(c),ST=AP&&ahStats(AP.k),s1=ST&&ST.get(it.id),V=s1&&A&&!A.none?ahVerdict({cu:{p:A.p},st:s1,r:ahNowV({p:A.p,mv:A.mv},s1)/ahRef(s1)}):null;
+    if(A&&!A.none)parts.push('<div class="src ahs"><b>💰 경매장</b><div class="nm"><span>최저 '+ahG(A.u)+' · 매물 '+A.q.toLocaleString()+'개</span></div><div class="sub">'+(s1?'평소 '+ahG(ahRef(s1))+(s1.c1!=null||s1.c7!=null?' · <span class="'+ahUD(s1.c7!=null?s1.c7:s1.c1)+'">'+(s1.c7!=null?'1주 ':'하루 ')+ahPc(s1.c7!=null?s1.c7:s1.c1)+'</span>':'')+(V&&V[0]!=='n'&&V[0]!=='ok'?' · '+esc(V[1].split(' · ')[0]):'')+' · ':'')+(A.p[1]?'5번째로 싼 것 '+ahG(A.p[1])+' · ':'')+'시세 '+ahAge(A.t)+(A.nt?' · 중립 경매장':'')+'</div></div>');
     else if(A&&A.none&&ahy)parts.push('<div class="src ahs"><b>💰 경매장</b><div class="sub">'+ahAge(A.t)+' 시세에는 매물이 없었어요</div></div>')}
   {const ir=typeof D_IREP!=='undefined'&&D_IREP[it.id];if(ir){const r=(c.rep||[]).find(x=>x.nm===ir[0]);parts.unshift('<div class="src"><b>🏅 필요한 평판</b><div class="sub rpn"><b>'+esc(ir[0])+' '+repNm(ir[1])+'</b> 이상이어야 사거나 낄 수 있어요'+(r?(r.st>=ir[1]?' · ✅ 지금 '+repNm(r.st):' · 지금 '+repNm(r.st)):' · 내 평판은 애드온으로 불러오면 보여요')+'</div></div>')}}
   if(it.src.some(i=>SRC[i]&&SRC[i].ev))parts.unshift('<div class="src"><b>🎪 행사 때만</b><div class="sub">다크문 축제가 열렸을 때나 구루바시 투기장 행사 때만 받을 수 있어요. 그래서 「퀘스트+던전」 추천에선 빼고 「전체」에서 보여요.</div></div>');
@@ -2472,7 +2472,7 @@ function uRow(c,x,soon){const cur=eqIt(c,x.slot);const it=x.it;const st=it.st||{
   const top=Object.keys(st).filter(k=>STAT_KO[k]&&st[k]>0&&(w[k]||(k==='dps'&&(it.sl==='ra'?w.rdps:w.dps)))&&!dupSH(k,st,w)).sort((a,b)=>(k=>k==='dps'?1e3:(w[k]||0)*st[k])(b)-(k=>k==='dps'?1e3:(w[k]||0)*st[k])(a)).slice(0,3)
     .map(k=>{const pct=/ %$/.test(STAT_KO[k]);return (k==='dps'?'초당':pct?STAT_KO[k].slice(0,-2):STAT_KO[k].replace(' 주문력',''))+' '+(k==='dps'||(pct&&st[k]%1)?st[k].toFixed(1):Math.round(st[k]))+(pct?'%':'')}).join(' · ');
   const r=x.g/Math.max(x.base,4);const cls=x.empty?'new':r>=.5?'big':r>=.2?'mid':'sm';
-  return '<details class="ur"><summary>'+itIcon(it)+'<span class="m"><span class="t"><em>'+esc(SLOT_KO[x.slot])+'</em>'+itName(it)+'</span><span class="s">'+(top?esc(top):'')+(guideHas(c,it.id)?' <i class="gd">📘</i>':'')+(soon?' · '+(it.ob||it.lv)+'레벨':'')+'</span>'+(x.bag?'<span class="s bagt">'+(x.where==='bank'?'🏦 은행에 있어요':'🎒 가방에 있어요')+' · 바로 끼세요</span>':'')+(x.nx?'<span class="s nxl">🔜 '+(x.nx.it.ob||x.nx.it.lv)+'레벨 '+esc(x.nx.it.nm)+' <b>+'+(x.nx.g>=10?Math.round(x.nx.g):x.nx.g.toFixed(1))+'</b></span>':'')+'</span><span class="ug '+cls+'">'+(x.empty?'빈 칸':'+'+(x.g>=10?Math.round(x.g):x.g.toFixed(1)))+'</span></summary>'
+  return '<details class="ur"><summary>'+itIcon(it)+'<span class="m"><span class="t"><em>'+esc(SLOT_KO[x.slot])+'</em>'+itName(it)+'</span><span class="s">'+(top?esc(top):'')+(guideHas(c,it.id)?' <i class="gd">📘</i>':'')+(soon?' · '+(it.ob||it.lv)+'레벨':'')+ahTagIt(it,c)+'</span>'+(x.bag?'<span class="s bagt">'+(x.where==='bank'?'🏦 은행에 있어요':'🎒 가방에 있어요')+' · 바로 끼세요</span>':'')+(x.nx?'<span class="s nxl">🔜 '+(x.nx.it.ob||x.nx.it.lv)+'레벨 '+esc(x.nx.it.nm)+' <b>+'+(x.nx.g>=10?Math.round(x.nx.g):x.nx.g.toFixed(1))+'</b></span>':'')+'</span><span class="ug '+cls+'">'+(x.empty?'빈 칸':'+'+(x.g>=10?Math.round(x.g):x.g.toFixed(1)))+'</span></summary>'
     +'<div class="urb">'+itStats(it,c)+dif2(it,cur,c)+'<p class="sub">'+(cur?'지금: '+esc(cur.nm)+' · ':'')+esc(srcTxtF(it,c))+' · '+(it.ob>it.lv||it.nr&&it.ob>1?it.ob+'레벨쯤 얻음':it.nr?'착용 레벨 제한 없음':'Lv '+it.lv)+luckTag(it,c)+guideTag(it,c)+skTag(it,c)+bothTag(it)+'</p>'
     +(x.nx?'<p class="sub">🔜 '+(x.nx.it.ob||x.nx.it.lv)+'레벨쯤: <b>'+esc(x.nx.it.nm)+'</b> · '+esc(srcTxtF(x.nx.it,c))+' <button class="lnk" data-a="cmpq" data-k="'+x.slot+':'+x.nx.it.id+'">보기</button></p>':'')+'<div class="ura"><button class="btn sm" data-a="cmpq" data-k="'+x.slot+':'+it.id+'">비교·자세히</button><button class="btn sm ghost" data-a="wish" data-k="'+it.id+'">'+(isWish(c,it.id)?'⭐ 찜함':'☆ 찜')+'</button>'+(x.bag?'':'<button class="btn sm ghost" data-a="nogo" data-k="'+it.id+'">🚫 못 얻어요</button>')+'</div></div></details>'}
 function upRow(c,x){const cur=eqIt(c,x.slot);return '<div class="row tap" data-a="cmpq" data-k="'+x.slot+':'+x.it.id+'">'+itIcon(x.it)+'<span class="m"><span class="sub">'+SLOT_KO[x.slot]+(cur?' · 지금: '+esc(cur.nm):'')+'</span><span class="nm">'+wishMark(c,x.it.id)+itName(x.it)+ownTag(c,x.it.id)+luckTag(x.it,c)+guideTag(x.it,c)+skTag(x.it,c)+bothTag(x.it)+(x.it.id>=200000?' <span class="tag fv" title="와우 포에버에서 새로 생긴 템">포에버 신규</span>':'')+((x.it.ob||x.it.lv)>=c.lv-1&&(x.it.ob||x.it.lv)<=c.lv?' <span class="tag new">🆕</span>':'')+'</span>'+itStats(x.it,c)+dif2(x.it,cur,c)+'<span class="sub">'+esc(srcTxtF(x.it,c))+' · '+(x.it.ob>x.it.lv||x.it.nr&&x.it.ob>1?x.it.ob+'레벨쯤 얻음':x.it.nr?'착용 레벨 제한 없음':'Lv '+x.it.lv)+'</span></span><span class="r">'+gainTag(x.g,x.base,x.empty)+'<br>'+infoBtn(x.it)+'</span></div>'}
@@ -3039,7 +3039,7 @@ function slotSheet(c,slot){const L=c.lv;const cur=eqIt(c,slot);const w=wOf(c);co
   h+='<div class="card hl"><div class="row">'+itIcon(cur)+'<span class="m"><span class="sub">지금 착용</span><span class="nm">'+(cur?itName(cur):'<span class="mute">비어 있음</span>')+'</span>'+(cur?'<span class="sub">'+itMeta(cur)+'</span>'+statLine(cur):'')+'</span>'+(cur?'<button class="btn sm ghost" data-a="unequip" data-k="'+slot+'">빼기</button>':'')+'</div></div>';
   h+='<div class="srch"><input class="inp" placeholder="이름으로 찾기 (지금 끼고 있는 장비 넣기)" value="'+esc(ui.isrch)+'" data-c="isrch"></div>';
   h+='<div id="isres">';h+='<div class="chips">'+[['lv','레벨 높은 순'],['g','좋아지는 순']].map(f=>'<button class="chip'+(srt===f[0]?' on':'')+'" data-a="gsort" data-k="'+f[0]+'">'+f[1]+'</button>').join('')+'</div>';
-  const row=x=>{const it=x.it;const lock=it.ob>L;return '<div class="row'+(lock?'" style="opacity:.55':'')+'">'+itIcon(it)+'<span class="m"><span class="nm">'+itName(it)+(it.id===(cur&&cur.id)?' <span class="tag gd">착용 중</span>':'')+'</span><span class="sub">'+itMeta(it)+(it.ob>it.lv?' · '+it.ob+'레벨쯤 얻음':'')+'</span>'+itStats(it,c)+dif2(it,cur,c)+'<span class="sub">'+esc(srcTxt(it,2))+'</span></span><span class="r">'+gainTag(x.g,base(it),!cur)+'<br>'+infoBtn(it)+(uqClash(c,it.id,slot)?' <small class="mute">다른 칸 템과 같은 고유 장착이라 같이 못 껴요</small>':' <button class="btn sm" style="margin-top:6px" data-a="equip" data-k="'+slot+'" data-id="'+it.id+'">착용</button>')+'</span></div>'};
+  const row=x=>{const it=x.it;const lock=it.ob>L;return '<div class="row'+(lock?'" style="opacity:.55':'')+'">'+itIcon(it)+'<span class="m"><span class="nm">'+itName(it)+(it.id===(cur&&cur.id)?' <span class="tag gd">착용 중</span>':'')+'</span><span class="sub">'+itMeta(it)+(it.ob>it.lv?' · '+it.ob+'레벨쯤 얻음':'')+'</span>'+itStats(it,c)+dif2(it,cur,c)+'<span class="sub">'+esc(srcTxt(it,2))+ahTagIt(it,c)+'</span></span><span class="r">'+gainTag(x.g,base(it),!cur)+'<br>'+infoBtn(it)+(uqClash(c,it.id,slot)?' <small class="mute">다른 칸 템과 같은 고유 장착이라 같이 못 껴요</small>':' <button class="btn sm" style="margin-top:6px" data-a="equip" data-k="'+slot+'" data-id="'+it.id+'">착용</button>')+'</span></div>'};
   h+='<h3>지금 낄 수 있어요 ('+now.length+')</h3>'+(now.length?now.map(row).join(''):(q||!relicCands(c,L,ui.ifil||'ok').length?'<p class="note">'+(q?'찾는 장비가 없어요. 이 직업이 못 끼는 장비일 수 있어요.':'후보가 없어요.')+'</p>':''));
   if(!q)h+=relicBox(c,slot);
   if(q){const no=ITEMS.filter(it=>!usable(it,c)&&SLOTS.find(x=>x[0]===slot)[2].includes(it.sl)&&hit(it)).slice(0,12);if(no.length)h+='<h3>이 직업은 못 끼는 장비 ('+no.length+')</h3>'+no.map(it=>'<div class="row" style="opacity:.5">'+itIcon(it)+'<span class="m"><span class="nm">'+itName(it)+'</span><span class="sub">'+itMeta(it)+'</span></span><span class="r">'+infoBtn(it)+'</span></div>').join('')}
@@ -3139,12 +3139,12 @@ const ahRo=w=>{const ch=(w||'').charCodeAt(w.length-1)-0xAC00;if(ch<0||ch>11171)
 const p36=v=>v?parseInt(v,36)||0:0;
 const AHC=new Map();/* 경매장 → {t, M: Map(아이템 번호 → {q 매물 개수, p 값들})} */
 function ahMap(k){const B=AHS.hs[k];const C=AHC.get(k);if(C&&B&&C.t===B.t)return C.M;const M=new Map();
-  if(B&&B.s)B.s.split('|').forEach(x=>{const a=x.split(':');if(a.length<3)return;const id=parseInt(a[0],36);if(!id)return;const pv=a[2].split(',').map(v=>parseInt(v,36)||0).filter(v=>v>0);/* 넷째·다섯째는 없을 수 있음 — parseInt(undefined,36)은 'undefined'를 36진수로 읽어 큰 수가 됨 */if(pv.length)M.set(id,{q:parseInt(a[1],36)||0,p:pv,n:p36(a[3]),mx:p36(a[4])})});
+  if(B&&B.s)B.s.split('|').forEach(x=>{const a=x.split(':');if(a.length<3)return;const id=parseInt(a[0],36);if(!id)return;const pv=a[2].split(',').map(v=>parseInt(v,36)||0).filter(v=>v>0);/* 넷째·다섯째는 없을 수 있음 — parseInt(undefined,36)은 'undefined'를 36진수로 읽어 큰 수가 됨 */if(pv.length)M.set(id,{q:parseInt(a[1],36)||0,p:pv,n:p36(a[3]),mx:p36(a[4]),mv:p36(a[5])||pv[0]})});/* 여섯째 = 시장가(싼 쪽 매물 묶음 평균, 미끼 매물 뺌) · 최저가와 같으면 안 적음 */
   AHC.set(k,{t:B&&B.t,M});return M}
 /* 이 캐릭터의 경매장과 받은 시세 · 아직 없으면 null(받기 시작) */
 function ahPick(c){const H=ahHouse(c);if(!H){if(!AHS.idx)ahFetch();return null}const B=AHS.hs[H.k];if(!B||!B.s){ahFetch(!AH_ERR);return null}return {k:H.k,H,e:{t:B.t,nt:H.f==='n',ni:H.ni}}}
 /* 아이템 하나 시세: {q 매물 개수, p 값들, u 최저가, t 시각, nt 중립} · 시세가 없으면 null · 시세는 있는데 매물이 없으면 {none:true,t} */
-function ahGet(c,id){const P=ahPick(c);if(!P||!id)return null;const x=ahMap(P.k).get(+id);return x?{q:x.q,p:x.p,u:x.p[0],n:x.n,mx:x.mx,t:P.e.t,nt:P.e.nt}:{none:true,t:P.e.t,nt:P.e.nt}}
+function ahGet(c,id){const P=ahPick(c);if(!P||!id)return null;const x=ahMap(P.k).get(+id);return x?{q:x.q,p:x.p,u:x.p[0],n:x.n,mx:x.mx,mv:x.mv,t:P.e.t,nt:P.e.nt}:{none:true,t:P.e.t,nt:P.e.nt}}
 const AH_RS={normal:'일반',pvp:'PvP',hc:'하드코어',rp:'RP',rppvp:'RP-PvP'},AH_FN={a:'얼라이언스',h:'호드',n:'검은바다'};
 const ahHName=h=>AHS.idx&&AHS.idx.v>=2?([AH_RS[h.rs],AH_FN[h.f]].filter(Boolean).join(' · ')||h.nm||'경매장 '+h.k):(h.rl&&h.rl.length?h.rl.slice(0,3).join('·')+(h.rl.length>3?' 외 '+(h.rl.length-3):''):'서버 '+h.k.split('-')[0])+(h.f==='n'?' 중립':'');
 /* n개 사는 값(어림): 싼 것부터 차례로 산다고 보고, 기준점(1·5·20…번째) 사이는 양 끝 값의 가운데 · 매물이 모자라면 short */
@@ -3198,7 +3198,10 @@ function ahNote(c){const I=AHS.idx,H=ahHouse(c),P=H&&ahPick(c);const ic='<span c
 const AHST=new Map();let AHSL='';
 function ahStParse(s){const M=new Map();String(s||'').trim().split('|').forEach(x=>{const a=x.split(':');const id=p36(a[0]),ty=p36(a[1]);if(!id||!ty)return;
   const tr=(a[7]||'').split('.').map(p36);while(tr.length<14)tr.push(0);
-  M.set(id,{ty,sd:a[2]?p36(a[2])/10:-1,lo:a[3]==='l',st:a[4]?+a[4]||0:-1,dy:+a[5]||0,aq:p36(a[6]),tr:tr.slice(-14),sv:p36(a[8])})});return M}
+  const nn=v=>v==null||v===''||isNaN(+v)?null:+v;
+  M.set(id,{ty,sd:a[2]?p36(a[2])/10:-1,lo:a[3]==='l',st:a[4]?+a[4]||0:-1,dy:+a[5]||0,aq:p36(a[6]),tr:tr.slice(-14),sv:p36(a[8]),
+    /* 2026-12-12 더함: c1 하루 · c7 1주 오르내림(%) · cf 정확도 0~3 · ns 7일 동안 확인한 번수 · tm 평소 시장가 · mi 작은 그래프(많이 오르내린 것만) */
+    c1:nn(a[9]),c7:nn(a[10]),cf:+a[11]||0,ns:+a[12]||0,tm:p36(a[13]),mi:(a[14]||'').split('.').map(p36).filter(v=>v>0)})});return M}
 /* 경매장 통계: 이 기기 메모리에만(크기가 커서 저장 안 함) · 바뀐 시각(t)이 같으면 다시 안 받음 */
 function ahStats(k){const H=(AHS.idx&&AHS.idx.h||[]).find(h=>h.k===k);if(!H)return null;const C=AHST.get(k);if(C&&C.t===H.t)return C.M;
   const key=k+'@'+H.t;if(AHSL!==key){AHSL=key;fetch(AH_URL+'s-'+k+'.txt?t='+H.t).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>{AHST.set(k,{t:H.t,M:ahStParse(t)});rerender(true)}).catch(()=>{AHST.set(k,{t:H.t,M:new Map(),err:1});rerender(true)})}
@@ -3227,7 +3230,9 @@ const ahIco=id=>{const b=ahIt(id);const u=b&&b.ic?ahIcU(b.ic):'';return '<span c
 /* 상인 값(어림): 되팔이 값 × 4 · 되팔이 값이 없으면 0(모름) */
 const ahVend=id=>{const b=ahIt(id);return b&&b.sell>0?b.sell*4:0};
 /* 아이템 하나: 지금 매물(cu)·통계(st)·평소 대비(r = 지금 최저 ÷ 평소) */
-function ahOne(k,id,S){const cu=ahMap(k).get(id)||null,st=S&&S.get(id)||null;return {id,cu,st,r:cu&&st&&st.ty?cu.p[0]/st.ty:0}}
+const ahRef=st=>st?(st.tm||st.ty):0;/* 평소 값: 지난 2주 시장가의 가운데(새 자료) · 없으면 하루 최저값의 가운데 */
+const ahNowV=(cu,st)=>cu?(st&&st.tm?cu.mv||cu.p[0]:cu.p[0]):0;/* 평소 값과 같은 기준의 지금 값 */
+function ahOne(k,id,S){const cu=ahMap(k).get(id)||null,st=S&&S.get(id)||null;const ref=ahRef(st);return {id,cu,st,ref,r:cu&&ref?ahNowV(cu,st)/ref:0}}
 /* 재료 n개 사는 값: 상인만 파는 건 상인 값 · 상인도 파는 건 경매장과 상인 중 싼 쪽 · 경매장은 지금 매물(싼 것부터), 없으면 평소 값 */
 function ahBuy(k,S,id,n,vk){const ve=ahVend(id);if(vk===1)return ve?{c:ve*n,w:'v'}:null;
   const cu=ahMap(k).get(id),st=S&&S.get(id);let c=null;if(cu){const C=ahCost(cu,n);if(C)c=C.cost+(C.short?C.short*cu.p[cu.p.length-1]:0)}else if(st)c=st.ty*n;
@@ -3251,8 +3256,82 @@ function ahSpark(st,cls){if(!st)return '';const T=st.tr;const V=T.filter(v=>v>0)
   const lo=Math.min(...V,st.ty),hi=Math.max(...V,st.ty);const W=100,Hh=28;const y=v=>hi>lo?(Hh-3-(v-lo)/(hi-lo)*(Hh-6)).toFixed(1):(Hh/2).toFixed(1);const x=i=>(i/13*W).toFixed(1);
   let d='',seg=[];T.forEach((v,i)=>{if(v>0)seg.push(x(i)+','+y(v));else if(seg.length){d+='<polyline points="'+seg.join(' ')+'"/>';seg=[]}});if(seg.length)d+='<polyline points="'+seg.join(' ')+'"/>';
   return '<span class="ahsp'+(cls?' '+cls:'')+'"><svg viewBox="0 0 '+W+' '+Hh+'" preserveAspectRatio="none" aria-hidden="true"><line class="ty" x1="0" x2="'+W+'" y1="'+y(st.ty)+'" y2="'+y(st.ty)+'"/>'+d+'</svg></span>'}
+/* ── 2026-12-12 가격 그래프 · 오르내림 · 정확도 ──
+   g-<경매장>-<묶음>.txt: 「@기준시각|번호:시각.시장가,…|…」 (시각 = 10분 단위, 아이템 번호 % gb = 묶음) · 펼친 아이템 묶음만 받음 */
+const AHG=new Map();
+function ahGraph(k,id){const H=(AHS.idx&&AHS.idx.h||[]).find(h=>h.k===k);if(!H||!H.gb)return null;const b=id%H.gb,key=k+'-'+b+'@'+H.t;const C=AHG.get(key);
+  if(C)return C.err?null:(C.M&&C.M.get(id)||[]);
+  AHG.set(key,{busy:1});for(const x of [...AHG.keys()])if(x.startsWith(k+'-')&&!x.endsWith('@'+H.t))AHG.delete(x);
+  fetch(AH_URL+'g-'+k+'-'+b+'.txt?t='+H.t).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>{const M=new Map();const P=t.trim().split('|');const T0=p36((P[0]||'').slice(1))*6e5;
+    for(let i=1;i<P.length;i++){const j=P[i].indexOf(':');if(j<1)continue;const L=P[i].slice(j+1).split(',').map(x=>{const [o,v]=x.split('.');return [T0+p36(o)*6e5,p36(v)]}).filter(x=>x[1]>0);if(L.length)M.set(p36(P[i].slice(0,j)),L)}
+    AHG.set(key,{M});rerender(true)}).catch(()=>{AHG.set(key,{err:1});rerender(true)});
+  return undefined}
+/* 오르내림 칩(빨강 ▲ 오름 · 파랑 ▼ 내림, 주식 표시와 같음) + 정확도 */
+const ahPc=v=>v==null?'':(v>0?'▲ ':v<0?'▼ ':'')+Math.abs(v)+'%';
+const ahUD=v=>v==null?'':v>=1?'ahup':v<=-1?'ahdn':'ahfl';
+const AH_CFN=['자료 적음','보통','높음','아주 높음'];
+const ahDots=cf=>'<i class="ahdots c'+(cf||0)+'" aria-label="정확도 '+AH_CFN[cf||0]+'"><u></u><u></u><u></u></i>';
+function ahMvChips(st){if(!st)return '';const ch=(t,v)=>'<span class="ahchg '+(v==null?'na':ahUD(v))+'"><small>'+t+'</small><b>'+(v==null?'기록 중':ahPc(v))+'</b></span>';
+  return '<div class="ahmv">'+ch('하루',st.c1)+ch('1주',st.c7)+'<span class="ahcf">'+ahDots(st.cf)+'<b>정확도 '+AH_CFN[st.cf||0]+'</b><small>'+(st.ns?'7일 동안 '+st.ns+'번 확인':'기록 '+st.dy+'일')+(st.aq?' · 매물 평균 '+st.aq.toLocaleString()+'개':'')+'</small></span></div>'}
+/* 작은 그래프(목록 줄) — 오르면 빨강, 내리면 파랑 */
+function ahMini(V,dir){if(!V||V.length<2)return '';const lo=Math.min(...V),hi=Math.max(...V);const W=100,Hh=28;const y=v=>hi>lo?(Hh-3-(v-lo)/(hi-lo)*(Hh-6)).toFixed(1):(Hh/2).toFixed(1);
+  return '<span class="ahsp '+ahUD(dir)+'"><svg viewBox="0 0 '+W+' '+Hh+'" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+V.map((v,i)=>(i/(V.length-1)*W).toFixed(1)+','+y(v)).join(' ')+'"/></svg></span>'}
+const AH_GR=[['d','하루',864e5],['w','1주',7*864e5],['m','한 달',31*864e5]];
+const ahDT=(t,span)=>{const d=new Date(t);return span<=864e5?d.getHours()+'시':(d.getMonth()+1)+'/'+d.getDate()};
+/* 펼친 아이템의 큰 가격 그래프: 하루 · 1주 · 한 달 · 점선 = 평소 값 · 끝 점 = 지금 */
+function ahBig(k,id,st,ref){const L=ahGraph(k,id);const R=AH_GR.find(x=>x[0]===ui.ahgr)||AH_GR[1];
+  let h='<div class="ahch"><div class="ahchh"><span>시장가 그래프</span><span class="ahgr">'+AH_GR.map(([x,t])=>'<button class="'+(x===R[0]?'on':'')+'" data-a="ahgr" data-k="'+x+'">'+t+'</button>').join('')+'</span></div>';
+  const old=()=>st&&st.tr.some(v=>v>0)?ahSpark(st,'lg')+'<div class="ahchx"><span>2주 전</span><span>하루 최저값 · 점선 = 평소</span><span>오늘</span></div>':'<p class="ahche">기록이 쌓이면 그래프가 나와요</p>';
+  if(L===undefined)return h+'<div class="ahbg ld"><p class="ahche">그래프를 불러오는 중…</p></div></div>';
+  if(L===null)return h+old()+'</div>';
+  const Hh0=(AHS.idx&&AHS.idx.h||[]).find(h=>h.k===k);const now=Date.now(),te=Math.max(Hh0&&Hh0.t||0,L.length?L[L.length-1][0]:0)||now,P=L.filter(p=>p[0]>=te-R[2]);/* 기간은 마지막 시세 시각부터 거꾸로 — 시세 받기가 늦어져도 그래프가 비지 않게 */
+  if(P.length<2){const more=L.length>=2&&R[0]!=='m';return h+'<div class="ahbg"><p class="ahche">'+(L.length<2?'아직 기록이 '+L.length+'번뿐이에요 · 몇 시간 뒤 다시 보세요':'이 기간엔 기록이 적어요'+(more?' · 더 긴 기간을 눌러 보세요':''))+'</p></div></div>'}
+  const V=P.map(p=>p[1]);let lo=Math.min(...V),hi=Math.max(...V);const showRef=ref>0&&ref>=lo*.5&&ref<=hi*1.6;if(showRef){lo=Math.min(lo,ref);hi=Math.max(hi,ref)}
+  const pad=(hi-lo)*.12||hi*.05||1;lo=Math.max(0,lo-pad);hi+=pad;const t0=P[0][0],t1=P[P.length-1][0],W=300,Hh=120;
+  const x=t=>t1>t0?(t-t0)/(t1-t0)*W:W/2,y=v=>Hh-(v-lo)/(hi-lo)*Hh;
+  const pts=P.map(p=>x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1));const first=P[0][1],last=P[P.length-1][1];const ch=first>0?Math.round((last/first-1)*100):0;const cl=ahUD(ch);
+  h+='<div class="ahbg '+cl+'"><svg viewBox="0 0 '+W+' '+Hh+'" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ahgf'+id+'" x1="0" x2="0" y1="0" y2="1"><stop offset="0" class="s0"/><stop offset="1" class="s1"/></linearGradient></defs>'
+    +'<polygon fill="url(#ahgf'+id+')" points="0,'+Hh+' '+pts.join(' ')+' '+W+','+Hh+'"/>'+(showRef?'<line class="ty" x1="0" x2="'+W+'" y1="'+y(ref).toFixed(1)+'" y2="'+y(ref).toFixed(1)+'"/>':'')+'<polyline points="'+pts.join(' ')+'"/></svg>'
+    +'<i class="ahdot" style="left:'+(x(t1)/W*100).toFixed(1)+'%;top:'+(y(last)/Hh*100).toFixed(1)+'%"></i>'
+    +'<span class="ahhi">최고 '+goldShort(Math.max(...V))+'</span><span class="ahlo">최저 '+goldShort(Math.min(...V))+'</span></div>';
+  const mid=t0+(t1-t0)/2;h+='<div class="ahchx"><span>'+ahDT(t0,R[2])+'</span><span>'+(t1-t0>36e5*3?ahDT(mid,R[2]):'')+'</span><span>'+(now-t1<3*36e5?'지금':ahDT(t1,R[2]))+'</span></div>';
+  return h+'<p class="ahgl"><span class="'+cl+'">이 기간 '+(ch?ahPc(ch):'그대로')+'</span>'+(showRef?'<span><i class="ahdash"></i>평소 '+goldShort(ref)+'</span>':'')+'<span>'+P.length+'번 확인</span></p></div>'}
+/* 📈 가격 변화: 하루 · 1주 동안 많이 오른 것 / 내린 것 (정확도 「보통」 이상, 50코퍼 넘는 것만) */
+function ahMoveV(c,k,S,H){const per=ui.ahmp==='c7'?'c7':'c1',cat=ui.ahcat||'all';const CT={mat:x=>x===7||x===5,gear:x=>x===2||x===4,use:x=>x===0,etc:x=>![0,2,4,5,7].includes(x)};
+  let h='<div class="ahopt"><span class="ahsg">'+[['c1','하루 동안'],['c7','1주 동안']].map(([x,t])=>'<button class="'+(x===per?'on':'')+'" data-a="ahmp" data-k="'+x+'">'+t+'</button>').join('')+'</span></div>';
+  h+='<div class="flt2">'+[['all','전체'],['mat','재료'],['gear','장비'],['use','소모품'],['etc','기타']].map(([x,t])=>'<button class="'+(x===cat?'on':'')+'" data-a="ahcat" data-k="'+x+'">'+t+'</button>').join('')+'</div>';
+  const any=[...S.values()].some(st=>st[per]!=null);
+  if(!any){const hrs=H.since?Math.max(0,(H.t-H.since)/36e5):0;const bar=(t,s,v)=>'<div class="ahwt"><span><b>'+t+'</b><small>'+s+'</small></span><em><i style="width:'+Math.min(100,Math.round(v*100))+'%"></i></em></div>';
+    return h+'<div class="ahemp"><span class="ahic" style="background-image:url('+ICO('inv_misc_note_01')+')"></span><b>가격 변화는 기록이 더 쌓이면 나와요</b><small>지금과 하루 전·1주 전 시장가를 비교해요</small>'
+      +bar('하루 비교',hrs>=24?'곧 나와요':'하루 전 기록까지 '+Math.max(1,Math.ceil(24-hrs))+'시간쯤',hrs/24)+bar('1주 비교',(H.d||1)>=7?'곧 나와요':'7일 중 '+(H.d||1)+'일째',(H.d||1)/7)+'</div>'}
+  const M=ahMap(k);const L=[...S.entries()].filter(([id,st])=>{const b=ahIt(id);return b&&st[per]!=null&&st.cf>=1&&ahRef(st)>=50&&(cat==='all'||CT[cat](b.cls))});
+  const up=L.filter(x=>x[1][per]>=5).sort((a,b)=>b[1][per]-a[1][per]),dn=L.filter(x=>x[1][per]<=-5).sort((a,b)=>a[1][per]-b[1][per]);
+  h+='<div class="ahmvt"><div class="ahup"><b>▲ '+up.length+'</b><span>오른 것</span></div><div class="ahdn"><b>▼ '+dn.length+'</b><span>내린 것</span></div><div class="ahfl"><b>'+(L.length-up.length-dn.length)+'</b><span>그대로</span></div></div>';
+  const N=ui.ahN||8;const row=([id,st])=>{const v=st[per],cu=M.get(id);return ahRow(c,k,S,id,'<b class="'+ahUD(v)+'">'+ahPc(v)+'</b><small>'+(cu?goldShort(ahNowV(cu,st)):'매물 없음')+'</small>','평소 '+goldShort(ahRef(st))+' · '+ahDots(st.cf)+(cu?' 매물 '+(cu.n||'?')+'건':''),'',ahMini(st.mi,v))};
+  const sec=(cls,t,A)=>'<h4 class="ahh4 '+cls+'">'+t+' <small>'+A.length+'개</small></h4>'+(A.length?'<div class="ahls">'+A.slice(0,N).map(row).join('')+'</div>':'<p class="note">'+(per==='c1'?'하루':'1주')+' 동안 5% 넘게 '+(cls==='ahup'?'오른':'내린')+' 게 없어요</p>');
+  h+=sec('ahup','많이 오른 것',up)+sec('ahdn','많이 내린 것',dn);
+  if(up.length>N||dn.length>N)h+='<button class="hmore" data-a="ahmvn">더 보기 ⌄</button>';
+  return h+'<p class="ahfn">비교 값 = 시장가(싼 쪽 매물 묶음 평균, 튀는 값 뺌) · 정확도 '+ahDots(1)+' 보통 이상만 보여요 · 정확도는 7일 동안 확인한 번수·쌓인 날짜·매물 수·값이 얼마나 들쭉날쭉한지로 매겨요</p>'}
+/* 칸 아이콘(선 그림) */
+function ahSvgI(x){const P={find:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',move:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',craft:'<ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5M5 11.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/>',hot:'<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.6 1 2.6 2 3 .5-3-.5-5.5.5-8z"/>',fake:'<path d="M5 21V4M5 4h12l-2.5 4.5L17 13H5"/>'}[x]||'';
+  return '<svg class="ahsi" viewBox="0 0 24 24" aria-hidden="true">'+P+'</svg>'}
+/* 장비·전문기술 목록의 경매장 칩: 매물 있으면 최저값 · 사고팔 수 있는 템인데 매물이 없으면 「매물 없음」 · 시세를 아직 못 받았으면 안 보임 */
+function ahTag(c,id,tradable,pre){if(!c||!id)return '';const A=ahGet(c,id);if(!A)return '';
+  if(A.none)return tradable?'<span class="ahx none" title="'+ahAge(A.t)+' 경매장 시세">매물 없음</span>':'';
+  return '<span class="ahx" title="'+ahAge(A.t)+' 경매장 최저 · 매물 '+A.q.toLocaleString()+'개"><i></i>'+(pre||'')+goldShort(A.u)+'</span>'}
+const ahTagIt=(it,c)=>!it||bindOf(it)==='p'?'':ahTag(c,it.id,bindOf(it)==='e');
+/* 전문기술 이름 → 아이템 번호 (재료 번호표 → 상인 재료 → 아이템 이름 자료) */
+let AHNI=null,AHNB=null,AHNK=null;
+function ahIdOf(nm){nm=String(nm||'').trim();if(!nm)return 0;const id=pfId(nm);if(id)return id;if(!BAGDB){if(AHS.idx)bagDbLoad();return 0}
+  if(!AHNI||AHNB!==BAGDB||AHNK!==AHKO){AHNI=new Map();AHNB=BAGDB;AHNK=AHKO;for(const [i,v] of BAGDB){const kk=nkey(v.nm);const o=AHNI.get(kk);if(!o||i<200000&&o>=200000)AHNI.set(kk,i)}if(AHKO)for(const [i,v] of AHKO){const kk=nkey(v.nm);if(!AHNI.has(kk))AHNI.set(kk,i)}}
+  return AHNI.get(nkey(nm))||0}
+const ahTagNm=(c,nm)=>{if(!AHS.idx||!c)return '';ahKoLoad();const id=ahIdOf(nm);if(!id)return '';const bd=BIND.get(id)||'';return bd==='p'?'':ahTag(c,id,true)};
+/* 퀘스트 「모으기」 아이템(반납류): 경매장에서 살 수 있으면 개당 값과 필요한 개수만큼 사면 얼마 · 사고팔 수 있는 아이템인데 매물이 없으면 「매물 없음」 · 퀘스트 전용 아이템(종류 12)·획득 시 귀속은 안 보임 — 2026-12-12 사용자 「퀘스트에도 반납류들도 경매장가격 연동」 */
+function ahQTag(c,t,short){if(!c||!t||!t.nm||!AHS.idx||!(t.type==='수집'||t.type==='획득'))return '';ahKoLoad();const id=ahIdOf(t.nm);if(!id)return '';const b=ahIt(id);if(b&&b.cls===12)return '';if((BIND.get(id)||'')==='p')return '';
+  const A=ahGet(c,id);if(!A)return '';if(A.none)return '<span class="ahx none" title="'+ahAge(A.t)+' 경매장 시세">매물 없음</span>';
+  const n=+t.cnt||0,C=n>1&&!short?ahCost(A,n):null;return '<span class="ahx" title="'+ahAge(A.t)+' 경매장 최저 · 매물 '+A.q.toLocaleString()+'개"><i></i>'+(short?'':'개당 ')+goldShort(A.u)+(C?' · '+n+'개 '+(C.short?'(매물 '+C.got+'개뿐)':'약 '+goldShort(C.cost)):'')+'</span>'}
 /* 지금 값 판단 한 줄 */
-function ahVerdict(o){const {cu,st}=o;if(!st||st.dy<2)return cu?['n','기록이 쌓이면 비싼지 싼지 알려 줘요']:null;if(!cu)return ['n','지금 매물이 없어요 · 평소 '+goldShort(st.ty)];
+function ahVerdict(o){const {cu,st}=o;if(!st||st.dy<2)return cu?['n','기록이 쌓이면 비싼지 싼지 알려 줘요']:null;if(!cu)return ['n','지금 매물이 없어요 · 평소 '+goldShort(ahRef(st))];
   const r=o.r;if(r>=1.5)return ['bad','지금 평소의 '+(Math.round(r*10)/10)+'배예요 · 기다리면 내려갈 수 있어요'];if(r>=1.15)return ['warn','평소보다 '+ahPct(r-1)+'% 비싸요'];
   if(r<=.6)return ['deal','평소보다 '+ahPct(1-r)+'% 싸요 · 이름·개수를 꼭 확인'];if(r<=.88)return ['good','평소보다 '+ahPct(1-r)+'% 싸요 · 살 때예요'];return ['ok','평소 값이에요']}
 /* 목록 한 줄(누르면 펼침) · R = 오른쪽 큰 값, sub = 이름 밑 작은 글 */
@@ -3261,12 +3340,13 @@ function ahRow(c,k,S,id,R,sub,cls,sp){const on=ui.ahI===id;const b=ahIt(id);
 /* 펼친 자세히: 판단 · 지금/평소/매물/팔림 칸 · 2주 그래프 · 여러 개 사는 값 · 상점과 비교 · 만들면 이득 */
 function ahDet(c,k,S,id){const o=ahOne(k,id,S);const {cu,st}=o;const V=ahVerdict(o);const b=ahIt(id);const hot=ahHot(st);
   let h='<div class="ahdt">'+(V?'<p class="ahvd '+V[0]+'">'+esc(V[1])+'</p>':'');
-  h+='<div class="ahtl4"><div><span>지금 최저</span><b>'+(cu?ahG(cu.p[0]):'<i>매물 없음</i>')+'</b></div><div><span>평소 값</span><b>'+(st?ahG(st.ty):'<i>기록 중</i>')+'</b>'+(st?'<small>'+st.dy+'일 기록</small>':'')+'</div>'
+  h+=ahMvChips(st);
+  h+='<div class="ahtl4"><div><span>지금 최저</span><b>'+(cu?ahG(cu.p[0]):'<i>매물 없음</i>')+'</b>'+(cu&&cu.mv>cu.p[0]?'<small>시장가 '+goldShort(cu.mv)+'</small>':'')+'</div><div><span>평소 값</span><b>'+(st?ahG(o.ref):'<i>기록 중</i>')+'</b>'+(st?'<small>'+st.dy+'일 기록</small>':'')+'</div>'
     +'<div><span>매물</span><b>'+(cu?(cu.n||'?')+'건':'0건')+'</b>'+(cu?'<small>모두 '+cu.q.toLocaleString()+'개</small>':'')+'</div><div><span>하루 팔림 <em>어림</em></span><b>'+(st&&st.sd>=0?(st.lo?'최소 ':'')+ahSold(st)+'개':'<i>모으는 중</i>')+'</b>'+(st&&st.st>=0?'<small>올린 것의 '+st.st+'% 팔림</small>':hot?'<small>'+hot[1]+'</small>':'')+'</div></div>';
-  if(st&&st.tr.some(v=>v>0))h+='<div class="ahch"><div class="ahchh"><span>2주 동안 하루 최저값</span><small>점선 = 평소 값</small></div>'+ahSpark(st,'lg')+'<div class="ahchx"><span>2주 전</span><span>오늘</span></div></div>';
+  h+=ahBig(k,id,st,o.ref);
   if(cu&&cu.q>=5){const L=[5,20,100].filter(n=>n<=cu.q).map(n=>{const C=ahCost(cu,n);return C?'<span><em>'+n+'개</em>'+ahG(C.cost)+'</span>':''}).join('');if(L)h+='<div class="ahbuy"><small>싼 것부터 사면</small>'+L+'</div>'}
-  if(cu&&cu.mx&&st&&cu.mx>=st.ty*4)h+='<p class="ahwarn">🚩 평소의 '+Math.round(cu.mx/st.ty)+'배인 매물('+ahG(cu.mx)+')이 섞여 있어요 · 그 값은 시세로 믿지 마세요</p>';
-  const ref=st?st.ty:cu?cu.p[0]:0;if(b&&b.sell>0&&ref)h+='<p class="ahcmp">상점에 팔면 '+ahG(b.sell)+' · 경매장은 수수료 5% 빼고 약 '+ahG(ref*.95)+(ref*.95>=b.sell*1.5?' <b class="up">경매장이 '+(Math.round(ref*.95/b.sell*10)/10)+'배</b>':ref*.95<b.sell*1.1?' <b class="dn">상점이 나아요</b>':'')+'</p>';
+  if(cu&&cu.mx&&st&&cu.mx>=o.ref*4)h+='<p class="ahwarn">🚩 평소의 '+Math.round(cu.mx/o.ref)+'배인 매물('+ahG(cu.mx)+')이 섞여 있어요 · 그 값은 시세로 믿지 마세요</p>';
+  const ref=o.ref||(cu?cu.p[0]:0);if(b&&b.sell>0&&ref)h+='<p class="ahcmp">상점에 팔면 '+ahG(b.sell)+' · 경매장은 수수료 5% 빼고 약 '+ahG(ref*.95)+(ref*.95>=b.sell*1.5?' <b class="up">경매장이 '+(Math.round(ref*.95/b.sell*10)/10)+'배</b>':ref*.95<b.sell*1.1?' <b class="dn">상점이 나아요</b>':'')+'</p>';
   if(AHCR){const R=AHCR.find(x=>x.id===id);if(R){const X=ahCraftOne(k,S,R);if(X)h+='<div class="ahmk"><p><b>'+esc(R.pf)+'</b>'+ahRo(R.pf)+' 만들면 '+(X.miss?'<small>재료 값 '+X.miss+'가지 몰라요</small>':(X.pr>=0?'<b class="up">개당 +'+goldShort(X.pr/R.y)+'</b>':'<b class="dn">손해 '+goldShort(-X.pr/R.y)+'</b>'))+' <small>숙련 '+R.lv+'부터</small></p>'+ahMats(X)+'</div>'}}
   return h+'</div>'}
 const ahMats=X=>'<p class="ahml">'+X.ms.map(([mid,q,B])=>'<span>'+ahIco(mid)+esc(ahNm(mid))+(q>1?' ×'+q:'')+' <em>'+(B?goldShort(B.c)+(B.w==='v'?' 상인':''):'값 모름')+'</em></span>').join('')+'</p>';
@@ -3277,13 +3357,13 @@ function ahCard(c){const I=AHS.idx;if(!I&&!AH_BUSY&&!AH_NONE)ahFetch();
   if(!H||ui.ahPk||!P)return '<div class="ahw">'+ahNote(c)+'</div>';
   if(!BAGDB)bagDbLoad();ahKoLoad();const S=ahStats(H.k);const V=ui.ahv||'find';
   let h='<div class="ahw">'+ahHead(c,H,P);
-  h+='<div class="ahseg" role="tablist">'+[['find','시세 찾기'],['craft','팔면 이득'],['hot','잘 팔리는 것'],['fake','허위매물 체크']].map(([x,t])=>'<button role="tab" aria-selected="'+(x===V)+'" class="'+(x===V?'on':'')+'" data-a="ahv" data-k="'+x+'">'+t+'</button>').join('')+'</div>';
+  h+='<div class="ahseg" role="tablist">'+[['find','시세'],['move','가격 변화'],['craft','팔면 이득'],['hot','잘 팔림'],['fake','허위매물']].map(([x,t])=>'<button role="tab" aria-selected="'+(x===V)+'" class="'+(x===V?'on':'')+'" data-a="ahv" data-k="'+x+'">'+ahSvgI(x)+'<span>'+t+'</span></button>').join('')+'</div>';
   if(!BAGDB)return h+'<p class="note">아이템 이름을 불러오는 중…</p></div>';
   if(!S)return h+'<p class="note">시세 기록을 불러오는 중…</p></div>';
-  const F={find:ahFind,craft:ahCraftV,hot:ahHotV,fake:ahFakeV}[V]||ahFind;
+  const F={find:ahFind,move:ahMoveV,craft:ahCraftV,hot:ahHotV,fake:ahFakeV}[V]||ahFind;
   return h+F(c,H.k,S,H)+'</div>'}
 /* 아직 시세가 없을 때: 무엇을 보게 되는지 */
-function ahIntro(){const T=[['inv_misc_spyglass_02','시세 찾기','지금 최저값과 평소 값, 2주 그래프'],['inv_misc_coin_02','팔면 이득','제작품 팔 값에서 재료 값을 뺀 순위'],['inv_misc_bag_10','잘 팔리는 것','사라진 매물로 어림한 하루 판매량'],['ability_hunter_snipershot','허위매물 체크','평소보다 터무니없는 값의 매물']];
+function ahIntro(){const T=[['inv_misc_spyglass_02','시세 찾기','지금 최저값과 평소 값, 가격 그래프'],['inv_misc_note_01','가격 변화','하루·1주 동안 많이 오르고 내린 것'],['inv_misc_coin_02','팔면 이득','제작품 팔 값에서 재료 값을 뺀 순위'],['inv_misc_bag_10','잘 팔리는 것','사라진 매물로 어림한 하루 판매량'],['ability_hunter_snipershot','허위매물 체크','평소보다 터무니없는 값의 매물']];
   return '<div class="ahw"><div class="ahhd intro"><div class="ahhn"><span class="ahi"></span><span><b>경매장 시세 · 판매 분석</b><small>'+(AH_NONE?'시세 연결을 준비하고 있어요':AH_ERR?'시세를 아직 받지 못했어요 · 잠시 뒤 다시 받아요':'시세를 받는 중…')+'</small></span></div></div>'
     +'<div class="ahint">'+T.map(([ic,t,s])=>'<div><span class="ahic" style="background-image:url('+ICO(ic)+')"></span><b>'+t+'</b><small>'+s+'</small></div>').join('')+'</div>'
     +'<p class="note">연결되면 1시간 간격으로 한국 포에버 경매장 시세를 모아요. 기록이 쌓일수록 평소 값과 판매량 어림이 정확해져요.</p></div>'}
@@ -3295,7 +3375,7 @@ function ahHead(c,H,P){const old=Date.now()-P.e.t>AH_OLD;const ch=ahChoices();co
 /* 🔍 시세 찾기: 이름으로 · 비어 있으면 내 전문기술 재료 → 매물 많은 것 */
 function ahFind(c,k,S){return '<label class="ahsrch"><span class="ahic s" style="background-image:url('+ICO('inv_misc_spyglass_02')+')"></span><input type="search" enterkeyhint="search" placeholder="아이템 이름 (예: 비단 옷감)" value="'+esc(ui.ahq||'')+'" data-c="ahq" autocomplete="off"></label><div id="ahres">'+ahFindRes(c)+'</div>'}
 function ahFindRes(c){const H=ahHouse(c);if(!H||!BAGDB)return '';const k=H.k,S=ahStats(k)||new Map(),M=ahMap(k);const q=nkey(ui.ahq||'').toLowerCase();
-  const row=id=>{const o=ahOne(k,id,S);const V=ahVerdict(o);return ahRow(c,k,S,id,(o.cu?ahG(o.cu.p[0]):'<i>매물 없음</i>')+(o.st?'<small>평소 '+goldShort(o.st.ty)+'</small>':''),(o.cu?'매물 '+(o.cu.n||'?')+'건':'')+(o.st&&o.st.sd>=0?' · 하루 '+(o.st.lo?'최소 ':'')+ahSold(o.st)+'개 팔림':'')+(V&&V[0]!=='n'&&V[0]!=='ok'?'<br><i class="ahtag '+V[0]+'">'+esc(V[1].split(' · ')[0])+'</i>':''),'',o.st&&o.st.tr.filter(v=>v>0).length>=2?ahSpark(o.st):'')};
+  const row=id=>{const o=ahOne(k,id,S);const V=ahVerdict(o);return ahRow(c,k,S,id,(o.cu?ahG(o.cu.p[0]):'<i>매물 없음</i>')+(o.st?'<small>평소 '+goldShort(o.ref)+'</small>':''),(o.cu?'매물 '+(o.cu.n||'?')+'건':'')+(o.st&&o.st.sd>=0?' · 하루 '+(o.st.lo?'최소 ':'')+ahSold(o.st)+'개 팔림':'')+(V&&V[0]!=='n'&&V[0]!=='ok'?'<br><i class="ahtag '+V[0]+'">'+esc(V[1].split(' · ')[0])+'</i>':''),'',o.st&&o.st.mi.length>=2?ahMini(o.st.mi,o.st.c7!=null?o.st.c7:o.st.c1):o.st&&o.st.tr.filter(v=>v>0).length>=2?ahSpark(o.st):'')};
   const ids=new Set([...M.keys(),...S.keys()]);
   if(q){const L=[...ids].filter(id=>{const b=ahIt(id);return b&&nkey(b.nm).toLowerCase().includes(q)}).sort((a,b)=>{const na=nkey(ahNm(a)).toLowerCase(),nb=nkey(ahNm(b)).toLowerCase();return (na!==q)-(nb!==q)||((M.get(b)||{}).n||0)-((M.get(a)||{}).n||0)});
     if(!L.length){const any=[...BAGDB].some(([,v])=>nkey(v.nm).toLowerCase().includes(q))||!!AHKO&&[...AHKO.values()].some(v=>nkey(v.nm).toLowerCase().includes(q));return '<p class="note">'+(any?'이 경매장 기록에는 「'+esc(ui.ahq)+'」 매물이 아직 없어요':'「'+esc(ui.ahq)+'」 이름의 아이템을 못 찾았어요')+'</p>'}
@@ -3340,17 +3420,19 @@ function ahHotV(c,k,S,H){const cat=ui.ahcat||'all',so=ui.ahso2||'gold';const CT=
   return h+'<p class="ahfn">어림: 남은 시간보다 일찍 사라진 매물을 팔렸다고 봐요(주인이 내린 것도 섞여요) · 「최소」는 간격이 길어 덜 센 값 · 판매율 = 올린 것 중 팔린 비율</p>'}
 /* 🚩 허위매물 체크: ① 터무니없이 비싼 매물이 섞인 것 ② 지금 평소보다 비싼 것 ③ 평소보다 싸게 나온 것 */
 function ahFakeV(c,k,S){const M=ahMap(k);const bait=[],high=[],low=[];
-  for(const [id,cu] of M){const st=S.get(id);if(!st||st.dy<2||!ahIt(id))continue;const r=cu.p[0]/st.ty;
-    if(cu.mx&&cu.mx>=st.ty*4)bait.push([id,cu.mx/st.ty]);if(st.dy>=3&&r>=1.5)high.push([id,r]);else if(st.dy>=3&&r<=.6)low.push([id,r])}
+  for(const [id,cu] of M){if(!ahIt(id))continue;const st=S.get(id);const ref=st&&st.dy>=2?ahRef(st):0;
+    /* 기준값: 평소 값 · 기록이 짧으면 지금 시장가(싼 쪽 매물 묶음 평균) — 시장가는 미끼 매물을 빼고 계산해 첫날부터 쓸 수 있음 */
+    const bs=ref||(cu.mv>0&&cu.q>=3?cu.mv:0);if(cu.mx&&bs&&cu.mx>=bs*4)bait.push([id,cu.mx/bs]);
+    if(!ref||st.dy<3)continue;const r=ahNowV(cu,st)/ref;if(r>=1.5)high.push([id,r]);else if(r<=.6)low.push([id,r])}
   bait.sort((a,b)=>b[1]-a[1]);high.sort((a,b)=>b[1]-a[1]);low.sort((a,b)=>a[1]-b[1]);
   const x=r=>r>=10?Math.round(r)+'배':(Math.round(r*10)/10)+'배';
   const sec=(cls,ic,t,s,L,f)=>'<div class="ahfk '+cls+'"><div class="ahfkh"><span class="ahic s" style="background-image:url('+ICO(ic)+')"></span><span><b>'+t+' <em>'+L.length+'</em></b><small>'+s+'</small></span></div>'+(L.length?'<div class="ahls">'+L.slice(0,ui.ahFk===cls?60:6).map(f).join('')+'</div>'+(L.length>6&&ui.ahFk!==cls?'<button class="hmore" data-a="ahfk" data-k="'+cls+'">'+(L.length-6)+'개 더 ⌄</button>':''):'<p class="note">지금은 없어요</p>')+'</div>';
   let days=0;for(const s of S.values())if(s.dy>days)days=s.dy;
-  let h=days<3?'<p class="ahvd n">기록이 3일 넘게 쌓이면 더 정확해져요 (지금 '+days+'일)</p>':'';
-  h+=sec('bait','ability_hunter_snipershot','터무니없는 값 매물','평소의 4배 넘는 값 · 시세를 헷갈리게 하려는 매물일 수 있어요',bait,([id,r])=>{const st=S.get(id),cu=M.get(id);return ahRow(c,k,S,id,'<b class="dn">'+x(r)+'</b><small>'+goldShort(cu.mx)+'</small>','평소 '+goldShort(st.ty)+' · 지금 최저 '+goldShort(cu.p[0]))});
-  h+=sec('high','spell_holy_sealofsacrifice','지금 비싼 것','가장 싼 매물도 평소의 1.5배 넘어요 · 기다리면 내려갈 수 있어요',high,([id,r])=>{const st=S.get(id),cu=M.get(id);return ahRow(c,k,S,id,'<b class="dn">'+x(r)+'</b><small>'+goldShort(cu.p[0])+'</small>','평소 '+goldShort(st.ty)+' · 매물 '+(cu.n||'?')+'건')});
-  h+=sec('low','inv_misc_coin_02','싸게 나온 것','평소보다 40% 넘게 싸요 · 이름·등급·개수를 꼭 확인하고 사세요',low,([id,r])=>{const st=S.get(id),cu=M.get(id);return ahRow(c,k,S,id,'<b class="up">-'+ahPct(1-r)+'%</b><small>'+goldShort(cu.p[0])+'</small>','평소 '+goldShort(st.ty)+' · 매물 '+(cu.n||'?')+'건')});
-  return h+'<p class="ahfn">평소 값 = 지난 2주 하루 최저값들의 가운데 값 · 매물이 적은 아이템은 들쭉날쭉할 수 있어요</p>'}
+  let h=days<3?'<p class="ahvd n">「지금 비싼 것·싼 것」은 기록이 3일 넘게 쌓이면 나와요 (지금 '+days+'일) · 터무니없는 값 매물은 지금 시장가로 바로 찾아요</p>':'';
+  h+=sec('bait','ability_hunter_snipershot','터무니없는 값 매물','평소의 4배 넘는 값 · 시세를 헷갈리게 하려는 매물일 수 있어요',bait,([id,r])=>{const st=S.get(id),cu=M.get(id);return ahRow(c,k,S,id,'<b class="dn">'+x(r)+'</b><small>'+goldShort(cu.mx)+'</small>',(st&&st.dy>=2?'평소 '+goldShort(ahRef(st)):'시장가 '+goldShort(cu.mv))+' · 지금 최저 '+goldShort(cu.p[0]))});
+  h+=sec('high','spell_holy_sealofsacrifice','지금 비싼 것','가장 싼 매물도 평소의 1.5배 넘어요 · 기다리면 내려갈 수 있어요',high,([id,r])=>{const st=S.get(id),cu=M.get(id);return ahRow(c,k,S,id,'<b class="dn">'+x(r)+'</b><small>'+goldShort(cu.p[0])+'</small>','평소 '+goldShort(ahRef(st))+' · 매물 '+(cu.n||'?')+'건')});
+  h+=sec('low','inv_misc_coin_02','싸게 나온 것','평소보다 40% 넘게 싸요 · 이름·등급·개수를 꼭 확인하고 사세요',low,([id,r])=>{const st=S.get(id),cu=M.get(id);return ahRow(c,k,S,id,'<b class="up">-'+ahPct(1-r)+'%</b><small>'+goldShort(cu.p[0])+'</small>','평소 '+goldShort(ahRef(st))+' · 매물 '+(cu.n||'?')+'건')});
+  return h+'<p class="ahfn">평소 값 = 지난 2주 시장가의 가운데 값 · 시장가 = 가장 싼 매물부터 15~30%를 묶은 평균(갑자기 튀는 값은 뺌) · 매물이 적은 아이템은 들쭉날쭉할 수 있어요</p>'}
 /* 사냥 기록 값 검사: 애드온 v3.8.0 이하는 게임에 다 들어오기 전에 끝난 접속(로딩 중 끊김 등)을 1970년부터 센 시간으로 남겼음
    → 이번 접속이 3일을 넘으면 버리고, 최근 접속 합만 이상하면 이번 접속 값만 씀 */
 const SESS_MAX=3*86400;
@@ -3566,7 +3648,7 @@ function amStepPanel(c,FO){const q=FO.q;const d=QD.get(q.id)||{};const ch=(chain
     +'<button class="amsmin" data-a="ampmin" aria-label="'+(MIN?'펼치기':'접기')+'">'+(MIN?'▴ 펼치기':'▾ 접기')+'</button></div>';
   if(!MIN){const obj=d.obj||q.o;if(obj)h+='<p class="amso">'+esc(obj)+'</p>';
     h+='<div class="amsl">'+(q.g?'<div><span class="k g">'+QMK.g+'받는 곳</span><span>'+esc((q.g[0]||'')+gItemNote(q.g))+where(q.g[1],q.g[2])+'</span></div>':'')
-      +T.map(t=>'<div><span class="k o">◎ 할 일</span><span>'+esc(t.nm)+(t.where?' <small>'+esc(t.where)+'</small>':'')+'</span></div>').join('')
+      +T.map(t=>'<div><span class="k o">◎ 할 일</span><span>'+esc(t.nm)+(t.cnt&&(t.type==='수집'||t.type==='획득')?' '+t.cnt+'개':'')+ahQTag(c,t)+(t.where?' <small>'+esc(t.where)+'</small>':'')+'</span></div>').join('')
       +(q.r?'<div><span class="k r">'+QMK.r+'반납</span><span>'+esc(q.r[0]||'')+where(q.r[1],q.r[2])+'</span></div>':'')+'</div>';
     if(!FO.P.some(x=>x.kind==='ob')&&T.length&&!/반납하는 NPC와 이야기/.test(T.map(t=>t.nm).join('')))h+='<p class="mute amsx">할 일 위치 자료가 없어 지도엔 받는 곳·반납만 보여요.</p>';
     {const KN={g:'받는 곳',ob:'할 일',r:'반납'};const LP=amOrigin(c);const sq=(LP?[LP]:[]).concat(FO.P);const LG=[];let tv='';for(let k=1;k<sq.length;k++){const G=amLeg(c,sq[k-1],sq[k]);if(!G||!G.mix)continue;LG.push(G);tv+=amTrvStrip(c,G,LG.length-1,sq[k-1].me?'여기서':(KN[sq[k-1].kind]||'')+' →')}ui._amLegs=LG;h+=tv}}
@@ -5020,8 +5102,8 @@ function logView(c){const ql=c.ql||{};const ids=Object.keys(ql).map(Number);
     logStops(c,known).forEach(([z,L])=>{h+='<div class="lgz"><b>'+esc(z)+'</b><small>'+L.length+'곳</small></div><div class="lgr2">'+L.map((s,i)=>'<div class="lgs t-'+s.type+'"><span class="n">'+(i+1)+'</span><div class="b"><div class="h"><span class="k">'+(s.type==='turn'?'반납':s.type==='do'?'하기':'하기·반납')+'</span><b>'+esc(s.place)+'</b><small>'+(s.xy?s.xy[0].toFixed(0)+', '+s.xy[1].toFixed(0):'')+'</small>'+(s.items[0]?'<button class="mp" data-a="mmgo" data-k="'+s.items[0].q.id+'">지도</button>':'')+'</div>'+s.items.map(it=>qline(it.q,it.type)).join('')+'</div></div>').join('')+'</div>'})}
   else{const L=c.lv;const DQ={};DGS.forEach(d=>d.q.forEach(x=>{DQ[x.id]=d}));
     const why=q=>{const d=(q.lv||L)-L;if(d<=-8)return ['old','경험치 거의 없음 ('+q.lv+')'];if(d>=5)return ['hard',d+'레벨 높음 · 나중에'];return null};
-    const row=(q,extra,rm)=>{const st=ql[q.id];const d0=QD.get(q.id)||{};const tk=tasksOf(d0,q.o||d0.obj||'').map(t=>t.nm).filter(Boolean).slice(0,2).join(' · ')||objClause(q.o||'');const talk=/반납하는 NPC와 이야기하면 끝나요/.test(tk);
-      const r=q.r||[];return '<div class="lg3r'+(st===2?' rdy':'')+'"><button class="lg3m" data-a="qopen" data-k="'+q.id+'"><span class="lvq2 '+lvCls(q.lv||L,L)+'">'+(q.lv||'?')+'</span><span class="m"><b class="qnb"><span class="qn">'+esc(q.n)+'</span>'+chTag(q.id)+'</b><small>'+(st===2||talk?(talk&&st!==2?'대화만 하면 끝 → ':'반납 → ')+esc(r[0]||'?'):'할 일: '+esc(tk))+'</small></span>'+qpHtml(c,q.id)+(extra||'')+'</button><span class="lg3a"><button class="ib" data-a="mmgo" data-k="'+q.id+'" title="지도">📍</button>'+(rm?'<button class="ib rm" data-a="qlrm" data-k="'+q.id+'" title="게임에서 포기했어요">🗑</button>':'<button class="ib ok" data-a="qldone" data-k="'+q.id+'" title="끝냈어요">✓</button>')+'</span></div>'};
+    const row=(q,extra,rm)=>{const st=ql[q.id];const d0=QD.get(q.id)||{};const TK=tasksOf(d0,q.o||d0.obj||'');const tk=TK.map(t=>t.nm).filter(Boolean).slice(0,2).join(' · ')||objClause(q.o||'');const qa=st===2?'':TK.slice(0,2).map(t=>ahQTag(c,t,1)).find(Boolean)||'';const talk=/반납하는 NPC와 이야기하면 끝나요/.test(tk);
+      const r=q.r||[];return '<div class="lg3r'+(st===2?' rdy':'')+'"><button class="lg3m" data-a="qopen" data-k="'+q.id+'"><span class="lvq2 '+lvCls(q.lv||L,L)+'">'+(q.lv||'?')+'</span><span class="m"><b class="qnb"><span class="qn">'+esc(q.n)+'</span>'+chTag(q.id)+'</b><small>'+(st===2||talk?(talk&&st!==2?'대화만 하면 끝 → ':'반납 → ')+esc(r[0]||'?'):'할 일: '+esc(tk))+qa+'</small></span>'+qpHtml(c,q.id)+(extra||'')+'</button><span class="lg3a"><button class="ib" data-a="mmgo" data-k="'+q.id+'" title="지도">📍</button>'+(rm?'<button class="ib rm" data-a="qlrm" data-k="'+q.id+'" title="게임에서 포기했어요">🗑</button>':'<button class="ib ok" data-a="qldone" data-k="'+q.id+'" title="끝냈어요">✓</button>')+'</span></div>'};
     const Q=known.map(id=>QDB.get(id));const used=new Set();const cur=S0?S0.z.split(' · '):[];
     /* 1) 반납하러 가기: 반납할 곳(지역·NPC)별로 */
     const R=Q.filter(q=>ql[q.id]===2);if(R.length){const G={};R.forEach(q=>{const r=q.r||[];const k=(r[1]||q.z);(G[k]=G[k]||[]).push(q);used.add(q.id)});
@@ -6770,10 +6852,10 @@ const pIco=id=>'<span class="pic" style="background-image:url('+ICO(PICON[id]||'
 /* 전문기술: 이름 → 아이콘 (만드는 것·재료) */
 const pnm=t=>String(t||'').trim().replace(/\s+[+]?\d+(?:~\d+)?(?:\s*등)?$/,'');
 function picoOf(t){const P=(typeof PICO!=='undefined'&&PICO)||{};return P[pnm(t)]||''}
-function pMade(name){const parts=String(name).split(/\s*→\s*/);return parts.map(p=>{const ic=picoOf(p.replace(/\s*\(.*$/,''));return (ic?'<span class="pic sm" style="background-image:url('+ICO(ic)+')"></span>':'')+'<b>'+esc(p)+'</b>'}).join('<i class="par">→</i>')}
+function pMade(name){const parts=String(name).split(/\s*→\s*/);const _c=me();return parts.map(p=>{const b=p.replace(/\s*\(.*$/,'');const ic=picoOf(b);return (ic?'<span class="pic sm" style="background-image:url('+ICO(ic)+')"></span>':'')+'<b>'+esc(p)+'</b>'+ahTagNm(_c,pnm(b))}).join('<i class="par">→</i>')}
 function pMat1(t){t=t.trim();const _c=me();const ex=(t.match(/\s*(\(.*\))$/)||[])[1]||'';t=t.replace(/\s*\(.*\)$/,'');const m=t.match(/^(.*?)\s+(\d+(?:~\d+)?)(\s*등)?$/);const nm=m?m[1]:t,q=m?m[2]:'';const ic=picoOf(nm)||picoOf(nm.replace(/\s*(꽃잎|잎사귀)$/,''));
   const mid=(typeof D_MATID!=='undefined'&&(D_MATID[nm]||D_MATID[nm.replace(/\s*(꽃잎|잎사귀)$/,'')]))||0;const have=mid&&_c?((_c.bag||{})[mid]||0)+((_c.bank||{})[mid]||0):0;
-  return '<span class="pmat'+(have?' have':'')+'">'+(ic?'<span class="pic xs" style="background-image:url('+ICO(ic)+')"></span>':'')+esc(nm)+(q?'<em>×'+q+'</em>':'')+(ex?'<small>'+esc(ex)+'</small>':'')+(have?'<b class="hv" title="게임에서 불러온 가방·은행">가진 것 '+have+'</b>':'')+'</span>'}
+  return '<span class="pmat'+(have?' have':'')+'">'+(ic?'<span class="pic xs" style="background-image:url('+ICO(ic)+')"></span>':'')+esc(nm)+(q?'<em>×'+q+'</em>':'')+(ex?'<small>'+esc(ex)+'</small>':'')+(have?'<b class="hv" title="게임에서 불러온 가방·은행">가진 것 '+have+'</b>':'')+(PF_VN[nm]?'':ahTagNm(_c,nm))+'</span>'}
 function pMats(txt){return String(txt||'').split(/\s*,\s*/).filter(Boolean).map(t=>t.split(/\s+\/\s+|\//).map(pMat1).join('<i class="por">또는</i>')).join('')}
 const PEMO={alch:'⚗️',bs:'🔨',ench:'✨',eng:'⚙️',lw:'👜',tail:'🧵',cook:'🍳',fa:'🩹',mine:'⛏️',herb:'🌿',skin:'🔪',fish:'🎣'};
 const PGRP=[['제작',['alch','bs','ench','eng','lw','tail']],['채집',['herb','mine','skin']],['보조',['cook','fa','fish']]];
@@ -6977,7 +7059,7 @@ function pfNowC(c,P,sk,cap){const R=pfRem(P,sk,300);const cur=R.find(x=>x.n&&x.a
   if(!cur)return h+'<div class="k">다 올렸어요</div><h3>'+esc(P.ko)+' 300</h3><div class="wh">이제 포에버 탭에서 캠프 물건·던전 도안을 보세요</div></div>';
   const S=cur.s;const stop=sk<cap&&cap<cur.b?cap:cur.b;const n=Math.max(1,Math.ceil(S[3]*(stop-Math.max(sk,cur.a))/(cur.b-cur.a)));const nx=R.find(x=>x.n&&x.a>=cur.b&&x.i>cur.i);
   h+='<div class="k">지금 만들 것 · 숙련 '+cur.a+'–'+cur.b+(S[6]?' · '+esc(pfLearn(S[6])):'')+'</div><h3>'+pMade(S[2])+'</h3><div class="wh">'+(sk>cur.a?'남은 '+n+'번 · ':''+n+'번 · ')+(stop<cur.b?stop+'까지(등급 상한)':cur.b+'까지')+(S[5]?' · '+esc(S[5]):'')+'</div>';
-  h+='<div class="pfmn"><span class="pml">'+n+'번에</span>'+pfMats(S[4]).map(([nm,q])=>{const t=q*n,hv=pfHave(c,nm);return '<span class="pmat'+(hv>=t?' have':'')+'">'+(picoOf(nm)?'<span class="pic xs" style="background-image:url('+ICO(picoOf(nm))+')"></span>':'')+esc(nm)+'<em>×'+t+'</em>'+(hv?'<b class="hv">가진 것 '+hv+'</b>':'')+'</span>'}).join('')+'</div>';
+  h+='<div class="pfmn"><span class="pml">'+n+'번에</span>'+pfMats(S[4]).map(([nm,q])=>{const t=q*n,hv=pfHave(c,nm);return '<span class="pmat'+(hv>=t?' have':'')+'">'+(picoOf(nm)?'<span class="pic xs" style="background-image:url('+ICO(picoOf(nm))+')"></span>':'')+esc(nm)+'<em>×'+t+'</em>'+(hv?'<b class="hv">가진 것 '+hv+'</b>':'')+(PF_VN[nm]?'':ahTagNm(c,nm))+'</span>'}).join('')+'</div>';
   /* 등급 상한에 가까우면 다음 등급 배우러 가기 */
   if(cap<300&&sk>=cap-25){const r=PF_CAP.indexOf(cap)+2;const rq=PF_REQ[r-1];const bk=pfBook(P,r);const tr=bk?null:pfTr(c,P,r)[0];const lvOk=c.lv>=rq[0];
     h+='<div class="pfup'+(sk>=cap?' hit':'')+'"><b>'+(sk>=cap?cap+'에서 멈춰요 — ':'')+esc(PROF_RANK[r-1][0])+' 등급 배우기</b><small>'+(lvOk?'레벨 '+rq[0]+' · 숙련 '+rq[1]+'부터':'레벨 '+rq[0]+'부터 (지금 '+c.lv+')')+' · '+(bk?esc(bk[4])+' — '+esc(bk[1])+' ('+esc(bk[2])+(bk[5]?' '+esc(bk[5]):'')+')':tr?esc(tr[0])+' ('+esc(tr[1])+(tr[4]?' '+esc(tr[4]):'')+')':'교관')+'</small></div>'}
@@ -7474,6 +7556,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='ahcan'){ui.ahcan=!ui.ahcan;ui.ahN=0;rerender(true);return}
   if(a==='ahmore'){ui.ahN=(ui.ahN||20)+30;rerender(true);return}
   if(a==='ahfk'){ui.ahFk=k;rerender(true);return}
+  if(a==='ahgr'){ui.ahgr=k;rerender(true);return}
+  if(a==='ahmp'){ui.ahmp=k;ui.ahI=null;ui.ahN=0;rerender(true);return}
+  if(a==='ahmvn'){ui.ahN=(ui.ahN||8)+20;rerender(true);return}
   if(a==='ahfind'){ui.ahv='find';ui.ahq=ahNm(+k);ui.ahI=+k;rerender(true);return}
   if(a==='goah'){ui.tab='home';ui.htab='ah';if(/^hot/.test(k||'')){ui.ahv='hot';ui.ahcat=k.split(':')[1]||'all'}else{ui.ahv='craft';if(k)ui.ahpf=k}ui.ahI=null;ui.ahN=0;render();setTimeout(()=>{const e=document.querySelector('.pvtab');if(e)e.scrollIntoView({block:'start'})},50);return}
   if(a==='bagk'){ui.bagk=k;rerender(true);return}
