@@ -62,6 +62,8 @@ export function listings(arr) {
    → 그 안에서 평균 ± 1.5 표준편차 밖(미끼로 싸게 건 1개, 혼자 비싼 것)을 빼고 개수로 평균 · L = 싼 순 [한 개 값, 개수] */
 export function mval(L) {
   if (!L.length) return 0;
+  /* 혼자 아주 싼 매물(다음 값의 절반 밑, 적은 개수) 하나는 미끼·실수로 보고 뺌 */
+  if (L.length >= 2 && L[0][0] < L[1][0] * .5 && L[0][1] <= Math.max(2, L.reduce((a, x) => a + x[1], 0) * .3)) L = L.slice(1);
   const Q = L.reduce((a, x) => a + x[1], 0);
   const lo = Math.max(1, Math.ceil(Q * .15)), hi = Math.max(lo, Math.floor(Q * .3));
   const T = []; let c = 0, prev = 0;

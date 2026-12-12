@@ -3306,14 +3306,14 @@ function ahMoveV(c,k,S,H){const per=ui.ahmp==='c7'?'c7':'c1',cat=ui.ahcat||'all'
   if(!any){const hrs=H.since?Math.max(0,(H.t-H.since)/36e5):0;const bar=(t,s,v)=>'<div class="ahwt"><span><b>'+t+'</b><small>'+s+'</small></span><em><i style="width:'+Math.min(100,Math.round(v*100))+'%"></i></em></div>';
     return h+'<div class="ahemp"><span class="ahic" style="background-image:url('+ICO('inv_misc_note_01')+')"></span><b>가격 변화는 기록이 더 쌓이면 나와요</b><small>지금과 하루 전·1주 전 시장가를 비교해요</small>'
       +bar('하루 비교',hrs>=24?'곧 나와요':'하루 전 기록까지 '+Math.max(1,Math.ceil(24-hrs))+'시간쯤',hrs/24)+bar('1주 비교',(H.d||1)>=7?'곧 나와요':'7일 중 '+(H.d||1)+'일째',(H.d||1)/7)+'</div>'}
-  const M=ahMap(k);const L=[...S.entries()].filter(([id,st])=>{const b=ahIt(id);return b&&st[per]!=null&&st.cf>=1&&ahRef(st)>=50&&(cat==='all'||CT[cat](b.cls))});
+  const M=ahMap(k);const L=[...S.entries()].filter(([id,st])=>{const b=ahIt(id);return b&&M.has(id)&&st[per]!=null&&st.cf>=1&&ahRef(st)>=50&&(cat==='all'||CT[cat](b.cls))});/* 지금 매물이 없는 것은 「지금 값」이 옛 값이라 뺌 */
   const up=L.filter(x=>x[1][per]>=5).sort((a,b)=>b[1][per]-a[1][per]),dn=L.filter(x=>x[1][per]<=-5).sort((a,b)=>a[1][per]-b[1][per]);
   h+='<div class="ahmvt"><div class="ahup"><b>▲ '+up.length+'</b><span>오른 것</span></div><div class="ahdn"><b>▼ '+dn.length+'</b><span>내린 것</span></div><div class="ahfl"><b>'+(L.length-up.length-dn.length)+'</b><span>그대로</span></div></div>';
   const N=ui.ahN||8;const row=([id,st])=>{const v=st[per],cu=M.get(id);return ahRow(c,k,S,id,'<b class="'+ahUD(v)+'">'+ahPc(v)+'</b><small>'+(cu?goldShort(ahNowV(cu,st)):'매물 없음')+'</small>','평소 '+goldShort(ahRef(st))+' · '+ahDots(st.cf)+(cu?' 매물 '+(cu.n||'?')+'건':''),'',ahMini(st.mi,v))};
   const sec=(cls,t,A)=>'<h4 class="ahh4 '+cls+'">'+t+' <small>'+A.length+'개</small></h4>'+(A.length?'<div class="ahls">'+A.slice(0,N).map(row).join('')+'</div>':'<p class="note">'+(per==='c1'?'하루':'1주')+' 동안 5% 넘게 '+(cls==='ahup'?'오른':'내린')+' 게 없어요</p>');
   h+=sec('ahup','많이 오른 것',up)+sec('ahdn','많이 내린 것',dn);
   if(up.length>N||dn.length>N)h+='<button class="hmore" data-a="ahmvn">더 보기 ⌄</button>';
-  return h+'<p class="ahfn">비교 값 = 시장가(싼 쪽 매물 묶음 평균, 튀는 값 뺌) · 정확도 '+ahDots(1)+' 보통 이상만 보여요 · 정확도는 7일 동안 확인한 번수·쌓인 날짜·매물 수·값이 얼마나 들쭉날쭉한지로 매겨요</p>'}
+  return h+'<p class="ahfn">비교 값 = 시장가(싼 쪽 매물 묶음 평균, 튀는 값 뺌) · 지금 매물이 있는 것만 · 정확도 '+ahDots(1)+' 보통 이상만 보여요 · 정확도는 7일 동안 확인한 번수·쌓인 날짜·매물 수·값이 얼마나 들쭉날쭉한지로 매겨요</p>'}
 /* 칸 아이콘(선 그림) */
 function ahSvgI(x){const P={find:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',move:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',craft:'<ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5M5 11.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/>',hot:'<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.6 1 2.6 2 3 .5-3-.5-5.5.5-8z"/>',fake:'<path d="M5 21V4M5 4h12l-2.5 4.5L17 13H5"/>'}[x]||'';
   return '<svg class="ahsi" viewBox="0 0 24 24" aria-hidden="true">'+P+'</svg>'}
