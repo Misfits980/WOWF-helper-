@@ -2789,6 +2789,7 @@ h4.pfg{margin:12px 0 4px;font-size:calc(13px*var(--fs,1));color:#e8c06a}h4.pfg s
 .ahx>i{display:inline-block;width:12px;height:12px;border-radius:50%;background:#3a2c14 url(https://wow.zamimg.com/images/wow/icons/medium/inv_misc_coin_02.jpg) center/cover;box-shadow:0 0 0 1px #6b5427}
 .ahx.none{padding:0 7px;color:#a59d8c;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 .ahx.none::before{content:'';display:inline-block;width:8px;height:8px;margin-right:1px;border-radius:50%;border:1.5px solid currentColor;opacity:.7}
+.scroll2 .ahx{color:#6a4510;background:rgba(150,100,25,.13);box-shadow:inset 0 0 0 1px rgba(130,85,20,.42)}.scroll2 .ahx.none{color:#6d6250;background:rgba(0,0,0,.05);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
 .pmat .ahx{margin-left:4px;font-size:calc(10.5px*var(--fs,1))}
 h3 .ahx{font-size:calc(11px*var(--fs,1));font-family:var(--body,inherit)}
 /* 📋 던전 퀘스트 동선 한눈에 (dqGuide) — 선행 → 받으러 가기 → 던전 안 → 반납, 공유 표시 */
@@ -4748,7 +4749,7 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=4d710e69" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v5ae1be @12/12 10:27 */
+<script>/* v37aae7 @12/12 10:29 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -4762,7 +4763,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 /* 아이폰 상태 표시줄 높이 시험(주소에 ?sat=59): 컴퓨터 브라우저엔 상태 표시줄이 없어 위쪽 여백(--sat)을 직접 넣어 봄 */{const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/12 10:27';
+const BUILD='12/12 10:29';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
