@@ -3806,7 +3806,7 @@ function ahWritOne(c,k,S,w){const own=id=>id?((c.bag||{})[id]||0)+((c.bank||{})[
   return {w,wOwn,inLog,wp,wcu,ph,need,bc,mc,M,pc,how,tot,per:tot!=null?tot/w.rep*1000:null,pf:ahWpf(w)}}
 /* 반납 NPC: 한글 이름표(NPC_KO) · 자료에 없으면 퀘스트 글대로 「지도에 표시된 고객」 */
 const ahWnpc=w=>w.npc?esc((typeof NPC_KO!=='undefined'&&NPC_KO[w.npc])||(typeof NPC_KO2!=='undefined'&&NPC_KO2[w.npc])||w.npc):'지도에 표시된 고객';
-const ahWtTag=w=>{const T=AH_WT[w.rep]||['계약서','w1'];return '<i class="ahwt '+T[1]+'">'+(w.f==='d'?'🛡 ':'')+'+'+w.rep+' '+T[0]+'</i>'};
+const ahWtTag=w=>{const T=AH_WT[w.rep]||['계약서','w1'];return '<i class="ahwtg '+T[1]+'">'+(w.f==='d'?'🛡 ':'')+'+'+w.rep+' '+T[0]+'</i>'};
 const ahPfIc=pf=>{const P=typeof PROFS!=='undefined'&&PROFS.find(p=>p.ko===pf);return P?pIco(P.id):pf==='낚시'?pIco('fish'):'<span class="pic"></span>'};
 function ahWritV(c,k,S){if(!AHCR){ahCraftLoad();return '<p class="note">'+(DERR.ahc?'계약서 자료를 받지 못했어요 · 잠시 뒤 다시 받아요':'계약서 자료를 불러오는 중…')+'</p>'}
   if(!AHWR.length)return '<div class="ahemp"><span class="ahic" style="background-image:url('+ICO('inv_misc_note_01')+')"></span><b>계약서 자료가 아직 없어요</b><small>다음 업데이트 때 들어와요</small></div>';
