@@ -1,0 +1,933 @@
+944|정령 마법사 지팡이|4|inv_staff_07|83000|2
+2245|나브의 투구|4|inv_helmet_05|27636|4
+2801|하나검|4|inv_sword_10|104729|2
+6311|11Kg 메기|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133916.jpg|2200|15
+9481|미노타우로스|3|inv_axe_03|34067|2
+10284|밀가루 포대|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134058.jpg|50|7
+12531|이글거리는 쐐기|3|inv_weapon_shortblade_03|28883|2
+12551|돌방패 망토|3|inv_misc_cape_21|11594|4
+12731|온전한 괴수의 가죽|4|inv_misc_monsterscales_15||15
+13075|공포의날개 다리보호대|3|inv_pants_04|22090|4
+13083|가레트 가문 문장방패|3|inv_shield_05|34694|4
+13260|산들바람 장화|3|inv_boots_01|22561|4
+13876|20kg 점박이놀래기|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133892.jpg|4000|15
+13877|24Kg 점박이놀래기|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133892.jpg|4700|15
+13878|27Kg 점박이놀래기|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133892.jpg|5300|15
+13879|30Kg 점박이놀래기|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133892.jpg|5900|15
+13882|21Kg 붉은퉁돔|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133892.jpg|4200|15
+13883|23Kg 붉은퉁돔|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133892.jpg|4500|15
+13884|25Kg 붉은퉁돔|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133892.jpg|4900|15
+13885|17Kg 붉은퉁돔|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133892.jpg|3400|15
+13886|19Kg 붉은퉁돔|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133892.jpg|3700|15
+13901|8Kg 연어|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133888.jpg|1500|15
+13902|9Kg 연어|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133888.jpg|1800|15
+13904|13Kg 연어|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133888.jpg|2500|15
+13908|5Kg 랍스터|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133900.jpg|900|15
+13909|6Kg 랍스터|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133900.jpg|1200|15
+13910|8Kg 랍스터|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133900.jpg|1500|15
+13911|10Kg 랍스터|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133900.jpg|1900|15
+13914|35Kg 망둥어|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134300.jpg|7000|15
+14553|자비의 장식띠|4|inv_belt_09|17733|4
+14554|구름지기 다리갑옷|4|inv_pants_04|29900|4
+14555|알코르의 태양비수|4|inv_sword_34|78772|2
+14557|스톰윈드의 사자 뿔피리|4|inv_misc_horn_03|17880|4
+14558|마예 부인의 펜던트|4|inv_jewelry_necklace_08|10500|4
+18231|민소매 티셔츠|0|inv_shirt_12|361|15
+18340|허깨비 부적|3|inv_jewelry_talisman_14|28853|4
+18344|돌껍질 건틀릿|3|inv_gauntlets_23|11587|4
+18698|너덜너덜한 가죽 두건|3|inv_helmet_41|14454|4
+18700|사악의 팔보호구|3|inv_bracer_07|10910|4
+18701|자각의 고리|3|inv_jewelry_ring_24|36410|4
+18702|운명의 허리띠|3|inv_belt_28|9695|4
+18736|역병사냥개 다리보호구|3|inv_pants_12|26112|4
+34085|붉은색 겨울 의복|1|https://render.worldofwarcraft.com/forever-kr/icons/56/132641.jpg|7|4
+34086|겨울 장화|1|https://render.worldofwarcraft.com/forever-kr/icons/56/132557.jpg|1|4
+34087|초록색 겨울 의복|1|https://render.worldofwarcraft.com/forever-kr/icons/56/132640.jpg|7|4
+238786|설계도: 땜질: 순간이동|3|inv_scroll_06|1875|9
+238787|설계도: 땜질: 니트로 추진기|3|inv_scroll_06|1875|9
+238788|설계도: 땜질: 자석 변위|3|inv_scroll_06|1875|9
+247239|하급 변색된 치유 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134816.jpg|25|0
+247240|변색된 치유 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134817.jpg|75|0
+247241|상급 변색된 치유 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134818.jpg|125|0
+247242|최상급 변색된 치유 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134819.jpg|250|0
+247755|최하급 완력의 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134857.jpg|25|0
+247786|마법의 티끌|1|https://render.worldofwarcraft.com/forever-kr/icons/56/132841.jpg|1|7
+247789|수습생의 연습용 마법봉|1|https://render.worldofwarcraft.com/forever-kr/icons/56/135645.jpg|5|2
+247824|천둥 사과주|1|https://render.worldofwarcraft.com/forever-kr/icons/56/132793.jpg|12|0
+248695|잘못 놓인 보급품: 대지의 전문가 약초|1|https://render.worldofwarcraft.com/forever-kr/icons/56/236994.jpg||0
+248697|잘못 놓인 보급품: 전문 광석|1|https://render.worldofwarcraft.com/forever-kr/icons/56/236994.jpg||0
+248712|잘못 놓인 보급품: 전문 주괴|2|https://render.worldofwarcraft.com/forever-kr/icons/56/236994.jpg||0
+248815|육중한 토륨 광석|1|https://render.worldofwarcraft.com/forever-kr/icons/56/3608331.jpg|375|7
+248819|지옥 수정|2|https://render.worldofwarcraft.com/forever-kr/icons/56/463889.jpg|3000|7
+248820|인동석|2|https://render.worldofwarcraft.com/forever-kr/icons/56/237222.jpg|15000|7
+248821|악마현자|1|https://render.worldofwarcraft.com/forever-kr/icons/56/458175.jpg|225|7
+248822|죽음 연꽃|2|https://render.worldofwarcraft.com/forever-kr/icons/56/5976935.jpg|1500|7
+248823|악몽풀|1|https://render.worldofwarcraft.com/forever-kr/icons/56/348547.jpg|150|7
+248824|지옥 통가죽|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134262.jpg|750|7
+248825|지옥 가죽|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134259.jpg|750|7
+249144|뒤틀린 황천 마법봉|2|https://render.worldofwarcraft.com/forever-kr/icons/56/135465.jpg|1000|2
+249232|하급 영원의 마법봉|2|https://render.worldofwarcraft.com/forever-kr/icons/56/135467.jpg|2000|2
+249234|꿈결가지 마법봉|2|https://render.worldofwarcraft.com/forever-kr/icons/56/135466.jpg|1500|2
+249237|상급 영원의 마법봉|2|https://render.worldofwarcraft.com/forever-kr/icons/56/135475.jpg|2500|2
+249385|영롱한 마법봉|3|https://render.worldofwarcraft.com/forever-kr/icons/56/135469.jpg|5263|2
+249392|반짝이는 지팡이|3|https://render.worldofwarcraft.com/forever-kr/icons/56/135156.jpg|601|2
+249393|영혼지팡이|3|https://render.worldofwarcraft.com/forever-kr/icons/56/135168.jpg|601|2
+249394|신비한 통찰의 보주|3|https://render.worldofwarcraft.com/forever-kr/icons/56/1769010.jpg|499|4
+249395|영혼의 보주|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134336.jpg|496|4
+249396|신비한 버섯|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134532.jpg|499|4
+249397|은빛 성기사단의 교리|3|https://render.worldofwarcraft.com/forever-kr/icons/56/133745.jpg|450|4
+249398|광택 나는 유목 문장|3|https://render.worldofwarcraft.com/forever-kr/icons/56/310733.jpg|499|4
+249409|감청색 염료|2|https://render.worldofwarcraft.com/forever-kr/icons/56/1021860.jpg|75|7
+249410|유황산|2|https://render.worldofwarcraft.com/forever-kr/icons/56/136240.jpg|125|7
+249429|온전한 비늘|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134311.jpg|375|7
+249430|자홍색 염료|2|https://render.worldofwarcraft.com/forever-kr/icons/56/237071.jpg|250|7
+249431|청록색 염료|2|https://render.worldofwarcraft.com/forever-kr/icons/56/237062.jpg|375|7
+249432|사포|2|https://render.worldofwarcraft.com/forever-kr/icons/56/237132.jpg|250|7
+249441|천벌의 갈퀴발톱|3|https://render.worldofwarcraft.com/forever-kr/icons/56/136063.jpg|2001|4
+249442|기원의 성서|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134916.jpg|2655|4
+249443|선조의 보호 토템|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134919.jpg|4752|4
+249453|찬란하게 빛나는 지팡이|3|https://render.worldofwarcraft.com/forever-kr/icons/56/135150.jpg|601|2
+249454|꿈지팡이|3|https://render.worldofwarcraft.com/forever-kr/icons/56/135151.jpg|601|2
+249455|진은 도관|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134922.jpg|2156|4
+249456|뒤틀린 정수 단지|3|https://render.worldofwarcraft.com/forever-kr/icons/56/4638472.jpg|2156|4
+249469|얼어붙은 산의 정수|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134131.jpg|1500|4
+249470|불타는 산의 정수|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134128.jpg|1500|4
+249473|휴면 중인 산의 정수|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134094.jpg|1500|4
+249726|아제로시움 주괴|2|https://render.worldofwarcraft.com/forever-kr/icons/56/612100.jpg|3000|7
+249796|하이잘 열매|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133996.jpg|150|0
+249866|왕실 차|1|https://render.worldofwarcraft.com/forever-kr/icons/56/132802.jpg|1|0
+249867|뿌리 차|1|https://render.worldofwarcraft.com/forever-kr/icons/56/132802.jpg|1|0
+249868|구호의 차|1|https://render.worldofwarcraft.com/forever-kr/icons/56/132802.jpg|1|0
+249869|햇살 차|1|https://render.worldofwarcraft.com/forever-kr/icons/56/132802.jpg|1|0
+249870|현자의 차|1|https://render.worldofwarcraft.com/forever-kr/icons/56/132802.jpg|1|0
+249871|맹독 스무디|1|https://render.worldofwarcraft.com/forever-kr/icons/56/132808.jpg|1|0
+249872|끈적한 스무디|1|https://render.worldofwarcraft.com/forever-kr/icons/56/4621577.jpg|1|0
+249873|므르그옳 스므디|1|https://render.worldofwarcraft.com/forever-kr/icons/56/4621583.jpg|1|0
+249874|석회질 스무디|1|https://render.worldofwarcraft.com/forever-kr/icons/56/4621575.jpg|1|0
+249875|매운 스무디|1|https://render.worldofwarcraft.com/forever-kr/icons/56/4621586.jpg|1|0
+249876|사악한 스무디|1|https://render.worldofwarcraft.com/forever-kr/icons/56/4621578.jpg|1|0
+250065|맛 좋은 수사슴 슬라이더|1|https://render.worldofwarcraft.com/forever-kr/icons/56/237335.jpg|150|0
+250066|치솟는 팜플로나|1|https://render.worldofwarcraft.com/forever-kr/icons/56/350562.jpg|5|0
+250067|박쥐 아셰|1|https://render.worldofwarcraft.com/forever-kr/icons/56/237329.jpg|10|0
+250068|맛 좋은 거북이 스튜|1|https://render.worldofwarcraft.com/forever-kr/icons/56/651567.jpg|6|0
+250069|후추 양념 옆구리살|1|https://render.worldofwarcraft.com/forever-kr/icons/56/350563.jpg|25|0
+250070|곰 브루스케타|1|https://render.worldofwarcraft.com/forever-kr/icons/56/1387649.jpg|25|0
+250071|김이 피어오르는 수사슴 스테이크|1|https://render.worldofwarcraft.com/forever-kr/icons/56/350558.jpg|10|0
+250072|신속 타격 스테이크|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134005.jpg|40|0
+250073|성난 랩터 갈비|1|https://render.worldofwarcraft.com/forever-kr/icons/56/1387664.jpg|125|0
+250074|곰 브리스켓|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134003.jpg|125|0
+250075|태고의 랩터 고기찜|1|https://render.worldofwarcraft.com/forever-kr/icons/56/237337.jpg|10|0
+250076|랩터 고기말이|1|https://render.worldofwarcraft.com/forever-kr/icons/56/350564.jpg|10|0
+250077|두 번 양념한 랩터 조각|1|https://render.worldofwarcraft.com/forever-kr/icons/56/1387662.jpg|9|0
+250078|거대한 스크램블드 에그|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133748.jpg|18|0
+250079|맛있는 랩터 한입요리|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134024.jpg|10|0
+250080|아침 오믈렛|1|https://render.worldofwarcraft.com/forever-kr/icons/56/651570.jpg|6|0
+250081|조개 링귀니|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133748.jpg|10|0
+250328|교활의 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134794.jpg|125|0
+250329|결사단원의 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/967529.jpg|125|0
+250330|최하급 성직자의 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/967524.jpg|25|0
+250331|하급 성직자의 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134752.jpg|50|0
+250332|성직자의 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134764.jpg|75|0
+250333|상급 성직자의 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134777.jpg|100|0
+250334|인내의 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134824.jpg|75|0
+250335|상급 인내의 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134825.jpg|100|0
+250336|사악한 재생의 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/967526.jpg|125|0
+250337|올빼미의 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134792.jpg|125|0
+250338|현자의 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134793.jpg|125|0
+250339|최하급 마법사의 피 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/967519.jpg|25|0
+250340|하급 마법사의 피 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134750.jpg|50|0
+250341|상급 마법사의 피 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134796.jpg|100|0
+250343|자연 강화의 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134877.jpg|125|0
+250344|최하급 정신력의 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134736.jpg|25|0
+250345|하급 정신력의 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134737.jpg|50|0
+250346|정신력의 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134738.jpg|75|0
+250347|상급 정신력의 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134739.jpg|100|0
+250348|고래의 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134791.jpg|125|0
+250349|힘의 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134838.jpg|75|0
+250350|야성의 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134789.jpg|125|0
+250351|회색곰의 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134788.jpg|125|0
+250353|하급 지능의 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134823.jpg|50|0
+250354|지능의 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134824.jpg|75|0
+250368|조제법: 성직자의 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg||9
+250370|조제법: 인내의 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg||9
+250382|조제법: 정신력의 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg||9
+250389|조제법: 지능의 비약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg||9
+250483|순은 장화|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132535.jpg|1267|4
+250484|순은 다리보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134583.jpg|1908|4
+250485|순은 건틀릿|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132939.jpg|957|4
+250486|순은 어깨보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/135040.jpg|490|4
+250487|순은 가슴보호갑|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132631.jpg|485|4
+250503|역전용사의 장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132546.jpg|1054|4
+250504|경비병의 장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132544.jpg|1057|4
+250505|수호자의 장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132546.jpg|1061|4
+250506|수행사제의 장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132545.jpg|1065|4
+250507|십자군 장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132548.jpg|1069|4
+250508|역전용사의 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132960.jpg|487|4
+250509|경비병의 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132949.jpg|489|4
+250510|수호자의 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132960.jpg|504|4
+250511|수행사제의 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132945.jpg|506|4
+250512|성전사의 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132946.jpg|508|4
+250513|역전용사의 사슬 허리띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132506.jpg|335|4
+250514|경비병의 사슬 허리띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132504.jpg|336|4
+250515|수호자의 사슬 허리띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132506.jpg|337|4
+250516|수행사제의 사슬 허리띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132512.jpg|339|4
+250517|성전사의 사슬 허리띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132511.jpg|340|4
+250518|역전용사의 은도금 사슬 셔츠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132629.jpg|2464|4
+250519|경비병의 은도금 사슬 셔츠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132631.jpg|2473|4
+250520|수호자의 은도금 사슬 셔츠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132629.jpg|2482|4
+250521|수행사제의 은도금 사슬 셔츠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132630.jpg|2491|4
+250522|성전사의 은도금 사슬 셔츠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132631.jpg|2500|4
+250523|역전용사의 은도금 사슬 다리보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134657.jpg|3340|4
+250524|경비병의 은도금 사슬 다리보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134668.jpg|3352|4
+250525|수호자의 은도금 사슬 다리보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134657.jpg|3363|4
+250526|수행사제의 은도금 사슬 다리보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134662.jpg|3137|4
+250527|성전사의 은도금 사슬 다리보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134665.jpg|3149|4
+250528|역전용사의 은도금 사슬 투구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/133141.jpg|1439|4
+250529|경비병의 은도금 사슬 투구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/133140.jpg|1444|4
+250530|수호자의 은도금 사슬 투구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/133141.jpg|1450|4
+250531|수행사제의 은도금 사슬 투구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/133138.jpg|1455|4
+250532|성전사의 은도금 사슬 투구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/133139.jpg|1460|4
+250533|경화된 황금 흉갑|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132628.jpg|3929|4
+250534|경화된 황금 장화|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132546.jpg|3268|4
+250535|경화된 황금 팔보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/236977.jpg|2634|4
+250536|경화된 황금 다리보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134665.jpg|5711|4
+250537|경화된 황금 코이프|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133141.jpg|5036|4
+250538|경화된 황금 건틀릿|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132963.jpg|3354|4
+250539|경화된 황금 견갑|2|https://render.worldofwarcraft.com/forever-kr/icons/56/135059.jpg|5073|4
+250540|빛나는 미스릴 가슴보호갑|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132736.jpg|11586|4
+250541|빛나는 미스릴 견갑|2|https://render.worldofwarcraft.com/forever-kr/icons/56/135060.jpg|8704|4
+250542|빛나는 미스릴 장화|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132583.jpg|8110|4
+250543|빛나는 미스릴 투구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133137.jpg|10255|4
+250544|빛나는 미스릴 바지|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134692.jpg|14716|4
+250545|빛나는 미스릴 건틀릿|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132962.jpg|7428|4
+250561|장교의 발덮개|3|https://render.worldofwarcraft.com/forever-kr/icons/56/457761.jpg|15856|4
+250562|파수꾼의 발덮개|3|https://render.worldofwarcraft.com/forever-kr/icons/56/457763.jpg|15918|4
+250563|보초병의 발덮개|3|https://render.worldofwarcraft.com/forever-kr/icons/56/457760.jpg|15979|4
+250564|완벽의 발덮개|3|https://render.worldofwarcraft.com/forever-kr/icons/56/457762.jpg|16041|4
+250565|심판관의 발덮개|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132586.jpg|16101|4
+250566|장교의 건틀릿|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132974.jpg|3850|4
+250567|파수꾼의 건틀릿|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132956.jpg|3864|4
+250568|보초병의 건틀릿|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132973.jpg|3878|4
+250569|완벽의 건틀릿|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132960.jpg|3893|4
+250570|심판관의 건틀릿|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132964.jpg|3908|4
+250571|장교의 허리보호대|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132509.jpg|13177|4
+250572|파수꾼의 허리보호대|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236895.jpg|13225|4
+250573|보초병의 허리보호대|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132518.jpg|13274|4
+250574|완벽의 허리보호대|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132497.jpg|13677|4
+250575|심판관의 허리보호대|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132502.jpg|13726|4
+250576|장교의 견갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/135044.jpg|12276|4
+250577|파수꾼의 견갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/135043.jpg|12320|4
+250578|보초병의 견갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/135034.jpg|12364|4
+250579|완벽의 견갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/135051.jpg|12408|4
+250580|심판관의 견갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/135053.jpg|12450|4
+250581|장교의 손목보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236960.jpg|9390|4
+250582|파수꾼의 손목보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236962.jpg|9426|4
+250583|보초병의 손목보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132613.jpg|9462|4
+250584|완벽의 손목보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236955.jpg|9498|4
+250585|심판관의 손목보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236958.jpg|9535|4
+250586|축복받은 판금 견갑|2|https://render.worldofwarcraft.com/forever-kr/icons/56/135041.jpg|13467|4
+250587|축복받은 판금 장화|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132584.jpg|13517|4
+250588|축복받은 판금 건틀릿|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132963.jpg|10241|4
+250589|황제의 판금 건틀릿|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132964.jpg|12244|4
+250590|축복받은 판금 팔보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132618.jpg|12621|4
+250591|축복받은 판금 다리보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134680.jpg|28034|4
+250592|축복받은 판금 허리띠|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132500.jpg|14148|4
+250593|축복받은 판금 투구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133126.jpg|22196|4
+250594|축복받은 판금 가슴보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132738.jpg|31247|4
+250595|농축된 토륨 가슴보호갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132746.jpg|39509|4
+250596|농축된 토륨 다리보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134686.jpg|41634|4
+250597|농축된 토륨 투구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/133078.jpg|31277|4
+250598|용사의 다리갑옷|4|https://render.worldofwarcraft.com/forever-kr/icons/56/134678.jpg|50706|4
+250599|굳건한 투구|4|https://render.worldofwarcraft.com/forever-kr/icons/56/133124.jpg|38092|4
+250600|순교자의 다리갑옷|4|https://render.worldofwarcraft.com/forever-kr/icons/56/134697.jpg|51067|4
+250601|구원의 가슴보호갑|4|https://render.worldofwarcraft.com/forever-kr/icons/56/132744.jpg|46368|4
+250602|청동너클|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132938.jpg|1562|2
+250603|청동 뾰족창|2|https://render.worldofwarcraft.com/forever-kr/icons/56/135128.jpg|488|2
+250604|무쇠 주먹|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132945.jpg|4754|2
+250605|강철 창|2|https://render.worldofwarcraft.com/forever-kr/icons/56/135131.jpg|2501|2
+250606|무쇠 샛별둔기|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133490.jpg|9416|2
+250607|미스릴 쇼트소드|2|https://render.worldofwarcraft.com/forever-kr/icons/56/135641.jpg|11906|2
+250608|미스릴 전쟁망치|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133040.jpg|4356|2
+250609|미스릴 발톱|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134295.jpg|4079|2
+250610|미스릴 클레이모어|2|https://render.worldofwarcraft.com/forever-kr/icons/56/135324.jpg|20470|2
+250611|미스릴 스틸레토|2|https://render.worldofwarcraft.com/forever-kr/icons/56/135641.jpg|4133|2
+250612|충전된 미스릴 전투도끼|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132400.jpg|10273|2
+250613|토륨 거대철퇴|3|https://render.worldofwarcraft.com/forever-kr/icons/56/133047.jpg|48384|2
+250614|토륨 권투장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132945.jpg|38843|2
+250615|토륨 도끼장창|3|https://render.worldofwarcraft.com/forever-kr/icons/56/135128.jpg|54752|2
+250616|과감한 손칼|2|https://render.worldofwarcraft.com/forever-kr/icons/56/135637.jpg|40772|2
+250617|폭풍절단기|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132395.jpg|74598|2
+250618|바그 나크|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134296.jpg|59891|2
+250619|군단병 글레이브|3|https://render.worldofwarcraft.com/forever-kr/icons/56/135128.jpg|75130|2
+250932|최하급 주문 작렬 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/967557.jpg|1|0
+250933|하급 주문 작렬 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/463545.jpg|25|0
+250934|주문 작렬 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/463921.jpg|25|0
+250935|상급 주문 작렬 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/464027.jpg|1|0
+250936|최상급 주문 작렬 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/463859.jpg|1|0
+250937|일급 주문 작렬 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/463929.jpg|1|0
+250938|최하급 광기의 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/967555.jpg|1|0
+250939|하급 광기의 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/463548.jpg|1|0
+250940|광기의 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/463922.jpg|1|0
+250941|상급 광기의 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/464024.jpg|1|0
+250942|최상급 광기의 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/463863.jpg|1|0
+250943|일급 광기의 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/463931.jpg|1|0
+250944|최하급 치유사의 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/967556.jpg|1|0
+250945|하급 치유사의 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/463547.jpg|1|0
+250946|치유사의 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/463925.jpg|1|0
+250947|상급 치유사의 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/464026.jpg|1|0
+250948|최상급 치유사의 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/463860.jpg|1|0
+250949|일급 치유사의 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/463927.jpg|1|0
+250950|맹독성 피의 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134799.jpg|1|0
+250951|부식성 매연 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/967550.jpg|1|0
+250952||||||20799
+250953|용불꽃 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134813.jpg|1|0
+250954|정기 정화의 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/2057575.jpg|1|0
+250955|야수 사냥의 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/2057578.jpg|1|0
+250980|조제법: 최상급 주문 작렬 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg||9
+250988|조제법: 최하급 치유사의 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg||9
+250989|조제법: 하급 치유사의 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg||9
+250992|조제법: 최상급 치유사의 물약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg||9
+251290|군단석 주괴|2|https://render.worldofwarcraft.com/forever-kr/icons/56/1416159.jpg|5000|7
+251291|육중한 토륨 주괴|2|https://render.worldofwarcraft.com/forever-kr/icons/56/348540.jpg|1500|7
+251524|엉뚱지느러미|1|https://render.worldofwarcraft.com/forever-kr/icons/56/237319.jpg|4|7
+251525|맵싸한 엉뚱지느러미 별미|1|https://render.worldofwarcraft.com/forever-kr/icons/56/237320.jpg|5|0
+252428|싸움꾼의 가죽 허리띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132493.jpg||4
+252429|덫사냥꾼의 가죽 허리띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132494.jpg||4
+252430|파수병의 가죽 허리띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132513.jpg||4
+252431|토템술사의 가죽 허리띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132495.jpg||4
+252432|폭풍기수의 가죽 허리띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132505.jpg||4
+252433|지혜의 가죽 허리띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132495.jpg||4
+252436|신비한 일반 방어구 키트|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133609.jpg||0
+252437|강인한 일반 방어구 키트|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133609.jpg||0
+252439|싸움꾼의 가죽 장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132543.jpg||4
+252440|덫사냥꾼의 가죽 장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132561.jpg||4
+252441|파수병의 가죽 장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132564.jpg||4
+252442|토템술사의 가죽 장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132555.jpg||4
+252443|폭풍기수의 가죽 장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132548.jpg||4
+252444|지혜의 가죽 장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132546.jpg||4
+252447|파수병의 가죽 두건|3|https://render.worldofwarcraft.com/forever-kr/icons/56/133150.jpg||4
+252448|토템술사의 가죽 두건|3|https://render.worldofwarcraft.com/forever-kr/icons/56/133117.jpg||4
+252449|산악인의 가죽 장화|2|https://render.worldofwarcraft.com/forever-kr/icons/56/346946.jpg||4
+252450|파수병의 가죽 튜닉|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132722.jpg||4
+252451|토템술사의 가죽 튜닉|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132717.jpg||4
+252452|신비한 고급 방어구 키트|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133610.jpg||0
+252453|강인한 고급 방어구 키트|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133610.jpg||0
+252457|파수병의 가죽 킬트|3|https://render.worldofwarcraft.com/forever-kr/icons/56/443367.jpg||4
+252458|토템술사의 가죽 다리보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134581.jpg||4
+252462|신비한 두꺼운 방어구 키트|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133602.jpg||0
+252463|강인한 두꺼운 방어구 키트|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133602.jpg||0
+252467|푸른 고급가죽 신발|2|https://render.worldofwarcraft.com/forever-kr/icons/56/360286.jpg||4
+252468|배회자의 가죽 장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132549.jpg||4
+252469|잠행자의 가죽 장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/340526.jpg||4
+252470|감시관의 가죽 장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132538.jpg||4
+252471|하늘소환사의 가죽 장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/461795.jpg||4
+252472|치유사의 가죽 장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132560.jpg||4
+252473|배회자의 가죽 허리보호대|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236896.jpg||4
+252474|잠행자의 가죽 허리보호대|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236918.jpg||4
+252475|감시관의 가죽 허리보호대|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132493.jpg||4
+252476|하늘소환사의 가죽 허리보호대|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236919.jpg||4
+252477|치유사의 가죽 허리보호대|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132505.jpg||4
+252478|푸른 고급가죽 바지|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134646.jpg||4
+252479|악의의 가죽 장화|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132548.jpg||4
+252480|푸른 고급가죽 갑옷|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132722.jpg||4
+252481|푸른 고급가죽 허리띠|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132492.jpg||4
+252482|푸른 고급가죽 모자|2|https://render.worldofwarcraft.com/forever-kr/icons/56/5221395.jpg||4
+252483|여명의 갑옷|4|https://render.worldofwarcraft.com/forever-kr/icons/56/132723.jpg||4
+252484|나무구렁 튜닉|4|https://render.worldofwarcraft.com/forever-kr/icons/56/132715.jpg||4
+252485|전투곰 투구|4|https://render.worldofwarcraft.com/forever-kr/icons/56/133133.jpg||4
+252486|무쇠깃털 다리보호구|4|https://render.worldofwarcraft.com/forever-kr/icons/56/134651.jpg||4
+252487|신비한 튼튼한 방어구 키트|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133604.jpg||0
+252488|강인한 튼튼한 방어구 키트|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133604.jpg||0
+252494|싸움꾼의 가죽 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132955.jpg||4
+252495|덫사냥꾼의 가죽 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132944.jpg||4
+252496|파수병의 가죽 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132958.jpg||4
+252497|토템술사의 가죽 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132946.jpg||4
+252498|폭풍기수의 가죽 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132958.jpg||4
+252499|지혜의 가죽 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132983.jpg||4
+252504|싸움꾼의 가죽 두건|3|https://render.worldofwarcraft.com/forever-kr/icons/56/133133.jpg||4
+252505|덫사냥꾼의 가죽 두건|3|https://render.worldofwarcraft.com/forever-kr/icons/56/133135.jpg||4
+252506|폭풍기수의 가죽 두건|3|https://render.worldofwarcraft.com/forever-kr/icons/56/133131.jpg||4
+252507|지혜의 가죽 두건|3|https://render.worldofwarcraft.com/forever-kr/icons/56/133135.jpg||4
+252508|싸움꾼의 가죽 튜닉|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132717.jpg||4
+252509|덫사냥꾼의 가죽 튜닉|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132716.jpg||4
+252510|폭풍기수의 가죽 튜닉|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132717.jpg||4
+252511|지혜의 가죽 튜닉|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132716.jpg||4
+252516|싸움꾼의 가죽 다리보호대|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134644.jpg||4
+252517|덫사냥꾼의 가죽 다리보호대|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134585.jpg||4
+252518|폭풍기수의 가죽 킬트|3|https://render.worldofwarcraft.com/forever-kr/icons/56/323424.jpg||4
+252519|지혜의 가죽 다리보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134582.jpg||4
+252524|배회자의 가죽 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132952.jpg||4
+252525|잠행자의 가죽 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132956.jpg||4
+252526|추적자의 가죽 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132974.jpg||4
+252527|감시관의 가죽 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132952.jpg||4
+252528|척후병의 가죽 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132956.jpg||4
+252529|하늘소환사의 가죽 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132948.jpg||4
+252530|치유사의 가죽 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132954.jpg||4
+252534|배회자의 가죽 어깨보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/135048.jpg||4
+252535|잠행자의 가죽 어깨보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/2357691.jpg||4
+252536|감시관의 가죽 어깨보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/135037.jpg||4
+252537|하늘소환사의 가죽 어깨보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/135056.jpg||4
+252538|치유사의 가죽 어깨보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/135048.jpg||4
+252539|배회자의 가죽 팔보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236956.jpg||4
+252540|잠행자의 가죽 팔보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236956.jpg||4
+252541|감시관의 가죽 팔보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236957.jpg||4
+252542|하늘소환사의 가죽 팔보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236958.jpg||4
+252543|치유사의 가죽 팔보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132606.jpg||4
+252544|무늬새김 가죽 허리띠|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132493.jpg||4
+252545|무늬새김 가죽 장화|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132549.jpg||4
+252546|푸른 고급가죽 장갑|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132951.jpg||4
+252552|무늬새김 가죽 갑옷|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132723.jpg||4
+252553|무늬새김 가죽 건틀릿|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132961.jpg||4
+252554|푸른 고급가죽 어깨보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/135056.jpg||4
+252555|무늬새김 가죽 왕관|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133135.jpg||4
+252556|악의의 가죽 어깨보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/135040.jpg||4
+252557|무늬새김 가죽 팔보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/236963.jpg||4
+252558|무늬새김 가죽 견장|2|https://render.worldofwarcraft.com/forever-kr/icons/56/135039.jpg||4
+252559|푸른 고급가죽 팔보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/236958.jpg||4
+252560|무늬새김 가죽 바지|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134590.jpg||4
+252561|살아있는 왕관|4|https://render.worldofwarcraft.com/forever-kr/icons/56/133134.jpg||4
+252566|추적자의 쇠사슬 어깨보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/135049.jpg||4
+252567|하늘소환사의 쇠사슬 어깨보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/135043.jpg||4
+252568|척후병의 쇠사슬 어깨보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/135054.jpg||4
+252569|치유사의 쇠사슬 어깨보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/135039.jpg||4
+252570|추적자의 쇠사슬 팔보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236987.jpg||4
+252571|하늘소환사의 쇠사슬 팔보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236967.jpg||4
+252572|척후병의 쇠사슬 팔보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236986.jpg||4
+252573|치유사의 쇠사슬 팔보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132601.jpg||4
+252574|유연한 전갈 장화|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132550.jpg||4
+252575|충전된 전갈 허리띠|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132511.jpg||4
+252576|추적자의 쇠사슬 발덮개|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132555.jpg||4
+252577|하늘소환사의 쇠사슬 발덮개|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132555.jpg||4
+252578|척후병의 쇠사슬 발덮개|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132556.jpg||4
+252579|치유사의 쇠사슬 발덮개|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132545.jpg||4
+252580|유연한 전갈 다리보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134661.jpg||4
+252581|충전된 전갈 투구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133141.jpg||4
+252582|유연한 전갈 팔보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/236962.jpg||4
+252583|충전된 전갈 어깨보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/135045.jpg||4
+252588|추적자의 쇠사슬 허리띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132506.jpg||4
+252589|하늘소환사의 쇠사슬 허리띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132511.jpg||4
+252590|척후병의 쇠사슬 허리띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236905.jpg||4
+252591|치유사의 쇠사슬 허리띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236897.jpg||4
+252592|유연한 전갈 어깨보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/135034.jpg||4
+252593|충전된 전갈 팔보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/236982.jpg||4
+252594|두꺼운 전갈 장화|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132578.jpg||4
+252595|유연한 전갈 허리띠|2|https://render.worldofwarcraft.com/forever-kr/icons/56/236900.jpg||4
+252596|충전된 전갈 건틀릿|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132964.jpg||4
+252597|유연한 전갈 투구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133136.jpg||4
+252598|충전된 전갈 조끼|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132628.jpg||4
+252599|유연한 전갈 조끼|2|https://render.worldofwarcraft.com/forever-kr/icons/56/457826.jpg||4
+252600|충전된 전갈 다리보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134667.jpg||4
+252601|유연한 전갈 발덮개|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132547.jpg||4
+252602|충전된 전갈 장화|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132549.jpg||4
+252603|붉은용비늘 다리보호구|4|https://render.worldofwarcraft.com/forever-kr/icons/56/134661.jpg||4
+252604|푸른용비늘 투구|4|https://render.worldofwarcraft.com/forever-kr/icons/56/133077.jpg||4
+252605|검은용비늘 투구|4|https://render.worldofwarcraft.com/forever-kr/icons/56/133077.jpg||4
+252762|도안: 암색 가죽 장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|125|9
+252764|도안: 달빛너울 장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|125|9
+252783|도안: 신비한 일반 방어구 키트|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|125|9
+252784|도안: 강인한 일반 방어구 키트|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|125|9
+252811|도안: 신비한 고급 방어구 키트|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|500|9
+252812|도안: 강인한 고급 방어구 키트|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|500|9
+252826|도안: 배회자의 가죽 허리띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|500|9
+252828|도안: 추적자의 가죽 허리띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|500|9
+252830|도안: 척후병의 가죽 허리띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|500|9
+252831|도안: 하늘소환사의 가죽 허리띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|500|9
+252843|도안: 배회자의 가죽 신발|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|1125|9
+252846|도안: 하늘소환사의 가죽 신발|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|1125|9
+252858|도안: 무늬새김 가죽 허리띠|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|3000|9
+252865|도안: 무늬새김 가죽 장화|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|3000|9
+252866|도안: 푸른 고급가죽 장갑|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|3000|9
+252867|도안: 배회자의 가죽 건틀릿|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|4000|9
+252869|도안: 감시관의 가죽 건틀릿|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|4000|9
+252870|도안: 하늘소환사의 가죽 건틀릿|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|4000|9
+252871|도안: 치유사의 가죽 건틀릿|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|4000|9
+252878|도안: 푸른 고급가죽 바지|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|5000|9
+252879|도안: 악의의 가죽 장화|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|5000|9
+252881|도안: 푸른 고급가죽 어깨보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|5000|9
+252882|도안: 무늬새김 가죽 왕관|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|5500|9
+252884|도안: 악의의 가죽 어깨보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|6250|9
+252885|도안: 무늬새김 가죽 팔보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|6250|9
+252886|도안: 푸른 고급가죽 허리띠|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|6250|9
+252888|도안: 푸른 고급가죽 팔보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|7500|9
+252889|도안: 무늬새김 가죽 바지|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|7500|9
+252890|도안: 푸른 고급가죽 모자|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|7500|9
+252891|도안: 살아있는 왕관|4|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|7500|9
+252892|도안: 여명의 갑옷|4|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|7500|9
+252893|도안: 나무구렁 튜닉|4|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|7500|9
+252894|도안: 전투곰 투구|4|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|7500|9
+252895|도안: 무쇠깃털 다리보호구|4|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|7500|9
+252897|도안: 하늘소환사의 쇠사슬 장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|1125|9
+252908|도안: 유연한 전갈 장화|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|3000|9
+252909|도안: 충전된 전갈 허리띠|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|3000|9
+252916|도안: 유연한 전갈 팔보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|4000|9
+252918|도안: 추적자의 쇠사슬 건틀릿|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|4000|9
+252919|도안: 하늘소환사의 쇠사슬 건틀릿|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|4000|9
+252920|도안: 척후병의 쇠사슬 건틀릿|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|4000|9
+252921|도안: 치유사의 쇠사슬 건틀릿|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|4000|9
+252926|도안: 유연한 전갈 어깨보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|5000|9
+252927|도안: 충전된 전갈 팔보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|5000|9
+252928|도안: 두꺼운 전갈 장화|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|5000|9
+252929|도안: 유연한 전갈 허리띠|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|5000|9
+252930|도안: 충전된 전갈 건틀릿|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|5000|9
+252931|도안: 유연한 전갈 투구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|5000|9
+252932|도안: 충전된 전갈 조끼|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|5000|9
+252934|도안: 충전된 전갈 다리보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|6250|9
+252935|도안: 유연한 전갈 발덮개|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|7500|9
+252936|도안: 충전된 전갈 장화|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|7500|9
+252937|도안: 붉은용비늘 다리보호구|4|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|7500|9
+252938|도안: 푸른용비늘 투구|4|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|7500|9
+252939|도안: 검은용비늘 투구|4|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|7500|9
+252940|도안: 온전한 전갈 다리보호구|4|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|7500|9
+252942|도안: 강인한 튼튼한 방어구 키트|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134942.jpg|1375|9
+253664|리넨 재료 가방|1|https://render.worldofwarcraft.com/forever-kr/icons/56/348520.jpg|200|1
+253665|도안: 리넨 재료 가방|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|30|9
+253667|양모 재료 가방|1|https://render.worldofwarcraft.com/forever-kr/icons/56/348520.jpg|1250|1
+253668|도안: 양모 재료 가방|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|50|9
+253885|수습 비전술사의 장식띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236919.jpg|174|4
+253887|수습 은빛 성기사단원의 장식띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236918.jpg|176|4
+253889|온전한 장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132560.jpg|351|4
+253891|비단결 장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132558.jpg|320|4
+253893|불꽃 장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132559.jpg|323|4
+253895|그림자 장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132562.jpg|325|4
+253897|진줏빛 장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132539.jpg|328|4
+253899|빛나는 장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132565.jpg|330|4
+253906|도안: 세공된 불꽃 화장복|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|100|9
+253913|온전한 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132950.jpg|327|4
+253915|비단결 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132951.jpg|330|4
+253917|불꽃 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132953.jpg|341|4
+253919|그림자의 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132961.jpg|344|4
+253921|진줏빛 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132954.jpg|346|4
+253923|빛나는 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132955.jpg|349|4
+253925|온전한 장식띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236918.jpg|465|4
+253927|비단결 장식띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236919.jpg|468|4
+253929|불꽃 장식띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236921.jpg|471|4
+253931|그림자 장식띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236918.jpg|429|4
+253933|진줏빛 장식띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236919.jpg|445|4
+253935|빛나는 장식띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236920.jpg|448|4
+253949|온전한 머리장식|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132767.jpg|948|4
+253951|비단결 머리장식|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132767.jpg|955|4
+253953|불꽃 머리장식|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132767.jpg|962|4
+253955|그림자 머리장식|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132767.jpg|970|4
+253957|진줏빛 머리장식|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132767.jpg|977|4
+253959|빛나는 머리장식|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132767.jpg|984|4
+253961|온전한 화장복|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132673.jpg|1643|4
+253963|비단결 화장복|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132644.jpg|1655|4
+253965|불꽃 화장복|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132643.jpg|1548|4
+253967|그림자 화장복|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132689.jpg|1560|4
+253969|진줏빛 화장복|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132692.jpg|1572|4
+253971|빛나는 화장복|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132667.jpg|1584|4
+253973|비단 재료 가방|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133622.jpg|200|1
+253987|온전한 다리보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134581.jpg|2076|4
+253989|비단결 다리보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134588.jpg|2092|4
+253991|불꽃 다리보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134586.jpg|2108|4
+253993|그림자 다리보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134591.jpg|2124|4
+253995|진줏빛 다리보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134590.jpg|2139|4
+253997|빛나는 다리보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134595.jpg|2155|4
+253999|대지의 다리보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134589.jpg|2990|4
+254014|도안: 대지의 비단 끌신|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|295|9
+254015|대지의 비단 두건|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133131.jpg|2675|4
+254016|도안: 대지의 비단 두건|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|315|9
+254017|대지의 비단 장갑|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132958.jpg|2095|4
+254019|대지의 비단 소매장식|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132608.jpg|2279|4
+254020|도안: 대지의 비단 소매장식|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|375|9
+254021|금박 손등싸개|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132963.jpg|2754|4
+254023|부글거리는 손등싸개|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132964.jpg|2773|4
+254025|불타는 손등싸개|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132947.jpg|2528|4
+254027|검은 손등싸개|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132961.jpg||4
+254029|황금 손등싸개|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132957.jpg|2567|4
+254031|찬란하게 빛나는 손등싸개|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132950.jpg|2656|4
+254033|대지의 비단 어깨보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/135056.jpg|3613|4
+254034|도안: 대지의 비단 어깨보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|375|9
+254035|마법매듭 재료 가방|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133622.jpg|200|1
+254042|도안: 불타는 장식끈|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|1500|9
+254048|도안: 찬란하게 빛나는 장식끈|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|1500|9
+254049|황천공물 어깨보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/135053.jpg|6779|4
+254051|황천거품 어깨보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/135033.jpg|6828|4
+254053|황천불꽃 어깨보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/135054.jpg|6879|4
+254055|황천진주 어깨보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/135056.jpg|6928|4
+254057|황천광채 어깨보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/135040.jpg|6979|4
+254059|황천빛 어깨보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/135036.jpg|7028|4
+254061|황천공물 소매장식|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236963.jpg|5835|4
+254063|황천거품 소매장식|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236958.jpg|5463|4
+254065|황천불꽃 소매장식|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236962.jpg|5505|4
+254067|황천진주 소매장식|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132612.jpg|5546|4
+254069|황천광채 소매장식|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236955.jpg|5587|4
+254071|황천빛 소매장식|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236952.jpg|5628|4
+254073|유령매듭 장식끈|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132505.jpg|5359|4
+254074|도안: 유령매듭 장식끈|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|3000|9
+254075|토양매듭 장갑|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132955.jpg|5398|4
+254076|도안: 토양매듭 장갑|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|3000|9
+254077|토양매듭 장식끈|2|https://render.worldofwarcraft.com/forever-kr/icons/56/236905.jpg|5437|4
+254078|도안: 토양매듭 장식끈|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|3000|9
+254079|룬매듭 재료 가방|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133622.jpg|200|1
+254081|금박 허리줄|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132496.jpg|6149|4
+254083|부글거리는 허리줄|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236903.jpg|6196|4
+254085|불타는 허리줄|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236895.jpg|6242|4
+254087|검은 허리줄|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132493.jpg|6289|4
+254089|황금 허리줄|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132521.jpg|6336|4
+254091|찬란하게 빛나는 허리줄|3|https://render.worldofwarcraft.com/forever-kr/icons/56/236918.jpg|6383|4
+254093|토양매듭 장화|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132541.jpg|9030|4
+254094|도안: 토양매듭 장화|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|3500|9
+254096|도안: 금박 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|4000|9
+254098|도안: 부글거리는 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|4000|9
+254102|도안: 검은 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|4000|9
+254104|도안: 황금 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|4000|9
+254106|도안: 찬란하게 빛나는 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|4000|9
+254107|금박 덧신|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132563.jpg|11236|4
+254109|부글거리는 덧신|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132541.jpg|11319|4
+254111|불타는 덧신|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132539.jpg|11704|4
+254113|검은 덧신|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132539.jpg|11787|4
+254115|황금 덧신|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132568.jpg|11870|4
+254117|찬란하게 빛나는 덧신|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132560.jpg|10816|4
+254119|토양매듭 어깨덧옷|2|https://render.worldofwarcraft.com/forever-kr/icons/56/135036.jpg|10205|4
+254120|도안: 토양매듭 어깨덧옷|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|5000|9
+254121|토양매듭 조끼|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132661.jpg|15262|4
+254122|도안: 토양매듭 조끼|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|6250|9
+254123|룬매듭 소매장식|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132612.jpg|7688|4
+254125|토양매듭 다리보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134586.jpg|14756|4
+254126|도안: 토양매듭 다리보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|6250|9
+254127|유령매듭 어깨덧옷|2|https://render.worldofwarcraft.com/forever-kr/icons/56/135040.jpg|12020|4
+254128|도안: 유령매듭 어깨덧옷|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|6250|9
+254129|유령매듭 장화|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132574.jpg|12714|4
+254130|도안: 유령매듭 장화|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|7500|9
+254131|토양매듭 소매장식|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132612.jpg|8536|4
+254132|도안: 토양매듭 소매장식|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|7500|9
+254133|달빛매듭 재료 가방|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133622.jpg|200|1
+254135|유령매듭 두건|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133128.jpg|13637|4
+254137|토양매듭 왕관|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132768.jpg|12426|4
+254138|도안: 토양매듭 왕관|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|7500|9
+254139|끝없는 재료 가방|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133622.jpg|200|1
+254140|도안: 끝없는 재료 가방|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|7500|9
+254684|도안: 폭풍매듭 머리띠|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|1875|9
+254685|도안: 폭풍매듭 어깨보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|2000|9
+254686|도안: 폭풍매듭 장화|2|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|2125|9
+255715|강한 해독제|1|https://render.worldofwarcraft.com/forever-kr/icons/56/132104.jpg|125|7
+255716|간단한 찜질약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/4554333.jpg|28|7
+255717|영리한 찜질약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/4554335.jpg|62|7
+255718|최상급 찜질약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/4554334.jpg|125|7
+255719|강력한 찜질약|1|https://render.worldofwarcraft.com/forever-kr/icons/56/4554332.jpg|500|7
+255720|양모 지혈대|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133675.jpg|50|7
+255721|가죽 지혈대|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133676.jpg|125|7
+255722|외과용 지혈대|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133679.jpg|500|7
+255729|설명서: 일급 치유 물약|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133735.jpg|20000|9
+255731|설명서: 강력한 찜질약|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133735.jpg|25000|9
+258882|낡은 대검|1|https://render.worldofwarcraft.com/forever-kr/icons/56/135335.jpg|20|2
+260784|안전-제일 색인표|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134393.jpg|4|7
+260792|안전-제일 다이너마이트|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133714.jpg|75|0
+260793|안전-제일 구리 폭탄|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133717.jpg|60|0
+260794|초보자용 포장재|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134147.jpg|150|7
+260795|초보자용 구리 폭탄 XL|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133709.jpg|175|0
+260796|미끄럼 방지 안전-제일 충전재|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134260.jpg|200|7
+260797|안전-제일 청동 폭탄|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133717.jpg|200|0
+260798|안전-제일 대형 다이너마이트|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133714.jpg|350|0
+260799|안전-제일 종|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133706.jpg|250|7
+260800|안전제일 양|1|https://render.worldofwarcraft.com/forever-kr/icons/56/538563.jpg|1000|0
+260801|초보자용 내화성 도화선|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133243.jpg|300|7
+260802|초보자용 청동 막자사발|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134535.jpg|2000|4
+260803|초보자용 수류탄|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133714.jpg|350|0
+260804|안전-제일 외피|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133022.jpg|1000|7
+260805|안전-제일 폭탄|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133709.jpg|750|0
+260806|비상 야전 은폐기|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133872.jpg|5000|4
+260807|소형 동물 이동장|1|https://render.worldofwarcraft.com/forever-kr/icons/56/132598.jpg|200|0
+260808||||||20799
+260809|정밀격발 파편 폭탄|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133710.jpg|750|0
+260810|안전-제일 일회용 낙하산|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133763.jpg|4696|4
+260811|노움 군용칼|1|https://render.worldofwarcraft.com/forever-kr/icons/56/237296.jpg|1000|7
+260812|원거리 획득기|3|https://render.worldofwarcraft.com/forever-kr/icons/56/986490.jpg|2000|15
+260813|안전-제일 관|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133016.jpg|1500|7
+260814|안전-제일 총명 다이너마이트|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133714.jpg|500|0
+260815|안전-제일 외장재|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134882.jpg|2000|7
+260816|초보자용 토륨 수류탄|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133716.jpg|1500|0
+260817|초보자용 암흑 폭탄|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133713.jpg|1250|0
+260818|초보자용 마나 폭탄|1|https://render.worldofwarcraft.com/forever-kr/icons/56/136173.jpg|4000|0
+260819|초보자용 야전 순간이동기: 가젯잔|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133860.jpg|5000|4
+260821|초보자용 & 안전-제일 야전 순간이동기: 하이잘 산|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133868.jpg|5000|4
+260822|절대안전 충전식 전지|2|https://render.worldofwarcraft.com/forever-kr/icons/56/465875.jpg|2500|0
+260823|차원 이동기: 하이잘 산|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133864.jpg|5000|15
+260824|노움 꼬꼬댁 변신장치|3|https://render.worldofwarcraft.com/forever-kr/icons/56/133864.jpg|5000|4
+260825|초경량 고블린 글라이더|2|https://render.worldofwarcraft.com/forever-kr/icons/56/237276.jpg||15
+260826||||||20799
+260827|은신기 52|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133862.jpg|5000|0
+260828|안전-제일 니트로 추진기|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133031.jpg|1250|4
+260829|초보자용 전자기 변위기|2|https://render.worldofwarcraft.com/forever-kr/icons/56/3694922.jpg|1250|4
+260830|안전-제일 순간이동기|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133874.jpg|1250|0
+263509|하늘담 수플레|1|https://render.worldofwarcraft.com/forever-kr/icons/56/651570.jpg|100|0
+263511|조리법: 하늘담 수플레|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|50|9
+263512|집게 한입요리|1|https://render.worldofwarcraft.com/forever-kr/icons/56/1508493.jpg|100|0
+263513|조리법: 집게 한입요리|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|50|9
+264012|장인의 계약서: 지혜의 비약|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134327.jpg|1|0
+264013|장인의 계약서: 하급 마나 물약|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134327.jpg|1|0
+264016|장인의 계약서: 하급 민첩의 비약|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134327.jpg|1|0
+264041|장인의 계약서: 암색 가죽 튜닉|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134327.jpg|1|0
+264051|장인의 계약서: 불사조 바지|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134327.jpg|1|0
+264116|장인의 계약서: 악마 사냥의 물약|3|https://render.worldofwarcraft.com/forever-kr/icons/56/134327.jpg|1|0
+264208|설계도: 안전-제일 대형 다이너마이트|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|450|9
+264210|설계도: 안전제일 양|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|500|9
+264212|설계도: 초보자용 청동 막자사발|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|600|9
+264213|설계도: 초보자용 수류탄|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|675|9
+264214|설계도: 안전-제일 외피|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|800|9
+264215|설계도: 안전-제일 폭탄|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|800|9
+264218||||||20799
+264219||||||20799
+264223|설계도: 안전-제일 관|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|4000|9
+264224|설계도: 안전-제일 총명 다이너마이트|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|4000|9
+264225|설계도: 안전-제일 외장재|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|5000|9
+264226|설계도: 초보자용 토륨 수류탄|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|5000|9
+264227|설계도: 초보자용 암흑 폭탄|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|6000|9
+264228|설계도: 초보자용 마나 폭탄|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|6000|9
+264229|설계도: 초보자용 야전 순간이동기: 가젯잔|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|6000|9
+264230|설계도: 초보자용 비상 분할기: 눈망루 마을|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|6000|9
+264231|설계도: 초보자용 & 안전-제일 야전 순간이동기: 하이잘 산|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|6000|9
+267341|달콤발 잼|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133748.jpg|200|0
+268109|선율의 돌풍도약꾼|1|https://render.worldofwarcraft.com/forever-kr/icons/56/2399243.jpg|1|15
+268503|작은 하늘빛 새끼용|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134155.jpg|2500|15
+269900|켄타우로스 깃발 배치 장치|2|https://render.worldofwarcraft.com/forever-kr/icons/56/236362.jpg|500|15
+269902|발굽 모양 발판|1|https://render.worldofwarcraft.com/forever-kr/icons/56/1534178.jpg|100|0
+271655|센달 수습생의 셔츠|1|https://render.worldofwarcraft.com/forever-kr/icons/56/7813752.jpg|1|4
+271675|숲 건달의 셔츠|1|https://render.worldofwarcraft.com/forever-kr/icons/56/7751151.jpg|1|4
+272124|이랄라이 이야기 번역본|1|https://render.worldofwarcraft.com/forever-kr/icons/56/237450.jpg||15
+272941|두꺼운 통나무|1|https://render.worldofwarcraft.com/forever-kr/icons/56/135437.jpg|50000|7
+273050|검은아귀 주머니|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133624.jpg|200|15
+273092|도면: 수리 로봇|2|https://render.worldofwarcraft.com/forever-kr/icons/56/1001491.jpg|375|9
+273097|도면: 바위 정원|2|https://render.worldofwarcraft.com/forever-kr/icons/56/1001491.jpg|375|9
+273101|도면: 숙련 모닥불|2|https://render.worldofwarcraft.com/forever-kr/icons/56/1001491.jpg|30000|9
+273102|설계도: 쿠키의 잔칫상|2|https://render.worldofwarcraft.com/forever-kr/icons/56/1001491.jpg|375|9
+273109|도면: 덫사냥꾼의 작업대|2|https://render.worldofwarcraft.com/forever-kr/icons/56/1001491.jpg|12000|9
+273112|도면: 연금술 실험실|2|https://render.worldofwarcraft.com/forever-kr/icons/56/1001491.jpg|120000|9
+273113|도면: 대가의 가열로|2|https://render.worldofwarcraft.com/forever-kr/icons/56/1001491.jpg|120000|9
+273115|도면: 철 가마|2|https://render.worldofwarcraft.com/forever-kr/icons/56/1001491.jpg|120000|9
+273116|도면: 비전 가열로|2|https://render.worldofwarcraft.com/forever-kr/icons/56/1001491.jpg|120000|9
+273117|도면: 무정부주의자의 작업대|2|https://render.worldofwarcraft.com/forever-kr/icons/56/1001491.jpg|120000|9
+273118|도면: 역병 의사의 실험실|2|https://render.worldofwarcraft.com/forever-kr/icons/56/1001491.jpg|120000|9
+273119|도면: 낚시 오두막|2|https://render.worldofwarcraft.com/forever-kr/icons/56/1001491.jpg|120000|9
+273120|도면: 씨앗 교배기|2|https://render.worldofwarcraft.com/forever-kr/icons/56/1001491.jpg|120000|9
+273121|도면: 바느질 기계|2|https://render.worldofwarcraft.com/forever-kr/icons/56/1001491.jpg|120000|9
+273122|도면: 타오르는 주조소|2|https://render.worldofwarcraft.com/forever-kr/icons/56/1001491.jpg|120000|9
+273124|도면: 베틀|2|https://render.worldofwarcraft.com/forever-kr/icons/56/1001491.jpg|120000|9
+273125|리치의 검지|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133727.jpg|5000|15
+273128|창조자의 불꽃|2|https://render.worldofwarcraft.com/forever-kr/icons/56/237016.jpg|5000|15
+273129|무질서의 정수|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133712.jpg|5000|15
+273130|언데드 동력장치|2|https://render.worldofwarcraft.com/forever-kr/icons/56/1413153.jpg|5000|15
+273131|병에 담긴 비명|2|https://render.worldofwarcraft.com/forever-kr/icons/56/135974.jpg|5000|15
+273295|제철 생선 스테이크|1|https://render.worldofwarcraft.com/forever-kr/icons/56/351501.jpg|7|7
+273636|요리사의 칼|1|https://render.worldofwarcraft.com/forever-kr/icons/56/135649.jpg|60|7
+274030|유연한 자연의 정수|4|https://render.worldofwarcraft.com/forever-kr/icons/56/132119.jpg||7
+274077|석공의 쪽지|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134327.jpg||12
+274273|자연의 정확성 영약|2|https://render.worldofwarcraft.com/forever-kr/icons/56/463902.jpg|5000|0
+274274|자연의 공격성 영약|2|https://render.worldofwarcraft.com/forever-kr/icons/56/463898.jpg|5000|0
+274275|자연의 정밀함 영약|2|https://render.worldofwarcraft.com/forever-kr/icons/56/463900.jpg|5000|0
+274276|자연의 신속함 영약|2|https://render.worldofwarcraft.com/forever-kr/icons/56/463901.jpg|5000|0
+274490|켄타우로스 발굽보온화|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132539.jpg|7110|4
+274971|짭짤한 해산물 스튜|1|https://render.worldofwarcraft.com/forever-kr/icons/56/461131.jpg|12|0
+274976|평범한 창백엄니|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133972.jpg|75|0
+275067|냉기칼날 주입의 두루마리|2|https://render.worldofwarcraft.com/forever-kr/icons/56/4549168.jpg|75|0
+275604|맹독분출 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132952.jpg|9017|4
+275605|맹독분출 장식끈|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132514.jpg|9050|4
+275606|맹독분출 발보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132561.jpg|13626|4
+275607|무리지기의 장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132951.jpg|9117|4
+275608|무리지기의 장식끈|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132492.jpg|9149|4
+275609|무리지기의 발보호구|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132558.jpg|13774|4
+275610|부정물집 발톱|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132959.jpg|11612|4
+275611|부정물집 요대|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132498.jpg|11655|4
+275612|부정물집 장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132540.jpg|17451|4
+275613|군락파괴자의 발톱|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132958.jpg|11738|4
+275614|군락파괴자의 요대|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132504.jpg|11780|4
+275615|군락파괴자의 장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132541.jpg|16390|4
+275616|비늘내장 속박장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132946.jpg|13126|4
+275617|비늘내장 허리띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132509.jpg|13176|4
+275618|비늘내장 발보호대|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132554.jpg|19928|4
+275620|무리감시자의 허리띠|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132507.jpg|13325|4
+275621|무리감시자의 발보호대|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132555.jpg|20152|4
+275622|선혈칼날 손장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132965.jpg|15752|4
+275623|선혈칼날 지지대|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132522.jpg|15809|4
+275624|선혈칼날 디딤장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132589.jpg|23622|4
+275625|무리군주의 손장갑|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132963.jpg|15927|4
+275626|무리군주의 지지대|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132523.jpg|15986|4
+275627|무리군주의 디딤장화|3|https://render.worldofwarcraft.com/forever-kr/icons/56/132588.jpg|23882|4
+275682|민감한 수액괴물|1|https://render.worldofwarcraft.com/forever-kr/icons/56/3459153.jpg|1|15
+276101|지즈플링크의 장보기 목록|0|https://render.worldofwarcraft.com/forever-kr/icons/56/134944.jpg||15
+276992|구름 창공벼림 쇠사슬갑옷|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7737715.jpg||4
+276993|구름 창공벼림 손목보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7737713.jpg||4
+276994|구름 창공벼림 건틀릿|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7737716.jpg||4
+276995|구름 창공벼림 사슬|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7737711.jpg||4
+276996|구름 창공벼림 다리보호대|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7737718.jpg||4
+276997|구름 창공벼림 경갑|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7737712.jpg||4
+276998|구름 돌풍매듭 멜빵|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7731374.jpg||4
+276999|구름 돌풍매듭 팔보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7731372.jpg||4
+277000|구름 돌풍매듭 장갑|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7731375.jpg||4
+277001|구름 돌풍매듭 허리띠|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7731370.jpg||4
+277002|구름 돌풍매듭 긴바지|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7731377.jpg||4
+277003|구름 돌풍매듭 장화|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7731371.jpg||4
+277004|구름 바람묶음 웃옷|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7734196.jpg||4
+277005|구름 바람묶음 손목보호대|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7734194.jpg||4
+277006|구름 바람묶음 반장갑|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7734215.jpg||4
+277007|구름 바람묶음 허리끈|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7734168.jpg||4
+277008|구름 바람묶음 바지|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7734217.jpg||4
+277009|구름 바람묶음 발등싸개|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7734169.jpg||4
+277010|구름 폭풍매듭 조끼|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7758822.jpg||4
+277011|구름 폭풍매듭 소매장식|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7758820.jpg||4
+277012|구름 폭풍매듭 손등싸개|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7758823.jpg||4
+277013|구름 폭풍매듭 장식끈|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7758818.jpg||4
+277014|구름 폭풍매듭 다리보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7758825.jpg||4
+277015|구름 폭풍매듭 신발|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7758819.jpg||4
+277016|하늘빛 창공벼림 쇠사슬갑옷|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7737715.jpg||4
+277017|하늘빛 창공벼림 손목보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7737713.jpg||4
+277018|하늘빛 창공벼림 건틀릿|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7737716.jpg||4
+277019|하늘빛 창공벼림 사슬|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7737711.jpg||4
+277020|하늘빛 창공벼림 다리보호대|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7737718.jpg||4
+277021|하늘빛 창공벼림 경갑|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7737712.jpg||4
+277022|하늘빛 돌풍매듭 멜빵|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7731374.jpg||4
+277023|하늘빛 돌풍매듭 팔보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7731372.jpg||4
+277024|하늘빛 돌풍매듭 장갑|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7731375.jpg||4
+277025|하늘빛 돌풍매듭 허리띠|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7731370.jpg||4
+277026|하늘빛 돌풍매듭 긴바지|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7731377.jpg||4
+277027|하늘빛 돌풍매듭 장화|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7731371.jpg||4
+277028|하늘빛 바람묶음 웃옷|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7734196.jpg||4
+277029|하늘빛 바람묶음 손목보호대|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7734194.jpg||4
+277030|하늘빛 바람묶음 반장갑|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7734215.jpg||4
+277031|하늘빛 바람묶음 허리끈|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7734168.jpg||4
+277032|하늘빛 바람묶음 바지|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7734217.jpg||4
+277033|하늘빛 바람묶음 발등싸개|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7734169.jpg||4
+277034|하늘빛 폭풍매듭 조끼|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7758822.jpg||4
+277035|하늘빛 폭풍매듭 소매장식|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7758820.jpg||4
+277036|하늘빛 폭풍매듭 손등싸개|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7758823.jpg||4
+277037|하늘빛 폭풍매듭 장식끈|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7758818.jpg||4
+277038|하늘빛 폭풍매듭 다리보호구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7758825.jpg||4
+277039|하늘빛 폭풍매듭 신발|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7758819.jpg||4
+277040|구름 창공벼림 투구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7737717.jpg||4
+277041|구름 창공벼림 견갑|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7737719.jpg||4
+277042|구름 돌풍매듭 두건|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7734216.jpg||4
+277043|구름 돌풍매듭 어깨덮개|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7734240.jpg||4
+277044|구름 바람묶음 머리덮개|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7731376.jpg||4
+277045|구름 바람묶음 외투|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7731378.jpg||4
+277046|구름 폭풍매듭 수도두건|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7758824.jpg||4
+277047|구름 폭풍매듭 견장|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7758826.jpg||4
+277048|하늘빛 창공벼림 투구|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7737717.jpg||4
+277049|하늘빛 창공벼림 견갑|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7737719.jpg||4
+277050|하늘빛 돌풍매듭 두건|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7731376.jpg||4
+277051|하늘빛 돌풍매듭 어깨덮개|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7731378.jpg||4
+277052|하늘빛 바람묶음 머리덮개|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7734216.jpg||4
+277053|하늘빛 바람묶음 외투|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7734240.jpg||4
+277054|하늘빛 폭풍매듭 수도두건|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7758824.jpg||4
+277055|하늘빛 폭풍매듭 견장|2|https://render.worldofwarcraft.com/forever-kr/icons/56/7758826.jpg||4
+277132|허수아비골렘 통제 신호 발생기|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133015.jpg|200|0
+277487|뭉치화염 주입의 두루마리|2|https://render.worldofwarcraft.com/forever-kr/icons/56/4549170.jpg|75|0
+277493|고양이 사역마의 두루마리|1|https://render.worldofwarcraft.com/forever-kr/icons/56/4549169.jpg|75|0
+277494|정확도 주입의 두루마리|2|https://render.worldofwarcraft.com/forever-kr/icons/56/4549172.jpg|75|0
+277495|촉진 주입의 두루마리|2|https://render.worldofwarcraft.com/forever-kr/icons/56/4549172.jpg|75|0
+277496|뭉치서리 주입의 두루마리|2|https://render.worldofwarcraft.com/forever-kr/icons/56/4549168.jpg|75|0
+277498|마나검 주입의 두루마리|2|https://render.worldofwarcraft.com/forever-kr/icons/56/4549172.jpg|75|0
+277499|상급 냉동 작렬의 두루마리|1|https://render.worldofwarcraft.com/forever-kr/icons/56/4549168.jpg|200|0
+277500|상급 불꽃 주입의 두루마리|2|https://render.worldofwarcraft.com/forever-kr/icons/56/4549170.jpg|75|0
+277501|상급 냉기 주입의 두루마리|2|https://render.worldofwarcraft.com/forever-kr/icons/56/4549168.jpg|75|0
+277502|정밀함 주입의 두루마리|2|https://render.worldofwarcraft.com/forever-kr/icons/56/4549172.jpg|75|0
+277508|새끼 초원늑대 이동장|1|https://render.worldofwarcraft.com/forever-kr/icons/56/132599.jpg|1500|15
+277533|지옥 마력에 물든 일지|1|https://render.worldofwarcraft.com/forever-kr/icons/56/538444.jpg||15
+277672|조잡한 구리 사슬 장화|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132535.jpg|49|4
+277715|얇은 가죽 재료 가방|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133652.jpg|100|1
+279246|빛의 횃불|4|https://render.worldofwarcraft.com/forever-kr/icons/56/135432.jpg|13687|2
+279247|견실한 성서|4|https://render.worldofwarcraft.com/forever-kr/icons/56/134915.jpg|18929|4
+279248|주입의 성서|4|https://render.worldofwarcraft.com/forever-kr/icons/56/133745.jpg|18929|4
+279249|긴급함의 토템|4|https://render.worldofwarcraft.com/forever-kr/icons/56/5927655.jpg|18929|4
+279250|신속의 우상|4|https://render.worldofwarcraft.com/forever-kr/icons/56/236162.jpg|18929|4
+279251|곰 쌍둥이의 우상|4|https://render.worldofwarcraft.com/forever-kr/icons/56/134233.jpg|18929|4
+279252|세월숲 허리줄|4|https://render.worldofwarcraft.com/forever-kr/icons/56/7699527.jpg|15518|4
+279253|무법자의 목장식|4|https://render.worldofwarcraft.com/forever-kr/icons/56/133694.jpg|21404|4
+279254|세월숲 바지|4|https://render.worldofwarcraft.com/forever-kr/icons/56/134602.jpg|5252|4
+279255|영원의 견갑|4|https://render.worldofwarcraft.com/forever-kr/icons/56/135041.jpg|22503|4
+279256|고요의 손목보호구|4|https://render.worldofwarcraft.com/forever-kr/icons/56/132601.jpg|840|4
+279257|애도의 손보호대|4|https://render.worldofwarcraft.com/forever-kr/icons/56/132945.jpg|17210|4
+279258|야생 가죽 방어구 키트|3|https://render.worldofwarcraft.com/forever-kr/icons/56/4632799.jpg|5000|0
+279259|강철나무 칼날|4|https://render.worldofwarcraft.com/forever-kr/icons/56/135277.jpg|10484|2
+279260|숲 수호자의 도끼|4|https://render.worldofwarcraft.com/forever-kr/icons/56/7957675.jpg|5062|2
+279261|녹지망치|4|https://render.worldofwarcraft.com/forever-kr/icons/56/7957558.jpg|53222|2
+279262|늘푸른 방패|4|https://render.worldofwarcraft.com/forever-kr/icons/56/7956963.jpg|19893|4
+279263|소진된 토륨 발덮개|4|https://render.worldofwarcraft.com/forever-kr/icons/56/132583.jpg|13732|4
+279264|육중한 토륨 건틀릿|4|https://render.worldofwarcraft.com/forever-kr/icons/56/132962.jpg|13149|4
+279265|아제로시움 다리갑옷|4|https://render.worldofwarcraft.com/forever-kr/icons/56/134691.jpg|13732|4
+279266|불타는 유린의 로브|4|https://render.worldofwarcraft.com/forever-kr/icons/56/132658.jpg|21117|4
+279267|마나 깃든 장식끈|4|https://render.worldofwarcraft.com/forever-kr/icons/56/132495.jpg|3262|4
+279269|지옥 단망토|4|https://render.worldofwarcraft.com/forever-kr/icons/56/133753.jpg|9999|4
+279270|대지와 하늘의 망토|4|https://render.worldofwarcraft.com/forever-kr/icons/56/133765.jpg|9999|4
+279271|지옥피 영혼의 가방|4|https://render.worldofwarcraft.com/forever-kr/icons/56/133664.jpg|5000|1
+279272|안전-제일 초정밀 조준경|3|https://render.worldofwarcraft.com/forever-kr/icons/56/3610512.jpg|25000|0
+279273|초호화 저격소총 마크 XVII|4|https://render.worldofwarcraft.com/forever-kr/icons/56/135614.jpg|66347|2
+279277|마시스트라 아뮬렛|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133279.jpg||0
+279450|조각난 휘장|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133599.jpg||15
+279513||||||20799
+279938|덫사냥꾼의 작업대|1|https://render.worldofwarcraft.com/forever-kr/icons/56/5948139.jpg||0
+279940|독소 연구대|1|https://render.worldofwarcraft.com/forever-kr/icons/56/463860.jpg||0
+279943|물레|1|https://render.worldofwarcraft.com/forever-kr/icons/56/4777839.jpg||0
+279944|연마 바퀴|1|https://render.worldofwarcraft.com/forever-kr/icons/56/135243.jpg||0
+279945|바느질 기계|1|https://render.worldofwarcraft.com/forever-kr/icons/56/3622223.jpg||0
+279947|씨앗 교배기|1|https://render.worldofwarcraft.com/forever-kr/icons/56/656440.jpg||0
+279948|바위 정원|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134385.jpg||0
+279949|수리 로봇|1|https://render.worldofwarcraft.com/forever-kr/icons/56/1336885.jpg||0
+279950|재료 로봇|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133871.jpg||0
+279951|역병 의사의 실험실|1|https://render.worldofwarcraft.com/forever-kr/icons/56/4626285.jpg||0
+279952|타오르는 주조소|1|https://render.worldofwarcraft.com/forever-kr/icons/56/5931157.jpg||0
+279955|대가의 가열로|1|https://render.worldofwarcraft.com/forever-kr/icons/56/4374708.jpg||0
+279956|마나 우물|1|https://render.worldofwarcraft.com/forever-kr/icons/56/135738.jpg||0
+279957|쿠키의 잔칫상|1|https://render.worldofwarcraft.com/forever-kr/icons/56/2066011.jpg||0
+279959|베틀|1|https://render.worldofwarcraft.com/forever-kr/icons/56/2067081.jpg||0
+279960|자철석|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134419.jpg||0
+279962|향기 나는 양초|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133751.jpg||0
+279964|온실|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134188.jpg||0
+279965|낚시 선반|1|https://render.worldofwarcraft.com/forever-kr/icons/56/1053359.jpg||0
+279966|낚시 오두막|1|https://render.worldofwarcraft.com/forever-kr/icons/56/132930.jpg||0
+279967|생선 그릇|1|https://render.worldofwarcraft.com/forever-kr/icons/56/4777763.jpg||0
+279968|응급치료 도구|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133681.jpg||0
+279970|발효조|1|https://render.worldofwarcraft.com/forever-kr/icons/56/3566827.jpg||0
+279972|진영 깃발|1|https://render.worldofwarcraft.com/forever-kr/icons/56/132484.jpg||0
+279973|진영 깃발|1|https://render.worldofwarcraft.com/forever-kr/icons/56/132484.jpg||0
+279974|숙련 모닥불 도구|1|https://render.worldofwarcraft.com/forever-kr/icons/56/7808148.jpg||0
+279976|마력 깃든 류트|1|https://render.worldofwarcraft.com/forever-kr/icons/56/4631367.jpg||0
+279978|캠핑 텐트|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134250.jpg||0
+279979|캠핑 의자|1|https://render.worldofwarcraft.com/forever-kr/icons/56/132761.jpg||0
+279981|작은 모닥불 도구|1|https://render.worldofwarcraft.com/forever-kr/icons/56/7808148.jpg||0
+279982|철 가마|1|https://render.worldofwarcraft.com/forever-kr/icons/56/629055.jpg||0
+279985|비전 수거기|1|https://render.worldofwarcraft.com/forever-kr/icons/56/986482.jpg||0
+279987|비전 가열로|1|https://render.worldofwarcraft.com/forever-kr/icons/56/3622205.jpg||0
+279988|모루|1|https://render.worldofwarcraft.com/forever-kr/icons/56/1020356.jpg||0
+279989|무정부주의자의 작업대|1|https://render.worldofwarcraft.com/forever-kr/icons/56/4624728.jpg||0
+279990|연금술 실험실|1|https://render.worldofwarcraft.com/forever-kr/icons/56/4777830.jpg||0
+280306|변덕스러운 허리싸개|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132495.jpg|1710|4
+280307|장치 요대|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132495.jpg|1716|4
+280308|달그락거리는 장식끈|2|https://render.worldofwarcraft.com/forever-kr/icons/56/132523.jpg|1033|4
+280310|헐렁한 고글|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133149.jpg|4987|4
+280311|휘어진 고글|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133149.jpg|3764|4
+280312|눌린 단추 고글|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133149.jpg|3784|4
+280313|찌그러진 고글|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133149.jpg|2201|4
+280795|붉은색 땅다람쥐 호루라기|1|https://render.worldofwarcraft.com/forever-kr/icons/56/132161.jpg|1250|15
+280797|토끼 상자 (북극)|1|https://render.worldofwarcraft.com/forever-kr/icons/56/132762.jpg|500|15
+280801|토끼 상자 (갈색)|1|https://render.worldofwarcraft.com/forever-kr/icons/56/132762.jpg|500|15
+280803|솔부엉이|1|https://render.worldofwarcraft.com/forever-kr/icons/56/132150.jpg|1250|15
+281015|두루마리: 문주 속지 은많 더|1|https://render.worldofwarcraft.com/forever-kr/icons/56/237446.jpg|15|0
+281017|두루마리: 피커 임절|1|https://render.worldofwarcraft.com/forever-kr/icons/56/237446.jpg|15|0
+281018|두루마리: 착도 함모주우|1|https://render.worldofwarcraft.com/forever-kr/icons/56/237446.jpg|15|0
+281282|소소한 한 잔|1|https://render.worldofwarcraft.com/forever-kr/icons/56/4639575.jpg|20000|0
+282026|불굴의 전투 인장|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133358.jpg|1875|4
+282080|화염에 그슬린 인장|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133346.jpg|17157|4
+284282||||||20799
+284587||||||20799
+284869|신성화되지 않은 수류탄|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133709.jpg|1500|0
+284870|설계도: 신성화되지 않은 수류탄|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|3000|9
+284871|조제법: 군단석으로 변환|1|https://render.worldofwarcraft.com/forever-kr/icons/56/134939.jpg|12500|9
+285275|구리 폭탄 주머니|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133626.jpg|821|2
+285276|청동 폭탄 주머니|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133635.jpg|4484|2
+285277|철제 폭탄 주머니|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133640.jpg|13124|2
+285278|검은무쇠 폭탄 주머니|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133629.jpg|26602|2
+285279|갈라진 대장장이 망치|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133057.jpg|1411|2
+285280|미스릴 대장장이 망치|2|https://render.worldofwarcraft.com/forever-kr/icons/56/133057.jpg|7658|2
+285281|아케이나이트 대장장이 망치|3|https://render.worldofwarcraft.com/forever-kr/icons/56/133057.jpg|26186|2
+286152|무쇠비늘 철갑어|1|https://render.worldofwarcraft.com/forever-kr/icons/56/133890.jpg|8|0
+286597||||||20799
+286612||||||20799
+287037||||||20799
+287038||||||20799
+287039||||||20799
+287040||||||20799
+287041||||||20799
+287042||||||20799
+287044||||||20799
+288206||||||20799
