@@ -1396,29 +1396,55 @@ const wishMark=(c,id)=>isWish(c,id)?'<span class="wsh">⭐</span>':'';
 /* 장비 하나에 대한 버튼 묶음: ⚖ 비교 · ⭐ 찜 · ⓘ */
 function itActs(c,id){const on=(c.cmp||[]).includes(id),w=isWish(c,id);return '<div class="cmpa"><button class="btn sm '+(w?'':'ghost')+'" data-a="wish" data-k="'+id+'">'+(w?'⭐ 찜함':'☆ 찜하기')+'</button><button class="btn sm ghost" data-a="cmpadd" data-k="'+id+'">'+(on?'⚖ 비교에서 빼기':'⚖ 비교에 담기')+'</button><button class="btn sm ghost" data-a="info" data-k="'+id+'">ⓘ 얻는 곳</button></div>'}
 /* ===== 장비 비교: 최대 3개 나란히 (지금 착용 장비와도) ===== */
-function cmpSlot(it,c){const b=bestSlot(it,c);if(b)return b.s;const S=SLOTS.find(x=>x[2].includes(it.sl));return S?S[0]:null}
+function cmpSlot(it,c){/* 이미 낀 템은 낀 칸 (반지 2에 낀 템이 반지 1과 견줘지던 것) */const es=c.eq&&SLOTS.find(([q])=>c.eq[q]===it.id);if(es)return es[0];const b=bestSlot(it,c);if(b)return b.s;const S=SLOTS.find(x=>x[2].includes(it.sl));return S?S[0]:null}
 function cmpW(c){const C=D_CLS[c.cls];const csp=(ui.cmpsp&&C.specs.some(x=>x.id===ui.cmpsp))?ui.cmpsp:c.spec;/* 둘째 특성 점수는 둘째 특성 페이지(tal2)로 */return {csp,w:wOf(Object.assign({},c,{spec:csp},csp!==c.spec&&dspOn(c)&&csp===c.spec2?{tal:c.tal2||null,_dsp:2,_spec1:c.spec}:{}))}}
 function cmpBasis(c,csp){const C=D_CLS[c.cls];const role=ROLE[c.cls+'/'+csp]||'';const src=WSRC[c.cls+'/'+csp]||'';
   return '<div class="cmpb2"><span class="k">점수 기준</span><div class="cmpsp">'+C.specs.map(x=>{const r=ROLE[c.cls+'/'+x.id]||'';return '<button class="'+(x.id===csp?'on':'')+'" data-a="cmpsp" data-k="'+x.id+'">'+(RLEMO[r]||'')+esc(x.name)+'</button>'}).join('')+'</div>'
    +'<p class="mute cmpsrc">'+(/시뮬레이터/.test(src)?'⚔️ 딜러: <b>wowsims 포에버 시뮬레이터</b> 능력치 가치':role==='치유'?'💚 힐러: <b>치유량·지능·정신력·5초당 마나</b> 위주':role==='탱커'?'🛡️ 탱커: 방어도·체력·방어 위주':'forg 기본표')+(csp!==c.spec?' · <span class="warn">내 전문화가 아닌 기준</span>':'')+'</p></div>'}
-/* 비교 표: 결론(🏆) → 점수 막대 → 능력치 줄 */
+/* 비교 표: 결론(🏆) → 점수 막대 → 능력치 줄
+   2026-12-12 사용자 「장비창에 오류가많네 비교가 똑바로 안된다든지」 → 템마다 「바꾸면 실제로 빠지는 것」과 견줌:
+   · 두 손 무기는 주무기 + 보조를 같이 빼고 셈 (예전엔 주무기만 빼서 추천 목록 +220인데 표는 +258처럼 숫자가 달랐음) — 보조도 착용 칸으로 같이 보여 줌
+   · 부위가 다른 템끼리(머리 + 목)는 서로 견주지 않고 각자 그 칸에 지금 낀 것과 견줌 (예전엔 「복면이 목걸이보다 +33점」)
+   · 세트 효과 점수를 따로 한 줄로 · 세트가 꺼지는 것까지 셌는지 결론에 적음 · 이/가 맞춤 */
+const jIG=w=>{const ch=String(w||'').trim().slice(-1).charCodeAt(0);return ch>=0xAC00&&ch<=0xD7A3?((ch-0xAC00)%28?'이':'가'):'이(가)'};
+const stSum=L=>{const r={};L.forEach(it=>{for(const k in it.st)r[k]=(r[k]||0)+it.st[k]});return r};
+const cmpFam=s=>s?String(s).replace(/[12]$/,''):s;
+/* 이 템을 끼면 빠지는 것: 그 칸 템 (+ 두 손 무기면 보조) */
+function cmpRep(c,it,sl){if(!sl)return [];const cur=eqIt(c,sl);const R=cur?[{it:cur,sl}]:[];if(sl==='main'&&it.sl==='2h'){const o=eqIt(c,'off');if(o)R.push({it:o,sl:'off'})}return R}
 function cmpTable(c,cols,w,opt){opt=opt||{};const L=c.lv;
-  const S=x=>{const sl=x.slot||cmpSlot(x.it,c);return sl?sc(x.it,sl,w,c):0};cols.forEach(x=>x.s=S(x));
-  const eq=cols.find(x=>x.eq);const best=cols.slice().sort((a,b)=>b.s-a.s)[0];const mx=Math.max(1,...cols.map(x=>x.s));
+  cols.forEach(x=>{const sl=x.slot||cmpSlot(x.it,c);x.sl=sl;x.s=sl?sc(x.it,sl,w,c):0;x.sp=sl?setGain(c,x.it,sl,w):0;const cur=sl?eqIt(c,sl):null;if(cur&&cur.id===x.it.id)x.eq=1;
+    if(x.eq){x.rep=[];x.g=0;return}x.rep=cmpRep(c,x.it,sl);x.base=x.rep.reduce((a,r)=>a+sc(r.it,r.sl,w,c),0);x.g=x.s-x.base});
+  const cand=cols.filter(x=>!x.eq);const mixed=new Set(cand.map(x=>cmpFam(x.sl))).size>1;
+  /* 끼면 빠지는 템(두 손 무기면 보조까지, 반지 2를 담았는데 후보가 반지 1을 바꾸면 반지 1)도 「착용」 칸으로 — 부위가 섞이면 칸이 너무 많아져 빼요 */
+  if(!mixed){const add=[];cand.forEach(x=>x.rep.forEach(r=>{if(!cols.some(y=>y.it.id===r.it.id)&&!add.some(o=>o.it.id===r.it.id))add.push({it:r.it,eq:1,slot:r.sl,sl:r.sl,offp:r.sl==='off'&&x.it.sl==='2h'?1:0,s:sc(r.it,r.sl,w,c),sp:setGain(c,r.it,r.sl,w),rep:[],g:0})}));
+   if(add.length){let i=-1;cols.forEach((x,j)=>{if(x.eq)i=j});cols.splice(i+1,0,...add)}}
+  const eqs=cols.filter(x=>x.eq);const hasRep=cand.some(x=>x.rep.length);const rel=mixed||hasRep||eqs.length>0;
+  const mx=Math.max(1,...cols.map(x=>x.s));
   const ks=[...new Set(cols.flatMap(x=>Object.keys(x.it.st)))].filter(k=>STAT_KO[k]&&!cols.every(x=>SHDUP(k,x.it.st))).sort((a,b)=>(w[b]||0)-(w[a]||0));
+  const whyTx=(A,B)=>ks.map(k=>[k,(A[k]||0)-(B[k]||0)]).filter(([k,v])=>v>0&&(w[k]||0)>0).sort((a,b)=>b[1]*(w[b[0]]||0)-a[1]*(w[a[0]]||0)).slice(0,2).map(([k,v])=>STAT_KO[k]+' +'+(k==='dps'?v.toFixed(1):Math.round(v)));
+  const repSp=x=>x.rep.reduce((a,r)=>a+setGain(c,r.it,r.sl,w),0);
   /* 결론 한 줄 */
-  let verdict='';
-  if(cols.length>1){const other=eq&&eq!==best?eq:cols.filter(x=>x!==best).sort((a,b)=>b.s-a.s)[0];const d=best.s-other.s;
-    const why=ks.map(k=>[k,(best.it.st[k]||0)-(other.it.st[k]||0)]).filter(([k,v])=>v>0&&(w[k]||0)>0).sort((a,b)=>b[1]*(w[b[0]]||0)-a[1]*(w[a[0]]||0)).slice(0,2).map(([k,v])=>STAT_KO[k]+' +'+(k==='dps'?v.toFixed(1):Math.round(v)));
-    verdict=d<.5?'<div class="cvd eq">🤝 거의 같아요 · 점수 차이 '+d.toFixed(1)+'</div>':'<div class="cvd">🏆 <b>'+esc(best.it.nm)+'</b>'+(best.eq?' (지금 착용)':'')+'이 '+(other.eq?'착용 장비':esc(other.it.nm))+'보다 <b class="good">+'+d.toFixed(1)+'점</b>'+(why.length?'<small>'+why.join(' · ')+' 덕분</small>':'')+'</div>'}
-  const whyOf=x=>{const o=eq&&eq!==x?eq:null;if(!o&&eq)return '';return ks.map(k=>[k,(x.it.st[k]||0)-(o?o.it.st[k]||0:0)]).filter(([k,v])=>v>0&&(w[k]||0)>0).sort((a,b)=>b[1]*(w[b[0]]||0)-a[1]*(w[a[0]]||0)).slice(0,2).map(([k,v])=>STAT_KO[k]+' +'+(k==='dps'?v.toFixed(1):Math.round(v))).join(' · ')};
+  let verdict='',best=null;
+  if(cols.length>1&&cand.length){const top=cand.slice().sort((a,b)=>b.g-a.g)[0];
+    const why=x=>{const W=whyTx(x.it.st,stSum(x.rep.map(r=>r.it)));const d=x.sp-repSp(x);if(d>.5)W.push('세트 효과 +'+d.toFixed(1));const n=[];if(W.length)n.push(W.join(' · ')+' 덕분');if(d<-.5)n.push('세트 효과 '+(-d).toFixed(1)+'점이 꺼지는 것까지 셌어요');return n.length?'<small>'+n.join(' · ')+'</small>':''};
+    if(mixed){best=top.g>.5?top:null;verdict=top.g>.5?'<div class="cvd">🧭 부위가 달라 <b>각자 그 칸에 지금 낀 것</b>과 견줬어요 · 가장 크게 오르는 건 <b>'+esc(top.it.nm)+'</b> <b class="good">+'+top.g.toFixed(1)+'점</b>'+why(top)+'</div>':'<div class="cvd eq">👍 부위가 달라 각자 지금 낀 것과 견줬어요 · 담은 템 모두 지금 것보다 좋지 않아요</div>'}
+    else if(rel){const curNm=top.rep.length?top.rep.map(r=>r.it.nm).join(' + '):eqs.length?eqs.map(x=>x.it.nm).join(' + '):'';
+      if(top.g>.5){best=top;verdict='<div class="cvd">🏆 <b>'+esc(top.it.nm)+'</b>'+jIG(top.it.nm)+' '+(top.rep.length?'지금 낀 '+esc(curNm):'빈 칸에 끼면')+(top.rep.length?'보다':'')+' <b class="good">+'+top.g.toFixed(1)+'점</b>'+why(top)+'</div>'}
+      else if(top.g>-.5)verdict='<div class="cvd eq">🤝 거의 같아요 · 점수 차이 '+Math.abs(top.g).toFixed(1)+'</div>';
+      else{best=eqs.find(x=>!x.offp)||eqs[0]||null;const W=whyTx(stSum(top.rep.length?top.rep.map(r=>r.it):eqs.map(x=>x.it)),top.it.st);const d=repSp(top)-top.sp;if(d>.5)W.push('세트 효과 +'+d.toFixed(1));
+        verdict='<div class="cvd">🏆 <b>'+esc(curNm)+'</b>(지금 착용)'+jIG(curNm)+' '+esc(top.it.nm)+'보다 <b class="good">+'+(-top.g).toFixed(1)+'점</b>'+(W.length?'<small>'+W.join(' · ')+' 덕분</small>':'')+'</div>'}}
+    else{const S2=cols.slice().sort((a,b)=>b.s-a.s);best=S2[0];const other=S2[1];const d=best.s-other.s;const W=whyTx(best.it.st,other.it.st);if(best.sp-other.sp>.5)W.push('세트 효과 +'+(best.sp-other.sp).toFixed(1));
+      verdict=d<.5?'<div class="cvd eq">🤝 거의 같아요 · 점수 차이 '+d.toFixed(1)+'</div>':'<div class="cvd">🏆 <b>'+esc(best.it.nm)+'</b>'+jIG(best.it.nm)+' '+esc(other.it.nm)+'보다 <b class="good">+'+d.toFixed(1)+'점</b>'+(W.length?'<small>'+W.join(' · ')+' 덕분</small>':'')+'</div>'}}
+  const noSt=x=>!Object.keys(x.it.st||{}).length&&x.s<.05;
+  const whyOf=x=>{if(noSt(x))return '효과만 있는 템 · 점수 밖';const W=whyTx(x.it.st,stSum((x.rep||[]).map(r=>r.it))).join(' · ');return (mixed&&x.sl?SLOT_KO[x.sl].replace(/ \d/,'')+(W?' · ':''):'')+W};
   const OPEN=ui.cmpopen;
-  let h=verdict+'<div class="cbars">'+cols.map((x,ci)=>'<div class="cbar'+(x===best&&cols.length>1?' best':'')+(x.eq?' eqd':'')+(OPEN===x.it.id?' open':'')+'" data-a="cmpopen" data-k="'+x.it.id+'" role="button" aria-expanded="'+(OPEN===x.it.id)+'"><span class="cn"><span class="cno">'+(ci+1)+'</span>'+itIcon(x.it)+'<span class="ct"><b>'+itName(x.it)+'</b><small>'+(x.eq?'지금 착용':x.it.ob>c.lv?'🔒 '+x.it.ob+'레벨':(whyOf(x)||esc(SL_KO[x.it.sl]||'')))+'</small></span></span><span class="cg"><i style="width:'+Math.max(3,Math.round(x.s/mx*100))+'%"></i></span><span class="cv">'+x.s.toFixed(1)+(eq&&!x.eq?'<small class="'+(x.s-eq.s>=0?'p':'n')+'">'+(x.s-eq.s>=0?'+'+(x.s-eq.s).toFixed(1):'−'+(eq.s-x.s).toFixed(1))+'</small>':'')+'</span>'+(opt.del&&!x.eq?'<button class="cx" data-a="cmpdel" data-k="'+x.it.id+'" aria-label="비교에서 빼기">✕</button>':'<span class="cvv">'+(OPEN===x.it.id?'⌃':'⌄')+'</span>')+'</div>'+(OPEN===x.it.id?cmpDetail(c,x):'')).join('')+'</div><p class="cmph">줄을 누르면 얻는 곳·능력치가 바로 아래 펼쳐져요</p>';
+  let h=verdict+'<div class="cbars">'+cols.map((x,ci)=>'<div class="cbar'+(x===best?' best':'')+(x.eq?' eqd':'')+(OPEN===x.it.id?' open':'')+'" data-a="cmpopen" data-k="'+x.it.id+'" role="button" aria-expanded="'+(OPEN===x.it.id)+'"><span class="cn"><span class="cno">'+(ci+1)+'</span>'+itIcon(x.it)+'<span class="ct"><b>'+itName(x.it)+'</b><small>'+(x.eq?(x.offp?'지금 착용 · 보조':'지금 착용'+(/^(ring|trink)/.test(x.sl||'')&&cols.filter(y=>y.eq&&cmpFam(y.sl)===cmpFam(x.sl)).length>1?' · '+SLOT_KO[x.sl]:''))+(noSt(x)?' · 효과만 있어 점수 0':''):x.it.ob>c.lv?'🔒 '+x.it.ob+'레벨':(whyOf(x)||esc(SL_KO[x.it.sl]||'')))+'</small></span></span><span class="cg"><i style="width:'+Math.max(3,Math.round(x.s/mx*100))+'%"></i></span><span class="cv">'+x.s.toFixed(1)+(!x.eq&&rel&&(x.rep.length||eqs.length)?'<small class="'+(x.g>=0?'p':'n')+'">'+(x.g>=0?'+'+x.g.toFixed(1):'−'+(-x.g).toFixed(1))+'</small>':'')+'</span>'+(opt.del&&!x.eq?'<button class="cx" data-a="cmpdel" data-k="'+x.it.id+'" aria-label="비교에서 빼기">✕</button>':'<span class="cvv">'+(OPEN===x.it.id?'⌃':'⌄')+'</span>')+'</div>'+(OPEN===x.it.id?cmpDetail(c,x):'')).join('')+'</div><p class="cmph">줄을 누르면 얻는 곳·능력치가 바로 아래 펼쳐져요'+(rel&&cand.some(x=>x.rep.length)?' · 오른쪽 작은 숫자 = 끼면 오르는(내리는) 점수':'')+'</p>';
   h+='<div class="cmpt" style="--n:'+cols.length+'"><div class="cr ch"><span>능력치</span>'+cols.map((x,ci)=>'<span class="cc"><i class="cno">'+(ci+1)+'</i>'+itIcon(x.it,'sm')+(x.eq?'<em class="tag gd">착용</em>':'')+'</span>').join('')+'</div>'
    +ks.map(k=>{const vs=cols.map(x=>x.it.st[k]||0);const m=Math.max(...vs);const imp=(w[k]||0)>0;return '<div class="cr'+(imp?'':' lo')+'"><span>'+STAT_KO[k]+'</span>'+vs.map(v=>'<span class="'+(v&&v===m&&cols.length>1&&vs.filter(y=>y===m).length<cols.length?'bst':'')+'">'+(v?(k==='dps'?v.toFixed(1):Math.round(v)):'–')+'</span>').join('')+'</div>'}).join('')
+   +(cols.some(x=>Math.abs(x.sp)>.05)?'<div class="cr"><span>🧩 세트 효과</span>'+cols.map(x=>'<span class="'+(x.sp>.05&&x.sp===Math.max(...cols.map(y=>y.sp))?'bst':'')+'">'+(Math.abs(x.sp)>.05?(x.sp>0?'+':'−')+Math.abs(x.sp).toFixed(1)+'점':'–')+'</span>').join('')+'</div>':'')
    +'<div class="cr"><span>종류</span>'+cols.map(x=>'<span class="sm">'+itMeta(x.it)+'</span>').join('')+'</div>'
    +'<div class="cr"><span>얻는 레벨</span>'+cols.map(x=>'<span class="'+(x.it.ob>L?'n':'')+'">'+(x.it.ob||x.it.lv)+(x.it.ob>L?' 🔒':'')+'</span>').join('')+'</div>'
-   +'<div class="cr"><span></span>'+cols.map(x=>{const sl=x.slot||cmpSlot(x.it,c);return '<span>'+(x.eq?'':sl&&usable(x.it,c)?'<button class="btn sm" data-a="equip" data-k="'+sl+'" data-id="'+x.it.id+'">착용</button>':'<small class="n">못 씀</small>')+'</span>'}).join('')+'</div></div>';
+   +'<div class="cr"><span></span>'+cols.map(x=>{const sl=x.sl;return '<span>'+(x.eq?'':sl&&usable(x.it,c)?'<button class="btn sm" data-a="equip" data-k="'+sl+'" data-id="'+x.it.id+'">착용</button>':'<small class="n">못 씀</small>')+'</span>'}).join('')+'</div></div>';
   return h}
 /* 비교 줄을 누르면 바로 아래: 능력치 전체 · 끼면 바뀌는 것 · 얻는 곳 · 버튼 */
 function cmpDetail(c,x){const it=x.it;const sl=x.slot||cmpSlot(it,c);
@@ -1441,10 +1467,10 @@ function cmpView(c){const {csp,w}=cmpW(c);const ids=(c.cmp||[]).filter(id=>IT.ge
     return '<button class="'+(ui.cmpslot===s&&ids.length?'on':'')+'" data-a="cmpslot" data-k="'+s+'" title="'+SLOT_KO[s]+'">'+(it?'<span class="ic q-'+it.q+'" style="background-image:url('+(it.icUrl||ICO(it.ic))+')"></span>':'<span class="ic empty">'+SLOT_KO[s].replace(/ \d/,'').slice(0,2)+'</span>')+'<small>'+SLOT_KO[s]+'</small>'+(b?'<em>+'+(b.g>=10?Math.round(b.g):b.g.toFixed(1))+'</em>':'')+(own?'<i>🎒</i>':'')+'</button>'}).join('')+'</div>'
    +'<input class="inp csr" placeholder="🔍 이름으로 찾아서 담기" value="'+esc(ui.csrch||'')+'" data-c="csrch"><div id="csres">'+cmpSearch(c)+'</div>';
   if(!ids.length)return h+'<p class="note">숫자(+12) = 그 칸에서 가장 좋은 추천이 얼마나 좋아지는지 · 🎒 = 내 가방·은행에 더 좋은 템이 있어요</p></div>';
-  const its=ids.map(id=>IT.get(id));const slot=cmpSlot(its[0],c);const same=its.every(it=>cmpSlot(it,c)===slot);
+  const its=ids.map(id=>IT.get(id));/* 칸 버튼으로 담았으면 그 칸 기준 (도적 한손 무기가 주무기·보조로 갈려 「부위가 달라」로 나오던 것) */const pref=ui.cmpslot&&its.every(it=>fits(it,ui.cmpslot,c))?ui.cmpslot:null;const slot=pref||cmpSlot(its[0],c);const same=!!pref||its.every(it=>cmpSlot(it,c)===slot);
   const cur=same&&slot?eqIt(c,slot):null;const cols=(cur&&!ids.includes(cur.id)?[{it:cur,eq:1,slot}]:[]).concat(its.map(it=>({it,slot:same?slot:null})));
   h+=cmpTable(c,cols,w,{del:1});
-  h+='<p class="note">초록 = 가장 높음 · 흐린 줄은 내게 안 중요한 능력치 · 🔒 = 아직 레벨이 모자라요'+(same?'':' · 서로 다른 부위라 착용 장비는 빼고 견줘요')+'</p><button class="btn ghost sm" data-a="cmpclr">비교 비우기</button></div>';
+  h+='<p class="note">초록 = 가장 높음 · 흐린 줄은 내게 안 중요한 능력치 · 🔒 = 아직 레벨이 모자라요'+(same?'':' · 부위가 달라 각 템을 그 칸에 지금 낀 것과 견줬어요')+'</p><button class="btn ghost sm" data-a="cmpclr">비교 비우기</button></div>';
   return h}
 /* 추천 장비를 누르면 바로 「지금 착용 vs 이 장비」 */
 function cmpSheet(c,slot,id){const it=IT.get(+id);if(!it)return '';const {csp,w}=cmpW(c);const cur=eqIt(c,slot);
