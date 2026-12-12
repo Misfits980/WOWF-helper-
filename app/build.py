@@ -403,7 +403,55 @@ def _ahcraft():
             out.append('|'.join([str(iid), str(cr.get('min') or 1), str(cr.get('max') or cr.get('min') or 1), PK.get(slug, slug), str(sp.get('learnedat') or 0),
                                  ','.join('%d*%d' % (i, q) for i, q in rg), ','.join(ven), tr, ','.join(rids)]))
     print('경매장 제작법', len(out), '도안', len(RC))
-    return '\n'.join(out + [RC[k] for k in sorted(RC)]) + '\n'
+    return '\n'.join(out + [RC[k] for k in sorted(RC)] + _ahwrit()) + '\n'
+
+
+def _ahwrit():
+    """2026-12-12 사용자 「경매장에 장인의계약서랑 전문기술마다 정리해서」: 장인의 계약서 퀘스트(data/qdb/quests.jsonl) → 경매장 계약서 칸
+    한 줄 = W|퀘스트|계약서 아이템|납품 물건|개수|평판|세력(a 아제로스 상업 관리국 · d 은빛 여명회)|반납 NPC|지역|좌표|물건 이름|개수 근거(q 퀘스트 글 · g 안내 글)
+    · 포에버 계약서(264011~)는 퀘스트 글에 개수가 없음 → 안내 글(conquestcapped·overgear): 대부분 1개, 수제 합금 탄환만 200개
+    · 은빛 여명회 계약서(60레벨, 희망의 빛 예배당)는 퀘스트 글의 「○○ N개」"""
+    qp, bp = ROOT / 'data' / 'qdb' / 'quests.jsonl', ROOT / 'data' / 'qdb' / 'item-bag.txt'
+    if not qp.exists() or not bp.exists():
+        return []
+    BN = {}
+    for l in rd(bp).splitlines():
+        f = l.split('|')
+        if len(f) > 1 and f[0].isdigit():
+            BN.setdefault(f[1], []).append(int(f[0]))
+    cl = lambda t: re.sub(r'[|\n;]', ' ', str(t or '')).strip()
+    out = []
+    for l in rd(qp).splitlines():
+        try:
+            q = json.loads(l)
+        except Exception:
+            continue
+        n = q.get('n') or ''
+        ti = q.get('ti') or []
+        if not n.startswith('장인의 계약서:') or not ti:
+            continue
+        rw = dict((a, b) for a, b in q.get('rw') or [])
+        fac = 'a' if rw.get(2586) else 'd' if rw.get(529) else ''
+        if not fac:
+            continue
+        T = [t[1] for t in q.get('t') or [] if t and t[0] == '수집' and t[1] and not str(t[1]).startswith("Craftsman's Writ")]
+        pnm = T[-1] if T else n.split(':', 1)[1].strip()
+        if len(ti) >= 2:
+            wid, pid = ti[0], ti[-1]
+        else:
+            pid = ti[0]
+            W = [i for i in BN.get(n, []) if i < 200000]
+            wid = W[0] if W else 0
+        cnt, how = 1, 'g'
+        m = re.search(re.escape(pnm) + r'\s*(\d+)\s*개', q.get('o') or '')
+        if m:
+            cnt, how = int(m.group(1)), 'q'
+        elif '탄환' in pnm and fac == 'a':
+            cnt = 200
+        r = q.get('r') or ['', '', '']
+        out.append('|'.join(['W', str(q['id']), str(wid), str(pid), str(cnt), str(rw.get(2586) or rw.get(529)), fac, cl(r[0]), cl(r[1]), cl(r[2]), cl(pnm), how]))
+    print('경매장 장인의 계약서', len(out))
+    return out
 
 
 def _tips():
