@@ -1232,7 +1232,8 @@ h2.hh small{font-size:calc(13px*var(--fs,1));color:var(--mute);font-weight:600}
 .cmpt .sm{font-size:calc(11px*var(--fs,1));color:var(--mute);line-height:1.3}
 .cmpt .cr.lo{opacity:.5}
 .cmpt .cr.csrc .sm{font-size:calc(10.5px*var(--fs,1))}
-.csl .row{padding:6px 0}
+/* 비교: 이름으로 찾은 목록 — 칸 고르기 격자(.csl)와 이름이 겹쳐 폰에서 줄마다 64px 칸에 갇혀 글자가 세로로 쌓였음 (2026-12-12 사용자 「비교할려고하는데 이런오류들이보이네」) → 따로 한 줄: 아이콘 · 이름/정보 · 담기 */
+.cslr .row{padding:6px 0;gap:8px}.cslr .row .m{flex:1;min-width:0}.cslr .row .nm,.cslr .row .sub{word-break:keep-all;overflow-wrap:anywhere}.cslr .row>.btn{flex:none;white-space:nowrap;min-width:52px}
 .good{color:#7bea7b}
 .cmpb2{margin:0 0 8px;padding:8px;border-radius:9px;background:var(--bg);border:1px solid var(--line)}
 .cmpb2 .k{font-size:calc(11.5px*var(--fs,1));font-weight:700;color:var(--mute)}
@@ -5107,7 +5108,7 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=6945286e" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* vb6b48a @12/12 13:47 */
+<script>/* v0feb44 @12/12 16:14 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -5121,7 +5122,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 /* 아이폰 상태 표시줄 높이 시험(주소에 ?sat=59): 컴퓨터 브라우저엔 상태 표시줄이 없어 위쪽 여백(--sat)을 직접 넣어 봄 */{const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/12 13:47';
+const BUILD='12/12 16:14';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -6604,7 +6605,7 @@ function frView(c){const ks=frList(c);if(!ARM_OK)return '<p class="note">전투�
 function frText(k){const A=ARM[k];const fc=frChar(k);const U=upgrades(fc,fc.lv,'ok').slice(0,6);const sp=D_CLS[fc.cls].specs.find(x=>x.id===fc.spec);
   return '['+A.name+' '+fc.lv+' '+(sp?sp.name:'')+' '+CINFO[fc.cls][0]+'] 바꾸면 좋은 장비\n'+(U.length?U.map(x=>'· '+SLOT_KO[x.slot]+': '+x.it.nm+' (+'+(x.g>=10?Math.round(x.g):x.g.toFixed(1))+'점) — '+srcTxt(x.it,1)).join('\n'):'· 지금은 없어요')+'\n— 와포 도우미'}
 function cmpSearch(c){const q=(ui.csrch||'').replace(/\s+/g,'');if(q.length<1)return '';const L=ITEMS.filter(it=>it.nm.replace(/\s+/g,'').includes(q)).sort((a,b)=>(usable(b,c)?1:0)-(usable(a,c)?1:0)||b.lv-a.lv).slice(0,8);
-  return L.length?'<div class="csl">'+L.map(it=>'<div class="row">'+itIcon(it)+'<span class="m"><span class="nm">'+itName(it)+'</span><span class="sub">'+itMeta(it)+(usable(it,c)?'':' · <span style="color:var(--bad)">못 씀</span>')+'</span></span><button class="btn sm'+(((c.cmp||[]).includes(it.id))?' ghost':'')+'" data-a="cmpadd" data-k="'+it.id+'">'+(((c.cmp||[]).includes(it.id))?'담음':'담기')+'</button></div>').join('')+'</div>':'<p class="note">찾는 장비가 없어요.</p>'}
+  return L.length?'<div class="cslr">'+L.map(it=>'<div class="row">'+itIcon(it)+'<span class="m"><span class="nm">'+itName(it)+'</span><span class="sub">'+itMeta(it)+(usable(it,c)?'':' · <span style="color:var(--bad)">못 씀</span>')+'</span></span><button class="btn sm'+(((c.cmp||[]).includes(it.id))?' ghost':'')+'" data-a="cmpadd" data-k="'+it.id+'">'+(((c.cmp||[]).includes(it.id))?'담음':'담기')+'</button></div>').join('')+'</div>':'<p class="note">찾는 장비가 없어요.</p>'}
 /* ===== 세트 장비 (wowf.io 툴팁의 세트 정보) ===== */
 let _SETS=null;var SETV=0;/* 게임 세트 자료(전투정보실)가 새로 오면 +1 → 세트 목록·적중 계산 다시 */function setsIdx(){if(_SETS)return _SETS;const byNm={};ITEMS.forEach(it=>{(byNm[it.nm]=byNm[it.nm]||[]).push(it)});const S=[];const of={};
   const ofn={};(typeof D_SETS!=='undefined'?D_SETS:[]).forEach(([n,parts,bon,tot])=>{const ps=parts.map(pn=>{const a=byNm[pn]||[];return a.sort((x,y)=>y.lv-x.lv)[0]||null});if(!ps.some(Boolean))return;const o={n,parts,ps,bon,tot,N:Math.max(tot||0,parts.length)/* 게임 툴팁 (0/N) — 부위 이름이 N개보다 적은 세트(숲지기 등)도 6 */,pk:new Map()};S.push(o);ps.forEach(it=>{if(it)of[it.id]=o});parts.forEach(pn=>{ofn[pn]=o})});

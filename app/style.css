@@ -1223,7 +1223,8 @@ h2.hh small{font-size:13px;color:var(--mute);font-weight:600}
 .cmpt .sm{font-size:11px;color:var(--mute);line-height:1.3}
 .cmpt .cr.lo{opacity:.5}
 .cmpt .cr.csrc .sm{font-size:10.5px}
-.csl .row{padding:6px 0}
+/* 비교: 이름으로 찾은 목록 — 칸 고르기 격자(.csl)와 이름이 겹쳐 폰에서 줄마다 64px 칸에 갇혀 글자가 세로로 쌓였음 (2026-12-12 사용자 「비교할려고하는데 이런오류들이보이네」) → 따로 한 줄: 아이콘 · 이름/정보 · 담기 */
+.cslr .row{padding:6px 0;gap:8px}.cslr .row .m{flex:1;min-width:0}.cslr .row .nm,.cslr .row .sub{word-break:keep-all;overflow-wrap:anywhere}.cslr .row>.btn{flex:none;white-space:nowrap;min-width:52px}
 .good{color:#7bea7b}
 .cmpb2{margin:0 0 8px;padding:8px;border-radius:9px;background:var(--bg);border:1px solid var(--line)}
 .cmpb2 .k{font-size:11.5px;font-weight:700;color:var(--mute)}
