@@ -3231,6 +3231,7 @@ const ahIco=id=>{const b=ahIt(id);const u=b&&b.ic?ahIcU(b.ic):'';return '<span c
 const ahVend=id=>{const b=ahIt(id);return b&&b.sell>0?b.sell*4:0};
 /* 아이템 하나: 지금 매물(cu)·통계(st)·평소 대비(r = 지금 최저 ÷ 평소) */
 const ahRef=st=>st?(st.tm||st.ty):0;/* 평소 값: 지난 2주 시장가의 가운데(새 자료) · 없으면 하루 최저값의 가운데 */
+const ahLone=x=>!!x&&x.mv>0&&x.p&&x.p[0]<x.mv*.5;/* 혼자 아주 싼 매물(시장가의 절반 밑) — 미끼·실수일 수 있어 보여 주는 값에서 뺌 */
 const ahNowV=(cu,st)=>cu?(st&&st.tm?cu.mv||cu.p[0]:cu.p[0]):0;/* 평소 값과 같은 기준의 지금 값 */
 function ahOne(k,id,S){const cu=ahMap(k).get(id)||null,st=S&&S.get(id)||null;const ref=ahRef(st);return {id,cu,st,ref,r:cu&&ref?ahNowV(cu,st)/ref:0}}
 /* 재료 n개 사는 값: 상인만 파는 건 상인 값 · 상인도 파는 건 경매장과 상인 중 싼 쪽 · 경매장은 지금 매물(싼 것부터), 없으면 평소 값 */
@@ -3319,7 +3320,7 @@ function ahSvgI(x){const P={find:'<circle cx="10.5" cy="10.5" r="6"/><path d="M1
 /* 장비·전문기술 목록의 경매장 칩: 매물 있으면 최저값 · 사고팔 수 있는 템인데 매물이 없으면 「매물 없음」 · 시세를 아직 못 받았으면 안 보임 */
 function ahTag(c,id,tradable,pre){if(!c||!id)return '';const A=ahGet(c,id);if(!A)return '';
   if(A.none)return tradable?'<span class="ahx none" title="'+ahAge(A.t)+' 경매장 시세">매물 없음</span>':'';
-  return '<span class="ahx" title="'+ahAge(A.t)+' 경매장 최저 · 매물 '+A.q.toLocaleString()+'개"><i></i>'+(pre||'')+goldShort(A.u)+'</span>'}
+  const lone=ahLone(A);return '<span class="ahx" title="'+ahAge(A.t)+' 경매장 '+(lone?'시장가 · 혼자 싼 매물 '+goldShort(A.u)+'은 뺐어요':'최저')+' · 매물 '+A.q.toLocaleString()+'개"><i></i>'+(pre||'')+goldShort(lone?A.mv:A.u)+'</span>'}
 const ahTagIt=(it,c)=>!it||bindOf(it)==='p'?'':ahTag(c,it.id,bindOf(it)==='e');
 /* 전문기술 이름 → 아이템 번호 (재료 번호표 → 상인 재료 → 아이템 이름 자료) */
 let AHNI=null,AHNB=null,AHNK=null;
@@ -3330,7 +3331,7 @@ const ahTagNm=(c,nm)=>{if(!AHS.idx||!c)return '';ahKoLoad();const id=ahIdOf(nm);
 /* 퀘스트 「모으기」 아이템(반납류): 경매장에서 살 수 있으면 개당 값과 필요한 개수만큼 사면 얼마 · 사고팔 수 있는 아이템인데 매물이 없으면 「매물 없음」 · 퀘스트 전용 아이템(종류 12)·획득 시 귀속은 안 보임 — 2026-12-12 사용자 「퀘스트에도 반납류들도 경매장가격 연동」 */
 function ahQTag(c,t,short){if(!c||!t||!t.nm||!AHS.idx||!(t.type==='수집'||t.type==='획득'))return '';ahKoLoad();const id=ahIdOf(t.nm);if(!id)return '';const b=ahIt(id);if(b&&b.cls===12)return '';if((BIND.get(id)||'')==='p')return '';
   const A=ahGet(c,id);if(!A)return '';if(A.none)return '<span class="ahx none" title="'+ahAge(A.t)+' 경매장 시세">매물 없음</span>';
-  const n=+t.cnt||0,C=n>1&&!short?ahCost(A,n):null;return '<span class="ahx" title="'+ahAge(A.t)+' 경매장 최저 · 매물 '+A.q.toLocaleString()+'개"><i></i>'+(short?'':'개당 ')+goldShort(A.u)+(C?' · '+n+'개 '+(C.short?'(매물 '+C.got+'개뿐)':'약 '+goldShort(C.cost)):'')+'</span>'}
+  const n=+t.cnt||0,C=n>1&&!short?ahCost(A,n):null,lone=ahLone(A);return '<span class="ahx" title="'+ahAge(A.t)+' 경매장 '+(lone?'시장가 · 혼자 싼 매물 '+goldShort(A.u)+'은 뺐어요':'최저')+' · 매물 '+A.q.toLocaleString()+'개"><i></i>'+(short?'':'개당 ')+goldShort(lone?A.mv:A.u)+(C?' · '+n+'개 '+(C.short?'(매물 '+C.got+'개뿐)':'약 '+goldShort(C.cost)):'')+'</span>'}
 /* 지금 값 판단 한 줄 */
 function ahVerdict(o){const {cu,st}=o;if(!st||st.dy<2)return cu?['n','기록이 쌓이면 비싼지 싼지 알려 줘요']:null;if(!cu)return ['n','지금 매물이 없어요 · 평소 '+goldShort(ahRef(st))];
   const r=o.r;if(r>=1.5)return ['bad','지금 평소의 '+(Math.round(r*10)/10)+'배예요 · 기다리면 내려갈 수 있어요'];if(r>=1.15)return ['warn','평소보다 '+ahPct(r-1)+'% 비싸요'];
@@ -3376,7 +3377,7 @@ function ahHead(c,H,P){const old=Date.now()-P.e.t>AH_OLD;const ch=ahChoices();co
 /* 🔍 시세 찾기: 이름으로 · 비어 있으면 내 전문기술 재료 → 매물 많은 것 */
 function ahFind(c,k,S){return '<label class="ahsrch"><span class="ahic s" style="background-image:url('+ICO('inv_misc_spyglass_02')+')"></span><input type="search" enterkeyhint="search" placeholder="아이템 이름 (예: 비단 옷감)" value="'+esc(ui.ahq||'')+'" data-c="ahq" autocomplete="off"></label><div id="ahres">'+ahFindRes(c)+'</div>'}
 function ahFindRes(c){const H=ahHouse(c);if(!H||!BAGDB)return '';const k=H.k,S=ahStats(k)||new Map(),M=ahMap(k);const q=nkey(ui.ahq||'').toLowerCase();
-  const row=id=>{const o=ahOne(k,id,S);const V=ahVerdict(o);return ahRow(c,k,S,id,(o.cu?ahG(o.cu.p[0]):'<i>매물 없음</i>')+(o.st?'<small>평소 '+goldShort(o.ref)+'</small>':''),(o.cu?'매물 '+(o.cu.n||'?')+'건':'')+(o.st&&o.st.sd>=0?' · 하루 '+(o.st.lo?'최소 ':'')+ahSold(o.st)+'개 팔림':'')+(V&&V[0]!=='n'&&V[0]!=='ok'?'<br><i class="ahtag '+V[0]+'">'+esc(V[1].split(' · ')[0])+'</i>':''),'',o.st&&o.st.mi.length>=2?ahMini(o.st.mi,o.st.c7!=null?o.st.c7:o.st.c1):o.st&&o.st.tr.filter(v=>v>0).length>=2?ahSpark(o.st):'')};
+  const row=id=>{const o=ahOne(k,id,S);const V=ahVerdict(o);const lone=ahLone(o.cu);return ahRow(c,k,S,id,(o.cu?ahG(lone?o.cu.mv:o.cu.p[0]):'<i>매물 없음</i>')+(o.st?'<small>평소 '+goldShort(o.ref)+'</small>':''),(o.cu?'매물 '+(o.cu.n||'?')+'건':'')+(o.st&&o.st.sd>=0?' · 하루 '+(o.st.lo?'최소 ':'')+ahSold(o.st)+'개 팔림':'')+(lone?'<br><i class="ahtag warn">혼자 싼 매물 '+goldShort(o.cu.p[0])+' · 미끼일 수 있어요</i>':V&&V[0]!=='n'&&V[0]!=='ok'?'<br><i class="ahtag '+V[0]+'">'+esc(V[1].split(' · ')[0])+'</i>':''),'',o.st&&o.st.mi.length>=2?ahMini(o.st.mi,o.st.c7!=null?o.st.c7:o.st.c1):o.st&&o.st.tr.filter(v=>v>0).length>=2?ahSpark(o.st):'')};
   const ids=new Set([...M.keys(),...S.keys()]);
   if(q){const L=[...ids].filter(id=>{const b=ahIt(id);return b&&nkey(b.nm).toLowerCase().includes(q)}).sort((a,b)=>{const na=nkey(ahNm(a)).toLowerCase(),nb=nkey(ahNm(b)).toLowerCase();return (na!==q)-(nb!==q)||((M.get(b)||{}).n||0)-((M.get(a)||{}).n||0)});
     if(!L.length){const any=[...BAGDB].some(([,v])=>nkey(v.nm).toLowerCase().includes(q))||!!AHKO&&[...AHKO.values()].some(v=>nkey(v.nm).toLowerCase().includes(q));return '<p class="note">'+(any?'이 경매장 기록에는 「'+esc(ui.ahq)+'」 매물이 아직 없어요':'「'+esc(ui.ahq)+'」 이름의 아이템을 못 찾았어요')+'</p>'}
