@@ -4608,7 +4608,6 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 .klg .klgo .c small{display:block;font-size:calc(10.5px*var(--fs,1));color:var(--mute)}
 .klg .klgo li.on .c small,.klg .klgo li.pt .c small{color:#8fd18f}
 .klg .klgo li.nx .c small{color:var(--gold)}
-.klg ul.klgw{margin:2px 0 4px}.klg ul.klgw li{font-size:calc(12.5px*var(--fs,1));color:#cfc6b4}
 .klg ul.klgh li,.klg ul.klgr li{font-size:calc(12.5px*var(--fs,1));line-height:1.5}
 .klg .mbtn{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
 .klg details.mfold{margin:6px 0 2px;border-top:1px solid var(--line);padding-top:6px}
@@ -4627,16 +4626,48 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 .klg .klgo .pp i{width:8px;height:8px;border-radius:50%;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px #6b5126}
 .klg .klgo .pp i.f{background:#e1b84f;box-shadow:0 0 0 1px #000}
 .klg .klgo li.nx .pp i{box-shadow:inset 0 0 0 1px var(--gold)}
-.klg .klgnx{margin:10px 0 4px;padding:8px 10px 6px;border-radius:9px;background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 1px rgba(107,81,38,.55)}
-.klg .klgnx h4.klgoh{margin:0 0 4px}
-.klg .klgrw{display:flex;flex-direction:column;gap:1px;margin:0 0 4px;font-size:calc(13px*var(--fs,1));color:#e6dcc6}.klg .klgrw b{color:var(--gold)}.klg .klgrw small{font-size:calc(11.5px*var(--fs,1));color:var(--mute)}
-.klg ul.klgnl{list-style:none;margin:0;padding:0}
-.klg ul.klgnl>li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:0 8px;padding:7px 0;border-top:1px solid rgba(255,255,255,.06)}
-.klg ul.klgnl .i{font-size:calc(17px*var(--fs,1));text-align:center}
-.klg ul.klgnl .m{min-width:0;display:flex;flex-direction:column;gap:1px}
-.klg ul.klgnl .m b{font-size:calc(13.5px*var(--fs,1))}.klg ul.klgnl .m small{font-size:calc(12px*var(--fs,1));color:#cfc6b4;line-height:1.4}
-.klg ul.klgnl .p{min-width:30px;padding:2px 7px;border-radius:9px;border:1px solid rgba(143,209,143,.45);color:#8fd18f;font-size:calc(12px*var(--fs,1));font-weight:700;text-align:center}
-.klg ul.klgnl .btn{white-space:nowrap}
+/* 2026-12-12 아랫부분 다시 정리(사용자 「두번째사진이 정말 맘에안드네 정리안된느낌」):
+   버튼 두 칸 같은 너비 · 📈 칸은 머리줄 + 도전 타일(아이콘 동그라미·진행 막대·같은 크기 알약) + 🎁 계정 보상 길 · 접기 하나 · 출처 한 줄 */
+.klg .klgbt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0 4px}
+.klg .klgbt.one{grid-template-columns:minmax(0,1fr)}
+.klg .klgbt .btn{width:100%;min-width:0;margin:0;justify-content:center;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.klg .klgnx{margin:10px 0 6px;padding:10px 10px 9px;border-radius:10px;background:linear-gradient(180deg,#231a10,#19130c);border:1px solid #5d4622;box-shadow:inset 0 1px 0 rgba(255,214,140,.08),0 1px 0 #000}
+.klg .klgnh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px}
+.klg .klgnh b{font-size:calc(14.5px*var(--fs,1));color:#f2e6c8}
+.klg .klgnh span{font-size:calc(11px*var(--fs,1));padding:2px 8px;border-radius:10px;border:1px solid rgba(143,209,143,.4);color:#8fd18f;white-space:nowrap}
+.klg .klgnh.s{margin:0 0 4px}.klg .klgnh.s b{font-size:calc(13px*var(--fs,1))}
+.klg .klgnh.s span{border-color:#5a4422;color:#e6c88a;font-variant-numeric:tabular-nums}
+.klg ul.klgnl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.klg ul.klgnl>li{display:grid;grid-template-columns:34px minmax(0,1fr) 72px;align-items:center;gap:0 9px;margin:0;padding:7px 8px;border-radius:9px;background:rgba(0,0,0,.25);box-shadow:inset 0 0 0 1px rgba(107,81,38,.45)}
+.klg ul.klgnl .i{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:calc(17px*var(--fs,1));background:radial-gradient(circle at 50% 35%,#3a2c19,#17110a);box-shadow:inset 0 0 0 1px #8a6a32,0 1px 0 #000}
+.klg ul.klgnl .m{min-width:0;display:flex;flex-direction:column;gap:3px}
+.klg ul.klgnl .m b{font-size:calc(13.5px*var(--fs,1));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.klg ul.klgnl .m small{font-size:calc(11.5px*var(--fs,1));color:#cfc6b4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.klg ul.klgnl .pg{display:flex;align-items:center;gap:7px;min-width:0}
+.klg ul.klgnl .bar{flex:0 0 60px;height:6px;border-radius:3px;background:rgba(0,0,0,.45);box-shadow:inset 0 0 0 1px #4a3920;overflow:hidden}
+.klg ul.klgnl .bar i{display:block;height:100%;background:linear-gradient(90deg,#c08a2e,#ffd86e)}
+.klg ul.klgnl .pg small{min-width:0}
+.klg .tg{display:flex;align-items:center;justify-content:center;width:72px;height:28px;box-sizing:border-box;margin:0;padding:0;border-radius:14px;font-family:inherit;font-size:calc(12px*var(--fs,1));font-weight:700;line-height:1;white-space:nowrap}
+.klg .tg.a{border:1px solid rgba(143,209,143,.45);color:#8fd18f;background:rgba(143,209,143,.07)}
+.klg button.tg.b{border:1px solid rgba(225,184,79,.7);color:#f0d488;background:linear-gradient(180deg,rgba(225,184,79,.2),rgba(225,184,79,.06));cursor:pointer}
+.klg button.tg.b:active{transform:translateY(1px)}
+.klg .klgtw{margin:10px 0 0;padding-top:9px;border-top:1px solid rgba(255,255,255,.07)}
+.klg .klgtr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:2px 18px 0 2px}
+.klg .klgtr .st{position:relative;display:flex;flex-direction:column;align-items:flex-end;min-width:0}
+.klg .klgtr .ln{position:absolute;left:0;right:15px;top:13px;height:4px;border-radius:2px;background:rgba(0,0,0,.45);box-shadow:inset 0 0 0 1px #4a3920;overflow:hidden}
+.klg .klgtr .ln i{display:block;height:100%;background:linear-gradient(90deg,#c08a2e,#ffd86e)}
+.klg .klgtr .nd{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:calc(15px*var(--fs,1));background:#17110a;box-shadow:inset 0 0 0 1px #5a4422;filter:grayscale(.8);opacity:.7}
+.klg .klgtr .st.on .nd{background:linear-gradient(#ffd86e,#c08a2e);box-shadow:0 0 0 1px #000;filter:none;opacity:1}
+.klg .klgtr .st.nx .nd{box-shadow:inset 0 0 0 2px var(--gold),0 0 6px rgba(225,184,79,.4);filter:none;opacity:1}
+.klg .klgtr small{width:64px;margin:4px -17px 0 0;font-size:calc(10.5px*var(--fs,1));line-height:1.2;color:var(--mute);text-align:center;white-space:nowrap}
+.klg .klgtr small b{display:block;font-size:calc(11.5px*var(--fs,1));color:#a8977a;font-variant-numeric:tabular-nums}
+.klg .klgtr .st.on small,.klg .klgtr .st.nx small{color:#e6dcc6}
+.klg .klgtr .st.on small b,.klg .klgtr .st.nx small b{color:var(--gold)}
+.klg .klgrn{margin:8px 0 0;font-size:calc(12.5px*var(--fs,1));color:#cfc6b4;text-align:center}
+.klg .klgrn b{color:var(--gold)}
+.klg details.klgmf .klgms p.mp{margin:8px 0 2px;font-size:calc(13px*var(--fs,1))}
+.klg .klgsrc{margin:8px 0 0;font-size:calc(11px*var(--fs,1));line-height:1.55;color:var(--mute)}
+.klg .klgsrc small{font-size:calc(10.5px*var(--fs,1));opacity:.85}
 .legc .lgn.rq{opacity:.6}
 .legc .lgn small.lgrq{color:#e0a34f}
 /* ===================================================================
@@ -4748,7 +4779,7 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=4d710e69" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v5ae1be @12/12 10:27 */
+<script>/* v6295d0 @12/12 10:31 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -4762,7 +4793,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 /* 아이폰 상태 표시줄 높이 시험(주소에 ?sat=59): 컴퓨터 브라우저엔 상태 표시줄이 없어 위쪽 여백(--sat)을 직접 넣어 봄 */{const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/12 10:27';
+const BUILD='12/12 10:31';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -6677,15 +6708,15 @@ function legBuild(c){const B=D_LEG.builds||[];return B.find(b=>b.k===c.legB)||B.
 /* 2026-12-12 사용자 「조금더 업그레이드」: 이 캐릭터가 가까이 있는 유산 도전 3개(점수 더 얻기). 앱 기록으로 아는 것(직업 레벨·전문기술·던전)은 남은 양을, 모르는 것(PvP·레이드·이야기)은 「했어요」 버튼 */
 function legNext(c,D){const C=CINFO[c.cls]||[],out=[],dn=x=>legDone(c,x),cn=k=>(CINFO[k]||[])[0]||k;
   const oc=D.ch.find(x=>x.g==='class'&&x.cls===c.cls&&!dn(x));
-  if(oc&&oc.lv>c.lv)out.push({s:(oc.lv-c.lv)*2,ic:'⬆️',nm:oc.ko,sub:(C[0]||'')+' '+oc.lv+'레벨까지 '+(oc.lv-c.lv)+'레벨'});
+  if(oc&&oc.lv>c.lv)out.push({s:(oc.lv-c.lv)*2,ic:'⬆️',nm:oc.ko,sub:c.lv+' / '+oc.lv+'레벨 · '+(oc.lv-c.lv)+' 남음',pr:[c.lv,oc.lv]});
   const alt=D.ch.filter(x=>x.g==='class'&&x.lv===25&&x.cls!==c.cls&&!dn(x));
-  if(alt.length&&c.lv>=25)out.push({s:12,ic:'👥',nm:'다른 직업 부캐 25레벨',sub:'아직 없는 직업 '+alt.slice(0,3).map(x=>cn(x.cls)).join('·')+(alt.length>3?' 외 '+(alt.length-3):'')+' · 직업마다 1점'});
+  if(alt.length&&c.lv>=25){const all=D.ch.filter(x=>x.g==='class'&&x.lv===25&&x.cls!==c.cls).length;out.push({s:12,ic:'👥',nm:'다른 직업 부캐 25레벨',sub:'아직 '+alt.slice(0,3).map(x=>cn(x.cls)).join('·')+(alt.length>3?' 외 '+(alt.length-3):'')+' · 직업마다',pr:[all-alt.length,all]})}
   [...new Set(D.ch.filter(x=>x.g==='prof').map(x=>x.prof))].forEach(pf=>{const v=skOf(c,pf);if(!v)return;const x=D.ch.find(y=>y.g==='prof'&&y.prof===pf&&!dn(y));if(!x||x.sk<=v)return;
-    out.push({s:(x.sk-v)/10,ic:'🔨',nm:x.ko,sub:pf+' '+v+' → '+x.sk+' · '+(x.sk-v)+' 남음'})});
+    out.push({s:(x.sk-v)/10,ic:'🔨',nm:x.ko,sub:pf+' '+v+' / '+x.sk+' · '+(x.sk-v)+' 남음',pr:[v,x.sk]})});
   const dg=s=>DGS.find(z=>z.slug===s);
   D.ch.filter(x=>x.g==='dungeon'&&!dn(x)).forEach(x=>{const S=typeof SPELUNK!=='undefined'&&SPELUNK[x.sp];if(!S)return;const rem=S[2].filter(sl=>!DB.list.some(ch=>spDone(ch,sl)));
     if(!rem.length||rem.some(sl=>{const d=dg(sl);return d&&d.lo>c.lv}))return;
-    out.push({s:rem.length*3,ic:'🏰',nm:x.ko,sub:S[1]+' 던전 '+(S[2].length-rem.length)+'/'+S[2].length+' · 남은 곳 '+rem.slice(0,3).map(sl=>{const d=dg(sl);return d?d.ko:sl}).join('·')+(rem.length>3?' 외 '+(rem.length-3):'')})});
+    out.push({s:rem.length*3,ic:'🏰',nm:x.ko,sub:(S[2].length-rem.length)+' / '+S[2].length+'곳 · 남은 곳 '+rem.slice(0,3).map(sl=>{const d=dg(sl);return d?d.ko:sl}).join('·')+(rem.length>3?' 외 '+(rem.length-3):''),pr:[S[2].length-rem.length,S[2].length]})});
   /* 앱이 모르는 도전: [가까운 정도, 아이콘, 몇 레벨부터] */
   const MAN={46:[8,'⚔️',10],63:[5,'🐉',60],64:[6,'🌲',60],65:[6,'🦉',60],58:[9,'📜',58],59:[25,'🧭',50]};
   Object.keys(MAN).forEach(id=>{const x=D.ch.find(y=>y.id===+id),m=MAN[id];if(!x||dn(x)||c.lv<m[2])return;out.push({s:m[0],ic:m[1],nm:x.g==='pvp'?'PvP '+x.ko.replace(/\s*레벨$/,'계급'):x.ko,sub:x.d,id:x.id})});
@@ -6733,24 +6764,38 @@ function legBuildCard(c,where){const D=typeof D_LEG!=='undefined'?D_LEG:null;if(
       return '<li class="'+st+'"><span class="n">'+(st==='on'?'✓':i+1)+'</span><span class="m"><b>'+esc(nd[0])+' <em>'+v+'점</em>'+(v<nd[2]?' <small class="mx">최대 '+nd[2]+'</small>':'')+'</b><small>'+esc(fx)+'</small>'
         +(rq?'<small class="lk">🔒 '+esc(nm(rq[0]))+' '+rq[1]+'점 뒤에 열려요</small>':'')+'</span>'
         +'<span class="c"><span class="pp" aria-label="'+v+'점 중 '+fill+'점">'+Array.from({length:v},(_,j)=>'<i'+(j<fill?' class="f"':'')+'></i>').join('')+'</span>'+(tag?'<small>'+tag+'</small>':'')+'</span></li>'}).join('')+'</ol>';
-  if(b.why&&b.why.length)h+='<ul class="klgw">'+b.why.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>';
-  h+='<div class="mbtn"><button class="btn sm'+(same?' ghost':'')+'" data-a="legset" data-k="'+b.k+'"'+(same?' disabled':'')+'>'+(same?'✓ 특전 계획이 이 빌드예요':'이 빌드로 특전 계획 채우기')+'</button>'+(where!=='fv'?'<button class="btn sm ghost" data-a="mgo" data-k="home:leg">유산 도전·특전 계획 ›</button>':'')+'</div>';
+  /* 2026-12-12 사용자 「두번째사진이 정말 맘에안드네 정리안된느낌」: 아랫부분을 한 모양으로 — 버튼 두 칸 같은 너비,
+     📈 칸은 머리줄 + 도전 타일(아이콘 동그라미 · 진행 막대 · 오른쪽 같은 크기 알약) + 🎁 계정 보상 길(4단계),
+     설명 줄·얻는 법·참고는 접기 하나로, 출처는 상자 없이 한 줄 */
+  h+='<div class="klgbt'+(where==='fv'?' one':'')+'"><button class="btn sm'+(same?' ghost':'')+'" data-a="legset" data-k="'+b.k+'"'+(same?' disabled':'')+'>'+(same?'✓ 특전 계획이 이 빌드예요':'이 빌드로 특전 계획 채우기')+'</button>'+(where!=='fv'?'<button class="btn sm ghost" data-a="mgo" data-k="home:leg">유산 도전·특전 계획 ›</button>':'')+'</div>';
   /* 📈 점수 더 얻기 */
-  {const NX=legNext(c,D),rw=(D.rw||[]).find(r=>n<r[0]);
-   if(NX.length||rw)h+='<div class="klgnx"><h4 class="klgoh">📈 점수 더 얻기 <small class="mute">'+(can<D.cap?'가까운 도전 · 하나에 1점':'이 캐릭터는 다 찼어요 · 계정 보상용')+'</small></h4>'
-     +(rw?'<p class="klgrw"><span>🎁 <b>'+(rw[0]-n)+'점</b> 더 모으면 계정 보상</span><small>'+esc(rw[1])+' ('+esc(rw[2])+') · '+rw[0]+'점 보상</small></p>':'')
-     +(NX.length?'<ul class="klgnl">'+NX.map(x=>'<li><span class="i">'+x.ic+'</span><span class="m"><b>'+esc(x.nm)+'</b><small>'+esc(x.sub)+'</small></span>'+(x.id?'<button class="btn sm ghost" data-a="legck" data-k="'+x.id+'" aria-label="'+esc(x.nm)+' 했어요">했어요</button>':'<span class="p">+1</span>')+'</li>').join('')+'</ul>':'')+'</div>'}
-  /* 접기: 얻는 법 · 참고 */
-  h+=mFoldD('lgabout','<b>유산 포인트 얻는 법</b> <small class="mute">레벨이 아니라 도전</small>','<ul class="klgh">'+(D.how||[]).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'
-      +'<p class="mp"><b>점수 빨리 모으기</b> <small class="mute">Method</small></p><ul>'+(D.fast||[]).map(f=>'<li><b>'+esc(f[0])+'</b> — '+esc(f[1])+'</li>').join('')+'</ul>',false);
+  {const NX=legNext(c,D),R=D.rw||[],rw=R.find(r=>n<r[0]);
+   const RI={'장난감':'🎯','애완동물':'🐻','휘장':'🎽','탈것':'🐎'},rsh=r=>String(r[1]).replace(/^총집에 든 복제\s*/,'');
+   const pct=(a,z)=>Math.max(0,Math.min(100,Math.round(a/z*100)));
+   h+='<div class="klgnx"><div class="klgnh"><b>📈 점수 더 얻기</b><span>'+(can<D.cap?'하나에 +1점':'이 캐릭터는 다 찼어요')+'</span></div>';
+   if(NX.length)h+='<ul class="klgnl">'+NX.map(x=>'<li><span class="i" aria-hidden="true">'+x.ic+'</span><span class="m"><b>'+esc(x.nm)+'</b>'
+      +(x.pr?'<span class="pg"><span class="bar"><i style="width:'+pct(x.pr[0],x.pr[1])+'%"></i></span><small>'+esc(x.sub)+'</small></span>':'<small>'+esc(x.sub)+'</small>')+'</span>'
+      +(x.id?'<button class="tg b" data-a="legck" data-k="'+x.id+'" aria-label="'+esc(x.nm)+' 했어요">✓ 했어요</button>':'<span class="tg a" title="앱 기록으로 자동으로 세요">+1점</span>')+'</li>').join('')+'</ul>';
+   if(R.length){let prev=0;
+    h+='<div class="klgtw"><div class="klgnh s"><b>🎁 계정 보상</b><span>계정 점수 '+n+'</span></div><div class="klgtr" role="img" aria-label="계정 보상 '+R.length+'개 중 '+R.filter(r=>n>=r[0]).length+'개 받음">'
+     +R.map(r=>{const f=pct(n-prev,r[0]-prev);prev=r[0];return '<span class="st'+(n>=r[0]?' on':r===rw?' nx':'')+'"><span class="ln"><i style="width:'+f+'%"></i></span><span class="nd">'+(RI[r[2]]||'🎁')+'</span><small><b>'+r[0]+'</b>'+esc(r[2])+'</small></span>'}).join('')+'</div>'
+     +'<p class="klgrn">'+(rw?'<b>'+(rw[0]-n)+'점</b> 더 모으면 <b>'+esc(rsh(rw))+'</b>':'계정 보상 '+R.length+'개를 모두 받았어요')+'</p></div>'}
+   h+='</div>'}
+  /* 접기 하나: 얻는 법 · 빨리 모으기 · 이 빌드를 고른 이유 · 참고 */
   const ref=[];
   if(b.p.some(x=>x[0]==='2-6')&&c.cls in (D.reag||{})){const r=D.reag[c.cls];ref.push('🧪 '+esc(C[0]||'')+'에게 재료 경제학: '+(r?esc(r)+((r.charCodeAt(r.length-1)-44032)%28>0&&r.charCodeAt(r.length-1)>=44032?'을':'를')+' 안 사도 돼요':'상인에게 사는 직업 재료가 거의 없어 1단계 캠프 물건 재료만 아껴요')+' <small class="mute">클래식 기준 추정</small>')}
   if(b.calc)ref.push('ⓘ '+esc(b.calc));
   if(c.lv<60)ref.push('🔁 '+esc(D.reset||''));
   else ref.push('🔁 첫 초기화 뒤 값은 아직 몰라요');
-  ref.push('영어 이름: '+b.p.map(([k])=>esc(nm(k))+' '+esc((D.en||{})[k]||'')).join(' · '));
-  h+=mFoldD('lgref','<b>참고</b> <small class="mute">추정·초기화·영어 이름</small>','<ul class="klgr">'+ref.map(t=>'<li>'+t+'</li>').join('')+'</ul>',false)
-   +'<p class="mute src">'+(D.bsrc||[]).map(x=>mLink(x[1],x[0])+' '+esc(String(x[2]).slice(5))).join(' · ')+' · 한글 이름은 블리자드 소개 글 · 실제 점수는 게임 유산 창(Y)이 정확해요</p></div>';
+  ref.push('🔤 영어 이름: '+b.p.map(([k])=>esc(nm(k))+' '+esc((D.en||{})[k]||'')).join(' · '));
+  ref.push('📝 한글 이름은 블리자드 소개 글 · 실제 점수는 게임 유산 창(Y)이 정확해요');
+  const sec=(t,body)=>'<div class="klgms"><p class="mp"><b>'+t+'</b></p>'+body+'</div>';
+  h+=mFoldD('lgmore','<b>📖 얻는 법 · 참고</b> <small class="mute">도전 종류 · 빨리 모으기 · 추정</small>',
+      sec('유산 포인트 얻는 법','<ul class="klgh">'+(D.how||[]).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>')
+     +sec('점수 빨리 모으기 <small class="mute">Method</small>','<ul class="klgh">'+(D.fast||[]).map(f=>'<li><b>'+esc(f[0])+'</b> — '+esc(f[1])+'</li>').join('')+'</ul>')
+     +(b.why&&b.why.length?sec('이 빌드를 고른 이유','<ul class="klgh">'+b.why.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'):'')
+     +sec('참고','<ul class="klgr">'+ref.map(t=>'<li>'+t+'</li>').join('')+'</ul>'),false,'klgmf')
+   +'<p class="klgsrc">출처 '+(D.bsrc||[]).map(x=>mLink(x[1],x[0])+' <small>'+esc(String(x[2]).slice(5))+'</small>').join(' · ')+'</p></div>';
   return h}
 /* 캠핑 플래너 (data/guides/camp.json → D_CAMP): 요리 숙련으로 피울 수 있는 모닥불, 내 전문기술 캠프 물건 3단계, 역할별 추천·직업 버프와 겹침 — 미리보기 */
 function campCard(c){const D=typeof D_CAMP!=='undefined'?D_CAMP:null;if(!D||!D.profs)return '';const PL=c.profLv||{};const sk=p=>skOf(c,p);const mine=p=>(c.profs||[]).includes(p)||PL[p]!=null;
