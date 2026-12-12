@@ -281,6 +281,20 @@ export function addMinis(R, t, top) {
 }
 
 /* 집 하나: 받기 → 팔림 어림 → 오늘 모은 것에 더하기 → 파일 */
+/* 언제 팔까(2026-12-12 사용자 「다만들자」): 경매장 전체 시세 높낮이를 요일 × 4시간 칸(한국 시간)으로
+   받을 때마다(st.P, 7일) 아이템 시장가 ÷ 그 아이템 7일 가운데 값 → 그때 아이템들의 가운데 → 칸마다 평균 · p = ×1000(0 = 기록 없음), c = 칸마다 받은 횟수 */
+function timeIdx(st) {
+  const P = st.P || []; if (P.length < 6) return null;
+  const V = new Map();
+  const snaps = P.map(([t, s]) => { const m = new Map(); for (const x of String(s || '').split('|')) { const j = x.indexOf(':'); if (j < 1) continue; const id = parseInt(x.slice(0, j), 36), v = parseInt(x.slice(j + 1), 36); if (!(v > 0)) continue; m.set(id, v); let a = V.get(id); if (!a) V.set(id, a = []); a.push(v) } return [t, m] });
+  const need = Math.max(4, Math.floor(P.length * 0.5)), med = new Map();
+  for (const [id, a] of V) if (a.length >= need) { a.sort((x, y) => x - y); med.set(id, a[a.length >> 1]) }
+  if (med.size < 30) return null;
+  const sum = new Array(42).fill(0), cnt = new Array(42).fill(0);
+  for (const [t, m] of snaps) { const r = []; for (const [id, v] of m) { const md = med.get(id); if (md) r.push(v / md) } if (r.length < 30) continue; r.sort((a, b) => a - b); const d = new Date(t + KST); const c = d.getUTCDay() * 6 + Math.floor(d.getUTCHours() / 4); sum[c] += r[r.length >> 1]; cnt[c]++ }
+  if (!cnt.some(x => x)) return null;
+  return { p: sum.map((v, i) => cnt[i] ? Math.round(v / cnt[i] * 1000) : 0), c: cnt };
+}
 async function doHouse(h, ns) {
   const st = loadState(h.k) || { v: 1, k: h.k, lm: {}, L: {}, H: {}, T: null, M: {}, sn: 0, since: 0 };
   const g = await get(h.path, ns, true);
@@ -353,7 +367,9 @@ async function doHouse(h, ns) {
   const days = new Set(Object.keys(st.M).map(Number)).size;
   let hs7 = 0; for (let d = today - 6; d <= today; d++) { const m = st.M[d]; if (m) for (const k of ['a', 'c']) if (m[k]) hs7 += m[k][0] }
   console.log('  아이템', S.ni, '· 기록', days + '일', '· 받은 횟수', st.sn, '· 요약', lines.length, '줄', '· 파일', S.body.length + lines.join('|').length, '글자', '· 그래프', gb, '묶음', gl, '글자 · 작은 그래프', nm, '개', '· 시장가 기록', st.P.length, '번');
-  return { k: h.k, ah: h.ah, f: h.f, rs: h.rs, nm: h.nm, rl: h.rl, n: S.n, ni: S.ni, t, d: days, sn: st.sn, hs7: Math.round(hs7 * 10) / 10, since: st.since, gb, gp: st.P.length };
+  const wk = timeIdx(st);
+  if (wk) console.log('  언제 팔까 표', wk.c.filter(x => x).length + '/42칸');
+  return Object.assign({ k: h.k, ah: h.ah, f: h.f, rs: h.rs, nm: h.nm, rl: h.rl, n: S.n, ni: S.ni, t, d: days, sn: st.sn, hs7: Math.round(hs7 * 10) / 10, since: st.since, gb, gp: st.P.length }, wk ? { wk } : {});
 }
 /* 이번에 못 받은 집은 지난 파일을 그대로 옮김(가지를 덮어써도 사라지지 않게) */
 function carry(k) {

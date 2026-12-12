@@ -2890,3 +2890,129 @@ h3 .ahx{font-size:11px;font-family:var(--body,inherit)}
 .efft{display:flex;gap:6px;margin-top:12px;margin-left:-52px}.efft button{flex:1;height:40px;border-radius:9px;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer}
 .efft .q{border:1px solid #a8864a;background:none;color:#5a4120}.efft .q:disabled{opacity:.4;cursor:default}.efft .p{border:0;background:#4a3416;color:#f2d38a;box-shadow:inset 0 0 0 1px #2a1d0b}
 .efsrc{margin:8px 0 0 -52px;font-size:11px;color:#7a6440}.efsrc a{color:#8a4b10}
+/* ===================================================================
+   💰 경매장 탭(아래 탭 막대 6번째 · PC는 왼쪽 메뉴) — 2026-12-12 사용자 「밑에 바에 경매장」 「컴퓨터도 이쁘게」 「다만들자」
+   =================================================================== */
+.card.ahpg{margin:12px 0 10px;padding:0;background:none;border:0;box-shadow:none}
+.card.ahpg>.ahw{margin:0}
+.tabs button{position:relative}
+.tabs .tbd{position:absolute;top:4px;left:calc(50% + 7px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#5fd16b;color:#0d2a08;font-size:10px;font-weight:800;font-style:normal;line-height:16px;text-align:center;box-shadow:0 0 0 2px rgba(24,21,17,.98)}
+@media (max-width:360px){.tabs button{font-size:11px;letter-spacing:-.3px}}
+/* 보기 고르기 9칸: 위 5칸(시장) · 아래 4칸(내 것) */
+.ahsg2{display:flex;flex-direction:column;gap:5px;margin:10px 0 8px}
+.ahsg2 .ahseg{margin:0}
+.ahseg.r5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ahseg.r4{grid-template-columns:repeat(4,minmax(0,1fr));background:#140f0a;border-color:#4a3a22}
+.ahseg button{position:relative}
+.ahsbd{position:absolute;top:4px;right:calc(50% - 22px);min-width:15px;height:15px;padding:0 4px;border-radius:8px;background:#5fd16b;color:#0d2a08;font-size:9.5px;font-weight:800;font-style:normal;line-height:15px}
+/* 목표 값에 닿은 것 띠 */
+.ahwbn{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 8px;padding:8px 10px;border-radius:11px;border:0;background:linear-gradient(90deg,#1d3018,#17220f);color:inherit;font:inherit;text-align:left;cursor:pointer;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #3d6a2a,inset 3px 0 0 #5fd16b}
+.ahwbn .ahwbi{flex:none;font-size:20px}.ahwbn .m{flex:1;min-width:0;display:flex;flex-direction:column}.ahwbn b{font-size:13.5px;color:#a8f0a0}.ahwbn small{font-size:11.5px;color:#9fbf92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ahwbc{flex:none;display:flex;gap:4px}.ahwbc .ahic{width:24px;height:24px;border-radius:5px}
+/* 1개 팔면 손에 남는 돈 */
+.ahnet{margin-top:7px;padding:8px 10px;border-radius:9px;background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1px rgba(107,81,38,.5)}
+.ahneth{display:flex;align-items:center;justify-content:space-between;gap:8px}.ahneth>span{display:flex;flex-direction:column;font-size:12.5px;color:#d9cdb0}.ahneth small{font-size:10.5px;color:var(--mute)}.ahneth>b{font-size:16px}
+.ahnbar{display:flex;height:9px;margin:7px 0 6px;border-radius:5px;overflow:hidden;background:rgba(255,255,255,.06)}
+.ahnbar i{display:block;height:100%}.ahnbar .k,.ahnl u.k{background:linear-gradient(90deg,#8a6a2a,#e8c06a)}.ahnbar .c,.ahnl u.c{background:#d9574a}.ahnbar .d,.ahnl u.d{background:#7fb2ff}
+.ahnl{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:11px;color:#c9bda2}.ahnl>span{display:inline-flex;align-items:center;gap:5px}.ahnl u{display:inline-block;width:9px;height:9px;border-radius:3px}
+.ahnft{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:7px}
+.ahnsh{padding:2px 9px;border-radius:999px;font-size:11.5px;color:#d8cfb8;background:rgba(255,255,255,.06)}.ahnsh.dn{color:#ffab9e;background:rgba(255,122,107,.12)}.ahnsh.up{color:#8ee597;background:rgba(95,209,107,.12)}
+.ahnf{margin:6px 0 0;font-size:11px;line-height:1.45;color:var(--mute)}
+.ahsg.ahdur button{height:26px;padding:0 9px;font-size:11.5px}
+/* ⭐ 관심 목록 */
+.ahwadd{display:flex;align-items:center;gap:9px;width:100%;margin-top:7px;padding:8px 10px;border-radius:9px;border:1px dashed #6b5427;background:rgba(232,192,106,.05);color:#f0d48a;font:inherit;text-align:left;cursor:pointer}
+.ahwadd .ahsi{width:20px;height:20px;opacity:1}.ahwadd>span{display:flex;flex-direction:column}.ahwadd b{font-size:13px}.ahwadd small{font-size:11px;color:var(--mute)}
+.ahwbx{margin-top:7px;padding:9px 10px;border-radius:10px;background:linear-gradient(180deg,#2a2110,#1d160b);box-shadow:inset 0 0 0 1px #6b5427}
+.ahwbh{display:flex;align-items:center;gap:7px;margin-bottom:7px;color:var(--gold)}.ahwbh .ahsi{width:18px;height:18px;opacity:1;fill:rgba(232,192,106,.25)}.ahwbh b{flex:1;font-size:13.5px}.ahwbh .lnk{font-size:12px}
+.ahsg.ahwm{display:flex}.ahsg.ahwm button{flex:1;height:30px}
+.ahwq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:7px}
+.ahwc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:44px;padding:4px 2px;border-radius:9px;border:1px solid #4a3920;background:#140f0a;color:#d9cdb0;font:inherit;cursor:pointer}
+.ahwc span{font-size:11px;color:var(--mute)}.ahwc b{font-size:12.5px;font-variant-numeric:tabular-nums}
+.ahwc.on{border-color:var(--gold);background:#3a2c16;color:var(--gold)}.ahwc.on span{color:#e8c06a}
+.ahwin{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;padding:2px 4px;border-radius:9px;border:1px solid #4a3920;background:#120e09}
+.ahwin span{font-size:10.5px;color:var(--mute)}.ahwin small{font-size:10px;color:var(--mute)}
+.ahwin input{width:100%;min-width:0;height:20px;border:0;background:none;outline:none;color:var(--txt);font-size:14px;font-weight:700;text-align:center}
+.ahwin:focus-within{border-color:#8a6a2a}
+.ahwst{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px;margin-top:8px;font-size:12px;color:#d9cdb0}.ahwst b{font-size:12.5px}
+.ahwst em{grid-column:1/-1;display:block;height:6px;border-radius:3px;overflow:hidden;background:rgba(255,255,255,.07)}.ahwst em i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#7a5a24,#e8c06a)}
+.ahwst.hit{color:#a8f0a0}.ahwst.hit em i{background:linear-gradient(90deg,#3d8a3a,#8ee597)}
+.ahrw.ahhit{box-shadow:0 0 0 1px #000,inset 0 0 0 1px #3d6a2a,inset 3px 0 0 #5fd16b}
+.ahbar u.ok{background:linear-gradient(90deg,#3d8a3a,#8ee597)}
+.ahmvt .ahok{background:linear-gradient(180deg,rgba(95,209,107,.16),rgba(95,209,107,.04));box-shadow:inset 0 0 0 1px rgba(95,209,107,.4)}.ahmvt .ahok b{color:#8ee597}
+.ahemp .btn{margin-top:2px}
+/* 합계 카드(내 가방 · 장보기 · 언제 팔까) */
+.ahsum{margin:0 0 10px;padding:10px 11px;border-radius:12px;background:radial-gradient(ellipse at 100% 0,rgba(232,192,106,.12),rgba(0,0,0,0) 60%),linear-gradient(180deg,#221a11,#17110a);box-shadow:0 0 0 1px #000,inset 0 0 0 1px #4a3920}
+.ahsumh{display:flex;align-items:center;justify-content:space-between;gap:10px}.ahsumh>span{display:flex;flex-direction:column;min-width:0;font-size:13px;font-weight:700;color:#f1e6cf}.ahsumh small{font-weight:500;font-size:11px;color:var(--mute)}
+.ahsumh>b{flex:none;font-size:19px;text-shadow:0 1px 0 #000}
+.ahsum .ahtl{margin-top:8px}.ahtl>div.ok b{color:#8ee597}
+.ahbc{display:flex;flex-direction:column;gap:4px;margin-top:9px}
+.ahbc>button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:2px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ahbc .ahic{width:22px;height:22px;border-radius:5px}.ahbc .m{display:flex;flex-direction:column;gap:3px;min-width:0}.ahbc .m>span{font-size:12px;color:#d9cdb0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ahbc em{display:block;height:6px;border-radius:3px;overflow:hidden;background:rgba(255,255,255,.06)}.ahbc em i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#8a6a2a,#e8c06a)}
+.ahbc b{font-size:12.5px;color:var(--gold);font-variant-numeric:tabular-nums}
+.ahsb{display:flex;height:9px;margin:9px 0 6px;border-radius:5px;overflow:hidden;background:rgba(255,255,255,.06)}.ahsb i{display:block;height:100%}
+/* 🧪 장보기 줄: 개수 조절 */
+.ahbsp{margin:-2px 0 6px}
+.ahrw.ahbr{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.ahrw.ahbr>.ahdt{grid-column:1/-1}
+.ahrw.ahbr.off{opacity:.62}.ahrw.ahbr.off:hover{opacity:.85}
+.ahstp{display:flex;align-items:center;gap:2px;padding:0 8px 0 0}
+.ahstp button{width:30px;height:30px;border-radius:8px;border:1px solid #4a3920;background:#140f0a;color:var(--gold);font-size:17px;line-height:1;cursor:pointer}
+.ahstp button:active{background:#3a2c16}.ahstp b{min-width:22px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
+@media (max-width:400px){.ahrw.ahbr .ahrh .v{max-width:36%}.ahstp button{width:28px}}
+/* 🕒 언제 팔까 색 표 */
+.ahhm{display:grid;grid-template-columns:22px repeat(6,minmax(0,1fr));gap:3px;margin-top:9px}
+.ahhm>span{font-size:10px;color:var(--mute);text-align:center;align-self:center}.ahhm>span.y{text-align:left;color:#c9bda2}
+.ahhm>i{display:flex;align-items:center;justify-content:center;height:24px;border-radius:5px;font-style:normal;font-size:10px;font-weight:700;color:#f1e6cf;font-variant-numeric:tabular-nums}
+.ahhm>i.u{background:rgba(255,110,90,var(--a))}.ahhm>i.d{background:rgba(90,150,255,var(--a))}
+.ahhm>i.e{background:repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 4px,rgba(255,255,255,.015) 4px 8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.ahhm>i.bs{box-shadow:0 0 0 2px #ffb0a5}.ahhm>i.ws{box-shadow:0 0 0 2px #a8ccff}
+.ahhml{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:7px;font-size:11px;color:var(--mute)}.ahhml>span{display:inline-flex;align-items:center;gap:5px}
+.ahhml u{display:inline-block;width:10px;height:10px;border-radius:3px}.ahhml u.u{background:rgba(255,110,90,.65)}.ahhml u.d{background:rgba(90,150,255,.65)}.ahhml u.e{background:rgba(255,255,255,.08)}
+.ahhmb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.ahhmb>div{display:flex;flex-direction:column;padding:6px 9px;border-radius:9px}
+.ahhmb small{font-size:10.5px;color:var(--mute)}.ahhmb b{font-size:13px;line-height:1.35}.ahhmb span{font-size:11.5px}
+.ahhmb .u{background:rgba(255,110,90,.10);box-shadow:inset 0 0 0 1px rgba(255,110,90,.35)}.ahhmb .u span{color:#ff8a7a}
+.ahhmb .d{background:rgba(90,150,255,.10);box-shadow:inset 0 0 0 1px rgba(90,150,255,.35)}.ahhmb .d span{color:#7fb2ff}
+.ahsum .ahwt,.ahwhen .ahwt{margin-top:9px}
+.ahwhen{margin-top:7px;padding:7px 9px;border-radius:9px;background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1px rgba(107,81,38,.5)}
+.ahwhen>summary{list-style:none;display:flex;align-items:center;gap:7px;min-height:30px;cursor:pointer}.ahwhen>summary::-webkit-details-marker{display:none}
+.ahwhen>summary .ahsi{width:17px;height:17px;color:var(--gold)}.ahwhen>summary b{font-size:13px;color:#f1e6cf}.ahwhen>summary small{flex:1;min-width:0;font-size:11px;color:var(--mute)}
+.ahwhen .dqoc{color:#e0c47a;font-size:16px;transition:transform .15s}.ahwhen[open] .dqoc{transform:rotate(180deg)}
+/* 줄 위에 마우스 */
+@media (hover:hover){.ahrh:hover{background:rgba(255,255,255,.035)}.ahbc>button:hover span{color:#f1e6cf}}
+/* 오른쪽 자세히 칸(PC) — 좁은 화면에선 안 씀 */
+.ahside{display:none}
+@media (min-width:900px){.tabs::after{content:'단축키  1~6 탭 · / 찾기 · Esc 닫기'}}
+/* ===== PC: 경매장 탭 넓게 — 위 띠 한 줄 · 보기 9칸 한 줄 · 왼쪽 목록 / 오른쪽 그래프 ===== */
+@media (min-width:1000px){
+  .tabs .tbd{top:50%;left:auto;right:12px;transform:translateY(-50%);box-shadow:none}
+  #app.t-ah .card.ahpg{margin-top:16px}
+  #app.t-ah .ahhd{display:grid;grid-template-columns:minmax(230px,1.1fr) minmax(0,1.5fr) minmax(200px,1fr);align-items:center;gap:18px;padding:14px 16px}
+  #app.t-ah .ahhd>.ahvd{grid-column:1/-1;margin:0}
+  #app.t-ah .ahhd .ahtl,#app.t-ah .ahhd .ahacc{margin-top:0}
+  #app.t-ah .ahhn>.ahi{width:44px;height:44px;border-radius:10px}
+  #app.t-ah .ahhn b{font-size:19px}
+  #app.t-ah .ahtl b{font-size:19px}
+  #app.t-ah .ahsg2{display:grid;grid-template-columns:5fr 4fr;gap:8px;margin:14px 0 12px}
+  #app.t-ah .ahseg button{min-height:54px;font-size:12.5px;cursor:pointer}
+  #app.t-ah .ahseg button:not(.on):hover{color:#f1e6cf;background:rgba(255,255,255,.04)}
+  .ahbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(370px,440px);gap:18px;align-items:start}
+  .ahmain{min-width:0}
+  .ahside{display:block;position:sticky;top:calc(76px + var(--sat));max-height:calc(100vh - 92px - var(--sat));overflow:auto;padding:14px;border-radius:14px;background:linear-gradient(180deg,#221a11,#16100a);box-shadow:0 0 0 1px #000,inset 0 0 0 1px #4a3920,0 10px 24px rgba(0,0,0,.35);scrollbar-width:thin}
+  .ahside .ahdt{padding:0;border-top:0;background:none}
+  .ahside .ahtl4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ahside .ahbg{height:170px}
+  .ahsh{display:flex;align-items:center;gap:11px;padding:0 0 11px;margin:0 0 4px;border-bottom:1px solid #3d3122}
+  .ahsh .ahic{width:46px;height:46px;border-radius:10px}.ahsh>span{display:flex;flex-direction:column;min-width:0}.ahsh b{font-size:17px;line-height:1.3}.ahsh small{font-size:12px;color:var(--mute)}
+  .ahse{display:flex;flex-direction:column;align-items:center;gap:6px;padding:40px 16px;text-align:center}
+  .ahse .ahi{width:48px;height:48px;border-radius:12px;background:#3a2c14 url(https://wow.zamimg.com/images/wow/icons/medium/inv_misc_coin_02.jpg) center/cover;box-shadow:0 0 0 1px #000,0 0 0 2px rgba(201,162,74,.5);opacity:.8}
+  .ahse b{font-size:14px;color:var(--gold)}.ahse small{font-size:12px;color:var(--mute)}
+  .ahrw.pk{box-shadow:0 0 0 1px #000,inset 0 0 0 1px #8a6a2a}
+  #app.t-ah .ahrw.on,#app.t-ah .ahrw.pk{background:linear-gradient(90deg,#2e2312,#1c150c);box-shadow:0 0 0 1px #000,inset 0 0 0 1px #8a6a2a,inset 3px 0 0 #e8c06a}
+  #app.t-ah .ahrh{min-height:56px;padding:8px 12px}
+  #app.t-ah .ahsrch{height:48px}
+  #app.t-ah .ahsum .ahbc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
+  .ahhm>i{height:28px;font-size:10.5px}
+}
+@media (min-width:1400px){.ahbody{grid-template-columns:minmax(0,1fr) minmax(400px,480px)}}
