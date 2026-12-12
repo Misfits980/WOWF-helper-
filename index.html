@@ -4877,7 +4877,7 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=4d710e69" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v3a7689 @12/12 10:44 */
+<script>/* vc2ff9f @12/12 10:48 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -4891,7 +4891,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 /* 아이폰 상태 표시줄 높이 시험(주소에 ?sat=59): 컴퓨터 브라우저엔 상태 표시줄이 없어 위쪽 여백(--sat)을 직접 넣어 봄 */{const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/12 10:44';
+const BUILD='12/12 10:48';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -5489,6 +5489,11 @@ function armFetch(manual){ARM_AT=Date.now();
   if(manual||ch)render();return ch}).catch(()=>{/* 서버 오류면 받아 둔 명단은 그대로(예전엔 빈 명단으로 바뀌어 「아직 명단에 캐릭터가 없어요」) */ARM_OK=true;ARM_ERR=1;return -1})}
 let ARM_ERR=0;let ARM_SG='';
 armFetch().then(()=>render());
+/* 🧩 게임 세트 정보 전체 (블리자드 API · .github/workflows/sets.yml 이 일주일에 한 번 받아 둠 · data/game-sets.json): 조각 번호·효과 글이 게임 그대로.
+   전투정보실(연결한 5캐릭터)은 그 캐릭터가 낀 세트만 알려 줘서, 나머지 세트는 어림이었음 (사용자 2026-12-12 「이제 슬슬 나온 거 아니야? 어림이 아니라」) */
+let GSETS=null;
+function gsFetch(){return fetch('data/game-sets.json?t='+Math.floor(Date.now()/36e5)).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{if(!j||!j.s||(GSETS&&GSETS.t===j.t))return;GSETS=j;_SETS=null;SETV++;render()}).catch(()=>{})}
+setTimeout(gsFetch,300);
 setInterval(()=>{if(!document.hidden)armFetch()},10*60e3);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-ARM_AT>5*60e3)armFetch()});
 /* 💰 경매장 시세도 같은 식으로: 앱 열고 조금 뒤 · 30분마다 · 다시 볼 때 (ahFetch 안에서 10분에 한 번만) */
@@ -6386,15 +6391,37 @@ function setBlk(S,of,ofn){const pre=o=>{let p=o.parts[0]||'';for(const pn of o.p
         if(!x.nm.startsWith(P)||x.cs!==a.cs)break;const xo=ofn[x.nm];if(xo&&xo!==o)break;if(sls.has(x.sl))break;sls.add(x.sl);blk.push(x)}}
       blk.forEach(x=>done.add(x.id));const got=new Set(blk.filter(x=>ofn[x.nm]===o).map(x=>o.parts.indexOf(x.nm)));
       for(const x of blk){if(ofn[x.nm]===o)continue;const k=slOf.findIndex((s,i)=>s&&s===x.sl&&!got.has(i));if(k<0)continue;got.add(k);of[x.id]=o;o.pk.set(x.id,k)}}}}
-/* 게임이 알려 준 세트 (전투정보실 불러오기가 장비마다 받아 둠 · data/armory/chars.json 의 sets): 조각 번호·효과 글이 게임 그대로라 가장 정확.
-   같은 번호는 이걸 먼저 씀 · 같은 이름의 툴팁 세트(고전)는 목록에서 뺌 · 효과 능력치는 같은 글의 툴팁 세트 값을 쓰고, 없으면 setStJs */
-function setGame(S,of,ofn,byNm){if(typeof ARM==='undefined'||!ARM)return;const G={};for(const A of Object.values(ARM))for(const [k,g] of Object.entries((A&&A.sets)||{})){if(g&&Array.isArray(g.it)&&g.it.length&&(!G[k]||g.it.length>G[k].it.length))G[k]=g}
+/* 게임이 알려 준 세트: ① 블리자드 API 세트 전체(GSETS) ② 전투정보실 캐릭터가 낀 세트(ARM[*].sets). 조각 번호·효과 글이 게임 그대로라 가장 정확.
+   같은 세트라도 조각 번호가 여럿(포에버 「고결의 장갑」 226966 · 「고결의 반장갑」 226950 둘 다 1675번 세트) — API 목록에 없는 번호는 부위로 맞춰 같은 칸으로 셈.
+   같은 이름의 툴팁 세트(옛 자료)는 목록에서 빼고, 그 세트로 묶였던 번호(setBlk)도 부위로 옮김 · 효과 능력치는 같은 글의 툴팁 세트 값, 없으면 setStJs */
+function setGame(S,of,ofn,byNm){const G={};
+  if(typeof GSETS!=='undefined'&&GSETS&&GSETS.s){const xs=new Set(Object.entries(GSETS.x||{}).filter(([id])=>IT.has(+id)).map(([,sid])=>String(sid)));for(const [k,v] of Object.entries(GSETS.s)){const it=(v[1]||[]).map(x=>[+x[0],x[1]||'']).filter(x=>x[0]);if(it.some(x=>IT.has(x[0]))||xs.has(k))G[k]={n:v[0],it,fx:v[2]||[],api:1,xt:[]}}}
+  if(typeof ARM!=='undefined'&&ARM){const L={};for(const A of Object.values(ARM))for(const [k,g] of Object.entries((A&&A.sets)||{}))if(g&&Array.isArray(g.it)&&g.it.length)(L[k]=L[k]||[]).push(g);
+    for(const [k,gs] of Object.entries(L)){gs.sort((a,b)=>b.it.length-a.it.length);let b=G[k];if(!b){const g=gs[0];b=G[k]={n:g.n,it:g.it.map(x=>[+x[0],x[1]||'']).filter(x=>x[0]),fx:g.fx||[],xt:[]}}
+      for(const g of gs)for(const x of g.it){const id=+x[0];if(id&&!b.it.some(y=>y[0]===id)&&!b.xt.some(y=>y[0]===id))b.xt.push([id,x[1]||''])}}}
   if(!Object.keys(G).length)return;const T=new Map();S.forEach(o=>o.bon.forEach(b=>{if(b[2]&&Object.keys(b[2]).length)T.set(setTx(b[1]),b[2])}));
-  for(const g of Object.values(G)){const parts=g.it.map(x=>x[1]||('#'+x[0]));const ps=g.it.map(x=>IT.get(+x[0])||(byNm[x[1]]||[])[0]||null);
+  const lw=n=>String(n||'').trim().split(/\s+/).pop();
+  /* 이 세트의 몇 번째 칸인지: 부위(sl)가 같은 칸 → 없으면 이름 끝말(「다리보호구」)이 같은 칸 */
+  const slotIx=(o,it)=>{let i=o.ps.findIndex(p=>p&&p.sl&&p.sl===it.sl);if(i<0)i=o.parts.findIndex((pn,j)=>!o.ps[j]&&lw(pn)===lw(it.nm));return i};
+  const gone=[],GS=[];
+  for(const [k,g] of Object.entries(G)){const parts=g.it.map(x=>x[1]||('#'+x[0]));const ps=g.it.map(x=>IT.get(x[0])||(g.api?null:(byNm[x[1]]||[])[0])||null);
     const bon=(g.fx||[]).map(([n,t])=>{const tx=setTx(t);const m=String(t).match(/^\((\d+)\)/);return [+n||(m?+m[1]:0),tx,T.get(tx)||setStJs(tx)]}).filter(b=>b[0]>0).sort((a,b)=>a[0]-b[0]);
-    const o={n:g.n||parts[0],parts,ps,bon,tot:parts.length,N:parts.length,pk:new Map(),g:1};
-    const k=S.findIndex(x=>!x.g&&x.n===o.n);if(k>=0){const d=S[k];S.splice(k,1);for(const pn in ofn)if(ofn[pn]===d)delete ofn[pn];for(const id in of)if(of[id]===d)delete of[id]}
-    S.push(o);g.it.forEach((x,i)=>{if(x[0]){of[x[0]]=o;o.pk.set(+x[0],i)}if(x[1])ofn[x[1]]=o})}}
+    const o={n:g.n||parts[0],parts,ps,bon,tot:parts.length,N:parts.length,pk:new Map(),g:1,gid:+k};
+    for(let j=S.length-1;j>=0;j--)if(!S[j].g&&S[j].n===o.n){gone.push(S[j]);S.splice(j,1)}
+    S.push(o);GS.push(o);g.it.forEach((x,i)=>{of[x[0]]=o;o.pk.set(x[0],i)});
+    for(const [id] of g.xt){const it=IT.get(id);if(!it||of[id]===o)continue;const i=slotIx(o,it);if(i<0)continue;of[id]=o;o.pk.set(id,i)}}
+  /* 빠진 옛 세트로 묶였던 번호 → 같은 이름 게임 세트 중 번호가 가장 가까운 세트의 같은 부위 칸 (아니면 세트 밖) */
+  if(gone.length){const D=new Set(gone);for(const pn in ofn)if(D.has(ofn[pn]))delete ofn[pn];
+    for(const id in of){const d=of[id];if(!D.has(d))continue;delete of[id];const it=IT.get(+id);if(!it)continue;
+      const C=GS.filter(o=>o.n===d.n);let best=null,bd=1e9;for(const o of C){const dd=Math.min(...[...o.pk.keys()].map(x=>Math.abs(x-it.id)));if(dd<bd){bd=dd;best=o}}
+      if(best){const i=slotIx(best,it);if(i>=0){of[id]=best;best.pk.set(it.id,i)}}}}
+  /* 이름으로 찾기(번호로 못 찾은 템): 남은 툴팁 세트 이름이 먼저(포에버 「신념의 다리보호구」 273924 는 「신념의 예복」 — 고전 3티어 「신념의 의복」이 아님), 같은 이름 게임 세트는 번호 큰(포에버) 쪽 */
+  GS.slice().sort((a,b)=>b.gid-a.gid).forEach(o=>o.parts.forEach(pn=>{if(pn&&!ofn[pn])ofn[pn]=o}));
+  /* 템마다 확인한 세트(GSETS.x — 목록엔 없는 같은 세트 다른 번호) · 세트 이름을 닮았지만 세트가 아닌 템(GSETS.no → null: 이름으로도 안 묶음) */
+  if(typeof GSETS!=='undefined'&&GSETS){const byG=new Map(GS.map(o=>[o.gid,o]));
+    for(const [id,sid] of Object.entries(GSETS.x||{})){const it=IT.get(+id),o=byG.get(+sid);if(!it||!o||of[id]===o)continue;const i=slotIx(o,it);if(i>=0){of[id]=o;o.pk.set(it.id,i)}}
+    const armIn=new Set();for(const A of Object.values((typeof ARM!=='undefined'&&ARM)||{}))for(const g of Object.values((A&&A.sets)||{}))(g.it||[]).forEach(x=>armIn.add(+x[0]));
+    for(const id of GSETS.no||[])if(!armIn.has(+id))of[id]=null/* 전투정보실에서 세트로 나온 번호는 그대로 */}}
 /* 세트 효과 글 정리: 게임 글 앞의 「(2) 세트:」·「세트 효과:」 빼기 · 「-60초만큼 감소」(두 번 줄이는 말) → 「60초 감소」 · 「10.0초」 → 「10초」 */
 const setTx=t=>String(t||'').replace(/^\(\d+\)\s*/,'').replace(/^세트(?:\s*효과)?\s*:\s*/,'').replace(/-(\d+(?:\.\d+)?)\s*(초|분|%)만큼 감소/g,(m,n,u)=>(+n)+u+' 감소').replace(/(\d+)\.0(초|분)/g,'$1$2').trim();
 /* 게임 세트 효과 글 → 늘 붙는 능력치 (build.py _setst 와 같은 기준: 발동·조건·기술 하나 강화는 빈 칸) */
@@ -6415,7 +6442,7 @@ function setStJs(t){t=String(t||'');const st={};if(/확률로|초 동안|적중 
 /* 세트 효과 점수: 낀 부위 수(부위 이름 기준, 같은 이름은 하나)만큼 켜진 효과의 능력치(build.py _setst가 효과 글에서 읽음)에 가중치를 곱해 더함.
    기술 강화·발동·몹 종류·저항 효과는 능력치가 없어 점수 밖. 칸 하나를 바꿀 때는 「그 칸에 이 템」과 「그 칸 비움」의 세트 점수 차를 그 템 점수에 더함 */
 /* 번호로 먼저 찾음(게임 세트·한 벌 이어진 포에버 조각) → 없으면 이름으로 */
-const setOfIt=it=>it&&(setsIdx().of[it.id]||setsIdx().ofn[it.nm])||null;
+const setOfIt=it=>{if(!it)return null;const X=setsIdx(),o=X.of[it.id];return o!==undefined?o:(X.ofn[it.nm]||null)}/* of[id]===null: 게임이 세트 아님이라 함 → 이름으로도 안 묶음 */;
 /* 이 세트에서 몇 번째 부위인지 (같은 이름의 다른 번호 — 포에버·고전 — 도 같은 부위) */
 const setPi=(o,it)=>{if(!it)return -1;const i=o.pk&&o.pk.get(it.id);return i!=null?i:o.parts.indexOf(it.nm)};
 /* 번호 목록 중 이 세트 부위를 몇 개 가졌나 → 부위 번호 Set */
@@ -6451,7 +6478,7 @@ function setCmpRows0(c){const L=c.lv||60;const w=wOf(c);const base=Object.assign
       return {k,d:tot(e)-b0,r,lim:Object.values(ug).some(n=>n>1),out:r.some(x=>!srcOk(x.it,M,c)&&!ownedOf(c,x.it.id))}}).filter(Boolean);if(!K.length)continue;
     const kinds=[...new Set(ps.map(it=>({sure:'퀘스트·던전',raid:'레이드',pvp:'PvP',ah:'제작·경매장',ev:'행사',world:'월드 드랍',soon:'나올 던전'})[srcKind(it,c)]||'얻는 곳 미공개'))];
     const ok=K.filter(x=>!x.lim);R.push({o,ps,K,kinds,best:(ok.length?ok:K).reduce((a,b)=>b.d>a.d?b:a)})}
-  return R.sort((a,b)=>b.best.d-a.best.d)}
+  /* 같은 이름 세트가 둘(고전 번호·포에버 번호, 얼라·호드 PvP)이면 더 나은 하나만 */const seen=new Set();return R.sort((a,b)=>b.best.d-a.best.d).filter(x=>!seen.has(x.o.n)&&seen.add(x.o.n))}
 function setCmpCard(c){if(!ui.setcmp)return '<details class="card fold setcmp" data-tg="setcmp"><summary>🧩 세트로 맞추면 <small class="mute">눌러서 비교</small></summary></details>';
   const R=setCmpRows(c);const f=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(x>-10&&x<10?1:0);const ud=d=>d>.05?'up':d<-.05?'dn':'eq';
   const row=x=>{const o=x.o;const fx=o.bon.map(b=>{const st=b[2]&&Object.keys(b[2]).length;const es=!st&&setEst(b[1]);return '<span class="'+(st?'on':es?'es':'no')+'"><b>'+b[0]+'</b> '+esc(setTx(b[1]).replace(/합니다\.?$|됩니다\.?$/,'').slice(0,46))+(es?' <i>≈</i>':'')+'</span>'}).join('');
@@ -6467,7 +6494,8 @@ const setOf=id=>setsIdx().of[id]||null;
 const ownSet=(c,it)=>{if(!it)return false;const o=setOfIt(it);if(o)return setOwnP(o,setAllIds(c)).has(setPi(o,it));return setAllIds(c).some(id=>+id===it.id||(IT.get(+id)||{}).nm===it.nm)/* 세트 아닌 템(퀘스트 동선 등)은 예전처럼 번호·이름 */};
 /* 세트 한 칸: 머리 줄은 「착용 N/M」(효과가 켜지는 수) · 가방·은행에만 있는 조각은 「가진 것」으로 따로 · 조각 칩 ✓ 착용 / 🎒 가방·은행 */
 function setHtml(c,o,full){const own=setOwnP(o,setAllIds(c)),wr=setOwnP(o,setEqIds(c));const have=own.size,wear=wr.size,N=o.N;
-  let h='<div class="setc"><div class="seth"><b>🧩 '+esc(o.n)+(o.g?' <small class="setg">게임 기준</small>':'')+'</b><em>착용 '+wear+'/'+N+'</em>'+(have>wear?'<small class="mute">가진 것 '+have+'</small>':'')+'</div><div class="setp">'+o.parts.map((pn,i)=>{const it=o.ps[i];const on=wr.has(i),bg=!on&&own.has(i);const tx=(on?'✓ ':bg?'🎒 ':'')+esc(pn);return it?'<button class="setpi'+(on?' own':bg?' bag':'')+'" data-a="info" data-k="'+it.id+'">'+tx+'</button>':'<span class="setpi'+(on?' own':bg?' bag':'')+'">'+tx+'</span>'}).join('')+(N>o.parts.length?'<span class="setpi" title="게임엔 '+N+'조각인데 나머지 이름은 아직 자료에 없어요">+'+(N-o.parts.length)+' 자료 없음</span>':'')+'</div>';
+  /* 칸마다 실제로 낀(없으면 가진) 번호의 템 — 같은 칸 다른 번호(「고결의 반장갑」)를 끼면 그 이름으로 */const vi=new Map();for(const id of setAllIds(c)){const it=IT.get(+id);if(!it||setOfIt(it)!==o)continue;const i=setPi(o,it);if(i>=0&&!vi.has(i))vi.set(i,it)}
+  let h='<div class="setc"><div class="seth"><b>🧩 '+esc(o.n)+(o.g?' <small class="setg">게임 기준</small>':'')+'</b><em>착용 '+wear+'/'+N+'</em>'+(have>wear?'<small class="mute">가진 것 '+have+'</small>':'')+'</div><div class="setp">'+o.parts.map((pn0,i)=>{const it=vi.get(i)||o.ps[i];const pn=it&&vi.has(i)?it.nm:pn0;const on=wr.has(i),bg=!on&&own.has(i);const tx=(on?'✓ ':bg?'🎒 ':'')+esc(pn);return it?'<button class="setpi'+(on?' own':bg?' bag':'')+'" data-a="info" data-k="'+it.id+'">'+tx+'</button>':'<span class="setpi'+(on?' own':bg?' bag':'')+'">'+tx+'</span>'}).join('')+(N>o.parts.length?'<span class="setpi" title="게임엔 '+N+'조각인데 나머지 이름은 아직 자료에 없어요">+'+(N-o.parts.length)+' 자료 없음</span>':'')+'</div>';
   if(full||have)h+='<div class="setb">'+o.bon.map(([n,t,st])=>'<p class="'+(wear>=n?'on':'')+'"><b>('+n+')</b> '+esc(setTx(t))+(st&&Object.keys(st).length?' <small>· '+(wear>=n?'능력치에 더함':'점수에 넣음')+'</small>':'')+'</p>').join('')+'</div>';
   return h+'</div>'}
 /* 가진 조각이 있는 세트 (번호로 세트를 찾으니 같은 세트가 두 번 안 나옴) — 착용 많은 순 */
