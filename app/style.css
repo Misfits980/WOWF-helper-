@@ -3182,3 +3182,28 @@ button.ahrcp{cursor:pointer}button.ahrcp:active{background:rgba(255,255,255,.04)
 .ahsxh button{flex:none;padding:5px 10px;border-radius:999px;border:1px solid #4a3920;background:#1a140c;color:var(--txt);font:inherit;font-size:12px;cursor:pointer}
 .ahsxh button:active{transform:scale(.97)}
 #ahvb[hidden]{display:none}
+/* 2026-12-13 「하급마나오일 이거를 만드는 도안이나 어디서 배우는지 안알려주면 내가 모르는데」: 배우는 곳 꼬리표·줄 */
+.ahlrn.w{color:#e6dcc6;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(201,162,74,.28);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+.ahlrn.w.no,.ahlrn.unk{color:#e59b8e;background:rgba(217,87,74,.12)}
+.ahlrn.w.dr{color:#f0b37a;background:rgba(232,140,60,.12)}
+.ahlrn.w.qs{color:#e8d48a;background:rgba(232,212,138,.1)}
+.ahrct em{font-style:normal;color:var(--gold);margin-left:2px}
+.ahrcw{display:flex;flex-direction:column;gap:4px}
+.ahrcw+.ahrcw{margin-top:4px}
+.ahwr{display:flex;align-items:flex-start;gap:8px;padding:4px 2px 0 6px}
+.ahwr .k{flex:none;min-width:74px;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;line-height:1.6;text-align:center;color:#e6dcc6;background:rgba(255,255,255,.06)}
+.ahwr .k.t{color:#a9cbff;background:rgba(127,178,255,.13)}
+.ahwr .k.v{color:#e8c06a;background:rgba(201,162,74,.15)}
+.ahwr .k.rp{color:#8ee597;background:rgba(95,209,107,.12)}
+.ahwr .k.dr{color:#f0b37a;background:rgba(232,140,60,.12)}
+.ahwr .k.no,.ahwr .k.unk{color:#e59b8e;background:rgba(217,87,74,.12)}
+.ahwr .b{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 5px;font-size:12px}
+.ahwr .b>b{font-size:12px;color:var(--txt)}
+.ahwr .b>small{font-size:11px;color:var(--mute);line-height:1.4;flex-basis:100%}
+.ahwr .b>b+small{flex-basis:auto}
+.ahwr .b .pfnp.sm{padding:3px 8px}
+.ahwr .b .pfnp.sm b{font-size:12px}.ahwr .b .pfnp.sm small{font-size:10.5px}
+.ahtrd{flex-basis:100%;margin-top:2px}
+.ahtrd summary{cursor:pointer;font-size:11px;color:var(--mute);list-style:none}
+.ahtrd summary::-webkit-details-marker{display:none}
+.ahtrd[open]{display:flex;flex-wrap:wrap;gap:4px}.ahtrd[open] summary{flex-basis:100%}

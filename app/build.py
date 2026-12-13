@@ -669,7 +669,22 @@ def _ahcraft():
     PK = {'alchemy': '연금술', 'blacksmithing': '대장기술', 'enchanting': '마법부여', 'engineering': '기계공학', 'leatherworking': '가죽세공',
           'tailoring': '재봉술', 'cooking': '요리', 'first-aid': '응급치료', 'mining': '채광'}
     out, seen, RC = [], set(), {}
-    cl = lambda t: re.sub(r'[|\n;]', ' ', str(t or '')).strip()
+    cl = lambda t: re.sub(r'[|\n;~,]', ' ', str(t or '')).replace('\xa0', ' ').strip()
+    # 2026-12-13 사용자 「하급마나오일 이거를 만드는 도안이나 어디서 배우는지 안알려주면 내가 모르는데」: 도안 상인(진영·지역·좌표)·평판·드롭 지역을 줄에 더함
+    NPC_ = json.loads(rd(Q / 'recipe-npcs.json')) if (Q / 'recipe-npcs.json').exists() else {}
+    REP = {}
+    if (Q / 'rep-items.txt').exists():
+        for l in rd(Q / 'rep-items.txt').splitlines():
+            f = l.split('|')
+            if len(f) >= 3 and f[0].isdigit():
+                REP[int(f[0])] = '%s.%s' % (f[1], f[2])
+    VSUB = {'Tailoring Supplies': '재봉술 용품', 'Leatherworking Supplies': '가죽세공 용품', 'Alchemy Supplies': '연금술 용품', 'Engineering Supplies': '기계공학 용품',
+            'Enchanting Supplies': '마법부여 용품', 'Blacksmithing Supplies': '대장기술 용품', 'Trade Supplies': '잡화', 'Trade Goods': '잡화', 'General Goods': '잡화',
+            'General Supplies': '잡화', 'Cooking Supplies': '요리 재료', 'Fishing Supplies': '낚시 용품', 'Supply Officer': '보급관', 'Quartermaster': '병참장교',
+            'Enchanter': '마법부여사', 'Innkeeper': '여관 주인', 'Butcher': '푸줏간 주인', 'Cook': '요리사', 'Fisherman': '낚시꾼'}
+    VN = {}
+    # 던전 안 상인은 자료에 지역이 없음 → 던전 이름 (좌표 없음)
+    VZN = {'9499': '검은바위 나락', '12944': '검은바위 나락', '14371': '혈투의 전장', '15471': '안퀴라즈 폐허'}
     for slug, pf in P.items():
         mats = pf.get('mats') or {}
         for sp in pf.get('spells') or []:
@@ -696,12 +711,37 @@ def _ahcraft():
                         w = cl(a.get('npc')) + (' (' + cl(a.get('zone')) + ')' if a.get('npc') and a.get('zone') else cl(a.get('zone')) if not a.get('npc') else '')
                         if len(S) > 1:
                             w += ' 외 %d곳' % (len(S) - 1)
+                    # 상인(번호 · 표 V줄) · 평판(세력.단계) · 드롭(지역~몹;…) · x = 포에버에 없는 옛 레이드에서만 나옴
+                    vs = [str(v) for v in r.get('npcs') or [] if str(v) in NPC_]
+                    # 로크토스(토륨 대장조합)는 토륨 평판 물건만 팔아요 — 평판 없이 같이 적힌 주문식(하급 마나 오일 등)은 자료 오류
+                    # (2026-12-13 metaforge WoW Forever 레시피·wowpedia 「Formula: Lesser Mana Oil」 둘 다 케니아만)
+                    if not REP.get(r['id'], '').startswith('59.'):
+                        vs = [v for v in vs if v != '12944']
+                    for v in vs:
+                        n_ = NPC_[v]
+                        sub = VSUB.get(n_[1], n_[1] if re.search('[가-힣]', n_[1] or '') else '')
+                        VN[v] = '|'.join(['V', v, cl(n_[0]), cl(sub), cl(n_[2] if len(n_) > 2 else ''), cl(n_[3] if len(n_) > 3 and n_[3] else VZN.get(v, '')),
+                                          ('%.1f,%.1f' % (n_[4], n_[5])) if len(n_) > 5 and n_[4] is not None and n_[5] is not None else ''])
+                    vnm = {NPC_[v][0] for v in vs}
+                    dr = []
+                    for x in r.get('sources') or []:
+                        z, mob = cl(x.get('zone')), cl(x.get('npc'))
+                        if mob and mob in vnm:
+                            continue  # 상인으로 이미 나옴
+                        if z == '월드 드랍':
+                            dr.append('월드 드랍')
+                        elif z or mob:
+                            dr.append(z + '~' + mob)
+                    dr = list(dict.fromkeys(dr))
+                    old = 'x' if dr and not vs and all(d.split('~')[0] in _EN_OLDR for d in dr) and not set(r.get('source') or []) - {2} else ''
                     RC[r['id']] = '|'.join(['R', str(r['id']), cl(r.get('nameKo') or r.get('name')), re.sub(r'^inv_scroll_0([4-9])$', r's\1', '' if r.get('icon') == 'inv_scroll_03' else cl(r.get('icon'))),
-                                            str(r.get('quality') or 1), '.'.join(str(x) for x in r.get('source') or []), w])
+                                            str(r.get('quality') or 1), '.'.join(str(x) for x in r.get('source') or []), w,
+                                            ','.join(vs[:10]), REP.get(r['id'], ''), ';'.join(dr[:4]), old])
             out.append('|'.join([str(iid), str(cr.get('min') or 1), str(cr.get('max') or cr.get('min') or 1), PK.get(slug, slug), str(sp.get('learnedat') or 0),
-                                 ','.join('%d*%d' % (i, q) for i, q in rg), ','.join(ven), tr, ','.join(rids)]))
-    print('경매장 제작법', len(out), '도안', len(RC))
-    return '\n'.join(out + [RC[k] for k in sorted(RC)] + _ahwrit()) + '\n'
+                                 ','.join('%d*%d' % (i, q) for i, q in rg), ','.join(ven), tr, ','.join(rids),
+                                 str(sp.get('trainingcost') or '') if tr else '']))
+    print('경매장 제작법', len(out), '도안', len(RC), '도안 상인', len(VN))
+    return '\n'.join(out + [RC[k] for k in sorted(RC)] + [VN[k] for k in sorted(VN, key=int)] + _ahwrit()) + '\n'
 
 
 def _ahwrit():
