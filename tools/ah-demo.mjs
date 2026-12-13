@@ -4,7 +4,7 @@ const ROOT = process.argv[2], OUT = process.argv[3];
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const b36 = n => Math.max(0, Math.round(n)).toString(36);
 const BAG = new Map(); fs.readFileSync(ROOT + '/data/qdb/item-bag.txt', 'utf8').split('\n').forEach(l => { const f = l.split('|'); if (f[0]) BAG.set(+f[0], { nm: f[1], q: +f[2], cls: +f[3], sell: +f[4] }) });
-const CR = fs.readFileSync(ROOT + '/data/ah-craft.txt', 'utf8').split('\n').filter(Boolean).map(l => { const f = l.split('|'); return { id: +f[0], m: f[5].split(',').map(x => +x.split('*')[0]), v: new Set((f[6] || '').split(',').filter(x => x && x[0] !== '~').map(Number)) } });
+const CR = fs.readFileSync(ROOT + '/data/ah-craft.txt', 'utf8').split('\n').filter(l => +l.split('|')[0]).map(l => { const f = l.split('|'); return { id: +f[0], m: f[5].split(',').map(x => +x.split('*')[0]), v: new Set((f[6] || '').split(',').filter(x => x && x[0] !== '~').map(Number)) } });
 const ids = new Map(); // id → kind
 for (const r of CR) { if (BAG.has(r.id) && BAG.get(r.id).sell > 0 && rnd() < .3) ids.set(r.id, 'p'); for (const m of r.m) if (!r.v.has(m) && BAG.has(m) && BAG.get(m).sell > 0) ids.set(m, 'm') }
 const gear = [...BAG.entries()].filter(([id, b]) => (b.cls === 2 || b.cls === 4) && b.q >= 2 && b.sell > 300 && !ids.has(id));

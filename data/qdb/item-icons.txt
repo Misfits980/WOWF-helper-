@@ -828,3 +828,5 @@
 276073|inv_jewelry_ring_17|
 276632|inv_sword_11|
 287038|inv_boots_05|
+250607|inv_weapon_shortblade_05|
+250609|inv_misc_monsterclaw_02|
