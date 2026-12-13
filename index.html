@@ -5240,7 +5240,7 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=b0c43fc8" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v62cbfb @12/13 14:51 */
+<script>/* v625959 @12/13 16:14 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -5254,7 +5254,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 /* 아이폰 상태 표시줄 높이 시험(주소에 ?sat=59): 컴퓨터 브라우저엔 상태 표시줄이 없어 위쪽 여백(--sat)을 직접 넣어 봄 */{const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/13 14:51';
+const BUILD='12/13 16:14';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -5530,7 +5530,7 @@ function syMerge(R,join){if(!R||!Array.isArray(R.list))return {local:false,remot
   const rm={};R.list.forEach(x=>{rm[x.id]=x});const out=[];let local=false,remote=false;const seen=new Set();
   DB.list.forEach(l=>{seen.add(l.id);const r=rm[l.id];
     if(r&&(r._t||0)>(l._t||0)){const w=JSON.parse(JSON.stringify(r));if(syFold(w,l))remote=true;out.push(w);local=true}
-    else{const ch=!!r&&syFold(l,r);out.push(l);if(ch)local=true;if(!r||(l._t||0)>(r._t||0)||ch)remote=true}});
+    else{const ch=!!r&&syFold(l,r);out.push(l);if(ch)local=true;/* 부캐는 PC 자동 맞춤으로 가방·골드가 바뀌어도 _t 가 그대로라, 게임에서 더 늦게 불러왔으면(impT) 그것도 올릴 것 */if(!r||(l._t||0)>(r._t||0)||ch||impT(l)>impT(r))remote=true}});
   R.list.forEach(r=>{if(!seen.has(r.id)){out.push(r);local=true}});
   out.forEach(c=>{if(c&&typeof c.lv!=='number')c.lv=Math.max(1,Math.min(60,parseInt(c.lv)||1))});
   let list=out.filter(x=>{const dd=del[x.id];if(dd&&dd>=(x._t||0)){if(rm[x.id])remote=true;if(DB.list.some(y=>y.id===x.id))local=true;return false}return true});
@@ -5581,14 +5581,17 @@ async function syPut(){if(SBX)throw new Error('sbx');if(SY.bid&&isTD()){const r=
   if(SY.bid){const r=await fetch(JB+'/'+SY.bid,{method:'PUT',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(await syEnc(syBody()))});if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e}return}
   await syGh('/gists/'+SY.gid,{method:'PATCH',body:JSON.stringify({files:{[SYNC_F]:{content:syBody()}}})})}
 async function syPull(quiet,join){if(!syOn()||syBusy)return;syBusy=true;
-  try{const R=await syGet();const m=syMerge(R||{list:[]},join);SY.at=Date.now();SY.err=null;sySave();
+  try{const R=await syGet();const m=syMerge(R||{list:[]},join);SY.at=SY.dn=Date.now();SY.err=null;sySave();
     if(m.local){/* 합친 기록이 이 기기가 받은 전투정보실 자료보다 오래됐으면 달라진 칸만 다시 맞춤 */if(ARM_OK)armAuto();saveRaw();if(!quiet)toast('다른 기기의 기록을 가져왔어요');if(DB.list.length&&ui.onb){ui.onb=null;render()}else rerender(true)}
     syBusy=false;if(m.remote||!R)await syPush(true)}
   catch(e){syBusy=false;SY.err=syErr(e);sySave()}}
-async function syPush(fresh){if(!syOn()||syBusy)return;if(Date.now()<syHold){clearTimeout(syT);syT=setTimeout(()=>syPush(),syHold-Date.now()+300);return}syBusy=true;
+/* 받는 중(syBusy)이면 버리지 않고 2.5초 뒤 다시 — 예전엔 PC 자동 맞춤 직후 받기와 겹치면 올리기가 사라져 폰에 안 넘어갔음 */
+let syFail=0;
+async function syPush(fresh){if(!syOn())return;if(syBusy){clearTimeout(syT);syT=setTimeout(()=>syPush(),2500);return}if(Date.now()<syHold){clearTimeout(syT);syT=setTimeout(()=>syPush(),syHold-Date.now()+300);return}syBusy=true;
   /* 올리기 전에 서버 기록을 먼저 받아 합침: 그 사이 다른 기기가 올린 것(예: PC 자동 맞춤)을 덮어쓰지 않게. 방금 받았으면(fresh) 건너뜀 */
   try{if(!fresh){const R=await syGet();if(R&&Array.isArray(R.list)){const m=syMerge(R);if(m.local){if(ARM_OK)armAuto();saveRaw();if(!document.querySelector('input:focus,textarea:focus'))rerender(true)}}}
-    await syPut();SY.at=Date.now();SY.err=null}catch(e){SY.err=e&&e.status===404?syErr(e):'올리지 못했어요 · 다음에 다시 해요'}
+    await syPut();SY.at=SY.up=Date.now();SY.err=null;syFail=0}catch(e){SY.err=e&&e.status===404?syErr(e):'올리지 못했어요 · '+syWhy(e)+' · 잠시 뒤 다시 해요';
+    /* 실패하면 그대로 두지 않고 다시(다음 고침이 없어도 올라가게) */if(!(e&&e.status===404)){syFail++;clearTimeout(syT);syT=setTimeout(()=>syPush(),Math.min(600e3,30e3*2**(syFail-1)))}}
   syBusy=false;sySave()}
 /* 새 연동 코드 만들기 (이 기기 기록을 올리고 코드 받기) */
 async function syMake(){if(SBX)return false;/* 시험용 칸·미리보기: 밖으로 올리지 않음 */const rnd=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'23456789ABCDEFGHJKLMNPQRSTUVWXYZ'[b%32]).join('');
@@ -5650,7 +5653,7 @@ function qrSvg(text){const M=qrMatrix(text);if(!M)return '';const N=M.length,q=4
   return '<svg viewBox="0 0 '+(N+q*2)+' '+(N+q*2)+'" shape-rendering="crispEdges" role="img" aria-label="연동 QR"><rect width="100%" height="100%" fill="#fff"/><path d="'+p+'" fill="#000"/></svg>'}
 function syncBox(){let h='<div class="card syc"><h3>📱💻 휴대폰·컴퓨터 자동 연동</h3>';
   /* 시험용 칸(?qa·미리보기): 연동이 꺼져 있으니 「켜기」 화면 대신 안내만 */if(SBX)return h+'<p class="note">🧪 '+SBX_SY+'.</p></div>';
-  if(SY.bid&&SY.key){h+='<p class="note">✅ 연결됐어요'+(SY.at?' · 마지막으로 맞춘 때 <b>'+armAgo(SY.at)+'</b>':'')+'. 고치면 몇 초 뒤 올라가고, 앱을 열거나 돌아올 때 다른 기기 기록을 가져와요.</p>'+(SY.err?'<p class="adw">⚠ '+esc(SY.err)+'</p>':'');
+  if(SY.bid&&SY.key){h+='<p class="note">✅ 연결됐어요'+(SY.at?' · 마지막으로 맞춘 때 <b>'+armAgo(SY.at)+'</b>':'')+(SY.up||SY.dn?' (올림 '+(SY.up?armAgo(SY.up):'아직')+' · 받음 '+(SY.dn?armAgo(SY.dn):'아직')+')':'')+'. 고치면 몇 초 뒤 올라가고, 앱을 열거나 돌아올 때·2분마다 다른 기기 기록을 가져와요. <b>폰과 PC의 연동 코드가 같아야</b> 서로 넘어가요.</p>'+(SY.err?'<p class="adw">⚠ '+esc(SY.err)+'</p>':'');
     h+='<div class="syq">'+(ui.syqr?'<div class="qr">'+qrSvg(syLink())+'</div>':'')+'<div class="syt"><small>다른 기기에 넣을 연동 코드</small><b class="sycode">'+esc(syCode())+'</b><div class="bkb"><button class="btn sm" data-a="sycp">🔗 링크 복사</button><button class="btn sm ghost" data-a="syqr">'+(ui.syqr?'QR 닫기':'📷 QR 보기')+'</button></div></div></div>'
       +'<p class="mute" style="font-size:12px">다른 기기에서 QR을 찍거나, 링크를 카톡 「나와의 채팅」으로 보내서 열면 바로 연결돼요. 코드를 아는 사람은 기록을 볼 수 있으니 남한테는 보내지 마세요.</p>'
       +(isApp()?'':'<p class="note">📲 <b>아이폰 홈 화면 앱</b>: 사파리와 앱은 기록 칸이 따로예요. 이 화면에서 연동이 켜진 채로 「홈 화면에 추가」하면 앱을 처음 열 때 저절로 연결돼요(iOS 17.2 이상). 안 되면 위 연동 코드를 적어 두었다가 앱 첫 화면에 넣어 주세요.</p>')
@@ -7604,7 +7607,7 @@ function home(c){const L=c.lv;const C=D_CLS[c.cls];let h='<div class="wrap">';
   h+='</div>';
   {const ms=msRows(c);if(ms)h+='<div class="card todo"><div class="hd"><h3>📌 레벨별 할 일</h3></div>'+ms+'</div>'}
   if(!PV)try{h+=townCard(c)}catch(e){}
-  const i3=h.length;const adC=(PV?pvTabs(c):chgCard(c)+playCard(c)+jlCard(c)+notesList(c)+repCard(c)+addonCard(c))+'<button class="syl'+(syOn()?' on':'')+'" data-a="chars">'+(SBX?'📱💻 시험용 칸 · 기기 연동 꺼짐':syOn()?'📱💻 기기 연동 켜짐'+(SY.err?' · ⚠ '+esc(SY.err):SY.at?' · '+armAgo(SY.at)+' 맞춤':''):'📱💻 휴대폰·컴퓨터 자동 연동 켜기')+' ›</button>';
+  const i3=h.length;const adC=(PV?pvTabs(c):chgCard(c)+playCard(c)+jlCard(c)+notesList(c)+repCard(c)+addonCard(c))+'<button class="syl'+(syOn()?' on':'')+'" data-a="chars">'+(SBX?'📱💻 시험용 칸 · 기기 연동 꺼짐':syOn()?'📱💻 기기 연동 켜짐'+(SY.bid?' · 코드 끝 '+esc(SY.bid.slice(-4).toUpperCase()):'')+(SY.err?' · ⚠ '+esc(SY.err):SY.at?' · '+armAgo(SY.at)+' 맞춤':''):'📱💻 휴대폰·컴퓨터 자동 연동 켜기')+' ›</button>';
   /* PC: 빈 공간에 퀘스트창 · 바꿀 장비 · 던전 → 왼쪽(갈 곳·퀘스트창·던전) / 오른쪽(할 일·장비) 두 줄 */
   if(window.innerWidth>=1000){const hq=h.slice(i1,i2),td=h.slice(i2,i3);h=h.slice(0,i1);let qlC='',gC='',dC='';const ql=c.ql||{};const ids=Object.keys(ql).map(Number);
     if(ids.length&&QDB){const R=ids.filter(id=>ql[id]===2&&QDB.has(id)).map(id=>QDB.get(id));const G={};R.forEach(q=>{const z=(q.r&&q.r[1])||q.z;G[z]=(G[z]||0)+1});
