@@ -7669,7 +7669,7 @@ function profPage(c){const q=!!(ui.pfq||'').trim();return '<div class="wrap kpro
 function pfSearchBar(c){const q=(ui.pfq||'').trim();
   return '<label class="ahsrch pfsbar"><span class="ahic s" style="background-image:url('+ICO('inv_misc_spyglass_02')+')"></span><input type="search" enterkeyhint="search" placeholder="도안·마부·재료 이름 (예: 룬매듭, 지능)" value="'+esc(ui.pfq||'')+'" data-c="pfq" autocomplete="off" aria-label="전문기술 검색">'+(q?'<button type="button" class="pfsx" data-a="pfqx" aria-label="검색 지우기">✕</button>':'')+'</label>'
     +'<div id="pfsres">'+(q?pfSearchH(c,q):'')+'</div>'}
-function pfSearchH(c,q){if(!AHCR)ahCraftLoad();if(!ENCH)enchLoad();const k=pfRcKey(q);if(!k)return '';const P0=pfCur(c);
+function pfSearchH(c,q){if(!AHCR)ahCraftLoad();if(!ENCH)enchLoad();if(!BAGDB)bagDbLoad();ahKoLoad();const k=pfRcKey(q);if(!k)return '';const P0=pfCur(c);
   const PS=[P0].concat(PROFS.filter(p=>p!==P0)).filter(p=>pfRcOn(p));let tot=0;
   const G=PS.map(P=>{const sk=pfSk(c,P).v||0;let rows=[],n=0,cut=0;
     if(P.id==='ench'&&ENCH){const PL=enPl(c),M=ENCH.m||{};const E=pfSortBy((enPfList()||[]).filter(x=>pfRcKey(x.e.f+' '+x.e.n+' '+(x.e.r||[]).map(([id])=>(M[id]||[''])[0]).join(' ')).includes(k)),x=>x.e.k);
@@ -7864,7 +7864,7 @@ function pfView(c){const P0=PROFS.find(p=>p.id===ui.pf)||PROFS.find(p=>(c.profs|
   h+=P.k==='g'||P.gather?pfNowG(c,P,sk,cap):pfNowC(c,P,sk,cap);
   /* 탭 */
   const sh=P.steps?pfShop(P,sk,pfTg(sk,cap)):null;const fv=pfFv(c,P);
-  const T=[['fast','빨리',sk>=300?'끝':(300-sk)+' 남음'],['step','단계',(P.steps||P.gather||[]).length+'개'],P.steps?['shop','장보기',sh.need.size+'가지']:null,['learn','배우는 곳',''],pfRcOn(P0)?(P0.id==='ench'?['rcp','주문식',ENCH?ENCH.e.length+'개':'']:['rcp','도안',AHCR?(pfRcList(P0.ko)||[]).length+'개':'']):null,['fv','포에버',fv.n?fv.n+'개':'']].filter(Boolean);
+  const T=[['fast','빨리',sk>=300?'끝':(300-sk)+' 남음'],['step','단계',(P.steps||P.gather||[]).length+'개'],P.steps?['shop','장보기',sh.need.size+'가지']:null,['learn','배우는 곳',''],pfRcOn(P0)?(P0.id==='ench'?['rcp','주문식',ENCH?((enPfList()||[]).length+(AHCR?(pfRcList(P0.ko)||[]).length:0))+'개':'']:['rcp','도안',AHCR?(pfRcList(P0.ko)||[]).length+'개':'']):null,['fv','포에버',fv.n?fv.n+'개':'']].filter(Boolean);
   const k=T.some(t=>t[0]===ui.pftab)?ui.pftab:'fast';
   h+='<div class="qwt'+(T.length>5?' q6':T.length>4?' q5':'')+'" role="tablist">'+T.map(t=>'<button role="tab" aria-selected="'+(t[0]===k)+'" class="'+(t[0]===k?'on':'')+'" data-a="pftab" data-k="'+t[0]+'"><b>'+t[1]+'</b><small>'+esc(t[2]||' ')+'</small></button>').join('')+'</div><div class="qwp" role="tabpanel">';
   h+=k==='fast'?pfFastH(c,P0,P,sk,cap,sh):k==='shop'?pfShopH(c,P,sk,cap,sh):k==='learn'?pfLearnH(c,P,sk,cap):k==='rcp'?pfRcpH(c,P0):k==='fv'?fv.h:pfStepsH(c,P,sk,cap);
@@ -8036,7 +8036,7 @@ const pfEnSeg=()=>ui.pfrseg==='it'?'it':'en';
 function pfRcpH(c,P){if(P.id!=='ench')return pfRcpG(c,P);const sg=pfEnSeg();const nI=AHCR?(pfRcList(P.ko)||[]).length:0;
   const hd='<div class="pfrseg">'+[['en','✨ 장비 마부',ENCH?(enPfList()||[]).length:''],['it','🧪 물건 만들기',nI||'']].map(x=>'<button class="'+(sg===x[0]?'on':'')+'" data-a="pfrseg" data-k="'+x[0]+'">'+x[1]+(x[2]!==''?' <em>'+x[2]+'</em>':'')+'</button>').join('')+'</div>';
   return hd+(sg==='en'?enPfH(c,P):pfRcpG(c,P))}
-function pfRcpG(c,P){if(!AHCR){ahCraftLoad();return '<p class="note">'+(DERR.ahc?'도안 자료를 받지 못했어요 · 잠시 뒤 다시 받아요':'도안 목록을 불러오는 중…')+'</p>'}
+function pfRcpG(c,P){if(!BAGDB)bagDbLoad();ahKoLoad();if(!AHCR){ahCraftLoad();return '<p class="note">'+(DERR.ahc?'도안 자료를 받지 못했어요 · 잠시 뒤 다시 받아요':'도안 목록을 불러오는 중…')+'</p>'}
   const L=pfRcList(P.ko)||[];if(!L.length)return '<p class="note">'+esc(P.ko)+' 제작법 자료가 없어요</p>';
   const sk=pfSk(c,P).v||0;const rare=L.filter(x=>x.rare).length,fvN=L.filter(x=>x.fv).length,can=L.filter(x=>x.lv<=sk).length,tr=L.filter(x=>x.kd==='t').length;
   const f=['all','rare','norm'].includes(ui.pfrf)?ui.pfrf:'all';const L1=pfRcF(L,{f,fv:ui.pfrfv});
