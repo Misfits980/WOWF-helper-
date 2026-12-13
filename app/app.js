@@ -1986,10 +1986,11 @@ const MS=[[5,'prof5','전문기술 2개 고르기','채집 둘이나 채집+제�
 MS.sort((a,b)=>a[0]-b[0]);
 function msRows(c){const L=c.lv||1,ms=c.ms||{};const mine=MS.filter(m=>!m[4]||m[4].includes(c.cls));
   /* 5레벨 넘게 지난 할 일은 「지난 할 일」로 접음 — 30레벨에 20레벨 할 일 3개가 맨 위를 차지했음 (사용자 2026-12-12 「홈화면도 예전기록들이 엄청많아」) */
-  const due0=mine.filter(m=>m[0]<=L&&!ms[m[1]]&&m[0]>=L-15);const old=due0.filter(m=>m[0]<L-5);const due=due0.filter(m=>m[0]>=L-5).concat(ui.msOld?old:[]).slice(0,ui.msOld?9:3);const nx=mine.find(m=>m[0]>L);
+  /* 2026-12-13 「홈화면이 많이 길고 불편해」: 가장 최근 레벨의 할 일만 펼치고 나머지 남은 할 일은 모두 접음, 다음 할 일은 2레벨 안일 때만 */
+  const due0=mine.filter(m=>m[0]<=L&&!ms[m[1]]&&m[0]>=L-15);const top=due0.reduce((a,m)=>Math.max(a,m[0]),0);const cur=due0.filter(m=>m[0]===top).slice(0,3);const old=due0.filter(m=>!cur.includes(m));const due=cur.concat(ui.msOld?old:[]).slice(0,ui.msOld?12:3);const nx=mine.find(m=>m[0]>L);
   let h=due.map(m=>'<div class="trow ms">'+(PV?'<span class="ti lvk">'+m[0]+'</span>':'<span class="ti">📌</span>')+'<span class="m"><b>'+esc(m[2])+(PV?'':' <small>'+m[0]+'레벨</small>')+'</b><span>'+esc(m[3])+'</span></span><button class="btn sm tbtn" data-a="msok" data-k="'+m[1]+'">했어요</button></div>').join('');
   if(old.length)h+='<button class="msold" data-a="msold" aria-expanded="'+!!ui.msOld+'">🗂 지난 할 일 '+old.length+'개 '+(ui.msOld?'접기':'보기')+' <small>'+old.map(m=>m[0]).filter((x,i,A)=>A.indexOf(x)===i).join('·')+'레벨</small><i>⌄</i></button>';
-  if(nx&&nx[0]<=L+5)h+='<div class="trow soon">'+(PV?'<span class="ti lvk soon">'+nx[0]+'</span>':'<span class="ti">🔜</span>')+'<span class="m"><b>'+(PV?'':nx[0]+'레벨 · ')+esc(nx[2])+(PV?' <small>'+nx[0]+'레벨에</small>':'')+'</b><span>'+esc(nx[3])+'</span></span></div>';return h}
+  if(nx&&nx[0]<=L+2)h+='<div class="trow soon">'+(PV?'<span class="ti lvk soon">'+nx[0]+'</span>':'<span class="ti">🔜</span>')+'<span class="m"><b>'+(PV?'':nx[0]+'레벨 · ')+esc(nx[2])+(PV?' <small>'+nx[0]+'레벨에</small>':'')+'</b><span>'+esc(nx[3])+'</span></span></div>';return h}
 function addonCard(c){const im=c.imported;const ago=im?armAgo(im.t):'';
   let h='<div class="card adc"><div class="hd"><h3>🧩 게임 애드온 <small>와포 도우미 v4.1</small></h3>'+(im?'<button class="more" data-a="imp">다시 가져오기 ›</button>':'')+'</div>';
   if(im){const got=['끝낸 퀘스트 '+(im.n||0)+'개'];if(c.ql&&Object.keys(c.ql).length)got.push('퀘스트창 '+Object.keys(c.ql).length+'개');if(c.qp&&Object.keys(c.qp).length)got.push('진행도');if((im.v||1)>=2){if(c.eq&&Object.keys(c.eq).length)got.push('장비');if(c.profLv)got.push('전문기술');if(c.xp)got.push('경험치')}if((im.v||1)>=3){if(c.bag)got.push('가방');if(c.rep)got.push('평판');if(c.gold!=null)got.push('골드');if(c.wsk&&Object.keys(c.wsk).length)got.push('무기 숙련');if(c.tal&&/^game/.test(c.tal.src||''))got.push('내 특성')}
@@ -2247,8 +2248,11 @@ function libCard(c){const D=typeof D_LIB!=='undefined'?D_LIB:null;if(!D||!D.book
 function pvTabs(c){if(FV_SUB.some(x=>x[0]===ui.htab)){ui.fvs=ui.htab;ui.htab='fv'}/* 사냥 기록·플레이 일지는 「기록」 한 칸으로 합침(2026-12-12) */if(ui.htab==='play'||ui.htab==='jl')ui.htab='rec';let T=[['town','마을 할 일',()=>townCard(c)],['fv','포에버 콘텐츠',()=>fvCard(c)],/* 경매장은 아래(PC는 왼쪽) 탭 막대의 「경매장」으로 옮김(사용자 2026-12-12) */['chg','최근 변경',()=>chgCard(c)],['rec','기록',()=>playCard(c)+jlCard(c)],['note','메모',()=>notesList(c)],['rep','평판',()=>repCard(c)],['addon','애드온',()=>addonCard(c)]]
     .map(([k,t,f])=>{let x='';try{x=f()}catch(e){}/* 탭 안 작은 제목 앞 이모지는 뺌(탭이 제목 역할) */x=x.replace(/(<h3[^>]*>)\s*(?:\p{Extended_Pictographic}\uFE0F?\s*)+/gu,'$1');return [k,t,x]}).filter(x=>x[2]);if(!T.length)return '';
   /* 60: 레벨업용 「마을 할 일」보다 포에버 콘텐츠·평판·경매장을 앞에 (처음 열면 포에버 콘텐츠) */if(c.lv>=60){const O=['fv','rep','town','rec','note','chg','addon'];T=T.slice().sort((a,b)=>O.indexOf(a[0])-O.indexOf(b[0]))}
-  const on=T.find(x=>x[0]===ui.htab)||T[0];
-  return '<div class="card pvtab"><div class="pvtb" role="tablist">'+T.map(([k,t])=>'<button role="tab" aria-selected="'+(k===on[0])+'" class="'+(k===on[0]?'on':'')+'" data-a="htab" data-k="'+k+'">'+t+'</button>').join('')+'</div><div class="pvtp">'+on[2]+'</div></div>'}
+  /* 2026-12-13 「홈화면이 많이 길고 불편해」: 늘 하나가 펼쳐져 홈이 길어서 아이콘 한 줄로 — 처음엔 닫혀 있고 누르면 그 자리에서 펼침, 다시 누르거나 「접기」로 닫음 (PC 두 줄 화면은 예전처럼 첫 칸을 펼쳐 둠) */
+  const on=T.find(x=>x[0]===ui.htab)||(ui.htab==null&&window.innerWidth>=1000?T[0]:null);const isOn=k=>!!on&&k===on[0];
+  return '<div class="card pvtab hsc'+(on?' open':'')+'"><div class="hscg" role="tablist">'+T.map(([k,t])=>'<button role="tab" aria-selected="'+isOn(k)+'" aria-expanded="'+isOn(k)+'" class="'+(isOn(k)?'on':'')+'" data-a="hsc" data-k="'+k+'">'+gic(HSC_ICO[k]||'inv_misc_questionmark','hsi')+'<span>'+t+'</span></button>').join('')+'</div>'
+    +(on?'<div class="pvtp">'+on[2]+'<button class="hscx" data-a="hsc" data-k="'+on[0]+'">접기 ⌃</button></div>':'')+'</div>'}
+const HSC_ICO={fv:'inv_misc_map_01',rep:'inv_shirt_guildtabard_01',town:'ability_townwatch',rec:'inv_misc_book_11',note:'inv_misc_note_01',chg:'inv_misc_pocketwatch_01',addon:'trade_engineering'};
 /* 🆕 레벨 오르면 할 일 (초보·고수 같이 쓰는 홈 · 미리보기 먼저 2026-11-30)
    위는 쉬운 한 줄 세 개(배울 기술 · 특성 · 지금/다음 지역), 자세한 건 누르면 그 탭. 「레벨 올랐어요」로 애드온 없이도 레벨을 맞추고, 「막혔어요」로 도움 */
 const LVT_CAP={human:'스톰윈드',dwarf:'아이언포지',gnome:'아이언포지',nightelf:'다르나서스'};
@@ -2256,12 +2260,13 @@ const LVT_CAP={human:'스톰윈드',dwarf:'아이언포지',gnome:'아이언포�
 const lvtNext=(S,N)=>{if(!N)return '';const cz=new Set(S?S.z.split(' · '):[]);const z=N.z.split(' · ');return z.find(x=>!cz.has(x))||(S?'':z[0])};
 function lvTodo(c){const L=c.lv;const C=D_CLS[c.cls];if(!C)return '';if(!WLD)wldLoad();
   const up=c.seenLv!=null&&L>c.seenLv;const rows=[];
-  const R=(ic,t,sub,a,k,right,dim)=>'<div class="trow'+(dim?' dim':'')+'"'+(a?' data-a="'+a+'" data-k="'+k+'"':'')+'><img class="ti" src="'+ic+'" alt="" onerror="this.style.visibility=\'hidden\'"><span class="m"><b>'+t+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</span>'+(right||'')+(a?'<span class="r">›</span>':'')+'</div>';
+  /* 칩 한 칸씩(2026-12-13 「홈화면이 많이 길고 불편해」 → 큰 줄 3개 대신 칩 한 줄, 자세한 건 누르면 그 탭) */
+  const R=(ic,t,sub,a,k,right,dim)=>'<div class="lvc'+(dim?' dim':'')+'"'+(a?' data-a="'+a+'" data-k="'+k+'"':'')+'><img class="ti" src="'+ic+'" alt="" onerror="this.style.visibility=\'hidden\'"><span class="m"><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span>'+(right||'')+'</div>';
   /* 1. 배울 기술: 홈 「배울 기술」 칸과 같은 셈 + 가까운 직업 교관 */
   {const ls=C.learns.filter(l=>(!l[4]||l[4]==='alliance')&&(!l[7]||l[7]===c.race));const from=Math.max(1,c.trn!=null?c.trn:L-2);/* 1레벨 기술은 처음부터 알고 있음 */const todo=ls.filter(l=>l[0]>from&&l[0]<=L);const nx=ls.find(l=>l[0]>L);
     if(todo.length){let who='';if(WLD){/* 지금 동선 지역 → 대도시 순 (다음 구간 지역 교관은 멀 수 있음) */const RT0=routeOf(c);const S0=RT0.find(S=>L>=S.a&&L<=S.b);const zs=new Set(S0?S0.z.split(' · '):[]);if(c.lpos&&c.lpos.z)zs.add(c.lpos.z);const T=(WLD.tr||{})[c.cls]||[];const cap=LVT_CAP[c.race]||'스톰윈드';const t=T.find(t=>zs.has(t[1]))||T.find(t=>t[1]===cap)||T.find(t=>TOWN_CAP.has(t[1]));if(t)who=(townOf(t[1],t[2])||t[1]).split(' · ')[0]}
       const nm=[...new Set(todo.map(l=>l[1]))];
-      rows.push(R('img/ui-book.png','기술 '+nm.length+'개 배우기',esc((who?who+' 교관':'직업 교관')+' · '+nm[0]+(nm.length>1?' 외 '+(nm.length-1):'')),'goc','learn','<button class="btn sm tbtn" data-a="trn">배웠어요</button>'))}
+      rows.push(R('img/ui-book.png','기술 '+nm.length+'개',esc((who||'직업')+' 교관'),'goc','learn','<button class="btn sm tbtn" data-a="trn">배웠어요</button>'))}
     else rows.push(R('img/ui-book.png','기술 다 배움',nx?'다음 '+nx[0]+'레벨':'','goc','learn','',1))}
   /* 2. 특성: 내 특성(게임·전투정보실·앱에서 찍은 것)이 있으면 안 찍은 점수, 없으면 이 레벨 가이드 한 칸 */
   if(L>=10){const sp=specOf(c);const M=c.tal&&c.tal.cls===c.cls&&c.tal.r&&Object.keys(c.tal.r).length?c.tal.r:null;const st=(sp&&sp.steps)||[];
@@ -2281,8 +2286,8 @@ function lvTodo(c){const L=c.lv;const C=D_CLS[c.cls];if(!C)return '';if(!WLD)wld
     if(soon&&nz)rows.push(R('img/ui-quest.png','곧 '+esc(nz),esc(N.a+'레벨'+(go?' · '+go:'')),'tab','quest'));
     else if(S){const zz=S.z.split(' · ');rows.push(R('img/ui-quest.png','지금 '+esc(zz[0])+(zz.length>1?' 외 '+(zz.length-1):''),esc(S.a+'–'+S.b+'레벨'+(N&&nz?' · 다음 '+nz+' '+N.a:'')),'tab','quest'))}
     else if(N)rows.push(R('img/ui-quest.png','다음 '+esc(nz),esc(N.a+'레벨'+(go?' · '+go:'')),'tab','quest'))}
-  return '<div class="card lvt"><div class="hd"><h3>'+(up?'🎉 레벨 '+L+'!':'레벨 '+L+' 할 일')+'</h3>'+(up?'<button class="btn sm" data-a="lvseen">확인</button>':L<60?'<button class="btn sm ghost lvb" data-a="lv+">레벨 올랐어요</button>':'')+'</div>'
-    +rows.join('')+'<button class="stkb" data-a="stuck">막혔어요?</button></div>'}
+  return '<div class="card lvt lvcmp"><div class="hd"><h3>'+(up?'🎉 레벨 '+L+'!':'레벨 '+L+' 할 일')+'</h3><button class="lvstk" data-a="stuck">막혔어요?</button>'+(up?'<button class="btn sm" data-a="lvseen">확인</button>':L<60?'<button class="btn sm ghost lvb" data-a="lv+">레벨 올랐어요</button>':'')+'</div>'
+    +'<div class="lvcs">'+rows.join('')+'</div></div>'}
 /* 🆘 막혔어요: 자주 막히는 일마다 한 화면짜리 답 + 지금 레벨에 맞는 추천 (게임 말은 쉽게) */
 const STK=[['q','퀘스트 없음'],['mob','몹이 셈'],['die','죽었어요'],['bag','가방 꽉 참'],['gold','돈 없음'],['dg','던전 가기']];
 /* 💡 기본 설명(몹 색깔 · 탱·힐·딜 · 죽었을 때처럼 대부분 아는 것): 처음 한 번만 펼치고 그다음엔 접은 한 줄 (사용자 2026-11-30)
@@ -8463,6 +8468,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='notego'){const n=((c.notes&&c.notes.p)||[])[+k];if(!n)return;ui.sheet=null;ui.tab='quest';ui.qmode='atlas';ui.amq=null;ui.am={c:n.c,z:2.6,cx:n.x,cy:n.y};/* 게임 지도 모양 캐릭터도 이번만 우리 지도로(메모 핀은 우리 지도에만 있음) — 저장된 지도 모양은 그대로, 지도 화면을 떠나면 풂 */ui.amForce=1;render();return}
   if(a==='townall'){ui.townAll=!ui.townAll;rerender(true);return}
   if(a==='chgall'){ui.chgAll=!ui.chgAll;rerender(true);return}
+  /* 홈 아이콘 줄: 같은 칸을 다시 누르면 닫힘 · 닫을 때 줄이 화면 위로 지나갔으면 줄로 올려 줌 */if(a==='hsc'){const was=ui.htab===k;ui.htab=was?'':k;rerender(true);if(was)setTimeout(()=>{const e=document.querySelector('.pvtab');if(e&&e.getBoundingClientRect().top<0)e.scrollIntoView({block:'start'})},0);return}
   if(a==='htab'){ui.htab=k;rerender(true);return}
   /* 💰 경매장 칸: 보기 바꾸기 · 줄 펼치기 · 전문기술 · 정렬 · 더 보기 */
   if(a==='ahv'){ui.ahv=k;ui.ahI=null;ui.ahN=0;ui.ahFk=null;if(k!=='find')ui.ahq='';rerender(true);return}
