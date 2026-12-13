@@ -2991,7 +2991,7 @@ h3 .ahx{font-size:11px;font-family:var(--body,inherit)}
 @media (hover:hover){.ahrh:hover{background:rgba(255,255,255,.035)}.ahbc>button:hover span{color:#f1e6cf}}
 /* 오른쪽 자세히 칸(PC) — 좁은 화면에선 안 씀 */
 .ahside{display:none}
-@media (min-width:900px){.tabs::after{content:'단축키  1~6 탭 · / 찾기 · Esc 닫기'}}
+@media (min-width:900px){.tabs::after{content:'단축키  1~7 탭 · / 찾기 · Esc 닫기'}}
 /* ===== PC: 경매장 탭 넓게 — 위 띠 한 줄 · 보기 9칸 한 줄 · 왼쪽 목록 / 오른쪽 그래프 ===== */
 @media (min-width:1000px){
   .tabs .tbd{top:50%;left:auto;right:12px;transform:translateY(-50%);box-shadow:none}
