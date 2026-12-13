@@ -683,6 +683,16 @@ def _ahcraft():
             'General Supplies': '잡화', 'Cooking Supplies': '요리 재료', 'Fishing Supplies': '낚시 용품', 'Supply Officer': '보급관', 'Quartermaster': '병참장교',
             'Enchanter': '마법부여사', 'Innkeeper': '여관 주인', 'Butcher': '푸줏간 주인', 'Cook': '요리사', 'Fisherman': '낚시꾼'}
     VN = {}
+    # 2026-12-13 사용자 「희귀도안 작할려는 타이머없을까」: 도안 타이머 자료(data/qdb/recipe-timers.txt, tools/qdb/recipe-timers.py)
+    #   상인 한정 수량 → R줄 12번째 칸 「상인*수량*초,…」 · 리젠 긴 몹·희귀 몹 → 13번째 칸 「몹~등급~최소초~최대초~드롭%~지역~x,y~이름~자리수;…」
+    TS, TM = {}, {}
+    if (Q / 'recipe-timers.txt').exists():
+        for l in rd(Q / 'recipe-timers.txt').splitlines():
+            f = l.split('|')
+            if f[0] == 'S' and len(f) >= 5 and f[1].isdigit():
+                TS.setdefault(int(f[1]), []).append((f[2], '%s*%s*%s' % (f[2], f[3], f[4])))
+            elif f[0] == 'M' and len(f) >= 11 and f[1].isdigit():
+                TM.setdefault(int(f[1]), []).append('~'.join([f[2], f[3], f[4], f[5], f[6], cl(f[7]), re.sub(r'[^0-9.,]', '', f[8]), cl(f[9]), f[10]]))
     # 던전 안 상인은 자료에 지역이 없음 → 던전 이름 (좌표 없음)
     VZN = {'9499': '검은바위 나락', '12944': '검은바위 나락', '14371': '혈투의 전장', '15471': '안퀴라즈 폐허'}
     for slug, pf in P.items():
@@ -748,7 +758,8 @@ def _ahcraft():
                     old = 'x' if dr and not vs and all(d.split('~')[0] in _EN_OLDR for d in dr) and not set(r.get('source') or []) - {2} else ''
                     RC[r['id']] = '|'.join(['R', str(r['id']), cl(r.get('nameKo') or r.get('name')), re.sub(r'^inv_scroll_0([4-9])$', r's\1', '' if r.get('icon') == 'inv_scroll_03' else cl(r.get('icon'))),
                                             str(r.get('quality') or 1), '.'.join(str(x) for x in sc), w,
-                                            ','.join(vs[:10]), REP.get(r['id'], ''), ';'.join(dr[:4]), old])
+                                            ','.join(vs[:10]), REP.get(r['id'], ''), ';'.join(dr[:4]), old,
+                                            ','.join(x for v, x in TS.get(r['id'], []) if v in vs[:10]), ';'.join(TM.get(r['id'], [])[:4])])
             out.append('|'.join([str(iid), str(cr.get('min') or 1), str(cr.get('max') or cr.get('min') or 1), PK.get(slug, slug), str(sp.get('learnedat') or 0),
                                  ','.join('%d*%d' % (i, q) for i, q in rg), ','.join(ven), tr, ','.join(rids),
                                  str(sp.get('trainingcost') or '') if tr else '']))

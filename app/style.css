@@ -3208,3 +3208,42 @@ button.ahrcp{cursor:pointer}button.ahrcp:active{background:rgba(255,255,255,.04)
 .ahtrd summary{cursor:pointer;font-size:11px;color:var(--mute);list-style:none}
 .ahtrd summary::-webkit-details-marker{display:none}
 .ahtrd[open]{display:flex;flex-wrap:wrap;gap:4px}.ahtrd[open] summary{flex-basis:100%}
+/* ⏱️ 도안 타이머 (2026-12-13 「희귀도안 작할려는 타이머」) — 배우는 곳 카드의 「한정 판매」·「리젠」 줄 · 관심 칸 맨 위 타이머 칸 */
+.ahwr .k.ktm{color:#c9b6ff;background:rgba(160,130,255,.14)}
+.ahtmr{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:6px 8px;border-radius:9px;background:rgba(160,130,255,.06);box-shadow:inset 0 0 0 1px rgba(160,130,255,.18)}
+.ahtmr+.ahtmr{margin-top:3px}
+.ahtmh{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:12px}
+.ahtmh>b{font-size:12px;color:var(--txt)}
+.ahtmq{font-style:normal;font-size:11.5px;color:#dcd2f5}
+.ahtmg{font-style:normal;padding:0 6px;border-radius:999px;font-size:10px;line-height:1.6;color:#d8c27a;background:rgba(201,162,74,.14);cursor:help}
+.ahtmrk{font-style:normal;padding:0 7px;border-radius:999px;font-size:10.5px;font-weight:700;line-height:1.7}
+.ahtmrk.r{color:#9fe0ff;background:rgba(80,180,255,.15)}.ahtmrk.e{color:#f0b37a;background:rgba(232,140,60,.14)}
+.ahtmr .pfnp.sm{padding:3px 8px}.ahtmr .pfnp.sm b{font-size:12px}.ahtmr .pfnp.sm small{font-size:10.5px}
+.ahtmgo{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:4px 12px;border-radius:999px;border:1px solid rgba(160,130,255,.45);background:linear-gradient(180deg,#2b2346,#211b37);color:#e3d9ff;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.ahtmgo small{font-size:10.5px;font-weight:400;color:#a99fca}
+.ahtmgo:active{transform:translateY(1px)}
+.ahtmc{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:6px 9px;border-radius:9px;background:#1b1830;box-shadow:inset 0 0 0 1px rgba(160,130,255,.3)}
+.ahtms{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:700;color:#e3d9ff;font-variant-numeric:tabular-nums}
+.ahtmbar{flex-basis:100%;order:3;height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.ahtmbar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#7b5cff,#b9a2ff);transition:width .6s}
+.ahtmx{display:flex;gap:12px;font-size:11.5px}.ahtmx .lnk{color:#b9a8f0;font-size:11.5px}
+.ahtmc.mid{background:#2a2614;box-shadow:inset 0 0 0 1px rgba(232,200,90,.45)}.ahtmc.mid .ahtms{color:#f0d57a}.ahtmc.mid .ahtmbar i{background:linear-gradient(90deg,#c9a24a,#f0d57a)}
+.ahtmc.ok{background:#16281a;box-shadow:inset 0 0 0 1px rgba(95,209,107,.5)}.ahtmc.ok .ahtms{color:#a8f0a0}.ahtmc.ok .ahtmbar i{background:#5fd16b}
+.ahtmc.up .ahtms{color:#cfc6e8;font-weight:600}
+.ahwbn.tm{background:linear-gradient(90deg,#241d3d,#1a1630);box-shadow:0 0 0 1px #000,inset 0 0 0 1px #4b3d84,inset 3px 0 0 #9f86ff}.ahwbn.tm b{color:#d6c9ff}.ahwbn.tm small{color:#a99fca}
+.ahtmsec{margin:0 0 12px;padding:10px;border-radius:12px;background:linear-gradient(180deg,#1c1830,#15121f);box-shadow:0 0 0 1px #000,inset 0 0 0 1px rgba(160,130,255,.28)}
+.ahtmsh{display:flex;align-items:center;gap:10px}.ahtmsh .ahtmi{flex:none;font-size:22px}.ahtmsh .m{display:flex;flex-direction:column;min-width:0}
+.ahtmsh b{font-size:14px;color:#e3d9ff}.ahtmsh small{font-size:11.5px;color:#a99fca}
+.ahtml{display:flex;flex-direction:column;gap:7px;margin-top:9px}
+.ahtmit,.ahtmpr{display:flex;flex-direction:column;gap:5px;padding:8px;border-radius:10px;background:rgba(0,0,0,.25);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.ahtmit.ok{box-shadow:inset 0 0 0 1px rgba(95,209,107,.45),inset 3px 0 0 #5fd16b}.ahtmit.mid{box-shadow:inset 0 0 0 1px rgba(232,200,90,.4),inset 3px 0 0 #e8c85a}
+.ahtmt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.ahtmt .ahic{width:28px;height:28px}
+.ahtmt .m{flex:1 1 140px;min-width:0;display:flex;flex-direction:column}.ahtmt .m b{font-size:13px;line-height:1.3}.ahtmt .m small{font-size:11px;color:var(--mute)}
+.ahtmt .pfnp.sm{padding:3px 8px}.ahtmt .pfnp.sm b{font-size:12px}.ahtmt .pfnp.sm small{font-size:10.5px}
+.ahtmd{margin-top:10px}
+.ahtmd>summary{display:flex;align-items:baseline;gap:8px;cursor:pointer;list-style:none;padding:6px 2px;font-size:13px;font-weight:700;color:#d6c9ff}
+.ahtmd>summary::-webkit-details-marker{display:none}.ahtmd>summary small{font-size:11px;font-weight:400;color:#a99fca}
+.ahtmd .ahtmpf{margin:4px 0 8px}
+.ahtmd .ahtmpr+.ahtmpr{margin-top:6px}
+.ahtmsec .ahfn{margin:9px 0 0}
