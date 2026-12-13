@@ -3506,14 +3506,14 @@ const ahTrRk=lv=>lv>=225?4:lv>=150?3:lv>=75?2:1;
 function ahTrs(c,R){const P=ahPfP(R.pf);const rk=ahTrRk(R.lv||0);if(!P||typeof pfTr!=='function')return {P,rk,T:[],bk:null};const T=pfTr(c,P,rk);return {P,rk,T,bk:T.length?null:pfBook(P,rk)}}
 /* 목록 한 줄 꼬리표: 어디서 배우는지 짧게 (자세히는 누르면) */
 function ahWhereTag(c,R){const V=ahVns(c,R);const s=R.s||[];
-  if(R.x)return ['no','🚫 지금은 못 얻어요'];
-  if(V.mine.length){const n=V.mine[0];return ['v','🛒 '+n.nm+(n.zn?' · '+n.zn:'')]}
-  if(V.other.length)return ['v','🛒 호드 상인만'];
-  const D=(R.d||[]).filter(d=>d[0]&&d[0]!=='월드 드랍');if(D.length)return ['dr','⚔️ '+D[0][0]+(D.length>1?' 외':'')];
-  if(s.includes(5))return ['v','🛒 상인 판매'];
-  if((R.d||[]).length||s.includes(2))return ['wd','🌍 월드 드롭'];
-  if(s.includes(4))return ['qs','📜 퀘스트 보상'];if(s.includes(16))return ['wd','🎣 낚시'];if(s.includes(21))return ['wd','🧤 소매치기'];
-  return ['unk','❔ 얻는 곳 확인 못 함']}
+  if(R.x)return ['wno','🚫 지금은 못 얻어요'];
+  if(V.mine.length){const n=V.mine[0];return ['wv','🛒 '+n.nm+(n.zn?' · '+n.zn:'')]}
+  if(V.other.length)return ['wv','🛒 호드 상인만'];
+  const D=(R.d||[]).filter(d=>d[0]&&d[0]!=='월드 드랍');if(D.length)return ['wdr','⚔️ '+D[0][0]+(D.length>1?' 외':'')];
+  if(s.includes(5))return ['wv','🛒 상인 판매'];
+  if((R.d||[]).length||s.includes(2))return ['wwd','🌍 월드 드롭'];
+  if(s.includes(4))return ['wqs','📜 퀘스트 보상'];if(s.includes(16))return ['wwd','🎣 낚시'];if(s.includes(21))return ['wwd','🧤 소매치기'];
+  return ['wunk','❔ 얻는 곳 확인 못 함']}
 const ahLrnTag=(X,Ln,c)=>{if(!Ln)return '<i class="ahlrn unk">❔ 배우는 곳 확인 못 함</i>';
   if(Ln.t){const T=c?ahTrs(c,X.R):null;const z=T&&(T.T[0]?T.T[0][1]:T.bk?T.bk[2]:'');return '<i class="ahlrn t">🎓 교관'+(z?' · '+esc(z):'')+'</i>'}
   const b=Ln.best,n=ahPayN(X,b),x0=b||Ln.L[0];const W=x0&&c?ahWhereTag(c,x0.R):null;
@@ -3623,28 +3623,28 @@ function ahDet(c,k,S,id){const o=ahOne(k,id,S);const {cu,st}=o;const V=ahVerdict
   return h+'</div>'}
 /* 자세히 「배우는 곳」: 교관(가까운 교관 · 숙련 · 배우는 값) / 도안마다 값·본전 + 얻는 곳 줄(상인 · 평판 · 드롭 · 퀘스트 …) — 상인·교관 이름을 누르면 /way 복사 */
 function ahSrcRows(c,R){const out=[];const add=(k,ic,lb,body)=>out.push('<div class="ahwr"><span class="k '+k+'">'+ic+' '+lb+'</span><span class="b">'+body+'</span></div>');const s=R.s||[];
-  if(R.x)add('no','🚫','못 얻어요','<small>'+esc([...new Set((R.d||[]).map(d=>d[0]))].join('·'))+'에서만 나와요 · 포에버에 아직 없는 레이드예요</small>');
+  if(R.x)add('kno','🚫','못 얻어요','<small>'+esc([...new Set((R.d||[]).map(d=>d[0]))].join('·'))+'에서만 나와요 · 포에버에 아직 없는 레이드예요</small>');
   const V=ahVns(c,R);
-  if(V.mine.length)add('v','🛒','상인',V.mine.slice(0,3).map(n=>pfNpc([n.nm,n.zn||'던전 안 · 위치 자료 없음',n.xy,0,n.sub],'sm')).join('')+(V.mine.length>3?'<small>외 '+(V.mine.length-3)+'명</small>':''));
-  else if(V.other.length)add('v','🛒','상인','<small>호드 상인만 팔아요 ('+esc([...new Set(V.other.map(n=>n.zn).filter(Boolean))].slice(0,2).join('·'))+') · 경매장에서 도안을 찾아보세요</small>');
-  else if(s.includes(5))add('v','🛒','상인','<small>상인이 팔지만 어느 상인인지 아직 확인 못 했어요</small>');
-  if(R.rp){const S=REP_ST.find(x=>x[0]===R.rp[1]);const now=enRepNow(c,R.rp[0],R.rp[1]);add('rp','🤝','평판','<b>'+esc(facNm(R.rp[0],c))+' '+(S?S[1]:'')+' 이상</b><small>'+(now||'상인에게서 사려면 평판이 필요해요')+'</small>')}
+  if(V.mine.length)add('kv','🛒','상인',V.mine.slice(0,3).map(n=>pfNpc([n.nm,n.zn||'던전 안 · 위치 자료 없음',n.xy,0,n.sub],'sm')).join('')+(V.mine.length>3?'<small>외 '+(V.mine.length-3)+'명</small>':''));
+  else if(V.other.length)add('kv','🛒','상인','<small>호드 상인만 팔아요 ('+esc([...new Set(V.other.map(n=>n.zn).filter(Boolean))].slice(0,2).join('·'))+') · 경매장에서 도안을 찾아보세요</small>');
+  else if(s.includes(5))add('kv','🛒','상인','<small>상인이 팔지만 어느 상인인지 아직 확인 못 했어요</small>');
+  if(R.rp){const S=REP_ST.find(x=>x[0]===R.rp[1]);const now=enRepNow(c,R.rp[0],R.rp[1]);add('krp','🤝','평판','<b>'+esc(facNm(R.rp[0],c))+' '+(S?S[1]:'')+' 이상</b><small>'+(now||'상인에게서 사려면 평판이 필요해요')+'</small>')}
   if(!R.x){const D=(R.d||[]).filter(d=>d[0]&&d[0]!=='월드 드랍');
-    if(D.length)add('dr','⚔️','드롭',D.slice(0,3).map(d=>'<b>'+esc(d[0])+'</b>'+(d[1]?'<small>'+esc(d[1])+' 처치</small>':'')).join(''));
-    if((R.d||[]).some(d=>d[0]==='월드 드랍')||(s.includes(2)&&!D.length))add('wd','🌍','월드 드롭','<small>레벨 맞는 몹에게서 가끔 나와요 · 경매장에서 사는 게 빨라요</small>')}
-  if(s.includes(4))add('qs','📜','퀘스트','<small>퀘스트 보상이에요 · 어느 퀘스트인지는 아직 확인 못 했어요</small>');
-  if(s.includes(16))add('wd','🎣','낚시','<small>낚시로 건지는 상자에서 나와요</small>');
-  if(s.includes(21))add('wd','🧤','소매치기','<small>도적이 소매치기로 얻어요</small>');
-  if(!out.length)add('unk','❔','확인 못 함','<small>어디서 얻는지 자료가 아직 없어요</small>');
+    if(D.length)add('kdr','⚔️','드롭',D.slice(0,3).map(d=>'<b>'+esc(d[0])+'</b>'+(d[1]?'<small>'+esc(d[1])+' 처치</small>':'')).join(''));
+    if((R.d||[]).some(d=>d[0]==='월드 드랍')||(s.includes(2)&&!D.length))add('kwd','🌍','월드 드롭','<small>레벨 맞는 몹에게서 가끔 나와요 · 경매장에서 사는 게 빨라요</small>')}
+  if(s.includes(4))add('kqs','📜','퀘스트','<small>퀘스트 보상이에요 · 어느 퀘스트인지는 아직 확인 못 했어요</small>');
+  if(s.includes(16))add('kwd','🎣','낚시','<small>낚시로 건지는 상자에서 나와요</small>');
+  if(s.includes(21))add('kwd','🧤','소매치기','<small>도적이 소매치기로 얻어요</small>');
+  if(!out.length)add('kunk','❔','확인 못 함','<small>어디서 얻는지 자료가 아직 없어요</small>');
   return out.join('')}
 function ahLrnBox(c,k,S,X,R){R=R||X&&X.R;if(!R)return '';const Ln=ahLearn(k,S,R);
   const hd=(t,s)=>'<small class="ahrct">📍 배우는 곳 · '+t+(s?' <em>'+s+'</em>':'')+'</small>';
-  if(!Ln)return '<div class="ahrcl">'+hd('확인 못 함','')+'<div class="ahwr"><span class="k unk">❔ 자료 없음</span><span class="b"><small>교관인지 도안인지 자료가 아직 없어요</small></span></div></div>';
+  if(!Ln)return '<div class="ahrcl">'+hd('확인 못 함','')+'<div class="ahwr"><span class="k kunk">❔ 자료 없음</span><span class="b"><small>교관인지 도안인지 자료가 아직 없어요</small></span></div></div>';
   if(Ln.t){const T=ahTrs(c,R);const rkn=PROF_RANK[T.rk-1]?PROF_RANK[T.rk-1][0]:'';
-    let b='<div class="ahwr"><span class="k t">🎓 교관</span><span class="b"><b>'+esc(R.pf)+' '+(T.rk>1?rkn+' ':'')+'교관에게 배워요</b><small>숙련 '+(R.lv||1)+'부터'+(R.c?' · 배우는 값 '+goldShort(R.c):'')+' · 도안은 필요 없어요</small></span></div>';
-    if(T.T.length)b+='<div class="ahwr"><span class="k t">📍 가까운 교관</span><span class="b">'+pfNpc(T.T[0],'sm')+(T.T.length>1?'<details class="ahtrd"><summary>다른 교관 '+(T.T.length-1)+'명 ⌄</summary>'+T.T.slice(1,8).map(t=>pfNpc(t,'sm')).join('')+'</details>':'')+'</span></div>';
-    else if(T.bk)b+='<div class="ahwr"><span class="k t">📍 배우는 곳</span><span class="b">'+pfNpc([T.bk[1],T.bk[2],T.bk[3],0,T.bk[5]],'sm')+'<small>'+esc(T.bk[4])+'</small></span></div>';
-    else b+='<div class="ahwr"><span class="k t">📍 교관</span><span class="b"><small>'+esc(R.pf)+' 교관 자료가 아직 없어요 · 대도시 '+esc(R.pf)+' 교관에게 물어보세요</small></span></div>';
+    let b='<div class="ahwr"><span class="k kt">🎓 교관</span><span class="b"><b>'+esc(R.pf)+' '+(T.rk>1?rkn+' ':'')+'교관에게 배워요</b><small>숙련 '+(R.lv||1)+'부터'+(R.c?' · 배우는 값 '+goldShort(R.c):'')+' · 도안은 필요 없어요</small></span></div>';
+    if(T.T.length)b+='<div class="ahwr"><span class="k kt">📍 가까운 교관</span><span class="b">'+pfNpc(T.T[0],'sm')+(T.T.length>1?'<details class="ahtrd"><summary>다른 교관 '+(T.T.length-1)+'명 ⌄</summary>'+T.T.slice(1,8).map(t=>pfNpc(t,'sm')).join('')+'</details>':'')+'</span></div>';
+    else if(T.bk)b+='<div class="ahwr"><span class="k kt">📍 배우는 곳</span><span class="b">'+pfNpc([T.bk[1],T.bk[2],T.bk[3],0,T.bk[5]],'sm')+'<small>'+esc(T.bk[4])+'</small></span></div>';
+    else b+='<div class="ahwr"><span class="k kt">📍 교관</span><span class="b"><small>'+esc(R.pf)+' 교관 자료가 아직 없어요 · 대도시 '+esc(R.pf)+' 교관에게 물어보세요</small></span></div>';
     return '<div class="ahrcl">'+hd('교관',R.c?goldShort(R.c):'')+b+'</div>'}
   return '<div class="ahrcl">'+hd('도안'+(Ln.L.length>1?' '+Ln.L.length+'가지 중 하나':''),'')+Ln.L.map(x=>{const n=ahPayN(X,x);const on=!!(x.cu||x.st);const tg=on?'button':'div';
     return '<div class="ahrcw"><'+tg+' class="ahrcp"'+(on?' data-a="ahfind" data-k="'+x.id+'"':'')+'>'+ahIco(x.id)+'<span class="m"><b class="'+(AH_QC[x.R.q]||'qc')+'">'+esc(ahNm(x.id))+'</b><small>'+(on?'누르면 이 도안 시세':'경매장 기록 없음')+'</small></span><span class="v">'
