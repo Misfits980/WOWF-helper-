@@ -3620,6 +3620,7 @@ function ahDet(c,k,S,id){const o=ahOne(k,id,S);const {cu,st}=o;const V=ahVerdict
   if(cu&&cu.mx&&st&&cu.mx>=o.ref*4)h+='<p class="ahwarn">🚩 평소의 '+Math.round(cu.mx/o.ref)+'배인 매물('+ahG(cu.mx)+')이 섞여 있어요 · 그 값은 시세로 믿지 마세요</p>';
   h+=ahWhenItem(k,id);h+=ahNetBox(k,id,o);h+=ahWBox(c,k,S,id);h+=ahWritBox(c,k,S,id);
   if(AHCR){const R=AHCR.find(x=>x.id===id);if(R){const X=ahCraftOne(k,S,R);/* 2026-12-13: 팔 값이 없어도(매물·기록 없음) 만드는 법·배우는 곳은 보여 줌 */h+='<div class="ahmk"><p><b>'+esc(R.pf)+'</b>'+ahRo(R.pf)+(X?' 만들면 '+(X.miss?'<small>재료 값 '+X.miss+'가지 몰라요</small>':(X.pr>=0?'<b class="up">개당 +'+goldShort(X.pr/R.y)+'</b>':'<b class="dn">손해 '+goldShort(-X.pr/R.y)+'</b>')):' 만들 수 있어요')+' <small>숙련 '+R.lv+'부터</small></p>'+(X?ahMats(X):'')+ahLrnBox(c,k,S,X,R)+'</div>'}}
+  else ahCraftLoad();/* 시세·검색에서 바로 눌러도 만드는 법·배우는 곳이 나오게 — 예전엔 「팔면 이득」 칸을 한 번 열어야 자료를 받았음 */
   return h+'</div>'}
 /* 자세히 「배우는 곳」: 교관(가까운 교관 · 숙련 · 배우는 값) / 도안마다 값·본전 + 얻는 곳 줄(상인 · 평판 · 드롭 · 퀘스트 …) — 상인·교관 이름을 누르면 /way 복사 */
 function ahSrcRows(c,R){const out=[];const add=(k,ic,lb,body)=>out.push('<div class="ahwr"><span class="k '+k+'">'+ic+' '+lb+'</span><span class="b">'+body+'</span></div>');const s=R.s||[];
