@@ -1693,3 +1693,38 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 .enpw .enmats{display:flex;flex-direction:column;gap:4px}
 .enplgo{align-items:center}.enplgo .enpgi{font-style:normal;font-size:20px;flex:none}.enplgo .m{flex:1;min-width:0;display:flex;flex-direction:column;text-align:left}.enplgo .m b{font-size:13px;color:var(--gold)}.enplgo .m small{font-size:11px;color:var(--mute)}
 .enplgo em{flex:none;font-style:normal;font-size:11px;font-weight:700;color:#1b1206;background:linear-gradient(180deg,#ffd76a,#c9922e);padding:1px 7px;border-radius:9px}.enplgo .enpga{flex:none;font-style:normal;font-size:18px;color:var(--gold)}
+/* 2026-12-13 전문기술 6차: 맨 위 검색 · 높은 숙련부터 정렬 · 직업 추천 배지 · 교관/퀘스트/모름 줄 */
+.pfsbar{margin:2px 0 10px}
+.pfsx{flex:none;width:30px;height:30px;border:0;border-radius:999px;background:rgba(255,255,255,.08);color:var(--mute);font:inherit;font-size:13px;cursor:pointer}
+.pfsg{margin:0 0 8px;border-radius:12px;background:rgba(0,0,0,.18);box-shadow:inset 0 0 0 1px rgba(107,81,38,.45)}
+.pfsg>summary{display:flex;align-items:center;gap:8px;padding:8px 10px;list-style:none;cursor:pointer}
+.pfsg>summary::-webkit-details-marker{display:none}
+.pfsg>summary .pic{width:26px;height:26px;flex:none}
+.pfsg>summary b{flex:1;font-size:13.5px;color:var(--gold)}
+.pfsg>summary em{font-style:normal;font-size:11.5px;font-weight:700;color:#1b1206;background:linear-gradient(180deg,#ffd76a,#c9922e);padding:1px 8px;border-radius:9px}
+.pfsg[open]>summary .pfra{transform:rotate(180deg)}
+.pfsg>.pfrr,.pfsg>.enpw,.pfsg>.pfrnone{margin-left:7px;margin-right:7px}
+.pfsg>.pfrnone{margin-top:2px;margin-bottom:8px;padding:8px}
+.pfrcn{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pfrcn>span{min-width:0}
+.pfscn{margin:0 2px 8px;font-size:12px;color:#d9cdb0}
+.pfsort{flex:none;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--gold2);background:#2a2013;color:var(--gold);font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.pfsort small{font-size:10.5px;font-weight:400;color:var(--mute)}
+.pfrg.rc{color:#1b1206;background:linear-gradient(180deg,#ffd76a,#c9922e)}
+.pfrg.rc.alt{color:#ffd75a;background:rgba(232,192,106,.14);box-shadow:inset 0 0 0 1px rgba(232,192,106,.45)}
+.pfrg.rco{color:#cbbfff;background:rgba(143,124,255,.14)}
+.enpw.myrec{box-shadow:inset 0 0 0 1px rgba(232,192,106,.6),inset 3px 0 0 #e8c06a}
+.enpw.on.myrec{box-shadow:inset 0 0 0 1px rgba(201,162,74,.8),inset 3px 0 0 #e8c06a}
+.enrcl{display:flex;flex-direction:column;gap:4px;margin:6px 0 2px;padding:7px 9px;border-radius:9px;background:rgba(232,192,106,.06);box-shadow:inset 0 0 0 1px rgba(232,192,106,.22)}
+.enrcl>p{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0;font-size:11.5px;color:#d9cdb0}
+.enrcl>p>b{flex:none;margin-right:2px;font-size:11.5px;color:var(--gold)}
+.enrcl>p>span{padding:0 7px;border-radius:999px;background:rgba(255,255,255,.06);line-height:1.7}
+.enrcl>p>span.me{color:#1b1206;font-weight:700;background:linear-gradient(180deg,#ffd76a,#c9922e)}
+.enpw .enrcl>small.ahrct{margin:0 0 1px}
+.enplrec{display:block;width:100%;margin-top:8px;padding:8px 10px;border-radius:9px;border:1px solid var(--gold2);background:linear-gradient(180deg,#3a2c16,#271d0f);color:var(--gold);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.pfrf button.rec.on{border-color:#e8c06a;color:#1b1206;background:linear-gradient(180deg,#ffd76a,#c9922e)}
+.pfrmt{margin-top:3px}
+.pfrr.kt{box-shadow:inset 0 0 0 1px rgba(107,81,38,.45),inset 3px 0 0 #8a6a2a}
+.pfrr.kq{box-shadow:inset 0 0 0 1px rgba(245,194,107,.4),inset 3px 0 0 #f5c26b}
+.pfrr.ku{opacity:.85;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 3px 0 0 #6d6556}
+.pfrr.kr.rare{box-shadow:inset 0 0 0 1px rgba(112,170,255,.42),inset 3px 0 0 #4f8fe8}
