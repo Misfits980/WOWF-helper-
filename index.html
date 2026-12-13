@@ -5427,7 +5427,7 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 /* 체크 합계(.enpb)를 .pfrcpR로 감싼 뒤에도 폰 여백은 예전과 같게(맨 위면 위 여백 0) */
 .pfrcpg:first-child>.pfrcpR>.enpb{margin-top:0}
 /* 2026-12-13 사용자 「우리앱이 피씨는고려안했구나」「전문기술이 지금제일불편해」 — 🛠 전문기술 칸 PC(넓은 화면)만 · 폰 화면은 그대로
-   왼쪽 = 이름·숙련·지금 만들 것(내려도 따라옴) · 가운데 = 탭·목록(넓으면 두 단 카드) · 오른쪽 = 체크한 재료 합계(내려도 따라옴)
+   따라오는 칸은 머리줄 높이(--toph, JS topH) 밑에 붙음 · 왼쪽 = 이름·숙련·지금 만들 것(내려도 따라옴) · 가운데 = 탭·목록(넓으면 두 단 카드) · 오른쪽 = 체크한 재료 합계(내려도 따라옴)
    화면 점검 쪽 #app .pfw 두 칸(style.css)을 여기서 덮어씀 — 전문기술 칸 배치는 여기만 고치면 돼요 */
 @media (min-width:1240px){
   #app .kprof{max-width:none;flex-direction:row;flex-wrap:wrap;gap:6px 20px}
@@ -5435,12 +5435,12 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
   #app .kpb{display:flex;flex-wrap:wrap;gap:5px}
   #app .kpb button{padding:6px 12px}
   #app .pfw{grid-template-columns:minmax(0,290px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:18px}
-  #app .pfw>.pfwl{grid-column:1;grid-row:1/-1;position:sticky;top:calc(76px + var(--sat));max-height:calc(100vh - 88px - var(--sat));overflow:auto;margin:0 -6px;padding:0 6px 6px;scrollbar-width:thin}
+  #app .pfw>.pfwl{grid-column:1;grid-row:1/-1;position:sticky;top:calc(var(--toph,84px) + 10px);max-height:calc(100vh - var(--toph,84px) - 20px);overflow:auto;margin:0 -6px;padding:0 6px 6px;scrollbar-width:thin}
   #app .pfw>.qwt{grid-column:2;grid-row:1;margin-top:0}
   #app .pfw>.qwp{grid-column:2;grid-row:2}
   #app .pfrcpg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);column-gap:16px;align-items:start}
   #app .pfrcpL{grid-column:1;grid-row:1;min-width:0;container-type:inline-size}
-  #app .pfrcpR{grid-column:2;grid-row:1;position:sticky;top:calc(76px + var(--sat));max-height:calc(100vh - 88px - var(--sat));overflow:auto;scrollbar-width:thin}
+  #app .pfrcpR{grid-column:2;grid-row:1;position:sticky;top:calc(var(--toph,84px) + 10px);max-height:calc(100vh - var(--toph,84px) - 20px);overflow:auto;scrollbar-width:thin}
   #app .pfrcpR>.enpb{margin-top:0}
   #app #pfsres{container-type:inline-size}
 }
