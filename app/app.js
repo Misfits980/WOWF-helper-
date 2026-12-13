@@ -3613,7 +3613,9 @@ function ahCard(c){const I=AHS.idx;if(!I&&!AH_BUSY&&!AH_NONE)ahFetch();
   if(WH.length&&V!=='watch')h+='<button class="ahwbn" data-a="ahv" data-k="watch"><span class="ahwbi">🎯</span><span class="m"><b>목표 값에 닿은 것 '+WH.length+'가지</b><small>'+WH.slice(0,3).map(id=>esc(ahNm(id))).join(' · ')+(WH.length>3?' 외':'')+'</small></span><span class="ahwbc">'+WH.slice(0,4).map(ahIco).join('')+'</span></button>';
   if(!BAGDB)return h+'<p class="note">아이템 이름을 불러오는 중…</p></div>';
   if(!S)return h+'<p class="note">시세 기록을 불러오는 중…</p></div>';
-  const F={find:ahFind,move:ahMoveV,craft:ahCraftV,hot:ahHotV,fake:ahFakeV,when:ahWhenV,watch:ahWatchV,bag:ahBagV,buy:ahBuyV,flip:ahFlipV,gold:ahGoldV,skill:ahSkillV,writ:ahWritV,prof:ahProfV}[V]||ahFind;const body=F(c,H.k,S,H);
+  h+=ahSrch();
+  const F={find:ahFind,move:ahMoveV,craft:ahCraftV,hot:ahHotV,fake:ahFakeV,when:ahWhenV,watch:ahWatchV,bag:ahBagV,buy:ahBuyV,flip:ahFlipV,gold:ahGoldV,skill:ahSkillV,writ:ahWritV,prof:ahProfV}[V]||ahFind;let body=F(c,H.k,S,H);
+  if(F!==ahFind){const q=(ui.ahq||'').trim();body='<div id="ahres">'+(q?ahSxHead(V)+ahFindRes(c):'')+'</div><div id="ahvb"'+(q?' hidden':'')+'>'+body+'</div>'}
   /* PC(넓은 화면) 경매장 탭: 왼쪽 목록 · 오른쪽 고른 아이템 자세히(그래프) — 고른 게 없으면 목록 첫 줄 */
   if(!ahWide()||V==='gold')return h+body+'</div>';const P1=ahPk1(body);
   return h+'<div class="ahbody"><div class="ahmain">'+P1[0]+'</div>'+ahSide(c,H.k,S,P1[1])+'</div></div>'}
@@ -3802,7 +3804,11 @@ function ahHead(c,H,P){const old=Date.now()-P.e.t>AH_OLD;const ch=ahChoices();co
     +(AH_DEMO?'<p class="ahvd warn">예시(가짜) 시세로 화면을 시험하는 중이에요</p>':'')+'<div class="ahtl"><div><b>'+(H.n||0).toLocaleString()+'</b><span>매물</span></div><div><b>'+(H.ni||0).toLocaleString()+'</b><span>아이템</span></div><div><b>'+(d||1)+'일째</b><span>기록</span></div></div>'
     +'<div class="ahacc"><span>'+(d>=14?'2주 넘게 쌓여 평소 값이 꽤 정확해요':'쌓일수록 평소 값과 판매량이 정확해져요')+'<b>'+Math.min(d,14)+'/14일</b></span><em><i style="width:'+Math.min(100,Math.round(d/14*100))+'%"></i></em></div></div>'}
 /* 🔍 시세 찾기: 이름으로 · 비어 있으면 내 전문기술 재료 → 매물 많은 것 */
-function ahFind(c,k,S){return '<label class="ahsrch"><span class="ahic s" style="background-image:url('+ICO('inv_misc_spyglass_02')+')"></span><input type="search" enterkeyhint="search" placeholder="아이템 이름 (예: 비단 옷감)" value="'+esc(ui.ahq||'')+'" data-c="ahq" autocomplete="off"></label><div id="ahres">'+ahFindRes(c)+'</div>'}
+/* 2026-12-13 사용자 「언제팔까 가격변화 이런걸 다보더라도 검색창이 나와야 편하지않을까?」: 검색창은 ahCard가 어느 칸에서든 탭 밑에 그림 · 시세 칸은 결과만 */
+const ahSrch=()=>'<label class="ahsrch"><span class="ahic s" style="background-image:url('+ICO('inv_misc_spyglass_02')+')"></span><input type="search" enterkeyhint="search" placeholder="아이템 이름 (예: 비단 옷감)" value="'+esc(ui.ahq||'')+'" data-c="ahq" autocomplete="off"></label>';
+/* 다른 칸에서 검색하면: 그 자리에 찾은 아이템이 나오고, 지우거나 ✕를 누르면 원래 칸으로 */
+const ahSxHead=V=>{const T=(AH_SEG.find(x=>x[0]===V)||[0,'원래 칸'])[1];const ch=T.slice(-1).charCodeAt(0)-0xAC00,j=ch>=0&&ch<11172&&ch%28&&ch%28!==8?'으로':'로';return '<p class="ahsxh"><span>🔎 찾은 아이템</span><button data-a="ahqx">✕ 「'+esc(T)+'」'+j+' 돌아가기</button></p>'};
+function ahFind(c,k,S){return '<div id="ahres">'+ahFindRes(c)+'</div>'}
 function ahFindRes(c){const H=ahHouse(c);if(!H||!BAGDB)return '';const k=H.k,S=ahStats(k)||new Map(),M=ahMap(k);const q=nkey(ui.ahq||'').toLowerCase();
   const row=id=>{const o=ahOne(k,id,S);const V=ahVerdict(o);const lone=ahLone(o.cu);return ahRow(c,k,S,id,(o.cu?ahG(lone?o.cu.mv:o.cu.p[0]):'<i>매물 없음</i>')+(o.st?'<small>평소 '+goldShort(o.ref)+'</small>':''),(o.cu?'매물 '+(o.cu.n||'?')+'건':'')+(o.st&&o.st.sd>=0?' · 하루 '+(o.st.lo?'최소 ':'')+ahSold(o.st)+'개 팔림':'')+(lone?'<br><i class="ahtag warn">혼자 싼 매물 '+goldShort(o.cu.p[0])+' · 미끼일 수 있어요</i>':V&&V[0]!=='n'&&V[0]!=='ok'?'<br><i class="ahtag '+V[0]+'">'+esc(V[1].split(' · ')[0])+'</i>':''),'',o.st&&o.st.mi.length>=2?ahMini(o.st.mi,o.st.c7!=null?o.st.c7:o.st.c1):o.st&&o.st.tr.filter(v=>v>0).length>=2?ahSpark(o.st):'')};
   const ids=new Set([...M.keys(),...S.keys()]);
@@ -8214,7 +8220,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='chgall'){ui.chgAll=!ui.chgAll;rerender(true);return}
   if(a==='htab'){ui.htab=k;rerender(true);return}
   /* 💰 경매장 칸: 보기 바꾸기 · 줄 펼치기 · 전문기술 · 정렬 · 더 보기 */
-  if(a==='ahv'){ui.ahv=k;ui.ahI=null;ui.ahN=0;ui.ahFk=null;rerender(true);return}
+  if(a==='ahv'){ui.ahv=k;ui.ahI=null;ui.ahN=0;ui.ahFk=null;if(k!=='find')ui.ahq='';rerender(true);return}
+  if(a==='ahqx'){ui.ahq='';ui.ahI=null;rerender(true);return}
   if(a==='ahI'){ui.ahI=ui.ahI===+k&&!ahWide()?null:+k;rerender(true);return}
   if(a==='ahpf'){ui.ahpf=k;ui.ahI=null;ui.ahN=0;ui.ahpfR=0;rerender(true);return}
   if(a==='ahwt'){ui.ahwt=+k||0;ui.ahI=null;ui.ahN=0;rerender(true);return}
@@ -8667,7 +8674,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.c==='onb-name'){ui.onb.name=t.value;return}
   if(t.dataset.c==='impta'){ui.impraw=t.value;ui.imp=impParse(t.value);const b=document.getElementById('impres');const c=me();if(b&&c)b.innerHTML=impPreview(c);return}
   if(t.dataset.c==='qsrch'){ui.qsrch=t.value;clearTimeout(srchT);srchT=setTimeout(()=>{const box=document.getElementById('qsres'),bd=document.getElementById('qbody');const c=me();if(!box||!c)return;const q=ui.qsrch.trim();box.innerHTML=q?qSearchHtml(c,q):'';if(bd)bd.hidden=!!q},250);return}
-  if(t.dataset.c==='ahq'){ui.ahq=t.value;ui.ahI=null;clearTimeout(srchT);srchT=setTimeout(()=>{const b=document.getElementById('ahres');const c=me();if(!b||!c)return;let x=ahFindRes(c);const sd=document.getElementById('ahside'),H=ahHouse(c);/* PC: 오른쪽 칸도 새 목록 첫 줄로 */if(sd&&H&&ahWide()){const P1=ahPk1(x);x=P1[0];sd.outerHTML=ahSide(c,H.k,ahStats(H.k)||new Map(),P1[1])}b.innerHTML=x},250);return}
+  if(t.dataset.c==='ahq'){ui.ahq=t.value;ui.ahI=null;clearTimeout(srchT);srchT=setTimeout(()=>{const b=document.getElementById('ahres');const c=me();if(!b||!c)return;const vb=document.getElementById('ahvb');/* 다른 칸: 검색어를 지우면 원래 칸으로 */if(vb&&!(ui.ahq||'').trim()){rerender(true);return}let x=(vb?ahSxHead(ui.ahv):'')+ahFindRes(c);if(vb)vb.hidden=true;const sd=document.getElementById('ahside'),H=ahHouse(c);/* PC: 오른쪽 칸도 새 목록 첫 줄로 */if(sd&&H&&ahWide()){const P1=ahPk1(x);x=P1[0];sd.outerHTML=ahSide(c,H.k,ahStats(H.k)||new Map(),P1[1])}b.innerHTML=x},250);return}
   if(t.dataset.c==='csrch'){ui.csrch=t.value;clearTimeout(srchT);srchT=setTimeout(()=>{const b=document.getElementById('csres');const c=me();if(b&&c)b.innerHTML=cmpSearch(c)},250);return}
   if(t.dataset.c==='isrch'){ui.isrch=t.value;clearTimeout(srchT);srchT=setTimeout(isrchUpd,250)}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&(e.target.dataset.c==='lv'||e.target.dataset.c==='onb-lv'))e.target.blur()});
