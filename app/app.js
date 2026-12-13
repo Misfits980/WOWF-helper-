@@ -7664,7 +7664,7 @@ function profPage(c){const q=!!(ui.pfq||'').trim();return '<div class="wrap kpro
 function pfSearchBar(c){const q=(ui.pfq||'').trim();
   return '<label class="ahsrch pfsbar"><span class="ahic s" style="background-image:url('+ICO('inv_misc_spyglass_02')+')"></span><input type="search" enterkeyhint="search" placeholder="도안·마부·재료 이름 (예: 룬매듭, 지능)" value="'+esc(ui.pfq||'')+'" data-c="pfq" autocomplete="off" aria-label="전문기술 검색">'+(q?'<button type="button" class="pfsx" data-a="pfqx" aria-label="검색 지우기">✕</button>':'')+'</label>'
     +'<div id="pfsres">'+(q?pfSearchH(c,q):'')+'</div>'}
-function pfSearchH(c,q){if(!AHCR)ahCraftLoad();if(!ENCH)enchLoad();const k=pfRcKey(q);if(!k)return '';const P0=pfCur(c);
+function pfSearchH(c,q){if(!AHCR)ahCraftLoad();if(!ENCH)enchLoad();if(!BAGDB)bagDbLoad();ahKoLoad();const k=pfRcKey(q);if(!k)return '';const P0=pfCur(c);
   const PS=[P0].concat(PROFS.filter(p=>p!==P0)).filter(p=>pfRcOn(p));let tot=0;
   const G=PS.map(P=>{const sk=pfSk(c,P).v||0;let rows=[],n=0,cut=0;
     if(P.id==='ench'&&ENCH){const PL=enPl(c),M=ENCH.m||{};const E=pfSortBy((enPfList()||[]).filter(x=>pfRcKey(x.e.f+' '+x.e.n+' '+(x.e.r||[]).map(([id])=>(M[id]||[''])[0]).join(' ')).includes(k)),x=>x.e.k);
@@ -8031,7 +8031,7 @@ const pfEnSeg=()=>ui.pfrseg==='it'?'it':'en';
 function pfRcpH(c,P){if(P.id!=='ench')return pfRcpG(c,P);const sg=pfEnSeg();const nI=AHCR?(pfRcList(P.ko)||[]).length:0;
   const hd='<div class="pfrseg">'+[['en','✨ 장비 마부',ENCH?(enPfList()||[]).length:''],['it','🧪 물건 만들기',nI||'']].map(x=>'<button class="'+(sg===x[0]?'on':'')+'" data-a="pfrseg" data-k="'+x[0]+'">'+x[1]+(x[2]!==''?' <em>'+x[2]+'</em>':'')+'</button>').join('')+'</div>';
   return hd+(sg==='en'?enPfH(c,P):pfRcpG(c,P))}
-function pfRcpG(c,P){if(!AHCR){ahCraftLoad();return '<p class="note">'+(DERR.ahc?'도안 자료를 받지 못했어요 · 잠시 뒤 다시 받아요':'도안 목록을 불러오는 중…')+'</p>'}
+function pfRcpG(c,P){if(!BAGDB)bagDbLoad();ahKoLoad();if(!AHCR){ahCraftLoad();return '<p class="note">'+(DERR.ahc?'도안 자료를 받지 못했어요 · 잠시 뒤 다시 받아요':'도안 목록을 불러오는 중…')+'</p>'}
   const L=pfRcList(P.ko)||[];if(!L.length)return '<p class="note">'+esc(P.ko)+' 제작법 자료가 없어요</p>';
   const sk=pfSk(c,P).v||0;const rare=L.filter(x=>x.rare).length,fvN=L.filter(x=>x.fv).length,can=L.filter(x=>x.lv<=sk).length,tr=L.filter(x=>x.kd==='t').length;
   const f=['all','rare','norm'].includes(ui.pfrf)?ui.pfrf:'all';const L1=pfRcF(L,{f,fv:ui.pfrfv});

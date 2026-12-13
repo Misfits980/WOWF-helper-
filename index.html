@@ -5361,7 +5361,7 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=ce786d69" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* vff24ca @12/13 17:23 */
+<script>/* vf5caa1 @12/13 17:26 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -5375,7 +5375,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 /* 아이폰 상태 표시줄 높이 시험(주소에 ?sat=59): 컴퓨터 브라우저엔 상태 표시줄이 없어 위쪽 여백(--sat)을 직접 넣어 봄 */{const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/13 17:23';
+const BUILD='12/13 17:26';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -13028,7 +13028,7 @@ function profPage(c){const q=!!(ui.pfq||'').trim();return '<div class="wrap kpro
 function pfSearchBar(c){const q=(ui.pfq||'').trim();
   return '<label class="ahsrch pfsbar"><span class="ahic s" style="background-image:url('+ICO('inv_misc_spyglass_02')+')"></span><input type="search" enterkeyhint="search" placeholder="도안·마부·재료 이름 (예: 룬매듭, 지능)" value="'+esc(ui.pfq||'')+'" data-c="pfq" autocomplete="off" aria-label="전문기술 검색">'+(q?'<button type="button" class="pfsx" data-a="pfqx" aria-label="검색 지우기">✕</button>':'')+'</label>'
     +'<div id="pfsres">'+(q?pfSearchH(c,q):'')+'</div>'}
-function pfSearchH(c,q){if(!AHCR)ahCraftLoad();if(!ENCH)enchLoad();const k=pfRcKey(q);if(!k)return '';const P0=pfCur(c);
+function pfSearchH(c,q){if(!AHCR)ahCraftLoad();if(!ENCH)enchLoad();if(!BAGDB)bagDbLoad();ahKoLoad();const k=pfRcKey(q);if(!k)return '';const P0=pfCur(c);
   const PS=[P0].concat(PROFS.filter(p=>p!==P0)).filter(p=>pfRcOn(p));let tot=0;
   const G=PS.map(P=>{const sk=pfSk(c,P).v||0;let rows=[],n=0,cut=0;
     if(P.id==='ench'&&ENCH){const PL=enPl(c),M=ENCH.m||{};const E=pfSortBy((enPfList()||[]).filter(x=>pfRcKey(x.e.f+' '+x.e.n+' '+(x.e.r||[]).map(([id])=>(M[id]||[''])[0]).join(' ')).includes(k)),x=>x.e.k);
@@ -13395,7 +13395,7 @@ const pfEnSeg=()=>ui.pfrseg==='it'?'it':'en';
 function pfRcpH(c,P){if(P.id!=='ench')return pfRcpG(c,P);const sg=pfEnSeg();const nI=AHCR?(pfRcList(P.ko)||[]).length:0;
   const hd='<div class="pfrseg">'+[['en','✨ 장비 마부',ENCH?(enPfList()||[]).length:''],['it','🧪 물건 만들기',nI||'']].map(x=>'<button class="'+(sg===x[0]?'on':'')+'" data-a="pfrseg" data-k="'+x[0]+'">'+x[1]+(x[2]!==''?' <em>'+x[2]+'</em>':'')+'</button>').join('')+'</div>';
   return hd+(sg==='en'?enPfH(c,P):pfRcpG(c,P))}
-function pfRcpG(c,P){if(!AHCR){ahCraftLoad();return '<p class="note">'+(DERR.ahc?'도안 자료를 받지 못했어요 · 잠시 뒤 다시 받아요':'도안 목록을 불러오는 중…')+'</p>'}
+function pfRcpG(c,P){if(!BAGDB)bagDbLoad();ahKoLoad();if(!AHCR){ahCraftLoad();return '<p class="note">'+(DERR.ahc?'도안 자료를 받지 못했어요 · 잠시 뒤 다시 받아요':'도안 목록을 불러오는 중…')+'</p>'}
   const L=pfRcList(P.ko)||[];if(!L.length)return '<p class="note">'+esc(P.ko)+' 제작법 자료가 없어요</p>';
   const sk=pfSk(c,P).v||0;const rare=L.filter(x=>x.rare).length,fvN=L.filter(x=>x.fv).length,can=L.filter(x=>x.lv<=sk).length,tr=L.filter(x=>x.kd==='t').length;
   const f=['all','rare','norm'].includes(ui.pfrf)?ui.pfrf:'all';const L1=pfRcF(L,{f,fv:ui.pfrfv});
