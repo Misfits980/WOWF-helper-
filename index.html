@@ -5358,10 +5358,11 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 .pfrr.kq{box-shadow:inset 0 0 0 1px rgba(245,194,107,.4),inset 3px 0 0 #f5c26b}
 .pfrr.ku{opacity:.85;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 3px 0 0 #6d6556}
 .pfrr.kr.rare{box-shadow:inset 0 0 0 1px rgba(112,170,255,.42),inset 3px 0 0 #4f8fe8}
+.pfsbar input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=ce786d69" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* vf5caa1 @12/13 17:26 */
+<script>/* v9107c9 @12/13 17:29 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -5375,7 +5376,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 /* 아이폰 상태 표시줄 높이 시험(주소에 ?sat=59): 컴퓨터 브라우저엔 상태 표시줄이 없어 위쪽 여백(--sat)을 직접 넣어 봄 */{const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/13 17:26';
+const BUILD='12/13 17:29';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -13223,7 +13224,7 @@ function pfView(c){const P0=PROFS.find(p=>p.id===ui.pf)||PROFS.find(p=>(c.profs|
   h+=P.k==='g'||P.gather?pfNowG(c,P,sk,cap):pfNowC(c,P,sk,cap);
   /* 탭 */
   const sh=P.steps?pfShop(P,sk,pfTg(sk,cap)):null;const fv=pfFv(c,P);
-  const T=[['fast','빨리',sk>=300?'끝':(300-sk)+' 남음'],['step','단계',(P.steps||P.gather||[]).length+'개'],P.steps?['shop','장보기',sh.need.size+'가지']:null,['learn','배우는 곳',''],pfRcOn(P0)?(P0.id==='ench'?['rcp','주문식',ENCH?ENCH.e.length+'개':'']:['rcp','도안',AHCR?(pfRcList(P0.ko)||[]).length+'개':'']):null,['fv','포에버',fv.n?fv.n+'개':'']].filter(Boolean);
+  const T=[['fast','빨리',sk>=300?'끝':(300-sk)+' 남음'],['step','단계',(P.steps||P.gather||[]).length+'개'],P.steps?['shop','장보기',sh.need.size+'가지']:null,['learn','배우는 곳',''],pfRcOn(P0)?(P0.id==='ench'?['rcp','주문식',ENCH?((enPfList()||[]).length+(AHCR?(pfRcList(P0.ko)||[]).length:0))+'개':'']:['rcp','도안',AHCR?(pfRcList(P0.ko)||[]).length+'개':'']):null,['fv','포에버',fv.n?fv.n+'개':'']].filter(Boolean);
   const k=T.some(t=>t[0]===ui.pftab)?ui.pftab:'fast';
   h+='<div class="qwt'+(T.length>5?' q6':T.length>4?' q5':'')+'" role="tablist">'+T.map(t=>'<button role="tab" aria-selected="'+(t[0]===k)+'" class="'+(t[0]===k?'on':'')+'" data-a="pftab" data-k="'+t[0]+'"><b>'+t[1]+'</b><small>'+esc(t[2]||' ')+'</small></button>').join('')+'</div><div class="qwp" role="tabpanel">';
   h+=k==='fast'?pfFastH(c,P0,P,sk,cap,sh):k==='shop'?pfShopH(c,P,sk,cap,sh):k==='learn'?pfLearnH(c,P,sk,cap):k==='rcp'?pfRcpH(c,P0):k==='fv'?fv.h:pfStepsH(c,P,sk,cap);
