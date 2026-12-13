@@ -724,18 +724,30 @@ def _ahcraft():
                                           ('%.1f,%.1f' % (n_[4], n_[5])) if len(n_) > 5 and n_[4] is not None and n_[5] is not None else ''])
                     vnm = {NPC_[v][0] for v in vs}
                     dr = []
-                    for x in r.get('sources') or []:
+                    SR = r.get('sources') or []
+                    dn = [str(v) for v in r.get('dnpcs') or []]
+                    if len(dn) != len(SR):
+                        dn = []  # 개수가 같을 때만 sources와 같은 순서의 NPC 번호로 봄
+                    skp = 0
+                    for xi, x in enumerate(SR):
                         z, mob = cl(x.get('zone')), cl(x.get('npc'))
                         if mob and mob in vnm:
                             continue  # 상인으로 이미 나옴
+                        # 상인이 영어 이름으로 한 번 더 적힌 것(픽스 시직스 = Pix Xizzix, 아이사라 나이트메도우 등) — 「⚔️ 드롭 … 처치」로 나오던 것
+                        if (dn and dn[xi] in vs) or (not dn and vs and mob and not re.search('[가-힣]', mob)):
+                            skp += 1
+                            continue
                         if z == '월드 드랍':
                             dr.append('월드 드랍')
                         elif z or mob:
                             dr.append(z + '~' + mob)
                     dr = list(dict.fromkeys(dr))
+                    sc = list(r.get('source') or [])
+                    if skp and not dr:
+                        sc = [v for v in sc if v != 2]  # 「드롭」 근거가 그 상인뿐 → 앱이 「🌍 월드 드롭」으로 짐작하지 않게
                     old = 'x' if dr and not vs and all(d.split('~')[0] in _EN_OLDR for d in dr) and not set(r.get('source') or []) - {2} else ''
                     RC[r['id']] = '|'.join(['R', str(r['id']), cl(r.get('nameKo') or r.get('name')), re.sub(r'^inv_scroll_0([4-9])$', r's\1', '' if r.get('icon') == 'inv_scroll_03' else cl(r.get('icon'))),
-                                            str(r.get('quality') or 1), '.'.join(str(x) for x in r.get('source') or []), w,
+                                            str(r.get('quality') or 1), '.'.join(str(x) for x in sc), w,
                                             ','.join(vs[:10]), REP.get(r['id'], ''), ';'.join(dr[:4]), old])
             out.append('|'.join([str(iid), str(cr.get('min') or 1), str(cr.get('max') or cr.get('min') or 1), PK.get(slug, slug), str(sp.get('learnedat') or 0),
                                  ','.join('%d*%d' % (i, q) for i, q in rg), ','.join(ven), tr, ','.join(rids),
