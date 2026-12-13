@@ -660,7 +660,7 @@ def _ench():
 
 
 def _ahcraft():
-    """경매장 「팔면 이득」 제작법 (앱 홈 → 경매장, 열 때만 받음): data/wythic/recipes.json 의 만드는 물건이 있는 제작법 전부
+    """경매장 「팔면 이득」 제작법·전문기술 도안 목록 (열 때만 받음): data/wythic/recipes.json 의 제작법 전부(물건 자료가 없는 것은 S줄)
     한 줄 = 만든 물건|최소 개수|최대 개수|전문기술|배우는 숙련|재료*개수,…|상인 재료(번호,… · ~번호 = 상인도 팔지만 다른 데서도 얻음) — 상인 값은 앱에서 되팔이 값 × 4(어림)"""
     rp = ROOT / 'data' / 'wythic' / 'recipes.json'
     if not rp.exists():
@@ -710,15 +710,29 @@ def _ahcraft():
                 rq = q.get('rq') or []
                 st = max([s[0] for s in ((5, 3000), (6, 9000), (7, 21000), (8, 42000)) if len(rq) > 1 and rq[1] >= s[1]] or [0])
                 QI[q['id']] = '~'.join([str(q['id']), cl(q.get('n')), cl(g[0]), cl(g[1]), cl(g[2]), ('%s.%s' % (rq[0], st)) if st else ''])
+    # 2026-12-13 사용자 「다른 기공부터 전문기술전체적인것들은?」: 포에버 제작법을 하나도 빠짐없이 —
+    #   ① 같은 물건을 만드는 제작법이 여럿(변환식: 생명을 대지로·불을 대지로, 박격포 재장전)이면 예전엔 하나만 남았음 → 제작법(주문) 번호로 하나씩
+    #      제작법 줄 12번째 칸 = 주문 번호 · 13번째 칸 = 제작법 이름(같은 물건을 만드는 제작법이 둘 이상일 때만)
+    #   ② 만드는 물건 자료가 없는 제작법(적응성 장비·무쇠덩굴·톱날띠·언어의 약물 등) → 「S|주문|이름|아이콘|전문기술|숙련|재료|상인 재료|T|도안|교관 값|퀘스트」 줄
+    #      (마법부여 장비 마부는 마부 칸 자료라 뺌 · 정화의 스튜처럼 숙련 9999 = 배울 수 없는 것도 뺌)
+    #   ③ 도안 아이템을 다른 전문기술로 만드는 것(고블린 로켓 연료 조제법 ← 고블린 기계공학) → R줄 14번째 칸 「전문기술~제작법 이름」
+    NK = {}
+    CRB = {}
+    for slug, pf in P.items():
+        for sp in pf.get('spells') or []:
+            i = (sp.get('creates') or {}).get('id')
+            if i:
+                NK[(slug, i)] = NK.get((slug, i), 0) + 1
+                CRB.setdefault(i, '%s~%s' % (PK.get(slug, slug), cl(sp.get('nameKo') or sp.get('name'))))
     for slug, pf in P.items():
         mats = pf.get('mats') or {}
         for sp in pf.get('spells') or []:
             cr = sp.get('creates') or {}
             iid = cr.get('id')
             rg = [(x['id'], x.get('qty') or 1) for x in sp.get('reagents') or [] if x.get('id')]
-            if not iid or not rg or (iid, slug) in seen:
+            if not rg or sp.get('id') in seen or (sp.get('learnedat') or 0) >= 900 or (not iid and slug == 'enchanting'):
                 continue
-            seen.add((iid, slug))
+            seen.add(sp.get('id'))
             org = lambda i: [o.get('k') for o in (mats.get(str(i)) or {}).get('origin') or []]
             ven = [('' if set(org(i)) == {'vendor'} else '~') + str(i) for i, _ in rg if 'vendor' in org(i)]
             # 2026-12-12 「도안들도 다있는거지?」: 배우는 곳 — T = 교관(또는 처음부터 앎) · 도안 아이템 번호들
@@ -774,10 +788,15 @@ def _ahcraft():
                     RC[r['id']] = '|'.join(['R', str(r['id']), cl(r.get('nameKo') or r.get('name')), re.sub(r'^inv_scroll_0([4-9])$', r's\1', '' if r.get('icon') == 'inv_scroll_03' else cl(r.get('icon'))),
                                             str(r.get('quality') or 1), '.'.join(str(x) for x in sc), w,
                                             ','.join(vs[:10]), REP.get(r['id'], ''), ';'.join(dr[:4]), old,
-                                            ','.join(x for v, x in TS.get(r['id'], []) if v in vs[:10]), ';'.join(TM.get(r['id'], [])[:4])])
-            out.append('|'.join([str(iid), str(cr.get('min') or 1), str(cr.get('max') or cr.get('min') or 1), PK.get(slug, slug), str(sp.get('learnedat') or 0),
-                                 ','.join('%d*%d' % (i, q) for i, q in rg), ','.join(ven), tr, ','.join(rids),
-                                 str(sp.get('trainingcost') or '') if tr else '', QI.get(LQ.get(sp.get('id')), '')]))
+                                            ','.join(x for v, x in TS.get(r['id'], []) if v in vs[:10]), ';'.join(TM.get(r['id'], [])[:4]),
+                                            CRB.get(r['id'], '') if 1 in (r.get('source') or []) else ''])
+            nm = cl(sp.get('nameKo') or sp.get('name'))
+            tail = [','.join('%d*%d' % (i, q) for i, q in rg), ','.join(ven), tr, ','.join(rids), str(sp.get('trainingcost') or '') if tr else '', QI.get(LQ.get(sp.get('id')), '')]
+            if not iid:
+                out.append('|'.join(['S', str(sp.get('id')), nm, cl(sp.get('icon')), PK.get(slug, slug), str(sp.get('learnedat') or 0)] + tail))
+                continue
+            out.append('|'.join([str(iid), str(cr.get('min') or 1), str(cr.get('max') or cr.get('min') or 1), PK.get(slug, slug), str(sp.get('learnedat') or 0)] + tail
+                                + [str(sp.get('id')), nm if NK.get((slug, iid), 0) > 1 else '']))
     print('경매장 제작법', len(out), '도안', len(RC), '도안 상인', len(VN))
     return '\n'.join(out + [RC[k] for k in sorted(RC)] + [VN[k] for k in sorted(VN, key=int)] + _ahwrit()) + '\n'
 

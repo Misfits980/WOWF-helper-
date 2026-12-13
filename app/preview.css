@@ -1758,3 +1758,14 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 .hscg button.on .gic.hsi{box-shadow:0 0 0 1px #000,0 0 0 2px #e2b552}
 .hsc .pvtp{border-top:1px solid #5d4622;padding-top:6px}
 .hscx{display:block;width:100%;margin:8px 0 6px;min-height:34px;border:1px dashed #6a5a3a;border-radius:9px;background:rgba(0,0,0,.18);color:#bfae8c;font-family:inherit;font-weight:700;font-size:12.5px;line-height:1;cursor:pointer}
+/* 2026-12-13 「다른 기공부터 전문기술전체적인것들은?」: 도안 목록에도 체크 칸(마부 주문식과 같은 모양) — 안쪽 줄은 상자 없이 */
+.enpw.pfpw{align-items:center;padding:4px 6px 4px 6px}
+.enpw.pfpw>details.pfrr{margin:0;background:none;box-shadow:none}
+.enpw.pfpw>details.pfrr>summary{padding:3px 2px}
+.enpw.pfpw>details.pfrr>.pfrb{padding:0 2px 4px}
+.enpw.pfpw.on>details.pfrr>summary .m>b{color:#ffe7a3}
+.enpw.pfpw:has(>.pfrr.kq){box-shadow:inset 0 0 0 1px rgba(245,194,107,.4),inset 3px 0 0 #f5c26b}
+.enpw.pfpw:has(>.pfrr.ku){box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 3px 0 0 #6d6556}
+.enpw.pfpw.on,.enpw.pfpw.on:has(>details){background:rgba(201,162,74,.1);box-shadow:inset 0 0 0 1px rgba(201,162,74,.7)}
+.ahlrn.w.wcb{color:#9fd8d0;background:rgba(80,190,175,.12)}
+.ahwr .k.kcb{color:#9fd8d0;background:rgba(80,190,175,.12)}
