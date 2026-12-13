@@ -74,7 +74,7 @@ Q|whelgar-excavation|98815|alliance|28|24|고원 가죽||제임스 할로란 · 
 Q|whelgar-excavation|95697|horde|31|24|달라지는 입맛||보르스탄 · 오그리마 57.2, 53.3|0|280766,280805||1|
 Q|whelgar-excavation|98823|horde|31|24|대지의 메아리||바샤나 룬토템 · 썬더 블러프 71.1, 34.2|1|271766,271767,271719||1|
 Q|whelgar-excavation|95663|horde|31|24|용아귀 소문||자루크 · 아라시 고원 74.5, 35.6|0||||
-Q|whelgar-excavation|95682|horde|31|24|용아귀 열기|발굴 현장 안에 있는 용아귀 군대를 물리친 후, 발견한 것을 가지고 밖에 있는 죽음추적자에게 가야 합니다.|죽음추적자 · 저습지 51.4, 59.2|1|271740,271732||1|
+Q|whelgar-excavation|95682|horde|31|24|용아귀 열기||죽음추적자 · 저습지 51.4, 59.2|1|271740,271732||1|
 B|city-of-dalaran|atrexis-the-grave-knight=무덤 기사 아트렉시스;lyn-the-ignored=외면받는 린;arcane-anomaly=비전 변형물;arcanic-enigma=신비한 수수께끼;unstable-sentinel=불안정한 파수꾼;mana-devourer=마나 포식자;fel-ancient=지옥의 고대정령;shade-of-the-archmage=대마법사의 망령
 Q|city-of-dalaran|96986|horde|||무덤 기사|||0||||kill
 Q|city-of-dalaran|92489|alliance|||압도적인 힘|||0||||kill
@@ -283,7 +283,7 @@ Q|blackmaw-hold|97173|alliance|||검은아귀 마법|||0||||item
 Q|blackmaw-hold|92345|alliance|55|45|놀드랏실 아래|다르나서스의 세나리온 자치령에 있는 마스렌길 베어워커와 대화해야 합니다.|사령관 트루송 · 아즈샤라 11.8, 78.2|0||||
 Q|blackmaw-hold|92344|alliance|55|45|뿌리를 찾아서|검은아귀 요새에서 놀드랏실 뿌리 버섯 10개를 채집해 다르나서스에 있는 마스렌길 베어워커에게 전달해야 합니다.|마스렌길 베어워커 · 다르나서스 35.2, 8.0|1||||
 Q|blackmaw-hold|92066|both|55|47|쌍둥이 곰|검은아귀 요새에서 우르속의 토템과 우르솔의 토템을 찾아야 합니다. 그런 다음 우르솔란에 있는 현자 노크에게 반환해야 합니다.|Lorekeeper Nok · 아즈샤라 41.4, 20.0|0|279891,279892||1|
-Q|blackmaw-hold|97327|both|60|55|검은아귀 주머니|아즈샤라 엘다라스 폐허에 있는 에칼을 위해 검은아귀 요새에 진입해 검은아귀 주머니 5개를 회수해야 합니다.|Ekkal · 아즈샤라 42.0, 38.8|0||||
+Q|blackmaw-hold|97327|both|60|55|검은아귀 주머니|아즈샤라 엘다라스 폐허에 있는 에칼을 위해 검은아귀 요새에 진입해 검은아귀 주머니 5개를 회수해야 합니다.|에칼 · 아즈샤라 41.9, 39.0|0||||
 Q|blackmaw-hold|92346|horde|55|45|놀드랏실 아래|썬더 블러프 장로의 봉우리에서 나라 와일드메인과 대화해야 합니다.|제디가 · 아즈샤라 22.4, 51.4|0||||
 B|lower-blackrock-spire|highlord-omokk=대군주 오모크;spirestone-butcher=뾰족바위일족 학살자;spirestone-battle-lord=뾰족바위일족 전투대장;spirestone-lord-magus=뾰족바위일족 마법사장;burning-felguard=불타는 지옥군단병;shadow-hunter-vosh-gajin=어둠사냥꾼 보쉬가진;crystal-fang=수정 맹독거미;war-master-voone=대장군 부네;mor-grayhoof=모르 그레이후프;bannok-grimaxe=반노크 그림액스;mother-smolderweb=여왕 불그물거미;urok-doomhowl=우로크 둠하울;quartermaster-zigris=병참장교 지그리스;halycon=할리콘;gizrul-the-slavener=흉포한 기즈룰;ghok-bashguud=고크 배시구드;overlord-wyrmthalak=대군주 웜타라크
 Q|lower-blackrock-spire|4742|both|||승천의 인장|||0||||item
@@ -344,7 +344,7 @@ B|shapers-terrace|cinder=잉걸불;titanosaur=티타노사우루스;snowtalon=�
 Q|shapers-terrace|95924|alliance|||혼란의 발굴현장|||0||||kill
 Q|shapers-terrace|95925|alliance|60|55|나아갈 길을 그리다|구체자의 정원에서 흥미로운 장소를 찾아 각 지점에서 탐험가 지도를 채워야 합니다.|도서관장 소리우스 · 아이언포지 71.4, 16.2|0|279908,279910,279912||1|
 Q|shapers-terrace|95926|horde|60|55|암흑 수정||수석 연금술사 파라넬 · 언더시티 48.8, 69.3|0|279908,279910,279912||1|
-Q|shapers-terrace|95928|horde|60|55|수정 정령||시작 · 멀고어|0|279904,279906||1|
+Q|shapers-terrace|95928|horde|60|55|수정 정령||마예나 어스시커 · 멀고어 34.9, 22.0|0|279904,279906||1|
 Q|shapers-terrace|97049|horde|60|55|스며 나오는 수액괴물의 정수||연금술사 퓰리 · 언더시티 47.5, 73.4|0|279932,279902||1|
 B|stratholme-dead|nerub-enkan=네룹엔칸;stonespine=뾰족바위;black-guard-swordsmith=검은호위대 검제작자;baroness-anastari=남작부인 아나스타리;maleki-the-pallid=냉혈한 말레키;magistrate-barthilas=집정관 발실라스;ramstein-the-gorger=먹보 람스타인;baron-rivendare=남작 리븐데어
 Q|stratholme-dead|6163|horde|||람스타인|||0||||item
