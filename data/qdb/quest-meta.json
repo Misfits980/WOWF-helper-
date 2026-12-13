@@ -1,9 +1,9 @@
 {
  "_": "퀘스트 자료 정리 점검 (tools/qdb/quest-meta.py)",
- "date": "2026-12-12",
- "n": 4152,
+ "date": "2026-12-13",
+ "n": 4154,
  "kinds": {
-  "zone": 2576,
+  "zone": 2578,
   "cls": 441,
   "dun": 214,
   "etc": 137,
@@ -13,11 +13,12 @@
   "raid": 254
  },
  "newToday": [
-  92067
+  7926,
+  96917
  ],
  "unsorted": {},
  "noLvOrZone": [],
- "latinNames": 79,
+ "latinNames": 78,
  "pendingNowIn": [],
  "pendingLeft": [
   "The Gods of the Summit",

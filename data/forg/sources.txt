@@ -17,15 +17,14 @@
 4~제작 · 대장기술 · 경매장 거래~
 4~제작 · 가죽세공 · 경매장 거래~
 1~퀘스트 · 발톱의 드루이드~/forever/quest/2561
-3~드랍 · The Lost One~
-3~드랍 · Slydris~
+3~드랍 · 잃어버린 자~
+3~드랍 · 슬리드리스~
 1~퀘스트 · 투사 우르살~/forever/quest/486
 1~퀘스트 · 깨움의 의식을 위한 재료~/forever/quest/483
 1~퀘스트 · 현상 수배: 탐욕의 불가라~/forever/quest/93318
-7~상인 · Brother Zendraas~
-8~상인 · Brother Zendraas~
-6~상인 · Brother Zendraas~
-5~상인 · Brother Zendraas~
+7~상인 · 수사 젠드라스~
+8~상인 · 수사 젠드라스~
+6~상인 · 수사 젠드라스~
 4~제작 · 재봉술 · 경매장 거래~
 3~드랍 · 여왕 굴거미~
 3~드랍 · 새끼 늑대~
@@ -37,8 +36,8 @@
 3~드랍 · 복수의 여신 쉘다~
 1~퀘스트 · 소식 전달~/forever/quest/92703
 1~퀘스트 · 바람을 붙잡다~/forever/quest/92840
-3~드랍 · Snapbeak the Quick~
-3~드랍 · Fernfeather~
+3~드랍 · 재빠른 덥썩부리~
+3~드랍 · 양치깃털~
 3~드랍 · 허수아비골렘~
 1~퀘스트 · 가축 보호~/forever/quest/314
 3~드랍 · 마즈라나체~
@@ -54,7 +53,7 @@
 3~드랍 · 대장 콜카니스~
 3~드랍 · 경비대장 잘라필~
 3~드랍 · 가시대장 점박이~
-3~드랍 · Galemender Delanea~
+3~드랍 · 돌풍치유사 델라니아~
 3~드랍 · 현장감독 나르그~
 3~드랍 · 교활한 도적 몰게니~
 3~드랍 · 팀버~
@@ -63,10 +62,10 @@
 3~드랍 · 역병노잡이~
 3~드랍 · 크르르~
 1~퀘스트 · 얼라이언스 연합 둘러보기 · 스카이본 전용~/forever/quest/93963
-3~드랍 · Matriarch Bristlefur~
-3~드랍 · Nightscreech~
+3~드랍 · 어미 뾰족털~
+3~드랍 · 밤울음~
 3~드랍 · 유령송곳니~
-3~드랍 · Snarlsnout~
+3~드랍 · 으르렁코~
 3~드랍 · 갈퀴발일족 싸움꾼~
 1~퀘스트 · 조종사의 복수~/forever/quest/417
 1~퀘스트 · 죽음의 땅~/forever/quest/9
@@ -86,17 +85,17 @@
 3~드랍 · 펠위버 스코른~
 3~드랍 · 맹독무당전갈~
 3~드랍 · 감독관 에밀군드~
-3~드랍 · The Condemned One~
+3~드랍 · 규탄받은 자~
 1~퀘스트 · 백성의 민병대~/forever/quest/14
 1~퀘스트 · 더러운 손~/forever/quest/307
 3~드랍 · 우두머리 타조~
 1~퀘스트 · 도난당한 전리품~/forever/quest/888
 3~드랍 · 페드페널~
-3~드랍 · Tel'daeor the Stormspeaker~
+3~드랍 · 폭풍예언자 텔데오르~
 3~드랍 · 날쌘발톱 그러프~
 3~드랍 · 펠리센트의 유령~
-3~드랍 · Thornstarter Igleg~
-3~드랍 · Stormherald Ukta~
+3~드랍 · 가시불꽃 이글레그~
+3~드랍 · 폭풍전령 욱타~
 3~드랍 · 갈퀴발일족 투사~
 3~드랍 · 데피아즈단 정찰병~
 3~드랍 · 붉은마루일족 싸움꾼~
@@ -119,12 +118,12 @@
 4~제작 · 대장기술 · 직접 제작~
 4~제작 · 가죽세공 · 직접 제작~
 4~제작 · 재봉술 · 직접 제작~
-3~드랍 · Den'dralass~
+3~드랍 · 덴드랄라스~
 1~퀘스트 · 하늘파괴자 보루 방패 · 스카이본 전용~/forever/quest/94003
 1~퀘스트 · 쓰러진 자의 깃발~/forever/quest/86585
 1~퀘스트 · 현상 수배: 자이바넬~/forever/quest/98025
 3~드랍 · 악취나는 검은이끼괴물~
-3~드랍 · Mystmane~
+3~드랍 · 안개갈기~
 3~드랍 · 디슈~
 3~드랍 · 붉은마루일족 밀렵꾼~
 3~드랍 · 데피아즈단 보초~
@@ -219,7 +218,6 @@
 3~드랍 · 녹괴물~
 3~드랍 · 이끼가죽일족 안개마술사~
 1~퀘스트 · 초크술 현상수배~/forever/quest/256
-3~드랍 · 폭풍도마뱀~
 0~죽음의 폐광 · 미스터 스마이트~dg:deadmines
 0~죽음의 폐광 · 선장 그린스킨~dg:deadmines
 0~죽음의 폐광 · 에드윈 밴클리프~dg:deadmines
@@ -235,7 +233,7 @@
 0~로데론의 폐허 · 비열한 빅토르~dg:ruins-of-lordaeron
 0~통곡의 동굴 · 군주 피타스~dg:wailing-caverns
 1~퀘스트 · 남작 마리노스~/forever/quest/98028
-3~드랍 · Stone Watcher~
+3~드랍 · 바위 감시병~
 3~드랍 · 푸른아가미멀록 땅꾼~
 3~드랍 · 달라란 역술사~
 0~통곡의 동굴 · 걸신들린 무타누스~dg:wailing-caverns
@@ -265,10 +263,9 @@
 1~퀘스트 · 클락몰트의 창작품~/forever/quest/1709
 3~드랍 · 브론투스~
 3~드랍 · 살육의 괴물~
-7~상인 · Winklespark~
-6~상인 · Winklespark~
-5~상인 · Winklespark~
-8~상인 · Winklespark~
+7~상인 · 윙클스파크~
+6~상인 · 윙클스파크~
+8~상인 · 윙클스파크~
 1~퀘스트 · 돌발톱 보급품 조달~/forever/quest/86574
 1~퀘스트 · 가족의 벗~/forever/quest/98191
 1~퀘스트 · 훌륭한 도서관의 친구~/forever/quest/79536
@@ -414,10 +411,9 @@
 1~퀘스트 · 대령 쿠르젠~/forever/quest/202
 1~퀘스트 · 멸망의 해결책~/forever/quest/709
 0~달라란 · 대마법사의 망령~dg:city-of-dalaran
-8~상인 · Gezzy Gunkgear~
-7~상인 · Gezzy Gunkgear~
-6~상인 · Gezzy Gunkgear~
-5~상인 · Gezzy Gunkgear~
+8~상인 · 게지 건크기어~
+7~상인 · 게지 건크기어~
+6~상인 · 게지 건크기어~
 1~퀘스트 · 도둑의 명예 따윈 없다~/forever/quest/79242
 3~드랍 · 붉은머리부족 인간사냥꾼~
 3~드랍 · 어둠괴철로단 흑마술사~
@@ -435,12 +431,10 @@
 3~드랍 · 황천의 여마법사~
 3~드랍 · 학살자 니마르~
 0~붉은십자군 수도원: 도서관 · 신비술사 도안~dg:sm-library
-3~드랍 · 무적의 무쇠눈바실리스크~
 3~드랍 · 붉은십자군 파수병~
 1~가시덩굴 구릉 · 퀘스트 보상~dg:razorfen-downs
 1~퀘스트 · 유령의 플라스마 모으기~/forever/quest/6134
 0~가라앉은 도시 · 줄알라이~dg:drowned-city
-3~드랍 · Shore Crawler~
 3~드랍 · 투자개발회사 땜장이~
 1~퀘스트 · 비통한 마음~/forever/quest/664
 1~퀘스트 · 가라앉은 보물~/forever/quest/666
@@ -492,10 +486,9 @@
 1~퀘스트 · 그림자매듭~/forever/quest/3379
 3~드랍 · 갓 부화한 화염 새끼용~
 1~퀘스트 · 남쪽바다해적단 처리반~/forever/quest/8366
-7~상인 · Rettrick~
-8~상인 · Rettrick~
-6~상인 · Rettrick~
-5~상인 · Rettrick~
+7~상인 · 레트릭~
+8~상인 · 레트릭~
+6~상인 · 레트릭~
 0~크롤도크 보루 · 황혼의 사령관 자르모크~dg:kroldok-stronghold
 0~크롤도크 보루 · 조련사 아쉬카~dg:kroldok-stronghold
 7~상인 · 프리즈 프래즐스파크~
@@ -539,7 +532,6 @@
 1~퀘스트 · 현상수배: 감독관 말토류스~/forever/quest/7701
 1~퀘스트 · 불 공격!~/forever/quest/3463
 0~가라앉은 사원 · 아탈알라리온~dg:temple-of-atal-hakkar
-3~드랍 · 자에데나르 지옥사냥개~
 0~마라우돈 · 정원사 메슬로크~dg:maraudon
 0~마라우돈 · 녹시온~dg:maraudon
 0~마라우돈 · 칼날채찍~dg:maraudon
@@ -610,17 +602,18 @@
 1~퀘스트 · 정당한 보상~/forever/quest/8933
 1~모크바르의 퀘스트~
 1~퀘스트 · 정당한 보상~/forever/quest/8942
-1~Deliana의 퀘스트~
+1~델리아나의 퀘스트~
 1~퀘스트 · 예언자 잠말란~/forever/quest/1446
-6~상인 · Zippie Fizzbolt~
-7~상인 · Zippie Fizzbolt~
-8~상인 · Zippie Fizzbolt~
+6~상인 · 지피 피즈볼트~
+7~상인 · 지피 피즈볼트~
+8~상인 · 지피 피즈볼트~
 0~알카즈 감옥 · 불길포효~dg:alcaz-prison
 3~드랍 · 송장아귀~
 0~가라앉은 사원 · 에라니쿠스의 사령~dg:temple-of-atal-hakkar
 0~검은바위 나락~dg:blackrock-depths
 0~검은바위 나락 · 베레크~dg:blackrock-depths
 0~검은바위 나락 · 밸가르~dg:blackrock-depths
+0~검은바위 나락 · 사자 화염채찍~dg:blackrock-depths
 0~검은바위 나락 · 사령관 앵거포지~dg:blackrock-depths
 1~퀘스트 · 고대의 정령~/forever/quest/4261
 3~드랍 · 성난모루단 병사~
@@ -665,7 +658,6 @@
 1~퀘스트 · 내용물 주의~/forever/quest/93383
 5~줍는 곳 · 단단한 궤짝~
 6~줍는 곳 · 단단한 궤짝~
-0~검은바위 나락 · 사자 화염채찍~dg:blackrock-depths
 0~검은바위 첨탑 하층 · 뾰족바위일족 학살자~dg:lower-blackrock-spire
 0~검은바위 첨탑 하층 · 뾰족바위일족 전투대장~dg:lower-blackrock-spire
 0~스트라솔름: 정문 · 하스싱어 포레스턴~dg:stratholme-live
@@ -682,9 +674,9 @@
 0~혈투의 전장: 동쪽 · 히드로스폰~dg:dire-maul-east
 1~퀘스트 · 눈사태일족의 동태~/forever/quest/8464
 3~드랍 · 마그무스~
-7~상인 · Dala Fairmaw~
-8~상인 · Dala Fairmaw~
-6~상인 · Dala Fairmaw~
+7~상인 · 달라 페어모~
+8~상인 · 달라 페어모~
+6~상인 · 달라 페어모~
 3~드랍 · 말다자르 경~
 3~드랍 · 데시쿠스~
 3~드랍 · 250027~
@@ -744,7 +736,6 @@
 1~혈투의 전장: 북쪽 · 퀘스트 보상~dg:dire-maul-north
 0~혈투의 전장: 북쪽~dg:dire-maul-north
 3~드랍 · 덩치큰 고르독일족 하이에나~
-3~드랍 · 정찰병 초루쉬~
 3~드랍 · 남작 차르~
 1~퀘스트 · Strength of Mount Mugamba~
 1~퀘스트 · The Eye of Zuldazar~
@@ -787,7 +778,6 @@
 5~PvP 보상~
 7~PvP 보상~
 3~드랍 · 광신자 말로~
-3~드랍 · 진홍십자군 대장장이~
 3~드랍 · 검은호위대 검제작자~
 0~검은아귀 요새 · 꺾이지 않는 해골주둥이~dg:blackmaw-hold
 0~검은아귀 요새 · 마른아귀~dg:blackmaw-hold
@@ -801,6 +791,7 @@
 0~혈투의 전장: 서쪽 · 마술사 칼렌드리스~dg:dire-maul-west
 0~혈투의 전장: 서쪽 · 굽이나무 텐드리스~dg:dire-maul-west
 0~혈투의 전장: 북쪽 · 정찰병 초루쉬~dg:dire-maul-north
+3~드랍 · 정찰병 초루쉬~
 0~스칼로맨스 · 벡투스~dg:scholomance
 3~드랍 · 검은호위대 보초병~
 1~퀘스트 · 마력의 보물: 구원자의 허리띠~/forever/quest/8078
@@ -1088,15 +1079,12 @@
 1~퀘스트 · 진지한 제안~/forever/quest/8918
 7~상인 · 메일로쉬~
 8~상인 · 메일로쉬~
-5~상인 · 메일로쉬~
 6~상인 · 메일로쉬~
 7~상인 · 아나크로노스~
 8~상인 · 아나크로노스~
 6~상인 · 아나크로노스~
-5~상인 · 아나크로노스~
-7~상인 · Pix Xizzix~
-5~상인 · Pix Xizzix~
-6~상인 · Pix Xizzix~
-8~상인 · Pix Xizzix~
+7~상인 · 픽스 시직스~
+6~상인 · 픽스 시직스~
+8~상인 · 픽스 시직스~
 8~평판 보상~
 9~평판 보상~
