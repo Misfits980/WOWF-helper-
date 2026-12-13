@@ -5461,7 +5461,7 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=9d2271f0" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* vcf6df5 @12/13 20:15 */
+<script>/* va1ead0 @12/13 23:08 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -5475,7 +5475,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 /* 아이폰 상태 표시줄 높이 시험(주소에 ?sat=59): 컴퓨터 브라우저엔 상태 표시줄이 없어 위쪽 여백(--sat)을 직접 넣어 봄 */{const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/13 20:15';
+const BUILD='12/13 23:08';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -5745,7 +5745,34 @@ function syFold(w,o){let ch=false;
     const P=N.p=Array.isArray(N.p)?N.p:[];for(let i=P.length-1;i>=0;i--)if(P[i]&&X.has(P[i].at)){P.splice(i,1);ch=true}
     (Array.isArray(a.p)?a.p:[]).forEach(n=>{if(n&&n.at&&!X.has(n.at)&&!P.some(y=>y&&y.at===n.at)){P.push(JSON.parse(JSON.stringify(n)));ch=true}})}
   return ch}
-const syNm=c=>((c&&c.name)||'').trim().toLowerCase()+'|'+((c&&c.cls)||'');
+/* 게임 캐릭터 이름: 게임 파일과 맞춘 이름(fsName)이 먼저 — 앱에서 「사제」로 만들고 「개추」 파일을 고르면 그 캐릭터는 게임의 「개추」.
+   예전엔 앱 이름만 봐서, 부캐 파일이 「개추」를 부캐로 알려 주면 같은 캐릭터를 하나 더 만들었고 둘 다 같은 파일을 읽어 두 줄로 나왔음(사용자 2026-12-13) */
+const gameNm=c=>String((c&&(c.fsName||c.name))||'').trim();
+const syNm=c=>{const n=gameNm(c).toLowerCase();return n?n+'|'+((c&&c.cls)||''):''};
+/* 합칠 때 남는 쪽(w)에 없는 기기 저장 자료를 지워지는 쪽(o)에서 채움 — 메모·퀘스트 체크 등은 syFold, 그 밖의 칸(종족·찜·계획 등)은 비었거나 없는 것만 */
+const CF_SKIP=new Set(['id','name','_t','dk','notes','jl','mq','dq','fq']);
+const isObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+function charFill(w,o){let ch=false;for(const k of Object.keys(o)){if(CF_SKIP.has(k)||SY_IMP.includes(k))continue;const a=w[k],b=o[k];if(b==null)continue;
+    if(a==null||a===''||(Array.isArray(a)&&!a.length&&Array.isArray(b)&&b.length)||(isObj(a)&&!Object.keys(a).length&&isObj(b))){w[k]=JSON.parse(JSON.stringify(b));ch=ch||JSON.stringify(a)!==JSON.stringify(b);continue}
+    if(isObj(a)&&isObj(b))for(const s2 in b)if(!(s2 in a)){a[s2]=JSON.parse(JSON.stringify(b[s2]));ch=true}}
+  return ch}
+const cfSz=c=>{let n=0;for(const k in c)if(!SY_IMP.includes(k)&&!CF_SKIP.has(k))n+=JSON.stringify(c[k]||'').length;['mq','dq','fq'].forEach(k=>{n+=Object.keys(c[k]||{}).length*8});return n};
+/* 같은 게임 캐릭터(게임 이름+직업, 서버가 둘 다 있으면 같은 서버)가 두 줄이면 하나로: 기기 저장 자료가 많은 쪽을 남기고(직접 만든 캐릭터), 이름은 게임 이름,
+   나머지는 합친 뒤 지운 기록(del)을 남김 → 다른 기기에서도 사라지고 되살아나지 않음. 바뀐 것: {list,drop,curTo} */
+function charDedup(list,del){const grp={};list.forEach(c=>{const k=syNm(c);if(k)(grp[k]=grp[k]||[]).push(c)});
+  const drop=new Set();let curTo=null;const now=Date.now();
+  Object.values(grp).forEach(g=>{if(g.length<2)return;g.sort((a,b)=>(cfSz(b)-cfSz(a))||(impT(b)-impT(a))||((b._t||0)-(a._t||0)));const keep=g[0];
+    const gn=(g.find(x=>x.fsName)||{}).fsName;let n=0;
+    g.slice(1).forEach(x=>{if(keep.realm&&x.realm&&keep.realm!==x.realm)return;/* 다른 서버의 같은 이름은 다른 캐릭터 */
+      syFold(keep,x);charFill(keep,x);/* 지워지는 쪽에서 도는 던전(보스 체크 dk)도 남는 쪽에 없으면 옮김 — 예전엔 합치면 진행이 사라졌음(같은 id 두 기기 합치기는 그대로: 끝낸 던전이 되살아나지 않게) */if(x.dk&&typeof x.dk==='object'){for(const sl in x.dk)if(x.dk[sl]&&typeof x.dk[sl]==='object'&&!(keep.dk&&keep.dk[sl])&&!(Array.isArray(keep.dgRuns)&&keep.dgRuns.some(r=>r&&r.d===sl&&(r.t||0)>=(x.dk[sl]._s||0)))/* 남는 쪽이 그 뒤에 끝낸 던전은 되살리지 않음 */){keep.dk=keep.dk&&typeof keep.dk==='object'?keep.dk:{};keep.dk[sl]=JSON.parse(JSON.stringify(x.dk[sl]))}try{if(ui.dgRun&&ui.dgRun[x.id]&&!ui.dgRun[keep.id])ui.dgRun=Object.assign({},ui.dgRun,{[keep.id]:ui.dgRun[x.id]})}catch(e){}}
+      if(!keep.arm&&x.arm)keep.arm=x.arm;
+      drop.add(x.id);del[x.id]=Math.max(del[x.id]||0,x._t||0,now);if(x.id===DB.cur)curTo=keep.id;n++});
+    if(!n)return;if(gn){keep.name=gn;keep.fsName=gn}/* 이름은 게임(애드온)에서 온 이름 */keep._t=Math.max(now,...g.map(x=>x._t||0))/* 이름 바뀜·합친 자료가 다른 기기에서도 이기게 */});
+  return {list:drop.size?list.filter(c=>!drop.has(c.id)):list,drop,curTo}}
+/* 이 기기 기록에서 바로 합침(켤 때·게임 파일 불러온 뒤) · 합쳤으면 저장하고 연동에 올림 */
+function charDedupNow(){if(!Array.isArray(DB.list))return 0;DB.del=DB.del||{};const r=charDedup(DB.list,DB.del);if(!r.drop.size)return 0;DB.list=r.list;if(r.curTo)DB.cur=r.curTo;if(!DB.list.some(x=>x.id===DB.cur))DB.cur=DB.list[0]?DB.list[0].id:null;saveRaw();syQueue();return r.drop.size}
+/* 여러 캐릭터 합계(골드 등)는 같은 게임 캐릭터를 한 번만 셈 — 게임에서 더 늦게 받은 줄 */
+function gameChars(){const m=new Map(),out=[];(DB.list||[]).forEach(c=>{if(!c)return;const k=syNm(c);if(!k){out.push(c);return}const k2=k+'|'+(c.realm||'');const o=m.get(k2);if(!o){m.set(k2,c);out.push(c)}else if(impT(c)>impT(o)){out[out.indexOf(o)]=c;m.set(k2,c)}});return out}
 function syMerge(R,join){if(!R||!Array.isArray(R.list))return {local:false,remote:false};
   const del=Object.assign({},DB.del||{});for(const k in R.del||{})del[k]=Math.max(del[k]||0,R.del[k]);
   const rm={};R.list.forEach(x=>{rm[x.id]=x});const out=[];let local=false,remote=false;const seen=new Set();
@@ -5755,12 +5782,8 @@ function syMerge(R,join){if(!R||!Array.isArray(R.list))return {local:false,remot
   R.list.forEach(r=>{if(!seen.has(r.id)){out.push(r);local=true}});
   out.forEach(c=>{if(c&&typeof c.lv!=='number')c.lv=Math.max(1,Math.min(60,parseInt(c.lv)||1))});
   let list=out.filter(x=>{const dd=del[x.id];if(dd&&dd>=(x._t||0)){if(rm[x.id])remote=true;if(DB.list.some(y=>y.id===x.id))local=true;return false}return true});
-  /* 같은 이름·직업 캐릭터가 두 기기에서 따로 만들어졌으면 하나로: 게임에서 더 늦게 불러온 쪽(없으면 더 늦게 고친 쪽)을 남기고 나머지는 합친 뒤 지움 */
-  const grp={};list.forEach(c=>{const k=syNm(c);if(k.length>1)(grp[k]=grp[k]||[]).push(c)});
-  const drop=new Set();let curTo=null;
-  Object.values(grp).forEach(g=>{if(g.length<2)return;g.sort((a,b)=>(impT(b)-impT(a))||((b._t||0)-(a._t||0)));const keep=g[0];
-    g.slice(1).forEach(x=>{syFold(keep,x);/* 지워지는 쪽에서 도는 던전(보스 체크 dk)도 남는 쪽에 없으면 옮김 — 예전엔 합치면 진행이 사라졌음(같은 id 두 기기 합치기는 그대로: 끝낸 던전이 되살아나지 않게) */if(x.dk&&typeof x.dk==='object'){for(const sl in x.dk)if(x.dk[sl]&&typeof x.dk[sl]==='object'&&!(keep.dk&&keep.dk[sl])&&!(Array.isArray(keep.dgRuns)&&keep.dgRuns.some(r=>r&&r.d===sl&&(r.t||0)>=(x.dk[sl]._s||0)))/* 남는 쪽이 그 뒤에 끝낸 던전은 되살리지 않음 */){keep.dk=keep.dk&&typeof keep.dk==='object'?keep.dk:{};keep.dk[sl]=JSON.parse(JSON.stringify(x.dk[sl]))}if(ui.dgRun&&ui.dgRun[x.id]&&!ui.dgRun[keep.id])ui.dgRun=Object.assign({},ui.dgRun,{[keep.id]:ui.dgRun[x.id]})}drop.add(x.id);del[x.id]=Math.max(del[x.id]||0,x._t||0,Date.now());if(x.id===DB.cur)curTo=keep.id});keep._t=Math.max(keep._t||0,...g.map(x=>x._t||0));local=true;remote=true});
-  if(drop.size)list=list.filter(c=>!drop.has(c.id));
+  /* 같은 게임 캐릭터가 두 기기에서 따로 만들어졌거나, 부캐 알림으로 하나 더 생겼으면 하나로(charDedup) */
+  let curTo=null;{const r=charDedup(list,del);if(r.drop.size){list=r.list;curTo=r.curTo;local=true;remote=true}}
   if(JSON.stringify(del)!==JSON.stringify(R.del||{}))remote=true;
   DB.list=list;DB.del=del;if(curTo)DB.cur=curTo;
   {const gm=syMergeGame(R);if(gm.local)local=true;if(gm.remote)remote=true}
@@ -9534,7 +9557,7 @@ function ahGoldV(c,k,S){if(AH_DEMO&&c.gold==null&&!ahGlOf(c).length)c=ahGlDemo(c
       +(left?'<p class="ahnf">'+(day>0?'하루 평균('+goldShort(day)+')대로면 약 '+Math.ceil(left/day).toLocaleString()+'일 걸려요':day!=null?'요즘은 골드가 줄고 있어요 · 「내 가방」과 「되팔기」를 보세요':'기록이 쌓이면 며칠 걸릴지 알려 드려요')+'</p>':'')}
   h+='<div class="ahwq ahgq">'+Q.map(g=>'<button class="ahwc'+(G===g*1e4?' on':'')+'" data-a="ahggq" data-k="'+g+'"><span>목표</span><b>'+g.toLocaleString()+'골드</b></button>').join('')
     +'<label class="ahwin"><span>직접</span><input type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-c="ahgg" value="'+(G&&!Q.includes(G/1e4)?Math.round(G/1e4):'')+'"><small>골드</small></label></div></div>';
-  const CH=(DB.list||[]).filter(x=>x&&x.gold!=null);
+  const CH=gameChars().filter(x=>x&&x.gold!=null);/* 같은 게임 캐릭터는 한 번만 */
   if(CH.length>1){const tot=CH.reduce((s,x)=>s+(+x.gold||0),0);const mx=Math.max(...CH.map(x=>+x.gold||0))||1;
     h+='<h4 class="ahh4">캐릭터마다 <small>모두 '+goldShort(tot)+'</small></h4><div class="ahbc ahgch">'+CH.slice().sort((a,b)=>(+b.gold||0)-(+a.gold||0)).map(x=>{const Lx=ahGlOf(x);const w=Lx.length>1?ahGlAt(Lx,ns-7*86400):null;const d=w&&w!==Lx[Lx.length-1]?(+x.gold||0)-w[1]:0;
       return '<div class="'+(x===c?'me':'')+'"><span class="m"><span>'+esc(x.name||'이름 없음')+(x===c?' · 지금 캐릭터':'')+'</span><em><i style="width:'+Math.max(3,(+x.gold||0)/mx*100).toFixed(1)+'%"></i></em></span><span class="v"><b>'+goldShort(+x.gold||0)+'</b>'+(d?'<small class="'+(d>0?'up':'dn')+'">'+ahSgn(d)+'</small>':'')+'</span></div>'}).join('')+'</div>'}
@@ -13787,7 +13810,7 @@ function impApply(c,P,o){o=o||{};const U={eq:o.eq!=null?o.eq:ui.impEq,sp:o.sp!=n
     if(P.pf.length){const ok=new Set(PROFS.map(p=>p.ko));c.profLv={};P.pf.forEach(p=>{if(ok.has(p[0]))c.profLv[p[0]]=[p[1],p[2]]});c.profs=Object.keys(c.profLv);extra.push('전문기술 '+c.profs.length+'개')}
     if(P.xp){c.xp=Object.assign({lv:P.lv,t:o.ft||Date.now()},P.xp);extra.push('경험치')}
     if(P.sess)c.sess=Object.assign({t:Date.now()},P.sess);if(P.gold!=null){c.gold=P.gold;goldLog(c,o.ft||Date.now(),P.gold)}if(P.bag)c.bag=P.bag;if(P.bank)c.bank=P.bank;if(P.rep.length){c.rep=P.rep;c.repT=o.ft||Date.now();c.repSrc='game';extra.push('평판')}
-    if(P.alts.length&&U.alt!==false){let na=0,ua=0,nh=0;P.alts.forEach(a=>{/* 같은 서버 호드 캐릭터는 넣지 않음(이 앱은 얼라이언스 기준) */if(HORDE_RC.test(a.race)){nh++;return}const x=DB.list.find(y=>y.name===a.name);if(x){if(x.lv!==a.lv){x.lv=a.lv;x._t=Date.now();ua++}}else{
+    if(P.alts.length&&U.alt!==false){let na=0,ua=0,nh=0;P.alts.forEach(a=>{/* 같은 서버 호드 캐릭터는 넣지 않음(이 앱은 얼라이언스 기준) */if(HORDE_RC.test(a.race)){nh++;return}/* 게임 이름(fsName)으로도 찾음 — 앱 이름이 달라도 이미 있는 캐릭터면 새로 만들지 않음 */const x=DB.list.find(y=>y&&gameNm(y)===a.name&&(!y.cls||y.cls===a.cls))||DB.list.find(y=>y&&gameNm(y)===a.name);if(x){if(x.lv!==a.lv&&!(x.lv>a.lv&&impT(x)>(o.ft||0))){x.lv=a.lv;x._t=Date.now();ua++}}else{
       /* 모르는 종족: 지금 캐릭터 종족이 그 직업을 할 수 있으면 그것, 아니면 그 직업이 되는 첫 종족 — 예전엔 늘 지금 종족이라 「인간 주술사」가 생김 */
       const ok=r=>(RACE_CLS[r]||[]).includes(a.cls);const race=RACES.some(r=>r[0]===a.race)?a.race:/sky/i.test(a.race)?'skyborne':ok(c.race)?c.race:(Object.keys(RACE_CLS).find(ok)||c.race);
       DB.list.push({id:newId(),name:a.name,race,cls:a.cls,spec:D_CLS[a.cls].specs[0].id,lv:a.lv,eq:{},fq:{},dq:{},_t:Date.now()});na++}});if(na||ua)extra.push('부캐 '+(na?na+'명 추가':'')+(na&&ua?' · ':'')+(ua?ua+'명 레벨':''));if(nh)extra.push('호드 부캐 '+nh+'명은 뺐어요')}
@@ -13847,6 +13870,7 @@ async function fsAuto(force){if(!FSA||!fsAutoOn()||fsBusy||(ui.fsNeed==='stuck'&
       if(old&&A&&+A.level>c.lv)c.lv=+A.level;if(!cur&&c.lv<lv0)c.lv=lv0;/* 부캐 레벨은 오래된 파일로 내려가지 않게 */
       if(id===c0.id){if(c.lv>lv0)got.push(c.lv+'레벨');if(r.n)got.push('끝낸 퀘스트 +'+r.n);if(!P.thin||P.log.length)got.push('퀘스트창 '+P.log.length+'개')}else alt.push(c.name)}
     if(!any)return;
+    charDedupNow();/* 부캐 알림으로 같은 캐릭터가 하나 더 생겼으면 바로 합침 */
     if(ARM_OK)armAuto();/* 파일이 전투정보실보다 오래됐으면 전투정보실 평판을 다시 얹음 */
     save();rerender(true);if(!got.length&&!alt.length)return;
     toastUndo('🎮 게임 파일에서 맞췄어요 · '+got.concat(alt.length?['부캐 '+alt.slice(0,3).join(', ')+(alt.length>3?' 외 '+(alt.length-3)+'명':'')]:[]).join(' · '),()=>{const o=JSON.parse(snap);Object.keys(DB).forEach(k=>delete DB[k]);Object.assign(DB,o);save();rerender(true);toast('되돌렸어요')},true)}
@@ -13873,7 +13897,7 @@ function impSheet(c){let h='<div class="sh"><h2>🧩 게임에서 불러오기</
 function invLine(x){const nb=Object.keys(x.bag||{}).length,nk=Object.keys(x.bank||{}).length;const t=x.fsT||impT(x);if(!nb&&!nk&&x.gold==null)return '';
   return '<span class="sub inv">'+[x.gold!=null?'💰 '+goldTxt(x.gold).trim():'',nb?'🎒 가방 '+nb+'종':'',nk?'🏦 은행 '+nk+'종':(nb?'🏦 은행은 게임에서 한 번 열면 담겨요':''),t?'게임 '+armAgo(t):''].filter(Boolean).join(' · ')+'</span>'}
 function charsSheet(){const c=me();let h='<div class="sh"><h2>내 캐릭터</h2><button class="x" data-a="close">✕</button></div>';
-  {const G=DB.list.filter(x=>x&&x.gold!=null);if(G.length>1)h+='<p class="note">모든 캐릭터 골드 '+goldTxt(G.reduce((s,x)=>s+(+x.gold||0),0)).trim()+' <small class="mute">('+G.length+'명 · 게임에서 받은 것만)</small></p>'}
+  {const G=gameChars().filter(x=>x&&x.gold!=null);if(G.length>1)h+='<p class="note">모든 캐릭터 골드 '+goldTxt(G.reduce((s,x)=>s+(+x.gold||0),0)).trim()+' <small class="mute">('+G.length+'명 · 게임에서 받은 것만)</small></p>'}
   h+=DB.list.map(x=>{const sp=specOf(x);return '<div class="row">'+clsIcon(x.cls)+'<span class="m"><span class="nm" style="color:'+CINFO[x.cls][1]+'">'+esc(x.name||CINFO[x.cls][0])+(x.id===DB.cur?' <span class="tag gd">지금</span>':'')+'</span><span class="sub">'+esc((sp?sp.name+' ':'')+CINFO[x.cls][0])+' · 레벨 '+x.lv+'</span>'+invLine(x)+'</span>'+(x.id===DB.cur?'':'<button class="btn sm" data-a="pick" data-k="'+x.id+'">이 캐릭터로</button>')+'</div>'}).join('');
   h+='<button class="btn full" style="margin-top:10px" data-a="add">＋ 부캐 추가</button>';
   if(c){h+='<h3>지금 캐릭터 고치기</h3><label class="flab">캐릭터 이름</label><input class="inp" maxlength="12" value="'+esc(c.name)+'" placeholder="비우면 「'+esc(CINFO[c.cls][0])+'」'+(w=>{/* 받침 없거나 ㄹ 받침이면 「로」, 아니면 「으로」 — 예전엔 「사냥꾼」로·「도적」로 */const k=w.charCodeAt(w.length-1)-0xAC00;return k<0||k>=11172?'(으)로':k%28===0||k%28===8?'로':'으로'})(CINFO[c.cls][0])+' 보여요" data-c="cname"><label class="flab">종족</label><div class="chips wr">'+RACES.map(r=>'<button class="chip'+(c.race===r[0]?' on':'')+'" data-a="crace" data-k="'+r[0]+'">'+r[1]+'</button>').join('')+'</div>';
@@ -14137,7 +14161,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
     toastUndo('「'+((X&&X.n)||id)+'」 건너뛰었어요 · 동선을 다시 짰어요',()=>{const cc=me();if(!cc||!cc.rsSkip)return;delete cc.rsSkip[id];if(!Object.keys(cc.rsSkip).length)delete cc.rsSkip;save();rerender(true)});rerender(true);return}
   if(a==='rsunskip'){if(!c.rsSkip)return;if(k==='all')delete c.rsSkip;else{delete c.rsSkip[k];if(!Object.keys(c.rsSkip).length)delete c.rsSkip}save();toast('↩ 다시 넣었어요 · 동선을 다시 짰어요');rerender(true);return}
   if(a==='qldone'){c.mq=c.mq||{};c.mq[+k]=1;if(c.ql)delete c.ql[+k];save();toast('끝냄으로 표시하고 퀘스트창에서 뺐어요');rerender(true);return}
-  if(a==='impgo'){const P=ui.imp;if(!P)return;const {n,extra}=impApply(c,P);if(ui.fsPickCode&&ui.impraw===ui.fsPickCode){c.fsT=ui.fsPickT;c.fsName=P.name}
+  if(a==='impgo'){const P=ui.imp;if(!P)return;const {n,extra}=impApply(c,P);if(ui.fsPickCode&&ui.impraw===ui.fsPickCode){c.fsT=ui.fsPickT;c.fsName=P.name}charDedupNow();/* 이 파일 캐릭터가 이미 따로 있었으면 하나로 */
     ui.impExtra=extra.join(' · ');ui.imp=null;ui.impraw='';ui.sheet=null;if(P.log.length){ui.tab='quest';ui.qmode='log'}const t0=Date.now();save();if(SAVE_ERR>=t0)toast('⚠ 저장 공간이 모자라 불러온 기록을 저장하지 못했어요 · 새로고침하면 사라져요');else toast('✓ 끝낸 퀘스트 '+P.done.length+'개를 불러왔어요 (새로 '+n+'개)'+(ui.impExtra?' · '+ui.impExtra:''));ui.impEq=null;ui.impSp=null;/* 부캐·찍은 특성 체크도 다음 불러오기엔 다시 켜짐(네 칸 같게) */ui.impAlt=null;ui.impTl=null;rerender(true);return}
   if(a==='pick'){DB.cur=k;save();ui.sheet=null;ui.dg=dgRunOf(me())/* 그 캐릭터가 이 창에서 돌던 던전 */;ui.qz=null;render();window.scrollTo(0,0);toast('캐릭터를 바꿨어요');return}
   if(a==='add'){ui.sheet=null;ui.onb={name:'',race:c.race,cls:'',spec:'',lv:1};render();window.scrollTo(0,0);return}
@@ -14551,6 +14575,7 @@ try{const v=JSON.parse(sessionStorage.getItem(LSK('wfh_view'))||'null');if(v&&['
 {const go=new URLSearchParams(location.search).get('go');if(go){try{/* go만 지움 — ?qa(시험용 칸)는 남겨 새로고침해도 시험 칸 */history.replaceState(null,'',location.pathname+location.search.replace(/([?&])go=[^&#]*&?/,'$1').replace(/[?&]$/,'')+location.hash)}catch(e){}
   if(me()){if(go==='rec'||go==='side'){ui.tab='quest';ui.qmode='rec';ui.sheet=null}else if(go==='gear'){ui.tab='gear';ui.sheet=null}else if(go==='imp'){ui.sheet='imp'}if(ui.tab!=='dungeon')ui.dg=dgRunOf(me())/* 새로고침 복원이 던전 탭에서 보던 칩을 넣어도 다른 탭으로 열면 이 창의 도는 던전 */
     if(go==='side')setTimeout(()=>{if(!QDB)qdbLoad();sideOn(true)},400)}}}
+charDedupNow();/* 예전에 두 줄로 생긴 같은 게임 캐릭터를 켤 때 합침(사용자 2026-12-13 「사제」·「개추」) */
 render();
 /* 기기 연동: 열 때 · 다시 돌아올 때 · 켜 둔 동안 2분마다 다른 기기 기록 가져오기 */
 {/* 받은 연동 링크(#sync=코드)로 열면 바로 연결 */
