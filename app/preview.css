@@ -1734,7 +1734,7 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 .card.lvt.lvcmp{padding-bottom:10px}
 .lvt.lvcmp .hd{gap:8px}
 .lvt.lvcmp .hd h3{flex:1;min-width:0}
-.lvt .lvstk{flex:none;padding:5px 9px;border:1px dashed #6a5a3a;border-radius:8px;background:rgba(0,0,0,.18);color:var(--gold);font:700 12px/1.2 inherit;font-family:inherit;cursor:pointer}
+.lvt .lvstk{flex:none;padding:5px 9px;border:1px dashed #6a5a3a;border-radius:8px;background:rgba(0,0,0,.18);color:var(--gold);font-family:inherit;font-weight:700;font-size:12px;line-height:1.2;cursor:pointer}
 .lvcs{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .lvc{flex:1 1 140px;min-width:0;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;cursor:pointer;background:linear-gradient(180deg,#2a1f13,#17110a);border:1px solid #5d4622;box-shadow:inset 0 1px 0 rgba(255,214,140,.12),0 0 0 1px #000;transition:transform .08s,border-color .15s}
 .lvc:active{transform:scale(.98)}
@@ -1745,13 +1745,16 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 .lvc .m small{font-size:11.5px;line-height:1.3;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lvc.dim{opacity:.62}
 .lvc .tbtn{flex:none;min-height:28px;padding:2px 8px;font-size:12px}
+/* 단추 있는 칩(기술 N개 · 배웠어요)은 넓게: 칩 3개일 때 글씨가 한 글자씩 세로로 쌓이던 것(2026-12-13) */
+.lvc.wb{flex-basis:230px}
+.lvc .m b{word-break:keep-all;overflow-wrap:break-word}
 .card.pvtab.hsc{padding:0}
-.hscg{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px;padding:10px}
-.hscg button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px 7px;border-radius:10px;border:1px solid #4a3819;background:linear-gradient(180deg,#2a1f13,#17110a);box-shadow:inset 0 1px 0 rgba(255,214,140,.1),0 0 0 1px #000;color:#e9d9b0;font:700 11.5px/1.2 inherit;font-family:inherit;cursor:pointer;min-width:0}
+.hscg{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:6px;padding:10px}
+.hscg button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px 7px;border-radius:10px;border:1px solid #4a3819;background:linear-gradient(180deg,#2a1f13,#17110a);box-shadow:inset 0 1px 0 rgba(255,214,140,.1),0 0 0 1px #000;color:#e9d9b0;font-family:inherit;font-weight:700;font-size:11.5px;line-height:1.2;cursor:pointer;min-width:0}
 .hscg button:active{transform:scale(.96)}
 .hscg button span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center;word-break:keep-all}
 .hscg .gic.hsi{width:30px;height:30px;margin:0;border-radius:7px;vertical-align:0;box-shadow:0 0 0 1px #000,0 0 0 2px #5d4622}
 .hscg button.on{border-color:#c79a3e;color:var(--gold);background:linear-gradient(180deg,#3a2b10,#231a10);box-shadow:inset 0 1px 0 rgba(255,214,140,.18),0 0 0 1px #000}
 .hscg button.on .gic.hsi{box-shadow:0 0 0 1px #000,0 0 0 2px #e2b552}
 .hsc .pvtp{border-top:1px solid #5d4622;padding-top:6px}
-.hscx{display:block;width:100%;margin:8px 0 6px;min-height:34px;border:1px dashed #6a5a3a;border-radius:9px;background:rgba(0,0,0,.18);color:#bfae8c;font:700 12.5px/1 inherit;font-family:inherit;cursor:pointer}
+.hscx{display:block;width:100%;margin:8px 0 6px;min-height:34px;border:1px dashed #6a5a3a;border-radius:9px;background:rgba(0,0,0,.18);color:#bfae8c;font-family:inherit;font-weight:700;font-size:12.5px;line-height:1;cursor:pointer}

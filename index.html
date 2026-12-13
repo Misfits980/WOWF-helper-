@@ -5364,7 +5364,7 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 .card.lvt.lvcmp{padding-bottom:10px}
 .lvt.lvcmp .hd{gap:8px}
 .lvt.lvcmp .hd h3{flex:1;min-width:0}
-.lvt .lvstk{flex:none;padding:5px 9px;border:1px dashed #6a5a3a;border-radius:8px;background:rgba(0,0,0,.18);color:var(--gold);font:700 calc(12px*var(--fs,1))/1.2 inherit;font-family:inherit;cursor:pointer}
+.lvt .lvstk{flex:none;padding:5px 9px;border:1px dashed #6a5a3a;border-radius:8px;background:rgba(0,0,0,.18);color:var(--gold);font-family:inherit;font-weight:700;font-size:calc(12px*var(--fs,1));line-height:1.2;cursor:pointer}
 .lvcs{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .lvc{flex:1 1 140px;min-width:0;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;cursor:pointer;background:linear-gradient(180deg,#2a1f13,#17110a);border:1px solid #5d4622;box-shadow:inset 0 1px 0 rgba(255,214,140,.12),0 0 0 1px #000;transition:transform .08s,border-color .15s}
 .lvc:active{transform:scale(.98)}
@@ -5375,20 +5375,23 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 .lvc .m small{font-size:calc(11.5px*var(--fs,1));line-height:1.3;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lvc.dim{opacity:.62}
 .lvc .tbtn{flex:none;min-height:28px;padding:2px 8px;font-size:calc(12px*var(--fs,1))}
+/* 단추 있는 칩(기술 N개 · 배웠어요)은 넓게: 칩 3개일 때 글씨가 한 글자씩 세로로 쌓이던 것(2026-12-13) */
+.lvc.wb{flex-basis:230px}
+.lvc .m b{word-break:keep-all;overflow-wrap:break-word}
 .card.pvtab.hsc{padding:0}
-.hscg{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px;padding:10px}
-.hscg button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px 7px;border-radius:10px;border:1px solid #4a3819;background:linear-gradient(180deg,#2a1f13,#17110a);box-shadow:inset 0 1px 0 rgba(255,214,140,.1),0 0 0 1px #000;color:#e9d9b0;font:700 calc(11.5px*var(--fs,1))/1.2 inherit;font-family:inherit;cursor:pointer;min-width:0}
+.hscg{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:6px;padding:10px}
+.hscg button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px 7px;border-radius:10px;border:1px solid #4a3819;background:linear-gradient(180deg,#2a1f13,#17110a);box-shadow:inset 0 1px 0 rgba(255,214,140,.1),0 0 0 1px #000;color:#e9d9b0;font-family:inherit;font-weight:700;font-size:calc(11.5px*var(--fs,1));line-height:1.2;cursor:pointer;min-width:0}
 .hscg button:active{transform:scale(.96)}
 .hscg button span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center;word-break:keep-all}
 .hscg .gic.hsi{width:30px;height:30px;margin:0;border-radius:7px;vertical-align:0;box-shadow:0 0 0 1px #000,0 0 0 2px #5d4622}
 .hscg button.on{border-color:#c79a3e;color:var(--gold);background:linear-gradient(180deg,#3a2b10,#231a10);box-shadow:inset 0 1px 0 rgba(255,214,140,.18),0 0 0 1px #000}
 .hscg button.on .gic.hsi{box-shadow:0 0 0 1px #000,0 0 0 2px #e2b552}
 .hsc .pvtp{border-top:1px solid #5d4622;padding-top:6px}
-.hscx{display:block;width:100%;margin:8px 0 6px;min-height:34px;border:1px dashed #6a5a3a;border-radius:9px;background:rgba(0,0,0,.18);color:#bfae8c;font:700 calc(12.5px*var(--fs,1))/1 inherit;font-family:inherit;cursor:pointer}
+.hscx{display:block;width:100%;margin:8px 0 6px;min-height:34px;border:1px dashed #6a5a3a;border-radius:9px;background:rgba(0,0,0,.18);color:#bfae8c;font-family:inherit;font-weight:700;font-size:calc(12.5px*var(--fs,1));line-height:1;cursor:pointer}
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=ce786d69" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v5edcb4 @12/13 17:32 */
+<script>/* v91fb5d @12/13 17:44 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -5402,7 +5405,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 /* 아이폰 상태 표시줄 높이 시험(주소에 ?sat=59): 컴퓨터 브라우저엔 상태 표시줄이 없어 위쪽 여백(--sat)을 직접 넣어 봄 */{const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/13 17:32';
+const BUILD='12/13 17:44';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -7652,7 +7655,7 @@ const lvtNext=(S,N)=>{if(!N)return '';const cz=new Set(S?S.z.split(' · '):[]);c
 function lvTodo(c){const L=c.lv;const C=D_CLS[c.cls];if(!C)return '';if(!WLD)wldLoad();
   const up=c.seenLv!=null&&L>c.seenLv;const rows=[];
   /* 칩 한 칸씩(2026-12-13 「홈화면이 많이 길고 불편해」 → 큰 줄 3개 대신 칩 한 줄, 자세한 건 누르면 그 탭) */
-  const R=(ic,t,sub,a,k,right,dim)=>'<div class="lvc'+(dim?' dim':'')+'"'+(a?' data-a="'+a+'" data-k="'+k+'"':'')+'><img class="ti" src="'+ic+'" alt="" onerror="this.style.visibility=\'hidden\'"><span class="m"><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span>'+(right||'')+'</div>';
+  const R=(ic,t,sub,a,k,right,dim)=>'<div class="lvc'+(dim?' dim':'')+(right?' wb':'')+'"'+(a?' data-a="'+a+'" data-k="'+k+'"':'')+'><img class="ti" src="'+ic+'" alt="" onerror="this.style.visibility=\'hidden\'"><span class="m"><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span>'+(right||'')+'</div>';
   /* 1. 배울 기술: 홈 「배울 기술」 칸과 같은 셈 + 가까운 직업 교관 */
   {const ls=C.learns.filter(l=>(!l[4]||l[4]==='alliance')&&(!l[7]||l[7]===c.race));const from=Math.max(1,c.trn!=null?c.trn:L-2);/* 1레벨 기술은 처음부터 알고 있음 */const todo=ls.filter(l=>l[0]>from&&l[0]<=L);const nx=ls.find(l=>l[0]>L);
     if(todo.length){let who='';if(WLD){/* 지금 동선 지역 → 대도시 순 (다음 구간 지역 교관은 멀 수 있음) */const RT0=routeOf(c);const S0=RT0.find(S=>L>=S.a&&L<=S.b);const zs=new Set(S0?S0.z.split(' · '):[]);if(c.lpos&&c.lpos.z)zs.add(c.lpos.z);const T=(WLD.tr||{})[c.cls]||[];const cap=LVT_CAP[c.race]||'스톰윈드';const t=T.find(t=>zs.has(t[1]))||T.find(t=>t[1]===cap)||T.find(t=>TOWN_CAP.has(t[1]));if(t)who=(townOf(t[1],t[2])||t[1]).split(' · ')[0]}
