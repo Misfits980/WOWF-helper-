@@ -690,7 +690,7 @@ img.hic{width:20px;height:20px;vertical-align:-4px;margin-right:6px;object-fit:c
   .tabs::before{content:'와포 도우미';display:block;font-weight:800;color:var(--gold);font-size:calc(18px*var(--fs,1));padding:6px 12px 18px}
   .tabs .in{flex-direction:column;gap:4px;max-width:none}
   .tabs button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;font-size:calc(15px*var(--fs,1));padding:11px 14px;border-radius:10px}
-  .tabs button:hover{background:rgba(255,255,255,.05);color:var(--ink,#eee)}
+  /* 마우스를 올리면 밝은 글씨 — 예전엔 --ink(양피지용 짙은 갈색)라 어두운 메뉴 위에서 글씨가 안 보였음 */.tabs button:hover{background:rgba(255,255,255,.05);color:var(--txt,#f2e6cc)}
   .tabs button.on{background:rgba(224,184,90,.12)}
   .tabs button .e img{width:28px;height:28px}
   /* 창은 가운데 */
@@ -723,6 +723,31 @@ img.hic{width:20px;height:20px;vertical-align:-4px;margin-right:6px;object-fit:c
   .dg2 .dgL:empty{display:none}.dg2:has(.dgL:empty){grid-template-columns:1fr}
 }
 @media (min-width:1500px){#app>.wrap,#app>.top,#app>.foot{max-width:1360px}}
+/* PC 넓은 화면 정리 (사용자 2026-12-13 「우리앱이 피씨는고려안했구나」) — 폰 화면은 그대로 두고 넓은 화면에서만 2~3단.
+   #app을 앞에 붙여 뒤쪽 같은 선택자(.pfw max-width 등)보다 앞서게 함 */
+@media (min-width:1240px){
+  /* 퀘스트 · 만렙 할 일: 단계 길은 한 줄 전체, 평판 퀘스트·장비 퀘스트 카드는 나란히 */
+  #app .efv:has(>.efjw){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start}
+  #app .efv:has(>.efjw)>.efjw,#app .efv:has(>.efjw)>.card:last-child{grid-column:1/-1}
+  /* 퀘스트 · 모든 퀘스트: 지역 줄 두 칸 */
+  #app .zrg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
+  #app .zrg>.zr.mz{margin:0}
+  /* 퀘스트 · 티어: 카드 두 칸(빈 곳은 뒤 카드가 채움), 부위 6개도 두 칸 */
+  #app .mtierw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start;grid-auto-flow:row dense}
+  #app .mtierw>.mtq{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;align-items:start}
+  #app .mtierw>.mtq>h3,#app .mtierw>.mtq>.src{grid-column:1/-1}
+  #app .mtierw>.mtq>.grmsc:nth-of-type(2){border-top:0}
+  /* 전문기술: 왼쪽 = 이름·숙련·지금 만들 것, 오른쪽 = 빨리·단계·도안 같은 탭 (예전엔 820px로 왼쪽에 붙고 오른쪽이 텅 비었음) */
+  #app .pfw{max-width:none;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);grid-template-rows:repeat(7,auto) 1fr;column-gap:20px;align-items:start}
+  #app .pfw>*{grid-column:1}
+  #app .pfw>.qwt{grid-column:2;grid-row:1;margin-top:0}
+  #app .pfw>.qwp{grid-column:2;grid-row:2/-1}
+}
+@media (min-width:1500px){
+  #app .zrg{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #app .mtierw>.mtq{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #app .mtierw>.mtq>.grmsc:nth-of-type(3){border-top:0}
+}
 /* 던전 고르는 줄: 좌우 버튼(마우스 쓰는 기기) */
 .dcw{position:relative}
 .dcb{display:none}
@@ -5402,7 +5427,7 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=9d2271f0" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v9330b3 @12/13 17:48 */
+<script>/* vc5ac3b @12/13 20:06 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -5416,7 +5441,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 /* 아이폰 상태 표시줄 높이 시험(주소에 ?sat=59): 컴퓨터 브라우저엔 상태 표시줄이 없어 위쪽 여백(--sat)을 직접 넣어 봄 */{const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/13 17:48';
+const BUILD='12/13 20:06';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -6217,7 +6242,8 @@ function mapView(c){const L=c.lv;
     const fit=o=>o.now>=(o.k==='zone'?3:1);const gap=o=>o.lo&&o.hi?Math.max(0,L-o.hi,o.lo-L):9;const A=list.filter(fit).sort((a,b)=>gap(a)-gap(b)||b.now-a.now),B=list.filter(o=>!fit(o));
     const row=o=>{const f=fit(o);return '<button class="zr mz'+(f?' fit':'')+'" data-a="mz" data-k="'+esc(o.key)+'"><span class="lvb '+(f?'lv-y':L>o.hi?'lv-x':'')+'">'+(o.lo&&o.hi?(o.lo===o.hi?o.lo:o.lo+'–'+o.hi):'—')+'</span><b>'+esc(o.z)+(o.pvp?' <small class="mute">전장</small>':'')+'</b><span class="sub">'+(o.q.length?'퀘스트 '+o.q.length+'개'+(o.done?' · '+o.done+'개 끝냄':'')+(o.nw?' · <b class="nw">새 '+o.nw+'</b>':''):'<b class="nw">새 퀘스트 '+o.nw+'개</b> · 퀘스트 자료엔 아직 없어요')+(f&&o.now?' · <b class="gd">지금 할 만한 것 '+o.now+'개</b>':'')+'</span></button>'};
     if(mk==='dun')h+=dqPickList(c);
-    return h+(A.length&&B.length?'<div class="zdiv">🎯 지금 레벨에 맞는 곳</div>':'')+A.map(row).join('')+(A.length&&B.length?'<div class="zdiv">다른 곳 · 레벨 순</div>':'')+B.map(row).join('')}
+    /* PC 넓은 화면은 지역 줄을 2~3칸으로(.zrg) — 폰은 그대로 한 줄씩 */const grp=X=>X.length?'<div class="zrg">'+X.map(row).join('')+'</div>':'';
+    return h+(A.length&&B.length?'<div class="zdiv">🎯 지금 레벨에 맞는 곳</div>':'')+grp(A)+(A.length&&B.length?'<div class="zdiv">다른 곳 · 레벨 순</div>':'')+grp(B)}
   const o=Z[zk];let f=ui.mf||'now';if(f==='near')f='now';
   const can=q=>!mqDone(c,q)&&q.m<=L&&q.lv>=L-5&&q.lv<=L+3;
   const nNow=o.q.filter(can).length,nLeft=o.q.filter(q=>!mqDone(c,q)).length;

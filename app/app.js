@@ -812,7 +812,8 @@ function mapView(c){const L=c.lv;
     const fit=o=>o.now>=(o.k==='zone'?3:1);const gap=o=>o.lo&&o.hi?Math.max(0,L-o.hi,o.lo-L):9;const A=list.filter(fit).sort((a,b)=>gap(a)-gap(b)||b.now-a.now),B=list.filter(o=>!fit(o));
     const row=o=>{const f=fit(o);return '<button class="zr mz'+(f?' fit':'')+'" data-a="mz" data-k="'+esc(o.key)+'"><span class="lvb '+(f?'lv-y':L>o.hi?'lv-x':'')+'">'+(o.lo&&o.hi?(o.lo===o.hi?o.lo:o.lo+'–'+o.hi):'—')+'</span><b>'+esc(o.z)+(o.pvp?' <small class="mute">전장</small>':'')+'</b><span class="sub">'+(o.q.length?'퀘스트 '+o.q.length+'개'+(o.done?' · '+o.done+'개 끝냄':'')+(o.nw?' · <b class="nw">새 '+o.nw+'</b>':''):'<b class="nw">새 퀘스트 '+o.nw+'개</b> · 퀘스트 자료엔 아직 없어요')+(f&&o.now?' · <b class="gd">지금 할 만한 것 '+o.now+'개</b>':'')+'</span></button>'};
     if(mk==='dun')h+=dqPickList(c);
-    return h+(A.length&&B.length?'<div class="zdiv">🎯 지금 레벨에 맞는 곳</div>':'')+A.map(row).join('')+(A.length&&B.length?'<div class="zdiv">다른 곳 · 레벨 순</div>':'')+B.map(row).join('')}
+    /* PC 넓은 화면은 지역 줄을 2~3칸으로(.zrg) — 폰은 그대로 한 줄씩 */const grp=X=>X.length?'<div class="zrg">'+X.map(row).join('')+'</div>':'';
+    return h+(A.length&&B.length?'<div class="zdiv">🎯 지금 레벨에 맞는 곳</div>':'')+grp(A)+(A.length&&B.length?'<div class="zdiv">다른 곳 · 레벨 순</div>':'')+grp(B)}
   const o=Z[zk];let f=ui.mf||'now';if(f==='near')f='now';
   const can=q=>!mqDone(c,q)&&q.m<=L&&q.lv>=L-5&&q.lv<=L+3;
   const nNow=o.q.filter(can).length,nLeft=o.q.filter(q=>!mqDone(c,q)).length;

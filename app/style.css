@@ -681,7 +681,7 @@ img.hic{width:20px;height:20px;vertical-align:-4px;margin-right:6px;object-fit:c
   .tabs::before{content:'와포 도우미';display:block;font-weight:800;color:var(--gold);font-size:18px;padding:6px 12px 18px}
   .tabs .in{flex-direction:column;gap:4px;max-width:none}
   .tabs button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;font-size:15px;padding:11px 14px;border-radius:10px}
-  .tabs button:hover{background:rgba(255,255,255,.05);color:var(--ink,#eee)}
+  /* 마우스를 올리면 밝은 글씨 — 예전엔 --ink(양피지용 짙은 갈색)라 어두운 메뉴 위에서 글씨가 안 보였음 */.tabs button:hover{background:rgba(255,255,255,.05);color:var(--txt,#f2e6cc)}
   .tabs button.on{background:rgba(224,184,90,.12)}
   .tabs button .e img{width:28px;height:28px}
   /* 창은 가운데 */
@@ -714,6 +714,31 @@ img.hic{width:20px;height:20px;vertical-align:-4px;margin-right:6px;object-fit:c
   .dg2 .dgL:empty{display:none}.dg2:has(.dgL:empty){grid-template-columns:1fr}
 }
 @media (min-width:1500px){#app>.wrap,#app>.top,#app>.foot{max-width:1360px}}
+/* PC 넓은 화면 정리 (사용자 2026-12-13 「우리앱이 피씨는고려안했구나」) — 폰 화면은 그대로 두고 넓은 화면에서만 2~3단.
+   #app을 앞에 붙여 뒤쪽 같은 선택자(.pfw max-width 등)보다 앞서게 함 */
+@media (min-width:1240px){
+  /* 퀘스트 · 만렙 할 일: 단계 길은 한 줄 전체, 평판 퀘스트·장비 퀘스트 카드는 나란히 */
+  #app .efv:has(>.efjw){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start}
+  #app .efv:has(>.efjw)>.efjw,#app .efv:has(>.efjw)>.card:last-child{grid-column:1/-1}
+  /* 퀘스트 · 모든 퀘스트: 지역 줄 두 칸 */
+  #app .zrg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
+  #app .zrg>.zr.mz{margin:0}
+  /* 퀘스트 · 티어: 카드 두 칸(빈 곳은 뒤 카드가 채움), 부위 6개도 두 칸 */
+  #app .mtierw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start;grid-auto-flow:row dense}
+  #app .mtierw>.mtq{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;align-items:start}
+  #app .mtierw>.mtq>h3,#app .mtierw>.mtq>.src{grid-column:1/-1}
+  #app .mtierw>.mtq>.grmsc:nth-of-type(2){border-top:0}
+  /* 전문기술: 왼쪽 = 이름·숙련·지금 만들 것, 오른쪽 = 빨리·단계·도안 같은 탭 (예전엔 820px로 왼쪽에 붙고 오른쪽이 텅 비었음) */
+  #app .pfw{max-width:none;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);grid-template-rows:repeat(7,auto) 1fr;column-gap:20px;align-items:start}
+  #app .pfw>*{grid-column:1}
+  #app .pfw>.qwt{grid-column:2;grid-row:1;margin-top:0}
+  #app .pfw>.qwp{grid-column:2;grid-row:2/-1}
+}
+@media (min-width:1500px){
+  #app .zrg{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #app .mtierw>.mtq{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #app .mtierw>.mtq>.grmsc:nth-of-type(3){border-top:0}
+}
 /* 던전 고르는 줄: 좌우 버튼(마우스 쓰는 기기) */
 .dcw{position:relative}
 .dcb{display:none}
