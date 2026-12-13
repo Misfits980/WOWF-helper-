@@ -695,6 +695,21 @@ def _ahcraft():
                 TM.setdefault(int(f[1]), []).append('~'.join([f[2], f[3], f[4], f[5], f[6], cl(f[7]), re.sub(r'[^0-9.,]', '', f[8]), cl(f[9]), f[10]]))
     # 던전 안 상인은 자료에 지역이 없음 → 던전 이름 (좌표 없음)
     VZN = {'9499': '검은바위 나락', '12944': '검은바위 나락', '14371': '혈투의 전장', '15471': '안퀴라즈 폐허'}
+    # 2026-12-13 사용자 「지금포에버기준마부들 싹다정리되어있는지 확인해야해 얻는곳이랑」·「재봉술 전체가」: 퀘스트로 배우는데 자료에 출처가 없는 제작법
+    #   (warcraft.wiki.gg 「Forever tailoring patterns」·「Sacred Cloth」로 확인) → 제작법 줄 11번째 칸 「퀘스트 번호~이름~주는 NPC~지역~x,y~세력.평판 단계」
+    LQ = {19435: 6032}  # 달빛매듭 장화 ← 퀘스트 「신성한 옷감」(메일로쉬, 나무구렁 평판 약간 우호적)
+    QI = {}
+    if (Q / 'quests.jsonl').exists():
+        for l in rd(Q / 'quests.jsonl').splitlines():
+            try:
+                q = json.loads(l)
+            except Exception:
+                continue
+            if q.get('id') in LQ.values():
+                g = q.get('g') or ['', '', '']
+                rq = q.get('rq') or []
+                st = max([s[0] for s in ((5, 3000), (6, 9000), (7, 21000), (8, 42000)) if len(rq) > 1 and rq[1] >= s[1]] or [0])
+                QI[q['id']] = '~'.join([str(q['id']), cl(q.get('n')), cl(g[0]), cl(g[1]), cl(g[2]), ('%s.%s' % (rq[0], st)) if st else ''])
     for slug, pf in P.items():
         mats = pf.get('mats') or {}
         for sp in pf.get('spells') or []:
@@ -762,7 +777,7 @@ def _ahcraft():
                                             ','.join(x for v, x in TS.get(r['id'], []) if v in vs[:10]), ';'.join(TM.get(r['id'], [])[:4])])
             out.append('|'.join([str(iid), str(cr.get('min') or 1), str(cr.get('max') or cr.get('min') or 1), PK.get(slug, slug), str(sp.get('learnedat') or 0),
                                  ','.join('%d*%d' % (i, q) for i, q in rg), ','.join(ven), tr, ','.join(rids),
-                                 str(sp.get('trainingcost') or '') if tr else '']))
+                                 str(sp.get('trainingcost') or '') if tr else '', QI.get(LQ.get(sp.get('id')), '')]))
     print('경매장 제작법', len(out), '도안', len(RC), '도안 상인', len(VN))
     return '\n'.join(out + [RC[k] for k in sorted(RC)] + [VN[k] for k in sorted(VN, key=int)] + _ahwrit()) + '\n'
 
