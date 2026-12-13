@@ -2261,7 +2261,7 @@ const lvtNext=(S,N)=>{if(!N)return '';const cz=new Set(S?S.z.split(' · '):[]);c
 function lvTodo(c){const L=c.lv;const C=D_CLS[c.cls];if(!C)return '';if(!WLD)wldLoad();
   const up=c.seenLv!=null&&L>c.seenLv;const rows=[];
   /* 칩 한 칸씩(2026-12-13 「홈화면이 많이 길고 불편해」 → 큰 줄 3개 대신 칩 한 줄, 자세한 건 누르면 그 탭) */
-  const R=(ic,t,sub,a,k,right,dim)=>'<div class="lvc'+(dim?' dim':'')+'"'+(a?' data-a="'+a+'" data-k="'+k+'"':'')+'><img class="ti" src="'+ic+'" alt="" onerror="this.style.visibility=\'hidden\'"><span class="m"><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span>'+(right||'')+'</div>';
+  const R=(ic,t,sub,a,k,right,dim)=>'<div class="lvc'+(dim?' dim':'')+(right?' wb':'')+'"'+(a?' data-a="'+a+'" data-k="'+k+'"':'')+'><img class="ti" src="'+ic+'" alt="" onerror="this.style.visibility=\'hidden\'"><span class="m"><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span>'+(right||'')+'</div>';
   /* 1. 배울 기술: 홈 「배울 기술」 칸과 같은 셈 + 가까운 직업 교관 */
   {const ls=C.learns.filter(l=>(!l[4]||l[4]==='alliance')&&(!l[7]||l[7]===c.race));const from=Math.max(1,c.trn!=null?c.trn:L-2);/* 1레벨 기술은 처음부터 알고 있음 */const todo=ls.filter(l=>l[0]>from&&l[0]<=L);const nx=ls.find(l=>l[0]>L);
     if(todo.length){let who='';if(WLD){/* 지금 동선 지역 → 대도시 순 (다음 구간 지역 교관은 멀 수 있음) */const RT0=routeOf(c);const S0=RT0.find(S=>L>=S.a&&L<=S.b);const zs=new Set(S0?S0.z.split(' · '):[]);if(c.lpos&&c.lpos.z)zs.add(c.lpos.z);const T=(WLD.tr||{})[c.cls]||[];const cap=LVT_CAP[c.race]||'스톰윈드';const t=T.find(t=>zs.has(t[1]))||T.find(t=>t[1]===cap)||T.find(t=>TOWN_CAP.has(t[1]));if(t)who=(townOf(t[1],t[2])||t[1]).split(' · ')[0]}
