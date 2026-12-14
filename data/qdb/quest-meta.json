@@ -1,21 +1,26 @@
 {
  "_": "퀘스트 자료 정리 점검 (tools/qdb/quest-meta.py)",
- "date": "2026-12-13",
- "n": 4162,
+ "date": "2026-12-14",
+ "n": 4166,
  "kinds": {
-  "zone": 2586,
+  "zone": 2590,
   "cls": 441,
-  "dun": 214,
+  "dun": 215,
   "etc": 137,
   "prof": 240,
   "event": 215,
   "pvp": 75,
-  "raid": 254
+  "raid": 253
  },
- "newToday": [],
+ "newToday": [
+  98685,
+  98917,
+  98918,
+  99367
+ ],
  "unsorted": {},
  "noLvOrZone": [],
- "latinNames": 78,
+ "latinNames": 82,
  "pendingNowIn": [],
  "pendingLeft": [
   "The Gods of the Summit",
