@@ -1,11 +1,11 @@
 {
  "_": "퀘스트 자료 정리 점검 (tools/qdb/quest-meta.py)",
- "date": "2026-12-14",
- "n": 4166,
+ "date": "2026-12-15",
+ "n": 4169,
  "kinds": {
-  "zone": 2590,
+  "zone": 2594,
   "cls": 441,
-  "dun": 215,
+  "dun": 214,
   "etc": 137,
   "prof": 240,
   "event": 215,
@@ -13,18 +13,21 @@
   "raid": 253
  },
  "newToday": [
-  98685,
-  98917,
-  98918,
-  99367
+  95599,
+  97235,
+  98915
  ],
  "unsorted": {},
  "noLvOrZone": [],
- "latinNames": 82,
- "pendingNowIn": [],
+ "latinNames": 81,
+ "pendingNowIn": [
+  [
+   "A Ring of Gems",
+   97235
+  ]
+ ],
  "pendingLeft": [
   "The Gods of the Summit",
-  "A Ring of Gems",
   "The Eyes Of The Spire",
   "The Weight Of The World",
   "Heart of Flesh, Heart of Stone",
