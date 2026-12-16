@@ -830,3 +830,5 @@
 287038|inv_boots_05|
 250607|inv_weapon_shortblade_05|
 250609|inv_misc_monsterclaw_02|
+22079|inv_belt_31|
+279252|inv_belt_leather_raiddruidhyjalc60_d_01|
