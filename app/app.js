@@ -8433,7 +8433,7 @@ function pfRcRows(c,P){const L=pfRcList(P.ko)||[];const sk=pfSk(c,P).v||0;const 
   let G=PF_BR.map((b,i)=>[i,pfSortBy(F.filter(x=>pfBrOf(x.lv)===i),x=>x.lv)]).filter(g=>g[1].length);if(!pfHi())G=G.reverse();
   const K=G.map(g=>P.id+':'+seg+':'+g[0]);const op=K.map((k,j)=>pfGOpen(k,all||(sk?G[j][0]===mb:j===0)));
   return pfLstHd(F.length,L.length,K,op)+G.map(([i,A],j)=>{const b=PF_BR[i];const pk=A.filter(x=>PL[x.key]).length,rc=c&&c.cls?A.filter(x=>{const m=pfMine(c,x);return m&&m.m===1}).length:0,cn=sk?A.filter(x=>x.lv<=sk).length:0;
-    return pfGrpH(K[j],b[3],'숙련 '+b[1],b[2]+(sk?' · 지금 배울 수 있는 것 '+cn+'개':''),A.length,(rc?'<i class="pfgb rc">⭐ '+rc+'</i>':'')+(pk?'<i class="pfgb ck">✅ '+pk+'</i>':''),op[j],op[j]?pfGBody(K[j],A,x=>pfRcRow(c,x,sk)):'')}).join('')}
+    return pfGrpH(K[j],b[3],'숙련 '+b[1],b[2]+(sk&&cn?' · 지금 배울 수 있는 것 '+cn+'개':sk&&b[0]>sk?' · 🔒 숙련 '+b[0]+'부터':''),A.length,(rc?'<i class="pfgb rc">⭐ '+rc+'</i>':'')+(pk?'<i class="pfgb ck">✅ '+pk+'</i>':''),op[j],op[j]?pfGBody(K[j],A,x=>pfRcRow(c,x,sk)):'')}).join('')}
 /* 마법부여: ✨ 장비 마부(주문식 + 체크 정리) · 🧪 물건 도안(마법막대·오일 등) 두 칸 */
 const pfEnSeg=()=>ui.pfrseg==='it'?'it':'en';
 function pfRcpH(c,P){if(P.id!=='ench')return pfRcpG(c,P);const sg=pfEnSeg();const nI=AHCR?(pfRcList(P.ko)||[]).length:0;

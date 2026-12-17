@@ -5659,7 +5659,7 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=3b541e4d" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* va7e27f @12/17 17:41 */
+<script>/* v162986 @12/17 17:48 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -5673,7 +5673,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 /* 아이폰 상태 표시줄 높이 시험(주소에 ?sat=59): 컴퓨터 브라우저엔 상태 표시줄이 없어 위쪽 여백(--sat)을 직접 넣어 봄 */{const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/17 17:41';
+const BUILD='12/17 17:48';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -14095,7 +14095,7 @@ function pfRcRows(c,P){const L=pfRcList(P.ko)||[];const sk=pfSk(c,P).v||0;const 
   let G=PF_BR.map((b,i)=>[i,pfSortBy(F.filter(x=>pfBrOf(x.lv)===i),x=>x.lv)]).filter(g=>g[1].length);if(!pfHi())G=G.reverse();
   const K=G.map(g=>P.id+':'+seg+':'+g[0]);const op=K.map((k,j)=>pfGOpen(k,all||(sk?G[j][0]===mb:j===0)));
   return pfLstHd(F.length,L.length,K,op)+G.map(([i,A],j)=>{const b=PF_BR[i];const pk=A.filter(x=>PL[x.key]).length,rc=c&&c.cls?A.filter(x=>{const m=pfMine(c,x);return m&&m.m===1}).length:0,cn=sk?A.filter(x=>x.lv<=sk).length:0;
-    return pfGrpH(K[j],b[3],'숙련 '+b[1],b[2]+(sk?' · 지금 배울 수 있는 것 '+cn+'개':''),A.length,(rc?'<i class="pfgb rc">⭐ '+rc+'</i>':'')+(pk?'<i class="pfgb ck">✅ '+pk+'</i>':''),op[j],op[j]?pfGBody(K[j],A,x=>pfRcRow(c,x,sk)):'')}).join('')}
+    return pfGrpH(K[j],b[3],'숙련 '+b[1],b[2]+(sk&&cn?' · 지금 배울 수 있는 것 '+cn+'개':sk&&b[0]>sk?' · 🔒 숙련 '+b[0]+'부터':''),A.length,(rc?'<i class="pfgb rc">⭐ '+rc+'</i>':'')+(pk?'<i class="pfgb ck">✅ '+pk+'</i>':''),op[j],op[j]?pfGBody(K[j],A,x=>pfRcRow(c,x,sk)):'')}).join('')}
 /* 마법부여: ✨ 장비 마부(주문식 + 체크 정리) · 🧪 물건 도안(마법막대·오일 등) 두 칸 */
 const pfEnSeg=()=>ui.pfrseg==='it'?'it':'en';
 function pfRcpH(c,P){if(P.id!=='ench')return pfRcpG(c,P);const sg=pfEnSeg();const nI=AHCR?(pfRcList(P.ko)||[]).length:0;
