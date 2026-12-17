@@ -801,6 +801,82 @@ def _ahcraft():
     return '\n'.join(out + [RC[k] for k in sorted(RC)] + [VN[k] for k in sorted(VN, key=int)] + _ahwrit()) + '\n'
 
 
+
+def _pfroute():
+    """2026-12-17 사용자 「루트도 여러개 만들어줘 … 메소드꺼는 안올라」: 전문기술 루트 계산 자료 (data/pf-route.txt, 앱 pfRtLoad · 전문기술 칸 열 때만 받음)
+    C|주문|전문기술|배우는 숙련|주황.노랑.초록.회색|만드는 물건|최소.최대|재료*개수,…|상인 재료(~ = 다른 데서도 얻음)|T(교관·처음부터)|도안 번호,…|영어 이름|한국어 이름|아이콘|교관 값
+    I|번호|이름|아이콘|얻는 곳(h 약초 m 채광 s 무두질 f 낚시 d 몹 v 상인 c 제작 e 마력 추출 q 퀘스트 o 물체)
+    R|도안|종류(도안·조제법…)|상인 번호,…|l 한정 판매 · d 몹 드롭 · q 퀘스트 · p 평판    V|상인|이름|진영|지역|x,y"""
+    rp = ROOT / 'data' / 'wythic' / 'recipes.json'
+    if not rp.exists():
+        return ''
+    P = json.loads(rd(rp)).get('profs') or {}
+    PK = {'alchemy': '연금술', 'blacksmithing': '대장기술', 'enchanting': '마법부여', 'engineering': '기계공학', 'leatherworking': '가죽세공',
+          'tailoring': '재봉술', 'cooking': '요리', 'first-aid': '응급치료'}
+    OK = {'herb': 'h', 'mine': 'm', 'skin': 's', 'fish': 'f', 'drop': 'd', 'vendor': 'v', 'craft': 'c', 'de': 'e', 'quest': 'q', 'object': 'o', 'pickpocket': 'd'}
+    cl = lambda t: re.sub(r'[|\n;~,]', ' ', str(t or '')).replace('\xa0', ' ').strip()
+    NPC_ = json.loads(rd(Q / 'recipe-npcs.json')) if (Q / 'recipe-npcs.json').exists() else {}
+    REP = set()
+    if (Q / 'rep-items.txt').exists():
+        for l in rd(Q / 'rep-items.txt').splitlines():
+            f = l.split('|')
+            if len(f) >= 3 and f[0].isdigit():
+                REP.add(int(f[0]))
+    LIM = set()
+    if (Q / 'recipe-timers.txt').exists():
+        for l in rd(Q / 'recipe-timers.txt').splitlines():
+            f = l.split('|')
+            if f[0] == 'S' and len(f) >= 5 and f[1].isdigit():
+                LIM.add(int(f[1]))
+    out, IT, RC, VN, seen = [], {}, {}, {}, set()
+    for slug, pf in P.items():
+        if slug not in PK:
+            continue
+        mats = pf.get('mats') or {}
+        for sp in pf.get('spells') or []:
+            co = sp.get('colors') or []
+            lv = sp.get('learnedat') or 0
+            rg = [(x['id'], x.get('qty') or 1) for x in sp.get('reagents') or [] if x.get('id')]
+            if not rg or len(co) != 4 or lv >= 900 or sp.get('id') in seen:
+                continue
+            seen.add(sp.get('id'))
+            org = lambda i: [o.get('k') for o in (mats.get(str(i)) or {}).get('origin') or []]
+            for i, _ in rg:
+                if i not in IT:
+                    m = mats.get(str(i)) or {}
+                    IT[i] = [cl(m.get('nameKo') or m.get('name')), cl(m.get('icon')), ''.join(dict.fromkeys(OK.get(k, '') for k in org(i)))]
+            ven = [('' if set(org(i)) == {'vendor'} else '~') + str(i) for i, _ in rg if 'vendor' in org(i)]
+            cr = sp.get('creates') or {}
+            iid = cr.get('id') or 0
+            if iid and iid not in IT:
+                IT[iid] = [cl(cr.get('nameKo')), cl(cr.get('icon')), 'c']
+            tr = 'T' if (6 in (sp.get('source') or []) or sp.get('auto') or sp.get('trainers')) else ''
+            rids = []
+            for r in sp.get('recipes') or []:
+                if not r.get('id'):
+                    continue
+                rids.append(str(r['id']))
+                if r['id'] in RC:
+                    continue
+                vs = [str(v) for v in r.get('npcs') or [] if str(v) in NPC_]
+                if r['id'] not in REP:
+                    vs = [v for v in vs if v != '12944']  # 로크토스는 토륨 평판 물건만 (ah-craft 와 같게)
+                for v in vs:
+                    n_ = NPC_[v]
+                    VN[v] = '|'.join(['V', v, cl(n_[0]), cl(n_[2] if len(n_) > 2 else ''), cl(n_[3] if len(n_) > 3 else ''),
+                                      ('%.1f,%.1f' % (n_[4], n_[5])) if len(n_) > 5 and n_[4] is not None and n_[5] is not None else ''])
+                sc = set(r.get('source') or [])
+                fl = ('l' if r['id'] in LIM else '') + ('d' if 2 in sc or r.get('dnpcs') else '') + ('q' if 4 in sc else '') + ('p' if r['id'] in REP else '')
+                RC[r['id']] = '|'.join(['R', str(r['id']), (cl(r.get('nameKo')).split(':')[0] if ':' in (r.get('nameKo') or '') else ''), ','.join(vs[:8]), fl])  # 이름은 앞말(도안·조제법…)만
+            out.append('|'.join(['C', str(sp['id']), PK[slug], str(lv), '.'.join(str(int(x)) for x in co), str(iid),
+                                 '%s.%s' % (cr.get('min') or 1, cr.get('max') or cr.get('min') or 1) if iid else '',
+                                 ','.join('%s*%s' % (i, q) for i, q in rg), ','.join(ven), tr, ','.join(rids),
+                                 cl(sp.get('name')), cl(sp.get('nameKo')), cl(sp.get('icon')), str(sp.get('trainingcost') or '')]))
+    out += ['|'.join(['I', str(i)] + v) for i, v in sorted(IT.items())]
+    out += sorted(RC.values()) + sorted(VN.values())
+    print('전문기술 루트 자료', len(seen), '제작법 · 아이템', len(IT), '· 도안', len(RC))
+    return '\n'.join(out) + '\n'
+
 def _ahwrit():
     """2026-12-12 사용자 「경매장에 장인의계약서랑 전문기술마다 정리해서」: 장인의 계약서 퀘스트(data/qdb/quests.jsonl) → 경매장 계약서 칸
     한 줄 = W|퀘스트|계약서 아이템|납품 물건|개수|평판|세력(a 아제로스 상업 관리국 · d 은빛 여명회)|반납 NPC|지역|좌표|물건 이름|개수 근거(q 퀘스트 글 · g 안내 글)
@@ -3265,6 +3341,9 @@ DVER['ench'] = fp('data/ench.json')
 # 경매장 「팔면 이득」 제작법 (data/ah-craft.txt, 앱 ahCraftLoad)
 (ROOT / 'data' / 'ah-craft.txt').write_text(_ahcraft(), encoding='utf-8')
 DVER['ahc'] = fp('data/ah-craft.txt')
+# 전문기술 루트 계산 (data/pf-route.txt, 앱 pfRtLoad)
+(ROOT / 'data' / 'pf-route.txt').write_text(_pfroute(), encoding='utf-8')
+DVER['pfr'] = fp('data/pf-route.txt')
 # 길 따라 동선 격자(data/route/*.png, tools/route/build_grid.py): 파일 전체 지문 하나 + 있는 지역 번호
 _rg = sorted((ROOT / 'data' / 'route').glob('*.png'))
 DVER['rg'] = hashlib.md5(b''.join(p.read_bytes() for p in _rg)).hexdigest()[:10] if _rg else '0'

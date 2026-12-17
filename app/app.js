@@ -8019,8 +8019,100 @@ function pfSk(c,P){const L=(c.profLv||{})[P.ko];const g=Array.isArray(L)?+L[0]||
 /* 게임 기록(최대 숙련)이 없으면 75·150·225에 딱 닿았을 때 아직 다음 등급을 안 배운 걸로 봄 */
 function pfCap(s,mx){return mx&&mx>=s?mx:PF_CAP.find(x=>x>=Math.max(1,s))||300}
 /* 남은 단계: 숙련 sk부터 to까지 몇 번씩 (단계 중간이면 남은 비율만큼) */
-/* 루트 고르기: Method(method.gg, 기본) / 원래 루트(metabot·timesaver). Method 가 덜 쓴 구간(대장기술 250~)은 원래 루트로 이어 붙임 */
-function pfRoute(P){const M=typeof PROFS_M!=='undefined'&&PROFS_M[P.id];if(!M||ui.pfr==='mb')return P;
+/* 2026-12-17 사용자 「루트도 여러개 만들어줘 루트가 두개뿐인데 메소드꺼는 안올라 심지어」
+   전문기술 루트 계산 — data/pf-route.txt(build.py _pfroute · wythic 포에버 제작법: 배우는 숙련·주황/노랑/초록/회색·재료·도안 상인)
+   숙련 k에서 오를 확률 p = 노랑 전엔 1 · 회색이면 0 · 그 사이 (회색−k)/(회색−노랑) → 1점 올리는 데 평균 1/p번
+   루트: 💰 가장 싼(경매장 값 ÷ p) · ⚡ 가장 빠른(횟수 1/p, 같으면 싼 것) · 🌾 직접 파밍(약초·광석·가죽·옷감·물고기는 거의 공짜로) · 🪙 팔면서(만든 것 팔 값을 뺌)
+   교관·처음부터 아는 것과 내 진영 상인이 파는 도안만 씀(몹 드롭·퀘스트·평판 도안은 안 씀) · 바꿀 때마다 덤(SW)을 붙여 단계가 너무 잘게 안 쪼개지게 */
+let PFRT=null,PFRTL=false,PFRTC={};
+function pfRtLoad(force){if(PFRT||PFRTL||!dTry('pfr',force))return;PFRTL=true;dGet('data/pf-route.txt?v='+((D_VER&&D_VER.pfr)||'0')).then(t=>{PFRT=pfRtParse(t);PFRTC={};PFRTL=false;delete DERR.pfr;rerender(true)}).catch(()=>{PFRTL=false;DERR.pfr=Date.now();rerender(true)})}
+function pfRtParse(t){const C=[],I=new Map(),R=new Map(),V=new Map();
+  t.split('\n').forEach(l=>{const f=l.split('|');
+    if(f[0]==='C'){const pm=(f[6]||'1.1').split('.').map(Number);C.push({sid:+f[1],pf:f[2],lv:+f[3]||1,co:f[4].split('.').map(Number),pid:+f[5]||0,y:((pm[0]||1)+(pm[1]||pm[0]||1))/2,
+      m:(f[7]||'').split(',').filter(Boolean).map(x=>{const [i,q]=x.split('*');return [+i,+q||1]}),v:new Map((f[8]||'').split(',').filter(Boolean).map(x=>[+x.replace('~',''),x[0]==='~'?2:1])),
+      t:f[9]==='T',r:(f[10]||'').split(',').map(Number).filter(Boolean),en:f[11]||'',ko:f[12]||'',ic:f[13]||'',c:+f[14]||0})}
+    else if(f[0]==='I')I.set(+f[1],{nm:f[2]||'',ic:f[3]||'',k:f[4]||''});
+    else if(f[0]==='R')R.set(+f[1],{k:f[2]||'',v:(f[3]||'').split(',').filter(Boolean),f:f[4]||''});
+    else if(f[0]==='V')V.set(f[1],{nm:f[2]||'',fa:f[3]||'',zn:f[4]||'',xy:f[5]||''})});
+  /* 단계 글자(이름 · 재료 이름)로 그림·번호·상인 여부를 찾게 이름표에 더함 */
+  I.forEach((o,id)=>{if(!o.nm)return;if(o.ic&&!PICO[o.nm])PICO[o.nm]=o.ic;if(!D_MATID[o.nm])D_MATID[o.nm]=id});
+  C.forEach(r=>{r.nm=(r.pid&&(I.get(r.pid)||{}).nm)||r.ko;if(r.ic&&!PICO[r.nm])PICO[r.nm]=r.ic;r.m.forEach(([id])=>{const o=I.get(id);if(o&&o.nm&&r.v.get(id)===1&&!PF_VN[o.nm])PF_VN[o.nm]='상인'})});
+  const VK=new Map();C.forEach(r=>r.v.forEach((v,id)=>{if(!VK.has(id)||v===1)VK.set(id,v)}));
+  return {C,I,R,V,VK,S:new Map(C.map(r=>[r.sid,r]))}}
+/* 숙련 k → k+1 확률 */
+const pfP=(co,k)=>!co||k>=co[3]?0:k<co[1]?1:(co[3]-k)/(co[3]-co[1]);
+const pfCol=(co,k)=>!co?'':k<co[1]?'o':k<co[2]?'y':k<co[3]?'g':'x';
+/* 이 전문기술의 제작법 중 내가 배울 수 있는 것: 교관 · 내 진영(또는 양쪽) 상인 도안 */
+/* 2026-12-17: 몹 드롭·출처 모르는 도안도 지금 경매장에 매물이 있으면 씀(메소드 재봉 260~300 룬매듭 어깨보호구가 드롭 도안) — 도안 값을 처음 한 번 더함 */
+function pfRtSrc(R,ctx){if(R.t)return {k:'t',c:R.c||0};const RT=PFRT,H=ctx.H;let ah=null;
+  for(const rid of R.r){const rr=RT.R.get(rid);if(!rr)continue;const v=/p/.test(rr.f)?[]:rr.v.map(x=>RT.V.get(x)).filter(x=>x&&(!x.fa||x.fa.includes(H?'H':'A')));if(v.length)return {k:'i',rid,rr,v,c:0};
+    const cu=ctx.k?ahMap(ctx.k).get(rid):null;if(cu&&cu.p&&cu.p[0]>0&&(!ah||cu.p[0]<ah.c))ah={k:'i',rid,rr,v:[],c:cu.p[0],ah:1}}
+  return ah}
+/* 재료 1개 값(어림): 경매장 20개 살 때 평균 · 상인만 파는 건 상인 값 · 모르면 되팔이 값×3 또는 5실버 */
+function pfUnit(ctx,id,vk){if(ctx.U.has(id))return ctx.U.get(id);let u=null,w='';
+  if(ctx.k){const B=ahBuy(ctx.k,ctx.S,id,20,vk);if(B){u=B.c/20;w=B.w}}
+  if(u==null){const ve=ahVend(id);if(vk&&ve){u=ve;w='v'}else{const b=ahIt(id);u=b&&b.sell>0?b.sell*3:500;w='?'}}
+  const o={u,w};ctx.U.set(id,o);return o}
+let PFUC=null;/* 재료 값은 시세가 바뀔 때까지 한 번만 셈 */
+function pfRtCtx(c){const AHP=c&&typeof ahPick==='function'?ahPick(c):null;const k=AHP?AHP.k:'',t=AHP?AHP.e.t:0,H=!!(c&&ahMyH(c));
+  if(PFUC&&PFUC.k===k&&PFUC.t===t&&PFUC.H===H)return PFUC;PFUC={k,S:AHP?ahStats(k):null,t,H,U:new Map()};return PFUC}
+/* 1번 만들 때 점수(루트 종류마다) */
+function pfRtW(ctx,R,kind){let s=0;const RT=PFRT;
+  for(const [id,q] of R.m){const vk=R.v.get(id);const U=pfUnit(ctx,id,vk).u*q;if(kind!=='farm'){s+=U;continue}
+    const k=(RT.I.get(id)||{}).k||'';s+=vk===1?U:/[hmsf]/.test(k)||/d/.test(k)&&/옷감$/.test((RT.I.get(id)||{}).nm)?U*.12:/c/.test(k)?U*.4:/e/.test(k)?U*.5:/d/.test(k)?U*.6:U*2}
+  return s}
+/* 🪙 팔면서: 1점마다 하나만 판다고 봄(시장이 다 받아 주지 않으니) · 팔 값은 지금 최저와 평소 값 중 낮은 쪽 × 수수료 0.95 × 0.8 */
+function pfRtCr(ctx,R){if(!R.pid||!ctx.k)return 0;const sp=ahSellP(ctx.k,ctx.S,R.pid);return sp>0?sp*Math.min(R.y,5)*.95*.8:0}
+/* 쿨타임이 있는 제작(달빛 옷감 · 원소·아케이나이트 변환식)은 루트 계산에서 뺌 — 하루 한 번이라 숙련 올리기엔 못 씀 (철→금·미스릴→진은 변환은 쿨타임 없음) */
+const pfRtCD=R=>/^Mooncloth$/i.test(R.en)||/^Transmute/i.test(R.en)&&!/Iron to Gold|Mithril to Truesilver/i.test(R.en);
+/* 숙련 from → to 루트(단계 목록) · kind: cheap / fast / farm / sell */
+function pfRtDP(ctx,pf,kind,from,to){const RT=PFRT;const L=[];
+  RT.C.forEach(R=>{if(R.pf!==pf||pfRtCD(R))return;const so=pfRtSrc(R,ctx);if(!so)return;L.push({R,so,w:pfRtW(ctx,R,kind),cr:kind==='sell'?pfRtCr(ctx,R):0})});
+  if(!L.length)return [];
+  const SW=kind==='fast'?.6:3000;const W=(x,k)=>{const p=pfP(x.R.co,k);if(p<=0||k<x.R.lv)return Infinity;return kind==='fast'?1/p+Math.max(0,x.w)/p/2e5:kind==='sell'?x.w/p-Math.min(x.cr,x.w/p*1.5):x.w/p};
+  const once=x=>kind==='fast'?(x.so.ah?x.so.c/2e5:0):(x.so.c||0)+(x.so.k==='i'?3000:0);/* ⚡도 경매장 도안 값은 20실버 = 1번으로 셈 */
+  let prev=null,bp=[];
+  for(let k=from;k<to;k++){const cur=new Array(L.length).fill(Infinity),bk=new Array(L.length).fill(-1);let bi=-1,bv=Infinity;
+    if(prev)prev.forEach((v,i)=>{if(v<bv){bv=v;bi=i}});
+    for(let i=0;i<L.length;i++){const w=W(L[i],k);if(w===Infinity)continue;
+      if(!prev){cur[i]=w+once(L[i]);bk[i]=-1;continue}
+      const st=prev[i],sw=bv+SW+once(L[i]);if(st<=sw&&st<Infinity){cur[i]=st+w;bk[i]=i}else if(sw<Infinity){cur[i]=sw+w;bk[i]=bi}}
+    if(cur.every(v=>v===Infinity)){return pfRtTrace(L,bp,prev,from,k).concat([{gap:k}])}
+    bp.push(bk);prev=cur}
+  return pfRtTrace(L,bp,prev,from,to)}
+function pfRtTrace(L,bp,last,from,to){if(!last)return [];let i=-1,bv=Infinity;last.forEach((v,j)=>{if(v<bv){bv=v;i=j}});const seq=[];
+  for(let k=to-1;k>=from&&i>=0;k--){seq.push(i);i=bp[k-from][i]}
+  seq.reverse();const out=[];seq.forEach((i,j)=>{const k=from+j;const o=out[out.length-1];if(o&&o.x===L[i])o.b=k+1;else out.push({x:L[i],a:k,b:k+1})});return out}
+/* 단계 줄(PROFS 모양): [시작, 끝, 이름, 횟수, 재료, 메모, 배우기, 도안, {co 색, sid, rt 계산}] */
+function pfRtStep(sg,note){const R=sg.x.R,so=sg.x.so,RT=PFRT;let n=0;for(let k=sg.a;k<sg.b;k++)n+=1/Math.max(.05,pfP(R.co,k));
+  const mats=R.m.map(([id,q])=>((RT.I.get(id)||{}).nm||('아이템 '+id))+' '+q).join(', ');
+  const lc=so.k==='t'?(R.lv<=1?'a':'t'+R.lv):'i'+R.lv;
+  const rc=so.k==='i'?{r:so.rid,k:so.rr.k||'도안',v:so.v.slice(0,3).map(v=>[v.nm,v.zn,v.xy,v.fa]),lim:/l/.test(so.rr.f),d:!!so.ah&&/d/.test(so.rr.f),ah:so.ah?so.c:0}:undefined;
+  return [sg.a,sg.b,R.nm,Math.max(1,Math.ceil(n)),mats,note||'',lc,rc,{co:R.co,sid:R.sid,rt:1}]}
+function pfAuto(P,kind,c){if(!PFRT)return null;const ctx=pfRtCtx(c);const key=P.id+'|'+kind+'|'+(ctx.H?'H':'A')+'|'+ctx.t;if(PFRTC[key])return PFRTC[key];
+  const sg=pfRtDP(ctx,P.ko,kind,1,300);const steps=sg.filter(x=>x.x).map(x=>pfRtStep(x));
+  const o=Object.assign({},P,{steps,src:'',rk:kind,tips:[],gap:(sg.find(x=>x.gap)||{}).gap||0});PFRTC[key]=o;return o}
+/* 메소드·원래 루트 고치기: 단계마다 포에버 제작법을 찾아 ① 아직 못 배우는 숙련이면 그 앞은 싼 루트로 채움 ② 회색 가까이(확률 15% 밑)면 끊고 채움 ③ 횟수를 색으로 다시 셈 */
+function pfRtFind(pf){const RT=PFRT;if(!RT.F)RT.F={};if(RT.F[pf])return RT.F[pf];const M=new Map();
+  RT.C.forEach(R=>{if(R.pf!==pf)return;[R.nm,R.ko,R.en].forEach(n=>{const k=String(n||'').toLowerCase().trim();if(k&&!M.has(k))M.set(k,R)})});RT.F[pf]=M;return M}
+function pfFix(P,c){if(!PFRT||!P.steps)return P;const ctx=pfRtCtx(c);const key=P.id+'|fix|'+(P.msrc?'m':'o')+'|'+(ctx.H?'H':'A')+'|'+ctx.t;if(PFRTC[key])return PFRTC[key];
+  const M=pfRtFind(P.ko);const out=[];const fill=(a,b,why)=>{if(b<=a)return;pfRtDP(ctx,P.ko,'cheap',a,b).filter(x=>x.x).forEach(x=>{const s=pfRtStep(x,why);s[8].fill=1;out.push(s)})};
+  P.steps.forEach(s=>{const a=+s[0],b=+s[1];const nm=String(s[2]).replace(/\s*\(.*$/,'').split(/\s*→\s*/).pop().toLowerCase().trim();const R=M.get(nm);
+    if(!R){out.push(s);return}
+    let a2=Math.max(a,R.lv),b2=b;for(let k=a2;k<b;k++)if(pfP(R.co,k)<.15){/* 끝 3점 안이고 아직 회색이 아니면 그대로 */let ok=b-k<=3;for(let j=k;j<b&&ok;j++)if(pfP(R.co,j)<=0)ok=false;if(!ok)b2=k;break}
+    if(a2>=b2){fill(a,b,'포에버에선 '+R.nm+'을(를) 숙련 '+R.lv+'에 배워요 · 대신 만들 것');return}
+    if(a2>a)fill(a,a2,'포에버에선 '+R.nm+'을(를) '+R.lv+'에 배워요 · 그 전까지');
+    let n=0;for(let k=a2;k<b2;k++)n+=1/pfP(R.co,k);n=Math.max(1,Math.ceil(n));
+    const fx=[];if(a2>a)fx.push('lv');if(b2<b)fx.push('g');if(Math.abs(n-(+s[3]||0))>Math.max(3,(+s[3]||0)*.25))fx.push('n');
+    const t=s.slice();t[0]=a2;t[1]=b2;t[3]=n;t[8]=Object.assign({},s[8]||{},{co:R.co,sid:R.sid,fx,n0:+s[3]||0});out.push(t);
+    if(b2<b)fill(b2,b,R.nm+' 회색 가까이 · 이어서')});
+  const o=Object.assign({},P,{steps:out});PFRTC[key]=o;return o}
+/* 루트 고르기: Method(method.gg, 기본) / 원래 루트(metabot·timesaver) / 계산 루트 💰⚡🌾🪙(pfAuto). Method 가 덜 쓴 구간(대장기술 250~)은 원래 루트로 이어 붙임
+   2026-12-17: Method·원래 루트도 포에버 자료로 고침(pfFix — 아직 못 배우는 단계·회색 구간·횟수) */
+const PF_AUTO=['cheap','fast','farm','sell'];
+function pfRoute(P){const c=me();if(P.steps&&PF_AUTO.includes(ui.pfr)){if(PFRT){const o=pfAuto(P,ui.pfr,c);if(o&&o.steps.length)return o}else pfRtLoad()}
+  const B=pfRoute0(P);if(!B.steps)return B;if(!PFRT){pfRtLoad();return B}return pfFix(B,c)}
+function pfRoute0(P,kd){const M=typeof PROFS_M!=='undefined'&&PROFS_M[P.id];if(!M||(kd||ui.pfr)==='mb')return P;
   const o=Object.assign({},P,{src:M.u,msrc:1,md:M.d});
   if(M.steps){const end=Math.max(...M.steps.map(s=>+s[1]));const rest=(P.steps||[]).filter(s=>+s[1]>end).map(s=>{const a=Math.max(+s[0],end);const n=a>+s[0]?Math.max(1,Math.ceil(s[3]*(+s[1]-a)/(+s[1]-+s[0]))):s[3];return [a,s[1],s[2],n,s[4],(s[5]?s[5]+' · ':'')+pfHost(P.src)+' 루트',s[6]]});o.steps=M.steps.concat(rest)}
   if(M.gather)o.gather=M.gather;o.tips=(M.tips||[]).concat(P.tips||[]);return o}
@@ -8045,11 +8137,41 @@ function pfBook(P,rank){return (((typeof D_PTR!=='undefined'&&D_PTR.book)||{})[P
 const pfLearn=(l,k)=>!l?'':l==='a'?'처음부터 알아요':l[0]==='t'?'교관'+(l.length>1?' · 숙련 '+l.slice(1)+'쯤':''):(k||'도안')+' 필요'+(l.length>1?' · 숙련 '+l.slice(1):'');
 /* 2026-12-17 도안 단계의 8번째 칸(method_prof.py): {r 도안 번호, k 이름(주문식·설계도…), v [[상인, 지역, 좌표, 진영]], lim 한정 판매, d 몹 드롭} → 내 진영 상인 먼저 */
 const pfKn=(P,S)=>(S&&S[7]&&S[7].k)||(P&&P.id==='ench'?'주문식':'도안');
-function pfRcV(c,S){const o=S&&S[7];if(!o)return null;const H=ahMyH(c);const v=o.v||[];const mine=v.filter(x=>!x[3]||x[3].includes(H?'H':'A')),other=v.filter(x=>!mine.includes(x));return {k:o.k||'도안',mine,other,lim:!!o.lim,d:!!o.d}}
-function pfRcTxt(c,S){const o=pfRcV(c,S);if(!o)return '';return o.mine.length?'상인 '+o.mine.slice(0,2).map(x=>x[0]+'('+x[1]+')').join(' · ')+(o.lim?' · 한정 판매':''):o.other.length?(ahMyH(c)?'얼라이언스':'호드')+' 상인만 팔아요 · 경매장':o.d?'몹 드롭 · 경매장에서 사요':''}
+function pfRcV(c,S){const o=S&&S[7];if(!o)return null;const H=ahMyH(c);const v=o.v||[];const mine=v.filter(x=>!x[3]||x[3].includes(H?'H':'A')),other=v.filter(x=>!mine.includes(x));return {k:o.k||'도안',mine,other,lim:!!o.lim,d:!!o.d,ah:o.ah||0}}
+function pfRcTxt(c,S){const o=pfRcV(c,S);if(!o)return '';return o.mine.length?'상인 '+o.mine.slice(0,2).map(x=>x[0]+'('+x[1]+')').join(' · ')+(o.lim?' · 한정 판매':''):o.other.length?(ahMyH(c)?'얼라이언스':'호드')+' 상인만 팔아요 · 경매장':o.d?'몹 드롭 · 경매장에서 사요'+(o.ah?' (지금 '+money(o.ah).trim()+')':''):o.ah?'경매장에서 사요 (지금 '+money(o.ah).trim()+')':''}
 /* 던전 보스 도안 (DG[slug].rcp) 중 이 전문기술 것 */
 function pfDgRcp(P){const out=[];if(typeof DG==='undefined'||!DG)return out;Object.entries(DG).forEach(([slug,g])=>(g.rcp||[]).forEach(r=>{if(r[3]===P.ko)out.push({slug,dg:g.ko,boss:r[0],nm:r[2],p:r[4]})}));return out}
 const pfBare=n=>String(n||'').replace(/^(도면|도안|조제법|제조법|주문식|설계도|요리법): /,'');
+/* 루트 카드: 남은 횟수 · 300까지 재료 값(어림, 장보기 탭과 같은 셈 — 가방·은행 것은 안 뺌) · 🌾는 직접 모을 것 빼고 살 것만 · 🪙는 팔아서 들어올 값 */
+const PF_RTK=[['m','📘','Method'],['mb','📗',''],['cheap','💰','가장 싼'],['fast','⚡','가장 빠른'],['farm','🌾','직접 파밍'],['sell','🪙','팔면서']];
+const PF_RTD={cheap:'경매장 값이 가장 적게 드는 순서 · 교관과 내 진영 상인 도안만 써요',fast:'주황 위주로 만드는 횟수가 가장 적게',farm:'약초·광석·가죽·옷감·물고기는 직접 모으고 살 것만 적게',sell:'만든 걸 경매장에 팔아 재료 값을 덜어요 · 잘 팔리는 것 위주'};
+const pfGat=(id,nm)=>{const k=PFRT&&(PFRT.I.get(id)||{}).k||'';return /[hmsf]/.test(k)||/d/.test(k)&&/옷감$/.test(nm)||pfSrc(nm,{})[0]==='g'&&!/경매장$/.test(pfSrc(nm,{})[1])};
+const pfGc=cp=>cp>=1e5?Math.round(cp/1e4).toLocaleString()+'골드':cp>=1e4?(cp/1e4).toFixed(1).replace(/\.0$/,'')+'골드':Math.max(1,Math.round(cp/100))+'실버';
+const PFRSC=new WeakMap();
+function pfRtSum(c,P,sk){const ctx=pfRtCtx(c);const C=PFRSC.get(P);if(C&&C.sk===sk&&C.t===ctx.t&&C.k===ctx.k)return C.r;
+  const sh=pfShop(P,sk,300);let g=0,gb=0,miss=0,inc=0;
+  sh.need.forEach((q,nm)=>{const id=pfId(nm);if(!id){miss++;return}const vk=PF_VN[nm]?1:PFRT?PFRT.VK.get(id):0;const u=pfUnit(ctx,id,vk);if(u.w==='?')miss++;const v=u.u*Math.ceil(q);g+=v;if(!(P.rk==='farm'&&vk!==1&&pfGat(id,nm)))gb+=v});
+  if(P.rk==='sell'&&ctx.k&&PFRT)sh.R.forEach(x=>{const R=x.s[8]&&PFRT.S.get(x.s[8].sid);if(R)inc+=pfRtCr(ctx,R)*Math.min(x.n,Math.max(0,x.b-Math.max(x.a,sk)))});
+  const seen=new Set();sh.R.forEach(x=>{const o=x.s[7];if(o&&o.ah&&!seen.has(o.r)){seen.add(o.r);g+=o.ah;gb+=o.ah}});/* 경매장에서 사는 도안 값 */
+  const r={n:sh.n,g,gb,miss,inc,ah:!!ctx.k};PFRSC.set(P,{sk,t:ctx.t,k:ctx.k,r});return r}
+function pfRtCards(c,P0,P,sk){const HM=typeof PROFS_M!=='undefined'&&PROFS_M[P0.id];const sel=PF_AUTO.includes(ui.pfr)?ui.pfr:ui.pfr==='mb'?'mb':'m';const done=sk>=300;
+  const K=PF_RTK.filter(x=>x[0]!=='m'||HM);
+  const card=([k,ic,nm])=>{let R=null;if(PF_AUTO.includes(k)){if(PFRT)R=pfAuto(P0,k,c)}else{const B=k==='mb'?P0:pfRoute0(P0,'m');R=PFRT?pfFix(B,c):B}
+    let sub='',sum='';if(R&&R.steps&&R.steps.length){const S=pfRtSum(c,R,sk);sub=done?'끝':'남은 '+S.n.toLocaleString()+'번';
+      if(!done&&S.ah)sum=k==='farm'?'살 것 ≈'+pfGc(S.gb):k==='sell'&&S.inc>0?'≈'+pfGc(S.g)+' · 팔면 +'+pfGc(S.inc):'≈'+pfGc(S.g)}else sub=PFRT?'':'불러오는 중';
+    return '<button class="pfrc'+(sel===k?' on':'')+'" data-a="pfr" data-k="'+k+'"><i>'+ic+'</i><b>'+esc(nm||pfHost(P0.src))+'</b>'+(sub?'<small>'+sub+'</small>':'')+(sum?'<em>'+sum+'</em>':'')+'</button>'};
+  /* 고친 단계 수(Method·원래) · 고른 루트 설명 */
+  let note='';if(PF_AUTO.includes(sel))note=esc(PF_RTD[sel]);else if(PFRT&&P.steps){const fx=P.steps.filter(s=>s[8]&&(s[8].fill||(s[8].fx||[]).length)).length;
+    note=fx?'<b>🔧 포에버 자료로 고친 단계 '+fx+'개</b> · 아직 못 배우는 숙련·회색 구간·횟수':'포에버 자료(배우는 숙련·색)로 확인했어요'}
+  return '<div class="pfrcs"><div class="pfrch"><b>루트</b>'+(done?'':'<span>남은 횟수 · 300까지 재료 값(어림)</span>')+'</div><div class="pfrcw">'+K.map(card).join('')+'</div>'+(note?'<div class="pfrnote">'+note+'</div>':'')+'</div>'}
+/* 단계 줄의 색 막대: 숙련 a~b 중 주황·노랑·초록·회색 구간 + 고친 표시 */
+function pfCbH(S){const X=S&&S[8];if(!X||!X.co)return '';const a=+S[0],b=+S[1],w=Math.max(1,b-a),co=X.co;
+  const seg=[['o',a,Math.min(b,co[1])],['y',Math.max(a,co[1]),Math.min(b,co[2])],['g',Math.max(a,co[2]),Math.min(b,co[3])],['x',Math.max(a,co[3]),b]].filter(z=>z[2]>z[1]);
+  const fx=X.fx||[];const bx=X.fill?'🔧 포에버 자료로 채움':fx.length?'🔧 '+[fx.includes('lv')?'포에버는 '+a+'부터':'',fx.includes('g')?b+'에서 거의 회색':'',fx.includes('n')?'횟수 '+X.n0+'→'+S[3]:''].filter(Boolean).join(' · '):'';
+  return '<span class="pfcbw"><span class="pfcb">'+seg.map(z=>'<i class="'+z[0]+'" style="width:'+(100*(z[2]-z[1])/w).toFixed(1)+'%"></i>').join('')+'</span>'+(bx?'<span class="pfbx">'+bx+'</span>':'')+'</span>'}
+/* 지금 숙련에서 이 단계 색 */
+function pfChH(S,sk){const X=S&&S[8];if(!X||!X.co)return '';const k=Math.max(sk,+S[0]);const p=pfP(X.co,k),cl=pfCol(X.co,k);
+  return '<span class="pfch '+cl+'">'+({o:'주황 · 만들 때마다 1점',y:'노랑 · 1점에 약 '+(1/p).toFixed(1)+'번',g:'초록 · 1점에 약 '+(1/p).toFixed(1)+'번',x:'회색 · 안 올라요'}[cl]||'')+'</span>'}
 function pfView(c){const P0=PROFS.find(p=>p.id===ui.pf)||PROFS.find(p=>(c.profs||[]).includes(p.ko))||PROFS[0];const P=pfRoute(P0);const HM=typeof PROFS_M!=='undefined'&&PROFS_M[P0.id];
   const mine=PROFS.filter(p=>(c.profs||[]).includes(p.ko)||pfSk(c,p).has);
   let h='<div class="kprof">'+PGRP.map(([g,ids])=>'<div class="kpg"><span class="kpl">'+g+'</span><div class="kpb">'+ids.map(id=>PROFS.find(p=>p.id===id)).filter(Boolean).map(p=>{const S=pfSk(c,p);return '<button class="'+(p===P?'on':'')+'" data-a="pf" data-k="'+p.id+'">'+pIco(p.id)+esc(p.ko)+(S.has?'<em class="pfn">'+S.v+'</em>':(c.profs||[]).includes(p.ko)?' ★':'')+'</button>'}).join('')+'</div></div>').join('')+'</div>';
@@ -8062,7 +8184,7 @@ function pfView(c){const P0=PROFS.find(p=>p.id===ui.pf)||PROFS.find(p=>(c.profs|
    +'<div class="pfsk"><span>내 숙련도</span><button data-a="pfsk" data-k="-5" aria-label="5 내리기">−5</button><input type="number" inputmode="numeric" min="0" max="300" value="'+(S.has?sk:'')+'" placeholder="0" data-c="pfsk" data-k="'+esc(P.ko)+'"><button data-a="pfsk" data-k="+5" aria-label="5 올리기">+5</button><small>/ '+cap+'</small></div>'
    /* 💰 경매장 시세가 있으면: 만드는 기술은 「팔면 이득」, 채집은 「잘 팔리는 재료」로 */
    +(AHS.idx&&AHS.idx.h&&AHS.idx.h.length?'<button class="pfah" data-a="goah" data-k="'+(P0.k==='g'&&P0.ko!=='채광'?'hot:mat':esc(P0.ko))+'"><span class="ahi"></span>'+(P0.k==='g'&&P0.ko!=='채광'?'경매장에서 잘 팔리는 재료 보기':'이 전문기술로 팔면 이득 보기')+' ›</button>':'')
-   +(HM?'<div class="flt2 pft pfrt"><span>루트</span>'+[['m','Method'],['mb',pfHost(P0.src)]].map(x=>'<button class="'+((ui.pfr==='mb'?'mb':'m')===x[0]?'on':'')+'" data-a="pfr" data-k="'+x[0]+'">'+esc(x[1])+'</button>').join('')+'</div>':'');
+   +(P0.steps?pfRtCards(c,P0,P,sk):HM?'<div class="flt2 pft pfrt"><span>루트</span>'+[['m','Method'],['mb',pfHost(P0.src)]].map(x=>'<button class="'+((ui.pfr==='mb'?'mb':'m')===x[0]?'on':'')+'" data-a="pfr" data-k="'+x[0]+'">'+esc(x[1])+'</button>').join('')+'</div>':'');
   /* 지금 할 일 (양피지) */
   h+=(P.k==='g'||P.gather?pfNowG(c,P,sk,cap):pfNowC(c,P,sk,cap))+'</div>';
   /* 탭 */
@@ -8076,7 +8198,7 @@ function pfView(c){const P0=PROFS.find(p=>p.id===ui.pf)||PROFS.find(p=>(c.profs|
 function pfNowC(c,P,sk,cap){const R=pfRem(P,sk,300);const cur=R.find(x=>x.n&&x.a<=Math.max(sk,1)&&sk<x.b)||R.find(x=>x.n);let h='<div class="scroll2 pfnow">';
   if(!cur)return h+'<div class="k">다 올렸어요</div><h3>'+esc(P.ko)+' 300</h3><div class="wh">이제 포에버 탭에서 캠프 물건·던전 도안을 보세요</div></div>';
   const S=cur.s;const stop=sk<cap&&cap<cur.b?cap:cur.b;const n=Math.max(1,Math.ceil(S[3]*(stop-Math.max(sk,cur.a))/(cur.b-cur.a)));const nx=R.find(x=>x.n&&x.a>=cur.b&&x.i>cur.i);
-  h+='<div class="k">지금 만들 것 · 숙련 '+cur.a+'–'+cur.b+(S[6]?' · '+esc(pfLearn(S[6],S[7]&&S[7].k)):'')+'</div><h3>'+pMade(S[2])+'</h3><div class="wh">'+(sk>cur.a?'남은 '+n+'번 · ':''+n+'번 · ')+(stop<cur.b?stop+'까지(등급 상한)':cur.b+'까지')+(S[5]?' · '+esc(S[5]):'')+'</div>';
+  h+='<div class="k">지금 만들 것 · 숙련 '+cur.a+'–'+cur.b+(S[6]?' · '+esc(pfLearn(S[6],S[7]&&S[7].k)):'')+'</div><h3>'+pMade(S[2])+'</h3><div class="wh">'+pfChH(S,sk)+(sk>cur.a?'남은 '+n+'번 · ':''+n+'번 · ')+(stop<cur.b?stop+'까지(등급 상한)':cur.b+'까지')+(S[5]?' · '+esc(S[5]):'')+'</div>';
   h+='<div class="pfmn"><span class="pml">'+n+'번에</span>'+pfMats(S[4]).map(([nm,q])=>{const t=q*n,hv=pfHave(c,nm);return '<span class="pmat'+(hv>=t?' have':'')+'">'+(picoOf(nm)?'<span class="pic xs" style="background-image:url('+ICO(picoOf(nm))+')"></span>':'')+esc(nm)+'<em>×'+t+'</em>'+(hv?'<b class="hv">가진 것 '+hv+'</b>':'')+(PF_VN[nm]?'':ahTagNm(c,nm))+'</span>'}).join('')+'</div>';
   /* 등급 상한에 가까우면 다음 등급 배우러 가기 */
   if(cap<300&&sk>=cap-25){const r=PF_CAP.indexOf(cap)+2;const rq=PF_REQ[r-1];const bk=pfBook(P,r);const tr=bk?null:pfTr(c,P,r)[0];const lvOk=c.lv>=rq[0];
@@ -8129,8 +8251,9 @@ function pfFastH(c,P0,P,sk,cap,sh){const M=(typeof PROFS_M!=='undefined'&&PROFS_
 function pfFastTips(F,M){const T=(F.tips||[]);return T.length?'<div class="pftip pfqtip"><b>빨리 올리는 팁</b>'+T.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div>':''}
 /* 단계 탭: 끝낸 단계는 접고, 지금 단계부터 */
 function pfStepsH(c,P,sk,cap){let h='';
+  if(P.steps&&P.steps.some(s=>s[8]&&s[8].co))h+='<div class="pfleg"><span><i style="background:#ff8040"></i>주황 매번 1점</span><span><i style="background:#ffd23c"></i>노랑 자주</span><span><i style="background:#40c040"></i>초록 가끔</span><span><i style="background:#808080"></i>회색 안 올라요</span><span>· 횟수는 포에버 색으로 센 어림</span></div>';
   if(P.steps){const R=pfRem(P,sk,300);const done=R.filter(x=>!x.n);const row=x=>{const S=x.s;const now=x.n&&x.a<=Math.max(sk,1)&&sk<x.b;
-      return '<div class="pr2 pfr'+(now?' now':'')+(x.n?'':' done')+'"><span class="pl">'+x.a+'<i>–</i>'+x.b+'</span><span class="m">'+(now?'<i class="pfrp"><i style="width:'+Math.round(100*(Math.max(sk,x.a)-x.a)/Math.max(1,x.b-x.a))+'%"></i></i>':'')+'<span class="l1 pmk">'+pMade(S[2])+'<span class="cnt">'+(x.n&&x.n<S[3]?'남은 '+x.n+' / ':'')+S[3]+'번</span>'+(S[6]&&S[6][0]==='i'?'<span class="nt">'+esc(pfKn(P,S))+'</span>':'')+(S[5]?'<span class="nt">'+esc(S[5])+'</span>':'')+'</span><span class="pmats"><span class="pml">1번에</span>'+(x.n>1&&!/\//.test(S[4])?pfMats(S[4]).map(([nm,q])=>pMat1(nm+' '+q+' (모두 '+(q*x.n).toLocaleString()+')')).join(''):pMats(S[4]))+'</span></span></div>'};
+      return '<div class="pr2 pfr'+(now?' now':'')+(x.n?'':' done')+'"><span class="pl">'+x.a+'<i>–</i>'+x.b+'</span><span class="m">'+(now?'<i class="pfrp"><i style="width:'+Math.round(100*(Math.max(sk,x.a)-x.a)/Math.max(1,x.b-x.a))+'%"></i></i>':'')+'<span class="l1 pmk">'+pMade(S[2])+'<span class="cnt">'+(x.n&&x.n<S[3]?'남은 '+x.n+' / ':'')+S[3]+'번</span>'+(S[6]&&S[6][0]==='i'?'<span class="nt">'+esc(pfKn(P,S))+'</span>':'')+(S[5]?'<span class="nt">'+esc(S[5])+'</span>':'')+'</span>'+pfCbH(S)+'<span class="pmats"><span class="pml">1번에</span>'+(x.n>1&&!/\//.test(S[4])?pfMats(S[4]).map(([nm,q])=>pMat1(nm+' '+q+' (모두 '+(q*x.n).toLocaleString()+')')).join(''):pMats(S[4]))+'</span></span></div>'};
     if(done.length)h+='<details class="pfdone"><summary>끝낸 단계 '+done.length+'개<i>⌄</i></summary>'+done.map(row).join('')+'</details>';
     const L=R.filter(x=>x.n);h+=L.slice(0,4).map(row).join('');if(L.length>4)h+='<details class="pfdone pflater"><summary>그 뒤 단계 '+(L.length-4)+'개 · '+L[4].a+'–300<i>⌄</i></summary>'+L.slice(4).map(row).join('')+'</details>'}
   if(P.gather)h+=P.gather.map((g,i,GA)=>'<div class="pr2 pfr'+(+g[0]<=sk&&!(GA[i+1]&&+GA[i+1][0]<=sk)?' now':'')+'"><span class="pl">'+g[0]+'</span><span class="m"><span class="l1"><b>'+esc(g[1])+'</b></span><span class="rg">'+esc(g[2])+'</span></span></div>').join('');

@@ -2663,6 +2663,19 @@ h4.pfg{margin:12px 0 4px;font-size:13px;color:#e8c06a}h4.pfg small{font-weight:4
 .dgtr.bdr .bq{flex:none;font-size:12.5px;color:#c8bda6;font-variant-numeric:tabular-nums}.dgtr.bdr .dt{font-size:13px;min-width:4.2em;text-align:right}
 /* 전문기술 루트 고르기(Method / 원래 루트) · 장보기 목표 숫자 · 목표까지 만들 것 */
 .flt2.pfrt{align-items:center;margin:6px 0 2px}.flt2.pfrt>span{font-size:12px;color:var(--mute);margin-right:2px}
+.pfrcs{margin:8px 0 2px}.pfrch{display:flex;align-items:baseline;gap:7px;font-size:11.5px;color:var(--mute);margin-bottom:5px}.pfrch b{color:var(--gold);font-size:12.5px}
+/* 2026-12-17 「루트도 여러개」: 루트 카드(📘 Method · 📗 원래 · 💰 가장 싼 · ⚡ 가장 빠른 · 🌾 직접 파밍 · 🪙 팔면서) — 옆으로 밀어 고름 */
+.pfrcw{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:1px 1px 3px}.pfrcw::-webkit-scrollbar{display:none}
+.pfrc{flex:0 0 auto;min-width:82px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:6px 9px 6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);text-align:left;font:inherit;cursor:pointer}
+.pfrc i{font-style:normal;font-size:15px;line-height:1.15}.pfrc b{font-size:12.5px;white-space:nowrap}.pfrc small{font-size:11px;color:var(--mute);white-space:nowrap}.pfrc em{font-style:normal;font-size:11px;color:var(--gold2);white-space:nowrap}
+.pfrc.on{border-color:var(--gold);background:linear-gradient(180deg,rgba(232,192,106,.2),var(--panel2));box-shadow:0 0 0 1px var(--gold) inset}
+.pfrnote{font-size:11.5px;color:var(--mute);margin-top:3px;line-height:1.4}.pfrnote b{color:#e8a35a;font-weight:700}
+/* 단계 색 막대: 주황(매번 1점)·노랑·초록(가끔)·회색(안 오름) + 🔧 고친 표시 */
+.pfcbw{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;margin:3px 0 1px}.pfcb{display:flex;width:120px;height:5px;border-radius:3px;overflow:hidden;background:#3a3a3a}
+.pfcb i{display:block;height:100%}.pfcb .o{background:#ff8040}.pfcb .y{background:#ffd23c}.pfcb .g{background:#40c040}.pfcb .x{background:#808080}
+.pfbx{font-size:10.5px;padding:1px 6px;border-radius:8px;background:rgba(232,163,90,.16);color:#e8a35a;white-space:nowrap}
+.pfch{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:9px;margin-right:6px;color:#1a140a;background:#ff8040}.pfch.y{background:#ffd23c}.pfch.g{background:#40c040}.pfch.x{background:#999}
+.pfleg{display:flex;flex-wrap:wrap;gap:4px 9px;font-size:11px;color:var(--mute);margin:2px 0 7px}.pfleg i{display:inline-block;width:11px;height:6px;border-radius:2px;margin-right:3px;vertical-align:middle}
 .flt2 .pftg{display:flex;align-items:center;gap:4px;height:30px;padding:0 4px 0 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute);font-size:12.5px}
 .flt2 .pftg.on{border-color:var(--gold2);color:var(--gold);background:#3a2c16}
 .flt2 .pftg input{width:54px;height:24px;border:0;border-radius:999px;background:rgba(255,255,255,.06);color:inherit;font:inherit;text-align:center}
