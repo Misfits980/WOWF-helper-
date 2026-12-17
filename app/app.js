@@ -7043,31 +7043,40 @@ function dgRcp(g){if(g&&g.drp)return ddJump(g);const R=g&&g.rcp;if(!R||!PV)retur
    종류 b 보스 · r 희귀 몹 · n 몹 · o 물건(상자·책) · a 던전 아무 몹 */
 const DDQ='pcurel',DDP={'연금술':'alch','대장기술':'bs','마법부여':'ench','기계공학':'eng','가죽세공':'lw','재봉술':'tail','요리':'cook','응급치료':'fa','채광':'mine','약초채집':'herb','무두질':'skin','낚시':'fish'};
 const DDK={b:'👹',r:'⭐',n:'🗡️',o:'📦',a:'🗡️'};
-function ddMobs(M,key,max){max=max||3;const all=ui.ddx&&ui.ddx[key];const L=all?M:M.slice(0,max);
-  return L.map(m=>'<span class="ddm k'+m[0]+(m[3]?'':' unk')+'"'+(m[3]?'':' title="이 날개 몹인지 자료에 없어요"')+'>'+DDK[m[0]]+' '+esc(m[1])+(m[3]?'':' ?')+'</span>').join('')
-   +(M.length>max?'<button class="ddm more" data-a="ddx" data-k="'+key+'">'+(all?'접기':'+'+(M.length-max)+'곳')+'</button>':'')}
+function ddMobs(M,key,max,nm){max=max||2;const all=ui.ddx&&ui.ddx[key];const S=M.slice().sort((a,b)=>b[3]-a[3]);const L=all?S:S.slice(0,max);/* 12/17 정리: 날개 확실한 것 먼저 · 「?」 글자 대신 점선만 · 템과 같은 이름 물건은 「던전 안 물건」 */
+  return L.map(m=>{const same=m[0]==='o'&&nm&&m[1]===nm;const tip=same?'같은 이름의 물건을 열거나 주워서 얻어요':m[3]?'':'같은 건물 다른 날개 몹일 수도 있어요';
+    return '<span class="ddm k'+m[0]+(m[3]?'':' unk')+'"'+(tip?' title="'+tip+'"':'')+'>'+DDK[m[0]]+' '+esc(same?'던전 안 물건':m[1])+'</span>'}).join('')
+   +(S.length>max?'<button class="ddm more" data-a="ddx" data-k="'+key+'">'+(all?'접기':'+'+(S.length-max)+'곳')+'</button>':'')}
+/* 카드 안 한 줄: 왼쪽 작은 이름표(숙련·퀘스트·얻는 곳) + 칩 — 칩이 넘치면 이름표 오른쪽 칸 안에서만 줄바꿈 */
+const ddLn=(lb,h)=>h?'<span class="ddln"><i>'+lb+'</i><span class="dds">'+h+'</span></span>':'';
 function ddJump(g){const D=g.drp;const nr=(D.r||[]).length,nq=(D.q||[]).filter(r=>r[3].some(q=>q[3]!=='horde')).length;if(!nr&&!nq)return '';
   return '<button class="rcp2 ddgo" data-a="ddgo"><span class="ic" style="background-image:url('+ICO('inv_scroll_03')+')"></span><span class="m"><b>'+[nr?'📜 도안 '+nr:'',nq?'📦 퀘스트 템 '+nq:''].filter(Boolean).join(' · ')+'</b><small>떨구는 몹·확률은 「템」 칸에 정리했어요</small></span><i>›</i></button>'}
 function ddRcp(c,g,sl){const R=(g&&g.drp&&g.drp.r)||[];if(!R.length)return '';const mine=p=>myProf(c,p);
   const ps=[...new Set(R.map(r=>r[3]))];const cnt=p=>R.filter(r=>r[3]===p).length;ps.sort((a,b)=>(mine(b)-mine(a))||(cnt(b)-cnt(a)));
   const nMy=R.filter(r=>mine(r[3])).length,nRate=R.filter(r=>r[6]!=null).length;const openAll=!nMy&&R.length<=10;
   const row=r=>{const sk=pfSk(c,{ko:r[3]}).v;const ok=mine(r[3])&&sk!=null&&sk>=r[4];const q=DDQ[r[5]]||'c';
-    return '<div class="ddr'+(mine(r[3])?' my':'')+'"><span class="ic q-'+q+'" style="background-image:url('+ICO(r[2]||'inv_scroll_03')+')"></span><span class="m"><b class="q'+q+'" title="'+esc(r[1])+'">'+esc(String(r[1]).replace(/^[^:：]{1,6}[:：]\s*/,''))+'</b><span class="dds"><span class="ddk'+(ok?' ok':'')+'">🎓 '+r[4]+(mine(r[3])&&sk!=null&&!ok?' · 지금 '+sk:'')+'</span>'+(r[7]?'<span class="ddn">🆕 포에버</span>':'')+ddMobs(r[8],'r'+r[0])+'</span></span><em class="ddp'+(r[6]!=null?'':' none')+'">'+(r[6]!=null?r[6]+'%':'안 알려짐')+'</em></div>'};
+    return '<div class="ddr'+(mine(r[3])?' my':'')+'"><span class="ic q-'+q+'" style="background-image:url('+ICO(r[2]||'inv_scroll_03')+')"></span><span class="m"><b class="q'+q+'" title="'+esc(r[1])+'">'+esc(String(r[1]).replace(/^[^:：]{1,6}[:：]\s*/,''))+'</b>'+ddLn('숙련','<span class="ddk'+(ok?' ok':'')+'">🎓 '+r[4]+(mine(r[3])&&sk!=null&&!ok?' · 지금 '+sk:'')+'</span>'+(r[7]?'<span class="ddn">🆕 포에버</span>':''))+ddLn('얻는 곳',ddMobs(r[8],'r'+r[0],2,r[1]))+'</span><em class="ddp'+(r[6]!=null?'':' none')+'">'+(r[6]!=null?r[6]+'%':'안 알려짐')+'</em></div>'};
   return '<div class="bs2 dd2" id="dd2"><div class="h"><span class="por" style="background-image:url('+ICO('inv_scroll_03')+')"></span><span class="m"><b>📜 이 던전 도안 '+R.length+'</b><small>몹·보스가 떨구는 도안·도면·주문식'+(nRate?' · 확률 아는 것 '+nRate:'')+'</small></span><span class="cnt'+(nMy?'':' none')+'">'+(nMy?'내 전문기술 '+nMy:'내 전문기술 없음')+'</span></div>'
    +ps.map(p=>{const L=R.filter(r=>r[3]===p);const ok=sl+'|'+p;const op=ui.ddo&&ui.ddo[ok]!=null?ui.ddo[ok]:(mine(p)||openAll||ps.length===1);/* 펼침은 ui.ddo에 — <details>였으면 「+N곳」 누를 때 다시 그려져 닫혔음 */
      return '<div class="ddg'+(op?' on':'')+'"><button class="ddgh" data-a="ddo" data-k="'+esc(ok)+'">'+(DDP[p]?pIco(DDP[p]):'')+'<b>'+esc(p)+'</b><span class="n">'+L.length+'</span>'+(mine(p)?'<em>내 전문기술</em>':'')+'<span class="ics">'+(op?'':L.slice(0,4).map(r=>'<span class="ic" style="background-image:url('+ICO(r[2]||'inv_scroll_03')+')"></span>').join(''))+'</span><i>⌄</i></button>'+(op?'<div class="ddl">'+L.map(row).join('')+'</div>':'')+'</div>'}).join('')
    +'</div>'}
-function ddQi(c,g){const Q=((g&&g.drp&&g.drp.q)||[]).map(r=>[r,r[3].filter(q=>q[3]!=='horde')]).filter(x=>x[1].length);if(!Q.length)return '';
+function ddQi(c,g,sl){const Q=((g&&g.drp&&g.drp.q)||[]).map(r=>[r,r[3].filter(q=>q[3]!=='horde')]).filter(x=>x[1].length);if(!Q.length)return '';
   const qd=id=>{const q=typeof QDB!=='undefined'&&QDB&&QDB.get(+id);return !!(q&&mqDone(c,q))};const done=x=>x[1].every(q=>qd(q[0]));
-  const S=Q.slice().sort((a,b)=>done(a)-done(b));const left=Q.filter(x=>!done(x)).length;const nSt=Q.filter(x=>x[1].some(q=>q[2]==='start')).length;
-  const qchip=q=>{const dn=qd(q[0]);const has=typeof QDB!=='undefined'&&QDB&&QDB.get(+q[0]);const t=(dn?'✅ ':q[2]==='start'?'❗ ':'📜 ')+esc(q[1])+(q[2]==='start'?' <span class="st">시작</span>':'');
+  const A=Q.filter(x=>!done(x)),D=Q.filter(done);const left=A.length;const nSt=Q.filter(x=>x[1].some(q=>q[2]==='start')).length;
+  const qchip=q=>{const dn=qd(q[0]);const has=typeof QDB!=='undefined'&&QDB&&QDB.get(+q[0]);const t=(dn?'✅ ':'')+esc(q[1])+(q[2]==='start'?' <span class="st">시작</span>':'');
     return has?'<button class="ddq'+(dn?' dn':'')+'" data-a="qopen" data-k="'+q[0]+'">'+t+'</button>':'<span class="ddq'+(dn?' dn':'')+'">'+t+'</span>'};
   const row=x=>{const r=x[0],QQ=x[1];const k='q'+r[0];const all=ui.ddx&&ui.ddx[k+'q'];const QL=all?QQ:QQ.slice(0,2);
-    return '<div class="ddr qi'+(done(x)?' dn':'')+'"><span class="ic q-c" style="background-image:url('+ICO(r[2]||'inv_misc_questionmark')+')"></span><span class="m"><b>'+esc(r[1])+'</b><span class="dds">'+QL.map(qchip).join('')+(QQ.length>2?'<button class="ddm more" data-a="ddx" data-k="'+k+'q">'+(all?'접기':'+퀘스트 '+(QQ.length-2))+'</button>':'')+'</span><span class="dds">'+ddMobs(r[4],k)+'</span></span></div>'};
-  return '<div class="bs2 dd2 ddqi"><div class="h"><span class="por" style="background-image:url('+ICO('inv_misc_bag_10')+')"></span><span class="m"><b>📦 퀘스트 템 '+Q.length+'</b><small>퀘스트에 쓰는 템을 떨구는 몹·물건'+(nSt?' · ❗ 퀘스트 시작 템 '+nSt:'')+'</small></span><span class="cnt'+(left?'':' none')+'">'+(left?'아직 '+left:'다 했어요')+'</span></div>'
-   +'<div class="ddl">'+S.map(row).join('')+'</div></div>'}
-function ddBlock(c,d){if(!DGG){dggLoad();return ''}const g=DGG[d.slug];if(!g||!g.drp)return '';const h=ddRcp(c,g,d.slug)+ddQi(c,g);if(!h)return '';
-  return h+'<p class="mute src ddsrc">몹·물건은 포에버 퀘스트 자료(Questie), 도안 목록은 wythic 포에버 전문기술 자료예요. 확률은 와우헤드 집계(와우보초 정리)에 있는 것만 적었고, 나머지는 「안 알려짐」 · ? 는 어느 날개 몹인지 자료에 없는 것</p>'}
+    return '<div class="ddr qi'+(done(x)?' dn':'')+'"><span class="ic q-c" style="background-image:url('+ICO(r[2]||'inv_misc_questionmark')+')"></span><span class="m"><b>'+esc(r[1])+'</b>'
+     +ddLn('퀘스트',QL.map(qchip).join('')+(QQ.length>2?'<button class="ddm more" data-a="ddx" data-k="'+k+'q">'+(all?'접기':'+'+(QQ.length-2)+'개')+'</button>':''))
+     +ddLn('얻는 곳',ddMobs(r[4],k,2,r[1]))+'</span></div>'};
+  /* 끝낸 퀘스트 템은 흐리게 섞어 두지 않고 맨 아래 「끝낸 퀘스트 템」 한 줄로 접어 둠 */
+  const dk='qd|'+(sl||''),dOpen=!!(ui.ddx&&ui.ddx[dk]);
+  return '<div class="bs2 dd2 ddqi"><div class="h"><span class="por" style="background-image:url('+ICO('inv_misc_bag_10')+')"></span><span class="m"><b>📦 퀘스트 템 '+Q.length+'</b><small>퀘스트에 쓰는 템을 떨구는 몹·물건'+(nSt?' · 「시작」 템 '+nSt+'은 주우면 퀘스트가 시작돼요':'')+'</small></span><span class="cnt'+(left?'':' none')+'">'+(left?'아직 '+left:'다 했어요')+'</span></div>'
+   +(A.length?'<div class="ddl">'+A.map(row).join('')+'</div>':'')
+   +(D.length?'<button class="ddfold'+(dOpen?' on':'')+'" data-a="ddx" data-k="'+esc(dk)+'">✅ 끝낸 퀘스트 템 '+D.length+'<i>⌄</i></button>'+(dOpen?'<div class="ddl dnl">'+D.map(row).join('')+'</div>':''):'')
+   +'</div>'}
+function ddBlock(c,d){if(!DGG){dggLoad();return ''}const g=DGG[d.slug];if(!g||!g.drp)return '';const h=ddRcp(c,g,d.slug)+ddQi(c,g,d.slug);if(!h)return '';
+  return h+'<p class="mute src ddsrc">몹·물건은 포에버 퀘스트 자료(Questie), 도안 목록은 wythic 포에버 전문기술 자료예요. 확률은 와우헤드 집계(와우보초 정리)에 있는 것만 적었고, 나머지는 「안 알려짐」 · 점선 칩은 같은 건물 다른 날개 몹일 수도 있는 것</p>'}
 function dgPrep(g){if(!g)return '';return (g.prep&&g.prep.length?'<details class="warn2"><summary><span class="ic" style="background-image:url('+ICO('inv_misc_book_09')+')"></span>들어가기 전에 알아 둘 것 '+g.prep.length+'개<i>⌄</i></summary><ul>'+g.prep.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>':'')+(g.src?'<p class="mute src">📝 '+esc(g.src)+'</p>':'')}
 /* 미리보기 던전 지도(와우보초식): 길(입구→보스) · 풀 번호(길 따라 묶은 추정) · 몹마다 종족 그림 · 순찰 움직임 · 확대·크게 보기 */
 const MTY={1:'짐승',2:'용족',3:'악마',4:'정령',5:'거인',6:'언데드',7:'인간형',9:'기계',10:'토템'};
