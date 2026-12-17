@@ -3351,3 +3351,4 @@ button.ahrcp{cursor:pointer}button.ahrcp:active{background:rgba(255,255,255,.04)
 .ahtmd .ahtmpf{margin:4px 0 8px}
 .ahtmd .ahtmpr+.ahtmpr{margin-top:6px}
 .ahtmsec .ahfn{margin:9px 0 0}
+/* 자세히 창 「어디서 얻나요」 T1 증표 줄: .src b{display:block} 때문에 🐉 · 우두머리 이름 · 레이드가 세 줄로 갈라지던 것 → 한 줄로 */.src.t1s .nm{font-size:13px;line-height:1.7}.src.t1s .nm b{display:inline;font-size:inherit;color:var(--gold)}.src.t1s .nm small{color:var(--mute);font-weight:400;font-size:11.5px}
