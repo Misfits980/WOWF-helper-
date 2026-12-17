@@ -722,7 +722,7 @@ function armRqIn(){if(!ARMRQ.length)return '';const now=Date.now();
     const T={in:['ok','✅','친구 칸에 들어갔어요'],soon:['ok','⏳','확인됐어요 · 장비 읽는 중'],nf:['bad','❔','전투정보실에서 못 찾았어요 · 이름·서버 확인'],bad:['bad','⚠️','모양이 틀렸어요'],full:['wait','📦','명단이 꽉 차 기다리는 중'],wait:['wait','🔄','확인 기다리는 중'+(x.t?' · '+(m<1?'방금':m+'분 전')+' 보냄':'')]}[s];
     return '<span class="armrqi '+T[0]+'"><i>'+T[1]+'</i><b>'+esc(x.n)+'</b><small>'+T[2]+'</small></span>'}).join('')+'</div>'}
 /* 등록 칸 (설정·친구 칸 같이): 지역 · 이름-서버 · 보내기 + 공개 안내 한 줄 */
-function armRqForm(){return '<div class="armrq"><select class="inp" data-c="armrgn" aria-label="지역"><option value="kr">한국</option><option value="us">미국</option><option value="eu">유럽</option><option value="tw">대만</option></select><input class="inp" maxlength="40" autocomplete="off" placeholder="이름-서버 (예: 개추-피추)" data-c="armrqn" aria-label="캐릭터 이름-서버"><button class="btn sm" data-a="armrq">올리기</button></div>'
+function armRqForm(){return '<div class="armrq"><select class="inp" data-c="armrgn" aria-label="지역"><option value="kr">한국</option><option value="us">미국</option><option value="eu">유럽</option><option value="tw">대만</option></select><input class="inp" maxlength="40" autocomplete="off" placeholder="예: 개추-피추" data-c="armrqn" aria-label="캐릭터 이름-서버"><button class="btn sm" data-a="armrq">올리기</button></div>'
   +'<p class="armpub">🔓 올리면 캐릭터 이름·레벨·착용 장비가 와포 도우미를 쓰는 모든 사람의 친구 칸에 보여요</p>'}
 function armBox(c){const A=c&&ARM[c.arm];
   let h='<h3>⚔️ 전투정보실 연결</h3>';
@@ -1813,20 +1813,21 @@ function frView(c){if(!ARM_OK)return '<p class="note">전투정보실 자료를 
   let h='<div class="card frme">'+clsIcon(c.cls)+'<span class="m"><b>나 ('+esc(c.name||CINFO[c.cls][0])+')</b><span>'+c.lv+' · '+esc((specOf(c)||{}).name||'')+' '+esc(CINFO[c.cls][0])+'</span></span><span class="frs"><b>'+Math.round(eqScore(c))+'</b><small>장비 점수</small></span></div>';
   h+=frReg(c);
   if(!all.length)return h+'<div class="card"><p class="note">아직 친구 칸에 올라온 캐릭터가 없어요. 위에서 내 캐릭터를 올리면 다른 사람들 친구 칸에도 떠요.</p></div>';
-  return h+frBar(c,all)+'<div id="frlist">'+frListHtml(c)+'</div>'}
+  return h+(all.length>FR_BAR?frBar(c,all):'')+'<div id="frlist">'+frListHtml(c)+'</div>'}
 /* 내 캐릭터 올리기: 내 캐릭터(전투정보실 연결)가 명단에 없으면 펼쳐 둠 · 있으면 한 줄 + 접어 둔 「다른 캐릭터 올리기」 */
-function frReg(c){const inR=!!(c.arm&&ARM[c.arm]);const pend=ARMRQ.length>0;const open=!inR||pend||ui.frregOpen;
+function frReg(c){const inR=!!(c.arm&&ARM[c.arm]);const pend=ARMRQ.length>0;const open=ui.frregOpen!=null?ui.frregOpen:pend;
   const head=inR?'<span class="frrgh"><i>✅</i><b>내 캐릭터가 친구 칸에 올라가 있어요</b><small>'+esc(ARM[c.arm].name)+(frRealm(c.arm)?' · '+esc(frRealm(c.arm)):'')+' · 다른 사람 친구 칸에도 보여요</small></span>'
     :'<span class="frrgh"><i>📝</i><b>친구 칸에 내 캐릭터 올리기</b><small>게임 캐릭터 이름-서버를 넣으면 확인 뒤 모두의 친구 칸에 떠요</small></span>';
-  return '<details class="card frrg'+(inR?' in':'')+'"'+(open?' open':'')+' data-k="frrg"><summary>'+head+'<span class="cv">⌄</span></summary><div class="frrgb">'+armRqForm()+armRqHtml()+'</div></details>'}
+  return '<details class="card frrg'+(inR?' in':'')+'"'+(open?' open':'')+' data-k="frrg"><summary data-a="frrgt">'+head+'<span class="cv">⌄</span></summary><div class="frrgb">'+armRqForm()+armRqHtml()+'</div></details>'}
 /* 찾기·거르기 막대: 이름 찾기 · 서버 · 정렬 / 전체·⭐·🆕 / 직업 아이콘 / 직업을 고르면 전문화, 아니면 역할 */
-function frBase(c,all,skip){const q=rlN(ui.frq);const sv=ui.frsv||'';const f=ui.frf||'';return all.filter(k=>{const A=ARM[k];
+function frBase(c,all,skip){if(all.length<=FR_BAR)return all.slice();if(all.length<=FR_CLS)skip='cl';const q=rlN(ui.frq);const sv=ui.frsv||'';const f=ui.frf||'';return all.filter(k=>{const A=ARM[k];
   if(q&&!rlN(A.name).includes(q)&&!k.includes(q))return false;if(sv&&rlN(frRealm(k))!==rlN(sv))return false;
   if(f==='pin'&&!frPinned(k))return false;if(f==='new'&&!frNew(ARML[k]||A))return false;
   if(skip!=='cl'&&ui.frcl&&A.cls!==ui.frcl)return false;
   if(skip!=='cl'&&skip!=='ro'&&ui.frro){const sp=frSpec(k);if(ui.frcl?sp!==ui.frro:(ROLE[A.cls+'/'+sp]||'')!==ui.frro)return false}
   return true})}
 const frFiltOn=()=>!!(ui.frq||ui.frsv||ui.frf||ui.frcl||ui.frro);
+/* 친구가 적으면(6명 이하) 찾기 막대 없이 예전처럼 카드만 · 직업·역할 줄은 9명부터 */const FR_BAR=6,FR_CLS=8;
 function frBar(c,all){const mine=rlN(ahRealm(c));const SV={};all.forEach(k=>{const r=frRealm(k);if(r)SV[r]=(SV[r]||0)+1});
   const svs=Object.keys(SV).sort((a,b)=>(rlN(b)===mine)-(rlN(a)===mine)||SV[b]-SV[a]||a.localeCompare(b,'ko'));
   let h='<div class="frbar"><input class="inp frq" type="search" maxlength="24" autocomplete="off" placeholder="🔎 친구 이름 찾기" value="'+esc(ui.frq||'')+'" data-c="frq" aria-label="친구 이름 찾기">'
@@ -1835,6 +1836,7 @@ function frBar(c,all){const mine=rlN(ahRealm(c));const SV={};all.forEach(k=>{con
   return h+'<div id="frchw">'+frChips(c,all)+'</div>'}
 function frChips(c,all){let h='';const B=frBase(c,all,'cl');const nPin=all.filter(frPinned).length,nNew=all.filter(k=>frNew(ARML[k]||ARM[k])).length;
   h+='<div class="chips frchips"><button class="chip'+(!ui.frf?' on':'')+'" data-a="frf" data-k="">전체 <span class="n">'+all.length+'</span></button><button class="chip'+(ui.frf==='pin'?' on':'')+'" data-a="frf" data-k="pin">⭐ 즐겨찾기 <span class="n">'+nPin+'</span></button>'+(nNew?'<button class="chip'+(ui.frf==='new'?' on':'')+'" data-a="frf" data-k="new">🆕 새로 온 <span class="n">'+nNew+'</span></button>':'')+'</div>';
+  if(all.length<=FR_CLS)return h;
   const CN={};B.forEach(k=>{const x=ARM[k].cls;CN[x]=(CN[x]||0)+1});
   h+='<div class="frcls">'+CL.filter(x=>CN[x]||ui.frcl===x).map(x=>'<button class="frcl'+(ui.frcl===x?' on':'')+'" data-a="frcl" data-k="'+x+'" title="'+CINFO[x][0]+'">'+clsIcon(x)+'<small>'+(CN[x]||0)+'</small></button>').join('')+'</div>';
   const B2=frBase(c,all,'ro');
@@ -9378,6 +9380,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='frsp'){const [kk,sp]=k.split('|');DB.frsp=DB.frsp||{};DB.frsp[kk]={s:sp,t:Date.now()};/* 예전 앱(다른 기기)도 읽게 지금 캐릭터 c.frsp에도 */c.frsp=c.frsp||{};c.frsp[kk]=sp;save();rerender(true);return}
   if(a==='frmore'){ui.frmore=k;rerender(true);return}
   /* 친구 칸 찾기·거르기·⭐ (공개용) */
+  if(a==='frrgt'){const d=b.closest('details');ui.frregOpen=!(d&&d.open);return}/* 접기·펴기는 브라우저가 함 — 다시 그릴 때 그대로 두려고 기억만 */
   if(a==='frpin'){DB.frpin=DB.frpin||{};const on=!frPinned(k);DB.frpin[k]={p:on?1:0,t:Date.now()};save();toast(on?'⭐ 즐겨찾기 · 맨 위에 보여요':'즐겨찾기에서 뺐어요');rerender(true);return}
   if(a==='frf'){ui.frf=ui.frf===k?'':(k||'');ui.frn=12;rerender(true);return}
   if(a==='frcl'){ui.frcl=ui.frcl===k?'':k;ui.frro='';ui.frn=12;rerender(true);return}
@@ -9547,7 +9550,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='unequip'){delete c.eq[k];save();rerender(true);return}
 });
 document.addEventListener('toggle',e=>{const t=e.target;if(t.classList&&t.classList.contains('qf')){if(t.open)ui.qopen=t.dataset.k;else if(ui.qopen===t.dataset.k)ui.qopen=null}},true);
-document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.k==='frrg'&&d.classList.contains('in'))ui.frregOpen=d.open},true);
 document.addEventListener('change',e=>{const t=e.target;const f=t.dataset.c;if(!f)return;const c=me();
   if(f==='frsv'||f==='frso'){ui[f]=t.value;ui.frn=12;rerender(true);return}
   if(f==='gcin'&&c){const k=t.dataset.k;const v=String(t.value||'').trim();c.gcIn=c.gcIn||{};if(v==='')delete c.gcIn[k];else if(k==='def')c.gcIn[k]=v.replace(/[^\d.,\s]/g,'');else{/* 「1,500」처럼 쉼표·띄어쓰기는 빼고 숫자로 — 숫자가 아니면 저장 안 하고 알림(예전엔 글자 그대로 저장돼 말없이 무시) */const s2=v.replace(/[,\s]/g,''),n=s2===''?NaN:+s2;if(isFinite(n))c.gcIn[k]=n;else{delete c.gcIn[k];toast('숫자만 넣어 주세요')}}save();rerender(true);return}
