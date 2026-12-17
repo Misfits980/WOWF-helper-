@@ -78,7 +78,7 @@
    "rep/2819",
    "감시자 평판",
    "https://www.method.gg/wow-forever/the-watchers-reputation-guide-and-all-reputation-rewards-in-wow-forever",
-   "2026-12-10"
+   "2026-12-11"
   ],
   [
    "rep/2765",
@@ -102,13 +102,25 @@
    "ony",
    "오닉시아 입장(비룡불꽃 아뮬렛)",
    "https://www.method.gg/wow-forever/onyxias-lair-attunement-in-wow-forever-how-to-get-the-drakefire-amulet",
-   "2026-11-23"
+   "2026-12-13"
   ],
   [
    "t05",
    "0티어·0.5티어 연계",
    "https://www.method.gg/wow-forever/dungeon-tier-sets-and-full-tier-dungeon-set-quest-chain-guide-in-wow-forever",
    "2026-12-07"
+  ],
+  [
+   "bdk",
+   "지하굴 마지막 3 우두머리 열기",
+   "https://www.method.gg/wow-forever/how-to-unlock-the-final-three-bosses-for-the-barrow-deeps-raid-in-wow-forever",
+   "2026-12-12"
+  ],
+  [
+   "reals",
+   "녹슨 언더마인 레알·레이드 전 장비",
+   "https://www.method.gg/wow-forever/tarnished-undermine-reals-in-wow-forever-how-to-farm-them-and-all-items",
+   "2026-12-16"
   ],
   [
    "prof/alch",
@@ -1356,7 +1368,7 @@
  "raid": {
   "u": "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair",
   "d": "2026-12-14",
-  "note": "Method 12/14 글: 하이잘 정상 13·지하굴 9·오닉시아 1 우두머리와 일반 몹 전리품 · 지하굴 뒤쪽 우두머리(감시자 평판으로 열림)는 Method 가 아직 찾는 중 · 한글 이름이 없는 새 템은 영어로 둬요",
+  "note": "Method 12/14 글: 하이잘 정상 13·지하굴 9·오닉시아 1 우두머리와 일반 몹 전리품 · 지하굴 마지막 3 우두머리(파편 퀘스트로 열림 · 로드맵 3단계)는 Method 가 아직 찾는 중 · 한글 이름이 없는 새 템은 영어로 둬요",
   "r": [
    {
     "n": "하이잘 정상",
@@ -2882,7 +2894,7 @@
         ""
        ]
       ],
-      "note": "Method 가 부위를 아직 안 적었어요 · 지하굴 마지막 3 우두머리는 감시자 평판이 있어야 열리고, 전리품은 찾는 대로 더한대요"
+      "note": "Method 가 부위를 아직 안 적었어요 · 지하굴 마지막 3 우두머리는 파편 다섯 개로 하는 퀘스트(「Brooch of the Wardens」)로 열고, 전리품은 찾는 대로 더한대요"
      },
      {
       "n": "Ravus and Darlissa",
@@ -2904,7 +2916,7 @@
         ""
        ]
       ],
-      "note": "Method 가 부위를 아직 안 적었어요 · 지하굴 마지막 3 우두머리는 감시자 평판이 있어야 열리고, 전리품은 찾는 대로 더한대요"
+      "note": "Method 가 부위를 아직 안 적었어요 · 지하굴 마지막 3 우두머리는 파편 다섯 개로 하는 퀘스트(「Brooch of the Wardens」)로 열고, 전리품은 찾는 대로 더한대요"
      },
      {
       "n": "Sonya Darkhallow",
@@ -2916,7 +2928,7 @@
         ""
        ]
       ],
-      "note": "Method 가 부위를 아직 안 적었어요 · 지하굴 마지막 3 우두머리는 감시자 평판이 있어야 열리고, 전리품은 찾는 대로 더한대요"
+      "note": "Method 가 부위를 아직 안 적었어요 · 지하굴 마지막 3 우두머리는 파편 다섯 개로 하는 퀘스트(「Brooch of the Wardens」)로 열고, 전리품은 찾는 대로 더한대요"
      },
      {
       "n": "Umbrinoth",
@@ -2938,7 +2950,7 @@
         ""
        ]
       ],
-      "note": "Method 가 부위를 아직 안 적었어요 · 지하굴 마지막 3 우두머리는 감시자 평판이 있어야 열리고, 전리품은 찾는 대로 더한대요"
+      "note": "Method 가 부위를 아직 안 적었어요 · 지하굴 마지막 3 우두머리는 파편 다섯 개로 하는 퀘스트(「Brooch of the Wardens」)로 열고, 전리품은 찾는 대로 더한대요"
      },
      {
       "n": "일반 몹",
@@ -3841,7 +3853,7 @@
   },
   "ony": {
    "u": "https://www.method.gg/wow-forever/onyxias-lair-attunement-in-wow-forever-how-to-get-the-drakefire-amulet",
-   "d": "2026-11-23",
+   "d": "2026-12-13",
    "lv": 48,
    "q": [
     4182,
@@ -3865,6 +3877,7 @@
     "불타는 평원 모건의 망루에서 시작(48부터, 「꼬깃꼬깃한 쪽지」부터는 50)",
     "검은바위 나락에서 윈저 탈옥 호위 — 파티를 다 모은 뒤 반납해요",
     "스톰윈드 가장무도회 → 여명의 설원 마즈소릴 동굴 아래 파란 룬에서 헬레",
+    "가장무도회는 파티용 퀘스트인데, 스톰윈드 경비병이 몹을 같이 잡아 주기도 해요 (Method 12/13)",
     "마지막: 검은바위 첨탑 상층 사령관 드라키사스의 피 → 마즈소릴 → 「비룡불꽃 아뮬렛」 (얼라이언스 6~10시간)",
     "오닉시아는 T1 머리 증표가 나오는 곳이라 꼭 해 둬요"
    ]
@@ -3880,14 +3893,326 @@
     "다 하면 약 600~700골드, 12~20시간 · 끝내면 유산 점수 1"
    ]
   },
+  "bdk": {
+   "u": "https://www.method.gg/wow-forever/how-to-unlock-the-final-three-bosses-for-the-barrow-deeps-raid-in-wow-forever",
+   "d": "2026-12-12",
+   "sh": [
+    [
+     "한기포효",
+     277172,
+     "Corrupted Chillhowl Shard"
+    ],
+    [
+     "아메스랙스",
+     277179,
+     "Corrupted Amethrax Shard"
+    ],
+    [
+     "장로 얽힌발톱",
+     277175,
+     "타락한 얽힌발톱 파편"
+    ],
+    [
+     "공포직공 칼리스",
+     277174,
+     "Corrupted Dreadspinner Shard"
+    ],
+    [
+     "슬픔의 샘",
+     277178,
+     "Corrupted Sorrowful Shard"
+    ]
+   ],
+   "need": [
+    [
+     12360,
+     "아케이나이트 주괴",
+     2,
+     "inv_misc_stonetablet_05"
+    ],
+    [
+     16203,
+     "상급 영원의 정수",
+     1,
+     "inv_enchant_essenceeternallarge"
+    ],
+    [
+     277153,
+     "Intricate Filigree",
+     1,
+     "",
+     "감시자 우호적에 넬란나 킨아이에게서 사요"
+    ]
+   ],
+   "npc": "Thera Duskwhisper",
+   "loc": "여명의 설원 켈테릴 호수 · 감시자 보급관 넬란나 킨아이 바로 오른쪽 (52.9, 40.4)",
+   "q": "Secret of the Barrow Deeps",
+   "key": "Brooch of the Wardens",
+   "pts": [
+    "앞 다섯 우두머리가 저마다 다른 타락한 파편을 하나씩 떨어뜨려요",
+    "공격대에서 한 사람을 정해 파편 다섯 개를 모두 몰아 줘요",
+    "다섯 개를 합치면 「Corrupted Gemstone」이 되고, 이걸로 퀘스트가 시작돼요",
+    "Thera Duskwhisper에게 가서 「Secret of the Barrow Deeps」를 해요 — 위 재료 3가지가 필요해요",
+    "퀘스트 글로는 「Brooch of the Wardens」를 받아 Vord'anaar Prison 문 너머 깊은 곳으로 갈 수 있대요"
+   ],
+   "note": "이 뒤에 단계가 더 있는지는 Method도 아직 몰라요 · 마지막 3 우두머리 전리품도 아직 없어요"
+  },
+  "real": {
+   "u": "https://www.method.gg/wow-forever/tarnished-undermine-reals-in-wow-forever-how-to-farm-them-and-all-items",
+   "d": "2026-12-16",
+   "cap": 165,
+   "npc": "픽스 시직스",
+   "loc": "무법항 (28.4, 75.8)",
+   "how": [
+    "55레벨쯤 넘는 던전 우두머리가 대부분 1개씩 줘요 — 남작 리븐데어 2, 대군주 웜타라크·사령관 드라키사스·왕 고르독 3",
+    "우두머리마다 하루에 한 번만 줘요",
+    "픽스 시직스의 주간 퀘스트(「In Demand」)와 Undermine Satchel에서도 나와요"
+   ],
+   "dg": [
+    [
+     "scholomance",
+     13,
+     11
+    ],
+    [
+     "shapers-terrace",
+     10,
+     11
+    ],
+    [
+     "stratholme-live",
+     8,
+     11
+    ],
+    [
+     "lower-blackrock-spire",
+     10,
+     9
+    ],
+    [
+     "upper-blackrock-spire",
+     6,
+     9
+    ],
+    [
+     "stratholme-dead",
+     7,
+     8
+    ],
+    [
+     "blackmaw-hold",
+     7,
+     7
+    ],
+    [
+     "dire-maul-east",
+     5,
+     7
+    ],
+    [
+     "temple-of-atal-hakkar",
+     6,
+     5
+    ],
+    [
+     "dire-maul-west",
+     5,
+     5
+    ],
+    [
+     "dire-maul-north",
+     3,
+     4
+    ]
+   ],
+   "dgNote": "검은바위 나락은 아직 확인 중 · 시간당 수는 Method 어림이에요",
+   "it": [
+    [
+     "허리",
+     100,
+     [
+      [
+       272393,
+       "mage priest warlock"
+      ],
+      [
+       272394,
+       "priest"
+      ],
+      [
+       272395,
+       "rogue"
+      ],
+      [
+       272398,
+       "druid"
+      ],
+      [
+       272401,
+       "druid"
+      ],
+      [
+       272396,
+       "druid"
+      ],
+      [
+       272397,
+       "hunter"
+      ],
+      [
+       272402,
+       "shaman"
+      ],
+      [
+       272399,
+       "shaman"
+      ],
+      [
+       272410,
+       "shaman"
+      ],
+      [
+       272403,
+       "warrior"
+      ],
+      [
+       272405,
+       "paladin"
+      ],
+      [
+       272404,
+       "paladin"
+      ]
+     ]
+    ],
+    [
+     "장신구",
+     125,
+     [
+      [
+       272437,
+       ""
+      ],
+      [
+       272440,
+       ""
+      ],
+      [
+       272439,
+       ""
+      ],
+      [
+       272438,
+       ""
+      ]
+     ]
+    ],
+    [
+     "망토",
+     75,
+     [
+      [
+       272411,
+       ""
+      ],
+      [
+       272413,
+       ""
+      ],
+      [
+       272414,
+       ""
+      ],
+      [
+       272415,
+       ""
+      ]
+     ]
+    ],
+    [
+     "반지",
+     75,
+     [
+      [
+       272407,
+       ""
+      ],
+      [
+       272406,
+       ""
+      ],
+      [
+       272408,
+       ""
+      ],
+      [
+       272409,
+       ""
+      ]
+     ]
+    ],
+    [
+     "성물",
+     50,
+     [
+      [
+       272428,
+       "druid"
+      ],
+      [
+       272427,
+       "druid"
+      ],
+      [
+       272429,
+       "druid"
+      ],
+      [
+       272430,
+       "druid"
+      ],
+      [
+       272436,
+       "paladin"
+      ],
+      [
+       272435,
+       "paladin"
+      ],
+      [
+       272434,
+       "paladin"
+      ],
+      [
+       272433,
+       "shaman"
+      ],
+      [
+       272431,
+       "shaman"
+      ],
+      [
+       272432,
+       "shaman"
+      ]
+     ]
+    ]
+   ],
+   "tip": [
+    "165개까지만 들고 다녀요 — 넘으면 더 안 모이니 그 전에 써요",
+    "언더마인 장신구는 하나만 낄 수 있어요",
+    "언더마인 반지는 서로 다른 것 두 개면 같이 껴요",
+    "템은 모두 60레벨부터 써요"
+   ]
+  },
   "raid": [
    [
     "하이잘 정상",
     "T1 어깨·가슴·발 증표 · 하이잘의 수호자 평판 우두머리마다 275"
    ],
    [
-    "Barrow Deeps",
-    "감시자 평판 우두머리마다 770 → 평판 단계마다 인장"
+    "지하굴",
+    "감시자 평판 우두머리마다 770 → 평판 단계마다 인장 · 마지막 3 우두머리는 파편 퀘스트로 열어요"
    ],
    [
     "오닉시아의 둥지",
@@ -3898,13 +4223,84 @@
  },
  "rep": {
   "2819": {
-   "how": "60레벨 레이드 Barrow Deeps 우두머리마다 770, 일반 몹은 우호까지 · Unsullied Owl Statuette 반납 1500 · 보급관 넬란나 킨아이(여명의 설원 52.9, 40.4)",
+   "how": "60레벨 레이드 지하굴 앞 우두머리 다섯마다 770, 일반 몹은 약간 우호적까지 · 흠없는 작은 올빼미 조각상 반납 1500 · 보급관 넬란나 킨아이(여명의 설원 켈테릴 호수 52.9, 40.4) — 말을 걸면 평판이 생겨요",
    "rw": [
-    "우호·존경·매우 존경·확고한 동맹마다 인장 4가지(흉포함·영민함·결의·방비)",
-    "그 밖 보상: Intricate Filigree, Nelanna's Enchanted Jewel, 탈것 Gray Warden Saber"
+    "약간 우호적: 퀘스트 「보석의 반지」로 수습생 인장 하나",
+    "우호적·매우 우호적·확고한 동맹: 추적자·감시자·감시관 인장 — Nelanna's Enchanted Jewel로 반지를 올려요",
+    "우호적: Intricate Filigree(지하굴 열쇠 퀘스트 재료) · 확고한 동맹: 탈것 Gray Warden Saber"
+   ],
+   "st": [
+    [
+     5,
+     "퀘스트 「보석의 반지」로 하나 골라요",
+     [
+      275968,
+      275969,
+      275970,
+      275971
+     ],
+     97235
+    ],
+    [
+     6,
+     "Nelanna's Enchanted Jewel을 사서 반지를 올려요 · Intricate Filigree도 이때 사요",
+     [
+      275972,
+      275973,
+      275974,
+      275975
+     ],
+     0
+    ],
+    [
+     7,
+     "같은 보석으로 한 단계 더",
+     [
+      275976,
+      275977,
+      275979,
+      275980
+     ],
+     0
+    ],
+    [
+     8,
+     "마지막 단계 · 탈것 Gray Warden Saber도 이때",
+     [
+      275981,
+      275982,
+      275983,
+      275984
+     ],
+     0
+    ]
+   ],
+   "need": [
+    [
+     5,
+     3000
+    ],
+    [
+     6,
+     6000
+    ],
+    [
+     7,
+     12000
+    ],
+    [
+     8,
+     21000
+    ]
+   ],
+   "tip": [
+    "일반 몹은 약간 우호적까지만 오르니, 그 뒤엔 우두머리와 올빼미 조각상으로 올려요",
+    "조각상은 약간 우호적이 된 뒤에 내면 아깝지 않아요",
+    "유산 재능 「외교관」이 있으면 10% 더 받아요",
+    "Method에 값은 아직 없고, 반지를 올리는 정확한 방법도 자세히 안 적혀 있어요"
    ],
    "u": "https://www.method.gg/wow-forever/the-watchers-reputation-guide-and-all-reputation-rewards-in-wow-forever",
-   "d": "2026-12-10"
+   "d": "2026-12-11"
   },
   "2765": {
    "how": "하이잘 산 평판 퀘스트(대부분 150) · 60레벨 레이드 하이잘 정상 우두머리마다 275 · 보급관 릴린 스톤쏜·아이사라 나이트메도우(하이잘 산 70.9, 51.2)",

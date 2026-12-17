@@ -5578,7 +5578,7 @@ const FAC={
   809:{nm:'셴드랄라',lv:[54,60],how:'혈투의 전장 북쪽 퀘스트'},
   2747:{nm:'나무껍질 땅굴',lv:[54,60],how:'하이잘 산 나무껍질일족 퀘스트 · 브레루파에게 구슬 반복 반납'},
   2765:{nm:'하이잘의 수호자',lv:[54,60],how:'하이잘 산 평판 퀘스트(대부분 150) · 60레벨 레이드 하이잘 정상 우두머리마다 275 · 보급관 릴린 스톤쏜·아이사라 나이트메도우 · 제작 T1(어깨·손·다리·발)에 이 평판이 필요해요 (Method 12/10)'},
-  2819:{nm:'감시자',lv:[60,60],how:'60레벨 레이드 지하굴(Barrow Deeps) 우두머리마다 770 · 일반 몹은 우호까지 · Unsullied Owl Statuette 반납 1500 · 보급관 넬란나 킨아이(여명의 설원) · 단계마다 인장 4가지와 탈것 Gray Warden Saber (Method 12/10)'},
+  2819:{nm:'감시자',lv:[60,60],how:'60레벨 레이드 지하굴 앞 우두머리 다섯마다 770 · 일반 몹은 약간 우호적까지 · 흠없는 작은 올빼미 조각상 반납 1500 · 보급관 넬란나 킨아이(여명의 설원 켈테릴 호수) · 단계마다 반지가 올라가고 확고한 동맹에 탈것 Gray Warden Saber (Method 12/11)'},
   609:{nm:'세나리온 의회',lv:[55,60],how:'실리더스 퀘스트'},
   890:{nm:'은빛날개 파수대',lv:[10,60],pvp:1,how:'전쟁노래 협곡 전장'},
   509:{nm:'아라소르 연맹',lv:[20,60],pvp:1,how:'아라시 분지 전장'},
@@ -6732,7 +6732,7 @@ function methRoad(c){const R=typeof D_METH!=='undefined'&&D_METH.road;if(!R)retu
   const P1=c.t1q||{},t1N=X&&X.T.q?X.T.q.length:0,t1n=t1N?X.T.q.filter(r=>(P1[r[0]]|0)===3).length:0;
   const stg=L<58?0:L<60?1:2;
   const ST=[{ic:'ability_warrior_charge',nm:'레벨업',sm:L<58?L+' → 58':'✓ 지났어요',dn:L>=58,full:'58까지 레벨업',why:'지역 퀘스트를 하면서 그 지역 던전을 섞는 게 가장 빨라요. 직업 퀘스트와 추천 장비도 챙겨요.'},
-    {ic:'achievement_dungeon_gloryofthehero',nm:'58~60 준비',sm:(okP(ub)?1:0)+(okP(on)?1:0)+'/2 열쇠',dn:okP(ub)&&okP(on),full:'레이드 준비',why:'60 던전에서 0티어를 모으고, 레이드 전에 상층 열쇠·오닉시아 입장·0.5티어·평판을 챙겨요.'},
+    {ic:'achievement_dungeon_gloryofthehero',nm:'58~60 준비',sm:(okP(ub)?1:0)+(okP(on)?1:0)+'/2 열쇠',dn:okP(ub)&&okP(on),full:'레이드 준비',why:'60 던전에서 0티어를 모으고, 레이드 전에 상층 열쇠·오닉시아 입장·0.5티어·언더마인 레알 장비·평판을 챙겨요.'},
     {ic:'inv_misc_head_dragon_01',nm:'60 레이드',sm:t1N?'T1 '+t1n+'/'+t1N:'60',dn:!!t1N&&t1n===t1N,full:'60 레이드와 T1',why:'레이드에서 증표를 모아 퀘스트로 T1 세트로 바꿔요. 증표만으로는 안 바뀌어요.'}];
   let si=+ui.rdst;if(!(si>=0&&si<3))si=stg;const s=ST[si];
   let b='';
@@ -6758,11 +6758,33 @@ function methRoad(c){const R=typeof D_METH!=='undefined'&&D_METH.road;if(!R)retu
     b+=ch('rub','inv_jewelry_ring_01','상층 열쇠 「승천의 인장」',R.ubrs,ub,'Method 상층 열쇠');
     b+=ch('rony','inv_jewelry_talisman_11','오닉시아 입장 「비룡불꽃 아뮬렛」',R.ony,on,'Method 오닉시아 입장');
     b+=mrRow('rt05','inv_chest_plate03','0.5티어 연계',(T05.lv||58)+'레벨부터 · 0티어를 내고 바꾸는 4부 연계',(T05.lv||58)+'~',null,mrSteps((T05.pts||[]).slice(1))+'<div class="efft">'+go('quest:tier','티어 퀘스트 칸')+'</div>'+src(T05.u,'Method 0티어·0.5티어',T05.d),false,false);
+    /* 🪙 녹슨 언더마인 레알 (Method 12/16 글 · D_METH.road.real) — 레이드 전 장비. 내 직업이 못 쓰는 허리·성물은 뺌 */
+    {const RL=R.real;if(RL&&RL.dg){const G=RL.it.map(([sl,pr,A])=>[sl,pr,A.filter(([,w])=>!w||w.split(' ').includes(c.cls)).map(([id])=>IT.get(id)).filter(Boolean)]).filter(g=>g[2].length);const nI=G.reduce((a,g)=>a+g[2].length,0);
+      b+=mrRow('rreal','inv_misc_coin_02','녹슨 언더마인 레알로 레이드 전 장비','60 던전 우두머리가 줘요 · '+esc(RL.npc)+'(무법항) · 내 직업 템 '+nI+'개','최대 '+RL.cap,null,
+        '<p class="mr2h">🏰 많이 모이는 던전 <small>한 바퀴 · 시간당</small></p><div class="mr2dgs">'+RL.dg.map(([k,n,h])=>{const D=DG[k];return D?'<button class="mr2dg" data-a="dgo" data-k="'+k+'"><em>한 바퀴 '+n+'개</em><b>'+esc(D.ko)+'</b><small><i'+(h>=11?' class="on"':'')+'>시간당 '+h+'</i></small></button>':''}).join('')+'</div>'
+        +(RL.dgNote?'<p class="mr2n">'+esc(RL.dgNote)+'</p>':'')+mrSteps(RL.how)
+        +'<p class="mr2h">🛍 '+esc(RL.npc)+'에게서 사요 <small>'+esc(RL.loc)+' · 누르면 어디서·능력치</small></p>'
+        +G.map(([sl,pr,its])=>'<p class="mr2h mr2sl">'+esc(sl)+' <small>'+pr+'개씩</small></p>'+its.map(it=>'<button class="mr2li" data-a="info" data-k="'+it.id+'"><em>'+pr+'</em>'+itIcon(it)+'<span class="m"><b>'+itName(it)+'</b><small>'+itStats(it,c)+'</small></span></button>').join('')).join('')
+        +'<div class="mr2ex">'+(RL.tip||[]).map(t=>'<p>• '+esc(t)+'</p>').join('')+'</div>'+src(RL.u,'Method 언더마인 레알',RL.d),false,false)}}
     {const rp=[[529,'0.5티어 3·4부에 우호가 있어야 해요'],[2765,'제작 T1(어깨·손·다리·발)에 필요해요'],[2819,'레이드 인장 보상']].map(([id,why])=>{const F=FAC[id];return F?'<div class="mr2fac"><b>'+esc(F.nm)+'</b><span>'+esc(why)+'</span><small>'+esc((F.how||'').split(' · ').filter(x=>!(/제작 T1/.test(why)&&/제작 T1/.test(x))).join(' · '))+'</small></div>':''}).filter(Boolean);
       b+=mrRow('rrep','inv_misc_tournaments_banner_human','평판 '+rp.length+'곳','은빛 여명회 · 하이잘의 수호자 · 감시자','🏅',null,rp.join('')+'<div class="efft">'+go('home:rep','내 평판 보기')+'</div>',false,false)}}
   else{
     const RI=['achievement_zone_winterspring','inv_misc_bone_humanskull_01','inv_misc_head_dragon_01'];
     b+='<div class="mr2raid">'+(R.raid||[]).map((r,i)=>'<div><span class="mr2i" style="background-image:url('+ICO(/하이잘/.test(r[0])?'spell_nature_healingtouch':/오닉/.test(r[0])?'inv_misc_head_dragon_01':RI[i%3])+')"></span><span class="m"><b>'+esc(r[0])+'</b><small>'+esc(r[1])+'</small></span></div>').join('')+'</div>';
+    /* 🗝 지하굴 마지막 3 우두머리 열기 (Method 12/12 글 · D_METH.road.bdk) */
+    {const K=R.bdk;if(K&&K.sh)b+=mrRow('rbdk','inv_jewelry_talisman_08','지하굴 마지막 3 우두머리 열기','파편 5개 → 퀘스트 → '+esc(K.key),'🗝',null,
+      '<p class="mr2h">💎 앞 우두머리마다 파편 하나 <small>한 사람에게 몰아 줘요</small></p><div class="mr2dgs">'+K.sh.map(([bn,id,sn],i)=>'<div class="mr2dg"><em>파편 '+(i+1)+'</em><b>'+esc(bn)+'</b><small>'+esc(sn)+'</small></div>').join('')+'</div>'
+      +'<p class="mr2h">📜 「'+esc(K.q)+'」 재료 <small>'+esc(K.npc)+'에게</small></p>'+K.need.map(([id,nm,n,ic,how])=>'<div class="mr2li"><em>×'+n+'</em>'+(ic?'<span class="ic" style="background-image:url('+ICO(ic)+')"></span>':'<span class="ic empty">–</span>')+'<span class="m"><b>'+esc(nm)+'</b>'+(how?'<small>'+esc(how)+'</small>':'')+'</span></div>').join('')
+      +'<p class="mr2n">📍 '+esc(K.loc)+'</p>'+mrSteps(K.pts)+(K.note?'<div class="mr2ex"><p>'+esc(K.note)+'</p></div>':'')+src(K.u,'Method 지하굴 열기',K.d),false,false)}
+    /* 💍 감시자 반지 단계 (Method 12/11 글 · D_METH.rep['2819'].st) — 내 평판 단계에 ✓, 내 역할에 맞는 인장에 테두리 */
+    {const W=D_METH.rep&&D_METH.rep['2819'];if(W&&W.st){const r=(c.rep||[]).find(x=>x.id===2819||x.nm==='감시자'||x.nm==='The Watchers');const cur=r?r.st:0;const RN=k=>(REP_ST.find(x=>x[0]===k)||[])[1]||'';
+      const rr=c.drole==='hl'?'치유':c.drole==='tk'?'탱커':ROLE[c.cls+'/'+c.spec]||'',mi=rr==='치유'?2:rr==='탱커'?3:rr==='원거리 딜'?1:0,RL=['물리 딜','주문 딜','치유','방어'];
+      b+=mrRow('rwch','inv_jewelry_ring_25','감시자 반지 단계',(r?'지금 '+RN(cur)+' · ':'')+'평판 단계마다 반지가 한 단계씩',r?RN(cur):'💍',r?[Math.max(0,Math.min(4,cur-4)),4]:null,
+        W.st.map(([k,how,ids,qid])=>{const ok=cur>=k,R0=REP_ST.find(x=>x[0]===k),q=qid&&typeof QDB!=='undefined'&&QDB?QDB.get(qid):null;
+          return '<div class="mr2rs'+(ok?' ok':'')+'"><p><b>'+(ok?'✓ ':'')+esc(RN(k))+'</b>'+(R0?' <small>누적 '+R0[2].toLocaleString()+'점</small>':'')+'</p><small>'+esc(how)+'</small>'
+            +(q?'<button class="mr2nx" data-a="qopen" data-k="'+q.id+'"><span>'+(mqDone(c,q)?'✓ 끝냄':'퀘스트')+'</span><b>「'+esc(q.n)+'」</b><i>›</i></button>':'')
+            +'<div class="mr2rg">'+ids.map((id,i)=>{const it=IT.get(id);return it?'<button class="'+(i===mi?'me':'')+'" data-a="info" data-k="'+id+'" aria-label="'+esc(it.nm)+'">'+itIcon(it)+'<small>'+RL[i]+'</small></button>':''}).join('')+'</div></div>'}).join('')
+        +'<div class="mr2ex">'+(W.tip||[]).map(t=>'<p>• '+esc(t)+'</p>').join('')+'</div>'+src(W.u,'Method 감시자 평판',W.d),false,cur>=8)}}
     if(X&&X.T.q){b+='<p class="mr2h">🏆 내 T1'+(X.st?' 「'+esc(((typeof t1Var==='function'&&t1SetOf(t1Var(c.cls,c.spec)))||{}).n||X.st[0])+'」':'')+' <small>'+t1n+'/'+t1N+' 받음 · 점을 누르면 진행이 바뀌어요</small></p><div class="mr2t1">'+X.T.q.map(r=>{const v=P1[r[0]]|0;return '<button class="v'+v+'" data-a="t1q" data-k="'+esc(r[0])+'" aria-label="'+esc(r[0])+' 진행 바꾸기"><span>'+(v===3?'✓':v===2?'📜':v===1?'🎟':'')+'</span><b>'+esc(r[0])+'</b><small>'+esc(T1S[v].replace(/^\S+ /,''))+'</small></button>'}).join('')+'</div>'
       +'<div class="mr2ex"><p>레이드에서 <b>'+esc(X.gn)+'</b> 증표 → '+esc(X.T.npc)+'(하이잘 산)에게 내고 부위 퀘스트 → 60 던전 한 판</p></div>'}
     {const LB=typeof D_LEG!=='undefined'&&(D_LEG.builds||[]).find(x=>x.k==='raid');if(LB)b+='<div class="mr2ex"><p>✨ 60이 되면 유산 포인트를 던전·레이드 빌드('+LB.p.map(([k,v])=>legNd(k)[0]+' '+v).join(' · ')+')로 다시 찍어요 — 재능은 60에서 효과가 없어요</p></div>'}
