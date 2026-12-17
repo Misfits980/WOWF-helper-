@@ -1,6 +1,6 @@
 {
  "_": "Method(method.gg) 와우 포에버 가이드를 우리 말로 정리 — 원문 복사 없이 사실만, 항목마다 Method 링크. 2026-12-11 읽음. 고칠 때는 /mnt/project-files/wowf-method/tools/make_method.py 로 다시 만듦. 매주 확인: pages 의 날짜와 Method 「Last Updated」 비교",
- "read": "2026-12-11",
+ "read": "2026-12-17",
  "pages": [
   [
    "hub",
@@ -66,7 +66,7 @@
    "raid",
    "1페이즈 레이드 전리품",
    "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair",
-   "2026-12-10"
+   "2026-12-14"
   ],
   [
    "t1",
@@ -120,7 +120,7 @@
    "prof/bs",
    "대장기술 전문기술 루트",
    "https://www.method.gg/wow-forever/blacksmithing-in-wow-forever-leveling-guide-and-trainers",
-   "2026-11-06"
+   "2026-12-16"
   ],
   [
    "prof/ench",
@@ -174,7 +174,7 @@
    "prof/skin",
    "무두질 전문기술 루트",
    "https://www.method.gg/wow-forever/skinning-in-wow-forever-leveling-guide-skinning-items-enchants-trainers",
-   "2026-11-14"
+   "2026-12-13"
   ],
   [
    "prof/fish",
@@ -186,19 +186,19 @@
    "bis/warrior/fury",
    "warrior/fury 능력치·BiS",
    "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
-   "2026-11-30"
+   "2026-12-14"
   ],
   [
    "bis/warrior/arms",
    "warrior/arms 능력치·BiS",
    "https://www.method.gg/wow-forever/class-guides/arms-warrior/bis-gear-and-stats",
-   "2026-11-30"
+   "2026-12-14"
   ],
   [
    "bis/warrior/protection",
    "warrior/protection 능력치·BiS",
    "https://www.method.gg/wow-forever/class-guides/protection-warrior/bis-gear-and-stats",
-   "2026-11-30"
+   "2026-12-14"
   ],
   [
    "bis/paladin/holy",
@@ -246,7 +246,7 @@
    "bis/druid/restoration",
    "druid/restoration 능력치·BiS",
    "https://www.method.gg/wow-forever/class-guides/restoration-druid/bis-gear-and-stats",
-   "2026-11-30"
+   "2026-12-13"
   ],
   [
    "bis/hunter/beast-mastery",
@@ -354,7 +354,7 @@
    "bis/priest/discipline",
    "priest/discipline BiS (Icy Veins — Method 대신)",
    "https://www.icy-veins.com/wow-forever/discipline-priest-healer-pve-gear-best-in-slot",
-   "2026-12-06"
+   "2026-12-12"
   ],
   [
    "bis/priest/discipline/stat",
@@ -1355,8 +1355,8 @@
  },
  "raid": {
   "u": "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair",
-  "d": "2026-12-10",
-  "note": "Method 글은 우두머리 22라고 하지만 표에는 19만 있어요(작성 중인 글) · 포에버 새 템 이름은 한글이 아직 없어 영어로 둬요",
+  "d": "2026-12-14",
+  "note": "Method 12/14 글: 하이잘 정상 13·지하굴 9·오닉시아 1 우두머리와 일반 몹 전리품 · 지하굴 뒤쪽 우두머리(감시자 평판으로 열림)는 Method 가 아직 찾는 중 · 한글 이름이 없는 새 템은 영어로 둬요",
   "r": [
    {
     "n": "하이잘 정상",
@@ -1367,34 +1367,14 @@
       "en": "Bandalar",
       "i": [
        [
-        18202,
-        "Eskhandar's Left Claw",
-        "장착 무기 보조장비"
-       ],
-       [
-        278208,
-        "Seed of Eternity",
-        "장신구"
-       ],
-       [
         278206,
         "Dreamcaller's Visage",
         "머리 사슬"
        ],
        [
-        278207,
-        "Ironoak Breastplate",
-        "가슴 판금"
-       ],
-       [
-        278214,
-        "Rootbreaker Boots",
-        "발 판금"
-       ],
-       [
-        278209,
-        "Bandalar's Grasp",
-        "장착 무기 한손"
+        278212,
+        "Mantle of the Greatstag",
+        "어깨 가죽"
        ],
        [
         278215,
@@ -1402,9 +1382,14 @@
         "등"
        ],
        [
-        278213,
-        "Stormroot Bindings",
-        "손목 사슬"
+        278509,
+        "Vest of the Lightless Sky",
+        "가슴 가죽"
+       ],
+       [
+        278207,
+        "Ironoak Breastplate",
+        "가슴 판금"
        ],
        [
         278210,
@@ -1412,9 +1397,19 @@
         "손목 천"
        ],
        [
-        278519,
-        "Votive Ring",
-        "반지"
+        278213,
+        "Stormroot Bindings",
+        "손목 사슬"
+       ],
+       [
+        278205,
+        "Longwatch Handguards",
+        "손 사슬"
+       ],
+       [
+        278496,
+        "Starbreaker Gauntlets",
+        "손 사슬"
        ],
        [
         278204,
@@ -1427,14 +1422,9 @@
         "허리 판금"
        ],
        [
-        278509,
-        "Vest of the Lightless Sky",
-        "가슴 가죽"
-       ],
-       [
-        278202,
-        "Dreampiercer",
-        "양손 장창"
+        278203,
+        "Moonwoven Leggings",
+        "다리 천"
        ],
        [
         278211,
@@ -1442,24 +1432,34 @@
         "발 가죽"
        ],
        [
-        278205,
-        "Longwatch Handguards",
-        "손 사슬"
+        278214,
+        "Rootbreaker Boots",
+        "발 판금"
        ],
        [
-        278212,
-        "Mantle of the Greatstag",
-        "어깨 가죽"
+        278519,
+        "Votive Ring",
+        "반지"
        ],
        [
-        278203,
-        "Moonwoven Leggings",
-        "다리 천"
+        278208,
+        "Seed of Eternity",
+        "장신구"
        ],
        [
-        278496,
-        "Starbreaker Gauntlets",
-        "손 사슬"
+        278209,
+        "Bandalar's Grasp",
+        "장착 무기 한손"
+       ],
+       [
+        278202,
+        "Dreampiercer",
+        "양손 장창"
+       ],
+       [
+        18202,
+        "Eskhandar's Left Claw",
+        "장착 무기 보조장비"
        ]
       ]
      },
@@ -1468,59 +1468,9 @@
       "en": "Ancient of Decay",
       "i": [
        [
-        278251,
-        "Blightbark Hauberk",
-        "가슴 사슬"
-       ],
-       [
-        278270,
-        "Decayer's Drape",
-        "등"
-       ],
-       [
-        279486,
-        "Dynastic Breastplate",
-        "가슴 판금"
-       ],
-       [
-        278253,
-        "Fallen Grove Sabatons",
-        "발 판금"
-       ],
-       [
-        279485,
-        "Gloves of Unbound Thought",
-        "손 가죽"
-       ],
-       [
         278247,
         "Hood of Twisted Renewal",
         "머리 천"
-       ],
-       [
-        278511,
-        "Kaldorei Resistance Leggings",
-        "다리 사슬"
-       ],
-       [
-        278248,
-        "Leggings of Forgotten Duty",
-        "다리 가죽"
-       ],
-       [
-        278236,
-        "Robe of Withered Boughs",
-        "가슴 천"
-       ],
-       [
-        278240,
-        "Rootbound Girdle",
-        "허리 판금"
-       ],
-       [
-        278271,
-        "Seed of Unreason",
-        "목"
        ],
        [
         279484,
@@ -1528,9 +1478,59 @@
         "머리 천"
        ],
        [
-        278238,
-        "Thornrot Treads",
-        "발 사슬"
+        278237,
+        "Mask of Festering Madness",
+        "머리 가죽"
+       ],
+       [
+        278271,
+        "Seed of Unreason",
+        "목"
+       ],
+       [
+        278270,
+        "Decayer's Drape",
+        "등"
+       ],
+       [
+        278236,
+        "Robe of Withered Boughs",
+        "가슴 천"
+       ],
+       [
+        278251,
+        "Blightbark Hauberk",
+        "가슴 사슬"
+       ],
+       [
+        279486,
+        "Dynastic Breastplate",
+        "가슴 판금"
+       ],
+       [
+        278250,
+        "Sporebloom Bracers",
+        "손목 가죽"
+       ],
+       [
+        279485,
+        "Gloves of Unbound Thought",
+        "손 가죽"
+       ],
+       [
+        278239,
+        "Grips of Fading Life",
+        "손 판금"
+       ],
+       [
+        278497,
+        "Cord of Ancient Burden",
+        "허리 가죽"
+       ],
+       [
+        278240,
+        "Rootbound Girdle",
+        "허리 판금"
        ],
        [
         272403,
@@ -1538,14 +1538,24 @@
         "허리 판금"
        ],
        [
-        278237,
-        "Mask of Festering Madness",
-        "머리"
+        278248,
+        "Leggings of Forgotten Duty",
+        "다리 가죽"
        ],
        [
-        278250,
-        "Sporebloom Bracers",
-        "손목"
+        278511,
+        "Kaldorei Resistance Leggings",
+        "다리 사슬"
+       ],
+       [
+        278238,
+        "Thornrot Treads",
+        "발 사슬"
+       ],
+       [
+        278253,
+        "Fallen Grove Sabatons",
+        "발 판금"
        ],
        [
         278217,
@@ -1553,9 +1563,9 @@
         "양손"
        ],
        [
-        278239,
-        "Grips of Fading Life",
-        "손"
+        278216,
+        "Bulwark of Lost Seasons",
+        "방패"
        ]
       ]
      },
@@ -1563,6 +1573,71 @@
       "n": "Time-Lost Battalion",
       "en": "Time-Lost Battalion",
       "i": [
+       [
+        278258,
+        "Greathelm of the Colossus",
+        "머리 판금"
+       ],
+       [
+        278263,
+        "Spritewing Mantle",
+        "어깨 천"
+       ],
+       [
+        278526,
+        "Pauldrons of Zin-Azshari",
+        "어깨 판금"
+       ],
+       [
+        278539,
+        "Astral Veil",
+        "등"
+       ],
+       [
+        278259,
+        "Phantom Commander Cloak",
+        "등"
+       ],
+       [
+        278255,
+        "Echoesworn Brigandine",
+        "가슴 가죽"
+       ],
+       [
+        278257,
+        "Spiritbound Wristguards",
+        "손목 사슬"
+       ],
+       [
+        278264,
+        "Vaelorian's Clutches",
+        "손 가죽"
+       ],
+       [
+        278256,
+        "Belt of Endless Marches",
+        "허리 사슬"
+       ],
+       [
+        279489,
+        "Starcaller Cord",
+        "허리 사슬"
+       ],
+       [
+        278268,
+        "Girdle of Living Granite",
+        "허리 판금"
+       ],
+       [
+        278520,
+        "Moonscribe Trousers",
+        "다리 천"
+       ],
+       [
+        278267,
+        "Legguards of the Last Stand",
+        "다리 판금"
+       ],
        [
         278254,
         "Footwraps of the Fallen Watch",
@@ -1574,19 +1649,9 @@
         "발 사슬"
        ],
        [
-        278520,
-        "Moonscribe Trousers",
-        "다리 천"
-       ],
-       [
-        278264,
-        "Vaelorian's Clutches",
-        "손 가죽"
-       ],
-       [
-        278267,
-        "Legguards of the Last Stand",
-        "다리 판금"
+        278498,
+        "Astraea's Promise",
+        "반지"
        ],
        [
         278269,
@@ -1594,59 +1659,14 @@
         "반지"
        ],
        [
-        278259,
-        "Phantom Commander Cloak",
-        "등"
-       ],
-       [
-        278526,
-        "Pauldrons of Zin-Azshari",
-        "어깨 판금"
-       ],
-       [
-        278256,
-        "Belt of Endless Marches",
-        "허리"
-       ],
-       [
         278218,
         "Rumination",
         "한손"
        ],
        [
-        278257,
-        "Spiritbound Wristguards",
-        "손목"
-       ],
-       [
         278260,
         "Wraithfang Knives",
         "투척"
-       ],
-       [
-        278263,
-        "Spritewing Mantle",
-        "어깨"
-       ],
-       [
-        278268,
-        "Girdle of Living Granite",
-        "허리"
-       ],
-       [
-        278255,
-        "Echoesworn Brigandine",
-        "가슴"
-       ],
-       [
-        278258,
-        "Greathelm of the Colossus",
-        "머리"
-       ],
-       [
-        279489,
-        "Starcaller Cord",
-        "허리"
        ]
       ]
      },
@@ -1655,9 +1675,29 @@
       "en": "Sylvestris Dusksong",
       "i": [
        [
-        18203,
-        "Eskhandar's Right Claw",
-        "장착 무기 주장비"
+        278280,
+        "Tempestwing Circlet",
+        "머리 천"
+       ],
+       [
+        278273,
+        "Roostkeeper's Visage",
+        "머리 가죽"
+       ],
+       [
+        278546,
+        "Shockseed Amulet",
+        "목"
+       ],
+       [
+        278298,
+        "Skywarden Pendant",
+        "목"
+       ],
+       [
+        278297,
+        "Thundercrest Pauldrons",
+        "어깨 판금"
        ],
        [
         278275,
@@ -1665,9 +1705,54 @@
         "가슴 사슬"
        ],
        [
-        278546,
-        "Shockseed Amulet",
-        "목"
+        278296,
+        "Aerieguard Breastplate",
+        "가슴 판금"
+       ],
+       [
+        278499,
+        "Kindred Bands",
+        "손목 사슬"
+       ],
+       [
+        278537,
+        "Great-Horn Gauntlets",
+        "손 판금"
+       ],
+       [
+        278277,
+        "Huntmaster's Gauntlets",
+        "손 판금"
+       ],
+       [
+        278272,
+        "Belt of Restorative Gales",
+        "허리 천"
+       ],
+       [
+        278295,
+        "Girdle of Soothing Winds",
+        "허리 사슬"
+       ],
+       [
+        278294,
+        "Dusksong Dungarees",
+        "다리 가죽"
+       ],
+       [
+        278274,
+        "Summitrider Footpads",
+        "발 가죽"
+       ],
+       [
+        278547,
+        "Nighthunt Signet",
+        "반지"
+       ],
+       [
+        18203,
+        "Eskhandar's Right Claw",
+        "장착 무기 주장비"
        ],
        [
         278220,
@@ -1680,54 +1765,9 @@
         "활"
        ],
        [
-        278280,
-        "Tempestwing Circlet",
-        "머리 천"
-       ],
-       [
         278278,
         "Libram of the Wild Sky",
         "성서"
-       ],
-       [
-        278277,
-        "Huntmaster's Gauntlets",
-        "손"
-       ],
-       [
-        278297,
-        "Thundercrest Pauldrons",
-        "어깨"
-       ],
-       [
-        278272,
-        "Belt of Restorative Gales",
-        "허리"
-       ],
-       [
-        278294,
-        "Dusksong Dungarees",
-        "다리"
-       ],
-       [
-        278273,
-        "Roostkeeper's Visage",
-        "머리"
-       ],
-       [
-        278274,
-        "Summitrider Footpads",
-        "발"
-       ],
-       [
-        278295,
-        "Girdle of Soothing Winds",
-        "허리"
-       ],
-       [
-        278296,
-        "Aerieguard Breastplate",
-        "가슴"
        ]
       ]
      },
@@ -1736,34 +1776,34 @@
       "en": "Old Gloomlurker",
       "i": [
        [
-        278416,
-        "Belt of Faded Steps",
-        "허리 사슬"
-       ],
-       [
-        278503,
-        "Boots of Hidden Tracks",
-        "발 가죽"
-       ],
-       [
-        278227,
-        "Dreadmire Hatchet",
-        "한손 도끼"
-       ],
-       [
-        278424,
-        "Girdle of the Drowned",
-        "허리 판금"
-       ],
-       [
-        278426,
-        "Gloomrunner's Ring",
-        "반지"
-       ],
-       [
         278417,
         "Helm of the Murkwatch",
         "머리 사슬"
+       ],
+       [
+        278421,
+        "Spaulders of Lost Paths",
+        "어깨 가죽"
+       ],
+       [
+        278425,
+        "Patient Terror Pauldrons",
+        "어깨 판금"
+       ],
+       [
+        278514,
+        "Shroud of Bygone Thrones",
+        "등"
+       ],
+       [
+        278420,
+        "Robe of Unseen Whispers",
+        "가슴 천"
+       ],
+       [
+        278422,
+        "Gloomhide Chestguard",
+        "가슴 사슬"
        ],
        [
         278508,
@@ -1776,34 +1816,9 @@
         "손 천"
        ],
        [
-        278414,
-        "Miststalker Leggings",
-        "다리 가죽"
-       ],
-       [
-        278419,
-        "Old Gloomlurker Eye",
-        "장신구"
-       ],
-       [
-        278425,
-        "Patient Terror Pauldrons",
-        "어깨 판금"
-       ],
-       [
-        278420,
-        "Robe of Unseen Whispers",
-        "가슴 천"
-       ],
-       [
-        278514,
-        "Shroud of Bygone Thrones",
-        "등"
-       ],
-       [
-        278421,
-        "Spaulders of Lost Paths",
-        "어깨 가죽"
+        278510,
+        "Thunderwake Handguards",
+        "손 사슬"
        ],
        [
         278418,
@@ -1811,19 +1826,44 @@
         "손 판금"
        ],
        [
-        278510,
-        "Thunderwake Handguards",
-        "손 사슬"
+        278416,
+        "Belt of Faded Steps",
+        "허리 사슬"
+       ],
+       [
+        278424,
+        "Girdle of the Drowned",
+        "허리 판금"
+       ],
+       [
+        278414,
+        "Miststalker Leggings",
+        "다리 가죽"
+       ],
+       [
+        278503,
+        "Boots of Hidden Tracks",
+        "발 가죽"
+       ],
+       [
+        278426,
+        "Gloomrunner's Ring",
+        "반지"
+       ],
+       [
+        278419,
+        "Old Gloomlurker Eye",
+        "장신구"
+       ],
+       [
+        278227,
+        "Dreadmire Hatchet",
+        "한손 도끼"
        ],
        [
         278226,
         "Wand of Forgotten Wails",
         "마법봉"
-       ],
-       [
-        278422,
-        "Gloomhide Chestguard",
-        "가슴 사슬"
        ]
       ]
      },
@@ -1832,44 +1872,9 @@
       "en": "Gharalis the Abyssal",
       "i": [
        [
-        280206,
-        "Abysswalker Greathammer",
-        "양손 둔기"
-       ],
-       [
-        278435,
-        "Bands of the Abyss",
-        "손목 가죽"
-       ],
-       [
-        278428,
-        "Cincture of Possession",
-        "허리 천"
-       ],
-       [
-        278228,
-        "Halberd of Regret",
-        "양손 장창"
-       ],
-       [
         278432,
         "Helm of the Empty Vessel",
         "머리 판금"
-       ],
-       [
-        278436,
-        "Leggings of Borrowed Flesh",
-        "다리 사슬"
-       ],
-       [
-        279491,
-        "Stagspeaker Sash",
-        "허리 천"
-       ],
-       [
-        278442,
-        "Sunken Spaulders",
-        "어깨 가죽"
        ],
        [
         278504,
@@ -1877,9 +1882,9 @@
         "목"
        ],
        [
-        278430,
-        "Rothide Handguards",
-        "손 가죽"
+        278442,
+        "Sunken Spaulders",
+        "어깨 가죽"
        ],
        [
         278431,
@@ -1887,14 +1892,24 @@
         "어깨 사슬"
        ],
        [
-        278433,
-        "Loop of Lingering Echoes",
-        "반지"
-       ],
-       [
         278434,
         "Specterskin Bracers",
         "손목 천"
+       ],
+       [
+        278435,
+        "Bands of the Abyss",
+        "손목 가죽"
+       ],
+       [
+        278545,
+        "Dawnbloom Bracers",
+        "손목 판금"
+       ],
+       [
+        278430,
+        "Rothide Handguards",
+        "손 가죽"
        ],
        [
         278438,
@@ -1902,29 +1917,49 @@
         "손 사슬"
        ],
        [
+        278428,
+        "Cincture of Possession",
+        "허리 천"
+       ],
+       [
+        279491,
+        "Stagspeaker Sash",
+        "허리 천"
+       ],
+       [
+        278436,
+        "Leggings of Borrowed Flesh",
+        "다리 사슬"
+       ],
+       [
+        279492,
+        "Boots of Gentle Rain",
+        "발 사슬"
+       ],
+       [
         278439,
         "Monolith Sabatons",
         "발 판금"
        ],
        [
+        278433,
+        "Loop of Lingering Echoes",
+        "반지"
+       ],
+       [
+        280206,
+        "Abysswalker Greathammer",
+        "양손 둔기"
+       ],
+       [
+        278228,
+        "Halberd of Regret",
+        "양손 장창"
+       ],
+       [
         278440,
         "Totem of The Undergrove",
         "토템"
-       ],
-       [
-        278441,
-        "Dreamless Sky Epaulets",
-        "어깨"
-       ],
-       [
-        279492,
-        "Boots of Gentle Rain",
-        "발"
-       ],
-       [
-        278545,
-        "Dawnbloom Bracers",
-        "손목"
        ]
       ]
      },
@@ -1956,9 +1991,9 @@
         "머리 사슬"
        ],
        [
-        278229,
-        "Soulrip Staff",
-        "양손 지팡이"
+        278453,
+        "Whisperchain Amulet",
+        "목"
        ],
        [
         278449,
@@ -1966,19 +2001,29 @@
         "가슴 가죽"
        ],
        [
+        278505,
+        "Shackles of Lost Sisters",
+        "손목 천"
+       ],
+       [
+        278445,
+        "Vambraces of Bound Spirit",
+        "손목 판금"
+       ],
+       [
+        278474,
+        "Legplates of Mourning",
+        "다리 판금"
+       ],
+       [
         278463,
         "Shriekstep Slippers",
         "발 천"
        ],
        [
-        278453,
-        "Whisperchain Amulet",
-        "목"
-       ],
-       [
-        278445,
-        "Vambraces of Bound Spirit",
-        "손목"
+        278229,
+        "Soulrip Staff",
+        "양손 지팡이"
        ]
       ]
      },
@@ -1987,9 +2032,9 @@
       "en": "Anara Chillwind",
       "i": [
        [
-        278221,
-        "Eventide Blade",
-        "주장비 검"
+        278302,
+        "Crown of the Crescent Hunt",
+        "머리 사슬"
        ],
        [
         278524,
@@ -1997,14 +2042,14 @@
         "머리 사슬"
        ],
        [
-        278304,
-        "Prism of Duality",
-        "장신구"
+        278538,
+        "Oath of Elune",
+        "목"
        ],
        [
-        278311,
-        "Ring of Last Light",
-        "반지"
+        279487,
+        "Shoulders of the First Priestess",
+        "어깨 천"
        ],
        [
         278299,
@@ -2012,14 +2057,9 @@
         "가슴 천"
        ],
        [
-        278303,
-        "Shattering Star Girdle",
-        "허리 판금"
-       ],
-       [
-        278305,
-        "Wand of Pale Light",
-        "마법봉"
+        278307,
+        "Starshaper Vestments",
+        "가슴 가죽"
        ],
        [
         278500,
@@ -2027,19 +2067,24 @@
         "가슴 판금"
        ],
        [
-        278301,
-        "Phasewalkers",
-        "발 사슬"
+        278300,
+        "Astral Bindings",
+        "손목 가죽"
        ],
        [
-        278302,
-        "Crown of the Crescent Hunt",
-        "머리 사슬"
+        278310,
+        "Gauntlets of Lunar Resolve",
+        "손 판금"
        ],
        [
-        278306,
-        "Moonstep Slippers",
-        "발 천"
+        278308,
+        "Moonsplitter Cord",
+        "허리 가죽"
+       ],
+       [
+        278303,
+        "Shattering Star Girdle",
+        "허리 판금"
        ],
        [
         278309,
@@ -2047,24 +2092,34 @@
         "다리 사슬"
        ],
        [
-        278300,
-        "Astral Bindings",
-        "손목"
+        278306,
+        "Moonstep Slippers",
+        "발 천"
        ],
        [
-        278310,
-        "Gauntlets of Lunar Resolve",
-        "손"
+        278301,
+        "Phasewalkers",
+        "발 사슬"
        ],
        [
-        278307,
-        "Starshaper Vestments",
-        "가슴"
+        278311,
+        "Ring of Last Light",
+        "반지"
        ],
        [
-        278308,
-        "Moonsplitter Cord",
-        "허리"
+        278304,
+        "Prism of Duality",
+        "장신구"
+       ],
+       [
+        278221,
+        "Eventide Blade",
+        "주장비 검"
+       ],
+       [
+        278305,
+        "Wand of Pale Light",
+        "마법봉"
        ]
       ]
      },
@@ -2073,24 +2128,29 @@
       "en": "Elder Minderel",
       "i": [
        [
+        278318,
+        "Headdress of Enduring Faith",
+        "머리 천"
+       ],
+       [
         278313,
         "Cowl of Winter's Grace",
         "머리 가죽"
        ],
        [
-        278480,
-        "Foreststalker Treads",
-        "발 가죽"
+        278315,
+        "Helm of the Unbreakable",
+        "머리 판금"
+       ],
+       [
+        278323,
+        "Great Bear's Mark",
+        "목"
        ],
        [
         278312,
         "Frozen Shoulderpads",
         "어깨 천"
-       ],
-       [
-        278319,
-        "Leggings of the White Summit",
-        "다리 가죽"
        ],
        [
         278317,
@@ -2105,32 +2165,57 @@
        [
         278314,
         "Chain of the Dark Elder",
-        "가슴"
+        "가슴 사슬"
        ],
        [
-        278315,
-        "Helm of the Unbreakable",
-        "머리"
-       ],
-       [
-        278316,
-        "Froststride Sabatons",
-        "발"
-       ],
-       [
-        278318,
-        "Headdress of Enduring Faith",
-        "머리"
+        278544,
+        "Wildfang Chainmail",
+        "가슴 사슬"
        ],
        [
         278542,
         "Dreamsap Wristguards",
-        "손목"
+        "손목 가죽"
+       ],
+       [
+        278321,
+        "Snowdrift Bindings",
+        "손목 사슬"
+       ],
+       [
+        278322,
+        "Bearclaw Bracers",
+        "손목 판금"
        ],
        [
         278320,
         "Waistband of Ala'ro",
-        "허리"
+        "허리 사슬"
+       ],
+       [
+        278319,
+        "Leggings of the White Summit",
+        "다리 가죽"
+       ],
+       [
+        278501,
+        "Blackthorne Boots",
+        "발 천"
+       ],
+       [
+        278480,
+        "Foreststalker Treads",
+        "발 가죽"
+       ],
+       [
+        278316,
+        "Froststride Sabatons",
+        "발 판금"
+       ],
+       [
+        278222,
+        "Beastbreaker",
+        "한손"
        ]
       ]
      },
@@ -2138,21 +2223,6 @@
       "n": "Tracker Stillwind",
       "en": "Tracker Stillwind",
       "i": [
-       [
-        16665,
-        "Tome of Tranquilizing Shot",
-        "책"
-       ],
-       [
-        278412,
-        "Cloak of the Unerring",
-        "등"
-       ],
-       [
-        278390,
-        "Godhunter Grips",
-        "손 가죽"
-       ],
        [
         279042,
         "Corrupted Boots of the Harbinger",
@@ -2172,19 +2242,49 @@
         "w"
        ],
        [
-        278224,
-        "Yjn'raathma, Sword of the Still Wind",
-        "한손 검"
-       ],
-       [
         278451,
         "Crown of Vigilance",
         "머리 판금"
        ],
        [
+        278410,
+        "Spaulders of the King's Hunt",
+        "어깨 사슬"
+       ],
+       [
+        278412,
+        "Cloak of the Unerring",
+        "등"
+       ],
+       [
+        278502,
+        "Stillwind's Bindings",
+        "손목 가죽"
+       ],
+       [
+        278390,
+        "Godhunter Grips",
+        "손 가죽"
+       ],
+       [
         278389,
         "Wildweave Pants",
-        "다리"
+        "다리 천"
+       ],
+       [
+        278411,
+        "Legplates of Predatory Instinct",
+        "다리 판금"
+       ],
+       [
+        278224,
+        "Yjn'raathma, Sword of the Still Wind",
+        "한손 검"
+       ],
+       [
+        16665,
+        "Tome of Tranquilizing Shot",
+        "책"
        ]
       ]
      },
@@ -2193,9 +2293,49 @@
       "en": "Council of Thorns",
       "i": [
        [
+        278457,
+        "Starsong Circlet",
+        "머리 가죽"
+       ],
+       [
+        279490,
+        "Vanguard Greathelm",
+        "머리 판금"
+       ],
+       [
+        278458,
+        "Bracers of Natural Order",
+        "손목 사슬"
+       ],
+       [
+        278407,
+        "Gloves of Flourishing Grace",
+        "손 천"
+       ],
+       [
+        278408,
+        "Chaps of Faded Reverie",
+        "다리 가죽"
+       ],
+       [
+        279488,
+        "Nightsaber Leggings",
+        "다리 가죽"
+       ],
+       [
         278443,
         "Leggings of Ancient Council",
         "다리 사슬"
+       ],
+       [
+        278455,
+        "Footwraps of Serenity",
+        "발 천"
+       ],
+       [
+        278409,
+        "Ashleaf Treads",
+        "발 가죽"
        ],
        [
         278456,
@@ -2203,9 +2343,19 @@
         "발 가죽"
        ],
        [
-        278455,
-        "Footwraps of Serenity",
-        "발"
+        278506,
+        "Ring of Root and Star",
+        "반지"
+       ],
+       [
+        278454,
+        "Astralthorn Dagger",
+        "주장비"
+       ],
+       [
+        278447,
+        "Sacred Glade Talwar",
+        "한손"
        ]
       ]
      },
@@ -2214,9 +2364,19 @@
       "en": "Nythus the Dreambound",
       "i": [
        [
-        278405,
-        "Despair's End",
-        "보조장비"
+        278475,
+        "Gorget of Remorse",
+        "목"
+       ],
+       [
+        278441,
+        "Dreamless Sky Epaulets",
+        "어깨 천"
+       ],
+       [
+        278394,
+        "Drake Root Pauldrons",
+        "어깨 판금"
        ],
        [
         278429,
@@ -2224,24 +2384,24 @@
         "가슴 가죽"
        ],
        [
-        278475,
-        "Gorget of Remorse",
-        "목"
-       ],
-       [
         278473,
         "Sky-Shorn Bracers",
         "손목 사슬"
        ],
        [
-        278394,
-        "Drake Root Pauldrons",
-        "어깨"
+        278507,
+        "Dream Prison Shackles",
+        "손목 판금"
        ],
        [
         278464,
         "Gloves of Bitter Service",
-        "손"
+        "손 가죽"
+       ],
+       [
+        278448,
+        "Lucid Slumber Leggings",
+        "다리 천"
        ],
        [
         278395,
@@ -2254,9 +2414,14 @@
         "한손"
        ],
        [
-        278474,
-        "Legplates of Mourning",
-        "다리"
+        266151,
+        "Twisted Bough of the World Tree",
+        "양손"
+       ],
+       [
+        278405,
+        "Despair's End",
+        "보조장비"
        ]
       ]
      },
@@ -2283,16 +2448,113 @@
         "w"
        ],
        [
+        278488,
+        "Thaloruun, Crown of the Wild King",
+        "머리 가죽"
+       ],
+       [
+        279482,
+        "Mantle of Malignant Ascension",
+        "어깨 가죽"
+       ],
+       [
+        278481,
+        "Final Bloom Spaulders",
+        "어깨 사슬"
+       ],
+       [
+        280205,
+        "Cloak of Wild Majesty",
+        "등"
+       ],
+       [
+        280210,
+        "Ritualforged Breastplate",
+        "가슴 사슬"
+       ],
+       [
+        280211,
+        "Bracers of Borrowed Power",
+        "손목 판금"
+       ],
+       [
+        280209,
+        "Gloves of Stolen Divinity",
+        "손 가죽"
+       ],
+       [
+        278486,
+        "Mortal King Legguards",
+        "다리 판금"
+       ],
+       [
         280213,
         "Darkened Apotheosis Signet",
         "반지"
        ],
        [
+        291869,
+        "Wild God's Blessing",
+        "장신구"
+       ],
+       [
+        278487,
+        "Wild God's Favor",
+        "장신구"
+       ],
+       [
+        280207,
+        "Amalgamation Splitter",
+        "한손"
+       ],
+       [
         278477,
         "Sorlandris, Branch of a Thousand Shapes",
         "양손"
+       ],
+       [
+        278427,
+        "Worldspine Maul",
+        "양손"
        ]
       ]
+     },
+     {
+      "n": "일반 몹",
+      "en": "Raid Trash",
+      "i": [
+       [
+        279515,
+        "Howling Peak Helm",
+        "머리 사슬"
+       ],
+       [
+        279514,
+        "Springtide Sash",
+        "허리 가죽"
+       ],
+       [
+        279517,
+        "Frost Giant Belt",
+        "허리 판금"
+       ],
+       [
+        279516,
+        "Overgrowth Leggings",
+        "다리 사슬"
+       ],
+       [
+        279518,
+        "Nordrassil's Ward",
+        "반지"
+       ],
+       [
+        279513,
+        "Dream's Divide",
+        "주장비"
+       ]
+      ],
+      "note": "우두머리가 아닌 레이드 일반 몹이 떨궈요"
      }
     ]
    },
@@ -2305,29 +2567,14 @@
       "en": "Chillhowl",
       "i": [
        [
-        277172,
-        "Corrupted Chillhowl Shard",
-        "조각"
+        278615,
+        "Crown of the Hollow Queen",
+        "머리 천"
        ],
        [
-        278657,
-        "Deepwell Armguards",
-        "손목 판금"
-       ],
-       [
-        278666,
-        "Crystalstring Hornbow",
-        "활"
-       ],
-       [
-        278611,
-        "Legguards of Bitter Cold",
-        "다리 사슬"
-       ],
-       [
-        278616,
-        "Winterhide Cinch",
-        "허리 가죽"
+        278607,
+        "Auroral Epaulets",
+        "어깨 가죽"
        ],
        [
         18204,
@@ -2335,9 +2582,9 @@
         "등"
        ],
        [
-        278656,
-        "Snowrunners",
-        "발 사슬"
+        278657,
+        "Deepwell Armguards",
+        "손목 판금"
        ],
        [
         279493,
@@ -2345,131 +2592,34 @@
         "손 판금"
        ],
        [
+        278616,
+        "Winterhide Cinch",
+        "허리 가죽"
+       ],
+       [
+        278611,
+        "Legguards of Bitter Cold",
+        "다리 사슬"
+       ],
+       [
+        278656,
+        "Snowrunners",
+        "발 사슬"
+       ],
+       [
         278555,
         "Deepscar Knucklebreaker",
         "한손 둔기"
        ],
        [
-        278615,
-        "Crown of the Hollow Queen",
-        "머리"
+        278666,
+        "Crystalstring Hornbow",
+        "활"
        ],
        [
-        278607,
-        "Auroral Epaulets",
-        "어깨"
-       ]
-      ]
-     },
-     {
-      "n": "Khalith the Dreadspinner",
-      "en": "Khalith the Dreadspinner",
-      "i": [
-       [
-        277174,
-        "Corrupted Dreadspinner Shard",
+        277172,
+        "Corrupted Chillhowl Shard",
         "조각"
-       ],
-       [
-        278934,
-        "Dreadspun Legwraps",
-        "다리 천"
-       ],
-       [
-        278938,
-        "Venomclasp Gauntlets",
-        "손 판금"
-       ],
-       [
-        279496,
-        "Broodweaver's Sabatons",
-        "발 판금"
-       ],
-       [
-        278664,
-        "Gallowsbough",
-        "양손 지팡이"
-       ],
-       [
-        278936,
-        "Mask of the Dreadmother",
-        "머리 가죽"
-       ],
-       [
-        278939,
-        "The Hanging Thread",
-        "장신구"
-       ],
-       [
-        278942,
-        "Gravesilk Mantle",
-        "어깨 사슬"
-       ],
-       [
-        278659,
-        "Webwoven Sash",
-        "허리"
-       ],
-       [
-        278935,
-        "Scarletfang Vest",
-        "가슴"
-       ],
-       [
-        278660,
-        "Twin Fang Mantle",
-        "어깨"
-       ]
-      ]
-     },
-     {
-      "n": "Amethrax",
-      "en": "Amethrax",
-      "i": [
-       [
-        277179,
-        "Corrupted Amethrax Shard",
-        "조각"
-       ],
-       [
-        278662,
-        "Garb of Endless Gleam",
-        "가슴 천"
-       ],
-       [
-        278921,
-        "Ring of Violet Diamonds",
-        "반지"
-       ],
-       [
-        278914,
-        "Crystalheart Skullcap",
-        "머리 사슬"
-       ],
-       [
-        278918,
-        "Gemcutter's Grips",
-        "손 사슬"
-       ],
-       [
-        278920,
-        "Talusguard Legplates",
-        "다리 판금"
-       ],
-       [
-        278658,
-        "Crystalline Rampart",
-        "방패"
-       ],
-       [
-        278919,
-        "Pulsewalker Boots",
-        "발"
-       ],
-       [
-        278614,
-        "Strataspike",
-        "양손"
        ]
       ]
      },
@@ -2478,46 +2628,6 @@
       "en": "Elder Tangleclaw",
       "i": [
        [
-        277175,
-        "Corrupted Tangleclaw Shard",
-        "조각"
-       ],
-       [
-        278668,
-        "The Tangleclaw",
-        "장착 무기 주장비"
-       ],
-       [
-        278669,
-        "Blackmaw Chopper",
-        "양손 도끼"
-       ],
-       [
-        278961,
-        "Earthshaker Sabatons",
-        "발 판금"
-       ],
-       [
-        278947,
-        "Hands of the Ancestors",
-        "손 가죽"
-       ],
-       [
-        278962,
-        "Omenfur Pelt",
-        "등"
-       ],
-       [
-        278963,
-        "Totem of Elders",
-        "토템"
-       ],
-       [
-        278958,
-        "Greatbear Legguards",
-        "다리 가죽"
-       ],
-       [
         278960,
         "Crown of the Blackmaw",
         "머리 판금"
@@ -2525,12 +2635,113 @@
        [
         278959,
         "Skyhowl Spaulder",
-        "어깨"
+        "어깨 사슬"
+       ],
+       [
+        278962,
+        "Omenfur Pelt",
+        "등"
+       ],
+       [
+        278947,
+        "Hands of the Ancestors",
+        "손 가죽"
        ],
        [
         279497,
         "Warbelt of the Wildlord",
-        "허리"
+        "허리 사슬"
+       ],
+       [
+        278958,
+        "Greatbear Legguards",
+        "다리 가죽"
+       ],
+       [
+        278961,
+        "Earthshaker Sabatons",
+        "발 판금"
+       ],
+       [
+        278669,
+        "Blackmaw Chopper",
+        "양손 도끼"
+       ],
+       [
+        278668,
+        "The Tangleclaw",
+        "장착 무기 주장비"
+       ],
+       [
+        278963,
+        "Totem of Elders",
+        "토템"
+       ],
+       [
+        277175,
+        "Corrupted Tangleclaw Shard",
+        "조각"
+       ]
+      ]
+     },
+     {
+      "n": "Khalith the Dreadspinner",
+      "en": "Khalith the Dreadspinner",
+      "i": [
+       [
+        278936,
+        "Mask of the Dreadmother",
+        "머리 가죽"
+       ],
+       [
+        278660,
+        "Twin Fang Mantle",
+        "어깨 가죽"
+       ],
+       [
+        278942,
+        "Gravesilk Mantle",
+        "어깨 사슬"
+       ],
+       [
+        278935,
+        "Scarletfang Vest",
+        "가슴 가죽"
+       ],
+       [
+        278938,
+        "Venomclasp Gauntlets",
+        "손 판금"
+       ],
+       [
+        278659,
+        "Webwoven Sash",
+        "허리 천"
+       ],
+       [
+        278934,
+        "Dreadspun Legwraps",
+        "다리 천"
+       ],
+       [
+        279496,
+        "Broodweaver's Sabatons",
+        "발 판금"
+       ],
+       [
+        278939,
+        "The Hanging Thread",
+        "장신구"
+       ],
+       [
+        278664,
+        "Gallowsbough",
+        "양손 지팡이"
+       ],
+       [
+        277174,
+        "Corrupted Dreadspinner Shard",
+        "조각"
        ]
       ]
      },
@@ -2539,29 +2750,9 @@
       "en": "Well of Sorrow",
       "i": [
        [
-        277178,
-        "Corrupted Sorrowful Shard",
-        "조각"
-       ],
-       [
-        278931,
-        "Breastplate of the Drowned Moon",
-        "가슴 사슬"
-       ],
-       [
-        278932,
-        "Undertow Legplates",
-        "다리 판금"
-       ],
-       [
-        278928,
-        "Manaflow Bracers",
-        "손목"
-       ],
-       [
-        278661,
-        "Hexcalibur",
-        "양손"
+        278929,
+        "Moonmist Mask",
+        "머리 가죽"
        ],
        [
         278933,
@@ -2569,30 +2760,194 @@
         "목"
        ],
        [
-        278929,
-        "Moonmist Mask",
-        "머리"
+        278931,
+        "Breastplate of the Drowned Moon",
+        "가슴 사슬"
+       ],
+       [
+        278928,
+        "Manaflow Bracers",
+        "손목 천"
+       ],
+       [
+        279495,
+        "Leggings of Overwhelming Power",
+        "다리 천"
+       ],
+       [
+        278932,
+        "Undertow Legplates",
+        "다리 판금"
        ],
        [
         278930,
         "Stillwater Striders",
-        "발"
+        "발 가죽"
+       ],
+       [
+        278927,
+        "Purified Loop",
+        "반지"
+       ],
+       [
+        278661,
+        "Hexcalibur",
+        "양손"
+       ],
+       [
+        278667,
+        "Sorrow's Reflection",
+        ""
+       ],
+       [
+        277178,
+        "Corrupted Sorrowful Shard",
+        "조각"
        ]
       ]
      },
      {
-      "n": "Well of Sorrow 다음 표",
-      "en": "Well of Sorrow 다음 표",
+      "n": "Amethrax",
+      "en": "Amethrax",
       "i": [
        [
-        278992,
-        "Barrow Bastion",
+        278914,
+        "Crystalheart Skullcap",
+        "머리 사슬"
+       ],
+       [
+        278662,
+        "Garb of Endless Gleam",
+        "가슴 천"
+       ],
+       [
+        279494,
+        "Vambraces of Echoing Stone",
+        "손목 사슬"
+       ],
+       [
+        278918,
+        "Gemcutter's Grips",
+        "손 사슬"
+       ],
+       [
+        278663,
+        "Cabochon-Stitched Leggings",
+        "다리 가죽"
+       ],
+       [
+        278920,
+        "Talusguard Legplates",
+        "다리 판금"
+       ],
+       [
+        278919,
+        "Pulsewalker Boots",
+        "발 사슬"
+       ],
+       [
+        278921,
+        "Ring of Violet Diamonds",
+        "반지"
+       ],
+       [
+        278614,
+        "Strataspike",
+        "양손"
+       ],
+       [
+        278658,
+        "Crystalline Rampart",
         "방패"
        ],
        [
+        277179,
+        "Corrupted Amethrax Shard",
+        "조각"
+       ]
+      ]
+     },
+     {
+      "n": "Del'lynar Songwood",
+      "en": "Del'lynar Songwood",
+      "i": [
+       [
+        278937,
+        "Flickerstep Treads",
+        ""
+       ],
+       [
+        278975,
+        "Inverted Stopwatch",
+        ""
+       ]
+      ],
+      "note": "Method 가 부위를 아직 안 적었어요 · 지하굴 마지막 3 우두머리는 감시자 평판이 있어야 열리고, 전리품은 찾는 대로 더한대요"
+     },
+     {
+      "n": "Ravus and Darlissa",
+      "en": "Ravus and Darlissa",
+      "i": [
+       [
+        278964,
+        "Darlissa's Embrace",
+        ""
+       ],
+       [
+        278969,
+        "Idol of Primal Attraction",
+        ""
+       ],
+       [
+        278916,
+        "Waistguard of Hidden Splendor",
+        ""
+       ]
+      ],
+      "note": "Method 가 부위를 아직 안 적었어요 · 지하굴 마지막 3 우두머리는 감시자 평판이 있어야 열리고, 전리품은 찾는 대로 더한대요"
+     },
+     {
+      "n": "Sonya Darkhallow",
+      "en": "Sonya Darkhallow",
+      "i": [
+       [
+        278977,
+        "Nightwarden Bindings",
+        ""
+       ]
+      ],
+      "note": "Method 가 부위를 아직 안 적었어요 · 지하굴 마지막 3 우두머리는 감시자 평판이 있어야 열리고, 전리품은 찾는 대로 더한대요"
+     },
+     {
+      "n": "Umbrinoth",
+      "en": "Umbrinoth",
+      "i": [
+       [
+        278946,
+        "Deepburn Mantle",
+        ""
+       ],
+       [
+        278988,
+        "Legionmaster's Handgrips",
+        ""
+       ],
+       [
+        278913,
+        "Umbrinoth's Heart",
+        ""
+       ]
+      ],
+      "note": "Method 가 부위를 아직 안 적었어요 · 지하굴 마지막 3 우두머리는 감시자 평판이 있어야 열리고, 전리품은 찾는 대로 더한대요"
+     },
+     {
+      "n": "일반 몹",
+      "en": "Raid Trash",
+      "i": [
+       [
         279511,
         "Rootsilk Cuffs",
-        "손목"
+        "손목 천"
        ],
        [
         279512,
@@ -2600,38 +2955,23 @@
         "반지"
        ],
        [
+        278992,
+        "Barrow Bastion",
+        "방패"
+       ],
+       [
+        17683,
+        "Book: Gift of the Wild II",
+        "책"
+       ],
+       [
         17414,
         "Codex: Prayer of Fortitude II",
         "책"
        ],
        [
-        279311,
-        "Plans: Evergreen Shield",
-        "도안"
-       ],
-       [
         22393,
         "Codex: Prayer of Shadow Protection",
-        "책"
-       ],
-       [
-        12717,
-        "Plans: Lionheart Helm",
-        "도안"
-       ],
-       [
-        279308,
-        "Plans: Ironwood Blade",
-        "도안"
-       ],
-       [
-        279322,
-        "Schematic: Hyper Deluxe Sniper Rifle Mk XVII",
-        "도안"
-       ],
-       [
-        17683,
-        "Book: Gift of the Wild II",
         "책"
        ],
        [
@@ -2645,17 +2985,37 @@
         "도안"
        ],
        [
+        279301,
+        "Pattern: Elderwild Waistcord",
+        "도안"
+       ],
+       [
+        279311,
+        "Plans: Evergreen Shield",
+        "도안"
+       ],
+       [
         279310,
         "Plans: Greenhammer",
         "도안"
        ],
        [
-        279301,
-        "Pattern: Elderwild Waistcord",
+        279308,
+        "Plans: Ironwood Blade",
+        "도안"
+       ],
+       [
+        12717,
+        "Plans: Lionheart Helm",
+        "도안"
+       ],
+       [
+        279322,
+        "Schematic: Hyper Deluxe Sniper Rifle Mk XVII",
         "도안"
        ]
       ],
-      "note": "Method 표에 우두머리 이름이 없어요 — 일반 몹 전리품일 수 있어요"
+      "note": "우두머리가 아닌 레이드 일반 몹이 떨궈요"
      }
     ]
    },
@@ -2667,17 +3027,6 @@
       "n": "오닉시아",
       "en": "Onyxia",
       "i": [
-       [
-        17966,
-        "Onyxia Hide Backpack",
-        "가방"
-       ],
-       [
-        279031,
-        "Corrupted Helm of the Warden",
-        "머리 T1 증표",
-        "w"
-       ],
        [
         279033,
         "Corrupted Helm of the Harbinger",
@@ -2691,29 +3040,10 @@
         "s"
        ],
        [
-        18423,
-        "Head of Onyxia",
-        ""
-       ],
-       [
-        17067,
-        "Ancient Cornerstone Grimoire",
-        "보조장비"
-       ],
-       [
-        18705,
-        "Mature Black Dragon Sinew",
-        ""
-       ],
-       [
-        17078,
-        "Sapphiron Drape",
-        "등"
-       ],
-       [
-        17068,
-        "Deathbringer",
-        "한손 도끼"
+        279031,
+        "Corrupted Helm of the Warden",
+        "머리 T1 증표",
+        "w"
        ],
        [
         18205,
@@ -2721,24 +3051,39 @@
         "목"
        ],
        [
-        22891,
-        "Grimoire of Shadow Ward IV",
-        "책"
+        278550,
+        "Regent's Veil",
+        "등"
        ],
        [
-        15410,
-        "Scale of Onyxia",
-        ""
+        17078,
+        "Sapphiron Drape",
+        "등"
        ],
        [
-        22890,
-        "Tome of Frost Ward V",
-        "책"
+        279047,
+        "Black Court Bindings",
+        "손목 천"
        ],
        [
-        21106,
-        "Draconic for Dummies",
-        ""
+        278549,
+        "Bracers of Royal Authority",
+        "손목 판금"
+       ],
+       [
+        278552,
+        "Grips of Influence",
+        "손 가죽"
+       ],
+       [
+        278548,
+        "Sash of the Broodmother",
+        "허리 천"
+       ],
+       [
+        278553,
+        "Prestor's Stride",
+        "다리 사슬"
        ],
        [
         18813,
@@ -2751,24 +3096,14 @@
         "장신구"
        ],
        [
-        17075,
-        "Vis'kag the Bloodletter",
-        "한손 검"
-       ],
-       [
-        279047,
-        "Black Court Bindings",
-        "손목 천"
+        17068,
+        "Deathbringer",
+        "한손 도끼"
        ],
        [
         228162,
         "Deceit",
         "주장비 단검"
-       ],
-       [
-        228165,
-        "Dragonslayer's Javelin",
-        "투척"
        ],
        [
         228166,
@@ -2781,24 +3116,49 @@
         "주장비 둔기"
        ],
        [
-        278550,
-        "Regent's Veil",
-        "등"
+        17075,
+        "Vis'kag the Bloodletter",
+        "한손 검"
        ],
        [
-        278548,
-        "Sash of the Broodmother",
-        "허리 천"
+        17067,
+        "Ancient Cornerstone Grimoire",
+        "보조장비"
        ],
        [
-        278549,
-        "Bracers of Royal Authority",
-        "손목 판금"
+        228165,
+        "Dragonslayer's Javelin",
+        "투척"
        ],
        [
-        278552,
-        "Grips of Influence",
-        "손 가죽"
+        22890,
+        "Tome of Frost Ward V",
+        "책"
+       ],
+       [
+        22891,
+        "Grimoire of Shadow Ward IV",
+        "책"
+       ],
+       [
+        21106,
+        "Draconic for Dummies",
+        ""
+       ],
+       [
+        18423,
+        "Head of Onyxia",
+        ""
+       ],
+       [
+        18705,
+        "Mature Black Dragon Sinew",
+        ""
+       ],
+       [
+        17966,
+        "Onyxia Hide Backpack",
+        "가방"
        ]
       ]
      }
@@ -3704,7 +4064,7 @@
   "s": {
    "warrior/fury": {
     "u": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
-    "d": "2026-11-30",
+    "d": "2026-12-14",
     "by": "Method",
     "p": "적중 8%까지 > 치명타 > 가속 > 힘 > 민첩 > 8% 넘는 적중 > 체력",
     "g": {
@@ -3822,7 +4182,7 @@
    },
    "warrior/arms": {
     "u": "https://www.method.gg/wow-forever/class-guides/arms-warrior/bis-gear-and-stats",
-    "d": "2026-11-30",
+    "d": "2026-12-14",
     "by": "Method",
     "p": "적중 8%까지 > 치명타 > 가속 > 힘 > 민첩 > 체력",
     "g": {
@@ -3931,7 +4291,7 @@
    },
    "warrior/protection": {
     "u": "https://www.method.gg/wow-forever/class-guides/protection-warrior/bis-gear-and-stats",
-    "d": "2026-11-30",
+    "d": "2026-12-14",
     "by": "Method",
     "p": "체력 > 숙련 6.5%까지 > 적중 8%까지 > 방어 숙련 440까지 > 방어도 > 치명타 > 민첩 > 힘 > 그 위 숙련·방어 숙련 > 무기 막기 > 회피",
     "g": {
@@ -4867,7 +5227,7 @@
    },
    "druid/restoration": {
     "u": "https://www.method.gg/wow-forever/class-guides/restoration-druid/bis-gear-and-stats",
-    "d": "2026-11-30",
+    "d": "2026-12-13",
     "by": "Method",
     "p": "치유량 > 지능 > 정신력 > 5초당 마나 > 치명타 > 가속",
     "g": {},
@@ -4982,7 +5342,119 @@
      ]
     ],
     "tb": "레이드 전 BiS",
-    "wip": 1
+    "wip": 0,
+    "rb": [
+     [
+      "머리",
+      280977,
+      "Grovekeeper Cover",
+      "오닉시아의 둥지 · 오닉시아"
+     ],
+     [
+      "목",
+      18723,
+      "Animated Chain Necklace",
+      "스트라솔름 · 먹보 람스타인"
+     ],
+     [
+      "어깨",
+      273894,
+      "Grovekeeper Pauldrons",
+      "하이잘 정상 · 귀신 들린 카스리스"
+     ],
+     [
+      "등",
+      278317,
+      "Shroud Of Vitality",
+      "하이잘 정상 · 장로 민데렐"
+     ],
+     [
+      "가슴",
+      280974,
+      "Grovekeeper Chestguard",
+      "하이잘 정상 · 야생왕"
+     ],
+     [
+      "손목",
+      278505,
+      "Shackles Of Lost Sisters",
+      "하이잘 정상 · 귀신 들린 카스리스",
+      "Method BiS 표엔 출처가 비어 있어 레이드 전리품 글에서 찾음"
+     ],
+     [
+      "손",
+      273893,
+      "Grovekeeper Handguards",
+      "가죽세공"
+     ],
+     [
+      "허리",
+      278272,
+      "Belt Of Restorative Gales",
+      "하이잘 정상 · 실베스트리스 더스크송"
+     ],
+     [
+      "다리",
+      273892,
+      "Grovekeeper Legguards",
+      "가죽세공"
+     ],
+     [
+      "발",
+      278522,
+      "Footpads Of The Sisterhood",
+      "Method 표엔 아직 출처 없음"
+     ],
+     [
+      "반지",
+      275983,
+      "Warden's Signet Of Resolve",
+      "감시자 확고한 동맹"
+     ],
+     [
+      "반지",
+      278519,
+      "Votive Ring",
+      "하이잘 정상 · 반달라"
+     ],
+     [
+      "장신구",
+      272439,
+      "Serenity Field",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 125개"
+     ],
+     [
+      "장신구",
+      19288,
+      "Darkmoon Card: Blue Dragon",
+      "다크문 축제 · 야수 카드 묶음 반납 (카드는 경매장에서도 사요)"
+     ],
+     [
+      "한손",
+      278551,
+      "Matron's Call",
+      "오닉시아의 둥지 · 오닉시아"
+     ],
+     [
+      "보조장비",
+      278157,
+      "Premier Grand Marshal's Tome Of Restoration",
+      "PvP 명예 14계급"
+     ],
+     [
+      "양손",
+      278664,
+      "Gallowsbough",
+      "지하굴 · 공포직공 칼리스"
+     ],
+     [
+      "우상",
+      279250,
+      "Idol Of Swiftness",
+      "마법부여"
+     ]
+    ],
+    "rbt": "BIS Gear (Phase 1 raid) — Method 12/13 (손목·발 출처 TBD)"
    },
    "hunter/beast-mastery": {
     "u": "https://www.method.gg/wow-forever/class-guides/beast-mastery-hunter/bis-gear-and-stats",
@@ -6871,14 +7343,14 @@
    },
    "priest/discipline": {
     "u": "https://www.icy-veins.com/wow-forever/discipline-priest-healer-pve-gear-best-in-slot",
-    "d": "2026-12-06",
+    "d": "2026-12-12",
     "by": "Icy Veins",
     "p": "치유량 > 5초당 마나 > 지능 > 정신력 > 치명타",
     "g": {},
     "r": [
      [
       "머리",
-      22080,
+      226947,
       "Virtuous Crown",
       "T0.5 퀘스트"
      ],
@@ -6902,7 +7374,7 @@
      ],
      [
       "가슴",
-      22083,
+      226945,
       "Virtuous Robe",
       "T0.5 퀘스트"
      ],
@@ -6980,23 +7452,116 @@
      "치유 치명타로 터지는 특성을 쓰면 치명타 값이 올라요"
     ],
     "tb": "레이드 전 BiS",
-    "wip": 1
+    "wip": 0,
+    "rb": [
+     [
+      "머리",
+      280918,
+      "Halo of Conviction",
+      "오닉시아의 둥지 · 오닉시아"
+     ],
+     [
+      "목",
+      18723,
+      "Animated Chain Necklace",
+      "스트라솔름 뒷문(언데드 쪽) · 먹보 람스타인"
+     ],
+     [
+      "어깨",
+      280917,
+      "Pauldrons of Conviction",
+      "하이잘 정상 · 귀신 들린 카스리스"
+     ],
+     [
+      "등",
+      278317,
+      "Shroud of Vitality",
+      "하이잘 정상 · 장로 민데렐"
+     ],
+     [
+      "가슴",
+      280912,
+      "Robes of Conviction",
+      "하이잘 정상 · 늙은 암울잠복자"
+     ],
+     [
+      "손목",
+      278505,
+      "Shackles of Lost Sisters",
+      "하이잘 정상 · 귀신 들린 카스리스"
+     ],
+     [
+      "손",
+      280913,
+      "Handguards of Conviction",
+      "하이잘 정상 · 늙은 암울잠복자"
+     ],
+     [
+      "허리",
+      278272,
+      "Belt of Restorative Gales",
+      "하이잘 정상 · 실베스트리스 더스크송"
+     ],
+     [
+      "다리",
+      278448,
+      "Lucid Slumber Leggings",
+      "하이잘 정상 · 꿈결속자 니투스"
+     ],
+     [
+      "발",
+      280914,
+      "Boots of Conviction",
+      "재봉술"
+     ],
+     [
+      "반지",
+      278498,
+      "Astraea's Promise",
+      "하이잘 정상 · 잃어버린 시간의 대대"
+     ],
+     [
+      "반지",
+      278519,
+      "Votive Ring",
+      "하이잘 정상 · 반달라"
+     ],
+     [
+      "장신구",
+      18371,
+      "Mindtap Talisman",
+      "혈투의 전장 서쪽 · 마술사 칼렌드리스"
+     ],
+     [
+      "장신구",
+      272439,
+      "Serenity Field",
+      "픽스 시직스 상인 (녹슨 언더마인 레알)"
+     ],
+     [
+      "주장비",
+      278664,
+      "Gallowsbough",
+      "지하굴 · 공포직공 칼리스"
+     ],
+     [
+      "원거리",
+      278667,
+      "Sorrow's Reflection",
+      "지하굴 · 슬픔의 샘"
+     ]
+    ],
+    "rbt": "Full Raid Best in Slot — Icy Veins 12/12 추가·12/14 갱신"
    }
   },
   "ko": {
-   "226957": "고결의 수도두건",
    "20214": "의식의 송곳니",
-   "226773": "야생의정수 두건",
-   "226776": "야생의정수 조끼",
-   "226792": "야생의정수 모자",
-   "226801": "야생의정수 얼굴보호대",
-   "226804": "야생의정수 방어구",
+   "22097": "우레의 코이프",
    "22101": "우레의 어깨갑옷",
+   "22102": "우레의 조끼",
    "22095": "우레의 손목띠",
    "22099": "우레의 건틀릿",
-   "227021": "우레의 안면",
    "227019": "우레의 어깨덮개",
-   "227024": "우레의 사슬",
    "227808": "단단한 나무구렁 어깨덧옷",
    "22747": "수색병의 비단 다리보호구"
   },

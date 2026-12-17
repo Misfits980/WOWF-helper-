@@ -2160,7 +2160,7 @@ def _bis_ko(items, srcs):
     # 같은 영어 퀘스트 이름이 다른 줄에서 한글로 정해졌으면 그 이름을 씀(템 출처가 퀘스트가 아닌 줄용 — 예: 「Work Well Done」 = 임무 완수)
     QE = {}
     for E in B['s'].values():
-        for r in E.get('r') or []:
+        for r in (E.get('r') or []) + (E.get('rb') or []):
             m = QRX.search(r[3]) if len(r) > 3 and isinstance(r[3], str) else None
             k_ = qko(int(r[1])) if m and str(r[1]).isdigit() else None
             if k_:
@@ -2171,7 +2171,7 @@ def _bis_ko(items, srcs):
         if QN.get(q):
             QE[e] = QN[q]
     for E in B['s'].values():
-        for r in E.get('r') or []:
+        for r in (E.get('r') or []) + (E.get('rb') or []):
             if len(r) < 4 or not isinstance(r[3], str):
                 continue
             t = r[3]
@@ -2192,6 +2192,48 @@ def _bis_ko(items, srcs):
                 KO[str(r[1])] = IK[r[2].lower()]; ni += 1
     print('레이드 준비 BiS 한글: 퀘스트', nq, '· 던전·우두머리', nd, '· 템 이름', ni, '· 영어 남음', len(left), sorted(left)[:6])
 _bis_ko(items, srcs)
+
+# 영어 이름만 있고 퀘스트 번호가 없는 퀘스트 출처 — 손 번역표(_qenko, 아래) 뒤에도 영어로 남은 것만(예: 「For All To See」 = 호드 오닉시아 머리 퀘스트) → 그 템을 주는 얼라이언스 퀘스트가 하나면 그 한글 이름·번호로 (예: 용사냥꾼의 인장 = 「대축제」)
+def _src_qko(items, srcs):
+    SL = srcs.split('\n')
+    QN = {}
+    for l_ in rd(Q / 'quests.jsonl').splitlines():
+        try:
+            d = json.loads(l_)
+        except Exception:
+            continue
+        QN[d.get('id')] = d.get('n')
+    IQ = {}
+    for l_ in rd(Q / 'item-equip.txt').splitlines():
+        f = l_.split('|')
+        if f and f[0].isdigit() and len(f) > 5:
+            IQ.setdefault(int(f[0]), set()).update(int(x) for x in f[5].split(',') if x.isdigit())
+    bad = {i for i, l_ in enumerate(SL) if l_.startswith('1~퀘스트 · ') and re.search(r'[A-Za-z]{3,}', l_.split('~')[1]) and not re.search(r'quest[=/]\d', l_)}
+    ix_ = {l_: i for i, l_ in enumerate(SL)}
+    n = 0; ex = []
+    for k, line in enumerate(items):
+        f = line.split('|')
+        if len(f) < 8 or not f[0].isdigit():
+            continue
+        S = [int(x) for x in re.split('[;,]', f[7]) if x.isdigit()]
+        if not any(i in bad for i in S):
+            continue
+        al = sorted(q for q in IQ.get(int(f[0]), ()) if QN.get(q))
+        if len(al) != 1:
+            continue
+        S2 = []
+        for i in S:
+            if i in bad:
+                fl = (SL[i].split('~') + ['', '', ''])[3]
+                l_ = '1~퀘스트 · %s~wh:quest=%d~%s' % (QN[al[0]], al[0], fl)
+                if l_ not in ix_:
+                    ix_[l_] = len(SL); SL.append(l_)
+                ex.append('%s %s→%s' % (f[0], SL[i].split('~')[1][6:], QN[al[0]]))
+                i = ix_[l_]
+            S2.append(i)
+        f[7] = ';'.join(map(str, dict.fromkeys(S2))); items[k] = '|'.join(f); n += 1
+    print('영어 퀘스트 출처 → 얼라이언스 한글 퀘스트:', n, ex)
+    return items, '\n'.join(SL)
 
 # 전문기술 표의 영어 아이템·제작 이름을 한글로 (QuestieDB 아이템 영→한, 마법부여는 규칙으로)
 def wy_names():
@@ -2602,6 +2644,7 @@ def _qenko(l):
 _sb = srcs
 srcs = '\n'.join(_qenko(l) for l in srcs.split('\n'))
 print('영어 퀘스트 출처 이름 한글로', sum(1 for a_, b_ in zip(_sb.split('\n'), srcs.split('\n')) if a_ != b_))
+items, srcs = _src_qko(items, srcs)
 # 행사 때만 받는 보상 → 4번째 칸 e (앱: 「퀘스트+던전」·「레이드까지」 추천에서 빼고 「전체」에서만, 「🎪 행사 때만」 표시)
 #  다크문 축제(상품권 교환 퀘스트·카드 묶음 퀘스트·축제 상인 라흐라) · 구루바시 투기장(「최고검투사의 징표」 = 투기장 상자 징표 12개)
 #  BiS QA 2026-11-25: 다크문의 보주·아뮬렛(상품권 1200장)이 흑마법사·드루이드 「퀘스트+던전」 목 1등으로 나왔음

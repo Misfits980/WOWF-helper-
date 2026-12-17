@@ -1,12 +1,14 @@
--- 와포 도우미 · 던전 풀 따라가기 (v4.0)
+-- 와포 도우미 · 던전 풀 따라가기 (v4.1.1)
 -- 앱 「던전 → 풀 짜기」의 루트 메뉴 「와포 도우미 애드온으로」 코드(WFP1;…)를 넣으면
 -- 화면에 지금 풀(몹 · 남은 수 · 표식)과 다음 풀을 띄우고, 풀 몹이 다 죽으면 저절로 다음 풀로 넘어가요.
 -- 포에버(새 엔진)는 애드온에 전투 기록을 막아 두어 죽음을 못 세요 → 창의 > 버튼이나 /wfh 풀 다음 으로 넘겨요.
--- 몹에 마우스를 올리거나 대상으로 잡으면 앱에서 정한 공격대 표식을 달아 줘요(혼자 · 파티 · 공격대장/부공대장일 때).
+-- 몹에 마우스를 올리거나 대상으로 잡으면 앱에서 정한 공격대 표식을 알려 줘요.
+--   옛 클래식 엔진: 표식을 직접 달아 줘요(혼자 · 파티 · 공격대장/부공대장일 때).
+--   포에버(새 엔진): 게임이 애드온의 표식 달기를 막아 두어 창에 「이 몹 표식」만 보여 줘요 → 손으로 달기(v4.1.1).
 -- /wfh 풀          풀 창 켜기/끄기 (넣은 코드가 없으면 넣는 창)
 -- /wfh 풀 넣기     앱 풀 코드 붙여 넣기 (/wfh 추천 창에 넣어도 돼요)
 -- /wfh 풀 다음 · 이전 · 처음
--- /wfh 풀 표식     표식 달기 켜기/끄기
+-- /wfh 풀 표식     표식 달기(포에버는 표식 알림) 켜기/끄기
 -- /wfh 풀 지우기   넣어 둔 풀 지우기
 -- 코드: WFP1;N:던전 이름;P:풀/풀/…;M:키=이름,…
 --   풀 = 몹.몹… · 몹 = 키*마리 수[*표식 숫자들][!(보스)] · 키 = NPC 번호(36진수), _번호 = 번호 없이 이름으로만 맞춤
@@ -19,7 +21,15 @@ local function icon(n) return "|TInterface\\TargetingFrame\\UI-RaidTargetingIcon
 local function norm(s) return ((s or ""):gsub("%s+", ""):lower()) end
 -- 전투 기록(COMBAT_LOG_EVENT_UNFILTERED)을 쓸 수 있는지. 비밀 값(issecretvalue)이 있는 새 엔진(포에버)은
 -- 이 이벤트를 애드온에 막아서, 등록만 해도 「WowfHelper가 지원하는 기능이 차단되었습니다」 창이 떠요(v4.0.2에서 뺌).
-local CANLOG = not issecretvalue
+-- 새 엔진인지: 비밀 값 함수가 있거나, 게임 버전(toc)이 포에버(16001) 이상이면 새 엔진으로 봐요.
+local TOC = 0
+if GetBuildInfo then local ok, _, _, _, t = pcall(GetBuildInfo); if ok and type(t) == "number" then TOC = t end end
+local NEWENG = (issecretvalue ~= nil) or TOC >= 16000
+local CANLOG = not NEWENG
+-- 공격대 표식을 애드온이 직접 달 수 있는지. 새 엔진(포에버)은 SetRaidTarget을 블리자드 기본 화면만 쓰게 막아 두어(보호 함수),
+-- 애드온이 부르면 게임이 막고 「WowfHelper가 지원하는 기능이 차단되었습니다」 창을 띄워요(v4.1.1에서 뺌).
+-- 새 엔진에선 표식을 달지 않고 풀 창에 「이 몹 표식」만 보여 줘요. 애드온이 부르는 보호 함수는 이제 하나도 없어요.
+local CANMARK = not NEWENG
 
 -- ===== 코드 읽기 =====
 function WowfHelper_PullParse(txt)
@@ -147,31 +157,55 @@ local function onDeath(guid, name)
 end
 
 -- ===== 표식 =====
+-- 게임 값 읽기: 함수가 없거나, 오류거나, 비밀 값이면 nil
+local function pv(f, ...)
+  if not f then return nil end
+  local ok, v = pcall(f, ...)
+  if not ok or (issecretvalue and issecretvalue(v)) then return nil end
+  return v
+end
 local function canMark()
-  if not (SetRaidTarget and GetRaidTargetIndex) then return false end
+  if not CANMARK or not (SetRaidTarget and GetRaidTargetIndex) then return false end
   if IsInInstance then local inI = IsInInstance(); if not inI then return false end end
   if IsInRaid and IsInRaid() then
     return (UnitIsGroupLeader and UnitIsGroupLeader("player")) or (UnitIsGroupAssistant and UnitIsGroupAssistant("player")) or false
   end
   return true
 end
+-- 새 엔진: 마우스를 올리거나 대상으로 잡은 몹에 달 표식 { nm = 몹 이름, m = 표식, p = 풀 번호 } — 창에만 보여 줌
+local hint
+local function setHint(h)
+  if (hint and hint.nm) == (h and h.nm) and (hint and hint.m) == (h and h.m) and (hint and hint.p) == (h and h.p) then return end
+  hint = h
+  if render then render() end
+end
 local function tryMark(unit)
-  local d = PL(); if not d or d.off then return end
-  if not UnitExists(unit) or (UnitIsDead and UnitIsDead(unit)) then return end
-  if UnitCanAttack and not UnitCanAttack("player", unit) then return end
-  local guid = UnitGUID and UnitGUID(unit); local id = npcOf(guid)
+  local d = PL(); if not d or d.off then setHint(nil); return end
+  if not pv(UnitExists, unit) or pv(UnitIsDead, unit) then return end
+  if UnitCanAttack and not pv(UnitCanAttack, "player", unit) then return end
+  local guid = pv(UnitGUID, unit); local id = npcOf(guid)
   if not id then return end
   d.mk = d.mk or {}
-  if d.mk[guid] or GetRaidTargetIndex(unit) then return end
-  if not canMark() then return end
+  local have = pv(GetRaidTargetIndex, unit)
+  if have then
+    -- 이미 표식이 있음(손으로 달았거나 남이 담) → 기억해 두고 알림은 지움
+    if not CANMARK then d.mk[guid] = have; setHint(nil) end
+    return
+  end
+  if d.mk[guid] then return end
+  if CANMARK and not canMark() then return end
   local used = {}
-  for _, m in pairs(d.mk) do used[m] = true end
+  for g, m in pairs(d.mk) do if g ~= guid then used[m] = true end end
   for _, x in ipairs(d.p[d.i or 1]) do
     if x.id == id and x.mk then
       for _, m in ipairs(x.mk) do
         if not used[m] then
-          SetRaidTarget(unit, m); d.mk[guid] = m
-          if render then render() end
+          if CANMARK then
+            SetRaidTarget(unit, m); d.mk[guid] = m
+            if render then render() end
+          else
+            setHint({ nm = x.nm, m = m, p = d.i or 1 })
+          end
           return
         end
       end
@@ -204,6 +238,7 @@ local function build()
   end
   frame.lines = lines
   frame.next = frame:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall"); frame.next:SetJustifyH("LEFT"); frame.next:SetPoint("RIGHT", -8, 0)
+  frame.hint = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); frame.hint:SetJustifyH("LEFT"); frame.hint:Hide()
 end
 
 render = function()
@@ -228,10 +263,19 @@ render = function()
     lines[n]:SetText(ic .. (ic ~= "" and " " or "") .. (x.b and "|cffff8040" or "") .. x.nm .. (x.b and "|r" or "") .. "  " .. st)
   end
   for j = n + 1, NL do lines[j]:SetText("") end
+  -- 새 엔진: 마우스 올린 몹에 달 표식(애드온은 표식을 못 달아요 → 대상 초상화 오른쪽 클릭으로 손으로 달기)
+  local ex = 0
+  if hint and hint.p == i and RT[hint.m] then
+    frame.hint:ClearAllPoints(); frame.hint:SetPoint("TOPLEFT", 10, -14 - (n + 1) * 15); frame.hint:SetPoint("RIGHT", -8, 0)
+    frame.hint:SetText(("|cff66ccff이 몹 표식:|r %s %s · %s"):format(icon(hint.m), RT[hint.m], hint.nm or "")); frame.hint:Show()
+    ex = 1
+  else
+    frame.hint:SetText(""); frame.hint:Hide()
+  end
   local nx = d.p[i + 1]
-  frame.next:ClearAllPoints(); frame.next:SetPoint("TOPLEFT", 10, -14 - (n + 1) * 15); frame.next:SetPoint("RIGHT", -8, 0)
+  frame.next:ClearAllPoints(); frame.next:SetPoint("TOPLEFT", 10, -14 - (n + 1 + ex) * 15); frame.next:SetPoint("RIGHT", -8, 0)
   frame.next:SetText(nx and ("다음: " .. pullText(nx, true)) or "마지막 풀이에요")
-  frame:SetHeight(36 + (n + 1) * 15)
+  frame:SetHeight(36 + (n + 1 + ex) * 15)
 end
 
 local function show(on)
@@ -249,7 +293,7 @@ function WowfHelper_PullLoad(txt, quiet)
   local mobs, bs, mk = 0, 0, 0
   for _, pull in ipairs(p.p) do for _, x in ipairs(pull) do if x.b then bs = bs + 1 else mobs = mobs + x.c end; mk = mk + (x.mk and #x.mk or 0) end end
   if not quiet then
-    say(("%s 풀 %d개(몹 %d마리%s%s)를 넣었어요. " .. (CANLOG and "몹이 다 죽으면 다음 풀로 넘어가요" or "한 풀이 끝나면 창의 > 버튼(또는 /wfh 풀 다음)으로 넘겨요") .. " · /wfh 풀 = 창 켜고 끄기"):format(p.n ~= "" and p.n or "던전", #p.p, mobs, bs > 0 and (" · 보스 " .. bs) or "", mk > 0 and (" · 표식 " .. mk) or ""))
+    say(("%s 풀 %d개(몹 %d마리%s%s)를 넣었어요. " .. (CANLOG and "몹이 다 죽으면 다음 풀로 넘어가요" or "한 풀이 끝나면 창의 > 버튼(또는 /wfh 풀 다음)으로 넘겨요") .. " · /wfh 풀 = 창 켜고 끄기"):format(p.n ~= "" and p.n or "던전", #p.p, mobs, bs > 0 and (" · 보스 " .. bs) or "", mk > 0 and (" · 표식 " .. mk) or "") .. ((mk > 0 and not CANMARK) and " · 표식은 창을 보고 손으로 달아요(포에버는 애드온이 못 달아요)" or ""))
   end
   show(true)
   return true
@@ -292,7 +336,9 @@ function WowfHelper_PullCmd(arg)
   elseif arg == "처음" or arg == "reset" then d.k = {}; d.g = {}; setPull(1); show(true)
   elseif arg == "표식" or arg == "mark" then
     d.off = not d.off
-    say(d.off and "표식 달기를 껐어요." or "표식 달기를 켰어요. 몹에 마우스를 올리면 앱에서 정한 표식을 달아요(공격대에선 공격대장·부공대장만).")
+    if d.off then setHint(nil); say(CANMARK and "표식 달기를 껐어요." or "표식 알림을 껐어요.")
+    elseif CANMARK then say("표식 달기를 켰어요. 몹에 마우스를 올리면 앱에서 정한 표식을 달아요(공격대에선 공격대장·부공대장만).")
+    else say("표식 알림을 켰어요. 포에버는 게임이 애드온의 표식 달기를 막아 두어서, 몹에 마우스를 올리거나 대상으로 잡으면 풀 창에 「이 몹 표식」만 알려 줘요. 표식은 대상 초상화를 오른쪽 클릭해 직접 달아 주세요.") end
   else show(not (frame and frame:IsShown())) end
 end
 
@@ -302,6 +348,7 @@ ev:RegisterEvent("PLAYER_ENTERING_WORLD")
 if CANLOG then ev:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED") end
 ev:RegisterEvent("UPDATE_MOUSEOVER_UNIT")
 ev:RegisterEvent("PLAYER_TARGET_CHANGED")
+if not CANMARK then pcall(ev.RegisterEvent, ev, "RAID_TARGET_UPDATE") end  -- 손으로 표식을 달면 알림을 지우려고(이벤트만 받음, 막힌 기능 아님)
 ev:SetScript("OnEvent", function(_, e)
   if e == "COMBAT_LOG_EVENT_UNFILTERED" then
     if not PL() or not CombatLogGetCurrentEventInfo then return end
@@ -309,6 +356,7 @@ ev:SetScript("OnEvent", function(_, e)
     if sub == "UNIT_DIED" or sub == "PARTY_KILL" then onDeath(dg, dn) end
   elseif e == "UPDATE_MOUSEOVER_UNIT" then tryMark("mouseover")
   elseif e == "PLAYER_TARGET_CHANGED" then tryMark("target")
+  elseif e == "RAID_TARGET_UPDATE" then tryMark("mouseover"); tryMark("target")
   elseif e == "PLAYER_ENTERING_WORLD" then
     fresh = true
     local d = PL(); if not d or DB().pullHide then return end

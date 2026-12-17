@@ -1758,6 +1758,9 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 /* 단추 있는 칩(기술 N개 · 배웠어요)은 넓게: 칩 3개일 때 글씨가 한 글자씩 세로로 쌓이던 것(2026-12-13) */
 .lvc.wb{flex-basis:230px}
 .lvc .m b{word-break:keep-all;overflow-wrap:break-word}
+/* 2026-12-17 홈 타일 세 칸(바꿀 장비 · 갈 던전 · 전문기술) */
+.htiles.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.htiles.three .htile .hth b{font-size:12px}
 .card.pvtab.hsc{padding:0}
 .hscg{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:6px;padding:10px}
 .hscg button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px 7px;border-radius:10px;border:1px solid #4a3819;background:linear-gradient(180deg,#2a1f13,#17110a);box-shadow:inset 0 1px 0 rgba(255,214,140,.1),0 0 0 1px #000;color:#e9d9b0;font-family:inherit;font-weight:700;font-size:11.5px;line-height:1.2;cursor:pointer;min-width:0}
@@ -1813,3 +1816,18 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 @container (min-width:980px){
   .pfsgl{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+/* 2026-12-17 경매장 ↔ 전문기술: 값 칩 누르면 경매장 시세로 · 돌아가기 버튼 · 경매장 템 → 전문기술 칸 버튼 */
+.ahx.ahxg{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ahx.ahxg::after{content:'›';margin-left:1px;font-size:12px;font-weight:800;line-height:1;opacity:.75}
+.ahx.ahxg:active{filter:brightness(1.25)}
+.enpr.ahxg,.enpr[data-a]{cursor:pointer}
+.enpr.ahxg::after{content:' ›';opacity:.7}
+.xback{display:inline-flex;align-items:center;gap:7px;margin:0 0 10px;padding:5px 13px 5px 9px;border:1px solid #4a3920;border-radius:999px;background:linear-gradient(180deg,#221a11,#18120b);color:var(--gold);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.xback .xba{font-size:20px;line-height:.8;margin-top:-2px;color:#c9a24a}
+.xback .pic{width:20px;height:20px;flex:none;border-radius:4px}
+.xback .ahi{flex:none;width:18px;height:18px;border-radius:4px;background:#3a2c14 url(https://wow.zamimg.com/images/wow/icons/medium/inv_misc_coin_02.jpg) center/cover;box-shadow:0 0 0 1px #6b5427}
+.ahpfl{margin-top:12px}
+.ahpfl>.ahrct{display:block;margin:0 0 2px;font-size:11.5px;color:var(--mute)}
+.ahpfl .ahgo{margin-top:6px}
+.pfqi small .ahx{margin-left:4px}
+.pfirc .q .ahx{margin-left:6px}
