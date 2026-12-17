@@ -1854,8 +1854,8 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 .pffc button.rec.on em{opacity:.85}
 .pffc .sep{flex:none;width:1px;height:18px;background:rgba(201,162,74,.35);margin:0 2px}
 @media (min-width:700px){.pffc{flex-wrap:wrap;overflow:visible;padding-right:1px;-webkit-mask-image:none;mask-image:none}}
-.pfleg{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 1px 0;font-size:11px;color:var(--mute)}
-.pfleg>span{margin-right:2px}
+.pfskl{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 1px 0;font-size:11px;line-height:1.35;color:var(--mute)}
+.pfskl>span{margin-right:2px}
 /* 숙련 알약: 지금 내 숙련으로 만들 때 색 */
 .pfsk{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:20px;padding:0 6px;border-radius:999px;font-style:normal;font-size:11px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:#d9cdb0;background:rgba(255,255,255,.08);white-space:nowrap}
 .pfsk.o{color:#1b0f02;background:#ff8c1a}
@@ -1863,7 +1863,7 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 .pfsk.g{color:#04200a;background:#45cf5f}
 .pfsk.x{color:#e2e2e2;background:#666}
 .pfsk.lk{color:#a39a86;background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
-.pfleg .pfsk{min-width:0;height:18px;font-size:10.5px;font-weight:700}
+.pfskl .pfsk{min-width:0;height:18px;font-size:10.5px;font-weight:700}
 /* 묶음 */
 .pfgp{margin:0 0 6px;border-radius:12px;background:rgba(0,0,0,.24);box-shadow:inset 0 0 0 1px rgba(107,81,38,.5)}
 .pfgp.on{background:rgba(0,0,0,.12)}

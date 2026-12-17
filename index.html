@@ -5608,8 +5608,8 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 .pffc button.rec.on em{opacity:.85}
 .pffc .sep{flex:none;width:1px;height:18px;background:rgba(201,162,74,.35);margin:0 2px}
 @media (min-width:700px){.pffc{flex-wrap:wrap;overflow:visible;padding-right:1px;-webkit-mask-image:none;mask-image:none}}
-.pfleg{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 1px 0;font-size:calc(11px*var(--fs,1));color:var(--mute)}
-.pfleg>span{margin-right:2px}
+.pfskl{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 1px 0;font-size:calc(11px*var(--fs,1));line-height:1.35;color:var(--mute)}
+.pfskl>span{margin-right:2px}
 /* 숙련 알약: 지금 내 숙련으로 만들 때 색 */
 .pfsk{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:20px;padding:0 6px;border-radius:999px;font-style:normal;font-size:calc(11px*var(--fs,1));font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:#d9cdb0;background:rgba(255,255,255,.08);white-space:nowrap}
 .pfsk.o{color:#1b0f02;background:#ff8c1a}
@@ -5617,7 +5617,7 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 .pfsk.g{color:#04200a;background:#45cf5f}
 .pfsk.x{color:#e2e2e2;background:#666}
 .pfsk.lk{color:#a39a86;background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
-.pfleg .pfsk{min-width:0;height:18px;font-size:calc(10.5px*var(--fs,1));font-weight:700}
+.pfskl .pfsk{min-width:0;height:18px;font-size:calc(10.5px*var(--fs,1));font-weight:700}
 /* 묶음 */
 .pfgp{margin:0 0 6px;border-radius:12px;background:rgba(0,0,0,.24);box-shadow:inset 0 0 0 1px rgba(107,81,38,.5)}
 .pfgp.on{background:rgba(0,0,0,.12)}
@@ -5659,7 +5659,7 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=3b541e4d" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v162986 @12/17 17:48 */
+<script>/* v080b97 @12/17 17:50 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -5673,7 +5673,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 /* 아이폰 상태 표시줄 높이 시험(주소에 ?sat=59): 컴퓨터 브라우저엔 상태 표시줄이 없어 위쪽 여백(--sat)을 직접 넣어 봄 */{const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/17 17:48';
+const BUILD='12/17 17:50';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -14054,7 +14054,7 @@ function pfFltH(ph,chips,src,s,sk){
   return '<div class="pfflt"><label class="ahsrch pffs"><span class="ahic s" style="background-image:url('+ICO('inv_misc_spyglass_02')+')"></span><input type="search" enterkeyhint="search" data-c="pfrq" placeholder="'+esc(ph)+'" value="'+esc(ui.pfrq||'')+'" autocomplete="off" aria-label="이 목록에서 찾기"></label>'
     +'<div class="pffc">'+chips.map(x=>'<button class="'+x[0]+(x[1]?' on':'')+'" data-a="'+x[2]+'"'+(x[3]!=null?' data-k="'+x[3]+'"':'')+' aria-pressed="'+!!x[1]+'">'+x[4]+' <em>'+x[5]+'</em></button>').join('')
     +(src.length?'<i class="sep"></i>'+src.map(([r,n])=>'<button class="'+(s===r[0]?'on':'')+'" data-a="pfrs" data-k="'+r[0]+'" aria-pressed="'+(s===r[0])+'">'+r[1]+' '+r[2]+' <em>'+n+'</em></button>').join(''):'')+'</div>'
-    +(sk?'<p class="pfleg"><span>숙련 숫자 색 = 지금 내 숙련('+sk+')으로 만들 때</span><i class="pfsk o">1점</i><i class="pfsk y">가끔</i><i class="pfsk g">드물게</i><i class="pfsk x">안 오름</i><i class="pfsk lk">🔒 아직 못 배움</i></p>':'')+'</div>'}
+    +(sk?'<p class="pfskl"><span>숙련 숫자 색 = 지금 내 숙련('+sk+')으로 만들 때</span><i class="pfsk o">1점</i><i class="pfsk y">가끔</i><i class="pfsk g">드물게</i><i class="pfsk x">안 오름</i><i class="pfsk lk">🔒 아직 못 배움</i></p>':'')+'</div>'}
 /* 지금 보는 목록만 다시 그리기(찾기 칸에 글자 칠 때) */
 function pfLstNow(c){const P0=PROFS.find(p=>p.id===ui.pf)||PROFS.find(p=>(c.profs||[]).includes(p.ko))||PROFS[0];return P0.id==='ench'&&pfEnSeg()==='en'?enPfRows(c,P0):pfRcRows(c,P0)}
 function pfRcRow(c,x,sk){const ok=sk>=x.lv,ah=!!(AHS.idx&&AHS.idx.h&&AHS.idx.h.length);const R=x.R;const on=!!pfPl(c)[x.key];
@@ -14111,7 +14111,7 @@ function pfRcpG(c,P){if(!BAGDB)bagDbLoad();ahKoLoad();if(!AHCR){ahCraftLoad();re
   /* PC: .pfrcpg = 왼쪽 목록(.pfrcpL) + 오른쪽 체크 합계(.pfrcpR, 따라옴) · 폰은 합계가 위, 목록이 아래 그대로 */
   let h='<div class="pfrcpg"><div class="pfrcpR">'+pfPlanBox(c,P,L)+'</div><div class="pfrcpL"><div class="pfq"><div class="pfqt"><div><span>📚 전체</span><b>'+L.length+'<small>개</small></b></div><div><span>📜 도안·퀘스트</span><b>'+(L.length-tr)+'<small>개</small></b></div><div><span>'+(sk?'✅ 지금 숙련으로':'💎 희귀')+'</span><b>'+(sk?can:rare)+'<small>개</small></b></div></div></div>';
   const SC=PF_RS.map(r=>[r,L1.filter(x=>x.K.has(r[0])).length]).filter(x=>x[1]);const s=SC.some(x=>x[0][0]===ui.pfrs)?ui.pfrs:'all';
-  h+=pfFltH('이 목록에서 찾기 · 이름·재료 (예: 룬매듭)',[['',f==='rare','pfrf','rare','💎 희귀',rare],['',f==='norm','pfrf','norm','📜 일반',L.length-rare]].concat(fvN?[['fv',ui.pfrfv,'pfrfv',null,'✨ 포에버만',fvN]]:[]).concat(recN?[['rec',ui.pfprec,'pfprec',null,'⭐ '+esc(myN)+' 추천',recN]]:[]).concat([['mine',ui.pfpmine,'pfpmine',null,'✅ 고른 것만',pk]]),SC,s,sk);
+  h+=pfFltH('이름·재료로 찾기 (예: 룬매듭)',[['',f==='rare','pfrf','rare','💎 희귀',rare],['',f==='norm','pfrf','norm','📜 일반',L.length-rare]].concat(fvN?[['fv',ui.pfrfv,'pfrfv',null,'✨ 포에버만',fvN]]:[]).concat(recN?[['rec',ui.pfprec,'pfprec',null,'⭐ '+esc(myN)+' 추천',recN]]:[]).concat([['mine',ui.pfpmine,'pfpmine',null,'✅ 고른 것만',pk]]),SC,s,sk);
   ui.pfrs=s;ui.pfrf=f;
   return h+'<div id="pfrcl">'+pfRcRows(c,P)+'</div><p class="note pfrsrc">💎 희귀 = 파란색 이상 · 한정 판매 · 리젠 몹 · 월드 드롭만'+(L.nx?' · 🚫 포에버에 없는 레이드에서만 나오는 '+L.nx+'개는 뺐어요':'')+' · 포에버 게임 자료 기준 · 얻는 곳은 경매장 「배우는 곳」과 같은 자료예요 · ⭐·📘 추천은 장비 탭과 같은 메소드 표(레이드 전 BiS·레벨업 장비) · 게임 자료에 없던 29개는 다른 사이트(conquestcapped·Method·Warcraft Tavern·warcraft.wiki)에서 찾아 채웠어요 · 「안 알려짐」은 12/17 여러 사이트를 찾아봐도 아직 안 나온 포에버 새 도안이에요 · 한정 판매·리젠 시간은 옛 와우 기준 어림</p></div></div>'}
 /* 2026-12-13 사용자 「마부할려고 재료보는데 찾기도 어렵고 인게임안에선? … 도안이 다보여야하고 체크하면 위에서 정리도 해줘야해 그리고 마부마다 뭐뭐들어가는지도」
@@ -14203,7 +14203,7 @@ function enPfH(c,P){if(!ENCH){enchLoad();return '<p class="note">'+(DERR.ench?'�
   let h='<div class="pfrcpg"><div class="pfrcpR">'+enPlanBox(c)+'</div><div class="pfrcpL">';
   const myN=enMyNm(c),recN=myN?L.filter(x=>enMine(c,x.e)).length:0;if(!recN)ui.enprec=false;
   const L2=enPfF(L,{f,rec:ui.enprec&&enMyKey(c),c});const SC=EN_RS.map(r=>[r,L2.filter(x=>x.K.has(r[0])).length]).filter(x=>x[1]);const s=SC.some(x=>x[0][0]===ui.pfrs)?ui.pfrs:'all';const sl='all';
-  h+=pfFltH('이 목록에서 찾기 · 이름·능력치·재료 (예: 지능)',[['',f==='rare','pfrf','rare','💎 희귀',rare],['',f==='norm','pfrf','norm','📜 일반',L.length-rare]].concat(recN?[['rec',ui.enprec,'enprec',null,'⭐ '+esc(myN)+' 추천',recN]]:[]).concat([['mine',ui.enpmine,'enpmine',null,'✅ 고른 것만',pk]]),SC,s,sk);
+  h+=pfFltH('이름·능력치·재료로 찾기 (예: 지능)',[['',f==='rare','pfrf','rare','💎 희귀',rare],['',f==='norm','pfrf','norm','📜 일반',L.length-rare]].concat(recN?[['rec',ui.enprec,'enprec',null,'⭐ '+esc(myN)+' 추천',recN]]:[]).concat([['mine',ui.enpmine,'enpmine',null,'✅ 고른 것만',pk]]),SC,s,sk);
   ui.pfrs=s;ui.pfrf=f;ui.enpsl=sl;
   return h+'<div id="pfrcl">'+enPfRows(c,P)+'</div><p class="note pfrsrc">💎 희귀 = 파란색 이상 · 한정 판매 · 리젠 몹 · 월드 드롭만 · 교관 마부는 일반'+(L.nx?' · 🚫 포에버에 없는 레이드에서만 나오는 '+L.nx+'개는 뺐어요':'')+' · 포에버 게임 자료 기준 · 장비 탭 마부 칸과 같은 자료예요(📘 추천도 같은 메소드 표) · 「가진 것」은 연동한 가방·은행 기준 · 한정 판매·리젠 시간은 옛 와우 기준 어림</p></div></div>'}
 /* 포에버 탭: 캠프 물건 · 납품 호의 제작법 · 던전 보스 도안 · 이 루트의 포에버 신규 */
