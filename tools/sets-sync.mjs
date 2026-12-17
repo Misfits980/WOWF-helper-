@@ -73,10 +73,13 @@ async function main() {
     const vm = await import('node:vm');const c = {};vm.createContext(c);vm.runInContext(fs.readFileSync('app-data.js', 'utf8'), c);
     const IT = String(vm.runInContext('typeof D_ITEMS==="string"?D_ITEMS:""', c));const DS = vm.runInContext('typeof D_SETS!=="undefined"?D_SETS:[]', c);
     const P = [...new Set([...DS.map(x => x[0]), ...Object.values(S).map(g => g[0])].filter(nm => nm && nm.includes(' ')).map(nm => nm.split(' ')[0] + ' '))];
-    const Q = IT.split('\n').map(l => l.split('|')).filter(f => +f[0] >= 200000 && P.some(p => (f[f.length - 2] || '').startsWith(p))).map(f => +f[0]);
+    let Q = IT.split('\n').map(l => l.split('|')).filter(f => +f[0] >= 200000 && P.some(p => (f[f.length - 2] || '').startsWith(p))).map(f => +f[0]);
+    // 레이드 티어 세트 조각(포에버 새 방어구, 번호 270000 이상·아이템 레벨 60 이상 — 「신념의 로브」 등)은 세트 목록(index)에 거의 안 실려 있어 템마다 물어봄
+    try { for (const l of fs.readFileSync('data/qdb/item-equip.txt', 'utf8').split('\n')) { const f = l.split('|'); if (+f[0] >= 270000 && f[1] === '4' && +f[3] >= 60) Q.push(+f[0]) } } catch (e) { }
     const inS = new Map();for (const [sid, g] of Object.entries(S)) for (const [id] of g[1]) inS.set(id, +sid);
     // 템 정보에 세트가 실제로 실려 오는지 먼저 확인(세트 목록에 있는 포에버 조각 하나) — 안 실려 오면 「세트 아님」은 믿을 수 없어서 안 씀
     let noOK = false;{const k = [...inS.keys()].find(x => x >= 200000) || [...inS.keys()][0];const d = k && await get('/data/wow/item/' + k, ns);noOK = !!(d && d.preview_item && d.preview_item.set && d.preview_item.set.item_set);console.log('템 정보에 세트가 실려 옴:', noOK, '(' + k + ')')}
+    Q = [...new Set(Q)];
     let j = 0;
     async function w2() {
       while (j < Q.length) {
@@ -88,7 +91,7 @@ async function main() {
         if (!S[sid]) {
           const it = (st.items || []).map(x => { const o = x.item || x;return [+o.id || 0, txt(o.name)] }).filter(x => x[0]);
           const fx = (st.effects || []).map(e => [+e.required_count || 0, txt(e.display_string)]).filter(e => e[0] > 0 && e[1]).sort((a, b) => a[0] - b[0]);
-          S[sid] = [txt(st.item_set.name), it, fx];more++;for (const [x] of it) inS.set(x, sid);
+          S[sid] = [txt(st.item_set.name), it, fx];more++;console.log('  더한 세트', sid, S[sid][0], it.length + '조각', fx.map(e => e[0]).join('·'));for (const [x] of it) inS.set(x, sid);
         }
         if (!S[sid][1].some(x => x[0] === id)) X[id] = sid;
       }
