@@ -3755,7 +3755,7 @@ h3 .gic.h{width:20px;height:20px;vertical-align:-4px;margin-right:8px;border-rad
 .frhw .frh{flex:1;min-width:0}
 .frpin{flex:none;width:42px;border:0;border-left:1px solid var(--line);background:none;color:var(--mute);font-size:calc(19px*var(--fs,1));cursor:pointer;font-family:inherit;padding:0}
 .frpin.on{color:#ffd45a;text-shadow:0 0 6px rgba(255,200,60,.45)}
-.frc.pin{border-color:#7a6326}
+.frc.frpn{border-color:#7a6326}
 .frnw{font-style:normal;font-size:calc(9.5px*var(--fs,1));font-weight:800;color:#9fd2ff;background:#1d3a52;border:1px solid #3a6a94;border-radius:4px;padding:0 3px;margin-left:4px;vertical-align:2px}
 .frrg{padding:0}
 .frrg>summary{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none}
@@ -5710,7 +5710,7 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=715e6ce0" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v553b41 @12/17 20:30 */
+<script>/* v097441 @12/17 20:31 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -5724,7 +5724,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 /* 아이폰 상태 표시줄 높이 시험(주소에 ?sat=59): 컴퓨터 브라우저엔 상태 표시줄이 없어 위쪽 여백(--sat)을 직접 넣어 봄 */{const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/17 20:30';
+const BUILD='12/17 20:31';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -7577,7 +7577,7 @@ function frPaint(){const c=me();if(!c)return;const box=document.getElementById('
 function frCard(c,k){const A=ARM[k];const L=ARML[k]||A;const full=armHasFull(k);const op=!!ui.fropen[k];const pin=frPinned(k);
   const cls=A.cls;const C=D_CLS[cls];const spec=frSpec(k);const sp=C.specs.find(x=>x.id===spec);const role=ROLE[cls+'/'+spec]||'';const rl=frRealm(k);const ago=L.upd?armAgo(L.upd):A.checked?armAgo(A.checked):'';
   let fc=null,U=null,tot=0;if(full){const M=frMemo(k,op);fc=M.fc;U=M.U;tot=M.tot}
-  let r='<div class="card frc'+(op?' open':'')+(pin?' pin':'')+'"><div class="frhw"><button class="frh" data-a="fro" data-k="'+esc(k)+'">'+clsIcon(cls)+'<span class="m"><b style="color:'+CINFO[cls][1]+'">'+esc(A.name||k)+(frNew(L)?' <em class="frnw">NEW</em>':'')+'</b><span>'+(A.level||'?')+' · '+esc(sp?sp.name:'')+' '+esc(CINFO[cls][0])+' '+(RLEMO[role]||'')+(rl?' · '+esc(rl):'')+(ago?' · '+ago:'')+'</span></span>'
+  let r='<div class="card frc'+(op?' open':'')+(pin?' frpn':'')+'"><div class="frhw"><button class="frh" data-a="fro" data-k="'+esc(k)+'">'+clsIcon(cls)+'<span class="m"><b style="color:'+CINFO[cls][1]+'">'+esc(A.name||k)+(frNew(L)?' <em class="frnw">NEW</em>':'')+'</b><span>'+(A.level||'?')+' · '+esc(sp?sp.name:'')+' '+esc(CINFO[cls][0])+' '+(RLEMO[role]||'')+(rl?' · '+esc(rl):'')+(ago?' · '+ago:'')+'</span></span>'
     +'<span class="frs"><b>'+(full?Math.round(tot):'…')+'</b><small>장비 점수</small></span>'+(full?(U?frBadge(U):'<span class="frbq" data-frb="'+esc(k)+'"></span>'):'')+'<span class="cv">'+(op?'⌃':'⌄')+'</span></button>'
     +'<button class="frpin'+(pin?' on':'')+'" data-a="frpin" data-k="'+esc(k)+'" aria-label="'+(pin?'즐겨찾기 빼기':'즐겨찾기')+'" title="'+(pin?'즐겨찾기 빼기':'즐겨찾기 — 맨 위에 보여요')+'">'+(pin?'★':'☆')+'</button></div>';
   if(op&&!full){r+='<p class="note">장비 불러오는 중…</p>';return r+'</div>'}
