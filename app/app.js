@@ -8144,7 +8144,7 @@ function pfDgRcp(P){const out=[];if(typeof DG==='undefined'||!DG)return out;Obje
 const pfBare=n=>String(n||'').replace(/^(도면|도안|조제법|제조법|주문식|설계도|요리법): /,'');
 /* 루트 카드: 남은 횟수 · 300까지 재료 값(어림, 장보기 탭과 같은 셈 — 가방·은행 것은 안 뺌) · 🌾는 직접 모을 것 빼고 살 것만 · 🪙는 팔아서 들어올 값 */
 const PF_RTK=[['m','📘','Method'],['mb','📗',''],['cheap','💰','가장 싼'],['fast','⚡','가장 빠른'],['farm','🌾','직접 파밍'],['sell','🪙','팔면서']];
-const PF_RTD={cheap:'경매장 값이 가장 적게 드는 순서 · 교관과 내 진영 상인 도안만 써요',fast:'주황 위주로 만드는 횟수가 가장 적게',farm:'약초·광석·가죽·옷감·물고기는 직접 모으고 살 것만 적게',sell:'만든 걸 경매장에 팔아 재료 값을 덜어요 · 잘 팔리는 것 위주'};
+const PF_RTD={cheap:'경매장 값이 가장 적게 드는 순서 · 교관·내 진영 상인 도안, 경매장에 올라온 도안만 써요',fast:'주황 위주로 만드는 횟수가 가장 적게',farm:'약초·광석·가죽·옷감·물고기는 직접 모으고 살 것만 적게',sell:'만든 걸 경매장에 팔아 재료 값을 덜어요 · 잘 팔리는 것 위주'};
 const pfGat=(id,nm)=>{const k=PFRT&&(PFRT.I.get(id)||{}).k||'';return /[hmsf]/.test(k)||/d/.test(k)&&/옷감$/.test(nm)||pfSrc(nm,{})[0]==='g'&&!/경매장$/.test(pfSrc(nm,{})[1])};
 const pfGc=cp=>cp>=1e5?Math.round(cp/1e4).toLocaleString()+'골드':cp>=1e4?(cp/1e4).toFixed(1).replace(/\.0$/,'')+'골드':Math.max(1,Math.round(cp/100))+'실버';
 const PFRSC=new WeakMap();
