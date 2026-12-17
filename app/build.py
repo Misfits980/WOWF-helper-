@@ -2019,6 +2019,180 @@ def _meth_src(items, srcs):
     return items, '\n'.join(SL)
 items, srcs = _meth_src(items, srcs)
 
+# 🐉 레이드 우두머리 출처 (12/17 용현 「장비에도 레이드템 어디서 얻는지 정확하게」)
+#  forg 자료는 하이잘 정상·지하굴 템 출처를 몹 번호만 줌 → 앱엔 「이름 모르는 몹 (번호 249790) 처치」로 나왔음. 오닉시아 템 몇 개는 「월드 드랍」,
+#  에스칸다르의 오른발톱은 포에버에 없는 「마그마다르 (화산 심장부)」 뿐이라 추천에서 빠져 있었음.
+#  ① Method 레이드 표(우두머리 한글)의 템으로 몹 번호 → 우두머리를 정해(번호마다 가장 많이 맞는 우두머리) 그 출처 줄을 「드랍 · 우두머리 (레이드)」 + 레이드 표시(r)로 바꿈
+#     — 같은 번호를 쓰는 표 밖 템(하이잘 16개 등)도 같이 바로잡힘
+#  ② 표에 있는 템은 우두머리 줄을 맨 앞에 넣고, 몹 드랍·월드 드랍 줄(자리표시·포에버에 없는 레이드·같은 우두머리 옛 줄)은 뺌 — 퀘스트·상인·제작 출처는 그대로
+def _raid_src(items, srcs):
+    R = _METH.get('raid') or {}
+    W = {}
+    for r in R.get('r') or []:
+        for b in r.get('b') or []:
+            for x in b.get('i') or []:
+                if str(x[0]).isdigit():
+                    l_ = '3~드랍 · %s (%s)~~r' % (b.get('n'), r.get('n'))
+                    if l_ not in W.setdefault(int(x[0]), []):
+                        W[int(x[0])].append(l_)
+    if not W:
+        return items, srcs
+    SL = srcs.split('\n')
+    unk = re.compile(r'^3~드랍 · 이름 모르는 몹 \(번호 (\d+)\)')
+    cnt = {}
+    for line in items:
+        f = line.split('|')
+        if len(f) < 8 or not f[0].isdigit() or int(f[0]) not in W or len(W[int(f[0])]) != 1:
+            continue
+        for x in re.split('[;,]', f[7]):
+            m = unk.match(SL[int(x)]) if x.isdigit() and int(x) < len(SL) else None
+            if m:
+                cnt.setdefault(m.group(1), {}).setdefault(W[int(f[0])][0], 0)
+                cnt[m.group(1)][W[int(f[0])][0]] += 1
+    n1 = 0
+    for i, l_ in enumerate(SL):
+        m = unk.match(l_)
+        if m and m.group(1) in cnt:
+            SL[i] = max(cnt[m.group(1)].items(), key=lambda kv: kv[1])[0]; n1 += 1
+    ix_ = {}
+    for i, l_ in enumerate(SL):
+        ix_.setdefault(l_, i)
+    # 표의 템은 몹 드랍(3)·월드 드랍(2) 줄을 모두 우두머리 줄로 바꿈 — 남은 몹 줄은 자리표시이거나 포에버에 없는 레이드(마그마다르 등)·같은 우두머리 옛 줄(「드랍 · 오닉시아」)뿐
+    def drop(l_):
+        return l_.split('~')[0] in ('2', '3')
+    n2 = 0
+    for k, line in enumerate(items):
+        f = line.split('|')
+        if len(f) < 8 or not f[0].isdigit() or int(f[0]) not in W:
+            continue
+        S = [int(x) for x in re.split('[;,]', f[7]) if x.isdigit()]
+        want = W[int(f[0])]
+        keep = []
+        for l_ in want:
+            if l_ not in ix_:
+                ix_[l_] = len(SL); SL.append(l_)
+            keep.append(ix_[l_])
+        keep += [i for i in S if 0 <= i < len(SL) and SL[i] not in want and not drop(SL[i])]
+        keep = list(dict.fromkeys(keep))
+        if keep != S:
+            f[7] = ';'.join(map(str, keep)); items[k] = '|'.join(f); n2 += 1
+    print('레이드 우두머리 출처: 몹 번호 줄', n1, '· 템', n2)
+    return items, '\n'.join(SL)
+items, srcs = _raid_src(items, srcs)
+
+# 🛡 레이드 준비 「BiS」 표 한글로 (12/17 장비 탭 다시 점검 — 「Blackmaw Hold · Blackmaw Behemoth」, 퀘스트 「In Dreams」, 「Virtuous Robe」처럼 영어로 남아 있었음)
+#  ① 퀘스트 「영어 이름」 → 그 템을 주는 퀘스트의 한글 이름: 템 출처 「퀘스트 · 이름」, 퀘스트 번호(출처 주소 /quest/번호 · item-equip.txt 끝 칸 · dungeon-quest-rewards.txt) → quests.jsonl
+#     얼라이언스 도감(quests.jsonl)에 있는 이름이 딱 하나일 때만 바꿈 — 여럿이거나 없으면 영어 그대로(지어내지 않음)
+#  ② 영어 던전·우두머리 이름 → dungeons-new.txt(D줄)·dungeons-wowf.txt(B줄)·npc-en-ko.txt
+#  ③ 도감에 없는 BiS 템 이름은 item-en-ko.txt로 bis.ko 채움
+def _bis_ko(items, srcs):
+    B = _METH.get('bis') or {}
+    if not B.get('s'):
+        return
+    SL = srcs.split('\n')
+    QN = {}
+    for l_ in rd(Q / 'quests.jsonl').splitlines():
+        try:
+            d = json.loads(l_)
+        except Exception:
+            continue
+        QN[d.get('id')] = d.get('n')
+    IQ = {}
+    for l_ in rd(Q / 'item-equip.txt').splitlines():
+        f = l_.split('|')
+        if f and f[0].isdigit() and len(f) > 5:
+            IQ.setdefault(int(f[0]), set()).update(int(x) for x in f[5].split(',') if x.isdigit())
+    for l_ in rd(Q / 'dungeon-quest-rewards.txt').splitlines():
+        f = l_.split('|')
+        if len(f) > 2 and f[0].isdigit():
+            for x in f[2].split(','):
+                if x.isdigit():
+                    IQ.setdefault(int(x), set()).add(int(f[0]))
+    ISRC = {}
+    for line in items:
+        f = line.split('|')
+        if len(f) > 7 and f[0].isdigit():
+            ISRC[int(f[0])] = [SL[int(x)] for x in re.split('[;,]', f[7]) if x.isdigit() and int(x) < len(SL)]
+    def qko(iid):
+        ids, nm = set(IQ.get(iid, ())), set()
+        for l_ in ISRC.get(iid, []):
+            k_, lab, href = (l_.split('~') + ['', ''])[:3]
+            if k_ != '1':
+                continue
+            m = re.search(r'/quest/(\d+)', href)
+            if m:
+                ids.add(int(m.group(1)))
+            elif lab.startswith('퀘스트 · '):
+                nm.add(lab[len('퀘스트 · '):])
+        # 템을 주는 퀘스트가 여럿이면(얼라·호드 따로 등) 어느 것인지 몰라 안 바꿈
+        if len(ids) == 1:
+            return QN.get(next(iter(ids)))
+        return nm.pop() if not ids and len(nm) == 1 else None
+    EN = {}
+    for l_ in rd(Q / 'dungeons-new.txt').splitlines():
+        f = l_.split('|')
+        if len(f) > 3 and f[0] == 'D' and f[3]:
+            EN[f[3]] = f[2]
+    for l_ in rd(Q / 'dungeons-wowf.txt').splitlines():
+        f = l_.split('|')
+        if len(f) > 4 and f[0] == 'B' and f[4]:
+            EN.setdefault(f[4], f[3])
+    for l_ in rd(Q / 'npc-en-ko.txt').splitlines():
+        if '|' in l_:
+            e, k = l_.split('|', 1)
+            EN.setdefault(re.sub(r'\s*\([^)]*\)$', '', e).strip(), k.strip())
+    IK = {}
+    for _fn in ('item-en-ko.txt', 'item-en-ko2.txt'):
+        if (Q / _fn).exists():
+            for l_ in rd(Q / _fn).splitlines():
+                if '|' in l_:
+                    e, k = l_.split('|', 1)
+                    IK.setdefault(e.strip().lower(), k.strip())
+    have = {int(l_.split('|', 1)[0]) for l_ in items if l_.split('|', 1)[0].isdigit()}
+    KO = B.setdefault('ko', {})
+    nq = nd = ni = 0; left = set()
+    # Method 정기 주술사 표의 장신구 번호 18465는 도적 퀘스트(가로나…) 보상이라 주술사는 못 받음 — 표에 적힌 「Frost Shock and You」(퀘스트 7505)의 보상은 18471 (item-equip.txt)
+    for k_, a, b in (('shaman/elemental-combat', 18465, 18471),):
+        for r in (B['s'].get(k_) or {}).get('r') or []:
+            if r[1] == a and 'Frost Shock' in str(r[3]) and b in IQ and 7505 in IQ[b]:
+                r[1] = b
+    QRX = re.compile(r'퀘스트 「([^」]*[A-Za-z][^」]*)」')
+    # 같은 영어 퀘스트 이름이 다른 줄에서 한글로 정해졌으면 그 이름을 씀(템 출처가 퀘스트가 아닌 줄용 — 예: 「Work Well Done」 = 임무 완수)
+    QE = {}
+    for E in B['s'].values():
+        for r in E.get('r') or []:
+            m = QRX.search(r[3]) if len(r) > 3 and isinstance(r[3], str) else None
+            k_ = qko(int(r[1])) if m and str(r[1]).isdigit() else None
+            if k_:
+                QE.setdefault(m.group(1), set()).add(k_)
+    QE = {e: v.pop() for e, v in QE.items() if len(v) == 1}
+    # 같은 템을 얼라·호드 퀘스트가 둘 다 주는 경우(검은바위 첨탑 상층) — 퀘스트 번호로 직접: 5102 얼라 「General Drakkisath's Demise」, 4974 호드 「For The Horde!」(호드 도감엔 한글 없음 → 영어 그대로)
+    for e, q in (("General Drakkisath's Demise", 5102),):
+        if QN.get(q):
+            QE[e] = QN[q]
+    for E in B['s'].values():
+        for r in E.get('r') or []:
+            if len(r) < 4 or not isinstance(r[3], str):
+                continue
+            t = r[3]
+            m = QRX.search(t)
+            if m:
+                k_ = (qko(int(r[1])) if str(r[1]).isdigit() else None) or QE.get(m.group(1))
+                if k_:
+                    t = t.replace(m.group(0), '퀘스트 「%s」' % k_); nq += 1
+            parts = t.split(' · ')
+            for j, p_ in enumerate(parts):
+                if p_ in EN:
+                    parts[j] = EN[p_]; nd += 1
+            t = ' · '.join(parts)
+            r[3] = t
+            if re.search(r'[A-Za-z]{3,}', re.sub(r'PvP|T0\.5|Method', '', t)):
+                left.add(t)
+            if str(r[1]).isdigit() and int(r[1]) not in have and str(r[1]) not in KO and isinstance(r[2], str) and IK.get(r[2].lower()):
+                KO[str(r[1])] = IK[r[2].lower()]; ni += 1
+    print('레이드 준비 BiS 한글: 퀘스트', nq, '· 던전·우두머리', nd, '· 템 이름', ni, '· 영어 남음', len(left), sorted(left)[:6])
+_bis_ko(items, srcs)
+
 # 전문기술 표의 영어 아이템·제작 이름을 한글로 (QuestieDB 아이템 영→한, 마법부여는 규칙으로)
 def wy_names():
     p = ROOT / 'data' / 'wythic' / 'profs.json'
@@ -2449,7 +2623,7 @@ print('행사 보상 출처', sum(1 for l in srcs.split('\n') if l.endswith('~e'
 # 레이드 단계 템(forg phase: 낙스라마스·안퀴라즈·줄구룹·화산 심장부·검은날개 둥지·오닉시아·하이잘 정상·월드 보스)만 쓰는 출처도 레이드로.
 #  보스 이름 목록(_RAIDNM)에 없는 보스 드랍(맥스나·타디우스·마그마다르 등)·영어 이름 레이드 퀘스트(Paragons of Power·For All To See 등)가
 #  표시 없이 남아 「퀘스트+던전」 60레벨 추천에 레이드 템 40개가 섞였음(장신구 1등 거미의 입맞춤·감쇠의 눈)
-_RPH = {'naxxramas', 'ahn-qiraj-temple', 'ahn-qiraj-ruins', 'zul-gurub', 'molten-core', 'blackwing-lair', 'onyxias-lair', 'hyjal-summit', 'world-boss'}
+_RPH = {'naxxramas', 'ahn-qiraj-temple', 'ahn-qiraj-ruins', 'zul-gurub', 'molten-core', 'blackwing-lair', 'onyxias-lair', 'hyjal-summit', 'barrow-deeps', 'world-boss'}  # 지하굴(barrow-deeps)도 레이드 (12/17 — 예전엔 빠져 지하굴 템이 「퀘스트+던전」 추천에 섞였음)
 _sph = {}
 for _l in items:
     _f = _l.split('|')
@@ -2646,7 +2820,7 @@ items = _keep
 # 포에버에 없는 레이드 템은 추천에서 뺌(ph 'x' = 앱 cands가 안 씀). 포에버 레이드는 Barrow Deeps·하이잘 정상·오닉시아(11/23 용현 결정)
 #  출처가 전부 레이드 표시(r)인데 그게 오닉시아·하이잘 정상·Barrow Deeps가 아닌 템(화산 심장부·검은날개·줄구룹·안퀴라즈·낙스·월드 보스·실리더스 군주·아나크로노스 상인)
 #  예전엔 「레이드」·「전체」 추천 1등이 메네실의 힘·아티쉬처럼 포에버에서 못 얻는 템이었음. 다른 출처(제작·경매장·상인·월드 드랍)가 하나라도 있으면 그대로
-_FRAID = re.compile(r"T1 증표|오닉시아|For All To See|대축제|쿠엘세라|Quel'Serrar|하이잘 정상|Hyjal Summit|Barrow")
+_FRAID = re.compile(r"T1 증표|오닉시아|For All To See|대축제|쿠엘세라|Quel'Serrar|하이잘 정상|Hyjal Summit|Barrow|지하굴")
 _SLx = SRC_TXT.split('\n')
 def _oldraid(i):
     f = _SLx[i].split('~') if 0 <= i < len(_SLx) else []
