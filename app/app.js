@@ -8071,7 +8071,7 @@ function pfLearnH(c,P,sk,cap){let h='';const ni=!sk?0:PF_CAP.findIndex(x=>x>cap)
     return '<div class="pflr '+st+'"><b>'+r[0]+'</b><span>'+r[1]+'–'+r[2]+'</span><em>'+(st==='done'?'✓ 배움':st==='on'?'다음':'레벨 '+rq[0]+(rq[1]?' · 숙련 '+rq[1]:''))+'</em>'+(st?'':'<small>'+esc(who(rank,bk,T)||'교관 자료 없음')+'</small>')+'</div>'}).join('')+'</div>';
   const IT=(P.steps||[]).filter(s=>s[6]&&s[6][0]==='i');
   /* 2026-12-17: 도안마다 파는 상인(내 진영 먼저 · /way 버튼) · 한정 판매 · 몹 드롭 — 3개 이하면 펼쳐 둠 */
-  if(IT.length){const D=pfDgRcp(P);const kn=P.id==='ench'?'주문식':'도안';h+='<details class="pfqd pflrc"'+(IT.length<=3?' open':'')+'><summary>'+kn+'이 필요한 단계 '+IT.length+'개<i>⌄</i></summary>'+IT.map(s=>{const d=D.find(x=>pfBare(x.nm)===s[2]);const o=pfRcV(c,s);
+  if(IT.length){const D=pfDgRcp(P);const kn=pfKn(P,IT[0]);h+='<details class="pfqd pflrc"'+(IT.length<=3?' open':'')+'><summary>'+kn+((kn.charCodeAt(kn.length-1)-0xAC00)%28?'이':'가')+' 필요한 단계 '+IT.length+'개<i>⌄</i></summary>'+IT.map(s=>{const d=D.find(x=>pfBare(x.nm)===s[2]);const o=pfRcV(c,s);
       const memo=String(s[5]||'').split(' · ').find(t=>/^(도안|조제법|설계도|요리법|조리법|옷본|주문식|교본|처방전)\s*:|퀘스트 보상/.test(t))||'';
       const side=d?'<button class="lnk" data-a="dgo" data-k="'+d.slug+'">'+esc(d.dg)+'</button> '+esc(d.boss)+(d.p!=null?' '+d.p+'%':''):o&&o.mine.length?(o.lim?'<span class="pflim">⏱️ 한정 판매</span>':'상인'):o&&o.d?'몹 드롭 · 경매장':o&&o.other.length?(ahMyH(c)?'얼라이언스':'호드')+' 상인만 · 경매장':memo?esc(memo.replace(/^[^:]*:\s*/,'')):'경매장·상인·드랍';
       return '<div class="pfi pfirc"><span class="m"><b>'+esc((o&&o.k||kn)+': '+s[2])+'</b><small>숙련 '+s[0]+'–'+s[1]+(s[6].length>1?' · 배우는 숙련 '+s[6].slice(1):'')+'</small></span><span class="q"><small>'+side+'</small></span></div>'

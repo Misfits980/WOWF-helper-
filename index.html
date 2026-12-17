@@ -5496,8 +5496,8 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 }
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
-<script src="app-data.js?v=2643ac29" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v547c96 @12/17 12:26 */
+<script src="app-data.js?v=0da05627" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
+<script>/* vc31a76 @12/17 12:28 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -5511,7 +5511,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 /* 아이폰 상태 표시줄 높이 시험(주소에 ?sat=59): 컴퓨터 브라우저엔 상태 표시줄이 없어 위쪽 여백(--sat)을 직접 넣어 봄 */{const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/17 12:26';
+const BUILD='12/17 12:28';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -13571,7 +13571,7 @@ function pfLearnH(c,P,sk,cap){let h='';const ni=!sk?0:PF_CAP.findIndex(x=>x>cap)
     return '<div class="pflr '+st+'"><b>'+r[0]+'</b><span>'+r[1]+'–'+r[2]+'</span><em>'+(st==='done'?'✓ 배움':st==='on'?'다음':'레벨 '+rq[0]+(rq[1]?' · 숙련 '+rq[1]:''))+'</em>'+(st?'':'<small>'+esc(who(rank,bk,T)||'교관 자료 없음')+'</small>')+'</div>'}).join('')+'</div>';
   const IT=(P.steps||[]).filter(s=>s[6]&&s[6][0]==='i');
   /* 2026-12-17: 도안마다 파는 상인(내 진영 먼저 · /way 버튼) · 한정 판매 · 몹 드롭 — 3개 이하면 펼쳐 둠 */
-  if(IT.length){const D=pfDgRcp(P);const kn=P.id==='ench'?'주문식':'도안';h+='<details class="pfqd pflrc"'+(IT.length<=3?' open':'')+'><summary>'+kn+'이 필요한 단계 '+IT.length+'개<i>⌄</i></summary>'+IT.map(s=>{const d=D.find(x=>pfBare(x.nm)===s[2]);const o=pfRcV(c,s);
+  if(IT.length){const D=pfDgRcp(P);const kn=pfKn(P,IT[0]);h+='<details class="pfqd pflrc"'+(IT.length<=3?' open':'')+'><summary>'+kn+((kn.charCodeAt(kn.length-1)-0xAC00)%28?'이':'가')+' 필요한 단계 '+IT.length+'개<i>⌄</i></summary>'+IT.map(s=>{const d=D.find(x=>pfBare(x.nm)===s[2]);const o=pfRcV(c,s);
       const memo=String(s[5]||'').split(' · ').find(t=>/^(도안|조제법|설계도|요리법|조리법|옷본|주문식|교본|처방전)\s*:|퀘스트 보상/.test(t))||'';
       const side=d?'<button class="lnk" data-a="dgo" data-k="'+d.slug+'">'+esc(d.dg)+'</button> '+esc(d.boss)+(d.p!=null?' '+d.p+'%':''):o&&o.mine.length?(o.lim?'<span class="pflim">⏱️ 한정 판매</span>':'상인'):o&&o.d?'몹 드롭 · 경매장':o&&o.other.length?(ahMyH(c)?'얼라이언스':'호드')+' 상인만 · 경매장':memo?esc(memo.replace(/^[^:]*:\s*/,'')):'경매장·상인·드랍';
       return '<div class="pfi pfirc"><span class="m"><b>'+esc((o&&o.k||kn)+': '+s[2])+'</b><small>숙련 '+s[0]+'–'+s[1]+(s[6].length>1?' · 배우는 숙련 '+s[6].slice(1):'')+'</small></span><span class="q"><small>'+side+'</small></span></div>'
