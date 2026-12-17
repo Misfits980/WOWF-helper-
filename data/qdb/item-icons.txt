@@ -832,3 +832,10 @@
 250609|inv_misc_monsterclaw_02|
 22079|inv_belt_31|
 279252|inv_belt_leather_raiddruidhyjalc60_d_01|
+276538|inv_pant_mail_raidshamanhyjalc60_d_01|
+276539|inv_glove_mail_raidshamanhyjalc60_d_01|
+276540|inv_shoulder_mail_raidshamanhyjalc60_d_01|
+279931|inv_helmet_29|
+279932|inv_helmet_29|
+280877|inv_helm_leather_raidroguehyjalc60_d_01|
+280910|inv_helm_plate_raidwarriorhyjalc60_d_01|
