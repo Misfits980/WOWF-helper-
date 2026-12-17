@@ -2351,6 +2351,34 @@ button.amh.nx{opacity:.7}
 .gtip .qc{color:#fff}
 .gtip .tt-q,.gtip .tt-set{color:#ffd100}
 .gtn{font-size:11.5px;color:var(--mute);margin:-2px 0 4px}
+/* 2026-12-17 템 능력치 카드 (gtCard) — 게임 툴팁 색 그대로, 줄 대신 칩·칸 */
+.gcard .gch0{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.gcard .gcic{width:34px;height:34px;flex:0 0 34px;border-radius:6px}
+.gcard .gcn{display:flex;flex-direction:column;min-width:0}
+.gcard .gcn .tt-n{font-size:14px;font-weight:800;line-height:1.25}
+.gcard .gcn small{color:#c8cfdc;font-size:11.5px;margin-top:1px}
+.gcard .gci{width:16px;height:16px;border-radius:3px;flex:0 0 16px;box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+.gcard .gchs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px}
+.gcard .gch{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#e8ecf4;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:2px 8px 2px 4px;white-space:nowrap}
+.gcard .gch b{font-weight:800;color:#fff}
+.gcard .gch.ok{color:#9fe3a6;border-color:rgba(46,224,74,.35);padding-left:8px}
+.gcard .gch.es{border-style:dashed;color:#c8cfdc}
+.gcard .gch.bad{color:#ff7a6a;border-color:rgba(255,90,74,.45)}
+.gcard .gtls{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 6px}
+.gcard .gtl{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.05);border-radius:6px;padding:3px 7px 3px 4px;font-size:12px}
+.gcard .gtl i{font-style:normal;color:#c8cfdc;flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gcard .gtl b{font-weight:800;color:#fff}
+.gcard .gtl.rs b{color:#ffd76a}
+.gcard .gtl.neg b{color:#ff7a6a}
+.gcard .gfxs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px}
+.gcard .gfx{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#2ee04a;background:rgba(46,224,74,.08);border:1px solid rgba(46,224,74,.28);border-radius:999px;padding:2px 8px 2px 4px;white-space:nowrap}
+.gcard .gln{font-size:12px;margin:0 0 4px}
+.gcard .tt-set{margin:2px 0 4px}
+.gcard .gft{font-size:11px;color:#a5b0c8;margin-top:4px;display:flex;flex-wrap:wrap;gap:2px 0}
+.gcard .gft em{font-style:normal;margin:0 5px;opacity:.6}
+.gcard .gft .bad{color:#ff7a6a}
+.gcard .tt-q{font-size:11.5px;margin-top:3px}
+.ttip .gcard{margin-bottom:4px}
 .gtw{align-items:flex-start}.gtw .m .gtip{margin-top:0}
 .note.gtg .gain{margin-left:4px}
 .src.craft .sub.ok{color:#7bea7b}.src.craft .sub.bad{color:#ff7a6a}

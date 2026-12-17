@@ -117,5 +117,8 @@ if(gearOk&&IT.length>=oldN*0.7){
   fs.writeFileSync('data/forg/items.txt',IT.join('\n')+'\n');
   fs.writeFileSync('data/forg/sources.txt',S.join('\n')+'\n');
   fs.writeFileSync('data/forg/picks.txt',PK.join('\n')+'\n');
+  // 아이템 레벨·방어도(방어구 기본 방어도) — items.txt 능력치 칸엔 방패 말고 방어도를 안 넣어 따로 (build.py _exact_fix: 어림 방어도·레벨 대신 정확한 값)
+  const LV=Object.values(U).filter(u=>u.it.faction!=='horde'&&!u.it.pvp&&(u.it.itemLevel||(u.it.stats||{}).armor)).sort((a,b)=>a.it.id-b.it.id).map(u=>[u.it.id,u.it.itemLevel||'',(u.it.stats||{}).armor||''].join('|'));
+  fs.writeFileSync('data/forg/item-lvl.txt','# 번호|아이템 레벨|방어도 (forg.gg 장비 페이지)\n'+LV.join('\n')+'\n');
 }else console.log('⚠️ 장비 자료는 예전 것을 그대로 둠 (읽은 템',IT.length,'/ 예전',oldN,')');
 console.log('dungeons',dgl.length,'dq',DQ.length,'items',IT.length,'sources',S.length,'picks',PK.length,gearOk?'':'(장비 못 읽음)');

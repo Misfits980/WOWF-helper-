@@ -2360,6 +2360,34 @@ button.amh.nx{opacity:.7}
 .gtip .qc{color:#fff}
 .gtip .tt-q,.gtip .tt-set{color:#ffd100}
 .gtn{font-size:calc(11.5px*var(--fs,1));color:var(--mute);margin:-2px 0 4px}
+/* 2026-12-17 템 능력치 카드 (gtCard) — 게임 툴팁 색 그대로, 줄 대신 칩·칸 */
+.gcard .gch0{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.gcard .gcic{width:34px;height:34px;flex:0 0 34px;border-radius:6px}
+.gcard .gcn{display:flex;flex-direction:column;min-width:0}
+.gcard .gcn .tt-n{font-size:calc(14px*var(--fs,1));font-weight:800;line-height:1.25}
+.gcard .gcn small{color:#c8cfdc;font-size:calc(11.5px*var(--fs,1));margin-top:1px}
+.gcard .gci{width:16px;height:16px;border-radius:3px;flex:0 0 16px;box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+.gcard .gchs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px}
+.gcard .gch{display:inline-flex;align-items:center;gap:4px;font-size:calc(11.5px*var(--fs,1));color:#e8ecf4;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:2px 8px 2px 4px;white-space:nowrap}
+.gcard .gch b{font-weight:800;color:#fff}
+.gcard .gch.ok{color:#9fe3a6;border-color:rgba(46,224,74,.35);padding-left:8px}
+.gcard .gch.es{border-style:dashed;color:#c8cfdc}
+.gcard .gch.bad{color:#ff7a6a;border-color:rgba(255,90,74,.45)}
+.gcard .gtls{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 6px}
+.gcard .gtl{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.05);border-radius:6px;padding:3px 7px 3px 4px;font-size:calc(12px*var(--fs,1))}
+.gcard .gtl i{font-style:normal;color:#c8cfdc;flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gcard .gtl b{font-weight:800;color:#fff}
+.gcard .gtl.rs b{color:#ffd76a}
+.gcard .gtl.neg b{color:#ff7a6a}
+.gcard .gfxs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px}
+.gcard .gfx{display:inline-flex;align-items:center;gap:4px;font-size:calc(11.5px*var(--fs,1));color:#2ee04a;background:rgba(46,224,74,.08);border:1px solid rgba(46,224,74,.28);border-radius:999px;padding:2px 8px 2px 4px;white-space:nowrap}
+.gcard .gln{font-size:calc(12px*var(--fs,1));margin:0 0 4px}
+.gcard .tt-set{margin:2px 0 4px}
+.gcard .gft{font-size:calc(11px*var(--fs,1));color:#a5b0c8;margin-top:4px;display:flex;flex-wrap:wrap;gap:2px 0}
+.gcard .gft em{font-style:normal;margin:0 5px;opacity:.6}
+.gcard .gft .bad{color:#ff7a6a}
+.gcard .tt-q{font-size:calc(11.5px*var(--fs,1));margin-top:3px}
+.ttip .gcard{margin-bottom:4px}
 .gtw{align-items:flex-start}.gtw .m .gtip{margin-top:0}
 .note.gtg .gain{margin-left:4px}
 .src.craft .sub.ok{color:#7bea7b}.src.craft .sub.bad{color:#ff7a6a}
@@ -5460,8 +5488,8 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 }
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
-<script src="app-data.js?v=03639077" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v71b89b @12/17 10:07 */
+<script src="app-data.js?v=fa393b54" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
+<script>/* vea85d4 @12/17 12:23 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -5475,7 +5503,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 /* 아이폰 상태 표시줄 높이 시험(주소에 ?sat=59): 컴퓨터 브라우저엔 상태 표시줄이 없어 위쪽 여백(--sat)을 직접 넣어 봄 */{const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/17 10:07';
+const BUILD='12/17 12:23';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -6768,7 +6796,7 @@ function gTipLines(it,c){const st=it.st||{};const L=[];const P=(t,k)=>L.push([t,
   P([it.sl==='ra'&&it.cs==='2.16'?'투척':it.sl==='ra'&&/^4\.[789]$/.test(it.cs)?'성물':GSL[it.sl]||SL_KO[it.sl]||'',it.sl==='ba'?'':GCS[it.cs]||''],'m');
   if(st.dps)P('(초당 공격력 '+st.dps.toFixed(1)+')');
   const ar=Math.round(st.bar||st.armor||0);
-  if(ar>0)P('방어도 '+gN(ar));else if(st.bare)P('방어도 약 '+gN(st.bare)+' (어림)');
+  if(ar>0)P('방어도 '+gN(ar));else if(st.bare)P('방어도 약 '+gN(st.bare));
   if(st.block&&it.cs==='4.6')P('방패 막기 '+gN(st.block));
   GBASE.forEach(([k,n])=>{if(st[k])P(n+' '+(st[k]>0?'+':'')+gN(st[k]))});
   const E=t=>P('착용 효과: '+t,'g');const sp=st.sp||0,hl=st.heal||0;
@@ -6810,9 +6838,66 @@ function gTipGame(G,it,c){const L=[];let sk=0;const me_=c&&CINFO[c.cls]?CINFO[c.
     m=t.match(/^요구 사항: (.+?) \((\d+)\)$/);if(m&&c&&c.profLv){const pl=c.profLv[m[1]];L.push([t,typeof PROFS!=='undefined'&&PROFS.some(p=>p.ko===m[1])&&(!pl||pl[0]<+m[2])?'bad':'']);continue}
     L.push([t,''])}
   return L}
+/* 2026-12-17 용현 「이제 아이템 스탯 정확하게 나왔으니 이쁘게 정리해 줘」: 게임 툴팁 줄(gTipGame · gTipLines)을 카드로 —
+   머리(이름·부위·종류) · 칩(방어도·공격력·착용 레벨) · 기본 능력치·저항 칸 · 착용 효과 칩 · 특수 효과는 초록 줄 그대로 · 세트·귀속·직업은 아래 작게.
+   숫자는 툴팁 줄 그대로(게임 자료). 자료가 정말 없는 방어도만 「약」(점선 칩). 아이콘은 게임 아이콘(작은 것), 못 불러오면 숨김 */
+const GTI=n=>n?'<img class="gci" src="https://wow.zamimg.com/images/wow/icons/small/'+n+'.jpg" alt="" loading="lazy" onerror="this.style.display=\'none\'">':'';
+const GT_ST={'힘':'spell_nature_strength','민첩성':'spell_holy_blessingofagility','체력':'spell_holy_wordfortitude','지능':'spell_holy_magicalsentry','정신력':'spell_holy_divinespirit',
+  '화염 저항력':'spell_fire_firearmor','자연 저항력':'spell_nature_resistnature','냉기 저항력':'spell_frost_frostward','암흑 저항력':'spell_shadow_antishadow','비전 저항력':'spell_nature_starfall','모든 저항력':'spell_holy_prayerofshadowprotection'};
+const GT_EL={'암흑':'spell_shadow_shadowbolt','화염':'spell_fire_fireball02','냉기':'spell_frost_frostbolt02','비전':'spell_nature_starfall','신성':'spell_holy_holybolt','자연':'spell_nature_lightning'};
+/* 착용 효과 줄 → [아이콘, 짧은 글] (못 읽는 효과는 null → 초록 줄 그대로) */
+function gtFxOf(t){const s=t.replace(/^착용 효과: /,'');let m;
+  if(s!==t){
+    if(m=s.match(/모든 마법 주문 및 효과에 의한 치유량이 최대 ([\d,]+)만큼, 주문 공격력이 최대 ([\d,]+)만큼/))return [['spell_holy_flashheal','치유 +'+m[1]],['spell_fire_flamebolt','주문 피해 +'+m[2]]];
+    if(m=s.match(/^마법 주문 및 효과로 입히는 피해와 치유량이 최대 ([\d,]+)만큼 증가/))return [['spell_holy_holybolt','피해·치유 +'+m[1]]];
+    if(m=s.match(/^마법 주문(?:과|및) 효과에 의한 치유량이 최대 ([\d,]+)만큼 증가/))return [['spell_holy_flashheal','치유 +'+m[1]]];
+    if(m=s.match(/^마법 주문(?:과|및) 효과에 의한 공격력이 최대 ([\d,]+)만큼 증가/))return [['spell_fire_flamebolt','주문 피해 +'+m[1]]];
+    if(m=s.match(/^(암흑|화염|냉기|비전|신성|자연) 주문(?:과| 및) 효과(?:에 의한|의) 공격력이 최대 ([\d,]+)만큼 증가/))return [[GT_EL[m[1]],m[1]+' 피해 +'+m[2]]];
+    if(m=s.match(/^치명타 및 극대화율이 ([\d.]+)%만큼 증가/))return [['ability_criticalstrike','치명타 +'+(+m[1])+'%']];
+    if(m=s.match(/^(?:주문의 )?극대화율이 ([\d.]+)%만큼 증가/))return [['spell_fire_flamebolt','주문 극대화 +'+(+m[1])+'%']];
+    if(m=s.match(/^적중률이 ([\d.]+)%만큼 증가/))return [['ability_marksmanship','적중 +'+(+m[1])+'%']];
+    if(m=s.match(/^(?:주문의 )?주문 적중률이 ([\d.]+)%만큼 증가/))return [['ability_marksmanship','주문 적중 +'+(+m[1])+'%']];
+    if(m=s.match(/^전투력이 ([\d,]+)만큼 증가/))return [['ability_warrior_battleshout','전투력 +'+m[1]]];
+    if(m=s.match(/^원거리 전투력이 ([\d,]+)만큼 증가/))return [['inv_weapon_bow_02','원거리 전투력 +'+m[1]]];
+    if(m=s.match(/^(\d+)초마다 ([\d,]+)의 마나를 회복/))return [['spell_magic_managain',m[1]+'초당 마나 +'+m[2]]];
+    if(m=s.match(/^(\d+)초마다 ([\d,]+)의 생명력을 회복/))return [['spell_nature_rejuvenation',m[1]+'초당 생명력 +'+m[2]]];
+    if(m=s.match(/^방어 숙련도가 ([\d,]+)만큼 증가/))return [['ability_warrior_defensivestance','방어 숙련 +'+m[1]]];
+    if(m=s.match(/^공격을 회피할 확률이 ([\d.]+)%만큼 증가/))return [['spell_nature_invisibilty','회피 +'+(+m[1])+'%']];
+    if(m=s.match(/^무기 막기 확률이 ([\d.]+)%만큼 증가/))return [['ability_parry','무기 막기 +'+(+m[1])+'%']];
+    if(m=s.match(/^방패 막기 확률이 ([\d.]+)%만큼 증가/))return [['ability_defend','방패 막기 +'+(+m[1])+'%']];
+    if(m=s.match(/^방패의 피해 방어량이 ([\d,]+)만큼 증가/))return [['inv_shield_06','방패 피해 방어 +'+m[1]]];
+    if(m=s.match(/^주문이 마법 저항력을 ([\d,]+)만큼 관통/))return [['spell_nature_starfall','주문 관통 +'+m[1]]];
+  }
+  if(m=t.match(/^방어도 \+([\d,]+)$/))return [['spell_holy_devotionaura','방어도 +'+m[1]]];
+  return null}
+function gtCard(c,it,L,o){o=o||{};const H=[],CH=[],TL=[],FX=[],GL=[],SET=[],FT=[],Q=[];let lvSeen=0;
+  for(const [t,k] of L){
+    if(k==='m'){if(/공격력/.test(t[0]))CH.push('<span class="gch">'+GTI('inv_sword_04')+esc(t[0])+(t[1]?' · '+esc(t[1]):'')+'</span>');else H.push([t[0],t[1]].filter(Boolean).join(' · '));continue}
+    if(k==='set'){SET.push(t);continue}
+    if(k==='q'){Q.push(t);continue}
+    if(k.startsWith('c#')){FT.push('<span style="color:#'+k.slice(2)+'">'+esc(t)+'</span>');continue}
+    let m=t.match(/^\(초당 공격력 ([\d.,]+)\)$/);if(m){CH.push('<span class="gch">초당 공격력 <b>'+m[1]+'</b></span>');continue}
+    m=t.match(/^방어도 ([\d,]+)$/);if(m){CH.push('<span class="gch">'+GTI('spell_holy_devotionaura')+'방어도 <b>'+m[1]+'</b></span>');continue}
+    m=t.match(/^방어도 약 ([\d,]+)/);if(m){CH.push('<span class="gch es" title="게임 자료에 아직 없는 템이라 같은 종류·등급 템으로 어림한 값">'+GTI('spell_holy_devotionaura')+'방어도 약 <b>'+m[1]+'</b></span>');continue}
+    m=t.match(/^방패 막기 ([\d,]+)$/);if(m){CH.push('<span class="gch">'+GTI('ability_defend')+'방패 막기 <b>'+m[1]+'</b></span>');continue}
+    m=t.match(/^최소 요구 레벨 (\d+)( \(어림\))?$/);if(m){lvSeen=1;CH.push('<span class="gch'+(k==='bad'?' bad':'')+(m[2]?' es':'')+'">'+(m[2]?'약 ':'')+'<b>'+m[1]+'</b>레벨부터 착용</span>');continue}
+    m=t.match(/^(힘|민첩성|체력|지능|정신력|(?:화염|자연|냉기|암흑|비전|모든) 저항력) ([+-][\d,]+)$/);if(m){TL.push('<span class="gtl'+(m[2][0]==='-'?' neg':'')+(/저항/.test(m[1])?' rs':'')+'">'+GTI(GT_ST[m[1]])+'<i>'+esc(m[1].replace(' 저항력',' 저항'))+'</i><b>'+esc(m[2])+'</b></span>');continue}
+    if(k==='g'){const f=gtFxOf(t);if(f)f.forEach(([ic,s])=>FX.push('<span class="gfx">'+GTI(ic)+esc(s)+'</span>'));else GL.push(t);continue}
+    if(/^(획득 시|착용 시|사용 시) 귀속$|^고유|^직업: |^요구 사항: |^내구도 /.test(t)){FT.push('<span'+(k==='bad'?' class="bad"':'')+'>'+esc(t)+'</span>');continue}
+    if(k==='bad'){FT.push('<span class="bad">'+esc(t)+'</span>');continue}
+    GL.push(t)}
+  if(!lvSeen&&(it.nr||it.lv<=1))CH.push('<span class="gch ok">착용 레벨 제한 없음</span>');
+  return '<div class="gch0">'+(o.ic&&(it.ic||it.icUrl)?'<span class="ic gcic q-'+it.q+'" style="background-image:url('+(it.icUrl||ICO(it.ic))+')"></span>':'')+'<span class="gcn"><b class="tt-n q'+it.q+'">'+esc(it.nm)+'</b>'+(H.length?'<small>'+esc(H[0])+'</small>':'')+'</span></div>'
+    +(CH.length?'<div class="gchs">'+CH.join('')+'</div>':'')
+    +(TL.length?'<div class="gtls">'+TL.join('')+'</div>':'')
+    +(FX.length?'<div class="gfxs">'+FX.join('')+'</div>':'')
+    +GL.map(t=>'<div class="tt-g gln">'+esc(t)+'</div>').join('')
+    +SET.map(t=>'<div class="tt-set">🧩 '+esc(t)+'</div>').join('')
+    +(FT.length?'<div class="gft">'+FT.join('<em>·</em>')+'</div>':'')
+    +Q.map(t=>'<div class="tt-q">'+esc(t)+'</div>').join('')}
 function gameTip(c,it){if(!TIPD)tipLoad();const G=gameLines(it);
-  return '<div class="gtip"><div class="tt-n q'+it.q+'">'+esc(it.nm)+'</div>'+(G?gTipGame(G,it,c):gTipLines(it,c)).map(([t,k])=>k==='m'?'<div class="tt-m"><span>'+esc(t[0])+'</span><span>'+esc(t[1])+'</span></div>':k.startsWith('c#')?'<div class="tt-l" style="color:#'+k.slice(2)+'">'+esc(t)+'</div>':'<div class="'+({g:'tt-g',q:'tt-q',set:'tt-set'}[k]||'tt-l')+(k==='bad'?' bad':'')+'">'+esc(t)+'</div>').join('')+'</div>'
-   +(((it.lv<=1||it.nr)&&it.ob>1)||(it.ph==='extra'&&!G)?'<div class="gtn">'+((it.lv<=1||it.nr)&&it.ob>1?'착용 레벨 제한 없음 · '+it.ob+'레벨쯤 얻음':'')+(it.ph==='extra'&&!G?' <span class="tag sm" title="클래식 자료로 더한 장비라 능력치가 조금 다를 수 있어요">능력치 대략</span>':'')+'</div>':'')}
+  return '<div class="gtip gcard">'+gtCard(c,it,G?gTipGame(G,it,c):gTipLines(it,c))+'</div>'
+   +((it.lv<=1||it.nr)&&it.ob>1||(it.ph==='extra'&&!G)?'<div class="gtn">'+((it.lv<=1||it.nr)&&it.ob>1?'보통 '+it.ob+'레벨쯤 얻어요':'')+(it.ph==='extra'&&!G?' <span class="tag sm" title="클래식 자료로 더한 장비라 능력치가 조금 다를 수 있어요">능력치 대략</span>':'')+'</div>':'')}
 /* 제작: 전문기술 이름 (출처 글 「제작 · 재봉술 · …」) */
 const craftProf=s=>(s&&s.label||'').split(' · ')[1]||'';
 const MAT_KO={craft:'제작',drop:'몹 드랍',vendor:'상인',skin:'무두질',de:'마력 추출',quest:'퀘스트',mine:'채광',herb:'약초채집',object:'채집',pickpocket:'소매치기',fish:'낚시'};
@@ -6848,15 +6933,12 @@ function craftBox(c,it,s){const pf=craftProf(s);const bd=bindOf(it);const R=RCP&
 const TIP_BASE=['str','agi','sta','int','spi'];
 function itemTipHtml(c,it,slot){const st=it.st||{};const QC={p:'qp',c:'qc',u:'qu',r:'qr',e:'qe',l:'ql'}[it.q]||'qc';
   const eqd=slot&&c.eq&&c.eq[slot]===it.id;const cur=slot&&!eqd?eqIt(c,slot):null;
-  let h='<div class="tt-n '+QC+'">'+esc(it.nm)+'</div>'+(eqd?'<div class="tt-eq">지금 끼고 있어요</div>':'');
-  h+='<div class="tt-m"><span>'+esc(SL_KO[it.sl]||it.sl||'')+'</span><span>'+esc(CS_KO[it.cs]&&!['4.0',''].includes(it.cs)?CS_KO[it.cs]:'')+'</span></div>';
-  if(st.dps)h+='<div class="tt-l">초당 공격력 '+st.dps.toFixed(1)+'</div>';
-  /* 게임 툴팁처럼 방어도 전체(bar). 없으면 예전 값(방패·추가 방어도), 그것도 없으면 어림(bare) */if(st.bar||st.armor)h+='<div class="tt-l">방어도 '+Math.round(st.bar||st.armor)+'</div>';else if(st.bare)h+='<div class="tt-l">방어도 약 '+Math.round(st.bare)+' (어림)</div>';
-  TIP_BASE.forEach(k=>{if(st[k])h+='<div class="tt-l">'+(st[k]>0?'+':'')+Math.round(st[k])+' '+STAT_KO[k]+'</div>'});
-  Object.keys(st).filter(k=>!TIP_BASE.includes(k)&&k!=='dps'&&k!=='armor'&&STAT_KO[k]&&!SHDUP(k,st)).forEach(k=>{h+='<div class="tt-g">착용 효과: '+STAT_KO[k].replace(/ %$/,'')+' '+(/%$/.test(STAT_KO[k])?st[k]+'%':'+'+Math.round(st[k]))+'</div>'});
+  /* 2026-12-17 템 자세히 보기·비교 펼침과 같은 카드(gtCard) — 예전엔 PC 툴팁만 「+16 체력」 식 따로 만든 줄이었음 */
+  if(!TIPD)tipLoad();const G=gameLines(it);
+  let h='<div class="gcard">'+gtCard(c,it,G?gTipGame(G,it,c):gTipLines(it,c),{ic:1})+'</div>'+(eqd?'<div class="tt-eq">지금 끼고 있어요</div>':'');
   if(fstOf(it))h+='<div class="tt-lv">능력치는 forg 자료예요 · 게임 툴팁엔 아직 방어도만 보여요</div>';
-  if(it.eff){const L=effLines(it);h+=L.length?L.map(x=>'<div class="tt-g">'+esc(x)+'</div>').join('')+'<div class="tt-lv">위 효과는 점수에 안 들어가요</div>':'<div class="tt-g">착용 효과: 특수 효과 있음 (게임 툴팁 확인)</div>'}
-  h+='<div class="tt-lv">'+(it.nr?'착용 레벨 제한 없음'+(it.ob>1?' · '+it.ob+'레벨쯤 얻음':''):it.lv>1?'최소 레벨 '+it.lv+(it.est?'?':''):'')+'</div>';
+  if(it.eff)h+='<div class="tt-lv">'+(G||effLines(it).length?'특수 효과(발동·사용 등)는 점수에 안 들어가요':'특수 효과 있음 (게임 툴팁 확인) · 점수 밖')+'</div>';
+  if((it.lv<=1||it.nr)&&it.ob>1)h+='<div class="tt-lv">보통 '+it.ob+'레벨쯤 얻어요</div>';
   if(cur){const d=diffHtml(it,cur,c);h+='<div class="tt-cmp"><div class="tt-ch">지금 낀 것과 비교 <small>'+esc(cur.nm)+'</small></div>'+(d||'<span class="dif">달라지는 능력치 없음</span>')+'</div>'}
   else if(slot&&!c.eq?.[slot])h+='<div class="tt-cmp"><div class="tt-ch">이 칸은 비어 있어요</div></div>';
   if(eqd){const b=bestFor(c,slot,c.lv,ui.ifil||'ok')[0];if(b&&b.it&&b.it.id!==it.id)h+='<div class="tt-cmp"><div class="tt-ch">추천으로 바꾸면 <small>'+esc(b.it.nm)+'</small></div>'+(diffHtml(b.it,it,c)||'')+'</div>'}
@@ -7223,7 +7305,7 @@ const setAllIds=c=>[...setEqIds(c),...Object.keys(c.bag||{}).filter(k=>c.bag[k])
 /* 지금 낀 장비로 켜진 세트 효과의 능력치 합 (장비 칸 능력치·적중 상한에 더함 — 예전엔 아이템 능력치만 더해 세트 효과가 안 붙은 것처럼 보였음) */
 function setActSt(c){const ids=SLOTS.map(([s])=>(c.eq||{})[s]).filter(Boolean);const st={};const seen=new Set();
   for(const id of ids){const o=setOfIt(IT.get(+id));if(!o||seen.has(o))continue;seen.add(o);const n=setOwnP(o,ids).size;for(const b of o.bon)if(n>=b[0]&&b[2])for(const k in b[2])st[k]=(st[k]||0)+b[2][k]}return st}
-/* 능력치로 못 읽은 세트 효과 중 늘 쓸모 있는 것만 어림 (사용자 결정 2026-11-27 · 「≈」로 표시)
+/* 능력치로 못 읽은 세트 효과 중 늘 쓸모 있는 것만 평균으로 셈 (사용자 결정 2026-11-27 · 12/17 「어림 말고 정확한 수치로」 → 효과 글은 게임 그대로, 점수만 평균이라 「🎲 평균」 표시)
    · 공격·시전 속도 N% → 물리: 치명타 1%와 같게 · 주문 딜: 주문 치명타 1%의 두 배(주문 치명타는 1.5배라 1% ≈ 피해 0.5%) · 치유: 주문 치명타와 같게
    · 주문 시전 시 p% 확률로 마나 M 회복 → 2.5초에 한 번 시전으로 보고 5초당 마나 p×M×2
    몹 종류·저항·기술 하나 강화·확률 모르는 발동·방어 발동은 그대로 점수 밖 */
@@ -7252,12 +7334,12 @@ function setCmpRows0(c){const L=c.lv||60;const w=wOf(c);const base=Object.assign
   /* 같은 이름 세트가 둘(고전 번호·포에버 번호, 얼라·호드 PvP)이면 더 나은 하나만 */const seen=new Set();return R.sort((a,b)=>b.best.d-a.best.d).filter(x=>!seen.has(x.o.n)&&seen.add(x.o.n))}
 function setCmpCard(c){if(!ui.setcmp)return '<details class="card fold setcmp" data-tg="setcmp"><summary>🧩 세트로 맞추면 <small class="mute">눌러서 비교</small></summary></details>';
   const R=setCmpRows(c);const f=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(x>-10&&x<10?1:0);const ud=d=>d>.05?'up':d<-.05?'dn':'eq';
-  const row=x=>{const o=x.o;const fx=o.bon.map(b=>{const st=b[2]&&Object.keys(b[2]).length;const es=!st&&setEst(b[1]);return '<span class="'+(st?'on':es?'es':'no')+'"><b>'+b[0]+'</b> '+esc(setTx(b[1]).replace(/합니다\.?$|됩니다\.?$/,'').slice(0,46))+(es?' <i>≈</i>':'')+'</span>'}).join('');
+  const row=x=>{const o=x.o;const fx=o.bon.map(b=>{const st=b[2]&&Object.keys(b[2]).length;const es=!st&&setEst(b[1]);return '<span class="'+(st?'on':es?'es':'no')+'"><b>'+b[0]+'</b> '+esc(setTx(b[1]).replace(/합니다\.?$|됩니다\.?$/,'').slice(0,46))+(es?(es.haste?' <i title="공격·시전 속도는 치명타와 같은 값으로 바꿔 점수를 셌어요">⚖️ 환산</i>':' <i title="확률로 터지는 효과라 평균 값으로 점수를 셌어요">🎲 평균</i>'):'')+'</span>'}).join('');
     return '<div class="scr"><div class="scn"><b>'+esc(o.n)+'</b><small class="mute">'+x.ps.length+'조각 · '+esc(x.kinds.join('·'))+'</small><span class="scd '+ud(x.best.d)+'">'+x.best.k+'조각 '+f(x.best.d)+(x.best.lim?' <small>지금은 1개만</small>':x.best.out?' <small>필터 밖</small>':'')+'</span></div>'
       +'<div class="sck">'+x.K.map(k=>'<span class="'+ud(k.d)+(k.lim?' lim':'')+'" title="'+esc(k.r.map(y=>SLOT_KO[y.s]+' '+y.it.nm).join(' · '))+'">'+k.k+'조각 <b>'+f(k.d)+'</b>'+(k.lim?' <small>지금은 1개만</small>':k.out?' <small>필터 밖</small>':'')+'</span>').join('')+'</div>'
       +'<div class="scp"><small class="mute">손해 적은 순: '+x.best.r.map(y=>SLOT_KO[y.s]).join('·')+'</small></div><div class="scf">'+fx+'</div></div>'};
   return '<details class="card fold setcmp" open data-tg="setcmp" data-full="1"><summary>🧩 세트로 맞추면 <small class="mute">'+(R.length?R.length+'세트 · 지금 장비와 비교':'비교할 세트 없음')+'</small></summary>'
-    +'<p class="note">지금 장비(빈 칸은 추천으로 채운 것)에서 세트 조각을 손해 적은 순으로 끼웠을 때 <b>전체 점수 차이</b>예요. 세트 효과 점수 포함 · <i>≈</i> 어림 · 흐린 효과는 점수 밖.</p>'
+    +'<p class="note">지금 장비(빈 칸은 추천으로 채운 것)에서 세트 조각을 손해 적은 순으로 끼웠을 때 <b>전체 점수 차이</b>예요. 세트 효과 점수 포함 · <i>🎲 평균</i> 확률 효과는 평균 값으로 · <i>⚖️ 환산</i> 속도는 치명타 값으로 · 흐린 효과는 점수 밖.</p>'
     +(R.length?R.slice(0,6).map(row).join('')+(R.length>6?'<details class="scmore"><summary>세트 '+(R.length-6)+'개 더</summary>'+R.slice(6).map(row).join('')+'</details>':''):'<p class="note">이 직업·레벨에 낄 수 있는 세트 조각이 2개 넘는 세트가 없어요.</p>')+'</details>'}
 function setGain(c,it,slot,w){if(!c||!setOfIt(it))return 0;const e0=Object.assign({},c.eq||{});delete e0[slot];const e1=Object.assign({},e0,{[slot]:it.id});return setScoreEq(e1,w)-setScoreEq(e0,w)}
 const setOf=id=>setsIdx().of[id]||null;

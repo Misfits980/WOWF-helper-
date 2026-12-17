@@ -2754,7 +2754,119 @@ def _armor_est(txt):
     return '\n'.join('|'.join(f) for f in rows) + '\n'
 
 
-ITEMS_TXT = _armor_est(ITEMS_TXT)
+def _exact_fix(txt):
+    """어림 대신 게임 자료의 정확한 값 (12/17 「고결셋들도 어림이 아니라 정확한 수치로」)
+    - 요구 레벨 어림(「55?」) → 게임 자료로: 전투정보실 착용 장비에 요구 레벨 칸이 없음 · 게임 자료(items-game) 요구 레벨 0 ·
+      wowf.io 툴팁 전체에 「최소 요구 레벨」 줄 없음 · item-equip 요구 레벨 칸 빔 = 착용 레벨 제한 없음 → 「!」. 전투정보실 요구 레벨 N(2 이상) → N.
+      애드온 값과 맞춰 봄: 게임 0 ↔ 애드온 0 1,337/1,337 · wowf 줄 없음 ↔ 애드온 0·1 739/740 · 전투정보실 없음 ↔ 애드온 0·1 19/19 ·
+      item-equip 빈칸 ↔ 애드온 0·1 1,399/1,408 (어긋난 9개는 애드온 값이 이미 있어 여기 안 옴)
+    - 방어도: 천·가죽·사슬·판금 기본 방어도는 아이템 레벨·등급·부위·종류로 정해짐 → 실제 방어도를 아는 같은 아이템 레벨·등급·부위·종류 템
+      둘 이상이 같은 값이고 그게 가장 작은 값(더 큰 값 = 추가 방어도 붙은 템)이면 그 값(+이 템의 추가 방어도)을 bar(정확)로
+      아이템 레벨: 애드온 > 게임 핫픽스 > 게임 캐시 > wowf.io > item-equip (item-equip ↔ 애드온 8,935/9,004 같음)"""
+    rows = [l.split('|') for l in txt.split('\n') if l]
+    AR = {}
+    ap = ROOT / 'data/armory/chars.json'
+    if ap.exists():
+        for c_ in json.loads(rd(ap)).values():
+            for g_ in (c_.get('gear') or {}).values():
+                if g_.get('id'): AR[int(g_['id'])] = g_.get('req') or 0
+    G0, IL = set(), {}
+    def put(i, src, v):
+        try: v = int(v)
+        except Exception: return
+        if v > 0: IL.setdefault(i, {}).setdefault(src, v)
+    if (Q / 'items-game.txt').exists():
+        for l_ in rd(Q / 'items-game.txt').splitlines():
+            if l_ and not l_.startswith('#'):
+                g_ = l_.split('|')
+                if g_[2] == '0': G0.add(int(g_[0]))
+                if g_[5].strip() == 'h': put(int(g_[0]), 'h', g_[1])
+    if (Q / 'items-cache.txt').exists():
+        for l_ in rd(Q / 'items-cache.txt').splitlines():
+            if l_ and not l_.startswith('#'):
+                g_ = l_.split('|'); put(int(g_[0]), 'c', g_[5])
+    if (Q / 'items-addon.jsonl').exists():
+        for l_ in rd(Q / 'items-addon.jsonl').splitlines():
+            try: o_ = json.loads(l_)
+            except Exception: continue
+            put(o_['id'], 'a', o_.get('ilvl'))
+    WF0 = set()
+    if (Q / 'items-wowf.jsonl').exists():
+        for l_ in rd(Q / 'items-wowf.jsonl').splitlines():
+            try: o_ = json.loads(l_)
+            except Exception: continue
+            L_ = o_.get('lines') or []
+            if o_.get('none') or not L_: continue
+            put(o_['id'], 'w', o_.get('ilvl'))
+            if any(x == '아이템 레벨' or x.startswith('내구도') for x in L_) and not any(re.match(r'^최소 요구 레벨', x) for x in L_):
+                WF0.add(o_['id'])
+    EQ0 = set()
+    if (Q / 'item-equip.txt').exists():
+        for l_ in rd(Q / 'item-equip.txt').splitlines():
+            g_ = l_.split('|')
+            if len(g_) > 4 and g_[0].isdigit():
+                put(int(g_[0]), 'e', g_[3])
+                if g_[4] == '': EQ0.add(int(g_[0]))
+    FA = {}  # forg.gg 장비 페이지 방어도 (tools/forg-scrape.mjs → data/forg/item-lvl.txt)
+    fp = ROOT / 'data/forg/item-lvl.txt'
+    if fp.exists():
+        for l_ in rd(fp).splitlines():
+            g_ = l_.split('|')
+            if len(g_) > 2 and g_[0].isdigit():
+                put(int(g_[0]), 'f', g_[1])
+                if g_[2].replace('.', '', 1).isdigit() and float(g_[2]) > 0: FA[int(g_[0])] = int(round(float(g_[2])))
+    def ilv(i):
+        d = IL.get(i) or {}
+        for k in 'ahcwfe':
+            if k in d: return d[k]
+        return 0
+    ARMR = ('4.1', '4.2', '4.3', '4.4')
+    T = {}
+    for f in rows:
+        if len(f) > 5 and f[3] in ARMR:
+            m = re.search(r'(?:^|\s)bar(\d+)', f[5]); il = ilv(int(f[0]))
+            if m and il:
+                T.setdefault((f[3], f[2], f[4], il), []).append(int(m.group(1)))
+    # forg 방어도는 게임 툴팁 방어도(bar)와 거의 다 맞을 때만 믿음 (페이지 모양이 바뀌어 다른 값이 들어와도 안 틀리게)
+    ok_ = bad_ = 0
+    for f in rows:
+        if len(f) > 5 and f[3] in ARMR and int(f[0]) in FA:
+            m = re.search(r'(?:^|\s)bar(\d+)', f[5])
+            if m: ok_, bad_ = (ok_ + 1, bad_) if int(m.group(1)) == FA[int(f[0])] else (ok_, bad_ + 1)
+    useFA = ok_ >= 50 and ok_ >= (ok_ + bad_) * 0.95
+    print('forg 방어도 ↔ 게임 툴팁', ok_, '/', ok_ + bad_, '→', '씀' if useFA else '안 씀')
+    nl = na = nr = 0
+    for f in rows:
+        if len(f) < 6 or not f[0].isdigit():
+            continue
+        i = int(f[0])
+        if '?' in f[1] and '!' not in f[1]:
+            if i in AR and AR[i] > 1:
+                f[1] = str(AR[i]); nr += 1
+            elif (i in AR) or i in G0 or i in WF0 or i in EQ0:
+                f[1] += '!'; nl += 1
+        # 「!」 템의 숫자는 얻는 레벨 어림 — 61~65로 잡힌 것(포에버 T 세트 다리 등 템 레벨 높은 60레벨 레이드 템)은 60.
+        # 앱이 61 넘는 템을 다른 확장팩 자료로 보고 빼서, 고결의 다리보호구 같은 세트 다리가 통째로 안 보이고 세트 수도 덜 셌음.
+        if '!' in f[1]:
+            mm = re.match(r'(\d+)', f[1])
+            if mm and 60 < int(mm.group(1)) <= 65:
+                f[1] = '60' + f[1][len(mm.group(1)):]
+        if f[3] in ARMR and not re.search(r'(?:^|\s)bar\d', f[5]):
+            v = T.get((f[3], f[2], f[4], ilv(i)))
+            if useFA and i in FA and not re.search(r'(?:^|\s)armor\d', f[5]):
+                f[5] = ' '.join([t for t in f[5].split(' ') if t and not t.startswith('bare')] + ['bar%d' % FA[i]]); na += 1
+            elif v:
+                b = min(v)
+                if v.count(b) >= 2:
+                    ex = re.search(r'(?:^|\s)armor(\d+)', f[5])
+                    st = [t for t in f[5].split(' ') if t and not t.startswith('bare')]
+                    st.append('bar%d' % (b + (int(ex.group(1)) if ex else 0)))
+                    f[5] = ' '.join(st); na += 1
+    print('정확한 값으로: 요구 레벨 제한 없음', nl, '· 요구 레벨', nr, '· 방어도', na)
+    return '\n'.join('|'.join(f) for f in rows) + '\n'
+
+
+ITEMS_TXT = _armor_est(_exact_fix(ITEMS_TXT))
 # 제작 장비 만드는 법은 따로 파일(data/rcp.json) — 제작 칸을 열 때만 받음(앱 rcpLoad) · 게임 툴팁 줄은 data/tip.json(앱 tipLoad, 템 자세히 보기를 열 때)
 _RC3 = _rcp()
 (ROOT / 'data' / 'rcp.json').write_text(json.dumps({'r': _RC3[0], 'm': _RC3[1], 'n': _RC3[2]}, ensure_ascii=False, separators=(',', ':'), sort_keys=True), encoding='utf-8')
