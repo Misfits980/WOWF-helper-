@@ -7048,10 +7048,10 @@ function ddMobs(M,key,max){max=max||3;const all=ui.ddx&&ui.ddx[key];const L=all?
    +(M.length>max?'<button class="ddm more" data-a="ddx" data-k="'+key+'">'+(all?'접기':'+'+(M.length-max)+'곳')+'</button>':'')}
 function ddJump(g){const D=g.drp;const nr=(D.r||[]).length,nq=(D.q||[]).filter(r=>r[3].some(q=>q[3]!=='horde')).length;if(!nr&&!nq)return '';
   return '<button class="rcp2 ddgo" data-a="ddgo"><span class="ic" style="background-image:url('+ICO('inv_scroll_03')+')"></span><span class="m"><b>'+[nr?'📜 도안 '+nr:'',nq?'📦 퀘스트 템 '+nq:''].filter(Boolean).join(' · ')+'</b><small>떨구는 몹·확률은 「템」 칸에 정리했어요</small></span><i>›</i></button>'}
-function ddRcp(c,g,sl){const R=(g&&g.drp&&g.drp.r)||[];if(!R.length)return '';const PL=c.profLv||{};const mine=p=>myProf(c,p);
+function ddRcp(c,g,sl){const R=(g&&g.drp&&g.drp.r)||[];if(!R.length)return '';const mine=p=>myProf(c,p);
   const ps=[...new Set(R.map(r=>r[3]))];const cnt=p=>R.filter(r=>r[3]===p).length;ps.sort((a,b)=>(mine(b)-mine(a))||(cnt(b)-cnt(a)));
   const nMy=R.filter(r=>mine(r[3])).length,nRate=R.filter(r=>r[6]!=null).length;const openAll=!nMy&&R.length<=10;
-  const row=r=>{const sk=PL[r[3]];const ok=mine(r[3])&&sk!=null&&sk>=r[4];const q=DDQ[r[5]]||'c';
+  const row=r=>{const sk=pfSk(c,{ko:r[3]}).v;const ok=mine(r[3])&&sk!=null&&sk>=r[4];const q=DDQ[r[5]]||'c';
     return '<div class="ddr'+(mine(r[3])?' my':'')+'"><span class="ic q-'+q+'" style="background-image:url('+ICO(r[2]||'inv_scroll_03')+')"></span><span class="m"><b class="q'+q+'" title="'+esc(r[1])+'">'+esc(String(r[1]).replace(/^[^:：]{1,6}[:：]\s*/,''))+'</b><span class="dds"><span class="ddk'+(ok?' ok':'')+'">🎓 '+r[4]+(mine(r[3])&&sk!=null&&!ok?' · 지금 '+sk:'')+'</span>'+(r[7]?'<span class="ddn">🆕 포에버</span>':'')+ddMobs(r[8],'r'+r[0])+'</span></span><em class="ddp'+(r[6]!=null?'':' none')+'">'+(r[6]!=null?r[6]+'%':'안 알려짐')+'</em></div>'};
   return '<div class="bs2 dd2" id="dd2"><div class="h"><span class="por" style="background-image:url('+ICO('inv_scroll_03')+')"></span><span class="m"><b>📜 이 던전 도안 '+R.length+'</b><small>몹·보스가 떨구는 도안·도면·주문식'+(nRate?' · 확률 아는 것 '+nRate:'')+'</small></span><span class="cnt'+(nMy?'':' none')+'">'+(nMy?'내 전문기술 '+nMy:'내 전문기술 없음')+'</span></div>'
    +ps.map(p=>{const L=R.filter(r=>r[3]===p);const ok=sl+'|'+p;const op=ui.ddo&&ui.ddo[ok]!=null?ui.ddo[ok]:(mine(p)||openAll||ps.length===1);/* 펼침은 ui.ddo에 — <details>였으면 「+N곳」 누를 때 다시 그려져 닫혔음 */
