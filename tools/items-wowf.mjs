@@ -18,8 +18,8 @@ for(const f of ['data/forg/items.txt','data/qdb/items-extra.txt'])if(fs.existsSy
 for(const p of eq){const id=+p[0];if(have.has(id)||done.has(id))continue;if(rw.has(id)||p[5])first.push(id);else if(id>=200000)later.push(id)}
 /* 클래식 자료(items-extra)로만 넣은 장비: 포에버에서 능력치가 바뀐 게 있어서(예: 정의의 망치) 포에버 툴팁으로 확인. 희귀 이상 먼저, 고급은 나중 */
 const xr=[],xu=[];if(fs.existsSync('data/qdb/items-extra.txt'))for(const l of fs.readFileSync('data/qdb/items-extra.txt','utf8').split('\n')){const p=l.split('|');const id=+p[0];if(!id||done.has(id)||effs.includes(id))continue;if('rel'.includes(p[4]||'x'))xr.push(id);else if(p[4]==='u')xu.push(id)}
-/* 예전에 도감에 없던(none) 포에버 새 방어구(번호 270000 이상, 아이템 레벨 60 이상 — T1 레이드 세트 조각 등)는 나중에 도감에 올라오므로 사흘마다 다시 봄 (12/17: 「신념의 로브」 등 T1 조각이 올라옴) */
-const re3=[];for(const p of eq){const id=+p[0];const o=done.get(id);if(o&&o.none&&id>=270000&&p[1]==='4'&&+p[3]>=60&&!(o.t&&Date.now()-o.t<3*864e5))re3.push(id)}
+/* 예전에 도감에 없던(none) 또는 능력치 줄이 비어 있던(제작 T1 조각 등) 포에버 새 방어구(번호 270000 이상, 아이템 레벨 60 이상 — T1 레이드 세트 조각 등)는 나중에 도감에 올라오므로 사흘마다 다시 봄 (12/17: 「신념의 로브」 등 T1 조각이 올라옴) */
+const re3=[];for(const p of eq){const id=+p[0];const o=done.get(id);if(o&&id>=270000&&p[1]==='4'&&+p[3]>=60&&(o.none||!(o.lines||[]).some(x=>/^\+\d+ |^착용 효과|^사용 효과/.test(x)))&&!(o.t&&Date.now()-o.t<3*864e5))re3.push(id)}
 const todo=[...new Set([...re3,...effs,...first,...xr,...later,...xu])];console.log('도감에 없던 새 방어구 다시 보기',re3.length);console.log('할 일',todo.length,'(효과 장비',effs.length,'보상 장비',first.length,'클래식 자료 확인',xr.length+xu.length,')');
 const QC={'#9d9d9d':'p','#ffffff':'c','#1eff00':'u','#0070dd':'r','#a335ee':'e','#ff8000':'l'};
 function parseWowf(h,id){const i=h.indexOf('id="item-title"');if(i<0)return null;
@@ -44,5 +44,5 @@ for(const id of todo){if(Date.now()-t0>40*60e3){console.log('시간 다 됨, 다
   if(!rec||!rec.nm){const h2=await get('https://forever-tool.com/items/'+id+'/');if(h2&&h2.includes('아이템 번호'))rec=parseFT(h2,id)}
   /* wowf.io를 못 받았고(닫힘·막힘) 다른 곳에서도 못 찾았으면 「없음」으로 남기지 않음 — 다음 실행 때 다시 */
   if(!rec&&h===null){if(hostDown('https://wowf.io/')&&hostDown('https://forever-tool.com/'))break;continue}
-  done.set(id,rec||{id,none:1,t:Date.now()});n++;if(n%100===0){console.log('읽음',n);flush()}}
+  if(rec&&re3.includes(id))rec.t=Date.now();done.set(id,rec||{id,none:1,t:Date.now()});n++;if(n%100===0){console.log('읽음',n);flush()}}
 flush();console.log('끝',n);
