@@ -9,6 +9,7 @@ const N = {};   // 이름(영어/한글) → [한글, 아이콘, 영어]
 const put = (en, ko, icon) => { if (!en && !ko) return; const v = [ko || '', icon || '', en || '']; if (en && !N[en]) N[en] = v; if (ko && !N[ko]) N[ko] = v };
 let n = 0;
 // 제작법 자세히(재료·필요 숙련도·도안과 도안 얻는 곳): 앱 「어디서 얻나요」 제작 칸에 씀 → data/wythic/recipes.json
+// 2026-12-17 사용자 「메소드꺼는 안올라」: 숙련 색 colors [주황 시작, 노랑, 초록, 회색] 도 남김 → 전문기술 루트마다 오르는 구간·횟수 계산
 const RC = {};
 for (const s of SL) {
   let j = null;
@@ -16,7 +17,7 @@ for (const s of SL) {
   if (!j) continue;
   for (const m of Object.values(j.mats || {})) put(m.name, m.nameKo, m.icon);
   for (const sp of j.spells || []) { put(sp.name, sp.nameKo, sp.icon); if (sp.creates) put(sp.creates.name, sp.creates.nameKo, sp.creates.icon || sp.icon); n++ }
-  RC[s] = { spells: (j.spells || []).map(sp => { const o = Object.assign({}, sp); delete o.colors; if (o.creates) { o.creates = Object.assign({}, o.creates); delete o.creates.equip } return o }), mats: j.mats || {} };
+  RC[s] = { spells: (j.spells || []).map(sp => { const o = Object.assign({}, sp); if (o.creates) { o.creates = Object.assign({}, o.creates); delete o.creates.equip } return o }), mats: j.mats || {} };
   console.log(s, (j.spells || []).length, Object.keys(j.mats || {}).length);
   await sleep(500);
 }
