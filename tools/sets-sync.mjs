@@ -67,6 +67,14 @@ async function main() {
     }
   }
   await Promise.all(Array.from({ length: 6 }, worker));
+  // 포에버 레이드 T1 세트(2098~2115, 9직업 특성별 18개)는 세트 목록에도, 레이드 조각 템 정보에도 아직 없어(조각이 404) 세트 번호로 직접 물어봄.
+  //  지금은 제작 조각 템 정보로 2111(영혼소환사의 폭풍) 하나만 들어와 있음 — 효과 글이 게임 그대로라 앱이 wowf.io 세트 페이지 글보다 먼저 씀
+  {let t1 = 0;for (let sid = 2098; sid <= 2115; sid++) {
+    if (S[sid]) continue;const d = await get('/data/wow/item-set/' + sid, ns);await sleep(40);if (!d) continue;
+    const it = (d.items || []).map(x => [+x.id || +((String(x.key && x.key.href || '').match(/item\/(\d+)/) || [])[1]) || 0, txt(x.name)]).filter(x => x[0]);
+    const fx = (d.effects || []).map(e => [+e.required_count || 0, txt(e.display_string)]).filter(e => e[0] > 0 && e[1]).sort((a, b) => a[0] - b[0]);
+    if (it.length) { S[sid] = [txt(d.name), it, fx];t1++ }}
+   console.log('레이드 T1 세트 번호로 받음', t1)}
   // 템마다 세트 확인 (같은 세트 다른 번호 · 목록에 없는 세트)
   const X = {}, NO = [];let more = 0;
   try {
@@ -78,7 +86,7 @@ async function main() {
     try { for (const l of fs.readFileSync('data/qdb/item-equip.txt', 'utf8').split('\n')) { const f = l.split('|'); if (+f[0] >= 270000 && f[1] === '4' && +f[3] >= 60) Q.push(+f[0]) } } catch (e) { }
     const inS = new Map();for (const [sid, g] of Object.entries(S)) for (const [id] of g[1]) inS.set(id, +sid);
     // 템 정보에 세트가 실제로 실려 오는지 먼저 확인(세트 목록에 있는 포에버 조각 하나) — 안 실려 오면 「세트 아님」은 믿을 수 없어서 안 씀
-    let noOK = false;{const k = [...inS.keys()].find(x => x >= 200000) || [...inS.keys()][0];const d = k && await get('/data/wow/item/' + k, ns);noOK = !!(d && d.preview_item && d.preview_item.set && d.preview_item.set.item_set);console.log('템 정보에 세트가 실려 옴:', noOK, '(' + k + ')')}
+    let noOK = false;{const k = [...inS.keys()].find(x => x >= 200000 && !(x >= 280400 && x <= 281010)/* 레이드 T1 조각은 템 정보가 아직 없음 */) || [...inS.keys()][0];const d = k && await get('/data/wow/item/' + k, ns);noOK = !!(d && d.preview_item && d.preview_item.set && d.preview_item.set.item_set);console.log('템 정보에 세트가 실려 옴:', noOK, '(' + k + ')')}
     Q = [...new Set(Q)];
     let j = 0;
     async function w2() {

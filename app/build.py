@@ -856,8 +856,9 @@ def _tips():
     have = {int(l.split('|', 1)[0]) for l in ITEMS_TXT.splitlines() if l and l.split('|', 1)[0].isdigit()}
     NUM = re.compile(r'\d[\d,]*(?:\.\d+)?')
     T, out = {}, {}
+    WR = globals().get('WREC') or {}
     for i in sorted(have):
-        L = (AD.get(i) or {}).get('lines')
+        L = (AD.get(i) or {}).get('lines') or _via_lines(WR.get(i))
         if not L:
             continue
         row = []
@@ -875,13 +876,54 @@ def _tips():
     return {'t': sorted(T, key=T.get), 'i': out}
 
 
+def _via_lines(o):
+    """레이드 T1 조각(wowf.io 세트 페이지에서 옮긴 기록, via)은 게임 툴팁(애드온)이 아직 없음 → 세트 페이지 툴팁을 애드온 줄 모양으로 (앱 「게임 툴팁 그대로」 카드)
+    「머리천」 → 「머리 천」 · 「+21 체력」 → 「체력 +21」 · 「착용 효과: +10 자연 저항」 → 「자연 저항력 +10」 · 이름·영어 이름·아이템 레벨 줄은 뺌"""
+    if not o or not o.get('via'):
+        return None
+    out, seen_set = [], False
+    for t in (o.get('lines') or [])[1:]:
+        t = t.strip()
+        if not t or not re.search('[가-힣]', t) or t.startswith('아이템 레벨'):
+            continue
+        if re.match(r'^.+ \(0/\d+\)$', t):
+            seen_set = True
+            out.append(t); continue
+        if seen_set:
+            m = re.match(r'^\((\d+)\) 세트: (.+)$', t)
+            if m:
+                if not out[-1].startswith('('):
+                    out.append('')
+                out.append('(%s) 세트 효과: %s' % (m.group(1), m.group(2)))
+            else:
+                out.append(t)
+            continue
+        m = re.match(r'^(머리|어깨|가슴|손|다리|발)(천|가죽|사슬|판금)$', t)
+        if m:
+            out.append(m.group(1) + ' ' + m.group(2)); continue
+        m = re.match(r'^\+(\d+) (힘|민첩성|체력|지능|정신력)$', t)
+        if m:
+            out.append('%s +%s' % (m.group(2), m.group(1))); continue
+        m = re.match(r'^착용 효과: \+(\d+) (화염|자연|냉기|암흑|비전) 저항$', t)
+        if m:
+            out.append('%s 저항력 +%s' % (m.group(2), m.group(1))); continue
+        m = re.match(r'^최소 요구 레벨: ?(\d+)$', t)
+        if m:
+            out.append('최소 요구 레벨 ' + m.group(1)); continue
+        # 「+10 능력치 #36」(영광의 투구): 세트 페이지에 능력치 이름이 없음 — 번호(#)는 툴팁 숫자 자리 표시와 겹쳐서 글로
+        t = re.sub(r'능력치 #\d+', '능력치 (게임 자료에 이름 없음)', t)
+        out.append(t)
+    return out
+
+
 def _bind():
     """게임 툴팁 첫 줄 귀속: 획득 시 귀속(p)·착용 시 귀속(e) 번호를 앞 번호와의 차(36진수)로 이어 씀 → 앱이 풀어서 it.bd"""
     AD = globals().get('_AD') or {}
     have = {int(l.split('|', 1)[0]) for l in ITEMS_TXT.splitlines() if l and l.split('|', 1)[0].isdigit()}
     out = {}
     for k, w in (('p', '획득 시 귀속'), ('e', '착용 시 귀속')):
-        ids = sorted(i for i, o in AD.items() if i in have and w in (o.get('lines') or [])[:2])
+        ids = sorted(set(i for i, o in AD.items() if i in have and w in (o.get('lines') or [])[:2])
+                     | set(i for i, o in (globals().get('WREC') or {}).items() if i in have and i not in AD and w in (_via_lines(o) or [])[:1]))
         prev, seq = 0, []
         for i in ids:
             seq.append(base36(i - prev)); prev = i
@@ -949,7 +991,12 @@ def _sets():
                 if mb:
                     _t = _qfix(mb.group(2))
                     bon.append([int(mb.group(1)), _t, _setst(_t)])
-            if nm not in out or len(bon) > len(out[nm][2]):
+            # 레이드 T1 세트(via: wowf.io 세트 페이지에서 옮긴 기록)가 먼저 — 같은 이름의 제작 조각 기록은 옛 효과 글에 부위도 제작 4개뿐이었음.
+            #  제작 조각은 같은 부위 칸으로 셈(al: {제작 번호: 칸})
+            if o.get('via'):
+                if nm not in out or not out[nm][4:]:
+                    out[nm] = [nm, parts, bon, n, o.get('al') or {}]
+            elif nm not in out or (not out[nm][4:] and len(bon) > len(out[nm][2])):
                 out[nm] = [nm, parts, bon, n]  # n = 게임 툴팁 (0/N)
             break
     return list(out.values())
@@ -1775,7 +1822,7 @@ try:
         if len(f) > 12 and f[4] in ('r', 'e', 'l'):
             _byNm.setdefault(f[12], []).append(ix)
     _sfix = []
-    for _snm, _parts, _b, _n in _sets():
+    for _snm, _parts, _b, _n, *_x in _sets():
         _ix = [i for p in _parts for i in _byNm.get(p, [])]
         _al = set(items[i].split('|')[10] for i in _ix) - {''}
         if len(_al) != 1:
@@ -2421,6 +2468,67 @@ print('몹 드랍 → 던전 보스 출처', len(_K3), '줄 · 템', _nk3)
 srcs = '\n'.join(_SLr)
 print('레이드 단계 템 출처 → 레이드', _nrp)
 print('레이드 출처', sum(1 for l in srcs.split('\n') if l.endswith('~r')), '· PvP(명예·전장)', sum(1 for l in srcs.split('\n') if l.endswith('~p')), '· 레이드 퀘스트', len(_RQ))
+# 🏆 레이드 T1 세트 (12/17 「레이드 티어셋도 다 나와있으니 그것도 정리해줘 이쁘게」)
+#  Method 특성별 조각 이름(「Robes」 + 「Conviction」) ↔ 영어 이름(item-ko · wowf.io 툴팁 둘째 줄)으로 번호를 찾아
+#  D_T1 = {직업: [[특성들, 세트 영어 이름, [[레이드 번호, 제작 번호] × 머리·어깨·가슴·손·다리·발]]]} — 레이드 조각(아이템 레벨 65)은 280000번대, 제작 조각(61)은 그 아래
+#  레이드 조각은 얻는 곳이 비어 있어서 「T1 증표 교환」(레이드 표시)을 붙임 — 증표를 떨구는 우두머리는 Method 표
+def _t1map():
+    T = (_METH or {}).get('t1') or {}
+    SP = T.get('spec') or {}
+    EN = {}
+    rng = lambda i: 273884 <= i <= 273951 or 276538 <= i <= 276541 or 280400 <= i <= 281010
+    def add(i, nm):
+        nm = re.sub(r'\s+', ' ', (nm or '').strip()).lower()
+        if nm and not re.search('[가-힣]', nm):
+            EN.setdefault(nm, set()).add(i)
+    if (Q / 'item-ko.txt').exists():
+        for l_ in rd(Q / 'item-ko.txt').splitlines():
+            f_ = l_.split('|')
+            if len(f_) > 1 and f_[0].isdigit() and rng(int(f_[0])):
+                add(int(f_[0]), f_[1])
+    if (Q / 'items-wowf.jsonl').exists():
+        for l_ in rd(Q / 'items-wowf.jsonl').splitlines():
+            try: o_ = json.loads(l_)
+            except Exception: continue
+            if o_.get('none') or not rng(o_['id']): continue
+            L_ = o_.get('lines') or []
+            if len(L_) > 1: add(o_['id'], L_[1])
+            add(o_['id'], (o_.get('sub') or '').split(' · ')[0])
+    out = {}
+    for cls_, S_ in SP.items():
+        V_ = []
+        for sp_, val_ in S_.items():
+            sn, pcs = val_[0], val_[1]
+            row = []
+            for pc in pcs:
+                ids = EN.get(('%s of %s' % (pc, sn)).lower(), set()) | EN.get(('%s %s' % (sn, pc)).lower(), set())
+                row.append([max([i for i in ids if i >= 280000] or [0]), max([i for i in ids if i < 280000] or [0])])
+            v_ = next((x for x in V_ if x[2] == row), None)
+            if v_: v_[0].append(sp_)
+            else: V_.append([[sp_], sn, row])
+        out[cls_] = V_
+    return out
+D_T1 = _t1map()
+_t1q = ((_METH or {}).get('t1') or {}).get('q') or []
+_t1r = {}
+for _V in D_T1.values():
+    for _v in _V:
+        for _j, (_r, _k) in enumerate(_v[2]):
+            if _r: _t1r[_r] = _j
+_sl1 = srcs.split('\n'); _si1 = {}; _nt1 = 0
+# 얻는 곳이 비어 「월드 드랍」으로 잡힌 T1 조각도 증표 교환으로 (세트 페이지에서 옮긴 레이드 조각은 도감 출처가 없음)
+_wd1 = {str(_i) for _i, _x in enumerate(_sl1) if _x == '2~월드 드랍~'}
+for _ix, _l in enumerate(items):
+    _f = _l.split('|')
+    _id = int(_f[0]) if _f[0].isdigit() else 0
+    if _id in _t1r and len(_f) > 9 and (not _f[7] or _f[7] in _wd1):
+        _j = _t1r[_id]; _b = re.sub(r'\s*\(.*\)$', '', (_t1q[_j][2] if _j < len(_t1q) else '') or '')
+        _lab = '1~퀘스트 · T1 증표 교환 · %s~~r' % ('증표: ' + _b if _b else '로렌 레이븐록 (하이잘 산)')
+        if _lab not in _si1:
+            _si1[_lab] = len(_sl1); _sl1.append(_lab)
+        _f[7] = str(_si1[_lab]); items[_ix] = '|'.join(_f); _nt1 += 1
+srcs = '\n'.join(_sl1)
+print('레이드 T1 세트', sum(len(v) for v in D_T1.values()), '가지 · 조각 번호', sum(1 for V in D_T1.values() for v in V for r in v[2] for x in r if x), '· 얻는 곳 붙임', _nt1)
 SRC_TXT = srcs + '\n'
 # 템의 다른 출처가 있으면 얼라이언스가 못 하는 퀘스트 출처는 뺌 (호드 퀘스트 · 포에버 퀘스트 자료에 없는 영어 이름 퀘스트)
 #   예: 블랙핸드의 팔찌 = 「For The Horde!」(호드) + 「사령관 드라키사스 처치」 → 얻는 곳 글에 호드 퀘스트가 먼저 보이던 것
@@ -2476,7 +2584,7 @@ items = _keep
 # 포에버에 없는 레이드 템은 추천에서 뺌(ph 'x' = 앱 cands가 안 씀). 포에버 레이드는 Barrow Deeps·하이잘 정상·오닉시아(11/23 용현 결정)
 #  출처가 전부 레이드 표시(r)인데 그게 오닉시아·하이잘 정상·Barrow Deeps가 아닌 템(화산 심장부·검은날개·줄구룹·안퀴라즈·낙스·월드 보스·실리더스 군주·아나크로노스 상인)
 #  예전엔 「레이드」·「전체」 추천 1등이 메네실의 힘·아티쉬처럼 포에버에서 못 얻는 템이었음. 다른 출처(제작·경매장·상인·월드 드랍)가 하나라도 있으면 그대로
-_FRAID = re.compile(r"오닉시아|For All To See|대축제|쿠엘세라|Quel'Serrar|하이잘 정상|Hyjal Summit|Barrow")
+_FRAID = re.compile(r"T1 증표|오닉시아|For All To See|대축제|쿠엘세라|Quel'Serrar|하이잘 정상|Hyjal Summit|Barrow")
 _SLx = SRC_TXT.split('\n')
 def _oldraid(i):
     f = _SLx[i].split('~') if 0 <= i < len(_SLx) else []
@@ -3044,6 +3152,7 @@ data = '\n'.join([
     'const D_MATID=' + json.dumps(MATID, ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_PTR=' + json.dumps(PTR, ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_SETS=' + json.dumps(_sets(), ensure_ascii=False, separators=(',', ':')) + ';',
+    'const D_T1=' + json.dumps(D_T1, ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_EFFT=' + json.dumps(_efft(), ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_BIND=' + json.dumps(_bind(), ensure_ascii=False, separators=(',', ':')) + ';',
     rd(A / 'hubs.js'),

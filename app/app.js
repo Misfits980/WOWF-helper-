@@ -1364,6 +1364,7 @@ function gtFxOf(t){const s=t.replace(/^착용 효과: /,'');let m;
     if(m=s.match(/^치명타 및 극대화율이 ([\d.]+)%만큼 증가/))return [['ability_criticalstrike','치명타 +'+(+m[1])+'%']];
     if(m=s.match(/^(?:주문의 )?극대화율이 ([\d.]+)%만큼 증가/))return [['spell_fire_flamebolt','주문 극대화 +'+(+m[1])+'%']];
     if(m=s.match(/^적중률이 ([\d.]+)%만큼 증가/))return [['ability_marksmanship','적중 +'+(+m[1])+'%']];
+    /* 숙련(포에버 T1 「영광의」 등): 공격이 회피되거나 무기 막기에 막힐 확률 감소 */if(m=s.match(/^(?:근접 )?공격이 회피(?:되거나|당하거나) 무기 막기에 막힐 확률이 ([\d.]+)%만큼 감소/))return [['ability_warrior_innerrage','숙련 +'+(+m[1])+'%']];
     if(m=s.match(/^(?:주문의 )?주문 적중률이 ([\d.]+)%만큼 증가/))return [['ability_marksmanship','주문 적중 +'+(+m[1])+'%']];
     if(m=s.match(/^전투력이 ([\d,]+)만큼 증가/))return [['ability_warrior_battleshout','전투력 +'+m[1]]];
     if(m=s.match(/^원거리 전투력이 ([\d,]+)만큼 증가/))return [['inv_weapon_bow_02','원거리 전투력 +'+m[1]]];
@@ -1395,7 +1396,7 @@ function gtCard(c,it,L,o){o=o||{};const H=[],CH=[],TL=[],FX=[],GL=[],SET=[],FT=[
     if(k==='bad'){FT.push('<span class="bad">'+esc(t)+'</span>');continue}
     GL.push(t)}
   if(!lvSeen&&(it.nr||it.lv<=1))CH.push('<span class="gkc ok">착용 레벨 제한 없음</span>');
-  return '<div class="gkh">'+(o.ic&&(it.ic||it.icUrl)?'<span class="ic gkic q-'+it.q+'" style="background-image:url('+(it.icUrl||ICO(it.ic))+')"></span>':'')+'<span class="gkn"><b class="tt-n q'+it.q+'">'+esc(it.nm)+'</b>'+(H.length?'<small>'+esc(H[0])+'</small>':'')+'</span></div>'
+  return '<div class="gkh">'+(o.ic&&(it.ic||it.icUrl)?'<span class="ic gkic q-'+it.q+'" style="background-image:url('+(it.icUrl||ICO(it.ic))+')"></span>':o.ic&&o.ph?'<span class="ic gkic gkph q-'+it.q+'" aria-hidden="true">'+o.ph+'</span>':'')+'<span class="gkn"><b class="tt-n q'+it.q+'">'+esc(it.nm)+'</b>'+(H.length?'<small>'+esc(H[0])+'</small>':'')+'</span></div>'
     +(CH.length?'<div class="gkcs">'+CH.join('')+'</div>':'')
     +(TL.length?'<div class="gkts">'+TL.join('')+'</div>':'')
     +(FX.length?'<div class="gkfs">'+FX.join('')+'</div>':'')
@@ -1738,7 +1739,10 @@ function cmpSearch(c){const q=(ui.csrch||'').replace(/\s+/g,'');if(q.length<1)re
   return L.length?'<div class="cslr">'+L.map(it=>'<div class="row">'+itIcon(it)+'<span class="m"><span class="nm">'+itName(it)+'</span><span class="sub">'+itMeta(it)+(usable(it,c)?'':' · <span style="color:var(--bad)">못 씀</span>')+'</span></span><button class="btn sm'+(((c.cmp||[]).includes(it.id))?' ghost':'')+'" data-a="cmpadd" data-k="'+it.id+'">'+(((c.cmp||[]).includes(it.id))?'담음':'담기')+'</button></div>').join('')+'</div>':'<p class="note">찾는 장비가 없어요.</p>'}
 /* ===== 세트 장비 (wowf.io 툴팁의 세트 정보) ===== */
 let _SETS=null;var SETV=0;/* 게임 세트 자료(전투정보실)가 새로 오면 +1 → 세트 목록·적중 계산 다시 */function setsIdx(){if(_SETS)return _SETS;const byNm={};ITEMS.forEach(it=>{(byNm[it.nm]=byNm[it.nm]||[]).push(it)});const S=[];const of={};
-  const ofn={};(typeof D_SETS!=='undefined'?D_SETS:[]).forEach(([n,parts,bon,tot])=>{const ps=parts.map(pn=>{const a=byNm[pn]||[];return a.sort((x,y)=>y.lv-x.lv)[0]||null});if(!ps.some(Boolean))return;const o={n,parts,ps,bon,tot,N:Math.max(tot||0,parts.length)/* 게임 툴팁 (0/N) — 부위 이름이 N개보다 적은 세트(숲지기 등)도 6 */,pk:new Map()};S.push(o);ps.forEach(it=>{if(it)of[it.id]=o});parts.forEach(pn=>{ofn[pn]=o})});
+  const ofn={};(typeof D_SETS!=='undefined'?D_SETS:[]).forEach(([n,parts,bon,tot,al])=>{const ps=parts.map(pn=>{const a=byNm[pn]||[];return a.sort((x,y)=>y.lv-x.lv)[0]||null});
+    /* 레이드 T1(al): 조각은 번호로(고전 3티어와 이름이 같은 「신념의 로브」 등) · 같은 세트로 세는 제작 조각 al.c {번호: 부위 칸} */if(al)(al.r||[]).forEach((id,i)=>{ps[i]=IT.get(id)||null});
+    if(!ps.some(Boolean))return;const o={n,parts,ps,bon,tot,N:Math.max(tot||0,parts.length)/* 게임 툴팁 (0/N) — 부위 이름이 N개보다 적은 세트(숲지기 등)도 6 */,pk:new Map()};S.push(o);ps.forEach(it=>{if(it)of[it.id]=o});parts.forEach(pn=>{ofn[pn]=o});
+    if(al){o.t1=1;ps.forEach((it,i)=>{if(it)o.pk.set(it.id,i)});for(const k in al.c||{})if(IT.has(+k)){of[k]=o;o.pk.set(+k,al.c[k])}}});
   setBlk(S,of,ofn);setGame(S,of,ofn,byNm);
   _SETS={S,of,ofn,byNm};return _SETS}
 /* 포에버 새 번호 세트 조각 (사용자 2026-12-12 「세트템을 제대로 꼈는데 적용이 안 돼」): 같은 세트가 번호 8개쯤 이어서 나오는데,
@@ -1768,7 +1772,7 @@ function setGame(S,of,ofn,byNm){const G={};
   for(const [k,g] of Object.entries(G)){const parts=g.it.map(x=>x[1]||('#'+x[0]));const ps=g.it.map(x=>IT.get(x[0])||(g.api?null:(byNm[x[1]]||[])[0])||null);
     const bon=(g.fx||[]).map(([n,t])=>{const tx=setTx(t);const m=String(t).match(/^\((\d+)\)/);return [+n||(m?+m[1]:0),tx,T.get(tx)||setStJs(tx)]}).filter(b=>b[0]>0).sort((a,b)=>a[0]-b[0]);
     const o={n:g.n||parts[0],parts,ps,bon,tot:parts.length,N:parts.length,pk:new Map(),g:1,gid:+k};
-    for(let j=S.length-1;j>=0;j--)if(!S[j].g&&S[j].n===o.n){gone.push(S[j]);S.splice(j,1)}
+    for(let j=S.length-1;j>=0;j--)if(!S[j].g&&S[j].n===o.n&&!(S[j].t1&&!S[j].ps.some(p=>p&&g.it.some(x=>x[0]===p.id)))/* 이름만 같은 다른 세트(포에버 T1 「신념의 의복」 ↔ 고전 3티어 「신념의 의복」)는 그대로 */){gone.push(S[j]);S.splice(j,1)}
     S.push(o);GS.push(o);g.it.forEach((x,i)=>{of[x[0]]=o;o.pk.set(x[0],i)});
     for(const [id] of g.xt){const it=IT.get(id);if(!it||of[id]===o)continue;const i=slotIx(o,it);if(i<0)continue;of[id]=o;o.pk.set(id,i)}}
   /* 빠진 옛 세트로 묶였던 번호 → 같은 이름 게임 세트 중 번호가 가장 가까운 세트의 같은 부위 칸 (아니면 세트 밖) */
@@ -6417,13 +6421,47 @@ function rpItem(id,en,q){const it=IT.get(+id);const B=D_METH.bis||{};
   if(it)return '<button class="mit" data-a="info" data-k="'+it.id+'" aria-label="어디서 얻는지 보기">'+itIcon(it)+itName(it)+'</button>';
   const rk=B.rk&&B.rk[id];if(rk)return '<span class="mit">'+(rk[1]?'<span class="ic q-e" style="background-image:url('+ICO(rk[1])+')"></span>':'')+'<span class="qe">'+esc(rk[0])+'</span></span>';
   const ko=B.ko&&B.ko[id];return '<span class="men">'+esc(ko||en||'#'+id)+'</span>'+(ko&&en?' <small class="mute">'+esc(en)+'</small>':'')}
+/* 🏆 레이드 T1 세트 (2026-12-17 용현 「레이드 티어셋도 다 나와있으니 그것도 정리해줘 이쁘게」): 레이드 준비 칸의 넷째 탭.
+   위에서 고른 직업·특성의 T1 한 벌(build.py D_T1: Method 부위 이름 ↔ 도감 번호) — 세트 이름·방어구 · 세트 효과(게임 글 그대로) ·
+   부위 6칸 카드(능력치·방어도는 게임 툴팁 줄 그대로, gtCard) · 얻는 곳(증표 떨구는 우두머리 → 증표 → 로렌 레이븐록 퀘스트 · 제작 T1이 있는 부위는 그것도) */
+/* 게임 아이콘 이름을 모르는 조각(머리·가슴 — wowf.io에도 없음)은 부위 그림으로 */const T1PH={he:'🪖',ch:'🥋',sh:'🦺',ha:'🧤',le:'👖',fe:'🥾'};
+function t1Var(cls,sp){const V=(typeof D_T1!=='undefined'&&D_T1[cls])||[];return V.find(v=>v[0].includes(sp))||V.find(v=>v[0].includes('*'))||V[0]||null}
+function t1SetOf(v){if(!v)return null;for(const [r] of v[2]){const o=r&&setOfIt(IT.get(r));if(o)return o}return null}
+function t1Body(c,cls,sp){const T=typeof D_METH!=='undefined'&&D_METH.t1;const v=t1Var(cls,sp);if(!T||!T.q||!v)return '<p class="note">이 직업의 T1 세트 자료가 아직 없어요.</p>';
+  if(!TIPD)tipLoad();if(!RCP)rcpLoad();
+  const own=cls===c.cls;const g=Object.keys(T.sets||{}).find(k=>(T.sets[k][1]||[]).includes(cls))||'';const ar=CL_ARMOR[cls]||'';
+  const o=t1SetOf(v);const eq=own?setEqIds(c):[];const wr=o&&own?setOwnP(o,eq):new Set(),hv=o&&own?setOwnP(o,setAllIds(c)):new Set();
+  const S=((T.spec||{})[cls]||{});const en=(S[sp]||S['*']||Object.values(S)[0]||[v[1],[]])[1]||[];
+  const first=v[2].map(x=>IT.get(x[0])).find(Boolean);const P=c.t1q||{};
+  let h='<div class="t1w"><div class="t1hd">'+(first&&first.ic?'<span class="ic lg q-e" style="background-image:url('+ICO(first.ic)+')"></span>':'<span class="t1ic">🏆</span>')
+    +'<span class="t1hn"><b class="qe">'+esc(o?o.n:v[1])+'</b><small>레이드 T1 · '+esc(ar)+' · '+v[2].length+'조각'+(v[0][0]!=='*'?' · '+esc(v[0].map(s=>((D_CLS[cls]||{specs:[]}).specs.find(x=>x.id===s)||{}).name||s).join('·'))+'용':'')+'</small></span>'
+    +(own&&o?'<span class="t1wr'+(wr.size?' on':'')+'">착용 <b>'+wr.size+'</b>/'+o.N+(hv.size>wr.size?'<small>가진 것 '+hv.size+'</small>':'')+'</span>':'')+'</div>';
+  /* 세트 효과: 게임 글 그대로 · 낀 수만큼 켜짐 */
+  if(o&&o.bon.length)h+='<div class="t1bn">'+o.bon.map(([n,t])=>'<div class="t1b'+(wr.size>=n?' on':'')+'"><b>'+n+'</b><span>'+esc(setTx(t))+'</span></div>').join('')+'</div>';
+  else h+='<p class="note">세트 효과는 게임 자료에 아직 없어요.</p>';
+  /* 부위 카드 */
+  const prof=(T.craft&&T.craft.prof||{})[ar]||'';
+  h+='<div class="t1ps">'+T.q.map((r,i)=>{const [sl,tk,boss,ids]=r;const [rid,cid]=v[2][i]||[0,0];const it=rid&&IT.get(rid),ci=cid&&IT.get(cid);const s=own?P[sl]|0:0;const on=own&&it&&o&&wr.has(setPi(o,it));
+      const tid=ids&&ids[g],ti=tid&&IT.get(tid);const bs=String(boss||'').replace(/\s*\(.*\)$/,'');
+      let b='<div class="t1p'+(on?' on':'')+'"><div class="t1sl"><b>'+esc(sl)+'</b>'+(on?'<span class="t1st ok">✓ 착용</span>':own&&s?'<span class="t1st">'+T1S[s]+'</span>':'')+'</div>';
+      if(it){const G=gameLines(it);const L=(G?gTipGame(G,it,c):gTipLines(it,c)).filter(([t,k])=>k!=='set'&&k!=='q'&&!/^(획득 시|착용 시|사용 시) 귀속$|^직업: |^최소 요구 레벨 |^내구도 |^고유/.test(typeof t==='string'?t:''));
+        b+='<div class="gcard t1g" data-a="info" data-k="'+it.id+'" role="button" tabindex="0">'+gtCard(c,it,L,{ic:1,ph:T1PH[it.sl]||'🛡'})+'</div>'}
+      else b+='<div class="t1na"><span class="men">'+esc((v[1]+' '+(en[i]||'')).trim())+'</span><small>게임 자료에 아직 없는 조각이에요</small></div>';
+      b+='<div class="t1src"><span title="증표를 떨구는 우두머리">🐉 '+(bs?esc(bs):'<em>아직 모름</em>')+'</span><i>›</i>'
+        +(ti?'<button class="t1tk" data-a="info" data-k="'+tid+'">🎟 '+esc(ti.nm)+'</button>':'<span>🎟 '+esc(tk||'증표')+'</span>')+'<i>›</i><span>📜 '+esc(T.npc||'로렌 레이븐록')+'</span></div>';
+      if(ci)b+='<button class="t1cr" data-a="info" data-k="'+ci.id+'">🔨 제작으로도 · <span class="q'+ci.q+'">'+esc(ci.nm)+'</span>'+(prof?' <small>'+esc(prof)+'</small>':'')+'</button>';
+      return b+'</div>'}).join('')+'</div>';
+  const miss=v[2].filter(x=>!IT.get(x[0])).length;
+  h+='<p class="note">'+(miss?'게임 자료에 아직 없는 조각 '+miss+'개는 영어 이름으로 둬요 · ':'')+'능력치·방어도·세트 효과는 게임 툴팁 그대로예요 · 카드를 누르면 자세히 · 제작 T1은 한 부위만 낄 수 있어요</p>'
+    +'<button class="lnk rlgo" data-a="mgo" data-k="quest:tier">부위마다 증표 → 퀘스트 진행은 퀘스트 탭 「티어」 ›</button>';
+  return h+'</div>'}
 function raidPrep(c){const B=typeof D_METH!=='undefined'&&D_METH.bis;if(!B||!B.s)return '<div class="card"><p class="note">레이드 준비 자료가 없어요.</p></div>';
   const k=rpKey(c);const [cls,sp]=k.split('/');const E=B.s[k];const CL=D_CLS[cls]||{specs:[]};const own=cls===c.cls,mine=own&&sp===c.spec;
   const spn=(CL.specs.find(x=>x.id===sp)||{}).name||sp;const cn=(CINFO[cls]||[cls])[0];
   let h='<div class="card ktip kmeth krp"><h3>⚔️ 레이드 준비 <small class="mute">'+esc(spn+' '+cn)+(own?'':' · 친구 것')+'</small></h3>'
     +'<div class="chips krsp">'+CL.specs.map(s=>'<button class="chip'+(s.id===sp?' on':'')+'" data-a="krsp" data-k="'+cls+'/'+s.id+'" aria-pressed="'+(s.id===sp)+'">'+esc(s.name)+(own&&s.id===c.spec?' <small>내 특성</small>':'')+'</button>').join('')+'</div>'
     +mFold('rpcls','<small>'+(own?'다른 직업 보기 (친구 것)':'지금 '+esc(cn)+' 보는 중 · 다른 직업 보기')+'</small>','<div class="chips wr">'+Object.keys(CINFO).map(x=>'<button class="chip'+(x===cls?' on':'')+'" data-a="krcl" data-k="'+x+'">'+esc(CINFO[x][0])+(x===c.cls?' <small>내 직업</small>':'')+'</button>').join('')+'</div>');
-  if(!E)return h+'<p class="note">이 특성 자료가 아직 없어요.</p></div>';
+  if(!E)return h+'<p class="note">이 특성 자료가 아직 없어요.</p>'+t1Body(c,cls,sp)+'</div>';
   /* ① 프리셋: 레이드 우두머리(63레벨) 기준 목표 — 내 특성이면 막대(지금 값), 아니면 목표 칸 */
   const g=E.g||{};const hi=mine?hitInfo(c):null;const app=E.a?'앱 기준':'';
   const bar=(nm,v,cap,u,note)=>{const unit=u===undefined?'%':u;const st=v>=cap?'full':v>=cap*.85?'near':'low';return '<div class="rpgb '+st+'"><span>'+nm+'</span><b>'+(unit?v+unit:v)+'</b><i><u style="width:'+Math.min(100,Math.max(0,v)/cap*100)+'%"></u></i><small>목표 '+(unit?cap+unit:'+'+cap)+(st==='full'?' · 다 찼어요':' · '+(+(cap-v).toFixed(1))+unit+' 남음')+(note?' · '+note:'')+'</small></div>'};
@@ -6460,9 +6498,11 @@ function raidPrep(c){const B=typeof D_METH!=='undefined'&&D_METH.bis;if(!B||!B.s
   const Lh=RD&&RD.r?'<p class="note">새 레이드 템은 능력치가 아직 공개 안 된 게 많아 순위는 없어요.</p>'+raidLoot(c,cls)
       +'<button class="lnk rlgo" data-a="mgo" data-k="quest:tier">T1 증표 → 세트 바꾸는 퀘스트는 퀘스트 탭 「티어」 ›</button>'
       +'<p class="mute src">Method 1페이즈 레이드 전리품('+esc(RD.d)+') · 한글 이름은 앱 던전 자료에 있는 것만 · '+mLink(RD.u)+'</p>':'<p class="note">레이드 템 자료가 아직 없어요.</p>';
-  const TB=[['p','🎯 프리셋',pv,pc],['b','🛡 BiS',bv,''],['l','🐉 레이드 템',(own?'내 것 ':'')+ln+'개','']];const tb=TB.some(t=>t[0]===ui.krt)?ui.krt:'p';
-  h+='<div class="krtab" role="tablist">'+TB.map(t=>'<button class="krtb'+(t[0]===tb?' on':'')+'" data-a="krtb" data-k="'+t[0]+'" role="tab" aria-selected="'+(t[0]===tb)+'"><span>'+t[1]+'</span><b class="'+t[3]+'">'+t[2]+'</b></button>').join('')+'</div>'
-    +'<div class="krbody">'+(tb==='p'?P:tb==='b'?Bh:Lh)+'</div>';
+  /* ④ T1 세트 (2026-12-17) — 탭 숫자: 내 직업이면 착용 수, 아니면 조각 수 */
+  const t1v=t1Var(cls,sp),t1o=t1SetOf(t1v);const tv=!t1v?'자료 없음':own&&t1o?setOwnP(t1o,setEqIds(c)).size+' / '+t1o.N+' 착용':t1v[2].length+'조각';
+  const TB=[['p','🎯 프리셋',pv,pc],['b','🛡 BiS',bv,''],['l','🐉 레이드 템',(own?'내 것 ':'')+ln+'개',''],['t','🏆 T1 세트',tv,'']];const tb=TB.some(t=>t[0]===ui.krt)?ui.krt:'p';
+  h+='<div class="krtab k4" role="tablist">'+TB.map(t=>'<button class="krtb'+(t[0]===tb?' on':'')+'" data-a="krtb" data-k="'+t[0]+'" role="tab" aria-selected="'+(t[0]===tb)+'"><span>'+t[1]+'</span><b class="'+t[3]+'">'+t[2]+'</b></button>').join('')+'</div>'
+    +'<div class="krbody">'+(tb==='p'?P:tb==='b'?Bh:tb==='t'?t1Body(c,cls,sp):Lh)+'</div>';
   return h+'</div>'}
 /* 🧭 레이드까지 할 일 (사용자 2026-12-11 「캐릭터들마다 어떻게 로드맵해야할지 최신」) — Method 최신 글(method.json road·t1·lv)을 지금 캐릭터의 레벨·직업·특성에 맞춰 세 단계로:
    ① 레벨업(지금 레벨 던전·다음 직업 퀘스트·추천 장비) ② 58~60 준비(60 던전·0티어·상층 열쇠·오닉시아 입장·0.5티어·평판) ③ 60 레이드(T1 증표 → 로렌 레이븐록 퀘스트 → 60 던전).
@@ -6542,15 +6582,17 @@ function tierView(c){if(!QDB)qdbLoad();const X=mT1(c);const R=typeof D_METH!=='u
   const gl=(k,v)=>'<div class="grml"><span>'+k+'</span>'+v+'</div>';
   let h='<div class="card ktip kmeth mtier"><h3>🏆 T1 세트는 퀘스트를 해야 받아요</h3><p class="mp">'+(st?'내 세트 <b>'+esc(st[0])+'</b> ('+esc((sp?sp.name+' ':'')+(C[0]||''))+') · ':'')+'증표 <b>'+esc(gn)+'</b> · <b class="'+(n===6?'mtag':'')+'">'+n+'/6</b> 받음</p>'
     +'<ul>'+(T.rule||[]).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul><p class="mp">📍 <b>'+esc(T.npc)+'</b> ('+esc(T.npcEn||'')+') · '+esc(T.loc||'하이잘 산')+'</p>'
+    +'<button class="lnk rlgo" data-a="t1go">🧩 내 T1 조각 능력치·세트 효과 보기 ›</button>'
     +(L<60?'<p class="note">T1은 60레벨 레이드부터예요. 지금은 아래 「레이드 전에 꼭 할 퀘스트」와 0티어부터 챙겨요.</p>':'')+'</div>';
-  h+='<div class="card kmeth mtq"><h3>부위마다 할 일 <small class="mute">단추를 누르면 진행이 바뀌어요</small></h3>'+T.q.map((r,i)=>{const [sl,tk,boss,ids,qn,dn,slugs,todo]=r;const s=P[sl]|0;const tid=ids&&ids[g];const it=tid&&IT.get(tid);const pc=st?st[1][i]:'';
+  const t1v=t1Var(c.cls,c.spec);
+  h+='<div class="card kmeth mtq"><h3>부위마다 할 일 <small class="mute">단추를 누르면 진행이 바뀌어요</small></h3>'+T.q.map((r,i)=>{const [sl,tk,boss,ids,qn,dn,slugs,todo]=r;const s=P[sl]|0;const tid=ids&&ids[g];const it=tid&&IT.get(tid);const pc=st?st[1][i]:'';const pit=t1v&&IT.get((t1v[2][i]||[])[0]);
       const tok=it?'<button class="mit" data-a="info" data-k="'+tid+'">'+itIcon(it)+itName(it)+'</button>':'<span class="men">'+esc(tk+' of the '+gn)+'</span>';
       const dg=(slugs||[]).filter(x=>DG[x]).map(x=>'<button class="lnk" data-a="dgo" data-k="'+x+'">'+esc(DG[x].ko)+' ›</button>').join(' ');
-      return '<div class="grmsc t1r s'+s+'"><div class="grmsh"><b>'+esc(sl)+(pc?' · '+esc(st[0]+' '+pc):'')+'</b><button class="spk'+(s?' on':'')+'" data-a="t1q" data-k="'+esc(sl)+'">'+T1S[s]+'</button></div>'
+      return '<div class="grmsc t1r s'+s+'"><div class="grmsh"><b>'+esc(sl)+(pit?' · <span class="q'+pit.q+'">'+esc(pit.nm)+'</span>':pc?' · '+esc(st[0]+' '+pc):'')+'</b><button class="spk'+(s?' on':'')+'" data-a="t1q" data-k="'+esc(sl)+'">'+T1S[s]+'</button></div>'
         +gl('① 증표',tok+' · '+(boss?esc(boss):'<span class="mute">나오는 우두머리는 Method도 아직 몰라요</span>'))
         +gl('② 퀘스트','「'+esc(qn)+'」 — '+esc(T.npc)+'에게 증표를 내고 받아요')
         +gl('③ 던전',esc(dn)+' · '+esc(todo)+(dg?' · '+dg:''))+'</div>'}).join('')
-    +'<p class="mute src">'+mLink(T.u,'Method T1 세트')+' · '+esc(T.d||'')+' · 부위·퀘스트 이름은 한글이 아직 없어 영어로 둬요</p></div>';
+    +'<p class="mute src">'+mLink(T.u,'Method T1 세트')+' · '+esc(T.d||'')+' · '+(t1v&&IT.get((t1v[2][0]||[])[0])?'퀘스트':'부위·퀘스트')+' 이름은 한글이 아직 없어 영어로 둬요</p></div>';
   {const K=T.craft;if(K){const ar=CL_ARMOR[c.cls];h+='<div class="card ktip kmeth"><h3>🔨 제작 T1 <small class="mute">'+esc((K.slots||[]).join('·'))+'만</small></h3>'+(ar&&K.prof&&K.prof[ar]?'<p class="mp">내 세트는 '+esc(ar)+' → <b>'+esc(K.prof[ar])+'</b>로 만들어요</p>':'')+'<ul>'+(K.pts||[]).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>'}}
   if(R){h+='<div class="card ktip kmeth"><h3>🔑 레이드 전에 꼭 할 퀘스트</h3><p class="mp">T1 머리 퀘스트는 검은바위 첨탑 상층, 머리 증표는 오닉시아에서 나와요 — 둘 다 이 퀘스트가 있어야 들어가요.</p>'
     +mChain(c,'tq-ubrs','상층 열쇠 「승천의 인장」',R.ubrs)+mChain(c,'tq-ony','오닉시아 입장 「비룡불꽃 아뮬렛」',R.ony)+'</div>';
@@ -8803,6 +8845,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='pf'){ui.pf=k;rerender(true);return}
   /* 🧭·🏆 Method 로드맵·티어 퀘스트 칸의 바로 가기(탭:하위) · T1 부위 진행 0~3 돌리기 */
   if(a==='mgo'){const [t,sb]=String(k).split(':');if(!TABS.some(x=>x[0]===t))return;ui.tab=t;ui.amback=null;if(ui.amdgr){ui.amdgr=null;ui.am=null;ui.amstep=0}if(t==='quest'||t==='dungeon')qdbLoad();if(t!=='dungeon')ui.dg=dgRunOf(c);if(t==='quest'&&sb){ui.qmode=sb;ui._qpick=1}else if(t==='gear'&&sb){ui.gsub=sb;ui.gslot=null}else if(t==='home'&&sb)ui.htab=sb;render();window.scrollTo(0,0);if(t==='home'&&sb)setTimeout(()=>{const e=document.querySelector('.pvtab');if(e)e.scrollIntoView({block:'start'})},50);return}
+  if(a==='t1go'){if(!c)return;ui.tab='gear';ui.gsub='raid';ui.gslot=null;ui.krt='t';ui.rp=null;render();window.scrollTo(0,0);return}
   if(a==='t1q'){if(!c)return;c.t1q=c.t1q||{};const v=((c.t1q[k]|0)+1)%4;if(v)c.t1q[k]=v;else delete c.t1q[k];if(!Object.keys(c.t1q).length)delete c.t1q;save();rerender(true);return}
   if(a==='ef'){ui.ef=k;rerender(true);return}
   if(a==='rdst'){const n=+k;if(n>=0&&n<3)ui.rdst=n;rerender(true);return}

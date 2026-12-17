@@ -276,6 +276,12 @@ def convert(jsonl_text, equip_text, src_index, qname=None, horde=None):
             continue
         iid = o['id']
         cl, sub, ilvl, rlq = EQ.get(iid, (0, 0, 0, 0))
+        # 레이드 T1 조각(wowf.io 세트 페이지에서 옮긴 기록, via) 중 도감(QuestieDB)에 아직 없는 번호(드루이드 곰·조화·야성 18개) → 툴팁의 종류·아이템 레벨로
+        if not cl and o.get('via'):
+            _ty = {'천': 1, '가죽': 2, '사슬': 3, '판금': 4}.get((o.get('type') or '').strip())
+            _il = re.search(r'아이템 레벨 (\d+)', ' '.join(o.get('lines') or []))
+            if _ty and _il:
+                cl, sub, ilvl, rlq = 4, _ty, int(_il.group(1)), 60
         parts = (o.get('sub') or '').split(' · ')
         slot = o.get('slot') or (parts[1] if len(parts) > 1 else '')
         # 새 형식 도감(ft)은 부위를 「한손 장비」·「양손 장비」로 적음 → 「한손」·「양손」으로 (예전엔 몰라서 건너뛰어 포에버 새 퀘스트 보상 무기 85개가 빠졌음: 도움의 손길 「컬리의 도끼」 등)
@@ -328,6 +334,8 @@ def convert(jsonl_text, equip_text, src_index, qname=None, horde=None):
             if m:
                 if cs == '4.6':
                     st['armor'] = int(m.group(1))
+                elif o.get('via') and cs in ('4.1', '4.2', '4.3', '4.4'):
+                    st['bar'] = int(m.group(1))  # 세트 페이지 툴팁의 방어도 그대로 (어림 「방어도 약」 대신)
                 continue
             body = re.sub(r'^착용 효과:\s*', '', t)
             m = re.match(r'^\+(\d+)\s*(.+)$', body)

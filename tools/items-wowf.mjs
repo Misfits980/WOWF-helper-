@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import {makeGet,hostDown} from './fetch-guard.mjs';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const get=makeGet(500);
+const get=makeGet(900);/* 12/17: 0.5초 간격이면 몇십 개 뒤 도감이 연달아 안 줌 → 조금 천천히 */
 const dec=s=>s.replace(/<!-- -->/g,'').replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#x27;|&#39;/g,"'").replace(/&quot;/g,'"').replace(/&amp;/g,'&').trim();
 const have=new Set();
 for(const f of ['data/forg/items.txt','data/qdb/items-extra.txt'])if(fs.existsSync(f))for(const l of fs.readFileSync(f,'utf8').split('\n'))if(l)have.add(+l.split('|')[0]);
@@ -20,6 +20,7 @@ for(const p of eq){const id=+p[0];if(have.has(id)||done.has(id))continue;if(rw.h
 const xr=[],xu=[];if(fs.existsSync('data/qdb/items-extra.txt'))for(const l of fs.readFileSync('data/qdb/items-extra.txt','utf8').split('\n')){const p=l.split('|');const id=+p[0];if(!id||done.has(id)||effs.includes(id))continue;if('rel'.includes(p[4]||'x'))xr.push(id);else if(p[4]==='u')xu.push(id)}
 /* 예전에 도감에 없던(none) 또는 능력치 줄이 비어 있던(제작 T1 조각 등) 포에버 새 방어구(번호 270000 이상, 아이템 레벨 60 이상 — T1 레이드 세트 조각 등)는 나중에 도감에 올라오므로 사흘마다 다시 봄 (12/17: 「신념의 로브」 등 T1 조각이 올라옴) */
 const re3=[];for(const p of eq){const id=+p[0];const o=done.get(id);if(o&&id>=270000&&p[1]==='4'&&+p[3]>=60&&(o.none||!(o.lines||[]).some(x=>/^\+\d+ |^착용 효과|^사용 효과/.test(x)))&&!(o.t&&Date.now()-o.t<3*864e5))re3.push(id)}
+/* 레이드 T1 조각(아이템 레벨 65)부터 */const ilv=new Map(eq.map(p=>[+p[0],+p[3]]));re3.sort((a,b)=>(ilv.get(b)||0)-(ilv.get(a)||0));
 const todo=[...new Set([...re3,...effs,...first,...xr,...later,...xu])];console.log('도감에 없던 새 방어구 다시 보기',re3.length);console.log('할 일',todo.length,'(효과 장비',effs.length,'보상 장비',first.length,'클래식 자료 확인',xr.length+xu.length,')');
 const QC={'#9d9d9d':'p','#ffffff':'c','#1eff00':'u','#0070dd':'r','#a335ee':'e','#ff8000':'l'};
 function parseWowf(h,id){const i=h.indexOf('id="item-title"');if(i<0)return null;
