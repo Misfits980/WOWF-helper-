@@ -1816,8 +1816,8 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 }
 /* 목록이 넓을 때(컨테이너 폭 기준)만 두 단 · 세 단 — 읽는 순서는 왼쪽→오른쪽, 위→아래 */
 @container (min-width:600px){
-  #pfrcl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px;align-items:start}
-  #pfrcl>:not(.enpw){grid-column:1/-1}
+  .pfgpb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px;align-items:start}
+  .pfgpb>:not(.enpw){grid-column:1/-1}
   .pfsgl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px;align-items:start}
   .pfsgl>:not(.enpw){grid-column:1/-1}
 }
@@ -1839,3 +1839,66 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 .ahpfl .ahgo{margin-top:6px}
 .pfqi small .ahx{margin-left:4px}
 .pfirc .q .ahx{margin-left:6px}
+
+/* 2026-12-17 「마부도 그렇고 도안정리도 그렇고 너무 난잡해」: 찾기 + 거르기 칩 한 줄 · 묶음(부위·숙련 구간) 접고 펴기 · 한 줄 줄 */
+.pfflt{margin:8px 0 2px}
+.ahsrch.pffs{height:40px;margin:0 0 6px}
+.pffs .ahic.s{width:20px;height:20px;box-shadow:none;background-color:transparent}
+.pffc{display:flex;align-items:center;gap:5px;overflow-x:auto;scrollbar-width:none;padding:1px 18px 3px 1px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent)}
+.pffc::-webkit-scrollbar{display:none}
+.pffc button{flex:none;height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:#cdbf9f;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+.pffc button em{font-style:normal;font-size:11px;opacity:.7;font-variant-numeric:tabular-nums}
+.pffc button.on{border-color:var(--gold2);color:var(--gold);background:#3a2c16}
+.pffc button.fv.on{border-color:#8f7cff;color:#cbbfff;background:rgba(143,124,255,.16)}
+.pffc button.rec.on{border-color:#e8c06a;color:#1b1206;background:linear-gradient(180deg,#ffd76a,#c9922e)}
+.pffc button.rec.on em{opacity:.85}
+.pffc .sep{flex:none;width:1px;height:18px;background:rgba(201,162,74,.35);margin:0 2px}
+@media (min-width:700px){.pffc{flex-wrap:wrap;overflow:visible;padding-right:1px;-webkit-mask-image:none;mask-image:none}}
+.pfleg{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 1px 0;font-size:11px;color:var(--mute)}
+.pfleg>span{margin-right:2px}
+/* 숙련 알약: 지금 내 숙련으로 만들 때 색 */
+.pfsk{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:20px;padding:0 6px;border-radius:999px;font-style:normal;font-size:11px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:#d9cdb0;background:rgba(255,255,255,.08);white-space:nowrap}
+.pfsk.o{color:#1b0f02;background:#ff8c1a}
+.pfsk.y{color:#1d1700;background:#ffd23f}
+.pfsk.g{color:#04200a;background:#45cf5f}
+.pfsk.x{color:#e2e2e2;background:#666}
+.pfsk.lk{color:#a39a86;background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.pfleg .pfsk{min-width:0;height:18px;font-size:10.5px;font-weight:700}
+/* 묶음 */
+.pfgp{margin:0 0 6px;border-radius:12px;background:rgba(0,0,0,.24);box-shadow:inset 0 0 0 1px rgba(107,81,38,.5)}
+.pfgp.on{background:rgba(0,0,0,.12)}
+.pfgph{display:flex;align-items:center;gap:9px;width:100%;min-height:50px;padding:7px 11px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pfgph .i{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:rgba(201,162,74,.14);font-size:17px}
+.pfgph .m{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.pfgph .m b{font-size:14px;line-height:1.3;color:#f1e6cf}
+.pfgph .m small{font-size:11px;line-height:1.35;color:var(--mute)}
+.pfgph>em{flex:none;font-style:normal;font-size:15px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.pfgph>em small{font-size:10.5px;font-weight:400;color:var(--mute);margin-left:1px}
+.pfgb{flex:none;padding:0 7px;border-radius:999px;font-style:normal;font-size:11px;font-weight:700;line-height:1.75}
+.pfgb.rc{color:#1b1206;background:linear-gradient(180deg,#ffd76a,#c9922e)}
+.pfgb.ck{color:#ffe7a3;background:rgba(201,162,74,.2);box-shadow:inset 0 0 0 1px rgba(201,162,74,.6)}
+.pfgp.on>.pfgph .pfra{transform:rotate(180deg)}
+.pfgpb{padding:0 6px 6px}
+.pfrcn .b{flex:none;display:flex;align-items:center;gap:6px}
+.pfgall{flex:none;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:none;color:#cdbf9f;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+/* 한 줄 줄: 이름(+능력치) · 숙련 알약 · ⌄ / 얻는 곳 · 값 · 표 · 재료 그림 */
+.enpw>details.pfli>summary,.pfrr.pfli>summary{display:grid;align-items:center;column-gap:7px;row-gap:4px}
+.enpw>details.pfli>summary{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"m sk ar" "c c c"}
+.enpw.pfpw>details.pfli>summary{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"ic m sk ar" "ic c c c"}
+.pfli>summary>.ahic{grid-area:ic;align-self:start;width:30px;height:30px;margin-top:2px}
+.pfli>summary>.m{grid-area:m;min-width:0;display:flex;flex-direction:column;gap:1px}
+.pfli>summary>.m>b{font-size:13.5px;line-height:1.3;white-space:normal;overflow:visible;word-break:keep-all;overflow-wrap:anywhere}
+.pfli>summary>.m>.fx{font-size:11.5px;line-height:1.35;color:#9ad1a1}
+.pfli>summary>.pfsk{grid-area:sk}
+.pfli>summary>.pfra{grid-area:ar}
+.pfli>summary>.c{grid-area:c;display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0}
+.pfli>summary>.c .ahlrn{margin:0}
+.pfli>summary>.c .pfsc{max-width:min(100%,230px)}
+.pfli>summary>.c .pfrg{line-height:1.75}
+.pfli[open]>summary .pfra{transform:rotate(180deg)}
+.pfmis{display:inline-flex;align-items:center;gap:5px;margin-left:auto;padding-left:2px}
+.pfmi{display:inline-flex;align-items:center;gap:1px}
+.pfmi .ahic,.pfmi .pic.xs{width:17px;height:17px;margin:0;border-radius:4px;box-shadow:0 0 0 1px #000;vertical-align:middle}
+.pfmi em{font-style:normal;font-size:10.5px;font-weight:700;color:#cdbf9f;font-variant-numeric:tabular-nums}
+.pfrfull{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:4px 0 0;font-size:12.5px}
+.pfrwhy.fv{color:#cbbfff}
