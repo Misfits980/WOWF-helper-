@@ -2374,7 +2374,7 @@ function lvTodo(c){const L=c.lv;const C=D_CLS[c.cls];if(!C)return '';if(!WLD)wld
     else if(N)rows.push(R('img/ui-quest.png','다음 '+esc(nz),esc(N.a+'레벨'+(go?' · '+go:'')),'tab','quest'))}
   /* 4. 경매장 알림: 관심 목록 목표 값에 닿은 것 · 다 된 도안 타이머가 있을 때만 칩 하나 (2026-12-17 「홈도 업데이트해 줘」) → 경매장 관심 칸 */
   {let WH=[],TM=[];try{WH=ahWHits(c);TM=ahTmReady(c)}catch(e){}
-    if(WH.length||TM.length){const nm=WH.map(id=>ahNm(id)).concat(TM.map(([,e])=>(e&&e.n)||'타이머'));
+    if(WH.length||TM.length){const nm=WH.map(id=>ahNm(id)).concat(TM.map(([,e])=>e&&e.r?ahNm(e.r):(e&&e.n)||'타이머'));
       rows.push(R('img/ui-coin.png','경매장'+(WH.length?' 🎯 '+WH.length:'')+(TM.length?' ⏱️ '+TM.length:''),esc(nm.slice(0,2).join(' · ')+(nm.length>2?' 외 '+(nm.length-2):'')),'mgo','ah:watch'))}}
   return '<div class="card lvt lvcmp"><div class="hd"><h3>'+(up?'🎉 레벨 '+L+'!':'레벨 '+L+' 할 일')+'</h3><button class="lvstk" data-a="stuck">막혔어요?</button>'+(up?'<button class="btn sm" data-a="lvseen">확인</button>':L<60?'<button class="btn sm ghost lvb" data-a="lv+">레벨 올랐어요</button>':'')+'</div>'
     +'<div class="lvcs">'+rows.join('')+'</div></div>'}
