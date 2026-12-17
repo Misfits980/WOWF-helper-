@@ -1349,7 +1349,7 @@ function gTipGame(G,it,c){const L=[];let sk=0;const me_=c&&CINFO[c.cls]?CINFO[c.
 /* 2026-12-17 용현 「이제 아이템 스탯 정확하게 나왔으니 이쁘게 정리해 줘」: 게임 툴팁 줄(gTipGame · gTipLines)을 카드로 —
    머리(이름·부위·종류) · 칩(방어도·공격력·착용 레벨) · 기본 능력치·저항 칸 · 착용 효과 칩 · 특수 효과는 초록 줄 그대로 · 세트·귀속·직업은 아래 작게.
    숫자는 툴팁 줄 그대로(게임 자료). 자료가 정말 없는 방어도만 「약」(점선 칩). 아이콘은 게임 아이콘(작은 것), 못 불러오면 숨김 */
-const GTI=n=>n?'<img class="gci" src="https://wow.zamimg.com/images/wow/icons/small/'+n+'.jpg" alt="" loading="lazy" onerror="this.style.display=\'none\'">':'';
+const GTI=n=>n?'<img class="gki" src="https://wow.zamimg.com/images/wow/icons/small/'+n+'.jpg" alt="" loading="lazy" onerror="this.style.display=\'none\'">':'';
 const GT_ST={'힘':'spell_nature_strength','민첩성':'spell_holy_blessingofagility','체력':'spell_holy_wordfortitude','지능':'spell_holy_magicalsentry','정신력':'spell_holy_divinespirit',
   '화염 저항력':'spell_fire_firearmor','자연 저항력':'spell_nature_resistnature','냉기 저항력':'spell_frost_frostward','암흑 저항력':'spell_shadow_antishadow','비전 저항력':'spell_nature_starfall','모든 저항력':'spell_holy_prayerofshadowprotection'};
 const GT_EL={'암흑':'spell_shadow_shadowbolt','화염':'spell_fire_fireball02','냉기':'spell_frost_frostbolt02','비전':'spell_nature_starfall','신성':'spell_holy_holybolt','자연':'spell_nature_lightning'};
@@ -1380,28 +1380,28 @@ function gtFxOf(t){const s=t.replace(/^착용 효과: /,'');let m;
   return null}
 function gtCard(c,it,L,o){o=o||{};const H=[],CH=[],TL=[],FX=[],GL=[],SET=[],FT=[],Q=[];let lvSeen=0;
   for(const [t,k] of L){
-    if(k==='m'){if(/공격력/.test(t[0]))CH.push('<span class="gch">'+GTI('inv_sword_04')+esc(t[0])+(t[1]?' · '+esc(t[1]):'')+'</span>');else H.push([t[0],t[1]].filter(Boolean).join(' · '));continue}
+    if(k==='m'){if(/공격력/.test(t[0]))CH.push('<span class="gkc">'+GTI('inv_sword_04')+esc(t[0])+(t[1]?' · '+esc(t[1]):'')+'</span>');else H.push([t[0],t[1]].filter(Boolean).join(' · '));continue}
     if(k==='set'){SET.push(t);continue}
     if(k==='q'){Q.push(t);continue}
     if(k.startsWith('c#')){FT.push('<span style="color:#'+k.slice(2)+'">'+esc(t)+'</span>');continue}
-    let m=t.match(/^\(초당 공격력 ([\d.,]+)\)$/);if(m){CH.push('<span class="gch">초당 공격력 <b>'+m[1]+'</b></span>');continue}
-    m=t.match(/^방어도 ([\d,]+)$/);if(m){CH.push('<span class="gch">'+GTI('spell_holy_devotionaura')+'방어도 <b>'+m[1]+'</b></span>');continue}
-    m=t.match(/^방어도 약 ([\d,]+)/);if(m){CH.push('<span class="gch es" title="게임 자료에 아직 없는 템이라 같은 종류·등급 템으로 어림한 값">'+GTI('spell_holy_devotionaura')+'방어도 약 <b>'+m[1]+'</b></span>');continue}
-    m=t.match(/^방패 막기 ([\d,]+)$/);if(m){CH.push('<span class="gch">'+GTI('ability_defend')+'방패 막기 <b>'+m[1]+'</b></span>');continue}
-    m=t.match(/^최소 요구 레벨 (\d+)( \(어림\))?$/);if(m){lvSeen=1;CH.push('<span class="gch'+(k==='bad'?' bad':'')+(m[2]?' es':'')+'">'+(m[2]?'약 ':'')+'<b>'+m[1]+'</b>레벨부터 착용</span>');continue}
-    m=t.match(/^(힘|민첩성|체력|지능|정신력|(?:화염|자연|냉기|암흑|비전|모든) 저항력) ([+-][\d,]+)$/);if(m){TL.push('<span class="gtl'+(m[2][0]==='-'?' neg':'')+(/저항/.test(m[1])?' rs':'')+'">'+GTI(GT_ST[m[1]])+'<i>'+esc(m[1].replace(' 저항력',' 저항'))+'</i><b>'+esc(m[2])+'</b></span>');continue}
-    if(k==='g'){const f=gtFxOf(t);if(f)f.forEach(([ic,s])=>FX.push('<span class="gfx">'+GTI(ic)+esc(s)+'</span>'));else GL.push(t);continue}
+    let m=t.match(/^\(초당 공격력 ([\d.,]+)\)$/);if(m){CH.push('<span class="gkc">초당 공격력 <b>'+m[1]+'</b></span>');continue}
+    m=t.match(/^방어도 ([\d,]+)$/);if(m){CH.push('<span class="gkc">'+GTI('spell_holy_devotionaura')+'방어도 <b>'+m[1]+'</b></span>');continue}
+    m=t.match(/^방어도 약 ([\d,]+)/);if(m){CH.push('<span class="gkc es" title="게임 자료에 아직 없는 템이라 같은 종류·등급 템으로 어림한 값">'+GTI('spell_holy_devotionaura')+'방어도 약 <b>'+m[1]+'</b></span>');continue}
+    m=t.match(/^방패 막기 ([\d,]+)$/);if(m){CH.push('<span class="gkc">'+GTI('ability_defend')+'방패 막기 <b>'+m[1]+'</b></span>');continue}
+    m=t.match(/^최소 요구 레벨 (\d+)( \(어림\))?$/);if(m){lvSeen=1;CH.push('<span class="gkc'+(k==='bad'?' bad':'')+(m[2]?' es':'')+'">'+(m[2]?'약 ':'')+'<b>'+m[1]+'</b>레벨부터 착용</span>');continue}
+    m=t.match(/^(힘|민첩성|체력|지능|정신력|(?:화염|자연|냉기|암흑|비전|모든) 저항력) ([+-][\d,]+)$/);if(m){TL.push('<span class="gkt'+(m[2][0]==='-'?' neg':'')+(/저항/.test(m[1])?' rs':'')+'">'+GTI(GT_ST[m[1]])+'<i>'+esc(m[1].replace(' 저항력',' 저항'))+'</i><b>'+esc(m[2])+'</b></span>');continue}
+    if(k==='g'){const f=gtFxOf(t);if(f)f.forEach(([ic,s])=>FX.push('<span class="gkf">'+GTI(ic)+esc(s)+'</span>'));else GL.push(t);continue}
     if(/^(획득 시|착용 시|사용 시) 귀속$|^고유|^직업: |^요구 사항: |^내구도 /.test(t)){FT.push('<span'+(k==='bad'?' class="bad"':'')+'>'+esc(t)+'</span>');continue}
     if(k==='bad'){FT.push('<span class="bad">'+esc(t)+'</span>');continue}
     GL.push(t)}
-  if(!lvSeen&&(it.nr||it.lv<=1))CH.push('<span class="gch ok">착용 레벨 제한 없음</span>');
-  return '<div class="gch0">'+(o.ic&&(it.ic||it.icUrl)?'<span class="ic gcic q-'+it.q+'" style="background-image:url('+(it.icUrl||ICO(it.ic))+')"></span>':'')+'<span class="gcn"><b class="tt-n q'+it.q+'">'+esc(it.nm)+'</b>'+(H.length?'<small>'+esc(H[0])+'</small>':'')+'</span></div>'
-    +(CH.length?'<div class="gchs">'+CH.join('')+'</div>':'')
-    +(TL.length?'<div class="gtls">'+TL.join('')+'</div>':'')
-    +(FX.length?'<div class="gfxs">'+FX.join('')+'</div>':'')
-    +GL.map(t=>'<div class="tt-g gln">'+esc(t)+'</div>').join('')
+  if(!lvSeen&&(it.nr||it.lv<=1))CH.push('<span class="gkc ok">착용 레벨 제한 없음</span>');
+  return '<div class="gkh">'+(o.ic&&(it.ic||it.icUrl)?'<span class="ic gkic q-'+it.q+'" style="background-image:url('+(it.icUrl||ICO(it.ic))+')"></span>':'')+'<span class="gkn"><b class="tt-n q'+it.q+'">'+esc(it.nm)+'</b>'+(H.length?'<small>'+esc(H[0])+'</small>':'')+'</span></div>'
+    +(CH.length?'<div class="gkcs">'+CH.join('')+'</div>':'')
+    +(TL.length?'<div class="gkts">'+TL.join('')+'</div>':'')
+    +(FX.length?'<div class="gkfs">'+FX.join('')+'</div>':'')
+    +GL.map(t=>'<div class="tt-g gkl">'+esc(t)+'</div>').join('')
     +SET.map(t=>'<div class="tt-set">🧩 '+esc(t)+'</div>').join('')
-    +(FT.length?'<div class="gft">'+FT.join('<em>·</em>')+'</div>':'')
+    +(FT.length?'<div class="gkft">'+FT.join('<em>·</em>')+'</div>':'')
     +Q.map(t=>'<div class="tt-q">'+esc(t)+'</div>').join('')}
 function gameTip(c,it){if(!TIPD)tipLoad();const G=gameLines(it);
   return '<div class="gtip gcard">'+gtCard(c,it,G?gTipGame(G,it,c):gTipLines(it,c))+'</div>'
