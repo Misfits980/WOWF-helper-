@@ -22,9 +22,10 @@
 1~퀘스트 · 투사 우르살~/forever/quest/486
 1~퀘스트 · 깨움의 의식을 위한 재료~/forever/quest/483
 1~퀘스트 · 현상 수배: 탐욕의 불가라~/forever/quest/93318
-7~상인 · 수사 젠드라스~
-8~상인 · 수사 젠드라스~
 6~상인 · 수사 젠드라스~
+7~상인 · 수사 젠드라스~
+5~상인 · 수사 젠드라스~
+8~상인 · 수사 젠드라스~
 4~제작 · 재봉술 · 경매장 거래~
 3~드랍 · 여왕 굴거미~
 3~드랍 · 새끼 늑대~
@@ -262,9 +263,9 @@
 1~퀘스트 · 메시엘의 방어구~/forever/quest/1711
 1~퀘스트 · 클락몰트의 창작품~/forever/quest/1709
 3~드랍 · 브론투스~
-3~드랍 · 살육의 괴물~
-7~상인 · 윙클스파크~
 6~상인 · 윙클스파크~
+5~상인 · 윙클스파크~
+7~상인 · 윙클스파크~
 8~상인 · 윙클스파크~
 1~퀘스트 · 돌발톱 보급품 조달~/forever/quest/86574
 1~퀘스트 · 가족의 벗~/forever/quest/98191
@@ -411,9 +412,10 @@
 1~퀘스트 · 대령 쿠르젠~/forever/quest/202
 1~퀘스트 · 멸망의 해결책~/forever/quest/709
 0~달라란 · 대마법사의 망령~dg:city-of-dalaran
-8~상인 · 게지 건크기어~
 7~상인 · 게지 건크기어~
+8~상인 · 게지 건크기어~
 6~상인 · 게지 건크기어~
+5~상인 · 게지 건크기어~
 1~퀘스트 · 도둑의 명예 따윈 없다~/forever/quest/79242
 3~드랍 · 붉은머리부족 인간사냥꾼~
 3~드랍 · 어둠괴철로단 흑마술사~
@@ -450,6 +452,7 @@
 0~가라앉은 도시 · 바르타카~dg:drowned-city
 0~가라앉은 도시 · 대장 드레드라이즈~dg:drowned-city
 0~가라앉은 도시 · 태고의 정령~dg:drowned-city
+3~드랍 · 263886~
 3~드랍 · 로그로쉬~
 1~퀘스트 · 덩치큰 바다악어 가죽~/forever/quest/628
 1~퀘스트 · 마젠의 부탁~/forever/quest/1364
@@ -486,14 +489,15 @@
 1~퀘스트 · 그림자매듭~/forever/quest/3379
 3~드랍 · 갓 부화한 화염 새끼용~
 1~퀘스트 · 남쪽바다해적단 처리반~/forever/quest/8366
-7~상인 · 레트릭~
-8~상인 · 레트릭~
 6~상인 · 레트릭~
+7~상인 · 레트릭~
+5~상인 · 레트릭~
+8~상인 · 레트릭~
 0~크롤도크 보루 · 황혼의 사령관 자르모크~dg:kroldok-stronghold
 0~크롤도크 보루 · 조련사 아쉬카~dg:kroldok-stronghold
+6~상인 · 프리즈 프래즐스파크~
 7~상인 · 프리즈 프래즐스파크~
 8~상인 · 프리즈 프래즐스파크~
-6~상인 · 프리즈 프래즐스파크~
 1~퀘스트 · 훌륭한 도서관의 친구~/forever/quest/82208
 0~크롤도크 보루 · 두목 투프~dg:kroldok-stronghold
 0~울다만 · 고대 바위 문지기~dg:uldaman
@@ -505,6 +509,8 @@
 0~울다만 · 갈간 파이어해머~dg:uldaman
 0~울다만 · 그림로크~dg:uldaman
 1~퀘스트 · 정의의 실현~/forever/quest/2972
+1~퀘스트 · 선장의 상자~/forever/quest/614
+1~퀘스트 · 선장의 상자~/forever/quest/8551
 0~줄파락 · 제릴리스~dg:zul-farrak
 0~줄파락 · 더스트레이스~dg:zul-farrak
 3~드랍 · 순교자 데카~
@@ -527,6 +533,7 @@
 1~퀘스트 · 자동 탐사막대~/forever/quest/2768
 1~가라앉은 사원 · 퀘스트 보상~dg:temple-of-atal-hakkar
 1~퀘스트 · 반짝이는 돌~/forever/quest/2942
+1~퀘스트 · 잃어버린 물건~/forever/quest/3321
 1~퀘스트 · 엘룬께 올리는 기도문~/forever/quest/3378
 0~마라우돈 · 군주 바일텅~dg:maraudon
 1~퀘스트 · 현상수배: 감독관 말토류스~/forever/quest/7701
@@ -535,6 +542,7 @@
 0~마라우돈 · 정원사 메슬로크~dg:maraudon
 0~마라우돈 · 녹시온~dg:maraudon
 0~마라우돈 · 칼날채찍~dg:maraudon
+3~드랍 · 아라쉬에디스~
 1~퀘스트 · 티모르에게 돌아가기~/forever/quest/3461
 0~가라앉은 사원~dg:temple-of-atal-hakkar
 0~가라앉은 사원 · 학카르의 피조물~dg:temple-of-atal-hakkar
@@ -544,7 +552,9 @@
 1~퀘스트 · 혼자서 가기 무서운 곳~/forever/quest/3962
 0~마라우돈 · 저주받은 셀레브라스~dg:maraudon
 1~퀘스트 · 몰파즈 처치~/forever/quest/8253
+1~퀘스트 · 몰파즈의 피~/forever/quest/8257
 1~퀘스트 · 퇴마석 만들기~/forever/quest/8418
+1~퀘스트 · 부두 깃털~/forever/quest/8425
 1~퀘스트 · 더욱 강력한 재료~/forever/quest/9053
 0~알카즈 감옥 · 감독관 렉스~dg:alcaz-prison
 0~알카즈 감옥 · 해일여제 카자스~dg:alcaz-prison
@@ -553,9 +563,11 @@
 0~검은바위 나락 · 화염술사 로어그레인~dg:blackrock-depths
 0~검은바위 나락 · 문지기 스틸기스~dg:blackrock-depths
 1~퀘스트 · 창에 꽂은 오우거 가면~/forever/quest/3825
+3~드랍 · 멸망의 파이론~
 0~마라우돈 · 땜장이 기즐록~dg:maraudon
 0~마라우돈 · 썩은아귀~dg:maraudon
 0~마라우돈 · 산사태~dg:maraudon
+3~드랍 · 불의군주 록코르~
 3~드랍 · 대심문관 게르스탄~
 0~알카즈 감옥 · 심문관~dg:alcaz-prison
 0~가라앉은 사원 · 비운의 오그옴~dg:temple-of-atal-hakkar
@@ -566,21 +578,20 @@
 1~퀘스트 · 수액괴물 견본 수집~/forever/quest/4513
 1~퀘스트 · 팅키에게 돌아가는 길~/forever/quest/4810
 0~마라우돈 · 공주 테라드라스~dg:maraudon
+1~퀘스트 · 크로쉬우스의 지옥핵~/forever/quest/7603
 0~알카즈 감옥 · 청소부 카테리나~dg:alcaz-prison
 0~가라앉은 사원 · 예언자 잠말란~dg:temple-of-atal-hakkar
 0~검은바위 나락 · 아눕쉬아~dg:blackrock-depths
 0~검은바위 나락 · 적출자~dg:blackrock-depths
 0~검은바위 나락 · 그리즐~dg:blackrock-depths
-0~검은바위 나락 · 팔란스~dg:blackrock-depths
 0~검은바위 나락 · 파이너스 다크바이어~dg:blackrock-depths
 1~퀘스트 · 쉬즐의 비행선~/forever/quest/4503
 1~퀘스트 · 테러닥스 주의~/forever/quest/4501
-3~드랍 · 멸망의 파이론~
 0~검은바위 나락 · 플러거 스파즈링~dg:blackrock-depths
 1~퀘스트 · 룬매듭~/forever/quest/6031
 3~드랍 · 스칼로맨스 숙련사제~
-8~상인 · 라흐라~
 7~상인 · 라흐라~
+8~상인 · 라흐라~
 1~퀘스트 · 트롤의 깃털~/forever/quest/8422
 1~퀘스트 · 북방의 마른가지일족~/forever/quest/8461
 1~퀘스트 · 정당한 보상~/forever/quest/8937
@@ -603,13 +614,21 @@
 1~모크바르의 퀘스트~
 1~퀘스트 · 정당한 보상~/forever/quest/8942
 1~델리아나의 퀘스트~
+1~퀘스트 · 검은아귀의 역습~/forever/quest/86814
+1~퀘스트 · 마지막 보상~/forever/quest/89053
 1~퀘스트 · 예언자 잠말란~/forever/quest/1446
+1~퀘스트 · 사랑의 묘약~/forever/quest/4201
+1~퀘스트 · 내 친구의 작은 도움~/forever/quest/4491
+1~퀘스트 · 헐레이 블랙브레스~/forever/quest/4126
+1~퀘스트 · 잃어버린 썬더브루 제조법~/forever/quest/4134
 6~상인 · 지피 피즈볼트~
 7~상인 · 지피 피즈볼트~
-8~상인 · 지피 피즈볼트~
 0~알카즈 감옥 · 불길포효~dg:alcaz-prison
+1~퀘스트 · 죽어 가는 고대정령들~/forever/quest/92959
+3~드랍 · 플러거 스파즈링~
 3~드랍 · 송장아귀~
 0~가라앉은 사원 · 에라니쿠스의 사령~dg:temple-of-atal-hakkar
+0~검은바위 나락 · 팔란스~dg:blackrock-depths
 0~검은바위 나락~dg:blackrock-depths
 0~검은바위 나락 · 베레크~dg:blackrock-depths
 0~검은바위 나락 · 밸가르~dg:blackrock-depths
@@ -626,8 +645,15 @@
 3~드랍 · 팔란스~
 3~드랍 · 베레크~
 3~드랍 · 무적의 판저~
+1~퀘스트 · 죽음의 미끼~/forever/quest/89015
+1~퀘스트 · 죽음의 미끼~/forever/quest/91611
+1~퀘스트 · 길 잃은 양~/forever/quest/96674
 3~드랍 · 현자 아쿠바르~
+3~드랍 · 하크조르~
 3~드랍 · 고르고노취~
+3~드랍 · 여왕 자바스~
+5~줍는 곳 · 단단한 궤짝~
+6~줍는 곳 · 단단한 궤짝~
 1~퀘스트 · 과거의 영웅~/forever/quest/2701
 1~퀘스트 · 대지의 진동~/forever/quest/717
 1~퀘스트 · 깨어진 동맹~/forever/quest/793
@@ -655,9 +681,15 @@
 3~드랍 · 재앙의 피조물~
 3~드랍 · 광신자 고로쉬~
 0~검은바위 나락 · 마그무스~dg:blackrock-depths
+1~퀘스트 · 레스텐드리스의 그물~/forever/quest/7488
+1~퀘스트 · 레스텐드리스의 그물~/forever/quest/7489
+1~퀘스트 · 푸실린과 노쇠한 아즈토르딘~/forever/quest/7441
 1~퀘스트 · 내용물 주의~/forever/quest/93383
-5~줍는 곳 · 단단한 궤짝~
-6~줍는 곳 · 단단한 궤짝~
+1~퀘스트 · 실험의 정석~/forever/quest/95316
+1~퀘스트 · 재의 맛~/forever/quest/95318
+3~드랍 · 두간 와일드해머~
+3~드랍 · 포효의 메찌르~
+3~드랍 · 247237~
 0~검은바위 첨탑 하층 · 뾰족바위일족 학살자~dg:lower-blackrock-spire
 0~검은바위 첨탑 하층 · 뾰족바위일족 전투대장~dg:lower-blackrock-spire
 0~스트라솔름: 정문 · 하스싱어 포레스턴~dg:stratholme-live
@@ -677,7 +709,11 @@
 7~상인 · 달라 페어모~
 8~상인 · 달라 페어모~
 6~상인 · 달라 페어모~
+1~퀘스트 · 악의를 끌어내라~/forever/quest/96003
+1~퀘스트 · 소란스러운 북소리~/forever/quest/92329
+1~퀘스트 · 이제는 쓰디쓴 복수~/forever/quest/96322
 3~드랍 · 말다자르 경~
+3~드랍 · 죽음의전령사 셀렌드레~
 3~드랍 · 데시쿠스~
 3~드랍 · 250027~
 0~검은바위 나락 · 골렘 군주 아젤마크~dg:blackrock-depths
@@ -705,9 +741,11 @@
 0~스칼로맨스 · 마르두크 블랙풀~dg:scholomance
 1~퀘스트 · 예킨야와의 대면~/forever/quest/8181
 1~퀘스트 · 현상 수배: 사막의 난폭자 죽음의 갈고리~/forever/quest/8283
+1~퀘스트 · 뒤틀린 도구~/forever/quest/92533
+1~퀘스트 · 정상의 파수꾼~/forever/quest/93127
+3~드랍 · 마르두크 블랙풀~
 3~드랍 · 에즈라 그림~
 0~검은아귀 요새 · 간수 임판~dg:blackmaw-hold
-3~드랍 · 그러프~
 3~드랍 · 250023~
 3~드랍 · 255247~
 0~검은바위 첨탑 하층 · 반노크 그림액스~dg:lower-blackrock-spire
@@ -733,10 +771,12 @@
 0~검은바위 첨탑 상층 · 괴수~dg:upper-blackrock-spire
 0~검은바위 첨탑 상층 · 대족장 렌드 블랙핸드~dg:upper-blackrock-spire
 0~혈투의 전장: 서쪽 · 츄지~dg:dire-maul-west
+3~드랍 · 핌기브~
 1~혈투의 전장: 북쪽 · 퀘스트 보상~dg:dire-maul-north
 0~혈투의 전장: 북쪽~dg:dire-maul-north
 3~드랍 · 덩치큰 고르독일족 하이에나~
 3~드랍 · 남작 차르~
+3~드랍 · 아발란치온~
 1~퀘스트 · Strength of Mount Mugamba~
 1~퀘스트 · The Eye of Zuldazar~
 1~퀘스트 · Kezan's Taint~
@@ -769,18 +809,27 @@
 3~드랍 · 제왕 다그란 타우릿산~
 1~퀘스트 · 영웅을 위한 전투 장비: 여명회에 약간 우호적~/forever/quest/9222
 3~드랍 · 발자폰~
+1~퀘스트 · 은혜의 보답~/forever/quest/8999
+1~퀘스트 · 마지막 보은~/forever/quest/9007
 1~퀘스트 · 안시온의 작별 인사~/forever/quest/8951
 1~퀘스트 · 안시온의 작별 인사~/forever/quest/9016
 1~퀘스트 · 은혜의 보답~/forever/quest/9002
 1~퀘스트 · 안시온의 작별 인사~/forever/quest/8954
+1~퀘스트 · 마지막 보은~/forever/quest/9011
 1~퀘스트 · 안시온의 작별 인사~/forever/quest/8957
 6~PvP 보상~
-5~PvP 보상~
 7~PvP 보상~
+5~PvP 보상~
+8~PvP 보상~
 3~드랍 · 광신자 말로~
+3~드랍 · 진홍십자군 대장장이~
 3~드랍 · 검은호위대 검제작자~
+3~드랍 · 250070~
 0~검은아귀 요새 · 꺾이지 않는 해골주둥이~dg:blackmaw-hold
 0~검은아귀 요새 · 마른아귀~dg:blackmaw-hold
+3~드랍 · 퓨트리디우스~
+3~드랍 · 허리케니안~
+6~줍는 곳 · 오래된 보물 궤짝~
 0~검은바위 첨탑 하층 · 수정 맹독거미~dg:lower-blackrock-spire
 1~스트라솔름: 후문 · 퀘스트 보상~dg:stratholme-dead
 1~스트라솔름: 정문 · 퀘스트 보상~dg:stratholme-live
@@ -811,10 +860,14 @@
 0~혈투의 전장: 동쪽 · 이살리엔~dg:dire-maul-east
 0~검은바위 나락 · 텔드렌~dg:blackrock-depths
 0~검은바위 첨탑 하층 · 모르 그레이후프~dg:lower-blackrock-spire
+1~퀘스트 · 야수 유인~/forever/quest/93444
+1~퀘스트 · 임무 완수~/forever/quest/93848
+3~드랍 · 벡투스~
 0~검은아귀 요새 · 검은아귀 거수~dg:blackmaw-hold
 0~검은아귀 요새 · 장로 주술사 핏빛갈기~dg:blackmaw-hold
 0~검은아귀 요새 · 속박 풀린 영혼~dg:blackmaw-hold
 3~드랍 · 아주로우스~
+3~드랍 · 조라~
 1~퀘스트 · 오색용군단 흉갑~/forever/quest/5166
 1~퀘스트 · 오색 파멸자의 다리갑옷~/forever/quest/5167
 1~퀘스트 · 여명회의 궤~/forever/quest/5265
@@ -826,6 +879,7 @@
 0~혈투의 전장: 서쪽 · 이몰타르~dg:dire-maul-west
 0~혈투의 전장: 서쪽 · 왕자 토르텔드린~dg:dire-maul-west
 1~퀘스트 · 가로나: 은신과 기만에 대한 연구~
+1~퀘스트 · 방어의 고서~
 1~퀘스트 · 지배의 그림자~
 1~퀘스트 · 신비술사의 요리책~
 1~퀘스트 · 성스러운 볼로냐: 빛이 알려주지 않는 것들~
@@ -842,6 +896,9 @@
 0~스칼로맨스 · 코르모크~dg:scholomance
 0~스트라솔름: 정문 · 소도스~dg:stratholme-live
 0~검은아귀 요새 · 바록스 블릭후프~dg:blackmaw-hold
+3~드랍 · 붉은십자군 사형집행인~
+3~드랍 · 폭군 모쉬~
+5~든 상자 · 이터늄 금고~/forever/item/5760
 0~검은바위 첨탑 상층 · 사령관 드라키사스~dg:upper-blackrock-spire
 1~검은바위 첨탑 상층 · 퀘스트 보상~dg:upper-blackrock-spire
 3~드랍 · 나락의 군주~
@@ -865,11 +922,14 @@
 0~구체자의 정원 · 나나야~dg:shapers-terrace
 0~구체자의 정원~dg:shapers-terrace
 3~드랍 · 지휘관 칼 필립스~
-3~드랍 · 마그마다르~
-1~퀘스트 · 쿠엘세라 검 만들기~
+3~드랍 · 오닉시아~
+3~드랍 · Magmadar~
+3~드랍 · 249790~
+3~드랍 · 259867~
 1~퀘스트 · For All To See~
 3~드랍 · 라그나로스~
-3~드랍 · 설퍼론 사자~
+3~드랍 · 불꽃꼬리일족 치유사~
+3~드랍 · 루시프론~
 1~퀘스트 · Darkmoon Beast Deck~
 1~퀘스트 · Darkmoon Elementals Deck~
 1~퀘스트 · The Lord of Blackrock~
@@ -884,10 +944,7 @@
 1~퀘스트 · 마력의 보물: 자유사상가의 흉갑~/forever/quest/8055
 1~퀘스트 · 마력의 보물: 점술가의 갑옷~/forever/quest/8075
 1~퀘스트 · 마력의 보물: 수렵꾼의 어깨보호대~/forever/quest/8067
-1~퀘스트 · 마력의 보물: 제사장의 튜닉~/forever/quest/8065
-1~퀘스트 · 마력의 보물: 성자의 어깨보호대~/forever/quest/8071
 3~드랍 · 주술사 진도~
-1~퀘스트 · 마력의 보물: 악령술사의 로브~/forever/quest/8077
 1~퀘스트 · 마력의 보물: 환영술사의 로브~/forever/quest/8069
 1~퀘스트 · A Collection of Heads~
 3~드랍 · 왕자 스칼레녹스~
@@ -923,10 +980,8 @@
 1~퀘스트 · Mantle of the Oracle~
 1~퀘스트 · Vestments of the Oracle~
 1~퀘스트 · Trousers of the Oracle~
-1~퀘스트 · Genesis Helm~
 1~퀘스트 · Genesis Shoulderpads~
 1~퀘스트 · Genesis Boots~
-1~퀘스트 · Genesis Trousers~
 1~퀘스트 · Genesis Vest~
 1~퀘스트 · Deathdealer's Boots~
 1~퀘스트 · Deathdealer's Helm~
@@ -946,11 +1001,10 @@
 1~퀘스트 · Avenger's Legguards~
 1~퀘스트 · Avenger's Pauldrons~
 1~퀘스트 · Drape of Unyielding Strength~
-1~퀘스트 · Cape of Eternal Justice~
+1~퀘스트 · Signet of the Unseen Path~
 1~퀘스트 · Cloak of the Unseen Path~
 1~퀘스트 · Cloak of Veiled Shadows~
 1~퀘스트 · Mace of Unending Life~
-1~퀘스트 · Cloak of Unending Life~
 1~퀘스트 · Gavel of Infinite Wisdom~
 1~퀘스트 · Shroud of Infinite Wisdom~
 1~퀘스트 · Blade of Vaulted Secrets~
@@ -981,10 +1035,6 @@
 1~퀘스트 · 진지한 제안~/forever/quest/8914
 1~퀘스트 · 진지한 제안~/forever/quest/8907
 1~퀘스트 · 진지한 제안~/forever/quest/8915
-1~퀘스트 · 진지한 제안~/forever/quest/8911
-1~퀘스트 · 진지한 제안~/forever/quest/8919
-1~퀘스트 · 진지한 제안~/forever/quest/8909
-1~퀘스트 · 진지한 제안~/forever/quest/8916
 1~퀘스트 · 완벽한 독~/forever/quest/9023
 1~퀘스트 · Dreadnaught Breastplate~
 1~퀘스트 · Dreadnaught Legplates~
@@ -1075,16 +1125,27 @@
 3~드랍 · 공포의 암흑거미~
 1~퀘스트 · 진지한 제안~/forever/quest/8905
 1~퀘스트 · 진지한 제안~/forever/quest/8913
+1~퀘스트 · 진지한 제안~/forever/quest/8909
+1~퀘스트 · 진지한 제안~/forever/quest/8916
 1~퀘스트 · 진지한 제안~/forever/quest/8908
 1~퀘스트 · 진지한 제안~/forever/quest/8918
-7~상인 · 메일로쉬~
-8~상인 · 메일로쉬~
-6~상인 · 메일로쉬~
-7~상인 · 아나크로노스~
-8~상인 · 아나크로노스~
-6~상인 · 아나크로노스~
 7~상인 · 픽스 시직스~
-6~상인 · 픽스 시직스~
+5~상인 · 픽스 시직스~
 8~상인 · 픽스 시직스~
+6~상인 · 픽스 시직스~
 8~평판 보상~
 9~평판 보상~
+7~평판 보상~
+3~드랍 · 250076~
+3~드랍 · 250081~
+3~드랍 · 257638~
+3~드랍 · 249787~
+3~드랍 · 253861~
+3~드랍 · 250077~
+3~드랍 · 250074~
+3~드랍 · 250078~
+3~드랍 · 259907~
+3~드랍 · 259902~
+3~드랍 · 259866~
+3~드랍 · 259904~
+3~드랍 · 붉은십자군 고위성직자~

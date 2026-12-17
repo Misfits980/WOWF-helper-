@@ -681,7 +681,7 @@ img.hic{width:20px;height:20px;vertical-align:-4px;margin-right:6px;object-fit:c
   .tabs::before{content:'와포 도우미';display:block;font-weight:800;color:var(--gold);font-size:18px;padding:6px 12px 18px}
   .tabs .in{flex-direction:column;gap:4px;max-width:none}
   .tabs button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;font-size:15px;padding:11px 14px;border-radius:10px}
-  .tabs button:hover{background:rgba(255,255,255,.05);color:var(--ink,#eee)}
+  /* 마우스를 올리면 밝은 글씨 — 예전엔 --ink(양피지용 짙은 갈색)라 어두운 메뉴 위에서 글씨가 안 보였음 */.tabs button:hover{background:rgba(255,255,255,.05);color:var(--txt,#f2e6cc)}
   .tabs button.on{background:rgba(224,184,90,.12)}
   .tabs button .e img{width:28px;height:28px}
   /* 창은 가운데 */
@@ -714,6 +714,31 @@ img.hic{width:20px;height:20px;vertical-align:-4px;margin-right:6px;object-fit:c
   .dg2 .dgL:empty{display:none}.dg2:has(.dgL:empty){grid-template-columns:1fr}
 }
 @media (min-width:1500px){#app>.wrap,#app>.top,#app>.foot{max-width:1360px}}
+/* PC 넓은 화면 정리 (사용자 2026-12-13 「우리앱이 피씨는고려안했구나」) — 폰 화면은 그대로 두고 넓은 화면에서만 2~3단.
+   #app을 앞에 붙여 뒤쪽 같은 선택자(.pfw max-width 등)보다 앞서게 함 */
+@media (min-width:1240px){
+  /* 퀘스트 · 만렙 할 일: 단계 길은 한 줄 전체, 평판 퀘스트·장비 퀘스트 카드는 나란히 */
+  #app .efv:has(>.efjw){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start}
+  #app .efv:has(>.efjw)>.efjw,#app .efv:has(>.efjw)>.card:last-child{grid-column:1/-1}
+  /* 퀘스트 · 모든 퀘스트: 지역 줄 두 칸 */
+  #app .zrg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
+  #app .zrg>.zr.mz{margin:0}
+  /* 퀘스트 · 티어: 카드 두 칸(빈 곳은 뒤 카드가 채움), 부위 6개도 두 칸 */
+  #app .mtierw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start;grid-auto-flow:row dense}
+  #app .mtierw>.mtq{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;align-items:start}
+  #app .mtierw>.mtq>h3,#app .mtierw>.mtq>.src{grid-column:1/-1}
+  #app .mtierw>.mtq>.grmsc:nth-of-type(2){border-top:0}
+  /* 전문기술: 왼쪽 = 이름·숙련·지금 만들 것, 오른쪽 = 빨리·단계·도안 같은 탭 (예전엔 820px로 왼쪽에 붙고 오른쪽이 텅 비었음) */
+  #app .pfw{max-width:none;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);grid-template-rows:repeat(7,auto) 1fr;column-gap:20px;align-items:start}
+  #app .pfw>*{grid-column:1}
+  #app .pfw>.qwt{grid-column:2;grid-row:1;margin-top:0}
+  #app .pfw>.qwp{grid-column:2;grid-row:2/-1}
+}
+@media (min-width:1500px){
+  #app .zrg{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #app .mtierw>.mtq{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #app .mtierw>.mtq>.grmsc:nth-of-type(3){border-top:0}
+}
 /* 던전 고르는 줄: 좌우 버튼(마우스 쓰는 기기) */
 .dcw{position:relative}
 .dcb{display:none}
@@ -2326,6 +2351,85 @@ button.amh.nx{opacity:.7}
 .gtip .qc{color:#fff}
 .gtip .tt-q,.gtip .tt-set{color:#ffd100}
 .gtn{font-size:11.5px;color:var(--mute);margin:-2px 0 4px}
+/* 2026-12-17 템 능력치 카드 (gtCard) — 게임 툴팁 색 그대로, 줄 대신 칩·칸 */
+.gcard .gkh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.gcard .gkic{width:34px;height:34px;flex:0 0 34px;border-radius:6px}
+.gcard .gkph{display:flex;align-items:center;justify-content:center;font-size:19px;background:var(--panel2);line-height:1}
+.gcard .gkn{display:flex;flex-direction:column;min-width:0}
+.gcard .gkn .tt-n{font-size:14px;font-weight:800;line-height:1.25}
+.gcard .gkn small{color:#c8cfdc;font-size:11.5px;margin-top:1px}
+.gcard .gki{width:16px;height:16px;border-radius:3px;flex:0 0 16px;box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+.gcard .gkcs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px}
+.gcard .gkc{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#e8ecf4;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:2px 8px 2px 4px;white-space:nowrap}
+.gcard .gkc b{font-weight:800;color:#fff}
+.gcard .gkc.ok{color:#9fe3a6;border-color:rgba(46,224,74,.35);padding-left:8px}
+.gcard .gkc.es{border-style:dashed;color:#c8cfdc}
+.gcard .gkc.bad{color:#ff7a6a;border-color:rgba(255,90,74,.45)}
+.gcard .gkts{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 6px}
+.gcard .gkt{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.05);border-radius:6px;padding:3px 7px 3px 4px;font-size:12px}
+.gcard .gkt i{font-style:normal;color:#c8cfdc;flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gcard .gkt b{font-weight:800;color:#fff}
+.gcard .gkt.rs b{color:#ffd76a}
+.gcard .gkt.neg b{color:#ff7a6a}
+.gcard .gkfs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px}
+.gcard .gkf{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#2ee04a;background:rgba(46,224,74,.08);border:1px solid rgba(46,224,74,.28);border-radius:999px;padding:2px 8px 2px 4px;white-space:nowrap}
+.gcard .gkl{font-size:12px;margin:0 0 4px}
+.gcard .tt-set{margin:2px 0 4px}
+.gcard .gkft{font-size:11px;color:#a5b0c8;margin-top:4px;display:flex;flex-wrap:wrap;gap:2px 0}
+.gcard .gkft em{font-style:normal;margin:0 5px;opacity:.6}
+.gcard .gkft .bad{color:#ff7a6a}
+.gcard .tt-q{font-size:11.5px;margin-top:3px}
+.ttip .gcard{margin-bottom:4px}
+/* 🏆 레이드 T1 세트 탭 (2026-12-17) */
+.t1w{display:flex;flex-direction:column;gap:8px}
+.t1hd{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;background:linear-gradient(180deg,rgba(163,53,238,.16),rgba(163,53,238,.05));border:1px solid rgba(163,53,238,.4)}
+.t1hd .ic.lg{width:40px;height:40px;flex:0 0 40px;border-radius:7px}
+.t1hd .t1ic{font-size:28px;line-height:1}
+.t1hn{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+.t1hn b{font-size:16px;font-weight:800;line-height:1.25}
+.t1hn small{color:#c8cfdc;font-size:11.5px;margin-top:2px}
+.t1wr{display:flex;flex-direction:column;align-items:flex-end;font-size:11.5px;color:#c8cfdc;white-space:nowrap}
+.t1wr b{font-size:17px;color:#e8ecf4}.t1wr.on b{color:#2ee04a}.t1wr small{font-size:10.5px;opacity:.85}
+.t1bn{display:flex;flex-direction:column;gap:4px}
+.t1b{display:flex;align-items:flex-start;gap:8px;padding:6px 9px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);font-size:12.5px;line-height:1.45;color:#a5b0c8}
+.t1b b{flex:0 0 auto;min-width:30px;text-align:center;font-size:11.5px;font-weight:800;border-radius:999px;padding:1px 7px;background:rgba(255,255,255,.08);color:#c8cfdc}
+.t1b b::after{content:'세트'}
+.t1b.on{color:#2ee04a;border-color:rgba(46,224,74,.35);background:rgba(46,224,74,.07)}
+.t1b.on b{background:rgba(46,224,74,.2);color:#9fe3a6}
+.t1ps{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:760px){.t1ps{grid-template-columns:1fr 1fr}}
+.t1p{display:flex;flex-direction:column;gap:6px;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.1)}
+.t1p.on{border-color:rgba(46,224,74,.45)}
+.t1sl{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;color:#c8cfdc}
+.t1sl b{font-size:12px;letter-spacing:.02em;color:var(--gold,#f0cf5a)}
+.t1st{font-size:11px;border-radius:999px;padding:1px 8px;background:rgba(255,255,255,.08);color:#e8ecf4}
+.t1st.ok{background:rgba(46,224,74,.18);color:#9fe3a6}
+.t1g{cursor:pointer;margin:0}
+.t1g .gkcs,.t1g .gkts,.t1g .gkfs{margin-bottom:4px}
+.t1na{display:flex;flex-direction:column;gap:2px;font-size:13px}.t1na small{color:#a5b0c8;font-size:11.5px}
+.t1src{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:11.5px;color:#e8ecf4;padding-top:6px;border-top:1px dashed rgba(255,255,255,.12)}
+.t1src>span,.t1src .t1tk{display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:2px 8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);white-space:nowrap;font:inherit;color:inherit;max-width:100%}
+.t1src>span small{color:#a5b0c8;font-size:10.5px;margin-left:2px}
+.t1src .t1bs{color:#ffd9a0;border-color:rgba(255,170,80,.4);background:rgba(255,140,40,.1)}
+.t1src .t1bs b{font-weight:800}
+.t1src .t1bs.no{color:#a5b0c8;border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+.t1src .t1tn{color:#d9b8ff;border-color:rgba(163,53,238,.4)}
+.t1nb{margin:0;font-size:11px;line-height:1.45;color:#a5b0c8}
+/* 🏆 T1 세트로 바로 가기 (2026-12-17) */
+.t1go{display:flex;align-items:center;gap:10px;width:100%;margin:6px 0 8px;padding:9px 11px;border-radius:10px;border:1px solid rgba(163,53,238,.55);background:linear-gradient(180deg,rgba(163,53,238,.24),rgba(163,53,238,.08));color:#e8ecf4;font:inherit;text-align:left;cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 2px 10px rgba(163,53,238,.18)}
+.t1go:active{transform:translateY(1px)}
+.t1go .t1gi{font-size:24px;line-height:1;flex:0 0 auto}
+.t1go .t1gt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+.t1go .t1gt b{font-size:14px;font-weight:800;line-height:1.3}
+.t1go .t1gt small{font-size:11.5px;color:#c8cfdc;line-height:1.35}
+.t1go .t1ga{font-style:normal;font-size:22px;opacity:.7;flex:0 0 auto}
+.t1new{display:inline-block;font-style:normal;font-size:10px;font-weight:800;line-height:1;padding:2px 5px;border-radius:999px;background:#e5484d;color:#fff;vertical-align:2px;margin-left:3px}
+.krp .krtab{scroll-margin-top:110px}
+.t1src .t1tk{cursor:pointer;color:#ffd76a;border-color:rgba(255,215,106,.35)}
+.t1src i{font-style:normal;opacity:.5}
+.t1src em{font-style:normal;color:#a5b0c8}
+.t1cr{align-self:flex-start;font:inherit;font-size:11.5px;color:#e8ecf4;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:2px 10px;cursor:pointer;text-align:left}
+.t1cr small{color:#a5b0c8}
 .gtw{align-items:flex-start}.gtw .m .gtip{margin-top:0}
 .note.gtg .gain{margin-left:4px}
 .src.craft .sub.ok{color:#7bea7b}.src.craft .sub.bad{color:#ff7a6a}
@@ -3247,3 +3351,4 @@ button.ahrcp{cursor:pointer}button.ahrcp:active{background:rgba(255,255,255,.04)
 .ahtmd .ahtmpf{margin:4px 0 8px}
 .ahtmd .ahtmpr+.ahtmpr{margin-top:6px}
 .ahtmsec .ahfn{margin:9px 0 0}
+/* 자세히 창 「어디서 얻나요」 T1 증표 줄: .src b{display:block} 때문에 🐉 · 우두머리 이름 · 레이드가 세 줄로 갈라지던 것 → 한 줄로 */.src.t1s .nm{font-size:13px;line-height:1.7}.src.t1s .nm b{display:inline;font-size:inherit;color:var(--gold)}.src.t1s .nm small{color:var(--mute);font-weight:400;font-size:11.5px}

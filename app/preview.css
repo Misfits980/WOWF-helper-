@@ -1256,6 +1256,8 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 .krp h4{margin:10px 0 2px;font-size:13.5px}
 /* 레이드 보기 정리 (사용자 2026-12-12 「레이드 보기에 가시성이 불편하네 정리가 안된느낌이야」) — 위 칸 3개 + 한 번에 한 가지씩 */
 .krp .krtab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 6px}
+.krp .krtab.k4{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+@media (max-width:420px){.krp .krtab.k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .krp .krtb{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;padding:7px 9px;border-radius:7px;border:1px solid #5a4422;background:linear-gradient(180deg,#2b2117,#1a140d);color:#e9d9b0;font:inherit;text-align:left;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,220,160,.07),0 1px 0 #000}
 .krp .krtb>span{font-size:12px;opacity:.85;white-space:nowrap}
 .krp .krtb>b{max-width:100%;font-size:14.5px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1460,6 +1462,14 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 .pfqm{display:block;margin-top:3px;font-size:12px;color:var(--mute)}
 .pfqd{margin-top:6px}.pfqd>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--gold);padding:3px 0}
 .pfqd>summary::-webkit-details-marker{display:none}.pfqd>summary i{font-style:normal;transition:transform .15s}.pfqd[open]>summary i{transform:rotate(180deg)}
+/* 2026-12-17 빨리 탭 「정보 더」: 재료 칩 · 경매장 합계 · 주문식 파는 곳 */
+.pfqm0{display:block;font-size:12px;color:var(--mute)}
+.pmats.pfqmt{margin-top:5px}.pfqmt .pmat{font-size:12px}
+.pfqah{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:#cfc4ad}.pfqah b{color:#ffd65a}
+.pfqah .ahi{flex:none;width:16px;height:16px;border-radius:3px;background:#3a2c14 url(https://wow.zamimg.com/images/wow/icons/medium/inv_misc_coin_02.jpg) center/cover;box-shadow:0 0 0 1px #6b5427}
+.pfqs .pfqlk{display:inline-block;margin-top:6px;padding:0;border:0;background:none;font-size:12px;color:var(--gold);cursor:pointer}
+.pflim{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;color:#ffd58a;background:rgba(201,120,40,.18);box-shadow:inset 0 0 0 1px rgba(232,150,70,.5);white-space:nowrap}
+.pfi.pfirc{border-top:1px solid #2b2213}.pfrcv{margin:0 0 6px;padding-left:2px}
 
 /* 전문기술 「배우는 곳」 탭 — 다음 등급 카드 하나 + 등급 한 줄씩 */
 .pflx{margin:2px 0 4px;padding:11px 12px 10px;border-radius:12px;background:linear-gradient(180deg,#2a2011,#1b140b);box-shadow:inset 0 0 0 1px #6b5126,0 0 0 1px #000}
@@ -1703,8 +1713,8 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 .pfsg>summary b{flex:1;font-size:13.5px;color:var(--gold)}
 .pfsg>summary em{font-style:normal;font-size:11.5px;font-weight:700;color:#1b1206;background:linear-gradient(180deg,#ffd76a,#c9922e);padding:1px 8px;border-radius:9px}
 .pfsg[open]>summary .pfra{transform:rotate(180deg)}
-.pfsg>.pfrr,.pfsg>.enpw,.pfsg>.pfrnone{margin-left:7px;margin-right:7px}
-.pfsg>.pfrnone{margin-top:2px;margin-bottom:8px;padding:8px}
+.pfsgl{padding:0 7px}
+.pfsgl>.pfrnone{margin-top:2px;margin-bottom:8px;padding:8px}
 .pfrcn{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .pfrcn>span{min-width:0}
 .pfscn{margin:0 2px 8px;font-size:12px;color:#d9cdb0}
@@ -1748,6 +1758,9 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 /* 단추 있는 칩(기술 N개 · 배웠어요)은 넓게: 칩 3개일 때 글씨가 한 글자씩 세로로 쌓이던 것(2026-12-13) */
 .lvc.wb{flex-basis:230px}
 .lvc .m b{word-break:keep-all;overflow-wrap:break-word}
+/* 2026-12-17 홈 타일 세 칸(바꿀 장비 · 갈 던전 · 전문기술) */
+.htiles.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.htiles.three .htile .hth b{font-size:12px}
 .card.pvtab.hsc{padding:0}
 .hscg{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:6px;padding:10px}
 .hscg button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px 7px;border-radius:10px;border:1px solid #4a3819;background:linear-gradient(180deg,#2a1f13,#17110a);box-shadow:inset 0 1px 0 rgba(255,214,140,.1),0 0 0 1px #000;color:#e9d9b0;font-family:inherit;font-weight:700;font-size:11.5px;line-height:1.2;cursor:pointer;min-width:0}
@@ -1758,3 +1771,48 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 .hscg button.on .gic.hsi{box-shadow:0 0 0 1px #000,0 0 0 2px #e2b552}
 .hsc .pvtp{border-top:1px solid #5d4622;padding-top:6px}
 .hscx{display:block;width:100%;margin:8px 0 6px;min-height:34px;border:1px dashed #6a5a3a;border-radius:9px;background:rgba(0,0,0,.18);color:#bfae8c;font-family:inherit;font-weight:700;font-size:12.5px;line-height:1;cursor:pointer}
+/* 2026-12-13 「다른 기공부터 전문기술전체적인것들은?」: 도안 목록에도 체크 칸(마부 주문식과 같은 모양) — 안쪽 줄은 상자 없이 */
+.enpw.pfpw{align-items:center;padding:4px 6px 4px 6px}
+.enpw.pfpw>details.pfrr{margin:0;background:none;box-shadow:none}
+.enpw.pfpw>details.pfrr>summary{padding:3px 2px}
+.enpw.pfpw>details.pfrr>.pfrb{padding:0 2px 4px}
+.enpw.pfpw.on>details.pfrr>summary .m>b{color:#ffe7a3}
+.enpw.pfpw:has(>.pfrr.kq){box-shadow:inset 0 0 0 1px rgba(245,194,107,.4),inset 3px 0 0 #f5c26b}
+.enpw.pfpw:has(>.pfrr.ku){box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 3px 0 0 #6d6556}
+.enpw.pfpw.on,.enpw.pfpw.on:has(>details){background:rgba(201,162,74,.1);box-shadow:inset 0 0 0 1px rgba(201,162,74,.7)}
+.ahlrn.w.wcb{color:#9fd8d0;background:rgba(80,190,175,.12)}
+.ahwr .k.kcb{color:#9fd8d0;background:rgba(80,190,175,.12)}
+/* 체크 합계(.enpb)를 .pfrcpR로 감싼 뒤에도 폰 여백은 예전과 같게(맨 위면 위 여백 0) */
+.pfrcpg:first-child>.pfrcpR>.enpb{margin-top:0}
+/* 2026-12-13 사용자 「우리앱이 피씨는고려안했구나」「전문기술이 지금제일불편해」 — 🛠 전문기술 칸 PC(넓은 화면)만 · 폰 화면은 그대로
+   따라오는 칸은 머리줄 높이(--toph, JS topH) 밑에 붙음 · 왼쪽 = 이름·숙련·지금 만들 것(내려도 따라옴) · 가운데 = 탭·목록(넓으면 두 단 카드) · 오른쪽 = 체크한 재료 합계(내려도 따라옴)
+   화면 점검 쪽 #app .pfw 두 칸(style.css)을 여기서 덮어씀 — 전문기술 칸 배치는 여기만 고치면 돼요 */
+@media (min-width:1240px){
+  #app .kprof{max-width:none;flex-direction:row;flex-wrap:wrap;gap:6px 20px}
+  #app .kpg{flex:none}
+  #app .kpb{display:flex;flex-wrap:wrap;gap:5px}
+  #app .kpb button{padding:6px 12px}
+  #app .pfw{grid-template-columns:minmax(0,290px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:18px}
+  #app .pfw>.pfwl{grid-column:1;grid-row:1/-1;position:sticky;top:calc(var(--toph,84px) + 10px);max-height:calc(100vh - var(--toph,84px) - 20px);overflow:auto;margin:0 -6px;padding:0 6px 6px;scrollbar-width:thin}
+  #app .pfw>.qwt{grid-column:2;grid-row:1;margin-top:0}
+  #app .pfw>.qwp{grid-column:2;grid-row:2}
+  #app .pfrcpg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);column-gap:16px;align-items:start}
+  #app .pfrcpL{grid-column:1;grid-row:1;min-width:0;container-type:inline-size}
+  #app .pfrcpR{grid-column:2;grid-row:1;position:sticky;top:calc(var(--toph,84px) + 10px);max-height:calc(100vh - var(--toph,84px) - 20px);overflow:auto;scrollbar-width:thin}
+  #app .pfrcpR>.enpb{margin-top:0}
+  #app #pfsres{container-type:inline-size}
+}
+@media (min-width:1240px) and (max-width:1439px){
+  #app .pfw{grid-template-columns:minmax(0,270px) minmax(0,1fr);column-gap:14px}
+  #app .pfrcpg{grid-template-columns:minmax(0,1fr) minmax(0,270px);column-gap:12px}
+}
+/* 목록이 넓을 때(컨테이너 폭 기준)만 두 단 · 세 단 — 읽는 순서는 왼쪽→오른쪽, 위→아래 */
+@container (min-width:600px){
+  #pfrcl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px;align-items:start}
+  #pfrcl>:not(.enpw){grid-column:1/-1}
+  .pfsgl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px;align-items:start}
+  .pfsgl>:not(.enpw){grid-column:1/-1}
+}
+@container (min-width:980px){
+  .pfsgl{grid-template-columns:repeat(3,minmax(0,1fr))}
+}

@@ -660,7 +660,7 @@ def _ench():
 
 
 def _ahcraft():
-    """경매장 「팔면 이득」 제작법 (앱 홈 → 경매장, 열 때만 받음): data/wythic/recipes.json 의 만드는 물건이 있는 제작법 전부
+    """경매장 「팔면 이득」 제작법·전문기술 도안 목록 (열 때만 받음): data/wythic/recipes.json 의 제작법 전부(물건 자료가 없는 것은 S줄)
     한 줄 = 만든 물건|최소 개수|최대 개수|전문기술|배우는 숙련|재료*개수,…|상인 재료(번호,… · ~번호 = 상인도 팔지만 다른 데서도 얻음) — 상인 값은 앱에서 되팔이 값 × 4(어림)"""
     rp = ROOT / 'data' / 'wythic' / 'recipes.json'
     if not rp.exists():
@@ -710,15 +710,29 @@ def _ahcraft():
                 rq = q.get('rq') or []
                 st = max([s[0] for s in ((5, 3000), (6, 9000), (7, 21000), (8, 42000)) if len(rq) > 1 and rq[1] >= s[1]] or [0])
                 QI[q['id']] = '~'.join([str(q['id']), cl(q.get('n')), cl(g[0]), cl(g[1]), cl(g[2]), ('%s.%s' % (rq[0], st)) if st else ''])
+    # 2026-12-13 사용자 「다른 기공부터 전문기술전체적인것들은?」: 포에버 제작법을 하나도 빠짐없이 —
+    #   ① 같은 물건을 만드는 제작법이 여럿(변환식: 생명을 대지로·불을 대지로, 박격포 재장전)이면 예전엔 하나만 남았음 → 제작법(주문) 번호로 하나씩
+    #      제작법 줄 12번째 칸 = 주문 번호 · 13번째 칸 = 제작법 이름(같은 물건을 만드는 제작법이 둘 이상일 때만)
+    #   ② 만드는 물건 자료가 없는 제작법(적응성 장비·무쇠덩굴·톱날띠·언어의 약물 등) → 「S|주문|이름|아이콘|전문기술|숙련|재료|상인 재료|T|도안|교관 값|퀘스트」 줄
+    #      (마법부여 장비 마부는 마부 칸 자료라 뺌 · 정화의 스튜처럼 숙련 9999 = 배울 수 없는 것도 뺌)
+    #   ③ 도안 아이템을 다른 전문기술로 만드는 것(고블린 로켓 연료 조제법 ← 고블린 기계공학) → R줄 14번째 칸 「전문기술~제작법 이름」
+    NK = {}
+    CRB = {}
+    for slug, pf in P.items():
+        for sp in pf.get('spells') or []:
+            i = (sp.get('creates') or {}).get('id')
+            if i:
+                NK[(slug, i)] = NK.get((slug, i), 0) + 1
+                CRB.setdefault(i, '%s~%s' % (PK.get(slug, slug), cl(sp.get('nameKo') or sp.get('name'))))
     for slug, pf in P.items():
         mats = pf.get('mats') or {}
         for sp in pf.get('spells') or []:
             cr = sp.get('creates') or {}
             iid = cr.get('id')
             rg = [(x['id'], x.get('qty') or 1) for x in sp.get('reagents') or [] if x.get('id')]
-            if not iid or not rg or (iid, slug) in seen:
+            if not rg or sp.get('id') in seen or (sp.get('learnedat') or 0) >= 900 or (not iid and slug == 'enchanting'):
                 continue
-            seen.add((iid, slug))
+            seen.add(sp.get('id'))
             org = lambda i: [o.get('k') for o in (mats.get(str(i)) or {}).get('origin') or []]
             ven = [('' if set(org(i)) == {'vendor'} else '~') + str(i) for i, _ in rg if 'vendor' in org(i)]
             # 2026-12-12 「도안들도 다있는거지?」: 배우는 곳 — T = 교관(또는 처음부터 앎) · 도안 아이템 번호들
@@ -774,10 +788,15 @@ def _ahcraft():
                     RC[r['id']] = '|'.join(['R', str(r['id']), cl(r.get('nameKo') or r.get('name')), re.sub(r'^inv_scroll_0([4-9])$', r's\1', '' if r.get('icon') == 'inv_scroll_03' else cl(r.get('icon'))),
                                             str(r.get('quality') or 1), '.'.join(str(x) for x in sc), w,
                                             ','.join(vs[:10]), REP.get(r['id'], ''), ';'.join(dr[:4]), old,
-                                            ','.join(x for v, x in TS.get(r['id'], []) if v in vs[:10]), ';'.join(TM.get(r['id'], [])[:4])])
-            out.append('|'.join([str(iid), str(cr.get('min') or 1), str(cr.get('max') or cr.get('min') or 1), PK.get(slug, slug), str(sp.get('learnedat') or 0),
-                                 ','.join('%d*%d' % (i, q) for i, q in rg), ','.join(ven), tr, ','.join(rids),
-                                 str(sp.get('trainingcost') or '') if tr else '', QI.get(LQ.get(sp.get('id')), '')]))
+                                            ','.join(x for v, x in TS.get(r['id'], []) if v in vs[:10]), ';'.join(TM.get(r['id'], [])[:4]),
+                                            CRB.get(r['id'], '') if 1 in (r.get('source') or []) else ''])
+            nm = cl(sp.get('nameKo') or sp.get('name'))
+            tail = [','.join('%d*%d' % (i, q) for i, q in rg), ','.join(ven), tr, ','.join(rids), str(sp.get('trainingcost') or '') if tr else '', QI.get(LQ.get(sp.get('id')), '')]
+            if not iid:
+                out.append('|'.join(['S', str(sp.get('id')), nm, cl(sp.get('icon')), PK.get(slug, slug), str(sp.get('learnedat') or 0)] + tail))
+                continue
+            out.append('|'.join([str(iid), str(cr.get('min') or 1), str(cr.get('max') or cr.get('min') or 1), PK.get(slug, slug), str(sp.get('learnedat') or 0)] + tail
+                                + [str(sp.get('id')), nm if NK.get((slug, iid), 0) > 1 else '']))
     print('경매장 제작법', len(out), '도안', len(RC), '도안 상인', len(VN))
     return '\n'.join(out + [RC[k] for k in sorted(RC)] + [VN[k] for k in sorted(VN, key=int)] + _ahwrit()) + '\n'
 
@@ -837,8 +856,9 @@ def _tips():
     have = {int(l.split('|', 1)[0]) for l in ITEMS_TXT.splitlines() if l and l.split('|', 1)[0].isdigit()}
     NUM = re.compile(r'\d[\d,]*(?:\.\d+)?')
     T, out = {}, {}
+    WR = globals().get('WREC') or {}
     for i in sorted(have):
-        L = (AD.get(i) or {}).get('lines')
+        L = (AD.get(i) or {}).get('lines') or _via_lines(WR.get(i))
         if not L:
             continue
         row = []
@@ -856,13 +876,54 @@ def _tips():
     return {'t': sorted(T, key=T.get), 'i': out}
 
 
+def _via_lines(o):
+    """레이드 T1 조각(wowf.io 세트 페이지에서 옮긴 기록, via)은 게임 툴팁(애드온)이 아직 없음 → 세트 페이지 툴팁을 애드온 줄 모양으로 (앱 「게임 툴팁 그대로」 카드)
+    「머리천」 → 「머리 천」 · 「+21 체력」 → 「체력 +21」 · 「착용 효과: +10 자연 저항」 → 「자연 저항력 +10」 · 이름·영어 이름·아이템 레벨 줄은 뺌"""
+    if not o or not o.get('via'):
+        return None
+    out, seen_set = [], False
+    for t in (o.get('lines') or [])[1:]:
+        t = t.strip()
+        if not t or not re.search('[가-힣]', t) or t.startswith('아이템 레벨'):
+            continue
+        if re.match(r'^.+ \(0/\d+\)$', t):
+            seen_set = True
+            out.append(t); continue
+        if seen_set:
+            m = re.match(r'^\((\d+)\) 세트: (.+)$', t)
+            if m:
+                if not out[-1].startswith('('):
+                    out.append('')
+                out.append('(%s) 세트 효과: %s' % (m.group(1), m.group(2)))
+            else:
+                out.append(t)
+            continue
+        m = re.match(r'^(머리|어깨|가슴|손|다리|발)(천|가죽|사슬|판금)$', t)
+        if m:
+            out.append(m.group(1) + ' ' + m.group(2)); continue
+        m = re.match(r'^\+(\d+) (힘|민첩성|체력|지능|정신력)$', t)
+        if m:
+            out.append('%s +%s' % (m.group(2), m.group(1))); continue
+        m = re.match(r'^착용 효과: \+(\d+) (화염|자연|냉기|암흑|비전) 저항$', t)
+        if m:
+            out.append('%s 저항력 +%s' % (m.group(2), m.group(1))); continue
+        m = re.match(r'^최소 요구 레벨: ?(\d+)$', t)
+        if m:
+            out.append('최소 요구 레벨 ' + m.group(1)); continue
+        # 「+10 능력치 #36」(영광의 투구): 세트 페이지에 능력치 이름이 없음 — 번호(#)는 툴팁 숫자 자리 표시와 겹쳐서 글로
+        t = re.sub(r'능력치 #\d+', '능력치 (게임 자료에 이름 없음)', t)
+        out.append(t)
+    return out
+
+
 def _bind():
     """게임 툴팁 첫 줄 귀속: 획득 시 귀속(p)·착용 시 귀속(e) 번호를 앞 번호와의 차(36진수)로 이어 씀 → 앱이 풀어서 it.bd"""
     AD = globals().get('_AD') or {}
     have = {int(l.split('|', 1)[0]) for l in ITEMS_TXT.splitlines() if l and l.split('|', 1)[0].isdigit()}
     out = {}
     for k, w in (('p', '획득 시 귀속'), ('e', '착용 시 귀속')):
-        ids = sorted(i for i, o in AD.items() if i in have and w in (o.get('lines') or [])[:2])
+        ids = sorted(set(i for i, o in AD.items() if i in have and w in (o.get('lines') or [])[:2])
+                     | set(i for i, o in (globals().get('WREC') or {}).items() if i in have and i not in AD and w in (_via_lines(o) or [])[:1]))
         prev, seq = 0, []
         for i in ids:
             seq.append(base36(i - prev)); prev = i
@@ -930,7 +991,12 @@ def _sets():
                 if mb:
                     _t = _qfix(mb.group(2))
                     bon.append([int(mb.group(1)), _t, _setst(_t)])
-            if nm not in out or len(bon) > len(out[nm][2]):
+            # 레이드 T1 세트(via: wowf.io 세트 페이지에서 옮긴 기록)가 먼저 — 같은 이름의 제작 조각 기록은 옛 효과 글에 부위도 제작 4개뿐이었음.
+            #  제작 조각은 같은 부위 칸으로 셈(al: {제작 번호: 칸})
+            if o.get('via'):
+                if nm not in out or not out[nm][4:]:
+                    out[nm] = [nm, parts, bon, n, o.get('al') or {}]
+            elif nm not in out or (not out[nm][4:] and len(bon) > len(out[nm][2])):
                 out[nm] = [nm, parts, bon, n]  # n = 게임 툴팁 (0/N)
             break
     return list(out.values())
@@ -1756,7 +1822,7 @@ try:
         if len(f) > 12 and f[4] in ('r', 'e', 'l'):
             _byNm.setdefault(f[12], []).append(ix)
     _sfix = []
-    for _snm, _parts, _b, _n in _sets():
+    for _snm, _parts, _b, _n, *_x in _sets():
         _ix = [i for p in _parts for i in _byNm.get(p, [])]
         _al = set(items[i].split('|')[10] for i in _ix) - {''}
         if len(_al) != 1:
@@ -1867,6 +1933,67 @@ srcs = '\n'.join(_sl)
 
 # Method(method.gg) 와우 포에버 자료 — data/guides/method.json (레벨업 보충·1페이즈 레이드 전리품·T1·평판)
 _METH = json.loads(rd(ROOT / 'data/guides/method.json')) if (ROOT / 'data/guides/method.json').exists() else {}
+# 레이드 우두머리·증표·전리품 한글 이름 (12/17 용현 「드랍 출처도 안 나와」 — 영어 우두머리·「Sentinel T1」·영어 증표 이름)
+#  data/guides/raid-ko.json(wowf.io 한글 도감 우두머리 페이지) 으로 Method 영어 이름 위에 덮어씀. method.json 은 매주 확인 때 다시 받아도 그대로 둠.
+#  raid.r[].n 한글 레이드 이름(+p 인원·loc 위치) · b.n 한글 우두머리(b.en 영어 그대로) · raid.ko {번호: [한글 이름, 아이콘]} (도감 템 목록에 없는 증표·새 템)
+#  t1.tok/q 우두머리 한글 · t1.sets[k] = [한글 무리 이름, 직업들, 영어]
+def _raid_ko():
+    p_ = ROOT / 'data/guides/raid-ko.json'
+    R = _METH.get('raid') or {}
+    if not p_.exists() or not R.get('r'):
+        return
+    K = json.loads(rd(p_))
+    BK = sorted((K.get('boss') or {}).items(), key=lambda x: -len(x[0]))
+    IK = {k.lower(): v for k, v in (K.get('item') or {}).items()}
+    def bko(s):
+        s = str(s or '')
+        for en, ko in BK:
+            if s.startswith(en):
+                return ko + s[len(en):]
+        return s
+    bag = {}
+    if (Q / 'item-bag.txt').exists():
+        for l_ in rd(Q / 'item-bag.txt').splitlines():
+            f_ = l_.split('|')
+            if f_[0].isdigit() and len(f_) > 1:
+                bag[int(f_[0])] = (f_[1], f_[5] if len(f_) > 5 else '')
+    KO = {}; nb = 0
+    for r in R['r']:
+        x = (K.get('raid') or {}).get(r.get('en')) or {}
+        if x.get('ko'): r['n'] = x['ko']
+        for k_ in ('p', 'loc'):
+            if x.get(k_): r[k_] = x[k_]
+        for b in r.get('b') or []:
+            n0 = b.get('n'); b['n'] = bko(n0); nb += b['n'] != n0
+            for it in b.get('i') or []:
+                i_ = int(it[0]); g_ = bag.get(i_)
+                if g_ and re.search('[가-힣]', g_[0]):
+                    KO[i_] = [g_[0], g_[1]]
+                elif IK.get(str(it[1]).lower()):
+                    KO[i_] = [IK[str(it[1]).lower()], '']
+    R['ko'] = KO
+    T = _METH.get('t1') or {}
+    for t in T.get('tok') or []:
+        if len(t) > 1: t[1] = bko(t[1])
+    # 손·다리 증표: Method 표에 번호가 비어 있음 → 게임 가방 자료의 같은 줄 번호(감시관·파수꾼·선구자 순, 「타락한 … 장갑/다리보호구」)로 채움
+    _TN = {'손': (279034, '장갑'), '다리': (279037, '다리보호구')}
+    for q in T.get('q') or []:
+        if len(q) > 2: q[2] = bko(q[2])
+        if len(q) > 3 and not q[3] and q[0] in _TN:
+            b0, w_ = _TN[q[0]]; ids = {'w': b0, 's': b0 + 1, 'h': b0 + 2}
+            if all(w_ in (bag.get(i_) or ('',))[0] for i_ in ids.values()):
+                q[3] = ids
+        for i_ in (q[3].values() if len(q) > 3 and isinstance(q[3], dict) else []):
+            g_ = bag.get(int(i_))
+            if g_ and re.search('[가-힣]', g_[0]): KO[int(i_)] = [g_[0], g_[1]]
+    G = K.get('grp') or {}
+    # 「증표는 직업 묶음마다 달라요 — Warden(…)」 같은 안내 줄도 한글 묶음 이름으로 (영어는 괄호)
+    T['rule'] = [re.sub(r'\b(%s)\(' % '|'.join(map(re.escape, G)), lambda m: G[m.group(1)] + '(', str(x)) if G else x for x in (T.get('rule') or [])]
+    for v in (T.get('sets') or {}).values():
+        if v and v[0] in G:
+            v.append(v[0]); v[0] = G[v[0]]
+    print('레이드 한글 이름: 우두머리', nb, '· 템', len(KO))
+_raid_ko()
 def _meth_src(items, srcs):
     """Method에서 얻는 곳을 확인한 템: 「얻는 곳 미공개」·「월드 드랍」 자리표시 출처를 Method 출처로 바꿔요."""
     MS = {int(k): v for k, v in (_METH.get('src') or {}).items() if k.isdigit()}
@@ -2402,6 +2529,68 @@ print('몹 드랍 → 던전 보스 출처', len(_K3), '줄 · 템', _nk3)
 srcs = '\n'.join(_SLr)
 print('레이드 단계 템 출처 → 레이드', _nrp)
 print('레이드 출처', sum(1 for l in srcs.split('\n') if l.endswith('~r')), '· PvP(명예·전장)', sum(1 for l in srcs.split('\n') if l.endswith('~p')), '· 레이드 퀘스트', len(_RQ))
+# 🏆 레이드 T1 세트 (12/17 「레이드 티어셋도 다 나와있으니 그것도 정리해줘 이쁘게」)
+#  Method 특성별 조각 이름(「Robes」 + 「Conviction」) ↔ 영어 이름(item-ko · wowf.io 툴팁 둘째 줄)으로 번호를 찾아
+#  D_T1 = {직업: [[특성들, 세트 영어 이름, [[레이드 번호, 제작 번호] × 머리·어깨·가슴·손·다리·발]]]} — 레이드 조각(아이템 레벨 65)은 280000번대, 제작 조각(61)은 그 아래
+#  레이드 조각은 얻는 곳이 비어 있어서 「T1 증표 교환」(레이드 표시)을 붙임 — 증표를 떨구는 우두머리는 Method 표
+def _t1map():
+    T = (_METH or {}).get('t1') or {}
+    SP = T.get('spec') or {}
+    EN = {}
+    rng = lambda i: 273884 <= i <= 273951 or 276538 <= i <= 276541 or 280400 <= i <= 281010
+    def add(i, nm):
+        nm = re.sub(r'\s+', ' ', (nm or '').strip()).lower()
+        if nm and not re.search('[가-힣]', nm):
+            EN.setdefault(nm, set()).add(i)
+    if (Q / 'item-ko.txt').exists():
+        for l_ in rd(Q / 'item-ko.txt').splitlines():
+            f_ = l_.split('|')
+            if len(f_) > 1 and f_[0].isdigit() and rng(int(f_[0])):
+                add(int(f_[0]), f_[1])
+    if (Q / 'items-wowf.jsonl').exists():
+        for l_ in rd(Q / 'items-wowf.jsonl').splitlines():
+            try: o_ = json.loads(l_)
+            except Exception: continue
+            if o_.get('none') or not rng(o_['id']): continue
+            L_ = o_.get('lines') or []
+            if len(L_) > 1: add(o_['id'], L_[1])
+            add(o_['id'], (o_.get('sub') or '').split(' · ')[0])
+    out = {}
+    for cls_, S_ in SP.items():
+        V_ = []
+        for sp_, val_ in S_.items():
+            sn, pcs = val_[0], val_[1]
+            row = []
+            for pc in pcs:
+                ids = EN.get(('%s of %s' % (pc, sn)).lower(), set()) | EN.get(('%s %s' % (sn, pc)).lower(), set())
+                row.append([max([i for i in ids if i >= 280000] or [0]), max([i for i in ids if i < 280000] or [0])])
+            v_ = next((x for x in V_ if x[2] == row), None)
+            if v_: v_[0].append(sp_)
+            else: V_.append([[sp_], sn, row])
+        out[cls_] = V_
+    return out
+D_T1 = _t1map()
+_t1q = ((_METH or {}).get('t1') or {}).get('q') or []
+_t1r = {}
+for _V in D_T1.values():
+    for _v in _V:
+        for _j, (_r, _k) in enumerate(_v[2]):
+            if _r: _t1r[_r] = _j
+_sl1 = srcs.split('\n'); _si1 = {}; _nt1 = 0
+# 얻는 곳이 비어 「월드 드랍」으로 잡힌 T1 조각도 증표 교환으로 (세트 페이지에서 옮긴 레이드 조각은 도감 출처가 없음)
+_wd1 = {str(_i) for _i, _x in enumerate(_sl1) if _x == '2~월드 드랍~'}
+for _ix, _l in enumerate(items):
+    _f = _l.split('|')
+    _id = int(_f[0]) if _f[0].isdigit() else 0
+    if _id in _t1r and len(_f) > 9 and (not _f[7] or _f[7] in _wd1):
+        _j = _t1r[_id]; _b = ((_t1q[_j][2] if _j < len(_t1q) else '') or '').replace('~', ' ')
+        # 12/17 용현 「드랍 출처도 안 나와」: 우두머리와 레이드(괄호)·부위까지 — 앱 자세히 창이 「🐉 귀신 들린 카스리스 · 하이잘 정상 › 🎟 어깨 증표」로 보여 줌
+        _lab = '1~퀘스트 · T1 증표 교환 · 증표: %s · %s~~r' % (_b or '-', _t1q[_j][0] if _j < len(_t1q) else '')
+        if _lab not in _si1:
+            _si1[_lab] = len(_sl1); _sl1.append(_lab)
+        _f[7] = str(_si1[_lab]); items[_ix] = '|'.join(_f); _nt1 += 1
+srcs = '\n'.join(_sl1)
+print('레이드 T1 세트', sum(len(v) for v in D_T1.values()), '가지 · 조각 번호', sum(1 for V in D_T1.values() for v in V for r in v[2] for x in r if x), '· 얻는 곳 붙임', _nt1)
 SRC_TXT = srcs + '\n'
 # 템의 다른 출처가 있으면 얼라이언스가 못 하는 퀘스트 출처는 뺌 (호드 퀘스트 · 포에버 퀘스트 자료에 없는 영어 이름 퀘스트)
 #   예: 블랙핸드의 팔찌 = 「For The Horde!」(호드) + 「사령관 드라키사스 처치」 → 얻는 곳 글에 호드 퀘스트가 먼저 보이던 것
@@ -2457,7 +2646,7 @@ items = _keep
 # 포에버에 없는 레이드 템은 추천에서 뺌(ph 'x' = 앱 cands가 안 씀). 포에버 레이드는 Barrow Deeps·하이잘 정상·오닉시아(11/23 용현 결정)
 #  출처가 전부 레이드 표시(r)인데 그게 오닉시아·하이잘 정상·Barrow Deeps가 아닌 템(화산 심장부·검은날개·줄구룹·안퀴라즈·낙스·월드 보스·실리더스 군주·아나크로노스 상인)
 #  예전엔 「레이드」·「전체」 추천 1등이 메네실의 힘·아티쉬처럼 포에버에서 못 얻는 템이었음. 다른 출처(제작·경매장·상인·월드 드랍)가 하나라도 있으면 그대로
-_FRAID = re.compile(r"오닉시아|For All To See|대축제|쿠엘세라|Quel'Serrar|하이잘 정상|Hyjal Summit|Barrow")
+_FRAID = re.compile(r"T1 증표|오닉시아|For All To See|대축제|쿠엘세라|Quel'Serrar|하이잘 정상|Hyjal Summit|Barrow")
 _SLx = SRC_TXT.split('\n')
 def _oldraid(i):
     f = _SLx[i].split('~') if 0 <= i < len(_SLx) else []
@@ -2735,7 +2924,119 @@ def _armor_est(txt):
     return '\n'.join('|'.join(f) for f in rows) + '\n'
 
 
-ITEMS_TXT = _armor_est(ITEMS_TXT)
+def _exact_fix(txt):
+    """어림 대신 게임 자료의 정확한 값 (12/17 「고결셋들도 어림이 아니라 정확한 수치로」)
+    - 요구 레벨 어림(「55?」) → 게임 자료로: 전투정보실 착용 장비에 요구 레벨 칸이 없음 · 게임 자료(items-game) 요구 레벨 0 ·
+      wowf.io 툴팁 전체에 「최소 요구 레벨」 줄 없음 · item-equip 요구 레벨 칸 빔 = 착용 레벨 제한 없음 → 「!」. 전투정보실 요구 레벨 N(2 이상) → N.
+      애드온 값과 맞춰 봄: 게임 0 ↔ 애드온 0 1,337/1,337 · wowf 줄 없음 ↔ 애드온 0·1 739/740 · 전투정보실 없음 ↔ 애드온 0·1 19/19 ·
+      item-equip 빈칸 ↔ 애드온 0·1 1,399/1,408 (어긋난 9개는 애드온 값이 이미 있어 여기 안 옴)
+    - 방어도: 천·가죽·사슬·판금 기본 방어도는 아이템 레벨·등급·부위·종류로 정해짐 → 실제 방어도를 아는 같은 아이템 레벨·등급·부위·종류 템
+      둘 이상이 같은 값이고 그게 가장 작은 값(더 큰 값 = 추가 방어도 붙은 템)이면 그 값(+이 템의 추가 방어도)을 bar(정확)로
+      아이템 레벨: 애드온 > 게임 핫픽스 > 게임 캐시 > wowf.io > item-equip (item-equip ↔ 애드온 8,935/9,004 같음)"""
+    rows = [l.split('|') for l in txt.split('\n') if l]
+    AR = {}
+    ap = ROOT / 'data/armory/chars.json'
+    if ap.exists():
+        for c_ in json.loads(rd(ap)).values():
+            for g_ in (c_.get('gear') or {}).values():
+                if g_.get('id'): AR[int(g_['id'])] = g_.get('req') or 0
+    G0, IL = set(), {}
+    def put(i, src, v):
+        try: v = int(v)
+        except Exception: return
+        if v > 0: IL.setdefault(i, {}).setdefault(src, v)
+    if (Q / 'items-game.txt').exists():
+        for l_ in rd(Q / 'items-game.txt').splitlines():
+            if l_ and not l_.startswith('#'):
+                g_ = l_.split('|')
+                if g_[2] == '0': G0.add(int(g_[0]))
+                if g_[5].strip() == 'h': put(int(g_[0]), 'h', g_[1])
+    if (Q / 'items-cache.txt').exists():
+        for l_ in rd(Q / 'items-cache.txt').splitlines():
+            if l_ and not l_.startswith('#'):
+                g_ = l_.split('|'); put(int(g_[0]), 'c', g_[5])
+    if (Q / 'items-addon.jsonl').exists():
+        for l_ in rd(Q / 'items-addon.jsonl').splitlines():
+            try: o_ = json.loads(l_)
+            except Exception: continue
+            put(o_['id'], 'a', o_.get('ilvl'))
+    WF0 = set()
+    if (Q / 'items-wowf.jsonl').exists():
+        for l_ in rd(Q / 'items-wowf.jsonl').splitlines():
+            try: o_ = json.loads(l_)
+            except Exception: continue
+            L_ = o_.get('lines') or []
+            if o_.get('none') or not L_: continue
+            put(o_['id'], 'w', o_.get('ilvl'))
+            if any(x == '아이템 레벨' or x.startswith('내구도') for x in L_) and not any(re.match(r'^최소 요구 레벨', x) for x in L_):
+                WF0.add(o_['id'])
+    EQ0 = set()
+    if (Q / 'item-equip.txt').exists():
+        for l_ in rd(Q / 'item-equip.txt').splitlines():
+            g_ = l_.split('|')
+            if len(g_) > 4 and g_[0].isdigit():
+                put(int(g_[0]), 'e', g_[3])
+                if g_[4] == '': EQ0.add(int(g_[0]))
+    FA = {}  # forg.gg 장비 페이지 방어도 (tools/forg-scrape.mjs → data/forg/item-lvl.txt)
+    fp = ROOT / 'data/forg/item-lvl.txt'
+    if fp.exists():
+        for l_ in rd(fp).splitlines():
+            g_ = l_.split('|')
+            if len(g_) > 2 and g_[0].isdigit():
+                put(int(g_[0]), 'f', g_[1])
+                if g_[2].replace('.', '', 1).isdigit() and float(g_[2]) > 0: FA[int(g_[0])] = int(round(float(g_[2])))
+    def ilv(i):
+        d = IL.get(i) or {}
+        for k in 'ahcwfe':
+            if k in d: return d[k]
+        return 0
+    ARMR = ('4.1', '4.2', '4.3', '4.4')
+    T = {}
+    for f in rows:
+        if len(f) > 5 and f[3] in ARMR:
+            m = re.search(r'(?:^|\s)bar(\d+)', f[5]); il = ilv(int(f[0]))
+            if m and il:
+                T.setdefault((f[3], f[2], f[4], il), []).append(int(m.group(1)))
+    # forg 방어도는 게임 툴팁 방어도(bar)와 거의 다 맞을 때만 믿음 (페이지 모양이 바뀌어 다른 값이 들어와도 안 틀리게)
+    ok_ = bad_ = 0
+    for f in rows:
+        if len(f) > 5 and f[3] in ARMR and int(f[0]) in FA:
+            m = re.search(r'(?:^|\s)bar(\d+)', f[5])
+            if m: ok_, bad_ = (ok_ + 1, bad_) if int(m.group(1)) == FA[int(f[0])] else (ok_, bad_ + 1)
+    useFA = ok_ >= 50 and ok_ >= (ok_ + bad_) * 0.95
+    print('forg 방어도 ↔ 게임 툴팁', ok_, '/', ok_ + bad_, '→', '씀' if useFA else '안 씀')
+    nl = na = nr = 0
+    for f in rows:
+        if len(f) < 6 or not f[0].isdigit():
+            continue
+        i = int(f[0])
+        if '?' in f[1] and '!' not in f[1]:
+            if i in AR and AR[i] > 1:
+                f[1] = str(AR[i]); nr += 1
+            elif (i in AR) or i in G0 or i in WF0 or i in EQ0:
+                f[1] += '!'; nl += 1
+        # 「!」 템의 숫자는 얻는 레벨 어림 — 61~65로 잡힌 것(포에버 T 세트 다리 등 템 레벨 높은 60레벨 레이드 템)은 60.
+        # 앱이 61 넘는 템을 다른 확장팩 자료로 보고 빼서, 고결의 다리보호구 같은 세트 다리가 통째로 안 보이고 세트 수도 덜 셌음.
+        if '!' in f[1]:
+            mm = re.match(r'(\d+)', f[1])
+            if mm and 60 < int(mm.group(1)) <= 65:
+                f[1] = '60' + f[1][len(mm.group(1)):]
+        if f[3] in ARMR and not re.search(r'(?:^|\s)bar\d', f[5]):
+            v = T.get((f[3], f[2], f[4], ilv(i)))
+            if useFA and i in FA and not re.search(r'(?:^|\s)armor\d', f[5]):
+                f[5] = ' '.join([t for t in f[5].split(' ') if t and not t.startswith('bare')] + ['bar%d' % FA[i]]); na += 1
+            elif v:
+                b = min(v)
+                if v.count(b) >= 2:
+                    ex = re.search(r'(?:^|\s)armor(\d+)', f[5])
+                    st = [t for t in f[5].split(' ') if t and not t.startswith('bare')]
+                    st.append('bar%d' % (b + (int(ex.group(1)) if ex else 0)))
+                    f[5] = ' '.join(st); na += 1
+    print('정확한 값으로: 요구 레벨 제한 없음', nl, '· 요구 레벨', nr, '· 방어도', na)
+    return '\n'.join('|'.join(f) for f in rows) + '\n'
+
+
+ITEMS_TXT = _armor_est(_exact_fix(ITEMS_TXT))
 # 제작 장비 만드는 법은 따로 파일(data/rcp.json) — 제작 칸을 열 때만 받음(앱 rcpLoad) · 게임 툴팁 줄은 data/tip.json(앱 tipLoad, 템 자세히 보기를 열 때)
 _RC3 = _rcp()
 (ROOT / 'data' / 'rcp.json').write_text(json.dumps({'r': _RC3[0], 'm': _RC3[1], 'n': _RC3[2]}, ensure_ascii=False, separators=(',', ':'), sort_keys=True), encoding='utf-8')
@@ -2913,6 +3214,7 @@ data = '\n'.join([
     'const D_MATID=' + json.dumps(MATID, ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_PTR=' + json.dumps(PTR, ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_SETS=' + json.dumps(_sets(), ensure_ascii=False, separators=(',', ':')) + ';',
+    'const D_T1=' + json.dumps(D_T1, ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_EFFT=' + json.dumps(_efft(), ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_BIND=' + json.dumps(_bind(), ensure_ascii=False, separators=(',', ':')) + ';',
     rd(A / 'hubs.js'),
