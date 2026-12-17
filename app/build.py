@@ -1933,6 +1933,67 @@ srcs = '\n'.join(_sl)
 
 # Method(method.gg) 와우 포에버 자료 — data/guides/method.json (레벨업 보충·1페이즈 레이드 전리품·T1·평판)
 _METH = json.loads(rd(ROOT / 'data/guides/method.json')) if (ROOT / 'data/guides/method.json').exists() else {}
+# 레이드 우두머리·증표·전리품 한글 이름 (12/17 용현 「드랍 출처도 안 나와」 — 영어 우두머리·「Sentinel T1」·영어 증표 이름)
+#  data/guides/raid-ko.json(wowf.io 한글 도감 우두머리 페이지) 으로 Method 영어 이름 위에 덮어씀. method.json 은 매주 확인 때 다시 받아도 그대로 둠.
+#  raid.r[].n 한글 레이드 이름(+p 인원·loc 위치) · b.n 한글 우두머리(b.en 영어 그대로) · raid.ko {번호: [한글 이름, 아이콘]} (도감 템 목록에 없는 증표·새 템)
+#  t1.tok/q 우두머리 한글 · t1.sets[k] = [한글 무리 이름, 직업들, 영어]
+def _raid_ko():
+    p_ = ROOT / 'data/guides/raid-ko.json'
+    R = _METH.get('raid') or {}
+    if not p_.exists() or not R.get('r'):
+        return
+    K = json.loads(rd(p_))
+    BK = sorted((K.get('boss') or {}).items(), key=lambda x: -len(x[0]))
+    IK = {k.lower(): v for k, v in (K.get('item') or {}).items()}
+    def bko(s):
+        s = str(s or '')
+        for en, ko in BK:
+            if s.startswith(en):
+                return ko + s[len(en):]
+        return s
+    bag = {}
+    if (Q / 'item-bag.txt').exists():
+        for l_ in rd(Q / 'item-bag.txt').splitlines():
+            f_ = l_.split('|')
+            if f_[0].isdigit() and len(f_) > 1:
+                bag[int(f_[0])] = (f_[1], f_[5] if len(f_) > 5 else '')
+    KO = {}; nb = 0
+    for r in R['r']:
+        x = (K.get('raid') or {}).get(r.get('en')) or {}
+        if x.get('ko'): r['n'] = x['ko']
+        for k_ in ('p', 'loc'):
+            if x.get(k_): r[k_] = x[k_]
+        for b in r.get('b') or []:
+            n0 = b.get('n'); b['n'] = bko(n0); nb += b['n'] != n0
+            for it in b.get('i') or []:
+                i_ = int(it[0]); g_ = bag.get(i_)
+                if g_ and re.search('[가-힣]', g_[0]):
+                    KO[i_] = [g_[0], g_[1]]
+                elif IK.get(str(it[1]).lower()):
+                    KO[i_] = [IK[str(it[1]).lower()], '']
+    R['ko'] = KO
+    T = _METH.get('t1') or {}
+    for t in T.get('tok') or []:
+        if len(t) > 1: t[1] = bko(t[1])
+    # 손·다리 증표: Method 표에 번호가 비어 있음 → 게임 가방 자료의 같은 줄 번호(감시관·파수꾼·선구자 순, 「타락한 … 장갑/다리보호구」)로 채움
+    _TN = {'손': (279034, '장갑'), '다리': (279037, '다리보호구')}
+    for q in T.get('q') or []:
+        if len(q) > 2: q[2] = bko(q[2])
+        if len(q) > 3 and not q[3] and q[0] in _TN:
+            b0, w_ = _TN[q[0]]; ids = {'w': b0, 's': b0 + 1, 'h': b0 + 2}
+            if all(w_ in (bag.get(i_) or ('',))[0] for i_ in ids.values()):
+                q[3] = ids
+        for i_ in (q[3].values() if len(q) > 3 and isinstance(q[3], dict) else []):
+            g_ = bag.get(int(i_))
+            if g_ and re.search('[가-힣]', g_[0]): KO[int(i_)] = [g_[0], g_[1]]
+    G = K.get('grp') or {}
+    # 「증표는 직업 묶음마다 달라요 — Warden(…)」 같은 안내 줄도 한글 묶음 이름으로 (영어는 괄호)
+    T['rule'] = [re.sub(r'\b(%s)\(' % '|'.join(map(re.escape, G)), lambda m: G[m.group(1)] + '(', str(x)) if G else x for x in (T.get('rule') or [])]
+    for v in (T.get('sets') or {}).values():
+        if v and v[0] in G:
+            v.append(v[0]); v[0] = G[v[0]]
+    print('레이드 한글 이름: 우두머리', nb, '· 템', len(KO))
+_raid_ko()
 def _meth_src(items, srcs):
     """Method에서 얻는 곳을 확인한 템: 「얻는 곳 미공개」·「월드 드랍」 자리표시 출처를 Method 출처로 바꿔요."""
     MS = {int(k): v for k, v in (_METH.get('src') or {}).items() if k.isdigit()}
@@ -2522,8 +2583,9 @@ for _ix, _l in enumerate(items):
     _f = _l.split('|')
     _id = int(_f[0]) if _f[0].isdigit() else 0
     if _id in _t1r and len(_f) > 9 and (not _f[7] or _f[7] in _wd1):
-        _j = _t1r[_id]; _b = re.sub(r'\s*\(.*\)$', '', (_t1q[_j][2] if _j < len(_t1q) else '') or '')
-        _lab = '1~퀘스트 · T1 증표 교환 · %s~~r' % ('증표: ' + _b if _b else '로렌 레이븐록 (하이잘 산)')
+        _j = _t1r[_id]; _b = ((_t1q[_j][2] if _j < len(_t1q) else '') or '').replace('~', ' ')
+        # 12/17 용현 「드랍 출처도 안 나와」: 우두머리와 레이드(괄호)·부위까지 — 앱 자세히 창이 「🐉 귀신 들린 카스리스 · 하이잘 정상 › 🎟 어깨 증표」로 보여 줌
+        _lab = '1~퀘스트 · T1 증표 교환 · 증표: %s · %s~~r' % (_b or '-', _t1q[_j][0] if _j < len(_t1q) else '')
         if _lab not in _si1:
             _si1[_lab] = len(_sl1); _sl1.append(_lab)
         _f[7] = str(_si1[_lab]); items[_ix] = '|'.join(_f); _nt1 += 1

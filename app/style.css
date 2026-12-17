@@ -2408,7 +2408,23 @@ button.amh.nx{opacity:.7}
 .t1g .gkcs,.t1g .gkts,.t1g .gkfs{margin-bottom:4px}
 .t1na{display:flex;flex-direction:column;gap:2px;font-size:13px}.t1na small{color:#a5b0c8;font-size:11.5px}
 .t1src{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:11.5px;color:#e8ecf4;padding-top:6px;border-top:1px dashed rgba(255,255,255,.12)}
-.t1src>span,.t1src .t1tk{display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:2px 8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);white-space:nowrap;font:inherit;color:inherit}
+.t1src>span,.t1src .t1tk{display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:2px 8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);white-space:nowrap;font:inherit;color:inherit;max-width:100%}
+.t1src>span small{color:#a5b0c8;font-size:10.5px;margin-left:2px}
+.t1src .t1bs{color:#ffd9a0;border-color:rgba(255,170,80,.4);background:rgba(255,140,40,.1)}
+.t1src .t1bs b{font-weight:800}
+.t1src .t1bs.no{color:#a5b0c8;border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+.t1src .t1tn{color:#d9b8ff;border-color:rgba(163,53,238,.4)}
+.t1nb{margin:0;font-size:11px;line-height:1.45;color:#a5b0c8}
+/* 🏆 T1 세트로 바로 가기 (2026-12-17) */
+.t1go{display:flex;align-items:center;gap:10px;width:100%;margin:6px 0 8px;padding:9px 11px;border-radius:10px;border:1px solid rgba(163,53,238,.55);background:linear-gradient(180deg,rgba(163,53,238,.24),rgba(163,53,238,.08));color:#e8ecf4;font:inherit;text-align:left;cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 2px 10px rgba(163,53,238,.18)}
+.t1go:active{transform:translateY(1px)}
+.t1go .t1gi{font-size:24px;line-height:1;flex:0 0 auto}
+.t1go .t1gt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+.t1go .t1gt b{font-size:14px;font-weight:800;line-height:1.3}
+.t1go .t1gt small{font-size:11.5px;color:#c8cfdc;line-height:1.35}
+.t1go .t1ga{font-style:normal;font-size:22px;opacity:.7;flex:0 0 auto}
+.t1new{display:inline-block;font-style:normal;font-size:10px;font-weight:800;line-height:1;padding:2px 5px;border-radius:999px;background:#e5484d;color:#fff;vertical-align:2px;margin-left:3px}
+.krp .krtab{scroll-margin-top:110px}
 .t1src .t1tk{cursor:pointer;color:#ffd76a;border-color:rgba(255,215,106,.35)}
 .t1src i{font-style:normal;opacity:.5}
 .t1src em{font-style:normal;color:#a5b0c8}
