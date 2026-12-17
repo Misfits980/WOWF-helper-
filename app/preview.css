@@ -1758,6 +1758,9 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 /* 단추 있는 칩(기술 N개 · 배웠어요)은 넓게: 칩 3개일 때 글씨가 한 글자씩 세로로 쌓이던 것(2026-12-13) */
 .lvc.wb{flex-basis:230px}
 .lvc .m b{word-break:keep-all;overflow-wrap:break-word}
+/* 2026-12-17 홈 타일 세 칸(바꿀 장비 · 갈 던전 · 전문기술) */
+.htiles.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.htiles.three .htile .hth b{font-size:12px}
 .card.pvtab.hsc{padding:0}
 .hscg{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:6px;padding:10px}
 .hscg button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px 7px;border-radius:10px;border:1px solid #4a3819;background:linear-gradient(180deg,#2a1f13,#17110a);box-shadow:inset 0 1px 0 rgba(255,214,140,.1),0 0 0 1px #000;color:#e9d9b0;font-family:inherit;font-weight:700;font-size:11.5px;line-height:1.2;cursor:pointer;min-width:0}
