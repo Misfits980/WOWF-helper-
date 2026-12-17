@@ -1,0 +1,35 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전문기술 화면 모아 보기</title>
+<style>
+html,body{margin:0;background:#0b0b0b;color:#ddd;font:13px/1.3 system-ui,sans-serif}
+#g{display:flex;flex-wrap:wrap;gap:12px;padding:6px 8px;align-items:flex-start}
+.f{display:flex;flex-direction:column;gap:3px}
+.f>b{font-size:13px;color:#ffd75a;padding-left:2px}
+.box{overflow:hidden;border:1px solid #333;border-radius:6px}
+iframe{display:block;border:0;transform-origin:0 0;background:#000}
+</style></head><body><div id="g"></div>
+<script>
+/* 개발용: 시험용 칸(?qa, 실제 기록과 따로)에 캐릭터 하나를 넣고 전문기술 화면 여러 개를 한 번에 띄움 — 폰·PC 전후 사진용
+   ?w=390&h=960&s=1&t=ench.fast,ench.rcp+600,tail.rcp&sk=ench:266,tail:220&r=m
+   t = 기술.탭(+아래로 더 내릴 px) · w = 한 칸 폭(앱이 보는 화면 폭) · s = 줄여 보이기 · r = 루트(m mb cheap fast farm sell) */
+const q=new URLSearchParams(location.search);
+const W=+q.get('w')||390,H=+q.get('h')||960,S=+q.get('s')||1,R=q.get('r')||'';
+const SK={};(q.get('sk')||'ench:266,tail:220').split(',').forEach(x=>{const [k,v]=x.split(':');if(k)SK[k]=+v||0});
+const KO={ench:'마법부여',tail:'재봉술',alch:'연금술',bs:'대장기술',lw:'가죽세공',eng:'기계공학',herb:'약초채집',mine:'채광',skin:'무두질',cook:'요리',fa:'응급치료',fish:'낚시'};
+const pv={};Object.keys(SK).forEach(k=>{if(KO[k])pv[KO[k]]=[SK[k],300]});
+try{localStorage.setItem('wowf2_qa',JSON.stringify({cur:'qa1',list:[{id:'qa1',name:'개추',race:'gnome',cls:'priest',spec:'holy',lv:60,eq:{},fq:{},dq:{},profs:Object.keys(pv).slice(0,2),profLv:pv}]}))}catch(e){}
+const g=document.getElementById('g');
+(q.get('t')||'ench.fast,ench.step,ench.shop,ench.learn').split(',').forEach(spec=>{
+  const m=spec.match(/^(\w+)\.(\w+)(?:\+(\d+))?(?:@([\w.-]+))?$/);if(!m)return;const [,pf,tab,dy,at]=m;
+  const f=document.createElement('div');f.className='f';f.innerHTML='<b>'+(KO[pf]||pf)+' · '+tab+'</b>';
+  const box=document.createElement('div');box.className='box';box.style.width=Math.round(W*S)+'px';box.style.height=H+'px';
+  const fr=document.createElement('iframe');fr.style.width=W+'px';fr.style.height=Math.round(H/S)+'px';fr.style.transform='scale('+S+')';
+  fr.src='../index.html?qa'+(q.get('v')?'&v='+encodeURIComponent(q.get('v')):'');
+  box.appendChild(fr);f.appendChild(box);g.appendChild(f);
+  fr.addEventListener('load',()=>{const w=fr.contentWindow;let n=0;
+    const set=()=>{try{w.eval("ui.onb=null;ui.tab='prof';ui.pf="+JSON.stringify(pf)+";ui.pftab="+JSON.stringify(tab)+(R?";ui.pfr="+JSON.stringify(R):'')+";render()")}catch(e){if(n++<20)setTimeout(set,400);return}
+      const sel=at||(tab==='fast'?'.pfw':'.qwt');let k=0;
+      const go=()=>{const el=w.document.querySelector(sel);if(el)w.scrollTo(0,el.getBoundingClientRect().top+w.scrollY-6+(+dy||0));if(k++<12)setTimeout(go,700)};go()};
+    set()});
+});
+</script></body></html>
