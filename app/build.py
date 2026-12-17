@@ -3232,10 +3232,14 @@ def _exact_fix(txt):
     rows = [l.split('|') for l in txt.split('\n') if l]
     AR = {}
     ap = ROOT / 'data/armory/chars.json'
-    if ap.exists():
-        for c_ in json.loads(rd(ap)).values():
-            for g_ in (c_.get('gear') or {}).values():
-                if g_.get('id'): AR[int(g_['id'])] = g_.get('req') or 0
+    # 공개용(2026-12-17): 캐릭터마다 data/armory/c/<번호>.json · chars.json 은 앞 40명만(옛 앱용)
+    CH_ = list(json.loads(rd(ap)).values()) if ap.exists() else []
+    for f_ in sorted((ROOT / 'data/armory/c').glob('*.json')) if (ROOT / 'data/armory/c').is_dir() else []:
+        try: CH_.append(json.loads(rd(f_)))
+        except Exception: pass
+    for c_ in CH_:
+        for g_ in ((c_ or {}).get('gear') or {}).values():
+            if g_.get('id'): AR[int(g_['id'])] = g_.get('req') or 0
     G0, IL = set(), {}
     def put(i, src, v):
         try: v = int(v)

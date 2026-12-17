@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>폭 미리보기</title>
 <style>html,body{margin:0;height:100%;background:#0b0b0b}iframe{display:block;border:0;height:100vh;margin:0 auto;background:#000}</style></head>
-<body><!-- 개발용: 앱을 정해진 폭(기본 390px, 아이폰)으로 띄워 폰 화면을 확인 · ?w=375&v=버전 --><iframe id="f" title="와포 도우미"></iframe>
-<script>const q=new URLSearchParams(location.search),f=document.getElementById('f');f.style.width=(+q.get('w')||390)+'px';f.src='../index.html'+(q.get('v')?'?v='+encodeURIComponent(q.get('v')):'');</script></body></html>
+<body><!-- 개발용: 앱을 정해진 폭(기본 390px, 아이폰)으로 띄워 폰 화면을 확인 · ?w=375&v=버전&qa --><iframe id="f" title="와포 도우미"></iframe>
+<script>const q=new URLSearchParams(location.search),f=document.getElementById('f');f.style.width=(+q.get('w')||390)+'px';const p=new URLSearchParams(q);p.delete('w');const ps=p.toString();f.src='../index.html'+(ps?'?'+ps:'');/* w 말고는 그대로 넘김(?qa 등) */</script></body></html>

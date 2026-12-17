@@ -3750,6 +3750,44 @@ h3 .gic.h{width:20px;height:20px;vertical-align:-4px;margin-right:8px;border-rad
 .frme{display:flex;align-items:center;gap:10px;padding:10px 12px}
 .frme .m{flex:1;display:flex;flex-direction:column;min-width:0}
 .frme .m span{font-size:calc(12px*var(--fs,1));color:var(--mute)}
+/* 👥 친구 칸 공개용 (2026-12-17): 내 캐릭터 올리기 카드 · 찾기 막대 · 직업 아이콘 거르기 · ⭐ 즐겨찾기 */
+.frc>.frhw{margin:0;display:flex;align-items:stretch}
+.frhw .frh{flex:1;min-width:0}
+.frpin{flex:none;width:42px;border:0;border-left:1px solid var(--line);background:none;color:var(--mute);font-size:calc(19px*var(--fs,1));cursor:pointer;font-family:inherit;padding:0}
+.frpin.on{color:#ffd45a;text-shadow:0 0 6px rgba(255,200,60,.45)}
+.frc.pin{border-color:#7a6326}
+.frnw{font-style:normal;font-size:calc(9.5px*var(--fs,1));font-weight:800;color:#9fd2ff;background:#1d3a52;border:1px solid #3a6a94;border-radius:4px;padding:0 3px;margin-left:4px;vertical-align:2px}
+.frrg{padding:0}
+.frrg>summary{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none}
+.frrg>summary::-webkit-details-marker{display:none}
+.frrgh{flex:1;min-width:0;display:grid;grid-template-columns:30px 1fr;column-gap:8px;align-items:center}
+.frrgh i{grid-row:span 2;font-style:normal;font-size:calc(22px*var(--fs,1));text-align:center}
+.frrgh b{font-size:calc(14.5px*var(--fs,1))}
+.frrgh small{font-size:calc(11.5px*var(--fs,1));color:var(--mute);line-height:1.35}
+.frrg>summary .cv{color:var(--mute);font-size:calc(12px*var(--fs,1));transition:transform .15s}
+.frrg[open]>summary .cv{transform:rotate(180deg)}
+.frrgb{padding:0 12px 10px}
+.frrg:not(.in){border-color:var(--gold2)}
+.armpub{font-size:calc(11.5px*var(--fs,1));color:var(--mute);margin:2px 0 4px;line-height:1.4}
+.armrqs{display:flex;flex-direction:column;gap:4px;margin:6px 0 2px}
+.armrqi{display:grid;grid-template-columns:22px auto minmax(0,1fr);gap:6px;align-items:center;font-size:calc(12.5px*var(--fs,1));padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.armrqi i{font-style:normal;text-align:center}
+.armrqi small{color:var(--mute);font-size:calc(11.5px*var(--fs,1));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.armrqi.ok{border-color:#2e5a3a}.armrqi.bad{border-color:#6a3030}
+.frbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;margin:10px 0 2px}
+.frbar .inp{height:40px;min-width:0}
+.frbar select.inp{max-width:180px;padding:0 8px;text-overflow:ellipsis}
+@media (max-width:560px){.frbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.frbar .frq{grid-column:1/-1}.frbar select.inp{max-width:none}}
+.frchips{padding:4px 0 2px}
+.frcls{display:flex;gap:6px;overflow-x:auto;padding:4px 0;scrollbar-width:none}
+.frcls::-webkit-scrollbar{display:none}
+.frcl{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:4px 6px 2px;cursor:pointer;color:inherit;font-family:inherit}
+.frcl .ic{width:28px;height:28px;border-radius:6px}
+.frcl small{font-size:calc(10.5px*var(--fs,1));color:var(--mute);font-variant-numeric:tabular-nums}
+.frcl.on{border-color:var(--gold);background:#3a301b}.frcl.on small{color:var(--gold)}
+.frcnt b{color:var(--gold)}
+.frpg{margin:4px 0 10px}
+.armfind{margin:4px 0;height:40px}
 .dollf summary>b{white-space:nowrap;flex:none}
 
 /* ===================================================================
@@ -5659,7 +5697,7 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=3b541e4d" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v080b97 @12/17 17:50 */
+<script>/* va2f0e0 @12/17 20:21 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -5673,7 +5711,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 /* 아이폰 상태 표시줄 높이 시험(주소에 ?sat=59): 컴퓨터 브라우저엔 상태 표시줄이 없어 위쪽 여백(--sat)을 직접 넣어 봄 */{const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/17 17:50';
+const BUILD='12/17 20:21';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -5906,7 +5944,7 @@ function syQueue(){if(!syOn())return;clearTimeout(syT);syT=setTimeout(()=>syPush
 async function syGh(path,opt){const r=await fetch('https://api.github.com'+path,Object.assign({cache:'no-store'},opt||{},{headers:{'Authorization':'Bearer '+SY.tok,'Accept':'application/vnd.github+json','Content-Type':'application/json'}}));
   if(!r.ok){const e=new Error(String(r.status));e.status=r.status;throw e}return r.status===204?null:r.json()}
 /* 캐릭터 말고도 애드온으로 받은 계정 공용 자료(게임 퀘스트 위치·동굴 입구·받은/반납한 자리)도 같이 맞춤 */
-const syBody=()=>JSON.stringify({v:1,t:Date.now(),cur:DB.cur,list:DB.list,del:DB.del||{},gq:DB.gq||{},ent:DB.ent||[],gobs:DB.gobs||{},gql:DB.gql||{},gjp:DB.gjp||{},frsp:DB.frsp||{}});
+const syBody=()=>JSON.stringify({v:1,t:Date.now(),cur:DB.cur,list:DB.list,del:DB.del||{},gq:DB.gq||{},ent:DB.ent||[],gobs:DB.gobs||{},gql:DB.gql||{},gjp:DB.gjp||{},frsp:DB.frsp||{},frpin:DB.frpin||{}});
 function syMergeGame(R){let local=false,remote=false;
   const A=DB.gq||{},B=R.gq||{},q={...A};
   for(const id in B){const a=A[id],b=B[id];if(b&&(!a||(b.at||0)>(a.at||0))){q[id]=b;local=true}}
@@ -5925,6 +5963,8 @@ function syMergeGame(R){let local=false,remote=false;
   if(eo.length)DB.ent=eo.slice(-400);
   /* 친구 전문화(DB.frsp): 더 늦게 고른 쪽 */
   {const FA=DB.frsp||{},FB=R.frsp&&typeof R.frsp==='object'?R.frsp:{},fo={...FA};for(const k in FB){const b=FB[k];if(b&&b.s&&(!fo[k]||(b.t||0)>(fo[k].t||0))){fo[k]=b;local=true}}for(const k in FA){const b=FB[k];if(!b||(FA[k].t||0)>(b.t||0))remote=true}if(Object.keys(fo).length)DB.frsp=fo}
+  /* 친구 즐겨찾기(DB.frpin {p,t}): 더 늦게 누른 쪽 (뺀 것도 p:0 으로 남겨 다른 기기에 전함) */
+  {const FA=DB.frpin||{},FB=R.frpin&&typeof R.frpin==='object'?R.frpin:{},fo={...FA};for(const k in FB){const b=FB[k];if(b&&typeof b.t==='number'&&(!fo[k]||b.t>(fo[k].t||0))){fo[k]={p:b.p?1:0,t:b.t};local=true}}for(const k in FA){const b=FB[k];if(!b||(FA[k].t||0)>(b.t||0))remote=true}if(Object.keys(fo).length)DB.frpin=fo}
   return {local,remote}}
 /* 게임에서 불러온 것(애드온 코드)은 「불러온 시각」으로 따로 비교: 다른 기기에서 나중에 사소한 걸 고쳐도 더 새로 불러온 장비·가방이 지워지지 않게 */
 const SY_IMP=['eq','eqv','bag','bank','gold','rep','repT','repSrc','ql','qp','lv','tal','wsk','taxi','sess','xp','profLv','profs','imported','spec','fsT','fsName','realm'];
@@ -6004,18 +6044,45 @@ const syWhy=e=>!e?'알 수 없는 오류':e.status?('저장 서비스 응답 '+e
 const syErr=(e,mode)=>e&&e.name==='OperationError'?'연동 코드가 맞지 않아요 · 다시 넣어 주세요':e&&e.status===404?'연동 기록이 사라졌어요 · 「새 연동 코드」를 만들어 주세요':e&&e.status===401?'토큰이 맞지 않거나 만료됐어요':'인터넷 연결을 확인해 주세요 · '+syWhy(e);
 /* 저장 서비스: textdb.dev (번호를 앱이 정함, t로 시작) · 예전 jsonblob(숫자 번호)도 읽기 */
 const TD='https://textdb.dev/api/data/';
-/* 전투정보실 명단 넣기 요청: textdb 대기열(wfh-armreq)에 「지역|이름-서버」 한 줄 → GitHub armory 작업이 20분마다 확인하고 명단에 넣음 */
-let ARMRQ=(()=>{try{return JSON.parse(localStorage.getItem(LSK('wfh_armrq'))||'[]')}catch(e){return []}})();
-async function armReq(rg,raw){const n=String(raw||'').trim().replace(/\s+/g,'').replace(/[–—]/g,'-');
-  if(!/^[^\s|/\\-]{2,12}-[^\s|/\\]{2,24}$/.test(n))return '「이름-서버」 모양으로 넣어 주세요 (예: 개추-피추)';
+/* 전투정보실 명단(=친구 칸) 넣기 요청 — 공개용(사용자 2026-12-17 「공개적으로 쓸 거야, 사람들이 등록하면 친구 칸에 같이 뜨게」)
+   textdb 대기열 16칸(wfh-armreq, wfh-armreq-1~15) 중 이름으로 고른 한 칸에 「지역|이름-서버」 한 줄 → GitHub armory 작업이 5분마다 읽고 전투정보실에 진짜 있으면 명단에 넣음.
+   예전엔 칸 하나를 다 같이 읽고-다시 써서 동시에 보내면 서로 지워졌음 → 칸을 나누고, 쓴 뒤 다시 읽어 들어갔는지 확인(없으면 조금 쉬고 다시).
+   결과는 data/armory/req.json (ok 넣음 · have 이미 있음 · nf 전투정보실에 없음 · bad 모양 틀림 · full 꽉 참) · 보낸 것(ARMRQ {n,rg,t,c})은 이 기기에만 */
+let ARMRQ=(()=>{try{const a=JSON.parse(localStorage.getItem(LSK('wfh_armrq'))||'[]');return (Array.isArray(a)?a:[]).map(x=>typeof x==='string'?{n:x,rg:'kr',t:0,c:1}:x).filter(x=>x&&x.n)}catch(e){return []}})();
+const armRqSave=()=>{if(SBX&&!QA)return;try{localStorage.setItem(LSK('wfh_armrq'),JSON.stringify(ARMRQ.slice(-10)))}catch(e){}};
+const ARMQ_N=16;const armQKey=line=>{let h=0;for(const ch of line.toLowerCase())h=(h*31+ch.codePointAt(0))>>>0;const i=h%ARMQ_N;return i?'wfh-armreq-'+i:'wfh-armreq'};
+const armNm=raw=>String(raw||'').trim().replace(/\s+/g,'').replace(/[–—]/g,'-');
+const armNmOk=n=>/^[^\s|/\\-]{2,12}-[^\s|/\\]{2,24}$/.test(n);
+async function armQPut(line){const K=TD+armQKey(line);const lk=line.toLowerCase();const has=t=>String(t||'').split('\n').some(x=>x.trim().toLowerCase()===lk);const nap=ms=>new Promise(z=>setTimeout(z,ms));
+  for(let i=0;i<4;i++){try{const r=await fetch(K,{cache:'no-store'});const t=r.ok?(await r.text()):'';
+      if(!has(t)){const L=t.split('\n').map(x=>x.trim()).filter(Boolean);L.push(line);const w=await fetch(K,{method:'POST',headers:{'Content-Type':'text/plain'},body:L.slice(-200).join('\n')});if(!w.ok)throw new Error(w.status)}
+      await nap(1200+Math.random()*800);const r2=await fetch(K,{cache:'no-store'});if(r2.ok&&has(await r2.text()))return true}catch(e){}
+    await nap(700+Math.random()*1500*(i+1))}
+  return false}
+async function armReq(rg,raw){const n=armNm(raw);
+  if(!armNmOk(n))return '「이름-서버」 모양으로 넣어 주세요 (예: 개추-피추)';
   if(!/^(kr|us|eu|tw)$/.test(rg))rg='kr';const line=rg+'|'+n;
-  if(Object.values(ARM||{}).some(A=>A&&A.key===rg+'/'+n.toLowerCase()))return '이미 명단에 있어요';
+  if(ARM[rg+'/'+n.toLowerCase()])return '이미 친구 칸에 있어요';
+  const ex=ARMRQ.find(x=>(x.rg||'kr')===rg&&x.n.toLowerCase()===n.toLowerCase());
   /* 시험용 칸·미리보기: 공용 대기열(textdb)에 읽지도 쓰지도 않음 · 시험 칸 기록(qa_wfh_armrq)에만 남김 */
-  if(SBX){if(!ARMRQ.includes(n)){ARMRQ.push(n);if(QA)try{localStorage.setItem(LSK('wfh_armrq'),JSON.stringify(ARMRQ.slice(-10)))}catch(e){}}return '시험용 칸이라 실제로 보내지 않았어요'}
-  try{const r=await fetch(TD+'wfh-armreq',{cache:'no-store'});let t=r.ok?(await r.text()):'';const L=t.split('\n').map(x=>x.trim()).filter(Boolean);
-    if(!L.includes(line))L.push(line);const w=await fetch(TD+'wfh-armreq',{method:'POST',headers:{'Content-Type':'text/plain'},body:L.slice(-200).join('\n')});if(!w.ok)throw new Error(w.status);
-    if(!ARMRQ.includes(n)){ARMRQ.push(n);try{localStorage.setItem(LSK('wfh_armrq'),JSON.stringify(ARMRQ.slice(-10)))}catch(e){}}
-    return '보냈어요! 20분 안에 명단에 들어가요'}catch(e){return '보내지 못했어요 · 잠시 뒤 다시 해 주세요'}}const isTD=()=>/^t/.test(SY.bid||'');
+  if(SBX){if(!ex)ARMRQ.push({n,rg,t:Date.now(),c:1});armRqSave();return '시험용 칸이라 실제로 보내지 않았어요'}
+  const r=ARMRS&&ARMRS[line.toLowerCase()];if(r&&r[0]==='nf'&&Date.now()-Date.parse(r[1])<2*3600e3)return '전투정보실에서 못 찾은 이름이에요 · 이름·서버를 확인해 주세요';
+  if(!await armQPut(line))return '보내지 못했어요 · 잠시 뒤 다시 해 주세요';
+  if(ex){ex.t=Date.now();ex.c=(ex.c||1)+1;ex.n=n;ex.rg=rg}else ARMRQ.push({n,rg,t:Date.now(),c:1});armRqSave();
+  return '보냈어요! 확인되면 보통 10분 안에 친구 칸에 떠요'}
+/* 보낸 요청의 지금 상태: in 친구 칸에 있음 · soon 명단에 들어감(장비 읽는 중) · nf 못 찾음 · bad 모양 틀림 · full 꽉 참 · wait 확인 기다림 */
+let ARMRS=null,ARMRS_AT=0;
+function armRqSt(x){const rg=x.rg||'kr';const lk=(rg+'|'+x.n).toLowerCase();if(ARM[rg+'/'+x.n.toLowerCase()])return 'in';const r=ARMRS&&ARMRS[lk];
+  if(r){if(r[0]==='ok'||r[0]==='have')return 'soon';if(r[0]==='nf'||r[0]==='bad')return Date.parse(r[1])>=(x.t||0)-2*3600e3?r[0]:'wait';if(r[0]==='full')return 'full'}return 'wait'}
+const armRqLive=()=>ARMRQ.some(x=>{const s=armRqSt(x);return s==='wait'||s==='soon'||s==='full'});
+function armRqFetch(force){if(SBX||!ARMRQ.length)return Promise.resolve();if(!force&&Date.now()-ARMRS_AT<90e3)return Promise.resolve();ARMRS_AT=Date.now();
+  return fetch('data/armory/req.json?t='+Math.floor(Date.now()/60e3),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.r)ARMRS=j.r;armRqTidy(!!(j&&j.r))}).catch(()=>{})}
+/* 들어간 것은 알리고 목록에서 빼기 · 35분 넘게 결과가 없으면(대기열에서 사라졌을 때) 한 번씩 다시 보냄(최대 4번) */
+let ARMRQ_SIG='';
+function armRqTidy(gotRes){let ch=0;const now=Date.now();
+  ARMRQ=ARMRQ.filter(x=>{const s=armRqSt(x);if(s==='in'){if(x.t)toast('✅ '+x.n+' 친구 칸에 들어갔어요');ch=1;return false}if((s==='nf'||s==='bad')&&now-(x.t||0)>7*864e5){ch=1;return false}return true});
+  if(gotRes&&!SBX)for(const x of ARMRQ){if(armRqSt(x)==='wait'&&x.t&&now-x.t>35*60e3&&(x.c||1)<4){x.t=now;x.c=(x.c||1)+1;ch=1;armQPut((x.rg||'kr')+'|'+x.n)}}
+  if(ch)armRqSave();const sig=ARMRQ.map(x=>x.n+armRqSt(x)).join(',');if(sig!==ARMRQ_SIG){const had=ARMRQ_SIG!=='';ARMRQ_SIG=sig;if(had||ch)armSoftRender()}}const isTD=()=>/^t/.test(SY.bid||'');
 async function syGet(){if(SBX)throw new Error('sbx');if(SY.bid&&isTD()){const r=await fetch(TD+'wfh-'+SY.bid,{cache:'no-store'});if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e}const t=(await r.text()).trim();if(!t)return null;return await syDec(JSON.parse(t))}
   if(SY.bid){const r=await fetch(JB+'/'+SY.bid,{cache:'no-store',headers:{Accept:'application/json'}});if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e}const ex=r.headers.get('X-jsonblob-expires-at');if(ex)SY.exp=ex;return await syDec(await r.json())}
   const g=await syGh('/gists/'+SY.gid);const f=g.files&&g.files[SYNC_F];let txt=f?f.content:'';if(f&&f.truncated)txt=await (await fetch(f.raw_url,{cache:'no-store'})).text();return txt?JSON.parse(txt):null}
@@ -6286,15 +6353,40 @@ function armApply(c,silent,link,auto){const A=ARM[c.arm];if(!A||!A.gear)return f
 /* 새 자료가 왔거나 다른 기기 기록을 합친 뒤: 연결된 캐릭터마다 자동으로 맞춤 → 실제로 바뀐 캐릭터 수 */
 function armAuto(){let ch=0;DB.list.forEach(c=>{const A=c&&ARM[c.arm];if(A&&A.checked&&A.gear&&(A.checked!==c.armAt||!c.armG||armFixable(c,A)||armRepNew(c,A))&&armApply(c,true,false,true))ch++});return ch}
 function armAgo(t){if(!t)return '';const m=Math.round((Date.now()-new Date(t))/60000);return m<1?'방금':m<60?m+'분 전':m<1440?Math.round(m/60)+'시간 전':Math.round(m/1440)+'일 전'}
-/* 전투정보실 자료 받기: 앱 열 때 · 10분마다 · 다시 볼 때 · 「새로 고침」 버튼 */
-let ARM_AT=0;
-function armFetch(manual){ARM_AT=Date.now();
-  return fetch('data/armory/chars.json?t='+(manual?Date.now():Math.floor(Date.now()/300000)),{cache:manual?'no-store':'default'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{ARM=j||{};ARM_OK=true;ARM_ERR=0;
-  /* 이미 연결된 캐릭터는 새 자료가 오면 자동으로 맞춤 */
-  const ch=armAuto();
-  DB.list.forEach(c=>{const A=ARM[c.arm];if(A&&A.gear)Object.values(A.gear).forEach(armItem)});
-  /* 게임 세트 자료가 바뀌면 세트 목록 다시 (setGame) */{const sg=JSON.stringify(Object.values(ARM).map(A=>A&&A.sets?Object.keys(A.sets).map(k=>k+':'+A.sets[k].it.length):0));if(sg!==ARM_SG){const had=ARM_SG!=='';ARM_SG=sg;_SETS=null;SETV++;if(had||sg.length>40)return render(),ch}}
-  if(manual||ch)render();return ch}).catch(()=>{/* 서버 오류면 받아 둔 명단은 그대로(예전엔 빈 명단으로 바뀌어 「아직 명단에 캐릭터가 없어요」) */ARM_OK=true;ARM_ERR=1;return -1})}
+/* 전투정보실 자료 받기: 앱 열 때 · 10분마다 · 다시 볼 때 · 「새로 고침」 버튼
+   공개용(2026-12-17): 사람이 많아져도 가볍게 — data/armory/list.json(모두의 짧은 명단: 이름·레벨·직업·서버·특성 점수·역할 짐작) 하나만 먼저 받고,
+   장비·특성·평판 전체(data/armory/c/<f>.json)는 연결한 내 캐릭터 · 친구 칸에 보이는 친구만 따로 받음.
+   ARML 짧은 명단 · ARMF 받아 둔 전체 자료 · ARM = 전체가 있으면 그것, 없으면 짧은 것 (예전 chars.json 만 있으면 그걸로) */
+let ARM_AT=0;let ARML={},ARMF={},ARMSETS=null,ARM_V=0;const ARMFQ={},ARMFX={};
+const armHasFull=k=>!!(ARMF[k]&&ARMF[k].gear);
+function armMerge(){const o={};for(const k in ARML)o[k]=ARMF[k]||ARML[k];ARM=o;ARM_V++}
+/* 예전 chars.json(전체 자료) → 짧은 명단 모양 */
+function armLite(A){const g=A.gear||{};const i=String(A.slug||'').indexOf('-');return {key:A.key,region:A.region,slug:A.slug,name:A.name,level:A.level,race:A.race,raceName:A.raceName,cls:A.cls,clsName:A.clsName,spec:A.spec||'',checked:A.checked,ng:Object.keys(g).length,realm:A.realm||(i>0?String(A.slug).slice(i+1):''),upd:A.upd,at:A.at,err:A.err}}
+function armFetchOld(t,opt){return fetch('data/armory/chars.json?t='+t,opt).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{j=j||{};const L={},F={};for(const [k,A] of Object.entries(j)){if(!A)continue;F[k]=A;L[k]=armLite(A)}ARML=L;ARMF=F;ARMSETS=null;return 1})}
+/* 캐릭터 전체 자료 받기 (4개씩) → 새로 받은 수 · 받은 판(_t = 짧은 명단의 확인 시각)이 같으면 다시 안 받음 · 못 받은 판도 기억(같은 판을 계속 두드리지 않게) */
+function armFull(keys){const L=[...new Set(keys)].filter(k=>{const x=ARML[k];return x&&x.f&&x.ng>0&&!ARMFQ[k]&&ARMFX[k]!==x.checked&&!(ARMF[k]&&ARMF[k]._t===x.checked)});if(!L.length)return Promise.resolve(0);
+  let i=0,got=0;const one=()=>{if(i>=L.length)return Promise.resolve();const k=L[i++];const x=ARML[k];ARMFQ[k]=1;
+    return fetch('data/armory/c/'+x.f+'.json?t='+encodeURIComponent(x.checked||''),{cache:'default'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.key===k){j._t=x.checked;ARMF[k]=j;got++;if(j.gear)Object.values(j.gear).forEach(armItem)}else ARMFX[k]=x.checked}).catch(()=>{ARMFX[k]=x.checked}).then(()=>{delete ARMFQ[k];return one()})};
+  return Promise.all([one(),one(),one(),one()]).then(()=>{if(got)armMerge();return got})}
+/* 이 캐릭터 전체 자료가 꼭 있어야 할 때(연결·새 캐릭터): 받는 중이면 끝날 때까지 기다림 → 있으면 true */
+function armNeed(k,n){if(armHasFull(k))return Promise.resolve(true);if(!ARML[k]||(n||0)>60)return Promise.resolve(false);return armFull([k]).then(()=>ARMFQ[k]?new Promise(r=>setTimeout(r,250)).then(()=>armNeed(k,(n||0)+1)):armHasFull(k))}
+/* 보이는 친구 전체 자료: 그린 뒤 받고, 다 받으면 한 번만 다시 그림 */
+let ARM_FS=null;function armFullSoon(keys){if(!keys.length)return;ARM_FS=(ARM_FS||[]).concat(keys);setTimeout(()=>{const K=ARM_FS;ARM_FS=null;if(K)armFull(K).then(n=>{if(n)armSoftRender()})},0)}
+let ARM_RT=0;function armSoftRender(){clearTimeout(ARM_RT);ARM_RT=setTimeout(()=>{if(document.querySelector('input:focus,textarea:focus,select:focus'))frPaint();else rerender(true)},150)}
+/* 게임 세트 자료(모든 캐릭터가 낀 세트) — list.json 의 sets, 없으면 받아 둔 캐릭터에서 */
+function armSetsAll(){if(ARMSETS)return ARMSETS;const L={};for(const A of Object.values(ARM||{}))for(const [k,g] of Object.entries((A&&A.sets)||{}))if(g&&Array.isArray(g.it)&&g.it.length)(L[k]=L[k]||[]).push(g);for(const k in L)L[k].sort((a,b)=>b.it.length-a.it.length);return L}
+const armSG=()=>{const S=armSetsAll();return JSON.stringify(Object.keys(S).sort().map(k=>k+':'+S[k].map(g=>g.it.length).join('/')))};
+function armFetch(manual,fine){ARM_AT=Date.now();const t=manual?Date.now():Math.floor(Date.now()/(fine?60e3:300e3));const opt={cache:manual?'no-store':'default'};
+  return fetch('data/armory/list.json?t='+t,opt).then(r=>{if(r.status===404)return armFetchOld(t,opt);if(!r.ok)throw new Error('HTTP '+r.status);return r.json().then(j=>{if(!j||!j.c)throw new Error('bad');ARML=j.c;ARMSETS=j.sets||{};return 1})})
+  .then(()=>{armMerge();ARM_OK=true;ARM_ERR=0;
+    return armFull(DB.list.map(c=>c&&c.arm).filter(Boolean)).then(()=>{
+      /* 이미 연결된 캐릭터는 새 자료가 오면 자동으로 맞춤 */
+      const ch=armAuto();
+      DB.list.forEach(c=>{const A=ARM[c.arm];if(A&&A.gear)Object.values(A.gear).forEach(armItem)});
+      armRqFetch(manual||fine);
+      /* 게임 세트 자료가 바뀌면 세트 목록 다시 (setGame) */{const sg=armSG();if(sg!==ARM_SG){const had=ARM_SG!=='';ARM_SG=sg;_SETS=null;SETV++;if(had||sg.length>40)return render(),ch}}
+      if(manual||ch)render();return ch})})
+  .catch(()=>{/* 서버 오류면 받아 둔 명단은 그대로(예전엔 빈 명단으로 바뀌어 「아직 명단에 캐릭터가 없어요」) */ARM_OK=true;ARM_ERR=1;return -1})}
 let ARM_ERR=0;let ARM_SG='';
 armFetch().then(()=>render());
 /* 🧩 게임 세트 정보 전체 (블리자드 API · .github/workflows/sets.yml 이 일주일에 한 번 받아 둠 · data/game-sets.json): 조각 번호·효과 글이 게임 그대로.
@@ -6303,6 +6395,7 @@ let GSETS=null;
 function gsFetch(){return fetch('data/game-sets.json?t='+Math.floor(Date.now()/36e5)).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{if(!j||!j.s||(GSETS&&GSETS.t===j.t))return;GSETS=j;_SETS=null;SETV++;render()}).catch(()=>{})}
 setTimeout(gsFetch,300);
 setInterval(()=>{if(!document.hidden)armFetch()},10*60e3);
+/* 친구 칸에 보낸 요청이 있으면 2분마다 결과·명단 확인 (들어가면 바로 보이게) */setInterval(()=>{if(!document.hidden&&ARMRQ.length&&armRqLive())armFetch(false,true)},120e3);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-ARM_AT>5*60e3)armFetch()});
 /* 💰 경매장 시세도 같은 식으로: 앱 열고 조금 뒤 · 30분마다 · 다시 볼 때 (ahFetch 안에서 10분에 한 번만) */
 setTimeout(()=>ahFetch(),1500);setInterval(()=>{if(!document.hidden)ahFetch()},30*60e3);
@@ -6314,14 +6407,30 @@ let AHTMRD=null;setInterval(()=>{if(document.hidden)return;const c=me();if(!c||!
   if(AHTMRD!==null&&rk!==AHTMRD){const was=AHTMRD.split(',');const nw=R.filter(x=>!was.includes(x));if(nw.length){const e=c.ahtm[nw[0]];toast('⏱️ '+(e.n||'타이머')+(e.w==='s'?' 도안이 다시 채워졌을 거예요':' 리젠 시간이에요'))}
     if(!document.querySelector('input:focus,textarea:focus'))rerender(true)}
   AHTMRD=rk},30e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ahFetch()});
-function armBox(c){const keys=Object.keys(ARM).filter(k=>ARM[k]&&ARM[k].gear);const A=c&&ARM[c.arm];
+/* 명단에서 고르기: 사람이 많으면(12명 넘게) 이름 찾기 칸 + 맞는 것 8개만 (공개용 — 예전엔 명단 전부를 칩으로 늘어놓았음) */
+const armOkK=k=>{const A=ARM[k];return !!A&&((A.gear&&Object.keys(A.gear).length>0)||A.ng>0)};
+function armPickChips(act,q,on){const K=Object.keys(ARM).filter(armOkK);const qq=String(q||'').replace(/\s+/g,'').toLowerCase();
+  let L=K.length>12?(qq?K.filter(k=>String(ARM[k].name||'').toLowerCase().includes(qq)||k.includes(qq)).slice(0,8):[]):K;if(on&&ARM[on]&&!L.includes(on))L=[on].concat(L);
+  if(!L.length)return '<p class="note">'+(qq?'「'+esc(q)+'」 캐릭터가 명단에 없어요 · 아래에서 넣을 수 있어요':'캐릭터 이름을 넣으면 찾아 줘요 (명단 '+K.length+'명)')+'</p>';
+  return '<div class="chips" style="flex-wrap:wrap">'+L.map(k=>'<button class="chip'+(on===k?' on':'')+'" data-a="'+act+'" data-k="'+esc(k)+'">'+esc(ARM[k].name)+' <span class="n">Lv'+(ARM[k].level||'?')+' '+esc(ARM[k].clsName||'')+(K.length>12&&ARM[k].realm?' · '+esc(ARM[k].realm):'')+'</span></button>').join('')+'</div>'}
+function armPick(act,on){const n=Object.keys(ARM).filter(armOkK).length;ui.armfq=ui.armfq||{};const q=ui.armfq[act]||'';
+  return (n>12?'<input class="inp armfind" maxlength="24" autocomplete="off" placeholder="🔎 내 캐릭터 이름 찾기" value="'+esc(q)+'" data-c="armfind" data-k="'+act+'">':'')+'<div id="armpk-'+act+'">'+armPickChips(act,q,on)+'</div>'}
+/* 보낸 요청 상태 줄 (설정·친구 칸 같이) */
+function armRqHtml(){return '<div class="armrqw">'+armRqIn()+'</div>'}
+function armRqIn(){if(!ARMRQ.length)return '';const now=Date.now();
+  return '<div class="armrqs">'+ARMRQ.slice().reverse().map(x=>{const s=armRqSt(x);const m=Math.max(0,Math.round((now-(x.t||now))/60e3));
+    const T={in:['ok','✅','친구 칸에 들어갔어요'],soon:['ok','⏳','확인됐어요 · 장비 읽는 중'],nf:['bad','❔','전투정보실에서 못 찾았어요 · 이름·서버 확인'],bad:['bad','⚠️','모양이 틀렸어요'],full:['wait','📦','명단이 꽉 차 기다리는 중'],wait:['wait','🔄','확인 기다리는 중'+(x.t?' · '+(m<1?'방금':m+'분 전')+' 보냄':'')]}[s];
+    return '<span class="armrqi '+T[0]+'"><i>'+T[1]+'</i><b>'+esc(x.n)+'</b><small>'+T[2]+'</small></span>'}).join('')+'</div>'}
+/* 등록 칸 (설정·친구 칸 같이): 지역 · 이름-서버 · 보내기 + 공개 안내 한 줄 */
+function armRqForm(){return '<div class="armrq"><select class="inp" data-c="armrgn" aria-label="지역"><option value="kr">한국</option><option value="us">미국</option><option value="eu">유럽</option><option value="tw">대만</option></select><input class="inp" maxlength="40" autocomplete="off" placeholder="이름-서버 (예: 개추-피추)" data-c="armrqn" aria-label="캐릭터 이름-서버"><button class="btn sm" data-a="armrq">올리기</button></div>'
+  +'<p class="armpub">🔓 올리면 캐릭터 이름·레벨·착용 장비가 와포 도우미를 쓰는 모든 사람의 친구 칸에 보여요</p>'}
+function armBox(c){const A=c&&ARM[c.arm];
   let h='<h3>⚔️ 전투정보실 연결</h3>';
   if(A)h+='<p class="note">연결됨: <b>'+esc(A.name)+'</b> ('+esc(A.key)+') · 레벨 '+(A.level||'?')+' · 마지막 확인 '+armAgo(A.checked)+(A.upd?' · 게임에서 나온 때 '+armAgo(A.upd):'')+'<br>20분마다 전투정보실을 다시 읽어 레벨·장비·특성·평판을 맞춰요. 게임에서 <b>로그아웃해야</b> 전투정보실이 바뀌어요. 경험치·가방·은행·골드는 전투정보실에 없어서 게임 애드온으로 받아요.</p><button class="btn sm" data-a="armref">🔄 새로 고침</button> <button class="btn sm ghost" data-a="armnow">지금 자료로 다시 맞추기</button> <button class="btn sm ghost" data-a="armoff">연결 끊기</button>';
   else{h+='<p class="note">명단에 있는 캐릭터를 고르면 레벨과 착용 장비를 전투정보실에서 그대로 가져와요.</p>';
-    h+=keys.length?'<div class="chips" style="flex-wrap:wrap">'+keys.map(k=>'<button class="chip" data-a="armlink" data-k="'+esc(k)+'">'+esc(ARM[k].name)+' <span class="n">Lv'+(ARM[k].level||'?')+' '+esc(ARM[k].clsName||'')+'</span></button>').join('')+'</div>':'<p class="note">'+(ARM_OK?(ARM_ERR?'명단을 못 받았어요. 잠시 뒤 다시 받아요.':'아직 명단에 캐릭터가 없어요.'):'명단을 불러오는 중…')+'</p>'}
-  h+='<details class="fold"'+(ui.armreqOpen?' open':'')+'><summary>명단에 내 캐릭터가 없어요 → 여기서 바로 넣기</summary><p class="note">게임 캐릭터 <b>이름-서버</b>를 넣고 보내면, 전투정보실에서 진짜 있는 캐릭터인지 확인한 뒤 <b>20분 안에 자동으로</b> 명단에 들어가요.</p>'
-    +'<div class="armrq"><select class="inp" data-c="armrgn"><option value="kr">한국</option><option value="us">미국</option><option value="eu">유럽</option><option value="tw">대만</option></select><input class="inp" maxlength="40" autocomplete="off" placeholder="이름-서버 (예: 개추-피추)" data-c="armrqn"><button class="btn sm" data-a="armrq">명단에 넣기</button></div>'
-    +(ARMRQ.length?'<p class="note">보낸 것: '+ARMRQ.map(x=>'<b>'+esc(x)+'</b>').join(', ')+' · 들어가면 위 명단에 나타나요</p>':'')+'</details>';
+    h+=Object.keys(ARM).some(armOkK)?armPick('armlink'):'<p class="note">'+(ARM_OK?(ARM_ERR?'명단을 못 받았어요. 잠시 뒤 다시 받아요.':'아직 명단에 캐릭터가 없어요.'):'명단을 불러오는 중…')+'</p>'}
+  h+='<details class="fold"'+(ui.armreqOpen?' open':'')+'><summary>명단에 내 캐릭터가 없어요 → 여기서 바로 넣기</summary><p class="note">게임 캐릭터 <b>이름-서버</b>를 넣고 보내면, 전투정보실에서 진짜 있는 캐릭터인지 확인한 뒤 <b>보통 10분 안에 자동으로</b> 명단(장비 → 친구 칸)에 들어가요.</p>'
+    +armRqForm()+armRqHtml()+'</details>';
   return h}
 
 /* ===================== 퀘스트 상세 (할 일·모을 것·연계) — 필요할 때 불러옴 ===================== */
@@ -7244,7 +7353,18 @@ function cmpSheet(c,slot,id){const it=IT.get(+id);if(!it)return '';const {csp,w}
   h+=itActs(c,it.id);
   return h}
 /* ===== 👥 친구 장비 (전투정보실) ===== */
-function frList(c){return Object.keys(ARM).filter(k=>k!==c.arm&&ARM[k]&&ARM[k].gear&&CL.includes(ARM[k].cls))}
+function frList(c){return Object.keys(ARM).filter(k=>k!==c.arm&&armOkK(k)&&CL.includes(ARM[k].cls))}
+/* 짧은 명단으로 전문화 짐작 (장비 전체를 받기 전 · frGuess 와 같은 기준): 특성 나무 점수(tl) → 없으면/야성이면 역할(rl) */
+function frGuessL(L){const C=D_CLS[L.cls];if(!C)return null;const tl=L.tl||[];let tsp=null;
+  if(tl.length){const P=C.trees.map(n=>{const t=tl.find(x=>x[0]===n)||tl.find(x=>String(x[0]).startsWith(n)||n.startsWith(String(x[0])));return t?+t[1]||0:0});tsp=impSpec({cls:L.cls,spec:''},{tl:P});if(tsp&&!/^feral/.test(tsp))return tsp}
+  const role=L.rl||'';if(tsp)return role==='탱커'?'feral-bear':'feral-cat';
+  const S=C.specs.find(x=>ROLE[L.cls+'/'+x.id]===role)||C.specs.find(x=>/딜/.test(role)&&/딜/.test(ROLE[L.cls+'/'+x.id]||''))||C.specs[0];return S.id}
+/* 친구 전문화: 직접 고른 것 → 짧은 명단 짐작(전체를 받기 전후 같은 값이 나오게) → 전체 자료로 짐작 */
+function frSpec(k){const A=ARM[k];const L=ARML[k];return frSpOf(k,A.cls)||(L&&L.tl?frGuessL(L):A.gear?frGuess(A):frGuessL(L||A))}
+const frPinned=k=>!!(DB.frpin&&DB.frpin[k]&&DB.frpin[k].p);
+const frNew=L=>!!(L&&L.at&&Date.now()-Date.parse(L.at)<3*864e5);
+const rlN=x=>String(x||'').replace(/\s+/g,'').toLowerCase();
+const frRealm=k=>(ARML[k]&&ARML[k].realm)||(ARM[k]&&ARM[k].realm)||'';
 /* 친구 전문화: 전투정보실 특성 점수가 있으면 그걸로, 없으면 장비 능력치로 짐작 (바꿀 수 있음) */
 function frGuess(A){const C=D_CLS[A.cls];let tsp=null;if(A.tal&&A.tal.length){tsp=impSpec({cls:A.cls,spec:''},{tl:talTreePts(C,armTalM(A))});if(tsp&&!/^feral/.test(tsp))return tsp}const t={};Object.values(A.gear).forEach(g=>{const it=armItem(g);for(const k in it.st)t[k]=(t[k]||0)+it.st[k]});
   const role=(t.heal||0)>=8?'치유':((t.def||0)+(t.dodge||0)+(t.parry||0)+(t.block||0))>=6?'탱커':((t.int||0)+(t.sp||0)+(t.shadow||0)+(t.fire||0)+(t.frost||0)+(t.arcane||0)+(t.nature||0))>((t.str||0)+(t.agi||0)+(t.ap||0))?'원거리 딜':'근접 딜';
@@ -7252,7 +7372,7 @@ function frGuess(A){const C=D_CLS[A.cls];let tsp=null;if(A.tal&&A.tal.length){ts
   const S=C.specs.find(x=>ROLE[A.cls+'/'+x.id]===role)||C.specs.find(x=>/딜/.test(role)&&/딜/.test(ROLE[A.cls+'/'+x.id]||''))||C.specs[0];return S.id}
 /* 직접 고른 친구 전문화는 친구마다 기록 전체에 하나(DB.frsp[친구] = {s:전문화, t:고른 시각}) — 내 캐릭터를 바꿔도 그대로. 예전 기록(캐릭터별 c.frsp)도 읽음: 지금 캐릭터 것 → 다른 캐릭터 것 */
 function frSpOf(k,cls){const ok=x=>!!x&&!!D_CLS[cls]&&D_CLS[cls].specs.some(s=>s.id===x);const d=(DB.frsp||{})[k];if(d&&ok(d.s))return d.s;const c=me();if(c&&c.frsp&&ok(c.frsp[k]))return c.frsp[k];const o=DB.list.find(x=>x&&x.frsp&&ok(x.frsp[k]));return o?o.frsp[k]:null}
-function frChar(k){const A=ARM[k];const spec=frSpOf(k,A.cls)||frGuess(A);const eq={},eqv={};Object.values(A.gear).forEach(g=>{const s=ARM_SLOT[g.slot];if(s){const base=IT.get(g.id);armItem(g);eq[s]=g.id;if(base){const gs=armSt(g);if(varDiff(base,g.nm,gs))eqv[s]={id:g.id,nm:g.nm,st:gs}}}});
+function frChar(k){const A=ARM[k];const spec=frSpec(k);const eq={},eqv={};Object.values(A.gear).forEach(g=>{const s=ARM_SLOT[g.slot];if(s){const base=IT.get(g.id);armItem(g);eq[s]=g.id;if(base){const gs=armSt(g);if(varDiff(base,g.nm,gs))eqv[s]={id:g.id,nm:g.nm,st:gs}}}});
   return {cls:A.cls,spec,lv:A.level||1,race:(A.race||A.raceName)?armRace(A.race||A.raceName):A.race,eq,eqv,gmode:'heal',name:A.name,key:k}}
 function eqScore(c){const w=wOf(c);const eq={};SLOTS.forEach(([sl])=>{const it=eqIt(c,sl);if(it&&!offLocked(c,sl))eq[sl]=it.id});return SLOTS.reduce((a,[sl])=>a+(offLocked(c,sl)?0:sc(eqIt(c,sl),sl,w)),0)+setScoreEq(eq,w)+hitFix(c,w)}
 /* 적중 상한 구간 맞추기: wOf(c)는 지금 적중 합계 자리의 배수(상한 1% 앞 0.6 · 넘으면 0.15)를 모든 적중에 곱함 — 템 하나를 고를 땐 「다음 1%의 값」이라 맞지만,
@@ -7386,23 +7506,73 @@ function enView(c){if(!ENCH){enchLoad();return '<div class="card"><p class="note
   h+='<div class="card enintro">'+ahNote(c)+(ahPick(c)?'<div class="enbig"><span class="enic lg"></span><span class="m"><b>추천 마부 재료 다 사면</b><small>가방·은행에 있는 건 빼고 셌어요'+(allMiss?' · '+allMiss+'가지는 값 몰라서 빼고':'')+'</small></span><span class="r">'+ahG(all)+'</span></div>':'')
     +'<details class="enfaq"><summary>🙋 마법부여사가 아니면 어떻게 해요?</summary><ol class="ensteps sm"><li><i>1</i><span class="m"><b>재료 모으기</b><small>아래 칸마다 나온 재료를 경매장에서 사거나 모아요</small></span></li><li><i>2</i><span class="m"><b>마법부여사 찾기</b><small>교역 채널·도시에서 「마부 해 주실 분」을 찾아요</small></span></li><li><i>3</i><span class="m"><b>거래창에 올리기</b><small>재료를 건네고, 마부할 템을 거래창 맨 아래 「거래하지 않음」 칸에 올리면 거기에 걸어 줘요</small></span></li><li><i>4</i><span class="m"><b>수고비</b><small>조금 드리는 경우가 많아요</small></span></li></ol></details></div>';
   return h+cards.join('')}
-function frView(c){const ks=frList(c);if(!ARM_OK)return '<p class="note">전투정보실 자료를 불러오는 중…</p>';
-  if(!ks.length)return '<div class="card"><p class="note">전투정보실에 등록된 친구가 없어요. data/armory/chars.txt에 이름을 넣으면 20분마다 불러와요.</p></div>';
-  ui.fropen=ui.fropen||{};const mw=wOf(c);
+/* 👥 친구 칸 (공개용 2026-12-17): 위 「나」 카드 → 내 캐릭터 올리기(한 줄 공개 안내) → 찾기·서버·직업·전문화 거르기 → 즐겨찾기(⭐) 먼저 · 12명씩
+   카드 모양·눌러서 여는 내용(전문화 바꾸기·바꾸면 좋은 칸·내가 끼면 좋은 템·추천 목록 복사)은 예전 그대로 · 점수는 장비 전체를 받은 뒤 채움 */
+function frView(c){if(!ARM_OK)return '<p class="note">전투정보실 자료를 불러오는 중…</p>';
+  ui.fropen=ui.fropen||{};const all=frList(c);
   let h='<div class="card frme">'+clsIcon(c.cls)+'<span class="m"><b>나 ('+esc(c.name||CINFO[c.cls][0])+')</b><span>'+c.lv+' · '+esc((specOf(c)||{}).name||'')+' '+esc(CINFO[c.cls][0])+'</span></span><span class="frs"><b>'+Math.round(eqScore(c))+'</b><small>장비 점수</small></span></div>';
-  h+='<p class="note">전투정보실에 있는 친구 '+ks.length+'명 · 점수는 각자 직업·전문화 기준이라 같은 직업·전문화끼리 견줘야 정확해요 · 전투정보실은 로그아웃할 때 바뀌어요</p>';
-  h+=ks.map(k=>{const A=ARM[k];const fc=frChar(k);const C=D_CLS[fc.cls];const sp=C.specs.find(x=>x.id===fc.spec);const role=ROLE[fc.cls+'/'+fc.spec]||'';
-    const U=upgrades(fc,fc.lv,'ok');const tot=frScore(fc);const op=!!ui.fropen[k];
-    /* 내가 끼면 좋은 친구 템 */
+  h+=frReg(c);
+  if(!all.length)return h+'<div class="card"><p class="note">아직 친구 칸에 올라온 캐릭터가 없어요. 위에서 내 캐릭터를 올리면 다른 사람들 친구 칸에도 떠요.</p></div>';
+  return h+frBar(c,all)+'<div id="frlist">'+frListHtml(c)+'</div>'}
+/* 내 캐릭터 올리기: 내 캐릭터(전투정보실 연결)가 명단에 없으면 펼쳐 둠 · 있으면 한 줄 + 접어 둔 「다른 캐릭터 올리기」 */
+function frReg(c){const inR=!!(c.arm&&ARM[c.arm]);const pend=ARMRQ.length>0;const open=!inR||pend||ui.frregOpen;
+  const head=inR?'<span class="frrgh"><i>✅</i><b>내 캐릭터가 친구 칸에 올라가 있어요</b><small>'+esc(ARM[c.arm].name)+(frRealm(c.arm)?' · '+esc(frRealm(c.arm)):'')+' · 다른 사람 친구 칸에도 보여요</small></span>'
+    :'<span class="frrgh"><i>📝</i><b>친구 칸에 내 캐릭터 올리기</b><small>게임 캐릭터 이름-서버를 넣으면 확인 뒤 모두의 친구 칸에 떠요</small></span>';
+  return '<details class="card frrg'+(inR?' in':'')+'"'+(open?' open':'')+' data-k="frrg"><summary>'+head+'<span class="cv">⌄</span></summary><div class="frrgb">'+armRqForm()+armRqHtml()+'</div></details>'}
+/* 찾기·거르기 막대: 이름 찾기 · 서버 · 정렬 / 전체·⭐·🆕 / 직업 아이콘 / 직업을 고르면 전문화, 아니면 역할 */
+function frBase(c,all,skip){const q=rlN(ui.frq);const sv=ui.frsv||'';const f=ui.frf||'';return all.filter(k=>{const A=ARM[k];
+  if(q&&!rlN(A.name).includes(q)&&!k.includes(q))return false;if(sv&&rlN(frRealm(k))!==rlN(sv))return false;
+  if(f==='pin'&&!frPinned(k))return false;if(f==='new'&&!frNew(ARML[k]||A))return false;
+  if(skip!=='cl'&&ui.frcl&&A.cls!==ui.frcl)return false;
+  if(skip!=='cl'&&skip!=='ro'&&ui.frro){const sp=frSpec(k);if(ui.frcl?sp!==ui.frro:(ROLE[A.cls+'/'+sp]||'')!==ui.frro)return false}
+  return true})}
+const frFiltOn=()=>!!(ui.frq||ui.frsv||ui.frf||ui.frcl||ui.frro);
+function frBar(c,all){const mine=rlN(ahRealm(c));const SV={};all.forEach(k=>{const r=frRealm(k);if(r)SV[r]=(SV[r]||0)+1});
+  const svs=Object.keys(SV).sort((a,b)=>(rlN(b)===mine)-(rlN(a)===mine)||SV[b]-SV[a]||a.localeCompare(b,'ko'));
+  let h='<div class="frbar"><input class="inp frq" type="search" maxlength="24" autocomplete="off" placeholder="🔎 친구 이름 찾기" value="'+esc(ui.frq||'')+'" data-c="frq" aria-label="친구 이름 찾기">'
+    +'<select class="inp" data-c="frsv" aria-label="서버"><option value="">🏰 모든 서버</option>'+svs.map(r=>'<option value="'+esc(r)+'"'+(ui.frsv===r?' selected':'')+'>'+esc(r)+(rlN(r)===mine?' · 내 서버':'')+' ('+SV[r]+')</option>').join('')+'</select>'
+    +'<select class="inp" data-c="frso" aria-label="정렬">'+[['rec','추천 순'],['upd','최근 접속'],['lv','레벨 높은'],['new','새로 온'],['nm','이름']].map(([v,t])=>'<option value="'+v+'"'+((ui.frso||'rec')===v?' selected':'')+'>↕ '+t+'</option>').join('')+'</select></div>';
+  return h+'<div id="frchw">'+frChips(c,all)+'</div>'}
+function frChips(c,all){let h='';const B=frBase(c,all,'cl');const nPin=all.filter(frPinned).length,nNew=all.filter(k=>frNew(ARML[k]||ARM[k])).length;
+  h+='<div class="chips frchips"><button class="chip'+(!ui.frf?' on':'')+'" data-a="frf" data-k="">전체 <span class="n">'+all.length+'</span></button><button class="chip'+(ui.frf==='pin'?' on':'')+'" data-a="frf" data-k="pin">⭐ 즐겨찾기 <span class="n">'+nPin+'</span></button>'+(nNew?'<button class="chip'+(ui.frf==='new'?' on':'')+'" data-a="frf" data-k="new">🆕 새로 온 <span class="n">'+nNew+'</span></button>':'')+'</div>';
+  const CN={};B.forEach(k=>{const x=ARM[k].cls;CN[x]=(CN[x]||0)+1});
+  h+='<div class="frcls">'+CL.filter(x=>CN[x]||ui.frcl===x).map(x=>'<button class="frcl'+(ui.frcl===x?' on':'')+'" data-a="frcl" data-k="'+x+'" title="'+CINFO[x][0]+'">'+clsIcon(x)+'<small>'+(CN[x]||0)+'</small></button>').join('')+'</div>';
+  const B2=frBase(c,all,'ro');
+  if(ui.frcl){const C=D_CLS[ui.frcl];const SN={};B2.forEach(k=>{const sp=frSpec(k);SN[sp]=(SN[sp]||0)+1});
+    h+='<div class="chips frchips">'+C.specs.map(x=>'<button class="chip'+(ui.frro===x.id?' on':'')+'" data-a="frro" data-k="'+x.id+'">'+(RLEMO[ROLE[ui.frcl+'/'+x.id]]||'')+esc(x.name)+' <span class="n">'+(SN[x.id]||0)+'</span></button>').join('')+'</div>'}
+  else{const RN={};B2.forEach(k=>{const r=ROLE[ARM[k].cls+'/'+frSpec(k)]||'';RN[r]=(RN[r]||0)+1});
+    h+='<div class="chips frchips">'+['탱커','치유','근접 딜','원거리 딜'].map(r=>'<button class="chip'+(ui.frro===r?' on':'')+'" data-a="frro" data-k="'+r+'">'+(RLEMO[r]||'')+r+' <span class="n">'+(RN[r]||0)+'</span></button>').join('')+'</div>'}
+  return h}
+function frSort(c,K){const so=ui.frso||'rec';const mine=rlN(ahRealm(c));const T=k=>Date.parse((ARML[k]||ARM[k]).upd||'')||0;const at=k=>Date.parse((ARML[k]||ARM[k]).at||'')||0;const lv=k=>+ARM[k].level||0;
+  return K.slice().sort((a,b)=>(frPinned(b)-frPinned(a))||(so==='rec'?((rlN(frRealm(b))===mine)-(rlN(frRealm(a))===mine))||(T(b)-T(a)):so==='upd'?T(b)-T(a):so==='lv'?(lv(b)-lv(a))||(T(b)-T(a)):so==='new'?at(b)-at(a):String(ARM[a].name||'').localeCompare(String(ARM[b].name||''),'ko')))}
+function frListHtml(c){const all=frList(c);const K=frSort(c,frBase(c,all));const n=Math.max(12,ui.frn||12);const pg=K.slice(0,n);
+  let h='<p class="note frcnt">'+(K.length===all.length?'친구 '+all.length+'명':'친구 '+all.length+'명 중 <b>'+K.length+'명</b>')+' · 점수는 각자 직업·전문화 기준이라 같은 직업·전문화끼리 견줘야 정확해요 · 전투정보실은 로그아웃할 때 바뀌어요</p>';
+  if(!K.length)return h+'<div class="card"><p class="note">조건에 맞는 친구가 없어요 '+(frFiltOn()?'<button class="btn ghost sm" data-a="frclr">거르기 풀기</button>':'')+'</p></div>';
+  h+=pg.map(k=>frCard(c,k)).join('');
+  if(K.length>n)h+='<button class="btn ghost full frpg" data-a="frpg">'+(K.length-n)+'명 더 보기</button>';
+  armFullSoon(pg.filter(k=>!armHasFull(k)));frBadgeSoon();
+  return h}
+/* 친구 카드 계산 기억: 「바꾸면 좋은 칸」(upgrades)은 한 명에 0.1초쯤 — 12명이면 화면이 1초 넘게 멈춰서, 점수(빠름)만 바로 그리고 칸 수 표시는 한 명씩 나중에 채움 */
+const FRM=new Map();const frMKey=k=>k+'|'+((ARMF[k]||{})._t||'')+'|'+frSpec(k);
+function frMemo(k,needU){const key=frMKey(k);let m=FRM.get(key);if(!m){const fc=frChar(k);m={fc,tot:frScore(fc),U:null};if(FRM.size>400)FRM.clear();FRM.set(key,m)}if(needU&&!m.U)m.U=upgrades(m.fc,m.fc.lv,'ok');return m}
+const frBadge=U=>U.length?'<span class="tbg" title="바꾸면 좋은 칸">'+U.length+'</span>':'<span class="tok">✓</span>';
+let FRB_T=0;function frBadgeSoon(){clearTimeout(FRB_T);FRB_T=setTimeout(function step(){const e=[...document.querySelectorAll('.frbq[data-frb]')][0];if(!e)return;const k=e.dataset.frb;if(!armHasFull(k)){e.removeAttribute('data-frb');FRB_T=setTimeout(step,0);return}
+  const M=frMemo(k,true);document.querySelectorAll('.frbq[data-frb]').forEach(x=>{if(x.dataset.frb===k)x.outerHTML=frBadge(M.U)});FRB_T=setTimeout(step,30)},60)}
+function frPaint(){const c=me();if(!c)return;const box=document.getElementById('frlist');if(box)box.innerHTML=frListHtml(c);const ch=document.getElementById('frchw');if(ch)ch.innerHTML=frChips(c,frList(c));document.querySelectorAll('.armrqw').forEach(e=>{e.innerHTML=armRqIn()})}
+function frCard(c,k){const A=ARM[k];const L=ARML[k]||A;const full=armHasFull(k);const op=!!ui.fropen[k];const pin=frPinned(k);
+  const cls=A.cls;const C=D_CLS[cls];const spec=frSpec(k);const sp=C.specs.find(x=>x.id===spec);const role=ROLE[cls+'/'+spec]||'';const rl=frRealm(k);const ago=L.upd?armAgo(L.upd):A.checked?armAgo(A.checked):'';
+  let fc=null,U=null,tot=0;if(full){const M=frMemo(k,op);fc=M.fc;U=M.U;tot=M.tot}
+  let r='<div class="card frc'+(op?' open':'')+(pin?' pin':'')+'"><div class="frhw"><button class="frh" data-a="fro" data-k="'+esc(k)+'">'+clsIcon(cls)+'<span class="m"><b style="color:'+CINFO[cls][1]+'">'+esc(A.name||k)+(frNew(L)?' <em class="frnw">NEW</em>':'')+'</b><span>'+(A.level||'?')+' · '+esc(sp?sp.name:'')+' '+esc(CINFO[cls][0])+' '+(RLEMO[role]||'')+(rl?' · '+esc(rl):'')+(ago?' · '+ago:'')+'</span></span>'
+    +'<span class="frs"><b>'+(full?Math.round(tot):'…')+'</b><small>장비 점수</small></span>'+(full?(U?frBadge(U):'<span class="frbq" data-frb="'+esc(k)+'"></span>'):'')+'<span class="cv">'+(op?'⌃':'⌄')+'</span></button>'
+    +'<button class="frpin'+(pin?' on':'')+'" data-a="frpin" data-k="'+esc(k)+'" aria-label="'+(pin?'즐겨찾기 빼기':'즐겨찾기')+'" title="'+(pin?'즐겨찾기 빼기':'즐겨찾기 — 맨 위에 보여요')+'">'+(pin?'★':'☆')+'</button></div>';
+  if(op&&!full){r+='<p class="note">장비 불러오는 중…</p>';return r+'</div>'}
+  if(op){
     const mine=Object.entries(fc.eq).map(([s,id])=>{const it=IT.get(id);/* 내 레벨로 못 끼는 템(착용 레벨 위)은 뺌 — nr은 착용 레벨 없는 템 */if(!it||!usable(it,c)||(!it.nr&&(it.lv||1)>c.lv))return null;const b=bestSlot(it,c);return b&&b.g>.5?{it,b}:null}).filter(Boolean).sort((a,b)=>b.b.g-a.b.g);
-    let r='<div class="card frc'+(op?' open':'')+'"><button class="frh" data-a="fro" data-k="'+esc(k)+'">'+clsIcon(fc.cls)+'<span class="m"><b style="color:'+CINFO[fc.cls][1]+'">'+esc(A.name||k)+'</b><span>'+fc.lv+' · '+esc(sp?sp.name:'')+' '+esc(CINFO[fc.cls][0])+' '+(RLEMO[role]||'')+(A.checked?' · '+armAgo(A.checked):'')+'</span></span>'
-      +'<span class="frs"><b>'+Math.round(tot)+'</b><small>장비 점수</small></span>'+(U.length?'<span class="tbg" title="바꾸면 좋은 칸">'+U.length+'</span>':'<span class="tok">✓</span>')+'<span class="cv">'+(op?'⌃':'⌄')+'</span></button>';
-    if(op){r+='<div class="cmpsp frsp">'+C.specs.map(x=>'<button class="'+(x.id===fc.spec?'on':'')+'" data-a="frsp" data-k="'+esc(k)+'|'+x.id+'">'+(RLEMO[ROLE[fc.cls+'/'+x.id]]||'')+esc(x.name)+'</button>').join('')+'</div>';
+r+='<div class="cmpsp frsp">'+C.specs.map(x=>'<button class="'+(x.id===fc.spec?'on':'')+'" data-a="frsp" data-k="'+esc(k)+'|'+x.id+'">'+(RLEMO[ROLE[fc.cls+'/'+x.id]]||'')+esc(x.name)+'</button>').join('')+'</div>';
       r+='<h4>⬆️ '+esc(A.name)+'님이 바꾸면 좋은 칸 '+(U.length?U.length+'개':'')+'</h4>'+(U.length?U.slice(0,ui.frmore===k?20:4).map(x=>{const cur=eqIt(fc,x.slot);return '<div class="frr"><span class="sl">'+SLOT_KO[x.slot]+'</span><span class="m"><span class="fo">'+(cur?esc(cur.nm):'비어 있음')+' →</span><b>'+itName(x.it)+'</b><small>'+esc(srcTxt(x.it,1))+'</small></span>'+gainTag(x.g,x.base,!cur)+'</div>'}).join('')+(U.length>4&&ui.frmore!==k?'<button class="btn ghost sm" data-a="frmore" data-k="'+esc(k)+'">'+(U.length-4)+'개 더</button>':''):'<p class="note">지금 레벨에서 바꿀 게 없어요 👍</p>');
       r+='<h4>🎁 내가 끼면 좋은 '+esc(A.name)+'님 템</h4>'+(mine.length?mine.slice(0,3).map(x=>'<div class="frr tap" data-a="cmpq" data-k="'+x.b.s+':'+x.it.id+'"><span class="sl">'+SLOT_KO[x.b.s]+'</span><span class="m"><b>'+itName(x.it)+'</b><small>나한테 '+(eqIt(c,x.b.s)?esc(eqIt(c,x.b.s).nm)+'보다':'빈 칸에')+'</small></span>'+gainTag(x.b.g,x.b.base,x.b.empty)+'</div>').join(''):'<p class="note">'+esc(A.name)+'님 템 중 나한테 더 좋은 건 없어요.</p>');
       r+='<div class="cmpa"><button class="btn sm" data-a="frcopy" data-k="'+esc(k)+'">📋 추천 목록 복사</button></div>'}
-    return r+'</div>'}).join('');
-  return h}
+  return r+'</div>'}
 function frText(k){const A=ARM[k];const fc=frChar(k);const U=upgrades(fc,fc.lv,'ok').slice(0,6);const sp=D_CLS[fc.cls].specs.find(x=>x.id===fc.spec);
   return '['+A.name+' '+fc.lv+' '+(sp?sp.name:'')+' '+CINFO[fc.cls][0]+'] 바꾸면 좋은 장비\n'+(U.length?U.map(x=>'· '+SLOT_KO[x.slot]+': '+x.it.nm+' (+'+(x.g>=10?Math.round(x.g):x.g.toFixed(1))+'점) — '+srcTxt(x.it,1)).join('\n'):'· 지금은 없어요')+'\n— 와포 도우미'}
 function cmpSearch(c){const q=(ui.csrch||'').replace(/\s+/g,'');if(q.length<1)return '';const L=ITEMS.filter(it=>it.nm.replace(/\s+/g,'').includes(q)).sort((a,b)=>(usable(b,c)?1:0)-(usable(a,c)?1:0)||b.lv-a.lv).slice(0,8);
@@ -7431,8 +7601,8 @@ function setBlk(S,of,ofn){const pre=o=>{let p=o.parts[0]||'';for(const pn of o.p
    같은 이름의 툴팁 세트(옛 자료)는 목록에서 빼고, 그 세트로 묶였던 번호(setBlk)도 부위로 옮김 · 효과 능력치는 같은 글의 툴팁 세트 값, 없으면 setStJs */
 function setGame(S,of,ofn,byNm){const G={};
   if(typeof GSETS!=='undefined'&&GSETS&&GSETS.s){const xs=new Set(Object.entries(GSETS.x||{}).filter(([id])=>IT.has(+id)).map(([,sid])=>String(sid)));for(const [k,v] of Object.entries(GSETS.s)){const it=(v[1]||[]).map(x=>[+x[0],x[1]||'']).filter(x=>x[0]);if(it.some(x=>IT.has(x[0]))||xs.has(k))G[k]={n:v[0],it,fx:v[2]||[],api:1,xt:[]}}}
-  if(typeof ARM!=='undefined'&&ARM){const L={};for(const A of Object.values(ARM))for(const [k,g] of Object.entries((A&&A.sets)||{}))if(g&&Array.isArray(g.it)&&g.it.length)(L[k]=L[k]||[]).push(g);
-    for(const [k,gs] of Object.entries(L)){gs.sort((a,b)=>b.it.length-a.it.length);let b=G[k];if(!b){const g=gs[0];b=G[k]={n:g.n,it:g.it.map(x=>[+x[0],x[1]||'']).filter(x=>x[0]),fx:g.fx||[],xt:[]}}
+  if(typeof ARM!=='undefined'&&ARM){/* 명단 전체 세트(list.json sets — 조각 많은 것 먼저, 이미 줄 세움) */const L=armSetsAll();
+    for(const [k,gs] of Object.entries(L)){let b=G[k];if(!b){const g=gs[0];b=G[k]={n:g.n,it:g.it.map(x=>[+x[0],x[1]||'']).filter(x=>x[0]),fx:g.fx||[],xt:[]}}
       for(const g of gs)for(const x of g.it){const id=+x[0];if(id&&!b.it.some(y=>y[0]===id)&&!b.xt.some(y=>y[0]===id))b.xt.push([id,x[1]||''])}}}
   if(!Object.keys(G).length)return;const T=new Map();S.forEach(o=>o.bon.forEach(b=>{if(b[2]&&Object.keys(b[2]).length)T.set(setTx(b[1]),b[2])}));
   const lw=n=>String(n||'').trim().split(/\s+/).pop();
@@ -7455,7 +7625,7 @@ function setGame(S,of,ofn,byNm){const G={};
   /* 템마다 확인한 세트(GSETS.x — 목록엔 없는 같은 세트 다른 번호) · 세트 이름을 닮았지만 세트가 아닌 템(GSETS.no → null: 이름으로도 안 묶음) */
   if(typeof GSETS!=='undefined'&&GSETS){const byG=new Map(GS.map(o=>[o.gid,o]));
     for(const [id,sid] of Object.entries(GSETS.x||{})){const it=IT.get(+id),o=byG.get(+sid);if(!it||!o||of[id]===o)continue;const i=slotIx(o,it);if(i>=0){of[id]=o;o.pk.set(it.id,i)}}
-    const armIn=new Set();for(const A of Object.values((typeof ARM!=='undefined'&&ARM)||{}))for(const g of Object.values((A&&A.sets)||{}))(g.it||[]).forEach(x=>armIn.add(+x[0]));
+    const armIn=new Set();for(const gs of Object.values(typeof ARM!=='undefined'&&ARM?armSetsAll():{}))for(const g of gs)(g.it||[]).forEach(x=>armIn.add(+x[0]));
     for(const id of GSETS.no||[])if(!armIn.has(+id))of[id]=null/* 전투정보실에서 세트로 나온 번호는 그대로 */}}
 /* 세트 효과 글 정리: 게임 글 앞의 「(2) 세트:」·「세트 효과:」 빼기 · 「-60초만큼 감소」(두 번 줄이는 말) → 「60초 감소」 · 「10.0초」 → 「10초」 */
 const setTx=t=>String(t||'').replace(/^\(\d+\)\s*/,'').replace(/^세트(?:\s*효과)?\s*:\s*/,'').replace(/-(\d+(?:\.\d+)?)\s*(초|분|%)만큼 감소/g,(m,n,u)=>(+n)+u+' 감소').replace(/(\d+)\.0(초|분)/g,'$1$2').trim();
@@ -7621,8 +7791,8 @@ function onboard(){const d=ui.onb;const C=d.cls?D_CLS[d.cls]:null;const first=!D
   if(!first)h='<header class="top"><button class="x" data-a="onb-x" aria-label="닫기">✕</button><b style="flex:1">새 캐릭터 만들기</b></header>';
   /* 처음 여는 기기(특히 홈 화면에 깐 앱): 다른 기기 기록을 한 번에 가져오기 */
   if(first)h+='<div class="step card"><div class="q">📱💻 다른 기기에서 쓰던 기록이 있나요?</div><p class="note">다른 기기의 「내 캐릭터 → 휴대폰·컴퓨터 자동 연동」에서 <b>🔗 링크 복사</b>를 누른 뒤(카톡 「나와의 채팅」으로 받아 복사해도 돼요) 아래 버튼을 누르면 캐릭터·장비·끝낸 퀘스트를 그대로 가져와요.</p><button class="btn full" data-a="sypaste">📋 복사한 코드로 연결</button><input style="margin-top:6px" class="inp" autocomplete="off" autocapitalize="characters" placeholder="또는 연동 코드 직접 넣기 (예: t1234…-7K3Q…)" data-c="syjoin"><button class="btn ghost full" style="margin-top:6px" data-a="syjn">코드로 연결</button></div>';
-  const ak=Object.keys(ARM).filter(k=>ARM[k]&&ARM[k].gear);
-  if(ak.length)h+='<div class="step card"><div class="q">⚔️ 전투정보실에서 불러오기</div><p class="note">명단에 있으면 누르기만 하면 종족·직업·레벨·장비가 채워져요. 전문화만 골라 주세요.</p><div class="chips" style="flex-wrap:wrap">'+ak.map(k=>'<button class="chip'+(d.arm===k?' on':'')+'" data-a="onb-arm" data-k="'+esc(k)+'">'+esc(ARM[k].name)+' <span class="n">Lv'+(ARM[k].level||'?')+' '+esc(ARM[k].clsName||'')+'</span></button>').join('')+'</div></div>';
+  /* 공개용: 명단이 길면 이름 찾기 + 맞는 것만 (armPick) */
+  if(Object.keys(ARM).some(armOkK))h+='<div class="step card"><div class="q">⚔️ 전투정보실에서 불러오기</div><p class="note">명단에 있으면 누르기만 하면 종족·직업·레벨·장비가 채워져요. 전문화만 골라 주세요.</p>'+armPick('onb-arm',d.arm)+'</div>';
   h+='<div class="step"><div class="q"><span>1</span>캐릭터 이름 <small class="mute">(안 써도 돼요)</small></div><input class="inp" maxlength="12" placeholder="예: 용현사제" value="'+esc(d.name)+'" data-c="onb-name"></div>';
   h+='<div class="step"><div class="q"><span>2</span>종족</div><div class="grid2">'+RACES.map(r=>'<button class="pick'+(d.race===r[0]?' on':'')+'" data-a="onb-race" data-k="'+r[0]+'"><span class="ic sm" style="background-image:url('+ICO(r[2])+')"></span>'+r[1]+'</button>').join('')+'</div><p class="note">종족에 따라 1~11레벨 시작 지역(엘윈 숲 · 던 모로 · 텔드랏실 · 제프라스 섬) 퀘스트가 달라지고, 고를 수 있는 직업도 달라요.</p></div>';
   const okc=d.race?RACE_CLS[d.race]:CL;h+='<div class="step"><div class="q"><span>3</span>직업</div><div class="grid3">'+CL.map(k=>{const ok=okc.includes(k);return '<button class="pick'+(d.cls===k?' on':'')+'"'+(ok?' data-a="onb-cls" data-k="'+k+'"':' disabled style="opacity:.3"')+'>'+clsIcon(k)+'<span style="color:'+CINFO[k][1]+'">'+CINFO[k][0]+'</span>'+(ok?'':'<small>이 종족 불가</small>')+'</button>'}).join('')+'</div></div>';
@@ -14552,8 +14722,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='onb-spec'){o.spec=k;rerender(true);return}
   if(a==='onb-lv-'||a==='onb-lv+'){o.lv=Math.max(1,Math.min(60,(+o.lv||1)+(a==='onb-lv+'?1:-1)));rerender(true);return}
   if(a==='onb-x'){ui.onb=null;rerender();return}
-  if(a==='onb-arm'){const A=ARM[k];if(A){o.arm=k;o.name=A.name;if(CL.includes(A.cls)){o.cls=A.cls;o.spec=''}const ar=armRace(A.race);/* 모르는 종족이거나 그 직업이 안 되는 종족이면 비워 두고 고르게 */o.race=ar&&(!o.cls||(RACE_CLS[ar]||[]).includes(o.cls))?ar:'';o.lv=+A.level||o.lv}rerender(true);return}
-  if(a==='onb-go'){if(!(o.race&&o.cls&&o.spec)||!(RACE_CLS[o.race]||[]).includes(o.cls))return;const n={id:newId(),name:(o.name||'').trim(),race:o.race,cls:o.cls,spec:o.spec,lv:Math.max(1,Math.min(60,+o.lv||1)),eq:{},fq:{},dq:{}};DB.list.push(n);DB.cur=n.id;if(o.arm){n.arm=o.arm;armApply(n,true);n.spec=o.spec}save();ui.onb=null;ui.tab='home';ui.sheet=null;ui.dg=dgRunOf(me())/* 앞 캐릭터가 보던 던전이 남지 않게(pick과 같게) */;render();window.scrollTo(0,0);toast('캐릭터를 만들었어요');return}
+  if(a==='onb-arm'){const A=ARM[k];if(A){armFull([k]);o.arm=k;o.name=A.name;if(CL.includes(A.cls)){o.cls=A.cls;o.spec=''}const ar=armRace(A.race);/* 모르는 종족이거나 그 직업이 안 되는 종족이면 비워 두고 고르게 */o.race=ar&&(!o.cls||(RACE_CLS[ar]||[]).includes(o.cls))?ar:'';o.lv=+A.level||o.lv}rerender(true);return}
+  if(a==='onb-go'){if(!(o.race&&o.cls&&o.spec)||!(RACE_CLS[o.race]||[]).includes(o.cls))return;const n={id:newId(),name:(o.name||'').trim(),race:o.race,cls:o.cls,spec:o.spec,lv:Math.max(1,Math.min(60,+o.lv||1)),eq:{},fq:{},dq:{}};DB.list.push(n);DB.cur=n.id;if(o.arm){n.arm=o.arm;const sp=o.spec,go=()=>{armApply(n,true);n.spec=sp};/* 장비 전체 자료를 아직 못 받았으면 받은 뒤 채움 */if(armHasFull(o.arm))go();else armNeed(o.arm).then(ok=>{if(ok&&DB.list.includes(n)){go();save();rerender(true)}})}save();ui.onb=null;ui.tab='home';ui.sheet=null;ui.dg=dgRunOf(me())/* 앞 캐릭터가 보던 던전이 남지 않게(pick과 같게) */;render();window.scrollTo(0,0);toast('캐릭터를 만들었어요');return}
   /* 시험용 칸 처음 상태로 — 캐릭터를 다 지운 처음 화면에서도 되게 if(!c) 위로 */
   if(a==='qareset'){if(!QA)return;DB=QA_DB();saveRaw();ui.onb=null;toast('시험용 칸을 처음 상태로 돌렸어요');rerender();return}
   if(!c)return;
@@ -14692,7 +14862,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   /* 게임에 없는 종족·직업 조합(RACE_CLS)은 알림으로 막고 저장 안 함 — 예전엔 처음 화면만 막고 캐릭터 창에선 노움 주술사 등이 저장됐음 (상대 쪽은 저절로 안 바꿈) */
   const rcNo=(r,cl)=>{if(!RACE_CLS[r]||!cl||RACE_CLS[r].includes(cl))return false;toast(((RACES.find(x=>x[0]===r)||[])[1]||r)+' '+((CINFO[cl]||[])[0]||cl)+' 조합은 게임에서 만들 수 없어요');return true};
   if(a==='crace'){if(rcNo(k,c.cls))return;c.race=k;save();rerender(true);return}
-  if(a==='armlink'){c.arm=k;armApply(c,false,true);rerender(true);return}
+  if(a==='armlink'){c.arm=k;if(armHasFull(k)){armApply(c,false,true);rerender(true);return}save();rerender(true);toast('장비 불러오는 중…');armNeed(k).then(ok=>{if(c.arm!==k)return;if(ok)armApply(c,false,true);else toast('장비를 아직 못 받았어요 · 잠시 뒤 자동으로 맞춰요');rerender(true)});return}
   if(a==='armnow'){armApply(c);rerender(true);return}
   if(a==='armoff'){delete c.arm;save();rerender(true);return}
   if(a==='ccls'){if(c.cls!==k&&rcNo(c.race,k))return;if(c.cls!==k){const s1o=c.spec,s2o=c.spec2;c.cls=k;c.spec=D_CLS[k].specs[0].id;c.spec2=null;c.tal2=null;c.eq={};rmgSp(c,s1o,s2o);save()}rerender(true);return}
@@ -14758,7 +14928,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='sygo'){if(SBX){toast(SBX_SY);return}toast('맞추는 중…');syPull().then(()=>{toast(SY.err?SY.err:'맞췄어요');rerender(true)});return}
   if(a==='syoff'){SY={};_syK=null;sySave();toast('연결을 끊었어요');rerender(true);return}
   if(a==='symk'){if(SBX){toast(SBX_SY);return}toast('연동 코드를 만드는 중…');syMake().then(ok=>{ui.syqr=ok&&isPC();toast(ok?'만들었어요! 다른 기기에서 링크를 열거나 QR을 찍어 주세요':'만들지 못했어요');rerender(true)});return}
-  if(a==='armrq'){const n=(document.querySelector('[data-c=armrqn]')||{}).value||'',rg=(document.querySelector('[data-c=armrgn]')||{}).value||'kr';ui.armreqOpen=1;armReq(rg,n).then(m=>{toast(m);rerender(true)});return}
+  if(a==='armrq'){const f=b.closest('.armrq')||document;const n=(f.querySelector('[data-c=armrqn]')||{}).value||'',rg=(f.querySelector('[data-c=armrgn]')||{}).value||'kr';ui.armreqOpen=1;armReq(rg,n).then(m=>{toast(m);rerender(true)});return}
   if(a==='sycp'){const t=syLink();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('링크를 복사했어요 · 다른 기기에서 열면 연결돼요'),()=>{prompt('이 링크를 복사하세요',t)});return}
   if(a==='syqr'){ui.syqr=!ui.syqr;rerender(true);return}
   if(a==='bkin'){const t=document.querySelector('[data-c=bkin]');if(t&&t.value.trim())bkImport(t.value,k);else toast('코드를 먼저 붙여 넣으세요');return}
@@ -14907,6 +15077,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='fro'){ui.fropen=ui.fropen||{};ui.fropen[k]=!ui.fropen[k];rerender(true);return}
   if(a==='frsp'){const [kk,sp]=k.split('|');DB.frsp=DB.frsp||{};DB.frsp[kk]={s:sp,t:Date.now()};/* 예전 앱(다른 기기)도 읽게 지금 캐릭터 c.frsp에도 */c.frsp=c.frsp||{};c.frsp[kk]=sp;save();rerender(true);return}
   if(a==='frmore'){ui.frmore=k;rerender(true);return}
+  /* 친구 칸 찾기·거르기·⭐ (공개용) */
+  if(a==='frpin'){DB.frpin=DB.frpin||{};const on=!frPinned(k);DB.frpin[k]={p:on?1:0,t:Date.now()};save();toast(on?'⭐ 즐겨찾기 · 맨 위에 보여요':'즐겨찾기에서 뺐어요');rerender(true);return}
+  if(a==='frf'){ui.frf=ui.frf===k?'':(k||'');ui.frn=12;rerender(true);return}
+  if(a==='frcl'){ui.frcl=ui.frcl===k?'':k;ui.frro='';ui.frn=12;rerender(true);return}
+  if(a==='frro'){ui.frro=ui.frro===k?'':k;ui.frn=12;rerender(true);return}
+  if(a==='frpg'){ui.frn=Math.max(12,ui.frn||12)+12;frPaint();return}
+  if(a==='frclr'){ui.frq='';ui.frsv='';ui.frf='';ui.frcl='';ui.frro='';ui.frn=12;rerender(true);return}
   if(a==='libck'){c.lib=c.lib||{};if(c.lib[k])delete c.lib[k];else c.lib[k]=1;save();rerender(true);return}
   if(a==='dmob'){ui.dmob=ui.dmob===0?1:0;rerender(true);return}
   if(a==='dgrp'){ui.dgrp=ui.dgrp===0?1:0;rerender(true);return}
@@ -15070,7 +15247,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='unequip'){delete c.eq[k];save();rerender(true);return}
 });
 document.addEventListener('toggle',e=>{const t=e.target;if(t.classList&&t.classList.contains('qf')){if(t.open)ui.qopen=t.dataset.k;else if(ui.qopen===t.dataset.k)ui.qopen=null}},true);
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.k==='frrg'&&d.classList.contains('in'))ui.frregOpen=d.open},true);
 document.addEventListener('change',e=>{const t=e.target;const f=t.dataset.c;if(!f)return;const c=me();
+  if(f==='frsv'||f==='frso'){ui[f]=t.value;ui.frn=12;rerender(true);return}
   if(f==='gcin'&&c){const k=t.dataset.k;const v=String(t.value||'').trim();c.gcIn=c.gcIn||{};if(v==='')delete c.gcIn[k];else if(k==='def')c.gcIn[k]=v.replace(/[^\d.,\s]/g,'');else{/* 「1,500」처럼 쉼표·띄어쓰기는 빼고 숫자로 — 숫자가 아니면 저장 안 하고 알림(예전엔 글자 그대로 저장돼 말없이 무시) */const s2=v.replace(/[,\s]/g,''),n=s2===''?NaN:+s2;if(isFinite(n))c.gcIn[k]=n;else{delete c.gcIn[k];toast('숫자만 넣어 주세요')}}save();rerender(true);return}
   if(f==='onb-name'){ui.onb.name=t.value;return}
   if(f==='onb-lv'){ui.onb.lv=Math.max(1,Math.min(60,parseInt(t.value)||1));rerender(true);return}
@@ -15096,6 +15275,8 @@ document.addEventListener('change',e=>{const t=e.target;const f=t.dataset.c;if(!
 let srchT=null;
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.c==='cmpslot'){const c=me();if(!c||!t.value)return;ui.cmpslot=t.value;c.cmp=bestFor(c,t.value,c.lv,ui.ifil).slice(0,3).map(x=>x.it.id);save();rerender(true)}});
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.c==='onb-name'){ui.onb.name=t.value;return}
+  if(t.dataset.c==='frq'){ui.frq=t.value;ui.frn=12;clearTimeout(srchT);srchT=setTimeout(frPaint,250);return}
+  if(t.dataset.c==='armfind'){const act=t.dataset.k;ui.armfq=ui.armfq||{};ui.armfq[act]=t.value;clearTimeout(srchT);srchT=setTimeout(()=>{const box=document.getElementById('armpk-'+act);if(box)box.innerHTML=armPickChips(act,t.value,act==='onb-arm'&&ui.onb?ui.onb.arm:'')},200);return}
   if(t.dataset.c==='impta'){ui.impraw=t.value;ui.imp=impParse(t.value);const b=document.getElementById('impres');const c=me();if(b&&c)b.innerHTML=impPreview(c);return}
   if(t.dataset.c==='qsrch'){ui.qsrch=t.value;clearTimeout(srchT);srchT=setTimeout(()=>{const box=document.getElementById('qsres'),bd=document.getElementById('qbody');const c=me();if(!box||!c)return;const q=ui.qsrch.trim();box.innerHTML=q?qSearchHtml(c,q):'';if(bd)bd.hidden=!!q},250);return}
   if(t.dataset.c==='ahq'){ui.ahq=t.value;ui.ahI=null;clearTimeout(srchT);srchT=setTimeout(()=>{const b=document.getElementById('ahres');const c=me();if(!b||!c)return;const vb=document.getElementById('ahvb');/* 다른 칸: 검색어를 지우면 원래 칸으로 */if(vb&&!(ui.ahq||'').trim()){rerender(true);return}let x=(vb?ahSxHead(ui.ahv):'')+ahFindRes(c);if(vb)vb.hidden=true;const sd=document.getElementById('ahside'),H=ahHouse(c);/* PC: 오른쪽 칸도 새 목록 첫 줄로 */if(sd&&H&&ahWide()){const P1=ahPk1(x);x=P1[0];sd.outerHTML=ahSide(c,H.k,ahStats(H.k)||new Map(),P1[1])}b.innerHTML=x},250);return}

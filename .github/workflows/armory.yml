@@ -7,7 +7,7 @@ on:
     - cron: '7,37 * * * *'
   push:
     branches: [main]   # 다른 작업 가지에 봇 커밋이 쌓이지 않게 main 에서만
-    paths: ['data/armory/chars.txt', 'tools/armory-sync.mjs', '.github/workflows/armory.yml']
+    paths: ['data/armory/chars.txt', 'tools/armory-sync.mjs', 'tools/armory-req.mjs', '.github/workflows/armory.yml']
 permissions:
   contents: write
 concurrency:
@@ -22,23 +22,39 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - name: 20분마다 불러오기
+        # 공개용(2026-12-17): 캐릭터가 많으면 한 번에 다 읽지 않음(armory-sync 가 11분 안에서 오래된 것부터) · 쉬는 시간은 20분에서 일한 시간을 뺀 만큼
+        env:
+          ARM_SCHED: ${{ runner.temp }}/armsched.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           end=0; [ "$GITHUB_REF" = "refs/heads/main" ] && end=$(( $(date +%s) + 340*60 ))
-          n=0
-          while :; do
-            n=$((n+1)); echo "::group::$n번째 $(date -u +%H:%M)"
-            git pull -q --rebase || { git rebase --abort 2>/dev/null; git fetch -q origin "$GITHUB_REF_NAME"; git reset -q --hard "origin/$GITHUB_REF_NAME"; }
-            node tools/armory-req.mjs || true
-            node tools/armory-sync.mjs || echo "불러오기 실패(다음에 다시)"
+          pull(){ git pull -q --rebase || { git rebase --abort 2>/dev/null; git fetch -q origin "$GITHUB_REF_NAME"; git reset -q --hard "origin/$GITHUB_REF_NAME"; }; }
+          up(){
             git add data/armory
             if ! git diff --cached --quiet; then
               git commit -q -m "전투정보실 갱신"
               ok=0; for i in 1 2 3 4; do git pull -q --rebase && git push -q && { ok=1; break; }; git rebase --abort 2>/dev/null; sleep $((i*15)); done
               [ $ok = 1 ] || { echo "올리기 실패 — 다음에 다시"; git fetch -q origin "$GITHUB_REF_NAME"; git reset -q --hard "origin/$GITHUB_REF_NAME"; }
-            else echo "바뀐 것 없음"; fi
+            else echo "바뀐 것 없음"; fi; }
+          n=0
+          while :; do
+            n=$((n+1)); st=$(date +%s); echo "::group::$n번째 $(date -u +%H:%M)"
+            pull
+            node tools/armory-req.mjs || true
+            node tools/armory-sync.mjs || echo "불러오기 실패(다음에 다시)"
+            up
             echo "::endgroup::"
-            [ $(( $(date +%s) + 20*60 )) -lt $end ] || break
-            sleep 1200
+            # 쉬는 동안 5분마다 새 등록 요청만 확인 — 새 캐릭터가 들어오면 그 캐릭터만 바로 읽음(처음 온 사람이 20분씩 기다리지 않게)
+            while :; do
+              left=$(( 1200 - ($(date +%s) - st) )); [ $left -le 30 ] && break
+              w=$left; [ $w -gt 300 ] && w=300
+              [ $(( $(date +%s) + w )) -lt $end ] || break 2
+              sleep $w
+              pull
+              node tools/armory-req.mjs || true
+              if ! git diff --quiet -- data/armory/chars.txt; then echo "새 캐릭터 $(date -u +%H:%M)"; node tools/armory-sync.mjs || true; fi
+              up
+            done
+            [ $(( $(date +%s) + 60 )) -lt $end ] || break
           done
