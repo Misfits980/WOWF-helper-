@@ -2478,7 +2478,7 @@ function endHome(c){const R=typeof D_METH!=='undefined'&&D_METH.road;if(!QDB)qdb
     S.push([ok(ub),'inv_misc_key_08','상층 열쇠 「승천의 인장」',qs(ub,R.ubrs.lv)]);
     S.push([ok(on),'inv_misc_head_dragon_01','오닉시아 입장 「비룡불꽃 아뮬렛」',qs(on,R.ony.lv)]);
     S.push([false,'inv_chest_cloth_03','0.5티어 연계','0티어 세트를 내고 바꾸는 4부 연계']);
-    if(X&&X.T.q){const N=X.T.q.length,n=X.T.q.filter(r=>(P[r[0]]|0)===3).length;S.push([!!N&&n===N,'inv_helmet_10','T1 부위 퀘스트'+(X.st?' 「'+esc(X.st[0])+'」':''),n+'/'+N+' 받음'])}}
+    if(X&&X.T.q){const N=X.T.q.length,n=X.T.q.filter(r=>(P[r[0]]|0)===3).length;S.push([!!N&&n===N,'inv_helmet_10','T1 부위 퀘스트'+(X.st?' 「'+esc(((typeof t1Var==='function'&&t1SetOf(t1Var(c.cls,c.spec)))||{}).n||X.st[0])+'」':''),n+'/'+N+' 받음'])}}
   const dn=S.filter(x=>x[0]).length,nx=S.findIndex(x=>!x[0]);
   let h='<div class="card hq hend"><div class="hd"><h3><img class="hic" src="img/ui-target.png" alt="">만렙 할 일</h3><button class="more" data-a="mgo" data-k="quest:eff">'+(S.length?'<b>'+dn+'/'+S.length+'</b> ':'')+'전부 ›</button></div>';
   if(!S.length)return h+'<p class="note">퀘스트 자료를 불러오는 중이에요…</p></div>';
@@ -6419,7 +6419,7 @@ function t1How(c){const T=D_METH.t1||{},ST=T.sets||{};if(!T.tok)return '';const 
 function methRaid(c){const R=typeof D_METH!=='undefined'&&D_METH.raid;if(!R||!R.r)return '';const n=rlList(c.cls).L.filter(o=>o.m).length;
   const body=raidLoot(c,c.cls)+t1How(c)
     +'<button class="lnk rlgo" data-a="mgo" data-k="gear:raid">내 특성 적중 목표 · 레이드 전 BiS는 장비 탭 「레이드」 ›</button>'
-    +'<p class="mute src">'+(R.note?esc(R.note)+' · ':'')+'Method 1페이즈 레이드 전리품('+esc(R.d)+') · '+mLink(R.u)+'</p>';
+    +'<p class="mute src">'+(R.note?esc(R.note)+' · ':'')+'Method 1페이즈 레이드 전리품('+esc(R.d)+') · 우두머리·템 한글 이름은 와포 한글 도감 · 떨어질 확률은 아직 어느 도감에도 없어요 · '+mLink(R.u)+'</p>';
   return '<div class="card ktip kmeth krl">'+mFold('raid','<b>🐉 1페이즈 레이드 전리품</b> <small class="mute">내 것 '+n+'개 · 하이잘 정상 · 지하굴 · 오닉시아</small>',body)+'</div>'}
 /* ⚔️ 레이드 준비 (사용자 2026-12-12 「레이드를 위해 적중이랑 그런 프리셋 그리고 아이템 bis추천도 준비해두자」) — 장비 탭 「레이드」.
    특성을 고르면 ① 레이드 우두머리 기준 목표(적중·주문 적중·숙련·방어 숙련 등)와 능력치 순서 = 프리셋, 내 특성이면 지금 값과 「레이드 우두머리 기준 켜기」(c.hitT, 바꿀 것 점수에 씀)
@@ -6516,7 +6516,7 @@ function raidPrep(c){const B=typeof D_METH!=='undefined'&&D_METH.bis;if(!B||!B.s
   const RLh=RD&&RD.r&&tb0==='l'?raidLoot(c,cls):'';const myg=Object.keys((D_METH.t1||{}).sets||{}).find(x=>(D_METH.t1.sets[x][1]||[]).includes(cls));
   const Lh=RD&&RD.r?(raidLoot.t1?'':t1Go(c,cls,myg,(D_METH.t1||{}).sets||{}))+'<p class="note">새 레이드 템은 능력치가 아직 공개 안 된 게 많아 순위는 없어요.</p>'+RLh
       +'<button class="lnk rlgo" data-a="mgo" data-k="quest:tier">T1 증표 → 세트 바꾸는 퀘스트는 퀘스트 탭 「티어」 ›</button>'
-      +'<p class="mute src">Method 1페이즈 레이드 전리품('+esc(RD.d)+') · 한글 이름은 앱 던전 자료에 있는 것만 · '+mLink(RD.u)+'</p>':'<p class="note">레이드 템 자료가 아직 없어요.</p>';
+      +'<p class="mute src">Method 1페이즈 레이드 전리품('+esc(RD.d)+') · 우두머리·템 한글 이름은 와포 한글 도감(못 찾은 몇 개는 영어) · 떨어질 확률은 아직 어느 도감에도 없어요 · '+mLink(RD.u)+'</p>':'<p class="note">레이드 템 자료가 아직 없어요.</p>';
   /* ④ T1 세트 (2026-12-17) — 탭 숫자: 내 직업이면 착용 수, 아니면 조각 수 */
   const t1v=t1Var(cls,sp),t1o=t1SetOf(t1v);const tv=!t1v?'자료 없음':own&&t1o?setOwnP(t1o,setEqIds(c)).size+' / '+t1o.N+' 착용':t1v[2].length+'조각';
   const TB=[['p','🎯 프리셋',pv,pc],['b','🛡 BiS',bv,''],['l','🐉 레이드 템',(own?'내 것 ':'')+ln+'개',''],['t','🏆 T1 세트'+(t1Seen()?'':' <i class="t1new">새로</i>'),tv,'']];const tb=TB.some(t=>t[0]===ui.krt)?ui.krt:'p';
@@ -6580,7 +6580,7 @@ function methRoad(c){const R=typeof D_METH!=='undefined'&&D_METH.road;if(!R)retu
   else{
     const RI=['achievement_zone_winterspring','inv_misc_bone_humanskull_01','inv_misc_head_dragon_01'];
     b+='<div class="mr2raid">'+(R.raid||[]).map((r,i)=>'<div><span class="mr2i" style="background-image:url('+ICO(/하이잘/.test(r[0])?'spell_nature_healingtouch':/오닉/.test(r[0])?'inv_misc_head_dragon_01':RI[i%3])+')"></span><span class="m"><b>'+esc(r[0])+'</b><small>'+esc(r[1])+'</small></span></div>').join('')+'</div>';
-    if(X&&X.T.q){b+='<p class="mr2h">🏆 내 T1'+(X.st?' 「'+esc(X.st[0])+'」':'')+' <small>'+t1n+'/'+t1N+' 받음 · 점을 누르면 진행이 바뀌어요</small></p><div class="mr2t1">'+X.T.q.map(r=>{const v=P1[r[0]]|0;return '<button class="v'+v+'" data-a="t1q" data-k="'+esc(r[0])+'" aria-label="'+esc(r[0])+' 진행 바꾸기"><span>'+(v===3?'✓':v===2?'📜':v===1?'🎟':'')+'</span><b>'+esc(r[0])+'</b><small>'+esc(T1S[v].replace(/^\S+ /,''))+'</small></button>'}).join('')+'</div>'
+    if(X&&X.T.q){b+='<p class="mr2h">🏆 내 T1'+(X.st?' 「'+esc(((typeof t1Var==='function'&&t1SetOf(t1Var(c.cls,c.spec)))||{}).n||X.st[0])+'」':'')+' <small>'+t1n+'/'+t1N+' 받음 · 점을 누르면 진행이 바뀌어요</small></p><div class="mr2t1">'+X.T.q.map(r=>{const v=P1[r[0]]|0;return '<button class="v'+v+'" data-a="t1q" data-k="'+esc(r[0])+'" aria-label="'+esc(r[0])+' 진행 바꾸기"><span>'+(v===3?'✓':v===2?'📜':v===1?'🎟':'')+'</span><b>'+esc(r[0])+'</b><small>'+esc(T1S[v].replace(/^\S+ /,''))+'</small></button>'}).join('')+'</div>'
       +'<div class="mr2ex"><p>레이드에서 <b>'+esc(X.gn)+'</b> 증표 → '+esc(X.T.npc)+'(하이잘 산)에게 내고 부위 퀘스트 → 60 던전 한 판</p></div>'}
     {const LB=typeof D_LEG!=='undefined'&&(D_LEG.builds||[]).find(x=>x.k==='raid');if(LB)b+='<div class="mr2ex"><p>✨ 60이 되면 유산 포인트를 던전·레이드 빌드('+LB.p.map(([k,v])=>legNd(k)[0]+' '+v).join(' · ')+')로 다시 찍어요 — 재능은 60에서 효과가 없어요</p></div>'}
     b+='<div class="efft">'+go('quest:tier','티어 퀘스트 칸')+'<button class="q" data-a="tab" data-k="dungeon">레이드 템 목록 ›</button>'+(ui.tab==='gear'?'<button class="q" data-a="rmtab" data-k="leg">유산 찍는 법 ›</button>':go('home:leg','유산 찍는 법'))+'</div>'}
