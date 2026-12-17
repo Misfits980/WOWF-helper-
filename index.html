@@ -5534,7 +5534,7 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=4b052be0" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v615377 @12/17 13:36 */
+<script>/* v099833 @12/17 13:41 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -5548,7 +5548,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 /* 아이폰 상태 표시줄 높이 시험(주소에 ?sat=59): 컴퓨터 브라우저엔 상태 표시줄이 없어 위쪽 여백(--sat)을 직접 넣어 봄 */{const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/17 13:36';
+const BUILD='12/17 13:41';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -7417,6 +7417,8 @@ function srcParts(c,it){let h=fstOf(it)?'<p class="note">📋 능력치는 forg 
   for(const i of it.src){const s=SRC[i];if(!s)continue;{const dk='s'+s.k+'~'+s.label;if(seen.has(dk))continue;seen.add(dk)}/* 같은 출처 글 두 줄(평판 보상 8·9 → 상인)은 한 번만 */
     if(s.k===0){const d=DG[s.dg];const n=d?bossNo(d,s.boss):null;parts.push('<div class="src"><b>🏰 던전 보스 드랍</b><div class="nm">'+esc(d?d.ko:s.dn)+(n?' · '+n+'번째 보스':'')+' 「'+esc(s.boss)+'」</div>'+(d?'<div class="sub">'+esc(d.loc)+' · 권장 레벨 '+d.lo+'–'+d.hi+(d.bosses.length?' · 보스 '+d.bosses.length+'마리'+(n?' 중 '+n+'번째':''):'')+'</div><button class="btn sm" data-a="dgo" data-k="'+d.slug+'">던전 보기</button>':'')+'</div>')}
     else if(s.k===1){if(dq&&srcQid(s)===dq.q.id)continue;const m=s.qn.match(/^(.+?) · 퀘스트 보상$/);if(m){if(seen.has('dq'))continue;const d=DGS.find(x=>x.ko===m[1]);parts.push('<div class="src"><b>📜 던전 퀘스트 보상</b><div class="nm">'+esc(m[1])+' 퀘스트 중 하나</div>'+(d?'<button class="btn sm" data-a="dgo" data-k="'+d.slug+'">던전 퀘스트 보기</button>':'')+'</div>');continue}
+      /* 레이드 T1 조각: 퀘스트 번호가 없는 「T1 증표 교환」 표시 — 「앱 자료에 없는 퀘스트」 대신 우두머리 › 증표 › 바꿔 주는 사람 */
+      if(/^T1 증표 교환/.test(s.qn)){const bs=(s.qn.match(/증표: (.+)$/)||[])[1];const T1=(typeof D_METH!=='undefined'&&D_METH.t1)||{};parts.push('<div class="src"><b>🏆 레이드 T1 증표 교환</b><div class="nm">'+(bs?'🐉 '+esc(bs)+' › ':'')+'🎟 부위 증표 › 📜 '+esc(T1.npc||'로렌 레이븐록')+'</div><div class="sub">레이드 우두머리가 떨군 증표를 퀘스트로 바꿔요 · 진행은 퀘스트 탭 「티어」</div></div>');continue}
       /* 퀘스트 번호로 먼저 찾음: 예전엔 이름으로만 찾아 같은 이름 연계(알살락스의 탑 4단계 등 48곳)의 첫 단계가 열리고 레벨·할 일도 첫 단계 것이 나왔음 */
       const qi0=srcQid(s);const f=(qi0&&questById(qi0))||(!qi0||!QDB||!QDB.get(qi0)?findZoneQuest(s.qn):null);
       /* 이 캐릭터가 이미 했거나 못 받는 퀘스트면 표시 (추천에서 빠지는 이유) */const qSt=id=>{if(!id)return '';const X=QDB&&QDB.get(id);if(X&&mqDone(c,X)||(c.mq||{})[id]||(c.dq||{})[id])return ' · ✅ 했어요';return qGone(c,id)?' · 🚫 이 캐릭터는 못 받아요':''};
