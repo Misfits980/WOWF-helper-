@@ -8193,7 +8193,8 @@ function pfView(c){const P0=PROFS.find(p=>p.id===ui.pf)||PROFS.find(p=>(c.profs|
   const k=T.some(t=>t[0]===ui.pftab)?ui.pftab:'fast';
   h+='<div class="qwt'+(T.length>5?' q6':T.length>4?' q5':'')+'" role="tablist">'+T.map(t=>'<button role="tab" aria-selected="'+(t[0]===k)+'" class="'+(t[0]===k?'on':'')+'" data-a="pftab" data-k="'+t[0]+'"><b>'+t[1]+'</b><small>'+esc(t[2]||' ')+'</small></button>').join('')+'</div><div class="qwp" role="tabpanel">';
   h+=k==='fast'?pfFastH(c,P0,P,sk,cap,sh):k==='shop'?pfShopH(c,P,sk,cap,sh):k==='learn'?pfLearnH(c,P,sk,cap):k==='rcp'?pfRcpH(c,P0):k==='fv'?fv.h:pfStepsH(c,P,sk,cap);
-  return h+'</div></div><p class="note">출처 · '+(P.msrc?'<a href="'+esc(P.src)+'" target="_blank" rel="noopener">Method '+esc(P.ko)+' 가이드 ↗</a>'+(P.md?' ('+esc(String(P.md).slice(5).replace('-','/'))+')':'')+' · ':'')+'<a href="'+esc(P0.src)+'" target="_blank" rel="noopener">'+esc(pfHost(P0.src))+' ↗</a> · 교관 위치 Warcraft Tavern · 횟수는 어림이에요</p>'}
+  if(P.rk)return h+'</div></div><p class="note">출처 · 포에버 제작법·색 자료(<a href="https://wythic.com" target="_blank" rel="noopener">wythic ↗</a>)와 경매장 시세로 계산한 루트 · 교관 위치 Warcraft Tavern · 횟수·값은 어림이에요</p>';
+  return h+'</div></div><p class="note">출처 · '+(P.msrc?'<a href="'+esc(P.src)+'" target="_blank" rel="noopener">Method '+esc(P.ko)+' 가이드 ↗</a>'+(P.md?' ('+esc(String(P.md).slice(5).replace('-','/'))+')':'')+' · ':'')+'<a href="'+esc(P0.src)+'" target="_blank" rel="noopener">'+esc(pfHost(P0.src))+' ↗</a>'+(PFRT&&P.steps&&P.steps.some(s=>s[8]&&(s[8].fill||(s[8].fx||[]).length))?' · 🔧 고친 단계는 포에버 자료(wythic)':'')+' · 교관 위치 Warcraft Tavern · 횟수는 어림이에요</p>'}
 /* 제작: 지금 단계 · 남은 횟수 · 남은 만큼의 재료 · 다음 단계 · 등급 알림 */
 function pfNowC(c,P,sk,cap){const R=pfRem(P,sk,300);const cur=R.find(x=>x.n&&x.a<=Math.max(sk,1)&&sk<x.b)||R.find(x=>x.n);let h='<div class="scroll2 pfnow">';
   if(!cur)return h+'<div class="k">다 올렸어요</div><h3>'+esc(P.ko)+' 300</h3><div class="wh">이제 포에버 탭에서 캠프 물건·던전 도안을 보세요</div></div>';
