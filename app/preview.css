@@ -1796,6 +1796,14 @@ details.grmb[open]>summary .grmcv{transform:rotate(180deg)}
   #app .pfw>.pfwl{grid-column:1;grid-row:1/-1;position:sticky;top:calc(var(--toph,84px) + 10px);max-height:calc(100vh - var(--toph,84px) - 20px);overflow:auto;margin:0 -6px;padding:0 6px 6px;scrollbar-width:thin}
   #app .pfw>.qwt{grid-column:2;grid-row:1;margin-top:0}
   #app .pfw>.qwp{grid-column:2;grid-row:2}
+  /* 2026-12-17 루트 카드 6개: PC는 오른쪽 위 한 줄(탭 위) — 왼쪽 칸의 폰용 카드는 숨김 */
+  #app .pfw{grid-template-rows:auto auto 1fr}
+  #app .pfw>.pfrcs.pc{display:block;grid-column:2;grid-row:1;margin:0 0 8px}
+  #app .pfw>.qwt{grid-row:2}
+  #app .pfw>.qwp{grid-row:3}
+  #app .pfwl .pfrcs.ph{display:none}
+  #app .pfrcs.pc .pfrcw{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+  #app .pfrcs.pc .pfrc{padding:7px 9px}
   #app .pfrcpg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);column-gap:16px;align-items:start}
   #app .pfrcpL{grid-column:1;grid-row:1;min-width:0;container-type:inline-size}
   #app .pfrcpR{grid-column:2;grid-row:1;position:sticky;top:calc(var(--toph,84px) + 10px);max-height:calc(100vh - var(--toph,84px) - 20px);overflow:auto;scrollbar-width:thin}

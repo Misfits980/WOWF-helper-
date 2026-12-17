@@ -28,7 +28,7 @@ setTimeout(()=>(q.get('t')||'ench.fast,ench.step,ench.shop,ench.learn').split(',
   fr.src='../index.html?qa'+(q.get('v')?'&v='+encodeURIComponent(q.get('v')):'');
   box.appendChild(fr);f.appendChild(box);g.appendChild(f);
   fr.addEventListener('load',()=>{const w=fr.contentWindow;let n=0;
-    const set=()=>{try{w.eval("ui.onb=null;ui.tab='prof';ui.pf="+JSON.stringify(pf)+";ui.pftab="+JSON.stringify(tab)+(R?";ui.pfr="+JSON.stringify(R):'')+";render()")}catch(e){if(n++<20)setTimeout(set,400);return}
+    const set=()=>{try{w.eval("ui.onb=null;ui.tab='prof';ui.pf="+JSON.stringify(pf)+";ui.pftab="+JSON.stringify(tab)+(R?";ui.pfr="+JSON.stringify(R)+";ui.pfrt=Object.assign({},ui.pfrt,{["+JSON.stringify(pf)+"]:"+JSON.stringify(R)+"})":'')+";render()")}catch(e){if(n++<20)setTimeout(set,400);return}
       const sel=at||(tab==='fast'?'.pfw':'.qwt');let k=0;
       const go=()=>{const el=w.document.querySelector(sel);if(el){const tb=w.document.querySelector('.top');w.scrollTo(0,el.getBoundingClientRect().top+w.scrollY-(tb?tb.offsetHeight:0)-8+(+dy||0))};if(k++<12)setTimeout(go,700)};go()};
     set()});
