@@ -3744,7 +3744,7 @@ function ahPfLinks(id){if(!AHCR||typeof PROFS==='undefined')return '';const P=ko
   if(ms.size){if(!ENCH)enchLoad();const k=pfRcKey(ahNm(id));[...ms].map(([pf,n])=>{const p=P(pf);if(!p)return null;const F=p&&pfSrchF(p,k);const m=(F.E||[]).length+(F.R||[]).length;return [p,m||n]}).filter(Boolean).sort((a,b)=>b[1]-a[1]).slice(0,5)
     .forEach(([p,n])=>out.push([p,'t',p.ko+' · 재료로 쓰는 주문식 '+n+'개','무엇을 만드는 데 드는지']))}
   if(!out.length)return '';
-  return '<div class="ahpfl"><small class="ahrct">🛠 전문기술 칸에서 보기</small>'+out.map(([p,kd,b,t])=>'<button class="ahgo" data-a="ahpf" data-k="'+p.id+':'+id+':'+kd+'">'+pIco(p.id)+'<span class="m"><b>'+esc(b)+'</b><small>'+esc(t)+'</small></span><span class="ahgoa">›</span></button>').join('')+'</div>'}
+  return '<div class="ahpfl"><small class="ahrct">🛠 전문기술 칸에서 보기</small>'+out.map(([p,kd,b,t])=>'<button class="ahgo" data-a="ahtopf" data-k="'+p.id+':'+id+':'+kd+'">'+pIco(p.id)+'<span class="m"><b>'+esc(b)+'</b><small>'+esc(t)+'</small></span><span class="ahgoa">›</span></button>').join('')+'</div>'}
 /* 경매장 → 전문기술 검색어: 도안은 도안 이름, 나머지는 템 이름 */
 const ahPfQ=(id,kd)=>{const R=kd==='r'&&AHRC&&AHRC.get(id);return R&&R.nm?R.nm:ahNm(id)};
 /* 돌아가기 버튼 (경매장 ↔ 전문기술 등) */
@@ -3842,7 +3842,7 @@ function ahLrnBox(c,k,S,X,R){R=R||X&&X.R;if(!R)return '';const Ln=ahLearn(k,S,R)
       +(x.p?'<b>'+goldShort(x.p)+'</b><small>'+(x.w==='v'?'상인 어림':x.w==='s'?'평소 값':'경매장')+'</small>'+(n?'<em>'+n+'개 팔면 본전</em>':''):'<small>경매장에 없음</small>')+'</span></'+tg+'>'+ahSrcRows(c,x.R)+'</div>'}).join('')+'</div>'}
 const ahMats=X=>'<p class="ahml">'+X.ms.map(([mid,q,B])=>'<span>'+ahIco(mid)+esc(ahNm(mid))+(q>1?' ×'+q:'')+' <em>'+(B?goldShort(B.c)+(B.w==='v'?' 상인':''):'값 모름')+'</em></span>').join('')+'</p>';
 /* 홈 「경매장」 칸 */
-function ahCard(c){const I=AHS.idx;if(!I&&!AH_BUSY&&!AH_NONE)ahFetch();
+function ahCard(c){const I=AHS.idx;/* 다른 칸 값 칩에서 왔는데 그때 아이템 이름 자료가 아직 없었으면(「아이템 3820」) 이제 이름으로 */if(ui.ahI&&/^아이템 \d+$/.test(ui.ahq||'')){if(!BAGDB)bagDbLoad();ahKoLoad();const n=ahNm(ui.ahI);if(!/^아이템 \d+$/.test(n))ui.ahq=n}if(!I&&!AH_BUSY&&!AH_NONE)ahFetch();
   if(!I||!I.h||!I.h.length)return ahIntro();
   const H=ahHouse(c);const P=ahPick(c);
   if(!H||ui.ahPk||!P)return '<div class="ahw">'+ahNote(c)+'</div>';
@@ -9037,9 +9037,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='pfplrec'){const c=me();if(!c)return;const P=Object.assign({},pfPl(c));let n=0;(pfRcList(k)||[]).forEach(x=>{const r=pfMine(c,x);if(r&&r.m===1&&!P[x.key]){P[x.key]=1;n++}});c.pfPlan=P;save();toast('⭐ '+pfSpNm(c.cls+'/'+c.spec)+' BiS '+n+'개를 체크했어요');rerender(true);return}
   if(a==='pfpmine'){ui.pfpmine=!ui.pfpmine;ui.pfrn=30;rerender(true);return}
   if(a==='pfprec'){ui.pfprec=!ui.pfprec;ui.pfrn=30;rerender(true);return}
-  if(a==='pfrah'||a==='pfah'){e.preventDefault();ui.ahFrom={tab:ui.tab,pf:ui.pf,pftab:ui.pftab,pfq:ui.pfq||'',y:window.scrollY};ui.pfFrom=null;ui.tab='ah';ui.ahv='find';ui.ahq=ahNm(+k);ui.ahI=+k;render();window.scrollTo(0,0);return}
+  if(a==='pfrah'||a==='pfah'){e.preventDefault();ui.ahFrom={tab:ui.tab,pf:ui.pf,pftab:ui.pftab,pfq:ui.pfq||'',y:window.scrollY};ui.pfFrom=null;ui.tab='ah';ui.ahv='find';if(!BAGDB)bagDbLoad();ahKoLoad();ui.ahq=ahNm(+k);ui.ahI=+k;render();window.scrollTo(0,0);return}
   if(a==='ahbackpf'){const o=ui.ahFrom||{};ui.ahFrom=null;ui.tab=o.tab||'prof';if(o.tab==='prof'){if(o.pf)ui.pf=o.pf;if(o.pftab)ui.pftab=o.pftab;ui.pfq=o.pfq||''}render();window.scrollTo(0,o.y||0);return}
-  if(a==='ahpf'){const [pid,id,kd]=String(k).split(':');ui.pfFrom={ahv:ui.ahv,ahq:ui.ahq,ahI:ui.ahI,y:window.scrollY};ui.ahFrom=null;ui.tab='prof';ui.pf=pid;ui.pfq=ahPfQ(+id,kd);render();window.scrollTo(0,0);return}
+  if(a==='ahtopf'){const [pid,id,kd]=String(k).split(':');ui.pfFrom={ahv:ui.ahv,ahq:ui.ahq,ahI:ui.ahI,y:window.scrollY};ui.ahFrom=null;ui.tab='prof';ui.pf=pid;ui.pfq=ahPfQ(+id,kd);render();window.scrollTo(0,0);return}
   if(a==='pfbackah'){const o=ui.pfFrom||{};ui.pfFrom=null;ui.pfq='';ui.tab='ah';ui.ahv=o.ahv||'find';ui.ahq=o.ahq||'';ui.ahI=o.ahI;render();window.scrollTo(0,o.y||0);return}
   if(a==='pft'){ui.pft=k;rerender(true);return}
   if(a==='pfr'){ui.pfr=k;rerender(true);return}
