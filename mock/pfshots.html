@@ -19,7 +19,8 @@ const KO={ench:'마법부여',tail:'재봉술',alch:'연금술',bs:'대장기술
 const pv={};Object.keys(SK).forEach(k=>{if(KO[k])pv[KO[k]]=[SK[k],300]});
 try{localStorage.setItem('wowf2_qa',JSON.stringify({cur:'qa1',list:[{id:'qa1',name:'개추',race:'gnome',cls:'priest',spec:'holy',lv:60,eq:{},fq:{},dq:{},profs:Object.keys(pv).slice(0,2),profLv:pv}]}))}catch(e){}
 const g=document.getElementById('g');
-(q.get('t')||'ench.fast,ench.step,ench.shop,ench.learn').split(',').forEach(spec=>{
+/* 칸은 조금 뒤에 만듦(페이지를 연 직후 읽기 목록이 짧게) */
+setTimeout(()=>(q.get('t')||'ench.fast,ench.step,ench.shop,ench.learn').split(',').forEach(spec=>{
   const m=spec.match(/^(\w+)\.(\w+)(?:\+(\d+))?(?:@([\w.-]+))?$/);if(!m)return;const [,pf,tab,dy,at]=m;
   const f=document.createElement('div');f.className='f';f.innerHTML='<b>'+(KO[pf]||pf)+' · '+tab+'</b>';
   const box=document.createElement('div');box.className='box';box.style.width=Math.round(W*S)+'px';box.style.height=H+'px';
@@ -31,5 +32,5 @@ const g=document.getElementById('g');
       const sel=at||(tab==='fast'?'.pfw':'.qwt');let k=0;
       const go=()=>{const el=w.document.querySelector(sel);if(el){const tb=w.document.querySelector('.top');w.scrollTo(0,el.getBoundingClientRect().top+w.scrollY-(tb?tb.offsetHeight:0)-8+(+dy||0))};if(k++<12)setTimeout(go,700)};go()};
     set()});
-});
+}),+q.get('d')||2000);
 </script></body></html>
