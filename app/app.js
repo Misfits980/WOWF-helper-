@@ -7032,11 +7032,42 @@ function dgAcc(g){const a=g&&g.acc;if(!a||!PV)return '';const E=a.ent||[],K=a.ke
    +(a.chk?'<p class="achk">확인 전 · '+esc(a.chk)+'</p>':'')
    +'<p class="mute src">복사하면 /way 좌표가 돼요. TomTom 같은 길찾기 애드온이 있으면 채팅창에 붙여 넣어 화살표를 띄워요.</p></div></details>'}
 /* 던전에서 나오는 제작법 (data/guides/recipe-drops.json → rcp): 내 전문기술 것을 위로 — 미리보기 */
-function dgRcp(g){const R=g&&g.rcp;if(!R||!PV)return '';const c=me();const mine=p=>(c.profs||[]).includes(p)||(c.profLv||{})[p]!=null;
+function dgRcp(g){if(g&&g.drp)return ddJump(g);const R=g&&g.rcp;if(!R||!PV)return '';const c=me();const mine=p=>(c.profs||[]).includes(p)||(c.profLv||{})[p]!=null;
   const S=R.slice().sort((a,b)=>(mine(b[3])-mine(a[3]))||((b[4]||0)-(a[4]||0)));const n=S.filter(r=>mine(r[3])).length;
   return '<details class="rcp2"'+(n?' open':'')+'><summary><span class="m"><b>이 던전 제작법 '+R.length+'</b><small>'+(n?'내 전문기술 '+n+'개':'보스가 떨구는 도면·주문식')+'</small></span><i>⌄</i></summary>'
    +S.map(r=>'<div class="rcr'+(mine(r[3])?' my':'')+'"><span class="m"><b>'+esc(r[2])+'</b><small>'+esc(r[0])+' · '+esc(r[3])+'</small></span><em>'+(r[4]!=null?r[4]+'%':'확률 기록 없음')+'</em></div>').join('')
    +'<p class="mute src">드랍률은 와우헤드 집계라 표본이 작아요 · 와우보초 전문기술 가이드 정리</p></details>'}
+/* 던전 몹 도안·퀘스트 템 (사용자 2026-12-17 「던전몹들 도안 떨어지는거랑 퀘스트아이템 떨어지는거 정리 해줄 수 있어?」)
+   자료: data/qdb/dungeon-drops.json(tools/qdb/dungeon-drops.py) → build.py가 DGG[slug].drp 로 붙임 — 포에버 퀘스트 자료(Questie)의 몹·물건 + wythic 포에버 전문기술 목록, 확률은 와우헤드 집계(와우보초 정리)에 있는 것만
+   r: [번호,이름,아이콘,전문기술,숙련,등급(0~5),확률%,포에버 새것,[[종류,이름,번호,날개 확실]]]  q: [번호,이름,아이콘,[[퀘스트 번호,이름,obj/start,진영]],[[종류,이름,번호,확실]]]
+   종류 b 보스 · r 희귀 몹 · n 몹 · o 물건(상자·책) · a 던전 아무 몹 */
+const DDQ='pcurel',DDP={'연금술':'alch','대장기술':'bs','마법부여':'ench','기계공학':'eng','가죽세공':'lw','재봉술':'tail','요리':'cook','응급치료':'fa','채광':'mine','약초채집':'herb','무두질':'skin','낚시':'fish'};
+const DDK={b:'👹',r:'⭐',n:'🗡️',o:'📦',a:'🗡️'};
+function ddMobs(M,key,max){max=max||3;const all=ui.ddx&&ui.ddx[key];const L=all?M:M.slice(0,max);
+  return L.map(m=>'<span class="ddm k'+m[0]+(m[3]?'':' unk')+'"'+(m[3]?'':' title="이 날개 몹인지 자료에 없어요"')+'>'+DDK[m[0]]+' '+esc(m[1])+(m[3]?'':' ?')+'</span>').join('')
+   +(M.length>max?'<button class="ddm more" data-a="ddx" data-k="'+key+'">'+(all?'접기':'+'+(M.length-max)+'곳')+'</button>':'')}
+function ddJump(g){const D=g.drp;const nr=(D.r||[]).length,nq=(D.q||[]).filter(r=>r[3].some(q=>q[3]!=='horde')).length;if(!nr&&!nq)return '';
+  return '<button class="rcp2 ddgo" data-a="ddgo"><span class="ic" style="background-image:url('+ICO('inv_scroll_03')+')"></span><span class="m"><b>'+[nr?'📜 도안 '+nr:'',nq?'📦 퀘스트 템 '+nq:''].filter(Boolean).join(' · ')+'</b><small>떨구는 몹·확률은 「템」 칸에 정리했어요</small></span><i>›</i></button>'}
+function ddRcp(c,g,sl){const R=(g&&g.drp&&g.drp.r)||[];if(!R.length)return '';const PL=c.profLv||{};const mine=p=>myProf(c,p);
+  const ps=[...new Set(R.map(r=>r[3]))];const cnt=p=>R.filter(r=>r[3]===p).length;ps.sort((a,b)=>(mine(b)-mine(a))||(cnt(b)-cnt(a)));
+  const nMy=R.filter(r=>mine(r[3])).length,nRate=R.filter(r=>r[6]!=null).length;const openAll=!nMy&&R.length<=10;
+  const row=r=>{const sk=PL[r[3]];const ok=mine(r[3])&&sk!=null&&sk>=r[4];const q=DDQ[r[5]]||'c';
+    return '<div class="ddr'+(mine(r[3])?' my':'')+'"><span class="ic q-'+q+'" style="background-image:url('+ICO(r[2]||'inv_scroll_03')+')"></span><span class="m"><b class="q'+q+'" title="'+esc(r[1])+'">'+esc(String(r[1]).replace(/^[^:：]{1,6}[:：]\s*/,''))+'</b><span class="dds"><span class="ddk'+(ok?' ok':'')+'">🎓 '+r[4]+(mine(r[3])&&sk!=null&&!ok?' · 지금 '+sk:'')+'</span>'+(r[7]?'<span class="ddn">🆕 포에버</span>':'')+ddMobs(r[8],'r'+r[0])+'</span></span><em class="ddp'+(r[6]!=null?'':' none')+'">'+(r[6]!=null?r[6]+'%':'안 알려짐')+'</em></div>'};
+  return '<div class="bs2 dd2" id="dd2"><div class="h"><span class="por" style="background-image:url('+ICO('inv_scroll_03')+')"></span><span class="m"><b>📜 이 던전 도안 '+R.length+'</b><small>몹·보스가 떨구는 도안·도면·주문식'+(nRate?' · 확률 아는 것 '+nRate:'')+'</small></span><span class="cnt'+(nMy?'':' none')+'">'+(nMy?'내 전문기술 '+nMy:'내 전문기술 없음')+'</span></div>'
+   +ps.map(p=>{const L=R.filter(r=>r[3]===p);const ok=sl+'|'+p;const op=ui.ddo&&ui.ddo[ok]!=null?ui.ddo[ok]:(mine(p)||openAll||ps.length===1);/* 펼침은 ui.ddo에 — <details>였으면 「+N곳」 누를 때 다시 그려져 닫혔음 */
+     return '<div class="ddg'+(op?' on':'')+'"><button class="ddgh" data-a="ddo" data-k="'+esc(ok)+'">'+(DDP[p]?pIco(DDP[p]):'')+'<b>'+esc(p)+'</b><span class="n">'+L.length+'</span>'+(mine(p)?'<em>내 전문기술</em>':'')+'<span class="ics">'+(op?'':L.slice(0,4).map(r=>'<span class="ic" style="background-image:url('+ICO(r[2]||'inv_scroll_03')+')"></span>').join(''))+'</span><i>⌄</i></button>'+(op?'<div class="ddl">'+L.map(row).join('')+'</div>':'')+'</div>'}).join('')
+   +'</div>'}
+function ddQi(c,g){const Q=((g&&g.drp&&g.drp.q)||[]).map(r=>[r,r[3].filter(q=>q[3]!=='horde')]).filter(x=>x[1].length);if(!Q.length)return '';
+  const qd=id=>{const q=typeof QDB!=='undefined'&&QDB&&QDB.get(+id);return !!(q&&mqDone(c,q))};const done=x=>x[1].every(q=>qd(q[0]));
+  const S=Q.slice().sort((a,b)=>done(a)-done(b));const left=Q.filter(x=>!done(x)).length;const nSt=Q.filter(x=>x[1].some(q=>q[2]==='start')).length;
+  const qchip=q=>{const dn=qd(q[0]);const has=typeof QDB!=='undefined'&&QDB&&QDB.get(+q[0]);const t=(dn?'✅ ':q[2]==='start'?'❗ ':'📜 ')+esc(q[1])+(q[2]==='start'?' <span class="st">시작</span>':'');
+    return has?'<button class="ddq'+(dn?' dn':'')+'" data-a="qopen" data-k="'+q[0]+'">'+t+'</button>':'<span class="ddq'+(dn?' dn':'')+'">'+t+'</span>'};
+  const row=x=>{const r=x[0],QQ=x[1];const k='q'+r[0];const all=ui.ddx&&ui.ddx[k+'q'];const QL=all?QQ:QQ.slice(0,2);
+    return '<div class="ddr qi'+(done(x)?' dn':'')+'"><span class="ic q-c" style="background-image:url('+ICO(r[2]||'inv_misc_questionmark')+')"></span><span class="m"><b>'+esc(r[1])+'</b><span class="dds">'+QL.map(qchip).join('')+(QQ.length>2?'<button class="ddm more" data-a="ddx" data-k="'+k+'q">'+(all?'접기':'+퀘스트 '+(QQ.length-2))+'</button>':'')+'</span><span class="dds">'+ddMobs(r[4],k)+'</span></span></div>'};
+  return '<div class="bs2 dd2 ddqi"><div class="h"><span class="por" style="background-image:url('+ICO('inv_misc_bag_10')+')"></span><span class="m"><b>📦 퀘스트 템 '+Q.length+'</b><small>퀘스트에 쓰는 템을 떨구는 몹·물건'+(nSt?' · ❗ 퀘스트 시작 템 '+nSt:'')+'</small></span><span class="cnt'+(left?'':' none')+'">'+(left?'아직 '+left:'다 했어요')+'</span></div>'
+   +'<div class="ddl">'+S.map(row).join('')+'</div></div>'}
+function ddBlock(c,d){if(!DGG){dggLoad();return ''}const g=DGG[d.slug];if(!g||!g.drp)return '';const h=ddRcp(c,g,d.slug)+ddQi(c,g);if(!h)return '';
+  return h+'<p class="mute src ddsrc">몹·물건은 포에버 퀘스트 자료(Questie), 도안 목록은 wythic 포에버 전문기술 자료예요. 확률은 와우헤드 집계(와우보초 정리)에 있는 것만 적었고, 나머지는 「안 알려짐」 · ? 는 어느 날개 몹인지 자료에 없는 것</p>'}
 function dgPrep(g){if(!g)return '';return (g.prep&&g.prep.length?'<details class="warn2"><summary><span class="ic" style="background-image:url('+ICO('inv_misc_book_09')+')"></span>들어가기 전에 알아 둘 것 '+g.prep.length+'개<i>⌄</i></summary><ul>'+g.prep.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>':'')+(g.src?'<p class="mute src">📝 '+esc(g.src)+'</p>':'')}
 /* 미리보기 던전 지도(와우보초식): 길(입구→보스) · 풀 번호(길 따라 묶은 추정) · 몹마다 종족 그림 · 순찰 움직임 · 확대·크게 보기 */
 const MTY={1:'짐승',2:'용족',3:'악마',4:'정령',5:'거인',6:'언데드',7:'인간형',9:'기계',10:'토템'};
@@ -7981,6 +8012,7 @@ function dgDetail(c,d){const L=c.lv;const items=dgItems(c,d);
    if(QR.length){const gd=it=>{if(C2)return isG(it)?gB(it):0;if(!usable(it,c))return 0;const b=bestSlot(it,c);return b&&b.g>.01?b.g:0};const nG=QR.reduce((n,x)=>n+x.its.filter(gd).length,0);
     h+='<div class="bs2 dqr"><div class="h"><span class="por">📜</span><span class="m"><b>던전 퀘스트 보상</b><small>퀘스트 '+QR.length+'개 · 하나 골라 받는 건 「택1」</small></span><span class="cnt'+(nG?'':' none')+'">'+(nG?'좋은 템 '+nG:'좋은 템 없음')+'</span></div>'
      +QR.map(x=>{const show=lf==='all'?x.its:x.its.filter(gd);if(!show.length&&!(lf==='all'&&x.oth.length))return '';return '<p class="dqrn">'+(dqIsDone(c,x.q)?'✅ ':'')+esc(x.q.nm)+(x.q.choose&&x.its.length+x.oth.length>1?' <em>택1</em>':'')+(x.q.lv>0?' <span class="mute">Lv '+x.q.lv+'</span>':'')+'</p>'+(show.length?(lf==='all'||!C2?'<div class="dgg2">'+show.map(it=>tile(it)).join('')+'</div>':grpH(show)):'')+(x.oth.length?'<p class="dqro">🎁 '+x.oth.map(esc).join(' · ')+'</p>':'')}).join('')+'</div>'}}
+  h+=ddBlock(c,d);
   const W=wyOf(d);if(!WY)wyLoad();
   if(W&&W.trash&&W.trash.length){const T=W.trash;
     h+='<details class="trash2"><summary>🗡️ 그 밖의 몹 드랍 '+T.length+'<span class="ics">'+T.slice(0,4).map(t=>{const it=IT.get(t[0]);return it?itIcon(it):''}).join('')+'</span><i>›</i></summary><div class="sb">'+T.map(t=>{const it=IT.get(t[0]);return it?dropLine(c,it)+(t[6]?'<p class="wysrc">↳ '+esc(t[6])+'</p>':''):'<div class="wyit q'+t[4]+'"><b>'+esc(t[1])+'</b><span>'+esc([t[2],t[3]?'iLv '+t[3]:'',t[6]].filter(Boolean).join(' · '))+'</span></div>'}).join('')+'</div></details>'}
@@ -9257,6 +9289,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='syqr'){ui.syqr=!ui.syqr;rerender(true);return}
   if(a==='bkin'){const t=document.querySelector('[data-c=bkin]');if(t&&t.value.trim())bkImport(t.value,k);else toast('코드를 먼저 붙여 넣으세요');return}
   if(a==='dtab'){ui.dtab=k;rerender(true);dtabTop();return}
+  if(a==='ddgo'){/* 공략 칸 「📜 도안 · 📦 퀘스트 템」 → 템 칸의 그 자리로 */ui.dtab='loot';rerender(true);const el=document.getElementById('dd2')||document.querySelector('.ddqi');if(el)window.scrollTo(0,Math.max(0,el.getBoundingClientRect().top+window.scrollY-(topH.h||0)-12));else dtabTop(true);return}
+  if(a==='ddx'){ui.ddx=ui.ddx||{};ui.ddx[k]=!ui.ddx[k];rerender(true);return}
+  if(a==='ddo'){ui.ddo=ui.ddo||{};ui.ddo[k]=!b.parentElement.classList.contains('on');rerender(true);return}
   if(a==='dqf'){ui.dqf=k;rerender(true);dtabTop();return}
   if(a==='dqcopy'){const d0=DG[k];if(!c||!d0)return;const t=dqPrepTxt(c,d0);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('복사했어요 · 디스코드·카톡에 붙여 넣으세요')).catch(()=>{prompt('복사해서 쓰세요',t)});return}
   if(a==='lf'){ui.lf=k;rerender(true);return}

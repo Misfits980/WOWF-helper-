@@ -3175,6 +3175,8 @@ def _dg_acc():
     mp_ = ROOT / 'data/guides/dungeon-mobs.json'; MB = json.loads(rd(mp_)) if mp_.exists() else {}
     # 게임 모델로 그린 위에서 본 지도(tools/dgmap, 미리보기에서 씀): 층마다 그림·핀·쫄 무리가 같은 좌표
     m3_ = ROOT / 'data/guides/dungeon-maps3d.json'; M3 = json.loads(rd(m3_)) if m3_.exists() else {}
+    # 던전마다 도안·퀘스트 템을 떨구는 몹(tools/qdb/dungeon-drops.py가 포에버 퀘스트 자료·wythic 전문기술 자료로 만듦) → drp 칸
+    dd_ = ROOT / 'data/qdb/dungeon-drops.json'; DD = json.loads(rd(dd_)).get('dg', {}) if dd_.exists() else {}
     rp_ = ROOT / 'data/guides/recipe-drops.json'; RC = {}
     for r in (json.loads(rd(rp_))['rows'] if rp_.exists() else []):
         RC.setdefault(r[0], []).append(r[1:])
@@ -3186,6 +3188,8 @@ def _dg_acc():
             t.pop('acc', None)
         if RC.get(slug): t['rcp'] = RC[slug]
         else: t.pop('rcp', None)
+        if DD.get(slug) and (DD[slug].get('r') or DD[slug].get('q')): t['drp'] = DD[slug]
+        else: t.pop('drp', None)
         t.pop('f3', None)  # 위에서 본 지도는 미리보기만 data/guides/dungeon-maps3d.json을 따로 받음(실제 앱 자료 가볍게)
         for fi, f in enumerate(t.get('floors') or []):
             m = (MB.get(slug) or {}).get(str(fi))
