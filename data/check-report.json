@@ -4852,11 +4852,6 @@
  "앱이 못 읽는 능력치 이름": [],
  "영어로 남은 얻는 곳 이름": [
   [
-   "퀘스트 · The Path of the Conqueror",
-   4,
-   ""
-  ],
-  [
    "퀘스트 · Battle of Hillsbrad",
    4,
    ""
@@ -4865,11 +4860,6 @@
    "퀘스트 · Forged Steel",
    4,
    "호드"
-  ],
-  [
-   "퀘스트 · The Savior of Kalimdor",
-   3,
-   ""
   ],
   [
    "퀘스트 · Bone-Bladed Weapons",
@@ -4890,21 +4880,6 @@
    "퀘스트 · Da Voodoo",
    3,
    "호드"
-  ],
-  [
-   "퀘스트 · For All To See",
-   2,
-   ""
-  ],
-  [
-   "퀘스트 · The Lord of Blackrock",
-   2,
-   ""
-  ],
-  [
-   "퀘스트 · The Path of the Invoker",
-   2,
-   ""
   ],
   [
    "퀘스트 · Wildmane Cleansing",
@@ -4968,31 +4943,6 @@
   ],
   [
    "드랍 · Primeval Elemental",
-   1,
-   ""
-  ],
-  [
-   "퀘스트 · Argent Dawn Gloves",
-   1,
-   ""
-  ],
-  [
-   "퀘스트 · Darkmoon Beast Deck",
-   1,
-   ""
-  ],
-  [
-   "퀘스트 · Darkmoon Elementals Deck",
-   1,
-   ""
-  ],
-  [
-   "퀘스트 · A Collection of Heads",
-   1,
-   ""
-  ],
-  [
-   "퀘스트 · The Path of the Protector",
    1,
    ""
   ],
@@ -5172,7 +5122,7 @@
   "게임 값(애드온) 없는 장비": 1000,
   "방어도 없는 방어구(탱커 점수에 0)": 300,
   "앱이 못 읽는 능력치 이름": 0,
-  "영어로 남은 얻는 곳 이름": 47,
+  "영어로 남은 얻는 곳 이름": 37,
   "고를 템이 1개뿐인 퀘스트(직업별 보상?)": 13,
   "게임에 착용 레벨 제한 없는 장비": 1801,
   "진행 순서 없는 던전": 0,
