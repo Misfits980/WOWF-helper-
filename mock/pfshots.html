@@ -11,7 +11,7 @@ iframe{display:block;border:0;transform-origin:0 0;background:#000}
 <script>
 /* 개발용: 시험용 칸(?qa, 실제 기록과 따로)에 캐릭터 하나를 넣고 전문기술 화면 여러 개를 한 번에 띄움 — 폰·PC 전후 사진용
    ?w=390&h=960&s=1&t=ench.fast,ench.rcp+600,tail.rcp&sk=ench:266,tail:220&r=m
-   t = 기술.탭(+아래로 더 내릴 px) · w = 한 칸 폭(앱이 보는 화면 폭) · s = 줄여 보이기 · r = 루트(m mb cheap fast farm sell) */
+   t = 기술.탭(+아래로 더 내릴 px)(~누를data-a:data-k…) · w = 한 칸 폭(앱이 보는 화면 폭) · s = 줄여 보이기 · r = 루트(m mb cheap fast farm sell) */
 const q=new URLSearchParams(location.search);
 const W=+q.get('w')||390,H=+q.get('h')||960,S=+q.get('s')||1,R=q.get('r')||'';
 const SK={};(q.get('sk')||'ench:266,tail:220').split(',').forEach(x=>{const [k,v]=x.split(':');if(k)SK[k]=+v||0});
@@ -21,7 +21,7 @@ try{localStorage.setItem('wowf2_qa',JSON.stringify({cur:'qa1',list:[{id:'qa1',na
 const g=document.getElementById('g');
 /* 칸은 조금 뒤에 만듦(페이지를 연 직후 읽기 목록이 짧게) */
 setTimeout(()=>(q.get('t')||'ench.fast,ench.step,ench.shop,ench.learn').split(',').forEach(spec=>{
-  const m=spec.match(/^(\w+)\.(\w+)(?:\+(\d+))?(?:@([\w.-]+))?$/);if(!m)return;const [,pf,tab,dy,at]=m;
+  const m=spec.match(/^(\w+)\.(\w+)(?:\+(\d+))?(?:@([\w.-]+))?((?:~\w+:\w+)*)$/);if(!m)return;const [,pf,tab,dy,at,ck]=m;
   const f=document.createElement('div');f.className='f';f.innerHTML='<b>'+(KO[pf]||pf)+' · '+tab+'</b>';
   const box=document.createElement('div');box.className='box';box.style.width=Math.round(W*S)+'px';box.style.height=H+'px';
   const fr=document.createElement('iframe');fr.style.width=W+'px';fr.style.height=Math.round(H/S)+'px';fr.style.transform='scale('+S+')';
@@ -29,8 +29,12 @@ setTimeout(()=>(q.get('t')||'ench.fast,ench.step,ench.shop,ench.learn').split(',
   box.appendChild(fr);f.appendChild(box);g.appendChild(f);
   fr.addEventListener('load',()=>{const w=fr.contentWindow;let n=0;
     const set=()=>{try{w.eval("ui.onb=null;ui.tab='prof';ui.pf="+JSON.stringify(pf)+";ui.pftab="+JSON.stringify(tab)+(R?";ui.pfr="+JSON.stringify(R)+";ui.pfrt=Object.assign({},ui.pfrt,{["+JSON.stringify(pf)+"]:"+JSON.stringify(R)+"})":'')+";render()")}catch(e){if(n++<20)setTimeout(set,400);return}
+      /* ~data-a:data-k 를 차례로 누름 (예: ench.rcp~pfrseg:it~pfgall:1) */
+      const C=(ck||'').split('~').filter(Boolean);let ci=0,tr=0;
+      const press=()=>{if(ci>=C.length||tr>15)return start();const [a,kk]=C[ci].split(':');const b=w.document.querySelector('[data-a="'+a+'"][data-k="'+kk+'"]');if(b){b.click();ci++;tr=0}else tr++;setTimeout(press,600)};
+      const start=()=>{
       const sel=at||(tab==='fast'?'.pfw':'.qwt');let k=0;
-      const go=()=>{const el=w.document.querySelector(sel);if(el){const tb=w.document.querySelector('.top');w.scrollTo(0,el.getBoundingClientRect().top+w.scrollY-(tb?tb.offsetHeight:0)-8+(+dy||0))};if(k++<12)setTimeout(go,700)};go()};
+      const go=()=>{const el=w.document.querySelector(sel);if(el){const tb=w.document.querySelector('.top');w.scrollTo(0,el.getBoundingClientRect().top+w.scrollY-(tb?tb.offsetHeight:0)-8+(+dy||0))};if(k++<12)setTimeout(go,700)};go()};press()};
     set()});
 }),+q.get('d')||2000);
 </script></body></html>
