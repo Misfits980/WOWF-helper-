@@ -1,9 +1,9 @@
 {
  "_": "퀘스트 자료 정리 점검 (tools/qdb/quest-meta.py)",
- "date": "2026-12-17",
- "n": 4168,
+ "date": "2026-12-18",
+ "n": 4169,
  "kinds": {
-  "zone": 2593,
+  "zone": 2594,
   "cls": 441,
   "dun": 214,
   "etc": 137,
@@ -12,7 +12,9 @@
   "pvp": 75,
   "raid": 253
  },
- "newToday": [],
+ "newToday": [
+  86747
+ ],
  "unsorted": {},
  "noLvOrZone": [],
  "latinNames": 80,
