@@ -1,0 +1,83 @@
+/* ===================== 💬 제보 (report.js) ===================== */
+/* 퀘스트·템 창 맨 아래 */
+.jbtl{display:block;width:100%;margin:12px 0 2px;padding:10px;border:1px dashed #5d4622;border-radius:8px;background:transparent;color:var(--mute);font-size:13px;text-align:center}
+.jbtl:hover{color:var(--gold);border-color:#8a6a30}
+
+/* 보내기 창 */
+.jbw{padding-bottom:6px}
+.jbk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:2px 0 10px}
+.jbkb{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 9px;border-radius:10px;border:1px solid var(--line);
+  background:linear-gradient(180deg,#1d160e,#140f09);color:var(--txt);font-size:12.5px;font-weight:600;line-height:1.2;text-align:center}
+.jbkb span{font-size:22px;line-height:1}
+.jbkb.on{border-color:#e5c47a;background:linear-gradient(180deg,#3a2c16,#241a0e);color:var(--gold);box-shadow:0 0 0 1px #000,0 0 10px rgba(255,200,60,.25)}
+.jbwh{display:flex;align-items:center;gap:10px;padding:8px 10px;margin:0 0 8px;border:1px solid #3d2f19;border-radius:8px;background:linear-gradient(180deg,#120d08,#18120b)}
+.jbwh .i{font-size:18px}
+.jbwh .t{flex:1;min-width:0;display:flex;flex-direction:column}
+.jbwh .t small{color:var(--mute);font-size:11.5px}
+.jbwh .t b{color:#f6e7c1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jbwh .lnk{flex:none;font-size:12.5px;color:var(--mute);padding:6px 4px}
+.jbta{height:auto;min-height:118px;padding:10px 12px;line-height:1.5;resize:vertical;font-family:inherit;color:var(--txt);word-break:keep-all;overflow-wrap:anywhere}
+.jbcnt{text-align:right;font-size:11.5px;color:var(--mute);margin:3px 2px 6px}
+.jbcnt .hi{color:#ff9a6a;font-weight:700}
+.jbat{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);margin:0 0 6px;cursor:pointer}
+.jbat input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:#c79a3a}
+.jbat span{display:flex;flex-direction:column;min-width:0}
+.jbat b{font-size:13px;color:#f6e7c1}
+.jbat small{font-size:12px;color:var(--mute)}
+.jbnote{font-size:12px;color:var(--mute);margin:6px 2px 10px}
+.jbgo{font-size:16px}
+.jberr{color:#ff9a6a;font-size:13px;margin:8px 2px 0}
+.jbbk{display:block;margin:10px auto 0;color:var(--mute);font-size:13px}
+.jbok{text-align:center;padding:18px 6px 8px}
+.jbok .big,.jbempty .big{font-size:44px;line-height:1.1}
+.jbok b{display:block;font-size:17px;color:var(--gold);margin:8px 0 4px;font-family:var(--title)}
+.jbok p{color:var(--mute);font-size:13px;margin:0 0 14px}
+.jbokb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.jbokb .btn{min-width:130px}
+.jbmy{margin-top:16px;border-top:1px solid rgba(93,70,34,.45);padding-top:10px}
+.jbmyh{font-size:12.5px;color:var(--mute);font-weight:700;margin:0 0 6px}
+.jbmi{display:grid;grid-template-columns:22px minmax(0,1fr) auto;grid-template-areas:"i m e" "i s s";column-gap:8px;align-items:center;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);margin-bottom:5px}
+.jbmi i{grid-area:i;font-style:normal;text-align:center;font-size:16px}
+.jbmi .m{grid-area:m;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jbmi em{grid-area:e;font-style:normal;font-size:11.5px;color:var(--mute);white-space:nowrap}
+.jbmi em.ok{color:#8fe07a}
+.jbmi small{grid-area:s;font-size:11px;color:var(--mute)}
+.jbbx{margin-top:12px}
+
+/* 📮 제보함 */
+.sheet:has(.jbbox){max-width:760px}
+.jbsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:2px 0 10px}
+.jbsum>div{display:flex;flex-direction:column;align-items:center;padding:9px 4px;border-radius:8px;border:1px solid #3d2f19;background:linear-gradient(180deg,#120d08,#18120b);box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
+.jbsum b{font-size:22px;color:#f6e7c1;line-height:1.1;font-family:var(--title)}
+.jbsum small{font-size:12px;color:var(--mute)}
+.jbsum .hot b{color:#ffb35a}
+.jbf{margin:0 0 6px}
+.jbf .jbre{margin-left:auto;font-weight:800}
+.jbat2{font-size:12px;color:var(--mute);margin:2px 2px 10px}
+.jbcl{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.jbc{border:1px solid #5d4622;border-radius:10px;padding:10px 12px;background:linear-gradient(180deg,#231a10,#19130c);box-shadow:inset 0 1px 0 rgba(255,214,140,.08),0 0 0 1px #000;border-left-width:4px}
+.jbc.k-info{border-left-color:#d9b25a}.jbc.k-ui{border-left-color:#5aa9e6}.jbc.k-bug{border-left-color:#e0563c}.jbc.k-idea{border-left-color:#8fd16a}
+.jbc.new{box-shadow:inset 0 1px 0 rgba(255,214,140,.08),0 0 0 1px #000,0 0 12px rgba(255,170,60,.22)}
+.jbc.done{opacity:.62}
+.jbch{display:flex;align-items:center;gap:7px;min-width:0}
+.jbch .ic{font-size:18px;line-height:1}
+.jbch b{font-size:14px;color:#f6e7c1}
+.jbch .nw{font-style:normal;font-size:11px;font-weight:800;padding:1px 7px;border-radius:9px;background:#b3200c;color:#fff}
+.jbch time{margin-left:auto;font-size:12px;color:var(--mute);white-space:nowrap}
+.jbcw{font-size:12.5px;color:var(--gold);margin:5px 0 0}
+.jbcm{margin:6px 0 8px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;color:var(--txt);overflow-wrap:anywhere}
+.jbcx{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
+.jbcx span{font-size:11.5px;color:var(--mute);padding:2px 8px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.25);white-space:nowrap}
+.jbcb{display:flex;flex-wrap:wrap;gap:6px}
+.jbcb .btn{flex:1 1 auto;min-width:0}
+.jbempty{text-align:center;padding:26px 0 18px;color:var(--mute)}
+.jbempty b{display:block;margin-top:6px;color:#f6e7c1}
+.jbbf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 2px 0;font-size:12.5px}
+.jbbf a,.jbbf .lnk{color:var(--mute)}
+.jbbn{text-align:center;font-size:11.5px}
+@media (min-width:1000px){
+  .sheet:has(.jbbox){max-width:980px}
+  .jbcl{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .jbcb .btn{flex:0 0 auto}
+}
+@media (max-width:360px){.jbk{grid-template-columns:repeat(2,minmax(0,1fr))}.jbkb{flex-direction:row;justify-content:center;gap:6px}.jbkb span{font-size:18px}}

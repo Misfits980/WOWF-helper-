@@ -651,7 +651,37 @@ function armApply(c,silent,link,auto){const A=ARM[c.arm];if(!A||!A.gear)return f
   c.armTs=ts;c.armAt=A.checked;
   if(auto){saveRaw();syQueue()}else save();if(!silent)toast('전투정보실에서 불러왔어요');return auto?chg:true}
 /* 새 자료가 왔거나 다른 기기 기록을 합친 뒤: 연결된 캐릭터마다 자동으로 맞춤 → 실제로 바뀐 캐릭터 수 */
-function armAuto(){let ch=0;DB.list.forEach(c=>{const A=c&&ARM[c.arm];if(A&&A.checked&&A.gear&&(A.checked!==c.armAt||!c.armG||armFixable(c,A)||armRepNew(c,A))&&armApply(c,true,false,true))ch++});return ch}
+function armAuto(){let ch=charFix();if(ch)charDedupNow();DB.list.forEach(c=>{const A=c&&ARM[c.arm];if(A&&A.checked&&A.gear&&(A.checked!==c.armAt||!c.armG||armFixable(c,A)||armRepNew(c,A))&&armApply(c,true,false,true))ch++});return ch}
+/* 다른 직업 캐릭터 기록이 섞인 캐릭터 바로잡기 (사용자 2026-12-18 「연동 기기가 사제인데 사제 기록에 드루 템이 끼어 있어」)
+   예전엔 다른 직업 게임 파일·코드도 경고만 하고 지금 캐릭터에 그대로 넣었고(장비·가방·골드·레벨), 그 파일 이름을 fsName으로 적어 PC 자동 맞춤이 계속 그 파일을 읽었음.
+   그 뒤 전투정보실 자동 맞춤은 바뀐 칸만 고쳐 드루 템이 사제 템 사이에 섞여 남았음. 이제 그런 기록을 찾아:
+   ① fsName이 다른 직업 캐릭터 이름이면 내 게임 이름(전투정보실 이름 · PC 파일 중 같은 직업 하나)으로 ② 이 직업이 못 끼는 템, 다른 직업 내 캐릭터가 끼는 템은 빼고
+   전투정보실 같은 칸 템으로(빈 칸도 채움) ③ 다른 직업 캐릭터와 똑같은 가방·은행·골드는 비움 ④ PC에서는 내 게임 파일을 한 번 다시 읽게(fsRedo).
+   바로잡은 기록은 불러온 시각을 1ms 올려 다른 기기의 섞인 기록보다 이기게 함(새로 읽은 게임 파일보다는 늘 짐). 내 파일로 바르게 불러온 기록(imported.cls·nm이 맞음)은 장비를 믿음 */
+function charFix(L){L=L||ui.fsList||[];let n=0;const msg=[];
+  (DB.list||[]).forEach(c=>{if(!c||!CINFO[c.cls])return;/* 전투정보실이 연결돼 있는데 아직 자료를 못 받았으면 받은 뒤(armAuto)에 — 내 게임 이름·장비를 거기서 알아냄 */if(c.arm&&(!ARM_OK||(ARML[c.arm]&&ARML[c.arm].ng>0&&!armHasFull(c.arm)&&ARMFX[c.arm]!==ARML[c.arm].checked/* 못 받은 판이면 기다리지 않음 */)))return;const A=c.arm?ARM[c.arm]:null;const AA=A&&A.cls===c.cls?A:null;const own=AA&&AA.name?String(AA.name).trim():'';
+    const oc=y=>!!(y&&y.cls&&y.cls!==c.cls);const others=(DB.list||[]).filter(y=>y&&y!==c&&oc(y));let bad=false;
+    const fn=String(c.fsName||'').trim();
+    if(fn&&fn!==own){const im=c.imported||{};
+      const wrong=others.some(y=>gameNm(y)===fn&&(!y.realm||!c.realm||y.realm===c.realm))||Object.values(ARML||{}).some(a=>oc(a)&&a.name===fn&&a.realm&&c.realm&&a.realm===c.realm)||L.some(x=>oc(x)&&x.name===fn)||(im.nm===fn&&oc(im));
+      if(wrong){let nm=own;if(!nm){const mine=L.filter(x=>x.cls===c.cls&&!(DB.list||[]).some(y=>y&&y!==c&&y.cls===c.cls&&gameNm(y)===x.name));if(mine.length===1)nm=mine[0].name}
+        if(nm)c.fsName=nm;else delete c.fsName;c.fsT=0;c.fsRedo=1;bad=true}}
+    const E=c.eq=c.eq||{};const im=c.imported||{};const trust=im.cls===c.cls&&im.nm&&im.nm===gameNm(c)&&!bad;
+    const G={},byS={};if(AA&&AA.gear)for(const g of Object.values(AA.gear)){const s=ARM_SLOT[g.slot];if(s){byS[s]=g;G[s]=g.id}}
+    const no=s=>{const it=IT.get(E[s]);return !!it&&!usable(it,c,60)&&E[s]!==G[s]};
+    if(!trust&&Object.keys(E).some(no))bad=true;
+    if(!bad)return;
+    let gone=0;
+    {const oth=new Set();others.forEach(y=>{Object.values(y.eq||{}).forEach(i=>oth.add(+i));const B=y.arm&&ARM[y.arm];if(B&&B.gear)Object.values(B.gear).forEach(g=>oth.add(+g.id))});
+      c.eqv=c.eqv||{};for(const s of Object.keys(E)){if(no(s)||(oth.has(+E[s])&&E[s]!==G[s])){delete E[s];delete c.eqv[s];gone++}}
+      for(const s in byS){if(E[s])continue;if(s==='off'&&E.main&&(IT.get(E.main)||{}).sl==='2h')continue;const g=byS[s];const base=IT.get(g.id);const it=armItem(g);if(!usable(it,c,60))continue;E[s]=g.id;delete c.eqv[s];if(base){const gs=armSt(g);if(varDiff(base,g.nm,gs))c.eqv[s]={id:g.id,nm:g.nm,st:gs}}}
+      if(G.main&&IT.get(G.main)&&IT.get(G.main).sl==='2h'&&E.main===G.main)delete E.off}
+    ['bag','bank','gold'].forEach(k=>{const v=c[k];if(v==null||(typeof v==='object'&&!Object.keys(v).length)||(typeof v==='number'&&!v))return;if(others.some(y=>JSON.stringify(y[k])===JSON.stringify(v)))c[k]=null});
+    if(AA&&+AA.level>0)c.lv=Math.max(1,Math.min(60,+AA.level));
+    c.imported=Object.assign({},c.imported||{},{t:impT(c)+1,cls:c.cls,nm:gameNm(c)});c.fsRedo=1;
+    n++;msg.push(gameNm(c)+(gone?' 장비 '+gone+'칸':''))});
+  if(n){saveRaw();syQueue();setTimeout(()=>toast('🧹 '+msg.join(' · ')+' — 다른 직업 캐릭터 기록이 섞여 있어서 바로잡았어요'),900)}
+  return n}
 function armAgo(t){if(!t)return '';const m=Math.round((Date.now()-new Date(t))/60000);return m<1?'방금':m<60?m+'분 전':m<1440?Math.round(m/60)+'시간 전':Math.round(m/1440)+'일 전'}
 /* 전투정보실 자료 받기: 앱 열 때 · 10분마다 · 다시 볼 때 · 「새로 고침」 버튼
    공개용(2026-12-17): 사람이 많아져도 가볍게 — data/armory/list.json(모두의 짧은 명단: 이름·레벨·직업·서버·특성 점수·역할 짐작) 하나만 먼저 받고,
@@ -8809,7 +8839,15 @@ function impTal(cls,tu){const C=D_CLS[cls];if(!C||!tu||!tu.length)return null;co
 function impSpec(c,P){if(!P.tl||!P.tl.length)return null;const tot=P.tl.reduce((a,b)=>a+b,0);if(tot<10)return null;const i=P.tl.indexOf(Math.max(...P.tl));const C=D_CLS[c.cls];if(!C)return null;
   if(c.cls==='druid'){if(i===1)return /^feral/.test(c.spec)?c.spec:'feral-cat';return [C.specs[0].id,null,C.specs[3]&&C.specs[3].id][i]||null}
   return C.specs[i]?C.specs[i].id:null}
+/* 코드 속 캐릭터가 다른 직업이면 지금 캐릭터에 넣지 않음 (사용자 2026-12-18 「사제 기록에 드루 템이 끼어 있어」):
+   예전엔 ⚠ 경고만 하고 「이 캐릭터에 적용하기」로 장비·가방·골드·레벨까지 덮어썼음 → 코드 주인 캐릭터(게임 이름·전투정보실 이름이 같은 같은 직업, 없으면 그 직업 하나뿐인 캐릭터)로 보내거나 새 캐릭터로 */
+const impClsBad=(P,c)=>!!(P&&c&&P.cls&&c.cls&&CINFO[P.cls]&&P.cls!==c.cls);
+function impOwner(P){const pn=String((P&&P.name)||'').trim();if(!pn||!P.cls||!CINFO[P.cls])return null;const rOk=y=>!y.realm||!P.realm||y.realm===P.realm;const L=(DB.list||[]).filter(y=>y&&y.cls===P.cls&&rOk(y));
+  return L.find(y=>gameNm(y)===pn)||L.find(y=>String(y.name||'').trim()===pn)||L.find(y=>y.arm&&ARM[y.arm]&&ARM[y.arm].name===pn)||(()=>{const f=L.filter(y=>!y.fsName&&!(y.arm&&ARM[y.arm]&&ARM[y.arm].name&&ARM[y.arm].name!==pn));return f.length===1&&L.length===1?f[0]:null})()}
+function impNewC(P,c0){const ok=r=>(RACE_CLS[r]||[]).includes(P.cls);const race=RACES.some(r=>r[0]===P.race)&&ok(P.race)?P.race:/sky/i.test(P.race||'')&&ok('skyborne')?'skyborne':c0&&ok(c0.race)?c0.race:(Object.keys(RACE_CLS).find(ok)||'human');
+  return {name:String(P.name||'').trim()||CINFO[P.cls][0],race,cls:P.cls,spec:D_CLS[P.cls].specs[0].id,lv:Math.max(1,Math.min(60,P.lv||1)),eq:{},fq:{},dq:{}}}
 function impPreview(c){const P=ui.imp;if(!P)return ui.impraw?'<p class="note warn">코드를 못 읽었어요. 게임 창의 글자를 처음부터 끝까지 다 복사했는지 봐 주세요 (WFH1; 또는 WFH2; 로 시작해요).</p>':'';
+  const c0=c;let tgt=null;if(impClsBad(P,c)){tgt=impOwner(P)||'new';c=tgt==='new'?impNewC(P,c0):tgt}
   const known=P.done.filter(id=>QDB&&QDB.has(id)).length;const ld=P.log.filter(x=>x.done).length;const nObj=P.log.reduce((n,x)=>n+x.obj.length,0);
   const eqK=P.eq.filter(([s,id])=>IT.has(id)).length;const same=!P.cls||P.cls===c.cls;const sp=same?impSpec(c,P):null;const spN=sp&&(D_CLS[c.cls].specs.find(x=>x.id===sp)||{}).name;
   if(ui.impEq==null)ui.impEq=true;if(ui.impSp==null)ui.impSp=true;
@@ -8834,17 +8872,18 @@ function impPreview(c){const P=ui.imp;if(!P)return ui.impraw?'<p class="note war
      if(P.cut||!sp||sp===c.spec||!same)return '';const L2=Math.max(c.lv||1,P.lv||1)>=40,oth=P.z?impSpec(c,{tl:P.z.tl}):null;if(L2&&((c.spec2&&sp===c.spec2)||(oth&&oth===c.spec)))return '';const T=impTal(c.cls,P.tu);if(!T||!T.n)return '';const cn=(D_CLS[c.cls].specs.find(x=>x.id===c.spec)||{}).name||c.spec;
      return '<p class="warn impspw"'+(ui.impSp===false&&ui.impTl!==false?'':' style="display:none"')+'>⚠ 특성 맞추기를 끄고 적용하면 「내 특성」에 '+esc(spN||sp)+' 트리 점수가 들어가요. 지금 전문화('+esc(cn)+')는 그대로예요.</p>'})()
    +(P.cls&&P.cls!==c.cls?'<p class="warn">⚠ 지금 캐릭터('+CINFO[c.cls][0]+')와 직업이 달라요. 맞는 캐릭터를 골랐는지 확인해 주세요.</p>':'')
-   +(()=>{/* 이름이 다른 캐릭터 코드: 흐름은 그대로(지금 캐릭터에 적용), 경고만 — PC 자동 맞춤(fsAuto)은 이름이 다르면 안 맞춤 */const pn=String(P.name||'').trim();const my=[c.name,c.fsName].map(x=>String(x||'').trim()).filter(Boolean);return pn&&my.length&&!my.includes(pn)?'<p class="warn">⚠ 코드 속 캐릭터 이름(<b>'+esc(pn)+'</b>)이 지금 캐릭터(<b>'+esc(my[0])+'</b>)와 달라요. 맞는 캐릭터를 골랐는지 확인해 주세요.</p>':''})()+(P.fac==='Horde'||HORDE_RC.test(P.race)?'<p class="warn">⚠ 호드 캐릭터 코드예요. 이 앱은 얼라이언스 퀘스트·지역 기준이라 끝낸 퀘스트·동선이 맞지 않을 수 있어요.</p>':'')
+   +(()=>{/* 이름이 다른 캐릭터 코드: 흐름은 그대로(지금 캐릭터에 적용), 경고만 — PC 자동 맞춤(fsAuto)은 이름이 다르면 안 맞춤 · 다른 직업이라 다른 캐릭터로 보낼 땐 아래에 따로 */if(tgt)return '';const pn=String(P.name||'').trim();const my=[c.name,c.fsName].map(x=>String(x||'').trim()).filter(Boolean);return pn&&my.length&&!my.includes(pn)?'<p class="warn">⚠ 코드 속 캐릭터 이름(<b>'+esc(pn)+'</b>)이 지금 캐릭터(<b>'+esc(my[0])+'</b>)와 달라요. 맞는 캐릭터를 골랐는지 확인해 주세요.</p>':''})()+(P.fac==='Horde'||HORDE_RC.test(P.race)?'<p class="warn">⚠ 호드 캐릭터 코드예요. 이 앱은 얼라이언스 퀘스트·지역 기준이라 끝낸 퀘스트·동선이 맞지 않을 수 있어요.</p>':'')
    +(P.cut?'<p class="warn">⚠ 코드 끝부분이 없어요 — 복사하다 잘린 것 같아요. 애드온 창(<code>/wfh</code>)에서 다시 끝까지 복사해 주세요. 이대로 적용하면 끝낸 퀘스트만 더하고 장비·퀘스트창은 지금 그대로 둬요.</p>':'')+(P.thin?'<p class="note warn">게임을 끝낼 때 저장된 코드라 장비·가방·돈·경험치가 비어 있어요. 그 칸은 지금 앱 기록을 그대로 둬요. 애드온을 새로 받으면(v3.8.1) 다 담겨요.</p>':'')
    +(P.ver===1?'<p class="note">새 애드온(v2)을 쓰면 퀘스트 진행도·장비·전문기술·특성·경험치도 같이 옮겨져요.</p>':'')
-   +'<button class="btn full" data-a="impgo">이 캐릭터에 적용하기</button><p class="note">이미 체크한 건 그대로 두고, 끝낸 것만 더해요.</p></div>'}
+   +(tgt?'<div class="impto">'+clsIcon(P.cls)+'<span><b>'+esc(P.name)+'</b> · '+CINFO[P.cls][0]+' 코드예요<small>지금 캐릭터('+esc(gameNm(c0)||c0.name)+' · '+CINFO[c0.cls][0]+')에는 넣지 않고 '+(tgt==='new'?'새 캐릭터로 만들어 넣어요':'<b>'+esc(gameNm(c)||c.name)+'</b> 캐릭터에 넣어요')+'</small></span></div>':'')
+   +'<button class="btn full" data-a="impgo"'+(tgt?' data-k="'+(tgt==='new'?'new':esc(tgt.id))+'"':'')+'>'+(tgt==='new'?esc(P.name)+' 새 캐릭터로 넣기':tgt?esc(gameNm(c)||c.name)+'에 적용하기':'이 캐릭터에 적용하기')+'</button><p class="note">이미 체크한 건 그대로 두고, 끝낸 것만 더해요.</p></div>'}
 function impSpW(){document.querySelectorAll('.impspw').forEach(w=>{w.style.display=ui.impSp===false&&ui.impTl!==false?'':'none'})}
 /* 애드온 코드 적용 (붙여 넣기·PC 파일·자동 맞춤이 같이 씀) */
 function impApply(c,P,o){o=o||{};const U={eq:o.eq!=null?o.eq:ui.impEq,sp:o.sp!=null?o.sp:ui.impSp,tl:o.tl!=null?o.tl:ui.impTl,alt:o.alt!=null?o.alt:ui.impAlt};
     if(P.realm)c.realm=P.realm;/* 경매장 시세를 서버에 맞춰 고름(ahPick) */
     c.mq=c.mq||{};c.dq=c.dq||{};let n=0;const dqIds=new Set(DGS.flatMap(d=>d.q.map(q=>+q.id)));P.done.forEach(id=>{if(!c.mq[id]){c.mq[id]=1;n++}if(dqIds.has(id))c.dq[id]=1});
-    if(P.cut){c.imported=Object.assign({},c.imported||{},{t:Date.now(),n:P.done.length,v:P.ver});return {n,extra:[]}}/* 잘린 코드: 안내대로 끝낸 퀘스트만 더함 */
-    if(!P.cut&&(!P.thin||P.log.length)){c.ql={};c.qp={};P.log.forEach(x=>{c.ql[x.id]=x.done?2:1;if(x.obj.length)c.qp[x.id]=x.obj})}if(P.lv>0&&P.lv<=60)c.lv=P.lv;c.imported={t:Date.now(),n:P.done.length,v:P.ver};if(P.tuSeen&&!P.tu.length&&!P.thin&&P.lv>=10)c.imported.nt=1;
+    if(P.cut){c.imported=Object.assign({},c.imported||{},{t:Date.now(),n:P.done.length,v:P.ver,cls:P.cls||c.cls,nm:String(P.name||'').trim()||undefined});return {n,extra:[]}}/* 잘린 코드: 안내대로 끝낸 퀘스트만 더함 */
+    if(!P.cut&&(!P.thin||P.log.length)){c.ql={};c.qp={};P.log.forEach(x=>{c.ql[x.id]=x.done?2:1;if(x.obj.length)c.qp[x.id]=x.obj})}if(P.lv>0&&P.lv<=60)c.lv=P.lv;c.imported={t:Date.now(),n:P.done.length,v:P.ver,cls:P.cls||c.cls,nm:String(P.name||'').trim()||undefined}/* 누구 코드였는지 — 다른 캐릭터 기록이 섞였는지 볼 때(charFix) */;if(P.tuSeen&&!P.tu.length&&!P.thin&&P.lv>=10)c.imported.nt=1;
     const extra=[];if(P.eq.length&&U.eq&&!P.cut){const ne={};P.eq.forEach(([sl,id])=>{if(IT.has(id))ne[sl]=id});c.eq=ne;extra.push('장비 '+Object.keys(ne).length+'칸');
       if(P.eqv){c.eqv={};for(const sl in ne){const v=P.eqv[sl];if(v&&v.id===ne[sl]&&varDiff(IT.get(v.id),v.nm,v.st))c.eqv[sl]={id:v.id,nm:v.nm||undefined,st:v.st}}const nv=Object.keys(c.eqv).length;if(nv)extra.push('게임 능력치로 맞춘 장비 '+nv+'칸')}}
     const s1o=c.spec,s2o=c.spec2;if(!P.cls||P.cls===c.cls){/* 다른 직업 코드면 특성·전문화는 건너뜀(그 직업 트리를 지금 직업 칸으로 바꿔 넣었음) · 이중 특성(40레벨~): 게임에서 지금 쓰는 특성이 둘째 특성이면 둘째 칸(spec2·tal2)에 — 예전엔 첫째 특성을 둘째 것으로 덮었음.
@@ -8885,7 +8924,7 @@ async function fsScan(root){const out=[];let seen=0;
   const walk=async(d,path,depth)=>{if(depth>7||seen>30000)return;for await(const [n,e] of d.entries()){seen++;
       if(e.kind==='directory'){if(!FS_SKIP.test(n))await walk(e,path.concat(n),depth+1)}
       else if(n==='WowfHelper.lua'&&path[path.length-1]==='SavedVariables'&&path.length>=3&&path[path.length-3]!=='Account'){const f=await e.getFile();const t=await f.text();
-        const m=t.match(/\["last"\]\s*=\s*"((?:[^"\\]|\\[\s\S])*)"/);if(m){const code=luaStr(m[1]);if(/^WFH[12];/.test(code)){const F=code.split(';');out.push({name:F[1]||path[path.length-2].split('-')[0],realm:F[2]||'',code,t:f.lastModified,fh:e})}}}}};
+        const m=t.match(/\["last"\]\s*=\s*"((?:[^"\\]|\\[\s\S])*)"/);if(m){const code=luaStr(m[1]);if(/^WFH[12];/.test(code)){const F=code.split(';');out.push({name:F[1]||path[path.length-2].split('-')[0],realm:F[2]||'',cls:(F[3]||'').toLowerCase(),code,t:f.lastModified,fh:e})}}}}};
   await walk(root,[root.name],0);return out.sort((a,b)=>b.t-a.t)}
 async function fsLoad(repick,silent){try{let h=repick?null:await idbH('get');
     if(!h){h=await window.showDirectoryPicker({id:'wfh-wtf',mode:'read'});await idbH('put',h)}
@@ -8893,7 +8932,7 @@ async function fsLoad(repick,silent){try{let h=repick?null:await idbH('get');
     toast('애드온 파일 찾는 중…');const L=await fsTO(fsScan(h),30000);ui.fsList=L;ui.fsDir=h.name;ui.fsListAt=Date.now();
     if(!L.length){ui.sheet='imp';ui.fsMsg='「'+h.name+'」 폴더에서 애드온 저장 파일을 못 찾았어요. 내 PC의 와우 설치 폴더(배틀넷 앱 → 와우 → 톱니바퀴 → 「탐색기에서 보기」로 찾을 수 있어요)나 그 안의 WTF 폴더를 골라 주세요. 게임에서 /reload 를 한 번 해야 파일이 생겨요.';rerender(true);return}
     fsAutoSet(true);ui.fsNeed=false;
-    const c=me();if(silent){await fsAuto(true);rerender(true);return}const nm=c&&(c.fsName||c.name);const i=Math.max(0,L.findIndex(x=>nm&&x.name===nm));fsPick(i)}
+    const c=me();if(silent){await fsAuto(true);rerender(true);return}const nm=c&&(c.fsName||c.name);/* 지금 캐릭터 파일(이름·직업이 같은 것) 먼저, 없으면 같은 직업 파일 — 예전엔 못 찾으면 가장 최근 파일(다른 직업 캐릭터일 수 있음)을 골라 둬서 그대로 적용하기 쉬웠음 */let i=L.findIndex(x=>nm&&x.name===nm&&(!x.cls||!c.cls||x.cls===c.cls));if(i<0&&c)i=L.findIndex(x=>x.cls===c.cls);fsPick(Math.max(0,i))}
   catch(e){if(e&&e.name==='AbortError')return;if(e&&e.name==='FsTimeout'){ui.fsList=null;ui.fsNeed='stuck';rerender(true);toast('와우 폴더가 응답하지 않아요 · 위 버튼으로 폴더를 다시 골라 주세요');return}toast('파일을 못 읽었어요: '+((e&&e.message)||e))}}
 function fsPick(i){const x=(ui.fsList||[])[i];if(!x)return;ui.fsCur=i;ui.fsMsg='';ui.fsPickCode=x.code;ui.fsPickT=x.t;ui.sheet='imp';ui.impraw=x.code;ui.imp=impParse(x.code);if(!QDB)qdbLoad();rerender(true)}
 /* 🔄 PC 자동 맞춤: 게임에서 /reload·접속 종료 → 브라우저로 돌아오면 저장 파일이 바뀌었는지 보고 저절로 불러옴 */
@@ -8913,17 +8952,18 @@ async function fsAuto(force){if(!FSA||!fsAutoOn()||fsBusy||(ui.fsNeed==='stuck'&
       const st=h.queryPermission?await fsTO(h.queryPermission({mode:'read'}),4000):'granted';
       if(st!=='granted'){if(!ui.fsNeed){ui.fsNeed=true;rerender(true)}return}
       L=await fsTO(fsScan(h),30000);ui.fsList=L;ui.fsDir=h.name;ui.fsListAt=Date.now()}
+    charFix(L);/* fsName이 다른 직업 캐릭터 파일을 가리키던 기록 먼저 바로잡기(사용자 2026-12-18) */
     const snap=JSON.stringify(DB);const got=[],alt=[];let any=false;
     const ids=[c0.id,...DB.list.filter(y=>y&&y.id!==c0.id).map(y=>y.id)];
     for(const id of ids){let c=DB.list.find(y=>y.id===id);if(!c)continue;const nm=c.fsName||c.name;if(!nm)continue;
-      const x=L.find(y=>y.name===nm&&(!y.realm||!c.realm||y.realm===c.realm));if(!x||!x.fh)continue;
+      const x=L.find(y=>y.name===nm&&(!y.realm||!c.realm||y.realm===c.realm)&&(!y.cls||!c.cls||y.cls===c.cls));if(!x||!x.fh)continue;
       const f=await fsTO(x.fh.getFile(),4000);const ft=f.lastModified;if(ft<=(c.fsT||0))continue;
-      if(ft<impT(c)-60e3){c.fsT=ft;any=true;continue}/* 코드를 붙여 넣는 등 이 파일보다 늦게 받은 게 있음 */
+      if(ft<impT(c)-60e3&&!c.fsRedo){c.fsT=ft;any=true;continue}/* 코드를 붙여 넣는 등 이 파일보다 늦게 받은 게 있음 */
       const t=await fsTO(f.text(),4000);const m=t.match(/\["last"\]\s*=\s*"((?:[^"\\]|\\[\s\S])*)"/);if(!m)continue;
       /* 읽는 사이 다른 탭이 저장해 기록이 바뀌었을 수 있어 지금 기록의 같은 캐릭터를 다시 잡음 */c=DB.list.find(y=>y.id===id);if(!c)continue;
-      const code=luaStr(m[1]);x.code=code;x.t=ft;const P=impParse(code);if(!P||P.name!==nm){c.fsT=ft;any=true;continue}
+      const code=luaStr(m[1]);x.code=code;x.t=ft;const P=impParse(code);if(!P||P.name!==nm||impClsBad(P,c)){c.fsT=ft;any=true;continue}/* 다른 직업 파일은 안 넣음 */
       const cur=id===c0.id,A=ARM[c.arm];/* 전투정보실이 이 파일보다 새것이거나, 부캐를 앱에서 이 파일 뒤에 고쳤으면 장비·특성은 그대로 */const old=!!(A&&armRepT(A)>ft+10*60e3)||(!cur&&ft<(c._t||0)-60e3);
-      const lv0=c.lv;const r=impApply(c,P,{eq:!old,sp:false,tl:old?false:undefined,ft});c.fsT=ft;any=true;
+      const lv0=c.lv;const r=impApply(c,P,{eq:!old,sp:false,tl:old?false:undefined,ft});c.fsT=ft;delete c.fsRedo;any=true;
       if(old&&A&&+A.level>c.lv)c.lv=+A.level;if(!cur&&c.lv<lv0)c.lv=lv0;/* 부캐 레벨은 오래된 파일로 내려가지 않게 */
       if(id===c0.id){if(c.lv>lv0)got.push(c.lv+'레벨');if(r.n)got.push('끝낸 퀘스트 +'+r.n);if(!P.thin||P.log.length)got.push('퀘스트창 '+P.log.length+'개')}else alt.push(c.name)}
     if(!any)return;
@@ -8939,7 +8979,7 @@ function fsBox(){if(!FSA)return '';const L=ui.fsList||[];let h='<div class="card
   if(ui.fsDir||L.length)h+='<label class="impck"><input type="checkbox" data-c="fsauto"'+(fsAutoOn()?' checked':'')+'> 🔄 자동으로 맞추기 <small>게임에서 /reload 하거나 접속을 끝내면 1분 안에 저절로 불러와요 · 부캐 파일도 함께(가방·은행·골드) · 이 창을 켜 두면 폰에도 넘어가요 · 바로 「되돌리기」도 돼요</small></label>';
   if(ui.fsMsg)h+='<p class="note warn">'+esc(ui.fsMsg)+'</p>';
   if(L.length){const x=L[ui.fsCur||0];h+='<p class="note">「'+esc(ui.fsDir||'')+'」에서 <b>'+esc(x.name)+'</b> 파일을 읽었어요 · 게임이 저장한 때 '+new Date(x.t).toLocaleString('ko-KR')+(Date.now()-x.t>3*3600e3?' <b>(오래됐어요 · 게임에서 /reload)</b>':'')+'</p>';
-    if(L.length>1)h+='<div class="chips wr">'+L.map((y,i)=>'<button class="chip'+(i===(ui.fsCur||0)?' on':'')+'" data-a="fspick" data-k="'+i+'">'+esc(y.name)+'</button>').join('')+'</div>'}
+    if(L.length>1)h+='<div class="chips wr">'+L.map((y,i)=>'<button class="chip'+(i===(ui.fsCur||0)?' on':'')+'" data-a="fspick" data-k="'+i+'">'+esc(y.name)+(CINFO[y.cls]?' <small>'+CINFO[y.cls][0]+'</small>':'')+'</button>').join('')+'</div>'}
   return h+'</div>'}
 function impSheet(c){let h='<div class="sh"><h2>🧩 게임에서 불러오기</h2><button class="x" data-a="close">✕</button></div>';
   h+='<p class="note">애드온으로 게임 안의 <b>끝낸 퀘스트 · 퀘스트 목록(진행도) · 장비 · 전문기술 · 특성 · 경험치</b>를 한 번에 옮겨요. 인터넷으로 보내는 건 없고, 게임에 뜬 글자를 직접 복사해서 붙여 넣는 방식이에요. PC에서 하는 게 편해요.</p>';
@@ -9004,8 +9044,8 @@ function navLog(){const k=ui.tab+(ui.tab==='quest'?'/'+(ui.qmode||''):ui.tab==='
 function render(){{const c1=me();/* 던전 탭을 탭 단추 말고 다른 길(레벨업 계획에 넣기·동선 지도·단축키)로 떠나도 탭 단추와 같게: 이 창에서 도는 던전으로(없으면 비움) */if(ui._ptab==='dungeon'&&ui.tab!=='dungeon'&&c1)ui.dg=dgRunOf(c1);ui._ptab=ui.tab}if(ui.sheet!=='chars')ui.delAsk=0;if(ui.tab!=='quest')ui.amForce=0;/* 지우기 「한 번 더」는 캐릭터 창이 열려 있는 동안만 */{const c0=me();if(c0&&ui._ifc!==c0.id){/* 다른 캐릭터로 바뀌면(첫 그리기는 빼고) 앞 캐릭터가 보던 화면 상태를 비움 — 예전엔 둘째 특성 보기·특성 보기 칩·고른 특성 칸·비교 점수 기준·열린 장비 칸·얻는 곳 칩·여정에서 고른 지역·퀘스트 지도 위치/고른 퀘스트가 다른 캐릭터로 넘어갔음 */if(ui._ifc!=null){ui.dsp=null;ui.tlv=null;ui.tsel=null;ui.cmpsp=null;ui.gslot=null;ui.upf=null;ui.pz=null;ui.am=null;ui.amq=null;ui.amstep=0;ui.amseq=null;ui.amsel=null;ui.amzone=null;ui.amhub=null;/* 메모 줄로 연 「이번만 우리 지도」(amForce)도 앞 캐릭터 것 — 예전엔 게임 지도 모양 캐릭터로 바꿔도 우리 지도가 남았음 */ui.amForce=0;/* 마을별 지역 칩·펼침, 던전 풀 짜기(지금 풀·여러 풀 고르기·풀 메뉴 — dmD를 비워 던전 초기화를 다시 돌림), 앞 캐릭터에 묶인 되돌리기 알림도 */ui.rz=null;ui.hall=false;ui.hopen={};ui.hfocus=null;ui.dmD=null;ui.mdSel=null;ui.dpMenu=null;{let n=0;document.querySelectorAll('.toast.undo[data-cid]').forEach(e=>{e.remove();n=1});if(n)syHold=0}}ui._ifc=c0.id;ui.ifil=c0.ifil||'ok'}/* 캐릭터나 레벨이 바뀌면 지도·옆 화면이 쓰는 동선(ui._st)도 새로 — 예전엔 다른 캐릭터로 바꿔도 지도에 예전 캐릭터 동선이 남았음 */if(c0){const k=c0.id+':'+c0.lv+':'+c0.race+':'+c0.cls;if(ui._stk!==k){ui._stk=k;ui._st=null}}}/* 퀘스트 탭 칩 줄(옆으로 밀기): 다시 그리기 전 밀어 둔 위치 기억 */ui._qcs=document.querySelector('#app.t-quest')?[...document.querySelectorAll('#app.t-quest .chips')].map(e=>e.scrollLeft):null;const app=$('#app');{const t=document.querySelector('.ttip');if(t)t.style.display='none'}const c=me();app.className='t-'+(c&&!ui.onb?ui.tab:'onb')+(ui.tab==='quest'?' q-'+(ui.qmode||'route'):'');if(ui._tin){app.className+=' tin-'+ui._tin;ui._tin=null}
   if(ui.onb||!c){if(!ui.onb)ui.onb={name:'',race:'',cls:'',spec:'',lv:1};setTabs(false);app.innerHTML=(QA?QABAR:'')+onboard()+(ui.sheet==='bkask'?'<div class="sheet-bg" data-a="bg"><div class="sheet"><div class="grab"></div>'+bkAskSheet()+'</div></div>':'');return}
   dRetry();let v='';if(ui.tab==='home')v=home(c);else if(ui.tab==='gear')v=gear(dspView(c));else if(ui.tab==='quest')v=quest(c);else if(ui.tab==='dungeon')v=dungeon(c);else if(ui.tab==='ah')v=ahPage(c);else if(ui.tab==='prof')v=profPage(c);else v=klass(c);
-  app.innerHTML=hIco(topBar(c)+(PVP&&!QA?'<div class="pvbar"><b>🧪 새 화면 미리보기</b><span>여기서 바꾼 건 실제 앱에 안 들어가요</span><button class="lnk" data-a="pvreset">실제 기록 다시 가져오기</button><a href="./">실제 앱 ›</a></div>':QA?QABAR:'')+fsNeedBar()+v+'<p class="foot">자료: <a href="https://forg.gg/forever" target="_blank" rel="noopener">forg.gg</a> (와우헤드 포에버·Questie 정리) · 입력한 내용은 이 기기에만 저장돼요<br><span class="bld">사이트 업데이트 '+BUILD+'</span></p>'
-    +(ui.sheet?'<div class="sheet-bg" data-a="bg"><div class="sheet'+(ui.sheet==='srch'?' gsheet':'')+'"><div class="grab"></div>'+gsBackBtn()+(ui.sheet==='srch'?gsSheet(c):ui.sheet==='chars'?charsSheet():ui.sheet==='stuck'?stuckSheet(c):ui.sheet==='imp'?impSheet(c):ui.sheet==='wfr'?wfrSheet(c):ui.sheet.startsWith('note:')?noteSheet(c,ui.sheet.slice(5)):ui.sheet==='bkask'?bkAskSheet():ui.sheet.startsWith('info:')?infoSheet(c,ui.sheet.slice(5)):ui.sheet.startsWith('q:')?questSheet(c,ui.sheet.slice(2)):ui.sheet.startsWith('dgend:')?dgEndSheet(c,ui.sheet.slice(6)):ui.sheet.startsWith('cmp:')?cmpSheet(c,ui.sheet.split(':')[1],ui.sheet.split(':')[2]):slotSheet(ui.tab==='gear'?dspView(c):c,ui.sheet.slice(5)))+'</div></div>':''))
+  app.innerHTML=hIco(topBar(c)+(PVP&&!QA?'<div class="pvbar"><b>🧪 새 화면 미리보기</b><span>여기서 바꾼 건 실제 앱에 안 들어가요</span><button class="lnk" data-a="pvreset">실제 기록 다시 가져오기</button><a href="./">실제 앱 ›</a></div>':QA?QABAR:'')+fsNeedBar()+v+fBtns()+'<p class="foot">자료: <a href="https://forg.gg/forever" target="_blank" rel="noopener">forg.gg</a> (와우헤드 포에버·Questie 정리) · 입력한 내용은 이 기기에만 저장돼요<br><span class="bld">사이트 업데이트 '+BUILD+'</span></p>'
+    +(ui.sheet?'<div class="sheet-bg" data-a="bg"><div class="sheet'+(ui.sheet==='srch'?' gsheet':'')+'"><div class="grab"></div>'+gsBackBtn()+(ui.sheet==='srch'?gsSheet(c):ui.sheet==='jb'?jbSheet(c):ui.sheet==='jbbox'?jbBoxSheet(c):ui.sheet==='news'?newsSheet(c):ui.sheet==='chars'?charsSheet():ui.sheet==='stuck'?stuckSheet(c):ui.sheet==='imp'?impSheet(c):ui.sheet==='wfr'?wfrSheet(c):ui.sheet.startsWith('note:')?noteSheet(c,ui.sheet.slice(5)):ui.sheet==='bkask'?bkAskSheet():ui.sheet.startsWith('info:')?infoSheet(c,ui.sheet.slice(5)):ui.sheet.startsWith('q:')?questSheet(c,ui.sheet.slice(2)):ui.sheet.startsWith('dgend:')?dgEndSheet(c,ui.sheet.slice(6)):ui.sheet.startsWith('cmp:')?cmpSheet(c,ui.sheet.split(':')[1],ui.sheet.split(':')[2]):slotSheet(ui.tab==='gear'?dspView(c):c,ui.sheet.slice(5)))+jbTail(c,ui.sheet)+'</div></div>':''))
   setTabs(true);
   if(ui.side&&c)app.insertAdjacentHTML('beforeend','<div class="sidev">'+sideView(c)+'</div>');
   if(ui.tab==='quest'&&ui.qmode==='atlas')amInit();if(me()&&!ui.onb)navLog();fitsCheck();mmFix();pvtbFade();qChipsFix();topH()}
@@ -9356,8 +9396,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
     toastUndo('「'+((X&&X.n)||id)+'」 건너뛰었어요 · 동선을 다시 짰어요',()=>{const cc=me();if(!cc||!cc.rsSkip)return;delete cc.rsSkip[id];if(!Object.keys(cc.rsSkip).length)delete cc.rsSkip;save();rerender(true)});rerender(true);return}
   if(a==='rsunskip'){if(!c.rsSkip)return;if(k==='all')delete c.rsSkip;else{delete c.rsSkip[k];if(!Object.keys(c.rsSkip).length)delete c.rsSkip}save();toast('↩ 다시 넣었어요 · 동선을 다시 짰어요');rerender(true);return}
   if(a==='qldone'){c.mq=c.mq||{};c.mq[+k]=1;if(c.ql)delete c.ql[+k];save();toast('끝냄으로 표시하고 퀘스트창에서 뺐어요');rerender(true);return}
-  if(a==='impgo'){const P=ui.imp;if(!P)return;const {n,extra}=impApply(c,P);if(ui.fsPickCode&&ui.impraw===ui.fsPickCode){c.fsT=ui.fsPickT;c.fsName=P.name}charDedupNow();/* 이 파일 캐릭터가 이미 따로 있었으면 하나로 */
-    ui.impExtra=extra.join(' · ');ui.imp=null;ui.impraw='';ui.sheet=null;if(P.log.length){ui.tab='quest';ui.qmode='log'}const t0=Date.now();save();if(SAVE_ERR>=t0)toast('⚠ 저장 공간이 모자라 불러온 기록을 저장하지 못했어요 · 새로고침하면 사라져요');else toast('✓ 끝낸 퀘스트 '+P.done.length+'개를 불러왔어요 (새로 '+n+'개)'+(ui.impExtra?' · '+ui.impExtra:''));ui.impEq=null;ui.impSp=null;/* 부캐·찍은 특성 체크도 다음 불러오기엔 다시 켜짐(네 칸 같게) */ui.impAlt=null;ui.impTl=null;rerender(true);return}
+  if(a==='impgo'){const P=ui.imp;if(!P)return;/* 다른 직업 코드는 코드 주인(data-k) 또는 새 캐릭터로 — 지금 캐릭터에는 절대 안 넣음(사용자 2026-12-18) */let T=c;
+    if(k==='new'){if(!CINFO[P.cls])return;T=Object.assign(impNewC(P,c),{id:newId(),_t:Date.now()});DB.list.push(T)}else if(k){T=DB.list.find(y=>y&&y.id===k);if(!T)return}
+    if(impClsBad(P,T)){toast('⚠ 코드 속 캐릭터('+(CINFO[P.cls]?CINFO[P.cls][0]:P.cls)+')와 직업이 달라서 넣지 않았어요');return}
+    const {n,extra}=impApply(T,P);if(ui.fsPickCode&&ui.impraw===ui.fsPickCode){T.fsT=ui.fsPickT;T.fsName=P.name}if(T!==c){DB.cur=T.id;ui.qz=null;ui.dg=dgRunOf(T)}charDedupNow();/* 이 파일 캐릭터가 이미 따로 있었으면 하나로 */
+    ui.impExtra=extra.join(' · ');ui.imp=null;ui.impraw='';ui.sheet=null;if(P.log.length){ui.tab='quest';ui.qmode='log'}const t0=Date.now();save();if(SAVE_ERR>=t0)toast('⚠ 저장 공간이 모자라 불러온 기록을 저장하지 못했어요 · 새로고침하면 사라져요');else toast((T!==c?'「'+(gameNm(T)||T.name)+'」 캐릭터에 넣었어요 · ':'')+'✓ 끝낸 퀘스트 '+P.done.length+'개를 불러왔어요 (새로 '+n+'개)'+(ui.impExtra?' · '+ui.impExtra:''));ui.impEq=null;ui.impSp=null;/* 부캐·찍은 특성 체크도 다음 불러오기엔 다시 켜짐(네 칸 같게) */ui.impAlt=null;ui.impTl=null;rerender(true);return}
   if(a==='pick'){DB.cur=k;save();ui.sheet=null;ui.dg=dgRunOf(me())/* 그 캐릭터가 이 창에서 돌던 던전 */;ui.qz=null;render();window.scrollTo(0,0);toast('캐릭터를 바꿨어요');return}
   if(a==='add'){ui.sheet=null;ui.onb={name:'',race:c.race,cls:'',spec:'',lv:1};render();window.scrollTo(0,0);return}
   if(a==='del'){/* 한 번 더 누르기는 같은 캐릭터에서만 (창 안에서 다른 캐릭터로 바꾸면 처음부터) */if(ui.delAsk!==c.id){ui.delAsk=c.id;rerender(true);return}DB.del=DB.del||{};DB.del[c.id]=Date.now();DB.list=DB.list.filter(x=>x.id!==c.id);DB.cur=DB.list[0]?DB.list[0].id:null;save();ui.delAsk=0;ui.sheet=null;dgRunSet(c,null);/* 다음 캐릭터가 이 창에서 돌던 던전(pick과 같음) — 예전엔 지운 캐릭터가 보던 던전이 남았음 */ui.dg=dgRunOf(me());render();toast('지웠어요');return}
@@ -9798,7 +9841,7 @@ try{const v=JSON.parse(sessionStorage.getItem(LSK('wfh_view'))||'null');if(v&&['
 {const go=new URLSearchParams(location.search).get('go');if(go){try{/* go만 지움 — ?qa(시험용 칸)는 남겨 새로고침해도 시험 칸 */history.replaceState(null,'',location.pathname+location.search.replace(/([?&])go=[^&#]*&?/,'$1').replace(/[?&]$/,'')+location.hash)}catch(e){}
   if(me()){if(go==='rec'||go==='side'){ui.tab='quest';ui.qmode='rec';ui.sheet=null}else if(go==='gear'){ui.tab='gear';ui.sheet=null}else if(go==='imp'){ui.sheet='imp'}if(ui.tab!=='dungeon')ui.dg=dgRunOf(me())/* 새로고침 복원이 던전 탭에서 보던 칩을 넣어도 다른 탭으로 열면 이 창의 도는 던전 */
     if(go==='side')setTimeout(()=>{if(!QDB)qdbLoad();sideOn(true)},400)}}}
-charDedupNow();/* 예전에 두 줄로 생긴 같은 게임 캐릭터를 켤 때 합침(사용자 2026-12-13 「사제」·「개추」) */
+charFix();/* 다른 직업 캐릭터 기록이 섞인 캐릭터 바로잡기(사용자 2026-12-18) */charDedupNow();/* 예전에 두 줄로 생긴 같은 게임 캐릭터를 켤 때 합침(사용자 2026-12-13 「사제」·「개추」) */
 render();
 /* 기기 연동: 열 때 · 다시 돌아올 때 · 켜 둔 동안 2분마다 다른 기기 기록 가져오기 */
 {/* 받은 연동 링크(#sync=코드)로 열면 바로 연결 */
@@ -9869,3 +9912,42 @@ function stGlow(n,on){const map=document.querySelector('.rmap');if(!map)return;c
 document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('.nxr3[data-st]');if(!r)return;const n=r.dataset.st;ui._stsel=ui._stsel===n?null:n;stGlow(ui._stsel||0,ui._stsel?'tap':false)});
 document.addEventListener('mouseover',e=>{if(!isPC())return;const r=e.target.closest&&e.target.closest('.nxr3[data-st]');if(r)stGlow(r.dataset.st,'hover')});
 document.addEventListener('mouseout',e=>{if(!isPC())return;const r=e.target.closest&&e.target.closest('.nxr3[data-st]');if(r&&!(e.relatedTarget&&r.contains(e.relatedTarget)))stGlow(ui._stsel||0,ui._stsel?'hover':false)});
+/* ===== 🆕 새 소식 (2026-12-18 사용자 「1번부터 5번」 중 ② 새 소식 카드) =====
+   소식은 data/news.json(적는 법 data/news.md) → build.py가 D_NEWS로 넣음.
+   앱을 열 때 안 본 줄만 카드로 한 번 띄우고(본 줄은 「묶음 id|줄 이름」으로 이 기기에 기억), 맨 아래 「🆕 새 소식」에서 지난 소식 다시 보기.
+   이 칸 함수는 render()가 첫 그리기 때 부르므로 위로 끌어올려지는 function만 씀(const는 아직 안 만들어진 때라 안 됨) */
+function newsP(){return typeof D_NEWS!=='undefined'&&D_NEWS&&Array.isArray(D_NEWS.posts)?D_NEWS.posts:[]}
+function newsKey(p,it){return p.id+'|'+it.t}
+function newsSt(){try{const o=JSON.parse(localStorage.getItem(LSK('wfh_news'))||'null');return o&&Array.isArray(o.s)?o:null}catch(e){return null}}
+/* 안 본 소식 묶음 — 본 기록이 아예 없으면(새 소식 카드 전부터 쓰던 사람) 최근 두 묶음만 */
+function newsUnseen(){const P=newsP(),st=newsSt();if(!st)return P.slice(0,2).map(p=>({p,items:p.items}));const S=new Set(st.s);return P.map(p=>({p,items:p.items.filter(it=>!S.has(newsKey(p,it)))})).filter(g=>g.items.length)}
+function newsMark(){const s=[];newsP().forEach(p=>p.items.forEach(it=>s.push(newsKey(p,it))));try{localStorage.setItem(LSK('wfh_news'),JSON.stringify({s:s.slice(0,500),at:Date.now()}))}catch(e){}}
+function newsDay(id){const m=String(id).match(/^\d{4}-(\d\d)-(\d\d)/);return m?(+m[1])+'/'+(+m[2]):id}
+/* 맨 아래(사이트 업데이트 위) 단추 줄 — 단추를 더 넣을 땐 이 배열에 하나 더 */
+function fBtns(){const b=[newsBtn(),jbBtn(),jbBoxBtn()].filter(Boolean);return b.length?'<div class="fbtns">'+b.join('')+'</div>':''}
+function newsBtn(){const P=newsP();if(!P.length)return '';const n=newsUnseen().reduce((a,g)=>a+g.items.length,0);
+  return '<button class="fbtn" data-a="news"><span class="fbi">🆕</span><b>새 소식</b><small>'+newsDay(P[0].id)+'</small>'+(n?'<i class="nwdot">'+n+'</i>':'')+'</button>'}
+function newsSheet(c){const P=newsP();const K={new:['새 기능','n'],fix:['고침','f'],data:['자료','d']};
+  const row=it=>{const k=K[it.k]||K.new;const r='<span class="nwi">'+esc(it.i)+'</span><span class="nwt"><b>'+esc(it.t)+' <i class="nwk '+k[1]+'">'+k[0]+'</i></b>'+(it.x?'<small>'+esc(it.x)+'</small>':'')+'</span>';
+    return it.g?'<button class="nwr" data-a="newsgo" data-k="'+esc(it.g)+'">'+r+'<span class="nwg">›</span></button>':'<div class="nwr">'+r+'</div>'};
+  const grp=(p,L,neu)=>'<div class="nwp"><div class="nwph"><b>'+newsDay(p.id)+'</b><span>'+esc(p.t)+'</span>'+(neu?'<i class="nwnew">새로</i>':'')+'</div><div class="nwl">'+L.map(row).join('')+'</div></div>';
+  let h='<div class="sh"><h2>🆕 새 소식</h2><button class="x" data-a="close">✕</button></div><div class="nws">';
+  if(ui.newsPop){/* 열 때 뜬 카드: 그때 안 본 줄만 */h+=ui.newsPop.map(g=>{const p=P.find(x=>x.id===g.id);return p?grp(p,p.items.filter(it=>g.ks.includes(it.t)),false):''}).join('')
+    +'<div class="nwf"><button class="btn full" data-a="close">확인</button><button class="lnk" data-a="newsall">지난 소식 모두 보기 ›</button></div>'}
+  else{const U=ui.newsNew||[];h+=P.slice(0,3).map(p=>grp(p,p.items,U.includes(p.id))).join('')+(P.length>3?'<details class="nwold"><summary>이전 소식 '+(P.length-3)+'개</summary>'+P.slice(3).map(p=>grp(p,p.items,U.includes(p.id))).join('')+'</details>':'')}
+  return h+'</div>'}
+/* 열 때 한 번: 캐릭터가 없는 첫 사용자는 지난 소식을 본 것으로 · 다른 창(연동·옆 화면 등)이 열려 있으면 이번엔 안 띄움 */
+function newsBoot(n){if(!newsP().length)return;if(!DB.list.length){if(!newsSt())newsMark();return}
+  const U=newsUnseen();if(!U.length)return;
+  if(document.hidden){if(!n)document.addEventListener('visibilitychange',function f(){if(!document.hidden){document.removeEventListener('visibilitychange',f);setTimeout(()=>newsBoot(1),600)}});return}
+  if(!me()||ui.onb||ui.sheet||ui.side||ui.dfs||ui.amfull||PVP&&!QA)return;
+  ui.newsPop=U.map(g=>({id:g.p.id,ks:g.items.map(it=>it.t)}));ui.newsNew=null;newsMark();ui.sheet='news';rerender(true)}
+setTimeout(()=>newsBoot(0),900);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,k=b.dataset.k||'';
+  if(a==='news'){const U=newsUnseen();ui.newsNew=U.map(g=>g.p.id);if(U.length)newsMark();ui.newsPop=null;ui.sheet='news';rerender(true);return}
+  if(a==='newsall'){ui.newsPop=null;ui.newsNew=[];rerender(true);const s=document.querySelector('.sheet');if(s)s.scrollTop=0;return}
+  if(a==='newsgo'){const [t,sb]=k.split(':');if(!TABS.some(x=>x[0]===t))return;ui.sheet=null;ui.newsPop=null;
+    if(t==='dungeon'){if(sb)ui.dtab=sb;ui.tab='dungeon';ui.amback=null;qdbLoad();dggLoad();render();window.scrollTo(0,0);return}
+    /* 나머지는 홈의 칸 바로 가기(mgo)와 같은 길 — 장비 칸·홈 칸·전문기술·경매장·퀘스트 칸까지 맞춰 줌 */
+    const m=document.createElement('button');m.dataset.a='mgo';m.dataset.k=k;m.hidden=true;document.body.appendChild(m);m.click();m.remove();if(ui.tab!==t){ui.tab=t;render();window.scrollTo(0,0)}return}
+});
