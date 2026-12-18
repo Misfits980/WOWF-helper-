@@ -110,7 +110,7 @@ function jbOpenBox(){const M=jbMk();ui.jbSeen0=M.seen;ui.sheet='jbbox';rerender(
 function jbCard(x,M){const K=jbKOf(x.k);const done=!!M.d[x.i],hid=!!M.h[x.i];const nw=!done&&!hid&&x.t>(ui.jbSeen0||0);
   const meta=[x.c?'🧙 '+esc(x.c):'',x.d?(/^PC/.test(x.d)?'🖥 ':'📱 ')+esc(x.d):'',x.v?'🕒 앱 '+esc(x.v):'',x.n>1?'👥 같은 제보 '+x.n+'번':'',x.qa?'🧪 시험':x.pend?'⏳ 모으는 중':''].filter(Boolean);
   const qm=/^q:(\d+)$/.exec(x.x||''),im=/^i:(\d+)$/.exec(x.x||'');
-  return '<div class="jbc k-'+esc(x.k||'etc')+(nw?' new':'')+(done?' done':'')+'"><div class="jbch"><span class="ic" aria-hidden="true">'+K[1]+'</span><b>'+esc(K[2])+'</b>'+(nw?'<i class="nw">새</i>':'')+'<time>'+jbAgo(+x.t)+'</time></div>'
+  return '<div class="jbc k-'+esc(x.k||'etc')+(nw?' new':'')+(done?' done':'')+'"><div class="jbch"><span class="jbi" aria-hidden="true">'+K[1]+'</span><b>'+esc(K[2])+'</b>'+(nw?'<i class="nw">새</i>':'')+'<time>'+jbAgo(+x.t)+'</time></div>'
     +(x.w?'<div class="jbcw">📍 '+esc(x.w)+'</div>':'')
     +'<p class="jbcm">'+esc(x.m)+'</p>'
     +(meta.length?'<div class="jbcx">'+meta.map(s=>'<span>'+s+'</span>').join('')+'</div>':'')
