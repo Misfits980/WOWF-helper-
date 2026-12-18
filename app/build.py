@@ -3106,6 +3106,24 @@ def _hyjal(txt, qp):
 def js_str(s):
     return json.dumps(s, ensure_ascii=False)
 
+def _lvl_pack(t):
+    """⚡ 첫 화면 가볍게 (2026-12-18): 레벨업 동선(D_LVL)은 종족 동선 4개가 같은 퀘스트 줄을 되풀이해 785KB였음
+    → 겹치는 퀘스트 줄은 한 번만 싣고 자리엔 「~번호」만 둠. 앱이 열릴 때 원래 글과 한 글자도 다르지 않게 되살림(빌드가 확인)"""
+    lines = t.split('\n')
+    if any(l.startswith('~') for l in lines):
+        return js_str(t)
+    qs = [l for l in lines if l and l[0] not in '@#']
+    uniq = list(dict.fromkeys(qs))
+    idx = {q: i for i, q in enumerate(uniq)}
+    b36 = lambda n: base36(n) if n else '0'
+    ref = '\n'.join('~' + b36(idx[l]) if l and l[0] not in '@#' else l for l in lines)
+    back = '\n'.join(uniq[int(l[1:], 36)] if l.startswith('~') else l for l in ref.split('\n'))
+    if back != t:
+        print('⚠ 레벨업 동선 줄이기 확인 실패 → 그대로 실음')
+        return js_str(t)
+    out = '((u,r)=>r.split("\\n").map(l=>l[0]==="~"?u[parseInt(l.slice(1),36)]:l).join("\\n"))(' + json.dumps(uniq, ensure_ascii=False, separators=(',', ':')) + ',' + js_str(ref) + ')'
+    return out if len(out) < len(js_str(t)) else js_str(t)
+
 # 자료 파일 내용이 바뀔 때만 새로 받도록 내용 지문을 넣음
 def fp(path):
     q = ROOT / path
@@ -3585,7 +3603,7 @@ data = '\n'.join([
     'const D_DQ=' + js_str(_dq()) + ';',
     'const D_NPCKO=' + json.dumps(_npcko_q(), ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_RWNM=' + json.dumps(_rwnm(), ensure_ascii=False, separators=(',', ':')) + ';',
-    'const D_LVL=' + js_str(_lvl_forever(rd(F / 'leveling.txt'))) + ';',
+    'const D_LVL=' + _lvl_pack(_lvl_forever(rd(F / 'leveling.txt'))) + ';',
     'const D_BOSS=' + js_str(rd(F / 'bosses.txt') if (F / 'bosses.txt').exists() else '') + ';',
     'const D_AB=' + js_str('\n'.join(l for l in rd(ROOT / 'data/guides/abilities.txt').split('\n') if l and not l.startswith('# '))) + ';',
     'const D_CLS=' + json.dumps(slim, ensure_ascii=False, separators=(',', ':')) + ';',
@@ -3646,13 +3664,60 @@ app = 'const D_NEWS=' + json.dumps(_news(), ensure_ascii=False, separators=(',',
 # 글씨 크기 설정(--fs 배율): 모든 font-size px를 배율과 곱함
 css = re.sub(r'font-size:\s*([\d.]+)px', r'font-size:calc(\1px*var(--fs,1))', css)
 css = re.sub(r'(font:\s*(?:(?:italic|normal|bold|[1-9]00)\s+)*)([\d.]+)px', r'\1calc(\2px*var(--fs,1))', css)
+# 새 화면(preview.css)은 2026-11-19부터 실제 앱에도 — 글씨 크기 조절(--fs)도 같이
+pcss = ''
+if (A / 'preview.css').exists():
+    pcss = rd(A / 'preview.css') + ('\n' + rd(A / 'search.css') if (A / 'search.css').exists() else '')  # search.css = 🔎 앱 전체 검색 (2026-12-18)
+    pcss = re.sub(r'font-size:\s*([\d.]+)px', r'font-size:calc(\1px*var(--fs,1))', pcss)
+    pcss = re.sub(r'(font:\s*(?:(?:italic|normal|bold|[1-9]00)\s+)*)([\d.]+)px', r'\1calc(\2px*var(--fs,1))', pcss)
 aver = hashlib.md5((app + css + ver).encode()).hexdigest()[:6]
+if pcss:
+    css = css + '\n' + pcss
 # 화면 아래에 「사이트 업데이트 날짜」를 보여 줌. 내용이 그대로면 예전 날짜를 그대로 둠(자동 갱신 때 괜히 바뀌지 않게)
+#   (12/18부터 이 표시는 app-code.js 맨 위 주석에 있음 — 그 전 빌드는 index.html 안이라 둘 다 찾음)
 import datetime
-_prev = (ROOT / 'index.html').read_text(encoding='utf-8') if (ROOT / 'index.html').exists() else ''
+_prev = ''.join((ROOT / f).read_text(encoding='utf-8') for f in ('app-code.js', 'index.html') if (ROOT / f).exists())
 _m = re.search(r'/\* v' + aver + r' @([^*]+) \*/', _prev)
 stamp = _m.group(1) if _m else datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%m/%d %H:%M')
 app = app.replace("'__BUILD__'", repr(stamp))
+# ⚡ 첫 화면 가볍게 (2026-12-18 사용자 「1번부터 5번 하고」 → ⑤ 처음 열 때 5.6MB라 폰 데이터로 느림)
+#   예전: index.html 하나에 앱 코드·꾸밈(CSS)을 다 넣어(2.4MB) 앱을 고칠 때마다 열면 통째로 다시 받았음
+#   지금: index.html은 껍데기만(몇 KB). 앱 코드(app-code.js)·꾸밈(app-style.css)·자료(app-data.js)는 주소에 버전을 붙인 따로 파일
+#         → 바뀐 것만 다시 받고 나머지는 폰에 저장해 둔 것(sw.js)을 씀. 설명 주석·줄 앞 빈칸은 뺌(app/slim.py — 코드 글자는 그대로)
+#   ⚠ 깃허브 자동 빌드(.github/workflows forg-data·wythic)의 git add 줄에 app-code.js app-style.css 도 넣어야 함
+import subprocess, sys as _sys
+_sys.path.insert(0, str(A))
+import slim
+def _slim_js(src):
+    try:
+        out = slim.js(src)
+    except Exception as e:
+        print('⚠ 앱 코드 줄이기 건너뜀(원래 코드 씀):', e)
+        return src
+    try:  # node가 있으면 문법만 한 번 더 확인 — 이상하면 원래 코드
+        tmp = ROOT / '.slim-check.js'
+        tmp.write_text(out, encoding='utf-8')
+        r = subprocess.run(['node', '--check', str(tmp)], capture_output=True, text=True, timeout=120)
+        tmp.unlink()
+        if r.returncode != 0:
+            print('⚠ 줄인 앱 코드 문법 오류 → 원래 코드 씀:', r.stderr[:300])
+            return src
+    except (FileNotFoundError, subprocess.TimeoutExpired):
+        pass
+    return out
+def _slim_css(src):
+    try:
+        return slim.css(src)
+    except Exception as e:
+        print('⚠ 꾸밈 줄이기 건너뜀(원래 것 씀):', e)
+        return src
+code = '/* v' + aver + ' @' + stamp + ' */\n' + _slim_js(app)
+style = _slim_css(css)
+cver = hashlib.md5(code.encode()).hexdigest()[:8]
+sver = hashlib.md5(style.encode()).hexdigest()[:8]
+(ROOT / 'app-code.js').write_text(code, encoding='utf-8')
+(ROOT / 'app-style.css').write_text(style, encoding='utf-8')
+_boot_err = "document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"
 html = f'''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -3660,25 +3725,23 @@ html = f'''<!DOCTYPE html>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" href="img/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="와포 도우미"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>와포 도우미</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap">
 <meta name="description" content="와우 포에버 얼라이언스 레벨업·장비·퀘스트·던전 도우미">
-<style>{css}</style></head>
+<link rel="preload" href="app-data.js?v={ver}" as="script"><link rel="preload" href="app-code.js?v={cver}" as="script">
+<style>html,body{{margin:0;background:#15130f;color:#ece6d8}}.boot{{padding:40px;text-align:center;color:#a59d8c}}</style>
+<link rel="stylesheet" href="app-style.css?v={sver}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap" media="print" onload="this.media='all'">
+</head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
-<script src="app-data.js?v={ver}" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v{aver} @{stamp} */
-{app}</script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{{}}))</script>
+<script src="app-data.js?v={ver}" onerror="{_boot_err}"></script>
+<script src="app-code.js?v={cver}" onerror="{_boot_err}"></script>
+<script>/* 앱 파일을 폰에 저장(sw.js) — 처음 연 날에도 저장해 두어 다음엔 바뀐 것만 받음 */
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>{{navigator.serviceWorker.register('sw.js').catch(()=>{{}});
+ navigator.serviceWorker.ready.then(()=>caches.open('wfh-app-v1')).then(async c=>{{const ks=await c.keys();
+  for(const u of ['app-data.js?v={ver}','app-code.js?v={cver}','app-style.css?v={sver}'].map(x=>new URL(x,location.href))){{if(await c.match(u.href))continue;
+   try{{const r=await fetch(u.href);if(!r.ok)continue;for(const k of ks){{const ku=new URL(k.url);if(ku.pathname===u.pathname&&ku.search!==u.search)await c.delete(k)}}await c.put(u.href,r)}}catch(_){{}}}}}}).catch(()=>{{}})}})</script>
 </body></html>'''
-# 새 화면(preview.css)은 2026-11-19부터 실제 앱에도 — 글씨 크기 조절(--fs)도 같이
-pcss = ''
-if (A / 'preview.css').exists():
-    pcss = rd(A / 'preview.css') + ('\n' + rd(A / 'search.css') if (A / 'search.css').exists() else '')  # search.css = 🔎 앱 전체 검색 (2026-12-18)
-    pcss = re.sub(r'font-size:\s*([\d.]+)px', r'font-size:calc(\1px*var(--fs,1))', pcss)
-    pcss = re.sub(r'(font:\s*(?:(?:italic|normal|bold|[1-9]00)\s+)*)([\d.]+)px', r'\1calc(\2px*var(--fs,1))', pcss)
-    html = html.replace('<style>' + css + '</style>', '<style>' + css + '\n' + pcss + '</style>', 1)
-    assert pcss[:40] in html
 (ROOT / 'index.html').write_text(html, encoding='utf-8')
-print('index.html', len(html), 'app-data.js', len(data))
+print('index.html', len(html), 'app-code.js', len(code), 'app-style.css', len(style), 'app-data.js', len(data))
 
 # 🧪 미리보기 주소(preview/): 2026-12-01 새 화면을 실제 앱에 다 넣어서 없앰 — 예전 주소로 오면 실제 앱으로 보냄(?qa·#링크 그대로)
 #    (미리보기는 기록이 따로라 실제로 써 볼 수가 없었음 — 사용자 「미리보기인데 써보는게 똑바로될까?」) · 예전 미리보기 기록(wowf2_pv)은 안 건드림
