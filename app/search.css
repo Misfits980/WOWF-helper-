@@ -1,0 +1,71 @@
+/* ===================== 🔎 앱 전체 검색 (2026-12-18) ===================== */
+/* 머리줄 단추: 폰 = 동그란 단추 · PC = 찾기 칸 모양 */
+.gsbtn{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;width:42px;height:42px;padding:0;border-radius:50%;
+  background:radial-gradient(circle at 50% 35%,#3a2b17,#140e07 75%);border:2px solid #8a6a30;box-shadow:0 0 0 1px #000,0 2px 6px rgba(0,0,0,.5);color:var(--mute)}
+.gsbtn:active{transform:scale(.95)}
+.gsbi{flex:none;width:24px;height:24px;border-radius:5px;background:#111 center/cover;box-shadow:0 0 0 1px #000}
+.gsbt,.gsbtn kbd{display:none}
+@media (min-width:1000px){
+  .gsbtn{width:auto;min-width:330px;height:42px;padding:0 10px 0 9px;border-radius:10px;justify-content:flex-start;margin-right:8px;
+    background:#120e09;border:1px solid #4a3920;box-shadow:inset 0 2px 4px rgba(0,0,0,.6)}
+  .gsbtn:hover{border-color:#8a6a2a}
+  .gsbt{display:block;flex:1;text-align:left;font-size:14px;color:#8d826c}
+  .gsbtn kbd{display:inline-block;font:inherit;font-size:12px;line-height:20px;min-width:22px;padding:0 6px;border-radius:5px;border:1px solid #4a3920;color:#a8996f;background:#1d160d}
+}
+/* 검색 창 */
+.sheet.gsheet{height:88vh}
+.gssh{flex-wrap:wrap;row-gap:10px}
+.gssh .gsbar{flex:1 0 100%;order:3;margin:0}
+.gsbar .pfsx{display:none}.gsbar.has .pfsx{display:block}
+.gsbar input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+#gsres{padding-bottom:10px}
+.gsfc{margin:0 -2px 2px}
+.gsfc .chip em{font-style:normal;font-size:11.5px;opacity:.75;margin-left:2px}
+.gsg{margin:8px 0 14px}
+.gsgh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 7px;font-size:13.5px;font-weight:700;color:var(--gold)}
+.gsgh em{font-style:normal;font-weight:400;font-size:12px;color:var(--mute)}
+.gsl .gsr{min-height:56px;padding:8px 10px;gap:11px;width:100%}
+.gsr .gsi{flex:none;width:38px;height:38px;border-radius:7px;background:#111 center/cover;border:1px solid #000;box-shadow:0 0 0 1px #4a3a22}
+.gsr .gsi.e{display:flex;align-items:center;justify-content:center;font-size:21px;background:radial-gradient(circle at 50% 35%,#3a2b17,#140e07 75%)}
+.gsr .gsi.tb{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#3a2b17,#140e07 75%)}
+.gsr .gsi.tb img{width:26px;height:26px;object-fit:contain}
+.gsr .gsi.pic{vertical-align:0}
+.gsr .qlv.gsi{display:flex;align-items:center;justify-content:center;width:38px;height:38px;min-width:0;line-height:1;font-size:13px;box-shadow:none;background:#15100a}
+.gsr .t b mark{background:none;color:var(--gold);text-decoration:underline;text-decoration-color:rgba(232,192,106,.55);text-underline-offset:3px}
+.gsr .gsgo{flex:none;color:#8a6a30;font-size:22px;line-height:1;padding:0 2px}
+.gsr .gsno{flex:none;font-size:11.5px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.gsr.dim .gsi{filter:saturate(.45) brightness(.8)}
+.gsr .gsp{flex:none;width:24px;height:24px;vertical-align:0;opacity:.9}
+.gsr .gsah{flex:none;display:flex}
+.gsr .gsah .ahi{width:24px;height:24px}
+.gsmore{display:block;width:100%;margin:6px 0 0;padding:9px;border-radius:9px;border:1px dashed #5a4626;background:rgba(0,0,0,.2);color:var(--gold);font-size:13.5px}
+.gsmore:active{background:rgba(232,192,106,.08)}
+.gsld{margin:6px 2px}
+.gssec{margin:6px 0 14px}
+.gsclr{border:0;background:none;color:var(--mute);font-size:12.5px;padding:2px 4px}
+.gsrc{flex-wrap:wrap;overflow:visible}
+.gstiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gstile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px 10px;border-radius:10px;border:1px solid #4a3920;
+  background:linear-gradient(180deg,#2a2015,#17110a);color:inherit;text-align:center}
+.gstile:active{transform:scale(.97)}
+.gstile i{font-style:normal;font-size:24px;line-height:1.2}
+.gstile b{font-size:13.5px;color:var(--txt)}
+.gstile small{font-size:11.5px;color:var(--mute)}
+.gstip{text-align:center;margin-top:12px}
+.gsnone{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:26px 10px;border:1px dashed var(--line);border-radius:12px;margin:10px 0}
+.gsnone i{font-style:normal;font-size:30px}
+.gsnone b{font-size:15px}
+.gsnone span{font-size:13px;color:var(--mute)}
+/* 템·퀘스트 창 맨 위 「‹ 검색 결과로」 */
+.gsback{display:block;width:calc(100% + 28px);margin:0 -14px;padding:10px 14px;text-align:left;border:0;border-bottom:1px solid #3a2a14;
+  background:#120d07;color:var(--gold);font-size:13.5px;border-radius:14px 14px 0 0}
+.gsback+.sh{border-radius:0}
+@media (min-width:1000px){
+  .sheet-bg:has(.gsheet){align-items:flex-start;padding-top:7vh}
+  .sheet.gsheet{max-width:860px;height:auto;max-height:84vh;min-height:62vh}
+  .gsg .gsl{display:grid;grid-template-columns:1fr 1fr}
+  .gsg .gsl .gsr{border-top:1px solid var(--line)}
+  .gsg .gsl .gsr:nth-child(-n+2){border-top:0}
+  .gsg .gsl .gsr:nth-child(odd){border-right:1px solid var(--line)}
+  .gstiles{grid-template-columns:repeat(6,1fr)}
+}

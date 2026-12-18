@@ -1,0 +1,2725 @@
+R|alch|1|최하급 방어의 비약|inv_potion_63|5997|1
+R|alch|1|최하급 힘의 비약|inv_potion_56|2454|1
+R|alch|10|최하급 완력의 비약|inv_potion_77|247755|1
+R|alch|10|최하급 신비의 비약|inv_potion_106|247754|1
+R|alch|15|최하급 트롤의 피 비약|inv_potion_78|3382|1
+R|alch|15|최하급 정신력의 비약|inv_potion_113|250344|1
+R|alch|20|마나 우물|spell_arcane_manatap|279956|1
+R|alch|25|최하급 마나 물약|inv_potion_70|2455|1
+R|alch|25|최하급 마법사의 피 비약|trade_alchemy_dpotion_a12|250339|1
+R|alch|30|최하급 치유사의 물약|trade_alchemy_dpotion_d13|250944|1
+R|alch|40|최하급 회복 물약|inv_potion_02|2456|1
+R|alch|35|최하급 주문 작렬 물약|trade_alchemy_dpotion_d14|250932|1
+R|alch|40|최하급 광기의 물약|trade_alchemy_dpotion_d12|250938|1
+R|alch|50|감청색 염료|inv_inscription_inkcerulean01|249409|2
+R|alch|50|최하급 민첩의 비약|inv_potion_91|2457|1
+R|alch|50|최하급 인내의 비약|inv_potion_42|2458|1
+R|alch|45|최하급 성직자의 비약|trade_alchemy_dpotion_a17|250330|1
+R|alch|25|최하급 변색된 치유 물약|inv_potion_35|4596|1
+R|alch|50|유황산|trade_alchemy|249410|2
+R|alch|60|분노의 물약|inv_potion_24|5631|1
+R|alch|60|신속의 물약|inv_potion_95|2459|1
+R|alch|65|하급 정신력의 비약|inv_potion_114|250345|1
+R|alch|80|아귀 오일|inv_drink_12|6370|1
+R|alch|75|하급 마법사의 피 비약|inv_potion_126|250340|1
+R|alch|85|하급 변색된 치유 물약|inv_potion_36|247239|1
+R|alch|80|하급 치유사의 물약|inv_misc_potionsete|250945|1
+R|alch|90|수중 호흡의 약물|inv_potion_17|5996|1
+R|alch|90|성장의 비약|inv_potion_10|6662|1
+R|alch|90|지혜의 비약|inv_potion_06|3383|1
+R|alch|85|하급 주문 작렬 물약|inv_misc_potionsetc|250933|1
+R|alch|90|하급 광기의 물약|inv_misc_potionsetf|250939|1
+R|alch|100|언어의 약물|temp||
+R|alch|95|하급 지능의 비약|inv_potion_43|250353|1
+R|alch|100|신성 보호 물약|inv_potion_09|6051|1
+R|alch|95|하급 성직자의 비약|inv_potion_128|250331|1
+R|alch|100|신속한 수영 물약|inv_potion_13|6372|1
+R|alch|110|최하급 마법 저항 물약|inv_potion_08|3384|1
+R|alch|115|정신력의 비약|inv_potion_115|250346|1
+R|alch|120|하급 마나 물약|inv_potion_71|3385|1
+R|alch|120|독 정화의 물약|inv_potion_12|3386|1
+R|alch|120|하급 신비의 비약|inv_potion_107|250342|1
+R|alch|125|하급 트롤의 피 비약|inv_potion_79|3388|1
+R|alch|130|하급 방어의 비약|inv_potion_64|3389|1
+R|alch|130|화염 오일|inv_potion_38|6371|1
+R|alch|130|자홍색 염료|inv_inscription_inkpurple02|249430|2
+R|alch|135|변색된 치유 물약|inv_potion_37|247240|1
+R|alch|130|치유사의 물약|inv_potiond_6|250946|1
+R|alch|135|암흑 보호 물약|inv_potion_44|6048|1
+R|alch|140|화염 강화의 비약|inv_potion_55|6373|1
+R|alch|135|지능의 비약|inv_potion_44|250354|1
+R|alch|140|하급 민첩의 비약|inv_potion_92|3390|1
+R|alch|140|발효조|inv_alchemy_90_cauldron|279970|1
+R|alch|135|주문 작렬 물약|inv_potiond_2|250934|1
+R|alch|140|광기의 물약|inv_potiond_3|250940|1
+R|alch|145|성직자의 비약|inv_potion_139|250332|1
+R|alch|150|오우거 힘의 비약|inv_potion_57|3391|1
+R|alch|150|자유 의지의 물약|inv_potion_04|5634|1
+R|alch|150|인내의 비약|inv_potion_44|250334|1
+R|alch|150|힘의 비약|inv_potion_58|250349|1
+R|alch|160|마나 물약|inv_potion_72|3827|1
+R|alch|165|화염 보호 물약|inv_potion_16|6049|1
+R|alch|165|하급 투명 물약|inv_potion_18|3823|1
+R|alch|165|암흑 오일|inv_potion_23|3824|1
+R|alch|165|상급 정신력의 비약|inv_potion_116|250347|1
+R|alch|175|하급 인내의 비약|inv_potion_43|3825|1
+R|alch|175|상급 분노의 물약|inv_potion_21|5633|1
+R|alch|175|상급 변색된 치유 물약|inv_potion_38|247241|1
+R|alch|175|상급 마법사의 피 비약|inv_potion_168|250341|1
+R|alch|180|트롤의 피 비약|inv_potion_80|3826|1
+R|alch|185|혼란의 매연 물약|trade_alchemy_dpotion_c24|250952|1
+R|alch|185|민첩의 비약|inv_potion_93|8949|1
+R|alch|180|상급 치유사의 물약|inv_potionf_3|250947|1
+R|alch|190|냉기 강화의 비약|inv_potion_76|17708|1
+R|alch|190|냉기 보호 물약|inv_potion_13|6050|1
+R|alch|185|상급 주문 작렬 물약|inv_potionf_4|250935|1
+R|alch|190|자연 보호 물약|inv_potion_06|6052|1
+R|alch|195|하급 투명체 감지의 약물|inv_potion_01|3828|1
+R|alch|195|방어의 비약|inv_potion_65|8951|1
+R|alch|190|상급 광기의 물약|inv_potionf_1|250941|1
+R|alch|200|고양이눈 약물|inv_potion_36|10592|1
+R|alch|195|포식자의 감각 물약|trade_alchemy_dpotion_d12|250327|1
+R|alch|200|냉기 오일|inv_potion_20|3829|1
+R|alch|195|상급 성직자의 비약|inv_potion_150|250333|1
+R|alch|200|상급 인내의 비약|inv_potion_45|250335|1
+R|alch|205|상급 마나 물약|inv_potion_73|6149|1
+R|alch|205|제물의 오일|inv_potion_11|8956|1
+R|alch|205|간파의 약물|temp||
+R|alch|210|고블린 로켓 연료|inv_cask_02|9061|1
+R|alch|210|마법 저항 물약|inv_potion_120|9036|1
+R|alch|215|상급 수중 호흡의 약물|inv_potion_05|18294|1
+R|alch|215|하급 돌방패 물약|inv_potion_67|4623|1
+R|alch|215|복원의 물약|inv_potion_01|9030|1
+R|alch|225|현자의 돌|inv_misc_orb_01|9149|1
+R|alch|225|변환식: 철을 금으로|inv_ingot_03|3577|2
+R|alch|225|변환식: 미스릴을 진은으로|inv_ingot_08|6037|2
+R|alch|225|야생덩굴 물약|inv_potion_34|9144|1
+R|alch|230|언데드 감지의 약물|inv_potion_53|9154|1
+R|alch|230|숙면의 물약|inv_potion_83|12190|1
+R|alch|230|최상급 변색된 치유 물약|inv_potion_39|247242|1
+R|alch|230|청록색 염료|inv_inscription_inkgreen01|249431|2
+R|alch|235|신비의 비약|inv_potion_30|9155|1
+R|alch|235|상급 지능의 비약|inv_potion_10|9179|1
+R|alch|235|투명 물약|inv_potion_25|9172|1
+R|alch|230|최상급 치유사의 물약|inv_misc_potiona3|250948|1
+R|alch|240|몽상의 약물|inv_potion_14|9197|1
+R|alch|240|상급 민첩의 비약|inv_potion_94|9187|1
+R|alch|240|아서스의 선물|inv_potion_28|9088|1
+R|alch|235|최상급 주문 작렬 물약|inv_misc_potiona2|250936|1
+R|alch|245|상급 힘의 비약|inv_potion_59|9206|1
+R|alch|245|유령 염료|inv_poison_mindnumbing|9210|1
+R|alch|240|최상급 광기의 물약|inv_misc_potiona6|250942|1
+R|alch|245|용불꽃 물약|inv_potion_33|250953|1
+R|alch|250|악마 감지의 약물|inv_potion_53|9233|1
+R|alch|250|신성 강화의 비약|inv_potion_62|21546|1
+R|alch|250|암흑 강화의 비약|inv_potion_48|9264|1
+R|alch|250|제한된 무적 물약|inv_potion_62|3387|1
+R|alch|250|악마 사냥의 물약|inv_potion_27|9224|1
+R|alch|250|돌비늘 오일|inv_potion_68|13423|1
+R|alch|250|결사단원의 비약|trade_alchemy_dpotion_a25|250329|1
+R|alch|255|강력한 분노의 물약|inv_potion_41|13442|1
+R|alch|250|증류된 화주|inv_potion_92|246948|1
+R|alch|260|최상급 마나 물약|inv_potion_74|13443|1
+R|alch|265|상급 방어의 비약|inv_potion_66|13445|1
+R|alch|265|부식성 매연 물약|trade_alchemy_dpotion_c26|250951|1
+R|alch|270|현인의 비약|inv_potion_29|13447|1
+R|alch|275|야수 힘의 비약|inv_potion_40|13453|1
+R|alch|275|상급 숙면의 물약|inv_potion_83|20002|1
+R|alch|275|마법사의 피 비약|inv_potion_137|20007|1
+R|alch|275|변환식: 바람을 불로|spell_fire_volcano|7078|2
+R|alch|275|변환식: 아케이나이트|inv_misc_stonetablet_05|12360|2
+R|alch|275|변환식: 대지를 생명으로|spell_nature_abolishmagic|12803|2
+R|alch|275|변환식: 대지를 물로|spell_nature_acid_01|7080|2
+R|alch|275|변환식: 불을 대지로|spell_nature_strengthofearthtotem02|7076|2
+R|alch|275|변환식: 군단석|inv_blacksmithing_70_demonsteelbar|251290|2
+R|alch|275|변환식: 생명을 대지로|spell_nature_strengthofearthtotem02|7076|2
+R|alch|275|변환식: 불사를 물로|spell_nature_acid_01|7080|2
+R|alch|275|변환식: 물을 바람으로|spell_nature_earthbind|7082|2
+R|alch|275|변환식: 물을 불사로|spell_shadow_shadetruesight|12808|2
+R|alch|275|교활의 비약|inv_potion_166|250328|1
+R|alch|275|야성의 비약|inv_potion_161|250350|1
+R|alch|275|현자의 비약|inv_potion_165|250338|1
+R|alch|280|살쾡이의 비약|inv_potion_32|13452|1
+R|alch|275|고래의 비약|inv_potion_163|250348|1
+R|alch|280|상급 돌방패 물약|inv_potion_69|13455|1
+R|alch|275|맹독성 피의 물약|inv_potion_19|250950|1
+R|alch|280|올빼미의 비약|inv_potion_164|250337|1
+R|alch|285|상급 신비의 비약|inv_potion_109|13454|1
+R|alch|285|자유 행동의 물약|inv_potion_07|20008|1
+R|alch|280|일급 치유사의 물약|inv_potione_2|250949|1
+R|alch|280|야수 사냥의 물약|inv_alchemy_80_potion02yellow|250955|1
+R|alch|280|정기 정화의 물약|inv_alchemy_80_potion02blue|250954|1
+R|alch|285|정화 물약|inv_potion_31|13462|1
+R|alch|285|자연 강화의 비약|inv_potion_97|250343|1
+R|alch|285|사악한 재생의 비약|trade_alchemy_dpotion_a22|250336|1
+R|alch|290|상급 비전 보호 물약|inv_potion_83|13461|1
+R|alch|290|상급 화염 보호 물약|inv_potion_24|13457|1
+R|alch|290|상급 냉기 보호 물약|inv_potion_20|13456|1
+R|alch|290|상급 자연 보호 물약|inv_potion_22|13458|1
+R|alch|290|상급 암흑 보호 물약|inv_potion_23|13459|1
+R|alch|290|변색된 일급 치유 물약|inv_potion_40|241650|1
+R|alch|285|일급 주문 작렬 물약|inv_potione_4|250937|1
+R|alch|290|일급 트롤의 피 비약|inv_potion_82|20004|1
+R|alch|290|일급 광기의 물약|inv_potione_6|250943|1
+R|alch|295|일급 마나 물약|inv_potion_76|13444|1
+R|alch|300|연금술 실험실|10prof_portabletable_alchemy01|279990|1
+R|alch|300|마력 저항의 영약|inv_potion_48|13513|1
+R|alch|300|순수한 지혜의 영약|inv_potion_97|13511|1
+R|alch|300|석화의 영약|inv_potion_26|13506|1
+R|alch|300|강력한 마력의 영약|inv_potion_41|13512|1
+R|alch|300|티탄의 영약|inv_potion_62|13510|1
+R|alch|300|일급 회복 물약|inv_potion_47|18253|1
+R|alch|300|변환식: 자연의 불꽃|spell_fire_fire|7068|1
+R|alch|300|회색곰의 비약|inv_potion_160|250351|1
+R|alch|315|광기의 구루바시 모조|inv_poison_mindnumbing|19931|3
+R|alch|300|자연의 정확성 영약|inv_potionc_5|274273|2
+R|alch|300|자연의 공격성 영약|inv_potionc_1|274274|2
+R|alch|300|자연의 정밀함 영약|inv_potionc_3|274275|2
+R|alch|300|자연의 신속함 영약|inv_potionc_4|274276|2
+R|alch|190|수면 걷기의 약물|inv_potion_15|8827|1
+R|bs|1|구리 팔보호구|inv_bracer_03|2853|1
+R|bs|1|구리 사슬 바지|inv_pants_03|2852|2
+R|bs|1|조잡한 구리 조끼|inv_chest_chain|10421|2
+R|bs|1|조잡한 숫돌|inv_stone_sharpeningstone_01|2862|1
+R|bs|1|가벼운 무게추|inv_stone_weightstone_01|3239|1
+R|bs|10|구리마법막대|inv_misc_flute_01|6217|1
+R|bs|15|구리 철퇴|inv_mace_01|2844|1
+R|bs|20|구리 도끼|inv_axe_23|2845|1
+R|bs|20|구리 사슬 장화|inv_boots_01|3469|2
+R|bs|20|연마 바퀴|inv_stone_grindingstone_01|279944|1
+R|bs|25|구리 쇼트소드|inv_sword_26|2847|2
+R|bs|25|조잡한 연마석|inv_stone_grindingstone_01|3470|1
+R|bs|25|구리 클레이모어|inv_sword_21|7955|2
+R|bs|25|구리 단검|inv_weapon_shortblade_14|7166|2
+R|bs|30|구리 배틀액스|inv_throwingaxe_02|3488|2
+R|bs|30|구리 사슬 허리띠|inv_belt_02|2851|2
+R|bs|30|구리 사슬 조끼|inv_chest_chain|3471|2
+R|bs|35|보석 박힌 구리 장화|inv_boots_chain_11|250620|3
+R|bs|35|빛나는 구리 장화|inv_boots_01|250482|3
+R|bs|35|기묘한 구리 장화|inv_boots_plate_01|250621|3
+R|bs|35|구리 룬문자 건틀릿|inv_gauntlets_04|3472|2
+R|bs|35|구리 룬문자 바지|inv_pants_03|3473|2
+R|bs|50|하늘빛 창공벼림 사슬|inv_belt_mail_skybornec60_b_01|277019|2
+R|bs|50|하늘빛 창공벼림 손목보호구|inv_bracer_mail_skybornec60_b_01|277017|2
+R|bs|50|구름 창공벼림 사슬|inv_belt_mail_skybornec60_b_01|276995|2
+R|bs|50|구름 창공벼림 손목보호구|inv_bracer_mail_skybornec60_b_01|276993|2
+R|bs|55|하늘빛 창공벼림 건틀릿|inv_glove_mail_skybornec60_b_01|277018|2
+R|bs|55|하늘빛 창공벼림 경갑|inv_boot_mail_skybornec60_b_01|277021|2
+R|bs|55|구름 창공벼림 건틀릿|inv_glove_mail_skybornec60_b_01|276994|2
+R|bs|55|구름 창공벼림 경갑|inv_boot_mail_skybornec60_b_01|276997|2
+R|bs|35|보석박힌 구리 건틀릿|inv_gauntlets_05|3474|2
+R|bs|50|조잡한 구리 사슬 장화|inv_boots_01|277672|2
+R|bs|60|하늘빛 창공벼림 쇠사슬갑옷|inv_chest_mail_skybornec60_b_01|277016|2
+R|bs|60|하늘빛 창공벼림 다리보호대|inv_pant_mail_skybornec60_b_01|277020|2
+R|bs|60|구름 창공벼림 쇠사슬갑옷|inv_chest_mail_skybornec60_b_01|276992|2
+R|bs|60|구름 창공벼림 다리보호대|inv_pant_mail_skybornec60_b_01|276996|2
+R|bs|40|일반 숫돌|inv_stone_sharpeningstone_02|2863|1
+R|bs|40|일반 무게추|inv_stone_weightstone_02|3240|1
+R|bs|40|무거운 구리 마울|inv_hammer_18|6214|2
+R|bs|45|구리 룬문자 허리띠|inv_belt_03|2857|2
+R|bs|45|두꺼운날 워액스|inv_throwingaxe_01|3489|2
+R|bs|75|일반 연마석|inv_stone_grindingstone_02|3478|1
+R|bs|55|구리 룬문자 흉갑|inv_chest_plate03|2864|2
+R|bs|45|수행사제의 사슬 허리띠|inv_belt_23|250516|3
+R|bs|80|수행사제의 사슬 셔츠|inv_chest_chain_08|250491|3
+R|bs|45|성전사의 사슬 허리띠|inv_belt_22|250517|3
+R|bs|80|성전사의 사슬 셔츠|inv_chest_chain_09|250492|3
+R|bs|45|경비병의 사슬 허리띠|inv_belt_15|250514|3
+R|bs|80|경비병의 사슬 셔츠|inv_chest_chain_09|250489|3
+R|bs|45|수호자의 사슬 허리띠|inv_belt_17|250515|3
+R|bs|80|수호자의 사슬 셔츠|inv_chest_chain_07|250490|3
+R|bs|45|역전용사의 사슬 허리띠|inv_belt_17|250513|3
+R|bs|80|역전용사의 사슬 셔츠|inv_chest_chain_07|250488|3
+R|bs|65|구리 룬문자 팔보호구|inv_bracer_03|2854|2
+R|bs|70|단단한 구리 브로드소드|inv_sword_14|3487|2
+R|bs|70|청동 장화|inv_boots_01|6350|2
+R|bs|95|수행사제의 사슬 다리보호구|inv_pants_mail_17|250496|3
+R|bs|95|성전사의 사슬 다리보호구|inv_pants_mail_13|250497|3
+R|bs|95|경비병의 사슬 다리보호구|inv_pants_mail_16|250494|3
+R|bs|100|아이언포지 흉갑|inv_chest_plate05|6731|2
+R|bs|95|수호자의 사슬 다리보호구|inv_pants_mail_05|250495|3
+R|bs|75|은마법막대|inv_staff_01|6338|1
+R|bs|75|은 해골 열쇠|inv_misc_key_03|15869|2
+R|bs|95|역전용사의 사슬 다리보호구|inv_pants_mail_05|250493|3
+R|bs|80|큰 청동 나이프|inv_weapon_shortblade_04|3848|2
+R|bs|80|청동 흉갑|inv_chest_chain_08|2866|2
+R|bs|80|청동 다리보호구|inv_pants_03|2865|2
+R|bs|80|수행사제의 장갑|inv_gauntlets_11|250511|3
+R|bs|80|청동너클|inv_gauntlets_04|250602|2
+R|bs|85|청동 철퇴|inv_mace_08|2848|2
+R|bs|80|성전사의 장갑|inv_gauntlets_12|250512|3
+R|bs|80|경비병의 장갑|inv_gauntlets_15|250509|3
+R|bs|85|진주장식 단검|inv_weapon_shortblade_05|5540|2
+R|bs|80|수호자의 장갑|inv_gauntlets_26|250510|3
+R|bs|85|청동 어깨보호구|inv_shoulder_05|3480|2
+R|bs|80|역전용사의 장갑|inv_gauntlets_26|250508|3
+R|bs|85|수행사제의 장화|inv_boots_chain_02|250506|3
+R|bs|90|청동 도끼|inv_axe_17|2849|2
+R|bs|110|갈라진 대장장이 망치|inv_hammer_20|285279|2
+R|bs|85|십자군 장화|inv_boots_chain_05|250507|3
+R|bs|85|경비병의 장화|inv_boots_chain_01|250504|3
+R|bs|85|수호자의 장화|inv_boots_chain_03|250505|3
+R|bs|85|역전용사의 장화|inv_boots_chain_03|250503|3
+R|bs|95|청동 쇼트소드|inv_sword_04|2850|2
+R|bs|95|청동 무늬 팔보호구|inv_bracer_07|2868|2
+R|bs|95|수행사제의 은도금 사슬 투구|inv_helmet_36|250531|3
+R|bs|95|청동 뾰족창|inv_spear_05|250603|2
+R|bs|125|청동 전투해머|inv_hammer_18|7956|2
+R|bs|95|성전사의 은도금 사슬 투구|inv_helmet_37|250532|3
+R|bs|100|예리한 청동 단검|inv_weapon_shortblade_05|3490|2
+R|bs|95|경비병의 은도금 사슬 투구|inv_helmet_38|250529|3
+R|bs|100|단단한 연마석|inv_stone_grindingstone_03|3486|1
+R|bs|100|단단한 숫돌|inv_stone_sharpeningstone_03|2871|1
+R|bs|100|무거운 무게추|inv_stone_weightstone_03|3241|1
+R|bs|95|수호자의 은도금 사슬 투구|inv_helmet_39|250530|3
+R|bs|100|은도금한 청동 어깨보호구|inv_shoulder_09|3481|2
+R|bs|95|역전용사의 은도금 사슬 투구|inv_helmet_39|250528|3
+R|bs|125|수행사제의 사슬 투구|inv_helmet_36|250501|3
+R|bs|105|청동 대검|inv_sword_20|7957|2
+R|bs|125|성전사의 사슬 투구|inv_helmet_37|250502|3
+R|bs|125|경비병의 사슬 투구|inv_helmet_38|250499|3
+R|bs|105|무거운 청동 철퇴|inv_mace_08|3491|2
+R|bs|125|수호자의 사슬 투구|inv_helmet_39|250500|3
+R|bs|105|은도금한 청동 장화|inv_boots_01|3482|2
+R|bs|105|은도금한 청동 흉갑|inv_chest_chain_09|2869|2
+R|bs|100|순은 장화|inv_boots_01|250483|2
+R|bs|125|역전용사의 사슬 투구|inv_helmet_39|250498|3
+R|bs|110|청동 전투도끼|inv_axe_21|7958|2
+R|bs|110|은도금한 청동 건틀릿|inv_gauntlets_05|3483|2
+R|bs|105|순은 건틀릿|inv_gauntlets_05|250485|2
+R|bs|105|순은 다리보호구|inv_pants_03|250484|2
+R|bs|110|수행사제의 은도금 사슬 셔츠|inv_chest_chain_08|250521|3
+R|bs|140|모루|inv_blacksmith_anvil|279988|1
+R|bs|110|성전사의 은도금 사슬 셔츠|inv_chest_chain_09|250522|3
+R|bs|110|경비병의 은도금 사슬 셔츠|inv_chest_chain_09|250519|3
+R|bs|115|오색 망치|inv_hammer_05|5541|2
+R|bs|110|수호자의 은도금 사슬 셔츠|inv_chest_chain_07|250520|3
+R|bs|110|순은 어깨보호구|inv_shoulder_09|250486|2
+R|bs|110|역전용사의 은도금 사슬 셔츠|inv_chest_chain_07|250518|3
+R|bs|120|녹색 철제 장화|inv_boots_01|3484|2
+R|bs|120|거대한 철제 해머|inv_hammer_04|3492|2
+R|bs|120|빛나는 은미늘 흉갑|inv_chest_plate15|2870|3
+R|bs|125|금마법막대|inv_staff_10|11128|1
+R|bs|125|황금 해골 열쇠|inv_misc_key_13|15870|2
+R|bs|125|녹색 철제 건틀릿|inv_gauntlets_05|3485|2
+R|bs|125|철제 죔쇠|inv_misc_armorkit_12|7071|1
+R|bs|125|철제 방패 쐐기|inv_misc_armorkit_01|6042|1
+R|bs|150|심판관의 허리띠|inv_belt_13|250560|3
+R|bs|150|장교의 허리띠|inv_belt_20|250556|3
+R|bs|150|완벽의 허리띠|inv_belt_08|250559|3
+R|bs|150|파수꾼의 허리띠|inv_belt_37a|250557|3
+R|bs|150|보초병의 허리띠|inv_belt_29|250558|3
+R|bs|125|수행사제의 은도금 사슬 다리보호구|inv_pants_mail_10|250526|3
+R|bs|125|성전사의 은도금 사슬 다리보호구|inv_pants_mail_13|250527|3
+R|bs|130|녹색 철제 다리보호구|inv_pants_05|3842|2
+R|bs|125|경비병의 은도금 사슬 다리보호구|inv_pants_mail_16|250524|3
+R|bs|130|무쇠 주먹|inv_gauntlets_11|250604|2
+R|bs|125|수호자의 은도금 사슬 다리보호구|inv_pants_mail_05|250525|3
+R|bs|130|은도금한 청동 다리보호구|inv_pants_04|10423|2
+R|bs|130|튼튼한 철제 마울|inv_hammer_07|3851|2
+R|bs|125|순은 가슴보호갑|inv_chest_chain_09|250487|2
+R|bs|125|역전용사의 은도금 사슬 다리보호구|inv_pants_mail_05|250523|3
+R|bs|135|야만전사의 철제 흉갑|inv_chest_chain_14|7914|2
+R|bs|135|야만전사의 철제 어깨보호구|inv_shoulder_23|7913|2
+R|bs|135|녹색 철제 어깨보호구|inv_shoulder_09|3840|2
+R|bs|135|단단한 철제 쇼트소드|inv_sword_20|3849|2
+R|bs|140|녹색 철제 팔보호구|inv_bracer_06|3835|2
+R|bs|140|철제 평형추|inv_misc_orb_01|6043|1
+R|bs|145|황금 철제 해머|inv_hammer_04|3852|2
+R|bs|145|황금 미늘 다리보호구|inv_pants_04|3843|2
+R|bs|145|녹색 철제 투구|inv_helmet_03|3836|2
+R|bs|145|경화된 황금 흉갑|inv_chest_chain_06|250533|2
+R|bs|150|야만전사의 철제 투구|inv_helmet_25|7915|2
+R|bs|150|황금 미늘 어깨보호구|inv_shoulder_09|3841|2
+R|bs|150|경화된 황금 장화|inv_boots_chain_03|250534|2
+R|bs|150|비취 비늘검|inv_sword_36|3850|2
+R|bs|155|야만전사의 철제 장화|inv_boots_plate_01|7916|2
+R|bs|155|반짝이는 강철 단검|inv_weapon_shortblade_05|12259|2
+R|bs|155|녹색 철제 갑옷|inv_chest_chain|3844|3
+R|bs|155|달의 강철 브로드소드|inv_sword_25|3853|2
+R|bs|175|하늘빛 창공벼림 투구|inv_helm_mail_skybornec60_b_01|277048|2
+R|bs|175|하늘빛 창공벼림 견갑|inv_shoulder_mail_skybornec60_b_01|277049|2
+R|bs|160|야만전사의 철제 장갑|inv_gauntlets_31|7917|2
+R|bs|175|구름 창공벼림 투구|inv_helm_mail_skybornec60_b_01|277040|2
+R|bs|175|구름 창공벼림 견갑|inv_shoulder_mail_skybornec60_b_01|277041|2
+R|bs|160|황금 미늘 팔보호구|inv_bracer_10|6040|2
+R|bs|160|경화된 황금 팔보호구|inv_bracer_28a|250535|2
+R|bs|160|큰 철제 도끼|inv_throwingaxe_05|3855|2
+R|bs|160|빛나는 강철 장화|inv_boots_01|3846|2
+R|bs|160|강철 창|inv_spear_08|250605|2
+R|bs|165|겨울날 도끼|inv_axe_06|17704|2
+R|bs|165|황금 미늘 코이프|inv_helmet_36|3837|2
+R|bs|165|경화된 황금 다리보호구|inv_pants_mail_13|250536|2
+R|bs|165|무쇠 샛별둔기|inv_mace_15|250606|2
+R|bs|165|이글거리는 황금 단도|inv_weapon_shortblade_05|12260|2
+R|bs|165|강철 무기 사슬|spell_frost_chainsofice|6041|1
+R|bs|170|황금 미늘 흉갑|inv_chest_chain_06|3845|2
+R|bs|170|경화된 황금 코이프|inv_helmet_39|250537|2
+R|bs|175|빙호검|inv_sword_05|3854|2
+R|bs|175|황금 미늘 장화|inv_boots_01|3847|2
+R|bs|175|경화된 황금 건틀릿|inv_gauntlets_29|250538|2
+R|bs|175|경화된 황금 견갑|inv_shoulder_28|250539|2
+R|bs|200|세공된 미스릴 실린더|inv_musket_01|9060|1
+R|bs|175|심판관의 건틀릿|inv_gauntlets_30|250570|3
+R|bs|195|미스릴 대장장이 망치|inv_hammer_20|285280|2
+R|bs|180|미스릴 쇼트소드|inv_weapon_shortblade_05|250607|2
+R|bs|175|장교의 건틀릿|inv_gauntlets_51|250566|3
+R|bs|175|완벽의 건틀릿|inv_gauntlets_26|250569|3
+R|bs|175|파수꾼의 건틀릿|inv_gauntlets_22|250567|3
+R|bs|175|암흑 초승달 도끼|inv_axe_17|3856|2
+R|bs|175|견고한 연마석|inv_stone_grindingstone_04|7966|1
+R|bs|175|견고한 숫돌|inv_stone_sharpeningstone_04|7964|1
+R|bs|175|견고한 무게추|inv_stone_weightstone_04|7965|1
+R|bs|175|강철 흉갑|inv_chest_plate05|7963|2
+R|bs|175|진은마법막대|inv_staff_11|11144|1
+R|bs|175|진은 해골 열쇠|inv_misc_key_11|15871|2
+R|bs|175|보초병의 건틀릿|inv_gauntlets_50|250568|3
+R|bs|180|황금 미늘 건틀릿|inv_gauntlets_29|9366|2
+R|bs|180|견고한 미스릴 건틀릿|inv_gauntlets_27|7919|2
+R|bs|180|견고한 미스릴 어깨보호구|inv_shoulder_22|7918|2
+R|bs|200|심판관의 장화|inv_boots_plate_05|250550|3
+R|bs|200|장교의 장화|inv_boots_plate_19v2|250546|3
+R|bs|200|완벽의 장화|inv_boots_plate_19v3|250549|3
+R|bs|200|파수꾼의 장화|inv_boots_plate_20v1|250547|3
+R|bs|200|보초병의 장화|inv_boots_plate_19v1|250548|3
+R|bs|185|견고한 미스릴 도끼|inv_axe_14|7941|2
+R|bs|185|견고한 미스릴 바지|inv_pants_03|7921|2
+R|bs|185|미스릴 판금 바지|inv_pants_04|7920|2
+R|bs|190|미스릴 전쟁망치|inv_hammer_03|250608|2
+R|bs|195|미스릴 발톱|inv_misc_monsterclaw_02|250609|2
+R|bs|195|미스릴 클레이모어|inv_sword_23|250610|2
+R|bs|190|미스릴 판금 팔보호구|inv_bracer_07|7924|2
+R|bs|190|미스릴 방패 쐐기|inv_misc_armorkit_02|7967|2
+R|bs|195|빛나는 미스릴 가슴보호갑|inv_chest_plate01|250540|2
+R|bs|195|빛나는 미스릴 견갑|inv_shoulder_29|250541|2
+R|bs|190|강철 판금 투구|inv_helmet_03|7922|2
+R|bs|195|화려한 푸른 도끼|inv_axe_03|7942|2
+R|bs|195|화려한 미스릴 장갑|inv_gauntlets_31|7927|2
+R|bs|195|화려한 미스릴 바지|inv_pants_04|7926|2
+R|bs|200|빛나는 미스릴 장화|inv_boots_plate_02|250542|2
+R|bs|200|화려한 미스릴 어깨보호구|inv_shoulder_09|7928|2
+R|bs|200|진은 건틀릿|inv_gauntlets_29|7938|3
+R|bs|200|날카로운 미스릴 검|inv_sword_10|7943|2
+R|bs|205|검은 대형 철퇴|inv_mace_15|7945|2
+R|bs|205|견고한 미스릴 흉갑|inv_chest_plate10|7930|2
+R|bs|210|심판관의 견갑|inv_shoulder_22|250580|3
+R|bs|205|미스릴 코이프|inv_helmet_35|7931|2
+R|bs|210|미스릴 스틸레토|inv_weapon_shortblade_05|250611|2
+R|bs|210|장교의 견갑|inv_shoulder_13|250576|3
+R|bs|205|오크족 전투 다리보호구|inv_pants_03|7929|2
+R|bs|210|완벽의 견갑|inv_shoulder_20|250579|3
+R|bs|210|파수꾼의 견갑|inv_shoulder_12|250577|3
+R|bs|210|보초병의 견갑|inv_shoulder_03|250578|3
+R|bs|215|충전된 미스릴 전투도끼|inv_axe_09|250612|2
+R|bs|210|견고한 미스릴 장화|inv_boots_plate_01|7933|2
+R|bs|210|미스릴 판금 어깨보호구|inv_shoulder_12|7932|2
+R|bs|210|미스릴 박차|ability_rogue_sprint|7969|2
+R|bs|215|빛나는 미스릴 투구|inv_helmet_35|250543|2
+R|bs|210|산산조각 망치|inv_hammer_18|7954|3
+R|bs|215|눈부신 미스릴 레이피어|inv_sword_30|7944|2
+R|bs|240|화려한 미스릴 흉갑|inv_chest_plate10|7935|2
+R|bs|220|빛나는 미스릴 건틀릿|inv_gauntlets_28|250545|2
+R|bs|220|빛나는 미스릴 바지|inv_pants_plate_16|250544|2
+R|bs|220|견고한 미스릴 투구|inv_helmet_10|7934|2
+R|bs|245|화려한 미스릴 장화|inv_boots_01|7936|2
+R|bs|245|화려한 미스릴 투구|inv_helmet_10|7937|2
+R|bs|220|환영검|inv_sword_40|7961|3
+R|bs|220|룬문자 미스릴 해머|inv_hammer_17|7946|2
+R|bs|220|진은 흉갑|inv_chest_plate04|7939|3
+R|bs|225|황폐의 그림자|inv_spear_07|7959|3
+R|bs|225|강도 높은 연마석|inv_stone_grindingstone_05|12644|1
+R|bs|225|강도 높은 숫돌|inv_stone_sharpeningstone_05|12404|1
+R|bs|225|강도 높은 무게추|inv_stone_weightstone_05|12643|1
+R|bs|225|심판관의 손목보호구|inv_bracer_22a|250585|3
+R|bs|225|장교의 손목보호구|inv_bracer_22c|250581|3
+R|bs|225|완벽의 손목보호구|inv_bracer_21b|250584|3
+R|bs|225|파수꾼의 손목보호구|inv_bracer_23a|250582|3
+R|bs|225|토륨 갑옷|inv_chest_plate08|12405|2
+R|bs|225|토륨 허리띠|inv_belt_30|12406|2
+R|bs|225|보초병의 손목보호구|inv_bracer_14|250583|3
+R|bs|230|흑단 비수|inv_weapon_shortblade_14|7947|2
+R|bs|250|심판관의 장갑|inv_gauntlets_30|250555|3
+R|bs|250|장교의 장갑|inv_gauntlets_51|250551|3
+R|bs|250|완벽의 장갑|inv_gauntlets_26|250554|3
+R|bs|250|파수꾼의 장갑|inv_gauntlets_22|250552|3
+R|bs|230|토륨 팔보호구|inv_bracer_13|12408|2
+R|bs|250|보초병의 장갑|inv_gauntlets_50|250553|3
+R|bs|240|축복받은 판금 장화|inv_boots_plate_03|250587|2
+R|bs|240|축복받은 판금 견갑|inv_shoulder_10|250586|2
+R|bs|240|심판관의 발덮개|inv_boots_plate_05|250565|3
+R|bs|240|장교의 발덮개|inv_boots_plate_19v2|250561|3
+R|bs|240|완벽의 발덮개|inv_boots_plate_19v3|250564|3
+R|bs|235|찬란하게 빛나는 허리띠|inv_belt_11|12416|2
+R|bs|240|파수꾼의 발덮개|inv_boots_plate_20v1|250562|3
+R|bs|235|용사의 진은검|inv_sword_19|7960|3
+R|bs|240|보초병의 발덮개|inv_boots_plate_19v1|250563|3
+R|bs|245|축복받은 판금 건틀릿|inv_gauntlets_29|250588|2
+R|bs|240|검은무쇠 분쇄기|inv_hammer_09|11608|3
+R|bs|240|황제의 판금 허리띠|inv_belt_01|12424|2
+R|bs|240|황제의 판금 어깨보호구|inv_shoulder_02|12428|2
+R|bs|245|검은무쇠 사슬 갑옷|inv_chest_chain_16|11606|2
+R|bs|245|황제의 판금 팔보호구|inv_bracer_19|12425|2
+R|bs|250|심판관의 허리보호대|inv_belt_13|250575|3
+R|bs|250|장교의 허리보호대|inv_belt_20|250571|3
+R|bs|250|완벽의 허리보호대|inv_belt_08|250574|3
+R|bs|245|찬란하게 빛나는 흉갑|inv_chest_plate16|12415|2
+R|bs|250|파수꾼의 허리보호대|inv_belt_37a|250572|3
+R|bs|250|토륨 권투장갑|inv_gauntlets_11|250614|3
+R|bs|250|토륨 거대철퇴|inv_hammer_10|250613|3
+R|bs|250|보초병의 허리보호대|inv_belt_29|250573|3
+R|bs|270|아케이나이트 대장장이 망치|inv_hammer_20|285281|3
+R|bs|250|아케이나이트 마법막대|inv_staff_19|16206|1
+R|bs|250|아케이나이트 해골 열쇠|inv_misc_key_08|15872|2
+R|bs|255|축복받은 판금 팔보호구|inv_bracer_19|250590|2
+R|bs|250|검은무쇠 전투도끼|inv_weapon_halberd_02|11607|3
+R|bs|250|여명의 도끼|inv_axe_05|12774|3
+R|bs|255|황제의 판금 건틀릿|inv_gauntlets_30|250589|2
+R|bs|250|화려한 토륨 손도끼|inv_axe_12|12773|2
+R|bs|250|토륨 방패 쐐기|inv_misc_armorkit_20|12645|2
+R|bs|255|불타는 레이피어|inv_sword_30|12777|3
+R|bs|255|검은무쇠 어깨보호구|inv_shoulder_09|11605|2
+R|bs|255|마력 깃든 전투망치|inv_hammer_05|12776|3
+R|bs|255|거대한 토륨 전투도끼|inv_weapon_halberd_11|12775|2
+R|bs|255|토륨 장화|inv_boots_plate_08|12409|2
+R|bs|255|토륨 투구|inv_helmet_23|12410|2
+R|bs|260|토륨 도끼장창|inv_spear_05|250615|3
+R|bs|260|검은무쇠 판금 갑옷|inv_chest_plate08|11604|3
+R|bs|260|악마의 룬 흉갑|inv_chest_plate06|12628|3
+R|bs|260|찬란하게 빛나는 장갑|inv_gauntlets_26|12418|2
+R|bs|260|평온의 곤봉|inv_mace_02|12781|3
+R|bs|270|축복받은 판금 허리띠|inv_belt_11|250592|2
+R|bs|270|축복받은 판금 다리보호구|inv_pants_plate_04|250591|2
+R|bs|270|과감한 손칼|inv_weapon_shortblade_01|250616|2
+R|bs|285|무리군주의 손장갑|inv_gauntlets_29|275625|3
+R|bs|265|부패의 검|inv_sword_07|12782|3
+R|bs|265|새벽지기의 어깨보호구|inv_shoulder_20|12625|3
+R|bs|265|불꽃의 판금 건틀릿|inv_gauntlets_03|12631|3
+R|bs|265|여명의 벨트|inv_belt_11|19051|3
+R|bs|285|선혈칼날 손장갑|inv_gauntlets_31|275622|3
+R|bs|265|찬란하게 빛나는 장화|inv_boots_plate_03|12419|2
+R|bs|265|화산 망치|inv_hammer_06|12792|2
+R|bs|275|축복받은 판금 투구|inv_helmet_24|250593|2
+R|bs|295|무리군주의 디딤장화|inv_boots_plate_07|275627|3
+R|bs|290|무리군주의 지지대|inv_belt_34|275626|3
+R|bs|270|검은무쇠 팔보호구|inv_bracer_07|17014|4
+R|bs|270|불타는 사슬 벨트|inv_belt_13|16989|4
+R|bs|295|선혈칼날 디딤장화|inv_boots_plate_08|275624|3
+R|bs|290|선혈칼날 지지대|inv_belt_33|275623|3
+R|bs|270|황제의 판금 장화|inv_boots_plate_01|12426|2
+R|bs|270|황제의 판금 투구|inv_helmet_22|12427|2
+R|bs|270|찬란하게 빛나는 머리장식|inv_crown_01|12417|2
+R|bs|300|파괴의 도끼|inv_axe_12|12798|3
+R|bs|300|용사의 아케이나이트검|inv_sword_39|12790|3
+R|bs|300|아케이나이트 도끼|inv_axe_09|12784|3
+R|bs|300|어둠의 사절|inv_weapon_shortblade_12|19166|4
+R|bs|300|파괴자의 검은 손아귀|inv_gauntlets_31|22194|4
+R|bs|300|검은분노|inv_spear_08|19167|4
+R|bs|300|검은 수호자|inv_sword_39|19168|4
+R|bs|280|축복받은 판금 가슴보호구|inv_chest_plate03|250594|2
+R|bs|300|붉은영혼의 흉갑|inv_chest_chain_14|19690|3
+R|bs|300|붉은영혼의 건틀릿|inv_gauntlets_31|19692|3
+R|bs|300|붉은영혼의 어깨보호구|inv_shoulder_15|19691|3
+R|bs|300|검은무쇠 장화|inv_boots_chain_08|20039|4
+R|bs|300|검은무쇠 파괴자|inv_axe_12|17016|3
+R|bs|300|검은무쇠 건틀릿|inv_gauntlets_22|19164|4
+R|bs|300|검은무쇠 투구|inv_helmet_22|19148|4
+R|bs|300|검은무쇠 다리보호구|inv_pants_04|17013|4
+R|bs|300|검은무쇠 학살자|inv_sword_48|17015|3
+R|bs|300|암흑룬 흉갑|inv_chest_plate06|20550|3
+R|bs|300|암흑룬 건틀릿|inv_gauntlets_27|20549|3
+R|bs|300|암흑룬 투구|inv_helmet_10|20551|3
+R|bs|300|검은영혼의 흉갑|inv_chest_plate08|19693|3
+R|bs|300|검은영혼의 다리보호구|inv_pants_plate_21|19694|3
+R|bs|300|검은영혼의 어깨보호구|inv_shoulder_01|19695|3
+R|bs|300|칠흑의 손|inv_hammer_19|19170|4
+R|bs|300|원소 숫돌|inv_stone_02|18262|2
+R|bs|300|마력 깃든 토륨 흉갑|inv_chest_plate10|12618|3
+R|bs|300|마력 깃든 토륨 투구|inv_helmet_02|12620|3
+R|bs|300|마력 깃든 토륨 다리보호구|inv_pants_04|12619|3
+R|bs|300|불타는 사슬 어깨보호구|inv_shoulder_23|16988|4
+R|bs|300|서리수호검|inv_sword_11|12797|3
+R|bs|300|여명의 장갑|inv_gauntlets_29|19057|3
+R|bs|300|티탄의 망치|inv_hammer_09|12796|3
+R|bs|300|심장적출 단검|inv_sword_17|12783|3
+R|bs|300|견고한 흑요석 허리띠|inv_belt_16|22197|3
+R|bs|300|얼음막이 팔보호구|inv_bracer_07|22671|4
+R|bs|300|얼음막이 흉갑|inv_chest_chain_11|22669|4
+R|bs|300|얼음막이 건틀릿|inv_gauntlets_28|22670|4
+R|bs|275|황제의 판금 흉갑|inv_chest_plate10|12422|2
+R|bs|280|황제의 판금 다리보호구|inv_pants_04|12429|2
+R|bs|300|무쇠덩굴 허리띠|spell_shadow_sealofkings||
+R|bs|300|무쇠덩굴 흉갑|spell_shadow_sealofkings||
+R|bs|300|무쇠덩굴 장갑|spell_shadow_sealofkings||
+R|bs|300|뾰족한 흑요석 방패|inv_shield_22|22198|4
+R|bs|300|가벼운 흑요석 허리띠|inv_belt_16|22195|3
+R|bs|300|사자심장 투구|inv_helmet_36|12640|4
+R|bs|300|대가의 가열로|inv_mace_1h_blacksmithing_b_01_black|279955|1
+R|bs|300|명인의 폭풍망치|inv_hammer_04|12794|3
+R|bs|300|일몰|inv_axe_12|19169|4
+R|bs|300|흑요석 사슬 튜닉|inv_chest_chain_17|22191|4
+R|bs|300|강권의 망치|inv_hammer_08|22384|4
+R|bs|280|찬란하게 빛나는 다리보호구|inv_pants_03|12420|2
+R|bs|285|룬문자 흉갑|inv_chest_plate11|12613|2
+R|bs|275|룬문자 판금 장화|inv_boots_plate_01|12611|2
+R|bs|280|룬문자 판금 투구|inv_helmet_03|12612|2
+R|bs|285|룬문자 판금 다리보호구|inv_pants_04|12614|2
+R|bs|275|룬문자 판금 어깨보호구|inv_shoulder_23|12610|2
+R|bs|300|현자의 검|inv_sword_51|22383|4
+R|bs|300|아성의 건틀릿|inv_gauntlets_30|12639|4
+R|bs|300|설퍼론 망치|inv_hammer_unique_sulfuras|17193|4
+R|bs|300|견고한 흑요석 흉갑|inv_chest_chain_17|22196|4
+R|bs|275|토륨 다리보호구|inv_pants_04|12414|2
+R|bs|300|티탄의 다리보호구|inv_pants_04|22385|4
+R|bs|290|순백의 투구|inv_helmet_13|12633|3
+R|bs|300|아제로시움 다리갑옷|inv_pants_plate_15|279265|4
+R|bs|300|소진된 토륨 발덮개|inv_boots_plate_02|279263|4
+R|bs|300|늘푸른 방패|inv_shield_1h_raidhyjalc60_d_01|279262|4
+R|bs|300|숲 수호자의 도끼|inv_axe_2h_raidhyjalc60_d_01|279260|4
+R|bs|300|녹지망치|inv_mace_1h_raidhyjalc60_d_01|279261|4
+R|bs|300|육중한 토륨 건틀릿|inv_gauntlets_28|279264|4
+R|bs|300|강철나무 칼날|inv_sword_07|279259|4
+R|bs|300|바그 나크|inv_misc_monsterclaw_03|250618|3
+R|bs|300|구원의 가슴보호갑|inv_chest_plate09|250601|4
+R|bs|300|용사의 다리갑옷|inv_pants_plate_02|250598|4
+R|bs|300|농축된 토륨 가슴보호갑|inv_chest_plate11|250595|3
+R|bs|300|농축된 토륨 투구|inv_helmet_10|250597|3
+R|bs|300|농축된 토륨 다리보호구|inv_pants_plate_10|250596|3
+R|bs|300|영광의 건틀릿|inv_glove_plate_raidwarriorhyjalc60_d_01|273945|4
+R|bs|300|영광의 경갑|inv_boot_plate_raidwarriorhyjalc60_d_01|273947|4
+R|bs|300|영광의 손보호대|inv_glove_plate_raidwarriorhyjalc60_d_01|273949|4
+R|bs|300|정의의 견장|inv_shoulder_plate_raidpaladinhyjalc60_d_01|273914|4
+R|bs|300|정의의 건틀릿|inv_glove_plate_raidpaladinhyjalc60_d_01|273909|4
+R|bs|300|정의의 장갑|inv_glove_plate_raidpaladinhyjalc60_d_01|273913|4
+R|bs|300|정의의 경갑|inv_boot_plate_raidpaladinhyjalc60_d_01|273911|4
+R|bs|300|정의의 손보호대|inv_glove_plate_raidpaladinhyjalc60_d_01|273917|4
+R|bs|300|정의의 다리보호구|inv_pant_plate_raidpaladinhyjalc60_d_01|273908|4
+R|bs|300|정의의 다리보호대|inv_pant_plate_raidpaladinhyjalc60_d_01|273916|4
+R|bs|300|정의의 다리갑옷|inv_pant_plate_raidpaladinhyjalc60_d_01|273912|4
+R|bs|300|정의의 견갑|inv_shoulder_plate_raidpaladinhyjalc60_d_01|273918|4
+R|bs|300|정의의 발덮개|inv_boot_plate_raidpaladinhyjalc60_d_01|273919|4
+R|bs|300|정의의 어깨덮개|inv_shoulder_plate_raidpaladinhyjalc60_d_01|273910|4
+R|bs|300|정의의 발보호대|inv_boot_plate_raidpaladinhyjalc60_d_01|273915|4
+R|bs|300|영광의 다리보호대|inv_pant_plate_raidwarriorhyjalc60_d_01|273948|4
+R|bs|300|군단병 글레이브|inv_spear_05|250619|3
+R|bs|300|영광의 다리갑옷|inv_pant_plate_raidwarriorhyjalc60_d_01|273944|4
+R|bs|300|순교자의 다리갑옷|inv_pants_plate_21|250600|4
+R|bs|300|영광의 견갑|inv_shoulder_plate_raidwarriorhyjalc60_d_01|273950|4
+R|bs|300|영광의 발덮개|inv_boot_plate_raidwarriorhyjalc60_d_01|273951|4
+R|bs|300|영광의 어깨보호구|inv_shoulder_plate_raidwarriorhyjalc60_d_01|273946|4
+R|bs|300|굳건한 투구|inv_helmet_22|250599|4
+R|bs|300|폭풍절단기|inv_axe_04|250617|3
+R|bs|285|대지파괴자의 적응성 손목보호대|spell_shadow_sealofkings||
+R|bs|285|대지파괴자의 적응성 가슴갑옷|spell_shadow_sealofkings||
+R|bs|285|대지파괴자의 적응성 요대|spell_shadow_sealofkings||
+R|bs|285|대지술사의 적응성 연결고리|spell_shadow_sealofkings||
+R|bs|285|대지술사의 적응성 판금 갑옷|spell_shadow_sealofkings||
+R|bs|285|대지술사의 적응성 허리보호대|spell_shadow_sealofkings||
+R|ench|1|룬문자 구리마법막대|inv_staff_goldfeathered_01|6218|1
+R|ench|10|가루를 티끌로|inv_elemental_mote_mana|247786|1
+R|ench|10|하급 마술봉|inv_staff_02|11287|2
+R|ench|10|수습생의 연습용 마법봉|inv_weapon_shortblade_09|247789|1
+R|ench|15|가슴보호구 마법부여 - 저급 체력|spell_holy_greaterheal||
+R|ench|20|손목보호구 마법부여 - 저급 체력|spell_holy_greaterheal||
+R|ench|20|가슴보호구 마법부여 - 최하급 지능|inv_enchant_formulagood_01||
+R|ench|20|마력 깃든 류트|inv_10_enchanting2_magicswirl_bronze|279976|1
+R|ench|40|가슴보호구 마법부여 - 최하급 흡수|spell_holy_greaterheal||
+R|ench|45|망토 마법부여 - 최하급 저항력|spell_holy_greaterheal||
+R|ench|5|최하급 마술사 오일|inv_poison_mindnumbing|20744|1
+R|ench|50|손목보호구 마법부여 - 최하급 체력|spell_holy_greaterheal||
+R|ench|60|손목보호구 마법부여 - 최하급 정신력|inv_enchant_formulagood_01||
+R|ench|60|가슴보호구 마법부여 - 하급 체력|spell_holy_greaterheal||
+R|ench|70|망토 마법부여 - 최하급 보호|inv_enchant_formulagood_01||
+R|ench|70|상급 마술봉|inv_staff_07|11288|2
+R|ench|80|손목보호구 마법부여 - 최하급 민첩성|spell_holy_greaterheal||
+R|ench|80|손목보호구 마법부여 - 최하급 회피|spell_holy_greaterheal||
+R|ench|80|손목보호구 마법부여 - 최하급 힘|inv_enchant_formulagood_01||
+R|ench|80|가슴보호구 마법부여 - 하급 지능|inv_enchant_formulagood_01||
+R|ench|90|무기 마법부여 - 최하급 야수 사냥 전문화|inv_enchant_formulagood_01||
+R|ench|90|무기 마법부여 - 최하급 공격력|spell_holy_greaterheal||
+R|ench|100|양손 무기 마법부여 - 하급 지능|inv_misc_note_01||
+R|ench|100|양손 무기 마법부여 - 최하급 충격|spell_holy_greaterheal||
+R|ench|100|룬문자 은마법막대|inv_staff_01|6339|1
+R|ench|105|방패 마법부여 - 최하급 체력|spell_holy_greaterheal||
+R|ench|110|양손 무기 마법부여 - 하급 정신력|inv_enchant_formulagood_01||
+R|ench|70|손목보호구 마법부여 - 최하급 지능|inv_enchant_formulagood_01||
+R|ench|110|망토 마법부여 - 최하급 민첩성|inv_enchant_formulagood_01||
+R|ench|115|망토 마법부여 - 하급 보호|spell_holy_greaterheal||
+R|ench|115|방패 마법부여 - 하급 보호|inv_enchant_formulagood_01||
+R|ench|120|손목보호구 마법부여 - 하급 정신력|inv_enchant_formulagood_01||
+R|ench|90|손목보호구 마법부여 - 최하급 치유력|inv_enchant_formulagood_01||
+R|ench|120|가슴보호구 마법부여 - 체력|spell_holy_greaterheal||
+R|ench|125|장화 마법부여 - 최하급 민첩성|inv_enchant_formulagood_01||
+R|ench|125|장화 마법부여 - 최하급 체력|inv_enchant_formulagood_01||
+R|ench|125|망토 마법부여 - 하급 화염 저항력|spell_holy_greaterheal||
+R|ench|130|손목보호구 마법부여 - 하급 체력|spell_holy_greaterheal||
+R|ench|130|방패 마법부여 - 하급 정신력|spell_holy_greaterheal||
+R|ench|135|망토 마법부여 - 하급 암흑 저항력|inv_enchant_formulagood_01||
+R|ench|140|비전 수거기|inv_eng_bottledelements|279985|1
+R|ench|140|손목보호구 마법부여 - 하급 힘|inv_enchant_formulagood_01||
+R|ench|140|가슴보호구 마법부여 - 하급 흡수|spell_holy_greaterheal||
+R|ench|140|무기 마법부여 - 통찰|inv_enchant_formulagood_01||
+R|ench|140|무기 마법부여 - 하급 공격력|spell_holy_greaterheal||
+R|ench|140|무기 마법부여 - 회복|inv_enchant_formulagood_01||
+R|ench|140|무기 마법부여 - 계시|inv_enchant_formulagood_01||
+R|ench|140|반짝이는 지팡이|inv_staff_19|249392|3
+R|ench|130|신비한 버섯|inv_mushroom_11|249396|3
+R|ench|140|신비한 통찰의 보주|inv_misc_orb_blue|249394|3
+R|ench|140|영혼의 보주|inv_misc_orb_04|249395|3
+R|ench|130|광택 나는 유목 문장|spell_shaman_totemrecall|249398|3
+R|ench|140|영혼지팡이|inv_staff_31|249393|3
+R|ench|130|은빛 성기사단의 교리|inv_misc_book_13|249397|3
+R|ench|145|양손 무기 마법부여 - 하급 충격|spell_holy_greaterheal||
+R|ench|145|가슴보호구 마법부여 - 지능|spell_holy_greaterheal||
+R|ench|145|장갑 마법부여 - 낚시|inv_enchant_formulagood_01||
+R|ench|145|장갑 마법부여 - 약초채집|inv_enchant_formulagood_01||
+R|ench|145|장갑 마법부여 - 채광|inv_enchant_formulagood_01||
+R|ench|150|손목보호구 마법부여 - 하급 지능|spell_holy_greaterheal||
+R|ench|150|가슴보호구 마법부여 - 최하급 능력치|spell_holy_greaterheal||
+R|ench|150|최하급 마나 오일|inv_potion_98|20745|1
+R|ench|150|룬문자 금마법막대|inv_staff_10|11130|1
+R|ench|155|망토 마법부여 - 보호|spell_holy_greaterheal||
+R|ench|155|방패 마법부여 - 하급 체력|spell_holy_greaterheal||
+R|ench|155|신비한 하급 마술봉|inv_staff_02|11289|2
+R|ench|160|장화 마법부여 - 하급 민첩성|spell_holy_greaterheal||
+R|ench|160|가슴보호구 마법부여 - 상급 체력|spell_holy_greaterheal||
+R|ench|140|손목보호구 마법부여 - 하급 민첩성|inv_enchant_formulagood_01||
+R|ench|165|손목보호구 마법부여 - 정신력|spell_holy_greaterheal||
+R|ench|170|장화 마법부여 - 하급 체력|spell_holy_greaterheal||
+R|ench|170|손목보호구 마법부여 - 하급 회피|inv_enchant_formulagood_01||
+R|ench|170|손목보호구 마법부여 - 체력|spell_holy_greaterheal||
+R|ench|175|망토 마법부여 - 화염 저항력|spell_holy_greaterheal||
+R|ench|175|무기 마법부여 - 하급 야수 사냥 전문화|inv_enchant_formulagood_01||
+R|ench|175|무기 마법부여 - 하급 정령 사냥 전문화|inv_enchant_formulagood_01||
+R|ench|175|신비한 상급 마술봉|inv_wand_07|217287|2
+R|ench|180|손목보호구 마법부여 - 힘|spell_holy_greaterheal||
+R|ench|180|방패 마법부여 - 정신력|spell_holy_greaterheal||
+R|ench|185|가슴보호구 마법부여 - 상급 지능|spell_holy_greaterheal||
+R|ench|190|장화 마법부여 - 하급 정신력|inv_enchant_formulagood_01||
+R|ench|190|무기 마법부여 - 한겨울 추위|inv_enchant_formulagood_01||
+R|ench|195|방패 마법부여 - 하급 방어|inv_enchant_formulagood_01||
+R|ench|195|무기 마법부여 - 공격력|spell_holy_greaterheal||
+R|ench|200|양손 무기 마법부여 - 충격|spell_holy_greaterheal||
+R|ench|200|가슴보호구 마법부여 - 하급 능력치|spell_holy_greaterheal||
+R|ench|200|장갑 마법부여 - 무두질|inv_enchant_formulagood_01||
+R|ench|200|하급 마술사 오일|inv_potion_103|20746|1
+R|ench|200|룬문자 진은마법막대|inv_staff_11|11145|1
+R|ench|205|망토 마법부여 - 상급 보호|spell_holy_greaterheal||
+R|ench|205|망토 마법부여 - 저항력|spell_holy_greaterheal||
+R|ench|185|뒤틀린 황천 마법봉|inv_wand_03|249144|2
+R|ench|210|손목보호구 마법부여 - 지능|spell_holy_greaterheal||
+R|ench|210|장갑 마법부여 - 민첩성|spell_holy_greaterheal||
+R|ench|210|방패 마법부여 - 체력|inv_enchant_formulagood_01||
+R|ench|215|장화 마법부여 - 체력|spell_holy_greaterheal||
+R|ench|215|장갑 마법부여 - 채광 숙련|inv_enchant_formulagood_01||
+R|ench|220|손목보호구 마법부여 - 상급 정신력|inv_enchant_formulagood_01||
+R|ench|220|가슴보호구 마법부여 - 최상급 체력|spell_holy_greaterheal||
+R|ench|220|꿈지팡이|inv_staff_14|249454|3
+R|ench|225|장화 마법부여 - 최하급 속도|spell_holy_greaterheal||
+R|ench|190|손목보호구 마법부여 - 민첩성|inv_enchant_formulagood_01||
+R|ench|205|손목보호구 마법부여 - 하급 치유력|inv_enchant_formulagood_01||
+R|ench|220|가슴보호구 마법부여 - 흡수|inv_enchant_formulagood_01||
+R|ench|225|망토 마법부여 - 하급 민첩성|inv_enchant_formulagood_01||
+R|ench|225|장갑 마법부여 - 약초채집 숙련|inv_enchant_formulagood_01||
+R|ench|225|장갑 마법부여 - 힘|spell_holy_greaterheal||
+R|ench|210|목걸이 마법부여 - 민첩성|inv_enchant_formulagood_01||
+R|ench|210|목걸이 마법부여 - 튕겨내기|inv_enchant_formulagood_01||
+R|ench|210|목걸이 마법부여 - 치유력|inv_enchant_formulagood_01||
+R|ench|210|목걸이 마법부여 - 주문력|inv_enchant_formulagood_01||
+R|ench|210|목걸이 마법부여 - 힘|inv_enchant_formulagood_01||
+R|ench|210|기원의 성서|inv_relics_libramofhope|249442|3
+R|ench|220|찬란하게 빛나는 지팡이|inv_staff_13|249453|3
+R|ench|210|천벌의 갈퀴발톱|spell_nature_natureswrath|249441|3
+R|ench|210|선조의 보호 토템|inv_relics_totemofrage|249443|3
+R|ench|220|진은 도관|inv_rod_enchantedadamantite|249455|3
+R|ench|220|뒤틀린 정수 단지|inv_10_misc_dragonorb_color1|249456|3
+R|ench|210|Enchant 2H Weapon - Lesser Agility|inv_enchant_formulagood_01||
+R|ench|230|가슴보호구 마법부여 - 최상급 지능|spell_holy_greaterheal||
+R|ench|230|방패 마법부여 - 상급 정신력|spell_holy_greaterheal||
+R|ench|230|무기 마법부여 - 악마 사냥 전문화|inv_enchant_formulagood_01||
+R|ench|215|꿈결가지 마법봉|inv_wand_04|249234|2
+R|ench|235|장화 마법부여 - 민첩성|spell_holy_greaterheal||
+R|ench|235|손목보호구 마법부여 - 회피|inv_enchant_formulagood_01||
+R|ench|235|방패 마법부여 - 냉기 저항|inv_enchant_formulagood_01||
+R|ench|240|양손 무기 마법부여 - 상급 충격|spell_holy_greaterheal||
+R|ench|220|Enchant 2H Weapon - Lesser Strength|inv_enchant_formulagood_01||
+R|ench|240|손목보호구 마법부여 - 상급 힘|spell_holy_greaterheal||
+R|ench|245|손목보호구 마법부여 - 상급 체력|inv_enchant_formulagood_01||
+R|ench|245|가슴보호구 마법부여 - 능력치|spell_holy_greaterheal||
+R|ench|245|무기 마법부여 - 상급 공격력|spell_holy_greaterheal||
+R|ench|250|장갑 마법부여 - 최하급 가속|spell_holy_greaterheal||
+R|ench|250|장갑 마법부여 - 숙련된 조련술|inv_enchant_formulagood_01||
+R|ench|250|마력 깃든 가죽|inv_misc_rune_05|12810|1
+R|ench|250|마력 깃든 토륨|inv_ingot_eternium|12655|1
+R|ench|250|하급 마나 오일|inv_potion_99|20747|1
+R|ench|255|손목보호구 마법부여 - 상급 지능|inv_enchant_formulagood_01||
+R|ench|260|장화 마법부여 - 상급 체력|inv_enchant_formulagood_01||
+R|ench|240|손목보호구 마법부여 - 상급 민첩성|inv_enchant_formulagood_01||
+R|ench|265|망토 마법부여 - 상급 저항|inv_enchant_formulagood_01||
+R|ench|265|방패 마법부여 - 상급 체력|inv_misc_note_01||
+R|ench|265|무기 마법부여 - 불타는 무기|inv_enchant_formulagood_01||
+R|ench|245|하급 영원의 마법봉|inv_wand_05|249232|2
+R|ench|265|연기나는 산의 정수|inv_misc_gem_bloodstone_01|11811|3
+R|ench|270|손목보호구 마법부여 - 최상급 정신력|inv_enchant_formulagood_01||
+R|ench|250|장갑 마법부여 - 무두질 숙련|inv_enchant_formulagood_01||
+R|ench|270|장갑 마법부여 - 상급 민첩성|inv_enchant_formulagood_01||
+R|ench|275|장화 마법부여 - 정신력|inv_enchant_formulagood_01||
+R|ench|275|가슴보호구 마법부여 - 일급 체력|inv_misc_note_01||
+R|ench|275|마술사 오일|inv_potion_104|20750|1
+R|ench|280|방패 마법부여 - 최상급 정신력|inv_enchant_formulagood_01||
+R|ench|265|휴면 중인 산의 정수|inv_misc_gem_diamond_01|249473|3
+R|ench|285|망토 마법부여 - 최상급 보호|inv_misc_note_01||
+R|ench|295|장갑 마법부여 - 연꽃 발톱|inv_enchant_formulagood_01||
+R|ench|285|무기 마법부여 - 빙결|inv_enchant_formulagood_01||
+R|ench|265|얼어붙은 산의 정수|inv_misc_gem_sapphire_01|249469|3
+R|ench|275|상급 영원의 마법봉|inv_wand_14|249237|2
+R|ench|265|불타는 산의 정수|inv_misc_gem_ruby_01|249470|3
+R|ench|290|양손 무기 마법부여 - 민첩성|inv_misc_note_01||
+R|ench|290|Enchant 2H Weapon - Strength|inv_enchant_formulagood_01||
+R|ench|290|손목보호구 마법부여 - 마나 재생|inv_misc_note_01||
+R|ench|290|가슴보호구 마법부여 - 일급 지능|inv_enchant_formulagood_01||
+R|ench|290|무기 마법부여 - 민첩성|inv_misc_note_01||
+R|ench|290|무기 마법부여 - 힘|inv_misc_note_01||
+R|ench|290|룬문자 아케이나이트 마법막대|inv_wand_09|16207|1
+R|ench|295|양손 무기 마법부여 - 최상급 충격|inv_enchant_formulagood_01||
+R|ench|295|장화 마법부여 - 상급 민첩성|inv_enchant_formulagood_01||
+R|ench|295|손목보호구 마법부여 - 최상급 힘|inv_enchant_formulagood_01||
+R|ench|295|장갑 마법부여 - 상급 힘|inv_enchant_formulagood_01||
+R|ench|295|무기 마법부여 - 부정의 무기|inv_enchant_formulagood_01||
+R|ench|300|비전 가열로|inv_enchanting_modifiedcraftingreagent_indigo|279987|1
+R|ench|300|반짝이는 마나 오일|inv_potion_100|20748|1
+R|ench|300|반짝이는 마술사 오일|inv_potion_105|20749|1
+R|ench|300|양손 무기 마법부여 - 일급 지능|inv_enchant_formulagood_01||
+R|ench|300|양손 무기 마법부여 - 일급 정신력|inv_enchant_formulagood_01||
+R|ench|300|손목보호구 마법부여 - 치유 마법 강화|inv_misc_note_01||
+R|ench|300|손목보호구 마법부여 - 최상급 체력|inv_enchant_formulagood_01||
+R|ench|300|가슴보호구 마법부여 - 상급 능력치|inv_enchant_formulagood_01||
+R|ench|300|망토 마법부여 - 회피|inv_enchant_formulasuperior_01||
+R|ench|300|망토 마법부여 - 상급 화염 저항력|inv_misc_note_01||
+R|ench|300|망토 마법부여 - 상급 자연 저항력|inv_misc_note_01||
+R|ench|300|망토 마법부여 - 은신|inv_enchant_formulasuperior_01||
+R|ench|300|망토 마법부여 - 미묘함|inv_enchant_formulasuperior_01||
+R|ench|300|장갑 마법부여 - 화염 마법 강화|inv_enchant_formulasuperior_01||
+R|ench|300|장갑 마법부여 - 냉기 마법 강화|inv_enchant_formulasuperior_01||
+R|ench|300|장갑 마법부여 - 치유 마법 강화|inv_enchant_formulasuperior_01||
+R|ench|300|장갑 마법부여 - 암흑 마법 강화|inv_enchant_formulasuperior_01||
+R|ench|300|장갑 마법부여 - 최상급 민첩|inv_enchant_formulasuperior_01||
+R|ench|300|장갑 마법부여 - 위협|inv_enchant_formulasuperior_01||
+R|ench|300|무기 마법부여 - 성전사|inv_enchant_formulagood_01||
+R|ench|300|무기 마법부여 - 치유 마법 강화|inv_enchant_formulasuperior_01||
+R|ench|300|무기 마법부여 - 생명력 흡수|inv_enchant_formulasuperior_01||
+R|ench|300|무기 마법부여 - 뛰어난 지능|inv_misc_note_01||
+R|ench|300|무기 마법부여 - 강한 정신력|inv_misc_note_01||
+R|ench|300|무기 마법부여 - 주문 강화|inv_enchant_formulasuperior_01||
+R|ench|300|무기 마법부여 - 최상급 공격력|inv_enchant_formulagood_01||
+R|ench|300|신속의 우상|ability_druid_nourish|279250|4
+R|ench|300|곰 쌍둥이의 우상|inv_misc_idol_04|279251|4
+R|ench|300|주입의 성서|inv_misc_book_13|279248|4
+R|ench|300|견실한 성서|inv_relics_libramofgrace|279247|4
+R|ench|300|빛의 횃불|inv_torch_lit|279246|4
+R|ench|300|긴급함의 토템|inv_ability_totemicshaman_surgingtotem|279249|4
+R|ench|295|손목보호구 마법부여 - 최상급 민첩성|inv_enchant_formulagood_01||
+R|ench|275|영롱한 마법봉|inv_wand_07|249385|3
+R|ench|300|Enchant 2H Weapon - Mighty Healing Power|inv_enchant_formulagood_01||
+R|ench|300|Enchant 2H Weapon - Mighty Spell Power|inv_enchant_formulagood_01||
+R|ench|300|양손 무기 마법부여 - 주문 작렬|inv_enchant_formulasuperior_01||
+R|ench|300|손목보호구 마법부여 - 상급 주문력|inv_enchant_formulasuperior_01||
+R|ench|300|팔보호구 마법부여 - 최상급 튕겨내기|inv_enchant_formulagood_01||
+R|ench|300|손목보호구 마법부여 - 최상급 지능|inv_enchant_formulagood_01||
+R|ench|300|망토 마법부여 - 민첩성|inv_enchant_formulasuperior_01||
+R|ench|300|장갑 마법부여 - 신비의 마법 강화|inv_enchant_formulagood_01||
+R|ench|300|장갑 마법부여 - 신성한 힘|inv_enchant_formulagood_01||
+R|ench|300|장갑 마법부여 - 자연의 힘|inv_enchant_formulagood_01||
+R|ench|300|장갑 마법부여 - 최상급 힘|inv_enchant_formulasuperior_01||
+R|ench|300|보조장비 마법부여 - 탁월한 정신력|inv_enchant_formulasuperior_01||
+R|ench|300|보조장비 마법부여 - 최상급 지능|inv_enchant_formulasuperior_01||
+R|ench|300|보조장비 마법부여 - 지혜|inv_enchant_formulasuperior_01||
+R|ench|300|방패 마법부여 - 치명타 및 극대화|inv_enchant_formulasuperior_01||
+R|ench|300|방패 마법부여 - 탁월한 체력|inv_enchant_formulasuperior_01||
+R|ench|300|꿈의 우상|inv_relics_idolofferocity|220606|3
+R|ench|300|신성한 기민함의 성서|inv_relics_libramofhope|228175|3
+R|ench|300|천둥의 토템|inv_relics_totemofrebirth|228176|3
+R|ench|280|장화 마법부여 - 이동 속도|||
+R|eng|1|천연 화약|inv_misc_dust_01|4357|1
+R|eng|1|천연 다이너마이트|inv_misc_bomb_06|4358|1
+R|eng|20|재료 로봇|inv_misc_enggizmos_13|279950|1
+R|eng|25|안전-제일 다이너마이트|inv_misc_bomb_06|260792|1
+R|eng|25|안전-제일 색인표|inv_misc_punchcards_white|260784|1
+R|eng|30|수제 소형 탄환|inv_ammo_bullet_02|8067|1
+R|eng|30|구리 나사 한줌|inv_misc_gear_06|4359|1
+R|eng|30|천연 구리 폭탄|inv_misc_bomb_09|4360|1
+R|eng|50|만능 스패너|inv_misc_wrench_01|6219|1
+R|eng|50|구리관|inv_gizmo_pipe_02|4361|1
+R|eng|50|조잡한 붐스틱|inv_weapon_rifle_03|4362|2
+R|eng|55|안전-제일 구리 폭탄|inv_misc_bomb_09|260793|1
+R|eng|60|조잡한 조준경|inv_misc_spyglass_02|4405|1
+R|eng|65|구리 변조기|inv_gizmo_03|4363|1
+R|eng|65|허수아비골렘 통제 신호 발생기|inv_gizmo_goblingtonkcontroller|277132|2
+R|eng|75|굵은 화약|inv_misc_dust_02|4364|1
+R|eng|75|일반 다이너마이트|inv_misc_bomb_06|4365|1
+R|eng|75|수제 중형 탄환|inv_ammo_bullet_02|8068|1
+R|eng|75|기계 다람쥐|inv_crate_01|4401|1
+R|eng|85|표적 허수아비|inv_crate_06|4366|1
+R|eng|85|구리 폭탄 주머니|inv_misc_bag_05|285275|2
+R|eng|90|은 접지|inv_ingot_04|4404|1
+R|eng|100|초보자용 다이너마이트|inv_misc_bomb_06|6714|1
+R|eng|100|초보자용 포장재|inv_misc_giftwrap_03|260794|1
+R|eng|100|비호 고글|inv_helmet_47|4368|2
+R|eng|100|연습용 자물쇠|inv_box_01|6712|1
+R|eng|100|소형 시포리움 폭약|inv_misc_urn_01|4367|1
+R|eng|105|청동관|inv_gizmo_pipe_01|4371|1
+R|eng|105|정교한 나팔총|inv_weapon_rifle_07|4369|2
+R|eng|105|대형 구리 폭탄|inv_misc_bomb_01|4370|1
+R|eng|110|일반 조준경|inv_misc_spyglass_02|4406|1
+R|eng|120|정성이 가득 담긴 붐스틱|inv_weapon_rifle_07|4372|2
+R|eng|120|그림자 고글|inv_helmet_47|4373|2
+R|eng|120|소형 청동 폭탄|inv_misc_bomb_09|4374|1
+R|eng|125|9-60 충전지|inv_battery_02|274048|2
+R|eng|125|수제 합금 탄환|inv_ammo_bullet_02|8069|1
+R|eng|125|화염 반사장치|inv_gizmo_01|4376|1
+R|eng|125|노움의 만능 원격조종기|inv_misc_pocketwatch_01|7506|2
+R|eng|125|강한 화약|inv_misc_dust_06|4377|1
+R|eng|125|강한 다이너마이트|inv_misc_bomb_06|4378|1
+R|eng|125|작은 파란색 폭죽|inv_misc_missilesmall_blue|21558|1
+R|eng|125|작은 녹색 폭죽|inv_misc_missilesmall_green|21559|1
+R|eng|125|작은 보라색 폭죽|inv_misc_missilesmall_purple|21560|1
+R|eng|125|작은 빨간색 폭죽|inv_misc_missilesmall_red|21557|1
+R|eng|125|작은 흰색 폭죽|inv_misc_missilesmall_white|21561|1
+R|eng|125|작은 노란색 폭죽|inv_misc_missilesmall_yellow|21562|1
+R|eng|125|청동 회전 장치|inv_gizmo_02|4375|1
+R|eng|130|초보자용 구리 폭탄 XL|inv_misc_bomb_01|260795|1
+R|eng|130|사포|inv_inscription_papyrus|249432|2
+R|eng|130|은도금 산탄총|inv_weapon_rifle_07|4379|2
+R|eng|135|화려한 망원경|inv_misc_spyglass_01|5507|1
+R|eng|135|벌목기 자동 회수 장치|inv_misc_enggizmos_12|210147|1
+R|eng|140|대형 청동 폭탄|inv_misc_bomb_05|4380|1
+R|eng|140|하급 유전자 역결합기|inv_gizmo_07|4381|2
+R|eng|140|수리 로봇|inv_robotpet|279949|1
+R|eng|145|청동 골격|inv_gizmo_bronzeframework_01|4382|1
+R|eng|145|달빛 라이플|inv_weapon_rifle_06|4383|2
+R|eng|145|미끄럼 방지 안전-제일 충전재|inv_misc_leatherscrap_11|260796|1
+R|eng|145|안전-제일 청동 폭탄|inv_misc_bomb_09|260797|1
+R|eng|150|액체역학 물고기 유인기|inv_misc_food_26|6533|1
+R|eng|150|푸른 폭죽|spell_ice_magicdamage|9312|1
+R|eng|150|양 폭탄|spell_nature_polymorph|4384|1
+R|eng|150|황금 동력핵|inv_battery_02|10558|1
+R|eng|150|녹색 폭죽|spell_nature_abolishmagic|9313|1
+R|eng|150|녹빛 고글|inv_helmet_47|4385|2
+R|eng|140|발굽 모양 발판|inv_blacksmith_leystonehoofplates_orange|269902|1
+R|eng|150|붉은 폭죽|spell_fire_fireball02|9318|1
+R|eng|150|안전-제일 대형 다이너마이트|inv_misc_bomb_06|260798|1
+R|eng|155|냉기 반사장치|inv_gizmo_01|4386|1
+R|eng|160|유전자 역결합 광선|inv_misc_spyglass_02|4388|1
+R|eng|160|철제 버팀대|inv_spear_05|4387|1
+R|eng|165|고블린 점퍼 케이블|inv_misc_enggizmos_10|7148|1
+R|eng|165|휴대용 청동 박격포|inv_musket_01|4403|1
+R|eng|170|태엽장치|inv_misc_pocketwatch_02|4389|1
+R|eng|165|청동 폭탄 주머니|inv_misc_bag_09_black|285276|2
+R|eng|175|초롱초롱 고글|inv_helmet_47|10499|2
+R|eng|175|소형 허수아비골렘 키트|inv_helmet_08|4391|1
+R|eng|175|자동회전 초정밀조율기|inv_misc_screwdriver_02|10498|1
+R|eng|175|철제 수류탄|inv_misc_bomb_08|4390|1
+R|eng|175|큰 파란색 폭죽|inv_misc_missilelarge_blue|21589|1
+R|eng|175|큰 녹색 폭죽|inv_misc_missilelarge_green|21590|1
+R|eng|175|큰 보라색 폭죽|inv_misc_missilelarge_purple|21591|1
+R|eng|175|큰 빨간색 폭죽|inv_misc_missilelarge_red|21592|1
+R|eng|175|큰 흰색 폭죽|inv_misc_missilelarge_white|21593|1
+R|eng|175|큰 노란색 폭죽|inv_misc_missilelarge_yellow|21595|1
+R|eng|175|안전-제일 종|inv_misc_bell_01|260799|1
+R|eng|175|조밀한 화약|inv_misc_powder_black|10505|1
+R|eng|175|조밀한 다이너마이트|inv_misc_bomb_06|10507|1
+R|eng|180|정밀한 조준경|inv_misc_spyglass_02|4407|1
+R|eng|175|달그락거리는 장식끈|inv_belt_34|280308|2
+R|eng|175|장치 요대|inv_belt_06|280307|2
+R|eng|175|톱날띠|temp||
+R|eng|175|변덕스러운 허리싸개|inv_belt_06|280306|2
+R|eng|185|고급 표적 허수아비|inv_crate_05|4392|1
+R|eng|185|장인의 단안경|inv_helmet_44|4393|2
+R|eng|185|섬광탄|inv_misc_ammo_bullet_01|4852|1
+R|eng|190|대형 철제 폭탄|inv_misc_bomb_01|4394|1
+R|eng|190|켄타우로스 깃발 배치 장치|achievement_bg_killflagcarriers_grabflag_capit|269900|2
+R|eng|190|초보자용 내화성 도화선|inv_jewelcrafting_delicatecopperwire|260801|1
+R|eng|190|눈뭉치제조기 9000|spell_frost_windwalkon|17716|1
+R|eng|195|고블린 지뢰|inv_shield_08|4395|1
+R|eng|195|미스릴관|inv_musket_01|10559|1
+R|eng|200|초보자용 다이너마이트 II|inv_misc_bomb_03|18588|1
+R|eng|200|초보자용 수류탄|inv_misc_bomb_06|260803|1
+R|eng|200|노움 은폐 장치|inv_gizmo_01|4397|1
+R|eng|200|대형 시포리움 폭약|inv_misc_urn_01|4398|1
+R|eng|200|소형 기계용|inv_misc_head_dragon_01|4396|1
+R|eng|200|기계 수리 장비|inv_gizmo_03|11590|1
+R|eng|175|안전제일 양|ability_mage_improvedpolymorph|260800|1
+R|eng|200|유동성 제동장치|inv_battery_01|10560|1
+R|eng|200|휘어진 고글|inv_helmet_47|280311|2
+R|eng|200|찌그러진 고글|inv_helmet_47|280313|2
+R|eng|205|화염 고글|inv_helmet_47|10500|2
+R|eng|200|헐렁한 고글|inv_helmet_47|280310|2
+R|eng|205|노움 난쟁이 광선|inv_gizmo_09|10716|1
+R|eng|205|고블린 로켓 연료|inv_scroll_03|10644|1
+R|eng|205|고블린 공병 폭탄|spell_fire_selfdestruct|10646|1
+R|eng|205|세공된 미스릴 실린더 도면|inv_scroll_05|10713|1
+R|eng|205|릴 스모키|inv_mechagon_spareparts|11826|1
+R|eng|205|미스릴 나팔총|inv_weapon_rifle_07|10508|2
+R|eng|205|작은 꼬마 폭탄|inv_misc_bomb_04|11825|1
+R|eng|200|눌린 단추 고글|inv_helmet_47|280312|2
+R|eng|205|박격포 재장전|inv_musket_01|10577|1
+R|eng|210|초정밀 조준경|inv_misc_spyglass_02|10546|1
+R|eng|190|초보자용 청동 막자사발|inv_musket_01|260802|1
+R|eng|210|노움 고글|inv_helmet_47|10545|2
+R|eng|210|노움 자동그물발사기|inv_misc_net_01|10720|1
+R|eng|210|고강도 미스릴 산탄|inv_ammo_bullet_01|10512|2
+R|eng|215|노움 전투 방어 허리띠|inv_belt_06|10721|2
+R|eng|215|미스릴 형틀|inv_gizmo_mithrilcasing_01|10561|1
+R|eng|215|미스릴 파편 폭탄|inv_misc_bomb_02|10514|1
+R|eng|215|안전-제일 폭탄|inv_misc_bomb_01|260805|1
+R|eng|215|안전-제일 외피|inv_gizmo_mithrilcasing_02|260804|1
+R|eng|220|고양이눈 고글|inv_helmet_47|10501|2
+R|eng|220|미스릴 중구경 라이플|inv_weapon_rifle_07|10510|2
+R|eng|225|파란색 연발탄|inv_misc_missilesmallcluster_blue|21571|1
+R|eng|225|폭죽 발사대|inv_musket_04|21569|1
+R|eng|225|노움 로켓 장화|inv_boots_02|10724|2
+R|eng|225|고블린 안전모|inv_helmet_60|10543|2
+R|eng|225|고블린 채광용 헬멧|inv_helmet_25|10542|2
+R|eng|225|고블린 박격포|inv_musket_01|10577|1
+R|eng|225|고블린 로켓 장화|inv_gizmo_rocketboot_01|7189|2
+R|eng|225|녹색 연발탄|inv_misc_missilesmallcluster_green|21574|1
+R|eng|225|낙하산 망토|inv_misc_cape_11|10518|2
+R|eng|225|보라색 연발탄|inv_misc_missilesmallcluster_purple|21575|1
+R|eng|225|빨간색 연발탄|inv_misc_missilesmallcluster_red|21576|1
+R|eng|225|초강력 화력 고글|inv_helmet_47|10502|2
+R|eng|225|흰색 연발탄|inv_misc_missilesmallcluster_white|21577|1
+R|eng|225|노란색 연발탄|inv_misc_missilesmallcluster_yellow|21578|1
+R|eng|225|소형 동물 이동장|inv_box_birdcage_01|260807|1
+R|eng|230|잠수용 헬멧|inv_helmet_49|10506|2
+R|eng|230|노움 쌈닭|spell_magic_polymorphchicken|10725|1
+R|eng|230|고블린 폭탄 자판기|inv_gizmo_06|10587|1
+R|eng|230|장밋빛 고글|inv_helmet_47|10503|2
+R|eng|235|노움 정신 지배 모자|inv_helmet_49|10726|2
+R|eng|235|고폭탄|inv_misc_bomb_07|10562|1
+R|eng|230|철제 폭탄 주머니|inv_misc_bag_10_black|285277|2
+R|eng|235|왕폭탄|inv_misc_bomb_04|10586|1
+R|eng|240|EZ-Thro Tru-Trigger|inv_engineering_loosetrigger|260808|1
+R|eng|240|노움 즉사 광선|inv_gizmo_08|10645|1
+R|eng|240|저격용 조준경|inv_misc_spyglass_02|10548|1
+R|eng|240|Tru-Trigger Frag Bomb|inv_misc_bomb_02|260809|1
+R|eng|225|비상 야전 은폐기|inv_misc_enggizmos_14|260806|1
+R|eng|245|녹색 렌즈|inv_helmet_44|10504|3
+R|eng|245|미스릴 회전탄|inv_ammo_bullet_01|10513|2
+R|eng|250|강도 높은 화약|inv_misc_ammo_gunpowder_01|15992|1
+R|eng|250|강도 높은 다이너마이트|inv_misc_bomb_06|18641|1
+R|eng|250|노움 군용칼|inv_misc_enggizmos_swissarmy|260811|1
+R|eng|250|소형 미스릴 기계용|inv_misc_head_dragon_01|10576|1
+R|eng|250|소금 정제기|inv_egg_05|15846|1
+R|eng|250|뱀꼬리 폭죽|spell_holy_holybolt|19026|1
+R|eng|250|온순한 기계설인|ability_hunter_pet_gorilla|21277|1
+R|eng|260|고블린 용기총|spell_fire_flamebolt|10727|1
+R|eng|260|회전냉각식 냉기 반사기|inv_misc_enggizmos_02|18634|3
+R|eng|260|토륨 수류탄|inv_misc_bomb_08|15993|1
+R|eng|260|토륨 소총|inv_weapon_rifle_07|15995|2
+R|eng|260|토륨 부품|inv_gizmo_04|15994|1
+R|eng|260|진은 변환기|inv_staff_18|18631|1
+R|eng|260|아제로스 확대기|inv_misc_enggizmos_08|18660|2
+R|eng|265|노움 자동경보기|inv_misc_enggizmos_13|18645|1
+R|eng|265|고블린 점퍼 케이블 XL|inv_misc_enggizmos_11|18587|1
+R|eng|265|고블린 로켓 헬멧|inv_helmet_49|10588|2
+R|eng|265|감쪽같은 기계개구리|inv_misc_monsterhead_03|15996|1
+R|eng|250|안전-제일 일회용 낙하산|inv_misc_cape_11|260810|1
+R|eng|270|최신형 주문증폭 고글|inv_helmet_47|15999|2
+R|eng|275|검은무쇠 소총|inv_weapon_rifle_08|16004|3
+R|eng|275|연발탄 발사대|inv_misc_enggizmos_03|21570|1
+R|eng|275|큰 파란색 연발탄|inv_misc_missilelargecluster_blue|21714|1
+R|eng|275|큰 녹색 연발탄|inv_misc_missilelargecluster_green|21716|1
+R|eng|275|큰 보라색 연발탄|inv_misc_missilelargecluster_purple|21717|1
+R|eng|275|큰 빨간색 연발탄|inv_misc_missilelargecluster_red|21718|1
+R|eng|275|큰 흰색 연발탄|inv_misc_missilelargecluster_white|21719|1
+R|eng|275|큰 노란색 연발탄|inv_misc_missilelargecluster_yellow|21720|1
+R|eng|275|원거리 획득기|inv_eng_mechanicalboomerang|260812|3
+R|eng|275|상급 유전자 역결합기|inv_misc_enggizmos_09|18637|2
+R|eng|275|일급 표적 허수아비|inv_crate_02|16023|1
+R|eng|275|강력한 시포리움 폭약|spell_shadow_detectinvisibility|18594|1
+R|eng|275|안전-제일 총명 다이너마이트|inv_misc_bomb_06|260814|1
+R|eng|275|안전-제일 관|inv_gizmo_hardenedadamantitetube|260813|1
+R|eng|275|통통 전차 조종기|inv_misc_enggizmos_20|22728|2
+R|eng|275|토륨관|inv_gizmo_pipe_04|16000|1
+R|eng|260|신성화되지 않은 수류탄|inv_misc_bomb_01|284869|1
+R|eng|285|검은무쇠 폭탄|inv_misc_bomb_05|16005|1
+R|eng|285|정교한 아케이나이트 변환기|inv_gizmo_07|16006|1
+R|eng|285|차원 분할기: 눈망루 마을|inv_misc_enggizmos_07|18984|2
+R|eng|285|안전-제일 외장재|inv_qiraj_carapaceoldgod|260815|1
+R|eng|285|초보자용 토륨 수류탄|inv_misc_bomb_08|260816|1
+R|eng|285|토륨 탄환|inv_ammo_bullet_03|15997|2
+R|eng|285|안전보증 순간이동기: 가젯잔|inv_misc_enggizmos_12|18986|2
+R|eng|290|극고온 화염 반사기|inv_misc_enggizmos_04|18638|3
+R|eng|290|전문 기술자의 고글|inv_helmet_47|16008|2
+R|eng|285|검은무쇠 폭탄 주머니|inv_misc_bag_07_black|285278|2
+R|eng|290|주문 확성 변조기|inv_jewelry_amulet_07|16009|2
+R|eng|300|무정부주의자의 작업대|inv_10_specialization_professionbook_engineering_color1|279989|1
+R|eng|300|신비의 폭탄|spell_shadow_mindbomb|16040|1
+R|eng|300|아케이나이트 기계용|inv_misc_head_dragon_01|16022|3
+R|eng|300|비즈닉스 247x128 조준경|inv_misc_spyglass_02|18283|3
+R|eng|300|붉은덩굴 고글|inv_helmet_47|19999|3
+R|eng|300|붉은덩굴 렌즈|inv_helmet_44|19998|3
+R|eng|300|명사수의 라이플|inv_weapon_rifle_05|18282|4
+R|eng|300|야전수리로봇 74A|inv_egg_05|18232|1
+R|eng|300|정교한 아케이나이트 소총|inv_weapon_rifle_03|16007|3
+R|eng|300|마력장 원반|spell_arcane_portaldarnassus|18168|4
+R|eng|300|초광자 암흑 반사기|inv_misc_enggizmos_16|18639|3
+R|eng|300|초호화 저격소총 마크 XVII|inv_weapon_rifle_05|279273|4
+R|eng|300|안전-제일 초정밀 조준경|inv_engineering_90_scope_blue|279272|3
+R|eng|300|날랜깃 화살|inv_ammo_arrow_06|274387|4
+R|eng|300|신속 타격 탄환|inv_ammo_bullet_06|274388|4
+R|eng|300|차원 이동기: 하이잘 산|inv_misc_enggizmos_06|260823|2
+R|eng|300|초보자용 & 안전-제일 야전 순간이동기: 하이잘 산|inv_misc_enggizmos_10|260821|2
+R|eng|300|초보자용 암흑 폭탄|inv_misc_bomb_05|260817|1
+R|eng|300|초보자용 야전 순간이동기: 가젯잔|inv_misc_enggizmos_02|260819|2
+R|eng|300|초보자용 전자기 변위기|inv_misc_magnet|260829|2
+R|eng|300|초보자용 마나 폭탄|spell_shadow_mindbomb|260818|1
+R|eng|300|노움 꼬꼬댁 변신장치|inv_misc_enggizmos_06|260824|3
+R|eng|300|노움 기상 장치|inv_gizmo_07|260826|2
+R|eng|300|초보자용 비상 분할기: 눈망루 마을|inv_misc_enggizmos_01|260820|2
+R|eng|300|안전-제일 니트로 추진기|inv_gizmo_rocketbootextreme|260828|2
+R|eng|300|안전-제일 순간이동기|inv_misc_enggizmos_16|260830|2
+R|eng|300|은신기 52|inv_misc_enggizmos_04|260827|2
+R|eng|300|초경량 고블린 글라이더|inv_misc_clothscrap_01|260825|2
+R|eng|300|절대안전 충전식 전지|inv_gizmo_electrifiedether|260822|2
+R|eng|250|거대한 안정의 단검|spell_shadow_sealofkings||
+R|eng|250|수.류.탄|spell_shadow_sealofkings||
+R|eng|250|오물 제압기|spell_shadow_sealofkings||
+R|lw|1|손바느질한 가죽 장화|inv_boots_04|2302|1
+R|lw|1|손바느질한 가죽 팔보호구|inv_bracer_08|7277|1
+R|lw|1|손바느질한 가죽 망토|inv_helmet_48|7276|1
+R|lw|1|손바느질한 가죽 조끼|inv_chest_wolf|5957|2
+R|lw|1|작은 방어구 키트|inv_misc_armorkit_17|2304|1
+R|lw|1|얇은 가죽|inv_misc_leatherscrap_03|2318|1
+R|lw|15|손바느질한 가죽 바지|inv_pants_wolf|2303|2
+R|lw|20|캠핑 텐트|inv_misc_leatherscrap_01|279978|1
+R|lw|25|손바느질한 가죽 허리띠|inv_belt_04|4237|2
+R|lw|25|얇은 가죽 화살통|inv_misc_quiver_01|7278|1
+R|lw|25|작은 가죽 탄약주머니|inv_misc_ammo_bullet_01|7279|1
+R|lw|30|얇은 경화 가죽|inv_misc_pelt_wolf_01|4231|1
+R|lw|30|튼튼한 가죽 바지|inv_pants_02|7280|2
+R|lw|40|새끼 검은용 끌신|inv_boots_leather_05red|252424|3
+R|lw|40|암색 가죽 장화|inv_boots_05|252425|3
+R|lw|35|새김무늬 가죽 조끼|inv_chest_leather_09|2300|2
+R|lw|35|코도 가죽 가방|inv_misc_bag_10|5081|1
+R|lw|30|얇은 가죽 재료 가방|inv_misc_bag_19|277715|1
+R|lw|40|달빛너울 장화|inv_boots_cloth_03|252427|3
+R|lw|40|멀록 비늘 신발|inv_boots_cloth_14|252426|3
+R|lw|50|하늘빛 돌풍매듭 허리띠|inv_belt_leather_skybornec60_b_01|277025|2
+R|lw|50|하늘빛 돌풍매듭 팔보호구|inv_bracer_leather_skybornec60_b_01|277023|2
+R|lw|50|하늘빛 바람묶음 손목보호대|inv_bracer_leather_skybornec60_b_02|277029|2
+R|lw|50|하늘빛 바람묶음 허리끈|inv_belt_leather_skybornec60_b_02|277031|2
+R|lw|50|구름 돌풍매듭 허리띠|inv_belt_leather_skybornec60_b_01|277001|2
+R|lw|50|구름 돌풍매듭 팔보호구|inv_bracer_leather_skybornec60_b_01|276999|2
+R|lw|50|구름 바람묶음 손목보호대|inv_bracer_leather_skybornec60_b_02|277005|2
+R|lw|50|구름 바람묶음 허리끈|inv_belt_leather_skybornec60_b_02|277007|2
+R|lw|50|새김무늬 가죽 장화|inv_boots_05|2309|2
+R|lw|40|새김무늬 가죽 장갑|inv_gauntlets_05|4239|2
+R|lw|55|하늘빛 돌풍매듭 장화|inv_boot_leather_skybornec60_b_01|277027|2
+R|lw|55|하늘빛 돌풍매듭 장갑|inv_glove_leather_skybornec60_b_01|277024|2
+R|lw|55|하늘빛 바람묶음 발등싸개|inv_boot_leather_skybornec60_b_02|277033|2
+R|lw|55|하늘빛 바람묶음 반장갑|inv_glove_leather_skybornec60_b_02|277030|2
+R|lw|55|구름 돌풍매듭 장화|inv_boot_leather_skybornec60_b_01|277003|2
+R|lw|55|구름 돌풍매듭 장갑|inv_glove_leather_skybornec60_b_01|277000|2
+R|lw|55|구름 바람묶음 발등싸개|inv_boot_leather_skybornec60_b_02|277009|2
+R|lw|55|구름 바람묶음 반장갑|inv_glove_leather_skybornec60_b_02|277006|2
+R|lw|40|새김무늬 가죽 망토|inv_helmet_48|2310|2
+R|lw|40|흰색 가죽 웃옷|inv_chest_wolf|2311|2
+R|lw|60|하늘빛 돌풍매듭 멜빵|inv_chest_leather_skybornec60_b_01|277022|2
+R|lw|60|하늘빛 돌풍매듭 긴바지|inv_pant_leather_skybornec60_b_01|277026|2
+R|lw|60|하늘빛 바람묶음 웃옷|inv_chest_leather_skybornec60_b_02|277028|2
+R|lw|60|하늘빛 바람묶음 바지|inv_pant_leather_skybornec60_b_02|277032|2
+R|lw|60|구름 돌풍매듭 멜빵|inv_chest_leather_skybornec60_b_01|276998|2
+R|lw|60|구름 돌풍매듭 긴바지|inv_pant_leather_skybornec60_b_01|277002|2
+R|lw|60|구름 바람묶음 웃옷|inv_chest_leather_skybornec60_b_02|277004|2
+R|lw|60|구름 바람묶음 바지|inv_pant_leather_skybornec60_b_02|277008|2
+R|lw|45|얇은 가죽 팔보호구|inv_bracer_04|7281|2
+R|lw|50|새김무늬 가죽 바지|inv_pants_02|4242|2
+R|lw|50|고급 가죽 장갑|inv_gauntlets_05|2312|2
+R|lw|75|싸움꾼의 가죽 갑옷|inv_chest_leather_07|252490|3
+R|lw|75|파수병의 가죽 갑옷|inv_chest_leather_10|252434|3
+R|lw|55|고급 가죽 허리띠|inv_belt_04|4246|2
+R|lw|75|폭풍기수의 가죽 갑옷|inv_chest_leather_03|252492|3
+R|lw|75|토템술사의 가죽 갑옷|inv_chest_leather_01|252435|3
+R|lw|75|덫사냥꾼의 가죽 갑옷|inv_chest_leather_08|252491|3
+R|lw|75|지혜의 가죽 갑옷|inv_chest_fur|252493|3
+R|lw|50|고급 가죽 망토|inv_misc_cape_10|2308|2
+R|lw|60|고급 가죽 튜닉|inv_chest_leather_09|4243|2
+R|lw|60|싸움꾼의 가죽 허리띠|inv_belt_04|252428|3
+R|lw|60|파수병의 가죽 허리띠|inv_belt_24|252430|3
+R|lw|65|돌연변이 비늘 망토|inv_misc_monsterscales_03|6466|2
+R|lw|65|고급 가죽 장화|inv_boots_06|2307|2
+R|lw|65|달빛 조끼|inv_chest_leather_09|6709|2
+R|lw|65|멀록 비늘 허리띠|inv_belt_02|5780|2
+R|lw|60|폭풍기수의 가죽 허리띠|inv_belt_16|252432|3
+R|lw|60|토템술사의 가죽 허리띠|inv_belt_06|252431|3
+R|lw|60|덫사냥꾼의 가죽 허리띠|inv_belt_05|252429|3
+R|lw|60|지혜의 가죽 허리띠|inv_belt_06|252433|3
+R|lw|80|강인한 일반 방어구 키트|inv_misc_armorkit_15|252437|2
+R|lw|70|얇은 가죽 바지|inv_pants_02|7282|2
+R|lw|70|멀록 비늘 흉갑|inv_chest_chain_12|5781|2
+R|lw|80|신비한 일반 방어구 키트|inv_misc_armorkit_15|252436|2
+R|lw|75|새끼 검은용 망토|inv_misc_monsterscales_03|7283|2
+R|lw|75|새끼 검은용 튜닉|inv_chest_cloth_45|20575|2
+R|lw|75|싸움꾼의 가죽 장갑|inv_gauntlets_21|252494|3
+R|lw|75|일반 경화 가죽|inv_misc_pelt_bear_02|4233|1
+R|lw|75|회색 가죽 장화|inv_boots_05|2315|2
+R|lw|75|암색 가죽 튜닉|inv_chest_leather_03|2317|2
+R|lw|75|파수병의 가죽 장갑|inv_gauntlets_24|252496|3
+R|lw|75|산악인의 가죽 조끼|inv_chest_leather_10|4244|2
+R|lw|75|일반 방어구 키트|inv_misc_armorkit_15|2313|1
+R|lw|75|일반 가죽|inv_misc_leatherscrap_05|2319|1
+R|lw|75|폭풍기수의 가죽 장갑|inv_gauntlets_24|252498|3
+R|lw|75|토템술사의 가죽 장갑|inv_gauntlets_12|252497|3
+R|lw|75|덫사냥꾼의 가죽 장갑|inv_gauntlets_10|252495|3
+R|lw|75|지혜의 가죽 장갑|inv_gauntlets_60|252499|3
+R|lw|100|싸움꾼의 가죽 바지|inv_pants_06|252500|3
+R|lw|100|파수병의 가죽 바지|inv_pants_leather_01|252445|3
+R|lw|80|돌연변이 비늘 장갑|inv_gauntlets_05|6467|2
+R|lw|80|고급 가죽 바지|inv_pants_02|5958|2
+R|lw|100|폭풍기수의 가죽 바지|inv_pants_10|252502|3
+R|lw|100|토템술사의 가죽 바지|inv_pants_01|252446|3
+R|lw|100|덫사냥꾼의 가죽 바지|inv_pants_14|252501|3
+R|lw|100|지혜의 가죽 바지|inv_pants_06|252503|3
+R|lw|85|싸움꾼의 가죽 장화|inv_boots_09|252439|3
+R|lw|85|암색 가죽 망토|inv_misc_cape_10|2316|2
+R|lw|85|파수병의 가죽 장화|inv_boots_cloth_07|252441|3
+R|lw|85|폭풍기수의 가죽 장화|inv_boots_chain_05|252443|3
+R|lw|85|토템술사의 가죽 장화|inv_boots_chain_12|252442|3
+R|lw|85|덫사냥꾼의 가죽 장화|inv_boots_cloth_04|252440|3
+R|lw|85|지혜의 가죽 장화|inv_boots_chain_03|252444|3
+R|lw|90|암색 가죽 바지|inv_pants_09|5961|2
+R|lw|90|돌연변이 비늘 허리띠|inv_belt_09|6468|3
+R|lw|95|암색 가죽 장갑|inv_gauntlets_05|4248|2
+R|lw|95|산악인의 허리띠|inv_belt_06|4250|2
+R|lw|95|민첩의 가죽 장갑|inv_gauntlets_05|7285|2
+R|lw|95|새끼 붉은용 장갑|inv_gauntlets_05|7284|2
+R|lw|95|경화 가죽 갑옷|inv_chest_leather_10|2314|2
+R|lw|100|싸움꾼의 가죽 두건|inv_helmet_31|252504|3
+R|lw|100|암색 가죽 허리띠|inv_belt_03|4249|2
+R|lw|100|파수병의 가죽 두건|inv_helmet_48|252447|3
+R|lw|100|활장이 장갑|inv_gauntlets_05|7348|2
+R|lw|100|폭풍기수의 가죽 두건|inv_helmet_29|252506|3
+R|lw|100|토템술사의 가죽 두건|inv_helmet_15|252448|3
+R|lw|100|덫사냥꾼의 가죽 두건|inv_helmet_33|252505|3
+R|lw|100|지혜의 가죽 두건|inv_helmet_33|252507|3
+R|lw|125|싸움꾼의 가죽 투구|inv_helmet_15|252512|3
+R|lw|125|파수병의 가죽 투구|inv_helmet_33|252455|3
+R|lw|105|산악인의 어깨보호구|inv_shoulder_08|4251|2
+R|lw|125|폭풍기수의 가죽 투구|inv_helmet_30|252514|3
+R|lw|125|토템술사의 가죽 투구|inv_helmet_24|252456|3
+R|lw|125|덫사냥꾼의 가죽 투구|inv_helmet_32|252513|3
+R|lw|125|지혜의 가죽 투구|inv_helmet_26|252515|3
+R|lw|110|싸움꾼의 가죽 튜닉|inv_chest_leather_02|252508|3
+R|lw|110|파수병의 가죽 튜닉|inv_chest_leather_07|252450|3
+R|lw|110|대지의 가죽 어깨보호구|inv_shoulder_06|7352|2
+R|lw|110|약초채집가 장갑|inv_gauntlets_18|7349|2
+R|lw|110|산악인의 가죽 장화|inv_boots_cloth_29|252449|2
+R|lw|110|폭풍기수의 가죽 튜닉|inv_chest_leather_02|252510|3
+R|lw|110|토템술사의 가죽 튜닉|inv_chest_leather_02|252451|3
+R|lw|110|경화 가죽 장갑|inv_gauntlets_24|4253|3
+R|lw|110|덫사냥꾼의 가죽 튜닉|inv_chest_leather_01|252509|3
+R|lw|110|지혜의 가죽 튜닉|inv_chest_leather_01|252511|3
+R|lw|115|암색 가죽 어깨보호구|inv_shoulder_12|4252|2
+R|lw|115|좀도둑 장갑|inv_gauntlets_05|7358|2
+R|lw|125|무두질 선반|inv_10_skinning_leather_rarehide_color1|279941|1
+R|lw|120|두꺼운 대지의 장갑|inv_gauntlets_23|7359|2
+R|lw|120|산악인의 가죽 장갑|inv_gauntlets_05|4247|2
+R|lw|125|야만전사의 장갑|inv_gauntlets_05|4254|2
+R|lw|125|싸움꾼의 가죽 다리보호대|inv_pants_leather_19|252516|3
+R|lw|125|질긴 경화 가죽|inv_misc_pelt_wolf_02|4236|1
+R|lw|125|파수병의 가죽 킬트|inv_kilt_cloth_04v4|252457|3
+R|lw|125|고급 방어구 키트|inv_misc_armorkit_16|4265|1
+R|lw|125|질긴 가죽|inv_misc_leatherscrap_07|4234|1
+R|lw|125|질긴 가죽 탄약주머니|inv_misc_bag_09|7372|2
+R|lw|125|무거운 가죽 공|inv_misc_throwingball_01|18662|1
+R|lw|125|두꺼운 가죽 화살통|inv_misc_quiver_02|7371|2
+R|lw|125|산악인의 망토|inv_misc_cape_07|3719|2
+R|lw|125|폭풍기수의 가죽 킬트|inv_kilt_cloth_01|252518|3
+R|lw|125|토템술사의 가죽 다리보호구|inv_pants_01|252458|3
+R|lw|125|덫사냥꾼의 가죽 다리보호대|inv_pants_05|252517|3
+R|lw|125|지혜의 가죽 다리보호구|inv_pants_02|252519|3
+R|lw|130|야만전사의 팔보호구|inv_bracer_15|18948|3
+R|lw|135|강인한 고급 방어구 키트|inv_misc_armorkit_16|252453|2
+R|lw|130|녹색 가죽 갑옷|inv_chest_leather_08|4255|2
+R|lw|155|치유사의 가죽 허리띠|inv_belt_26|252523|3
+R|lw|135|신비한 고급 방어구 키트|inv_misc_armorkit_16|252452|2
+R|lw|155|배회자의 가죽 허리띠|inv_belt_43|252459|3
+R|lw|155|척후병의 가죽 허리띠|inv_belt_37a|252461|3
+R|lw|155|잠행자의 가죽 허리띠|inv_belt_37b|252520|3
+R|lw|155|하늘소환사의 가죽 허리띠|inv_belt_39a|252522|3
+R|lw|155|추적자의 가죽 허리띠|inv_belt_25|252521|3
+R|lw|155|감시관의 가죽 허리띠|inv_belt_06|252460|3
+R|lw|135|녹색 가죽 허리띠|inv_belt_17|4257|2
+R|lw|135|수호 바지|inv_pants_02|5962|2
+R|lw|140|거무스름한 가죽 다리보호구|inv_pants_07|7373|2
+R|lw|140|랩터 가죽 허리띠|inv_belt_02|4456|2
+R|lw|140|랩터 가죽 멜빵|inv_chest_leather_04|4455|2
+R|lw|145|야만전사의 다리보호구|inv_pants_12|5963|2
+R|lw|145|수호 허리띠|inv_belt_03|4258|2
+R|lw|145|두꺼운 멀록비늘 갑옷|inv_chest_chain_12|5782|2
+R|lw|150|야만전사의 어깨보호구|inv_shoulder_08|5964|2
+R|lw|150|거무스름한 가죽 갑옷|inv_chest_leather_03|7374|2
+R|lw|150|새끼 녹색용 갑옷|inv_chest_chain_09|7375|2
+R|lw|150|수호 갑옷|inv_chest_leather_08|4256|2
+R|lw|155|서리 가죽 망토|inv_misc_cape_04|7377|2
+R|lw|155|녹색 가죽 팔보호구|inv_bracer_12|4259|2
+R|lw|175|하늘빛 돌풍매듭 두건|inv_helm_leather_skybornec60_b_01|277050|2
+R|lw|175|하늘빛 돌풍매듭 어깨덮개|inv_shoulder_leather_skybornec60_b_01|277051|2
+R|lw|175|하늘빛 바람묶음 머리덮개|inv_helm_leather_skybornec60_b_02|277052|2
+R|lw|175|하늘빛 바람묶음 외투|inv_shoulder_leather_skybornec60_b_02|277053|2
+R|lw|175|구름 돌풍매듭 두건|inv_helm_leather_skybornec60_b_02|277042|2
+R|lw|175|구름 돌풍매듭 어깨덮개|inv_shoulder_leather_skybornec60_b_02|277043|2
+R|lw|175|구름 바람묶음 머리덮개|inv_helm_leather_skybornec60_b_01|277044|2
+R|lw|175|구름 바람묶음 외투|inv_shoulder_leather_skybornec60_b_01|277045|2
+R|lw|160|거무스름한 팔보호구|inv_bracer_07|7378|2
+R|lw|160|보석박힌 가죽 허리띠|inv_belt_01|4262|3
+R|lw|125|수호 망토|inv_misc_cape_03|5965|2
+R|lw|165|야만전사의 멜빵|inv_chest_leather_04|5739|2
+R|lw|165|겨울 할아버지 장갑|inv_gauntlets_21|17721|2
+R|lw|165|새끼 녹색용 팔보호구|inv_bracer_06|7386|2
+R|lw|165|수호 장갑|inv_gauntlets_05|5966|2
+R|lw|165|멀록 비늘 팔보호구|inv_bracer_05|5783|2
+R|lw|170|거무스름한 허리띠|inv_belt_06|7387|2
+R|lw|170|수호 가죽 팔보호구|inv_bracer_10|4260|2
+R|lw|175|치유사의 가죽 장갑|inv_gauntlets_20|252530|3
+R|lw|175|배회자의 가죽 장갑|inv_gauntlets_18|252524|3
+R|lw|175|척후병의 가죽 장갑|inv_gauntlets_22|252528|3
+R|lw|175|잠행자의 가죽 장갑|inv_gauntlets_22|252525|3
+R|lw|175|하늘소환사의 가죽 장갑|inv_gauntlets_14|252529|3
+R|lw|175|추적자의 가죽 장갑|inv_gauntlets_51|252526|3
+R|lw|175|감시관의 가죽 장갑|inv_gauntlets_18|252527|3
+R|lw|175|야만전사의 허리띠|inv_belt_09|4264|2
+R|lw|175|편한 가죽 모자|inv_helmet_15|8174|2
+R|lw|175|두꺼운 경화 가죽|inv_misc_pelt_bear_01|8172|1
+R|lw|175|거무스름한 장화|inv_boots_07|7390|2
+R|lw|175|암흑가죽 장갑|inv_gauntlets_32|18238|3
+R|lw|175|신속의 장화|inv_boots_08|7391|2
+R|lw|175|두꺼운 방어구 키트|inv_misc_armorkit_07|8173|1
+R|lw|175|두꺼운 가죽|inv_misc_leatherscrap_08|4304|1
+R|lw|185|강인한 두꺼운 방어구 키트|inv_misc_armorkit_07|252463|2
+R|lw|200|치유사의 가죽 신발|inv_boots_cloth_14|252533|3
+R|lw|200|치유사의 쇠사슬 장화|inv_boots_chain_05|252565|3
+R|lw|185|신비한 두꺼운 방어구 키트|inv_misc_armorkit_07|252462|2
+R|lw|180|밤하늘 머리띠|inv_belt_24|8176|2
+R|lw|180|밤하늘 튜닉|inv_chest_leather_03|8175|2
+R|lw|200|배회자의 가죽 신발|inv_boots_cloth_19|252465|3
+R|lw|200|척후병의 쇠사슬 장화|inv_boots_chain_04|252564|3
+R|lw|200|잠행자의 가죽 신발|inv_boots_05|252531|3
+R|lw|200|하늘소환사의 가죽 신발|inv_boots_cloth_14|252532|3
+R|lw|200|하늘소환사의 쇠사슬 장화|inv_boots_mail_15v2|252563|3
+R|lw|200|추적자의 쇠사슬 장화|inv_boots_mail_15v2|252562|3
+R|lw|180|거북 껍질 장갑|inv_gauntlets_05|8187|2
+R|lw|200|감시관의 가죽 신발|inv_boots_cloth_20|252466|3
+R|lw|185|밤하늘 어깨보호구|inv_shoulder_07|8192|2
+R|lw|185|거북 껍질 팔보호구|inv_bracer_06|8198|2
+R|lw|185|거북 껍질 흉갑|inv_chest_chain_12|8189|2
+R|lw|190|부두교 로브|inv_chest_cloth_25|8200|2
+R|lw|195|부두교 가면|inv_banner_01|8201|2
+R|lw|225|치유사의 쇠사슬 팔보호구|inv_bracer_02|252573|3
+R|lw|210|치유사의 쇠사슬 어깨보호구|inv_shoulder_08|252569|3
+R|lw|225|척후병의 쇠사슬 팔보호구|inv_bracer_31|252572|3
+R|lw|210|척후병의 쇠사슬 어깨보호구|inv_shoulder_23|252568|3
+R|lw|225|하늘소환사의 쇠사슬 팔보호구|inv_bracer_25|252571|3
+R|lw|210|하늘소환사의 쇠사슬 어깨보호구|inv_shoulder_12|252567|3
+R|lw|225|추적자의 쇠사슬 팔보호구|inv_bracer_31a|252570|3
+R|lw|210|추적자의 쇠사슬 어깨보호구|inv_shoulder_18|252566|3
+R|lw|195|단단한 전갈 팔보호구|inv_bracer_09|8205|2
+R|lw|195|단단한 전갈 흉갑|inv_chest_leather_02|8203|2
+R|lw|195|야생 가죽 어깨보호구|inv_shoulder_18|8210|2
+R|lw|200|용비늘 건틀릿|inv_gauntlets_10|8347|3
+R|lw|200|속사 화살통|inv_misc_quiver_07|8217|2
+R|lw|200|두꺼운 가죽 탄약주머니|inv_misc_bag_09_black|8218|2
+R|lw|200|단단한 전갈 장갑|inv_gauntlets_24|8204|2
+R|lw|200|야생 가죽 투구|inv_helmet_10|8214|2
+R|lw|200|야생 가죽 조끼|inv_chest_cloth_06|8211|2
+R|lw|200|늑대머리 투구|inv_helmet_04|8345|3
+R|lw|205|바다의 건틀릿|inv_gauntlets_30|8346|3
+R|lw|210|치유사의 가죽 어깨보호구|inv_shoulder_17|252538|3
+R|lw|205|밤하늘 바지|inv_pants_11|8193|2
+R|lw|210|배회자의 가죽 어깨보호구|inv_shoulder_17|252534|3
+R|lw|210|잠행자의 가죽 어깨보호구|inv_shoulders_mail_warfrontsforsaken_d_01|252535|3
+R|lw|210|하늘소환사의 가죽 어깨보호구|inv_shoulder_25|252537|3
+R|lw|205|거북 껍질 투구|inv_helmet_40|8191|2
+R|lw|210|감시관의 가죽 어깨보호구|inv_shoulder_06|252536|3
+R|lw|235|강인한 튼튼한 방어구 키트|inv_misc_armorkit_09|252488|2
+R|lw|235|신비한 튼튼한 방어구 키트|inv_misc_armorkit_09|252487|2
+R|lw|210|밤하늘 장화|inv_boots_05|8197|2
+R|lw|210|단단한 전갈 장화|inv_boots_05|8209|2
+R|lw|210|거북 껍질 다리보호구|inv_pants_02|8185|2
+R|lw|215|부두교 망토|inv_misc_cape_02|8216|2
+R|lw|215|부두교 바지|inv_pants_02|8202|2
+R|lw|215|단단한 전갈 어깨보호구|inv_shoulder_04|8207|2
+R|lw|225|치유사의 가죽 팔보호구|inv_bracer_07|252543|3
+R|lw|225|배회자의 가죽 팔보호구|inv_bracer_21c|252539|3
+R|lw|225|잠행자의 가죽 팔보호구|inv_bracer_21c|252540|3
+R|lw|225|하늘소환사의 가죽 팔보호구|inv_bracer_22a|252542|3
+R|lw|220|단단한 전갈 다리보호구|inv_pants_12|8206|2
+R|lw|225|감시관의 가죽 팔보호구|inv_bracer_22|252541|3
+R|lw|220|야생 가죽 장화|inv_boots_07|8213|2
+R|lw|230|충전된 전갈 허리띠|inv_belt_22|252575|2
+R|lw|225|거친 경화 가죽|inv_misc_pelt_bear_03|15407|1
+R|lw|225|깃털장식 흉갑|inv_chest_leather_06|8349|3
+R|lw|225|불꽃의 투구|inv_helmet_08|8348|3
+R|lw|225|튼튼한 방어구 키트|inv_misc_armorkit_09|15564|1
+R|lw|225|튼튼한 가죽|inv_misc_leatherscrap_02|8170|1
+R|lw|230|유연한 전갈 장화|inv_boots_chain_07|252574|2
+R|lw|225|단단한 전갈 투구|inv_helmet_20|8208|2
+R|lw|225|야생 가죽 망토|inv_misc_cape_03|8215|2
+R|lw|225|야생 가죽 다리보호구|inv_pants_14|8212|2
+R|lw|235|푸른 고급가죽 신발|inv_boots_leather_12|252467|2
+R|lw|230|용비늘 흉갑|inv_chest_chain_07|8367|3
+R|lw|255|두꺼운 전갈 팔보호구|inv_bracer_09|15077|2
+R|lw|235|치유사의 가죽 장화|inv_boots_cloth_03|252472|3
+R|lw|250|치유사의 가죽 건틀릿|inv_gauntlets_29|252551|3
+R|lw|250|치유사의 쇠사슬 건틀릿|inv_gauntlets_25|252587|3
+R|lw|235|치유사의 쇠사슬 발덮개|inv_boots_chain_02|252579|3
+R|lw|235|배회자의 가죽 장화|inv_boots_chain_06|252468|3
+R|lw|250|배회자의 가죽 건틀릿|inv_gauntlets_17|252547|3
+R|lw|250|척후병의 쇠사슬 건틀릿|inv_gauntlets_19|252586|3
+R|lw|235|척후병의 쇠사슬 발덮개|inv_boots_chain_13|252578|3
+R|lw|235|잠행자의 가죽 장화|inv_boots_cloth_25purple|252469|3
+R|lw|250|잠행자의 가죽 건틀릿|inv_gauntlets_15|252548|3
+R|lw|235|하늘소환사의 가죽 장화|inv_boots_leather_cataclysm_b_02|252471|3
+R|lw|250|하늘소환사의 가죽 건틀릿|inv_gauntlets_30|252550|3
+R|lw|250|하늘소환사의 쇠사슬 건틀릿|inv_gauntlets_30|252585|3
+R|lw|235|하늘소환사의 쇠사슬 발덮개|inv_boots_chain_12|252577|3
+R|lw|250|추적자의 쇠사슬 건틀릿|inv_gauntlets_29|252584|3
+R|lw|235|추적자의 쇠사슬 발덮개|inv_boots_chain_12|252576|3
+R|lw|235|무늬새김 가죽 허리띠|inv_belt_04|252544|2
+R|lw|235|감시관의 가죽 장화|inv_boots_04|252470|3
+R|lw|250|감시관의 가죽 건틀릿|inv_gauntlets_21|252549|3
+R|lw|240|푸른 고급가죽 장갑|inv_gauntlets_17|252546|2
+R|lw|240|충전된 전갈 투구|inv_helmet_39|252581|2
+R|lw|235|녹색용비늘 흉갑|inv_chest_chain_06|15045|3
+R|lw|240|유연한 전갈 다리보호구|inv_pants_mail_09|252580|2
+R|lw|240|무늬새김 가죽 장화|inv_boots_chain_06|252545|2
+R|lw|235|악의의 가죽 건틀릿|inv_gauntlets_31|15083|2
+R|lw|240|키메라 장갑|inv_gauntlets_23|15074|2
+R|lw|240|두꺼운 전갈 조끼|inv_chest_chain_15|15076|2
+R|lw|240|악의의 가죽 팔보호구|inv_bracer_07|15084|2
+R|lw|250|충전된 전갈 어깨보호구|inv_shoulder_14|252583|2
+R|lw|245|녹색용비늘 다리보호구|inv_pants_05|15046|3
+R|lw|245|무쇠깃털 어깨보호구|inv_shoulder_06|15067|3
+R|lw|245|살아있는 어깨보호구|inv_shoulder_18|15061|3
+R|lw|250|치유사의 가죽 허리보호대|inv_belt_16|252477|3
+R|lw|250|치유사의 쇠사슬 허리띠|inv_belt_37c|252591|3
+R|lw|250|배회자의 가죽 허리보호대|inv_belt_37b|252473|3
+R|lw|245|룬문자 가죽 건틀릿|inv_gauntlets_31|15091|2
+R|lw|250|척후병의 쇠사슬 허리띠|inv_belt_39c|252590|3
+R|lw|250|잠행자의 가죽 허리보호대|inv_belt_43|252474|3
+R|lw|250|하늘소환사의 가죽 허리보호대|inv_belt_43a|252476|3
+R|lw|250|하늘소환사의 쇠사슬 허리띠|inv_belt_22|252589|3
+R|lw|250|추적자의 쇠사슬 허리띠|inv_belt_17|252588|3
+R|lw|250|유연한 전갈 팔보호구|inv_bracer_23a|252582|2
+R|lw|245|화산 다리보호구|inv_pants_06|15054|2
+R|lw|250|감시관의 가죽 허리보호대|inv_belt_04|252475|3
+R|lw|245|찔레가시 사슬갑옷|inv_chest_chain_12|12624|3
+R|lw|255|푸른 고급가죽 바지|inv_pants_leather_21|252478|2
+R|lw|255|충전된 전갈 팔보호구|inv_bracer_30|252593|2
+R|lw|255|충전된 전갈 건틀릿|inv_gauntlets_30|252596|2
+R|lw|250|키메라 장화|inv_boots_07|15073|2
+R|lw|250|눈호랑이 장화|inv_boots_05|15071|2
+R|lw|255|두꺼운 전갈 장화|inv_boots_cloth_21|252594|2
+R|lw|250|두꺼운 전갈 건틀릿|inv_gauntlets_24|15078|2
+R|lw|250|룬문자 가죽 팔보호구|inv_bracer_11|15092|2
+R|lw|250|폭풍안개 바지|inv_pants_09|15057|3
+R|lw|255|유연한 전갈 허리띠|inv_belt_38b|252595|2
+R|lw|255|유연한 전갈 어깨보호구|inv_shoulder_03|252592|2
+R|lw|255|무늬새김 가죽 갑옷|inv_chest_leather_08|252552|2
+R|lw|250|전투곰 멜빵|inv_chest_leather_04|15064|3
+R|lw|260|푸른 고급가죽 어깨보호구|inv_shoulder_25|252554|2
+R|lw|260|충전된 전갈 조끼|inv_chest_chain_06|252598|2
+R|lw|255|키메라 다리보호구|inv_pants_02|15072|2
+R|lw|255|녹색용비늘 건틀릿|inv_gauntlets_12|20296|3
+R|lw|255|두꺼운 전갈 허리띠|inv_belt_03|15082|2
+R|lw|255|룬문자 가죽 허리띠|inv_belt_23|15093|2
+R|lw|260|유연한 전갈 투구|inv_helmet_34|252597|2
+R|lw|260|무늬새김 가죽 건틀릿|inv_gauntlets_27|252553|2
+R|lw|260|악의의 가죽 장화|inv_boots_chain_05|252479|2
+R|lw|255|악의의 가죽 머리띠|inv_misc_bandage_13|15086|2
+R|lw|260|푸른용비늘 흉갑|inv_chest_chain_04|15048|3
+R|lw|265|푸른 고급가죽 갑옷|inv_chest_leather_07|252480|2
+R|lw|260|눈호랑이 다리보호구|inv_pants_01|15069|2
+R|lw|285|고르독 오우거 위장복|inv_chest_chain_14|18258|2
+R|lw|260|두꺼운 전갈 다리보호구|inv_pants_12|15079|2
+R|lw|260|살아있는 다리보호구|inv_pants_05|15060|3
+R|lw|260|폭풍안개 갑옷|inv_chest_leather_08|15056|3
+R|lw|265|무늬새김 가죽 왕관|inv_helmet_33|252555|2
+R|lw|260|화산 흉갑|inv_chest_leather_07|15053|2
+R|lw|260|전투곰 다리보호구|inv_pants_wolf|15065|3
+R|lw|285|겨울 장화|inv_boots_christmas01|34086|1
+R|lw|285|부정물집 발톱|inv_gauntlets_25|275610|3
+R|lw|265|검은용비늘 흉갑|inv_chest_plate06|15050|3
+R|lw|270|푸른 고급가죽 허리띠|inv_belt_03|252481|2
+R|lw|285|무리감시자의 집게장갑|inv_gauntlets_13|275619|3
+R|lw|270|충전된 전갈 다리보호구|inv_pants_mail_15|252600|2
+R|lw|265|키메라 조끼|inv_chest_leather_07|15075|2
+R|lw|265|여명의 가죽장화|inv_boots_cloth_08|19052|3
+R|lw|265|데빌사우루스 건틀릿|inv_gauntlets_26|15063|3
+R|lw|265|튼튼한 나무구렁 허리띠|inv_belt_16|19043|3
+R|lw|285|군락파괴자의 발톱|inv_gauntlets_24|275613|3
+R|lw|265|무쇠깃털 흉갑|inv_chest_leather_06|15066|3
+R|lw|265|나무구렁일족의 힘|inv_belt_09|19044|3
+R|lw|265|룬문자 가죽 머리띠|inv_misc_bandage_11|15094|2
+R|lw|285|비늘내장 속박장갑|inv_gauntlets_12|275616|3
+R|lw|270|유연한 전갈 조끼|inv_chest_mail_17v1|252599|2
+R|lw|270|무늬새김 가죽 팔보호구|inv_bracer_23b|252557|2
+R|lw|265|악의의 가죽 바지|inv_pants_12|15087|2
+R|lw|270|악의의 가죽 어깨보호구|inv_shoulder_09|252556|2
+R|lw|295|부정물집 장화|inv_boots_06|275612|3
+R|lw|290|부정물집 요대|inv_belt_09|275611|3
+R|lw|270|푸른용비늘 어깨보호구|inv_shoulder_18|15049|3
+R|lw|275|푸른 고급가죽 팔보호구|inv_bracer_22a|252559|2
+R|lw|290|무리감시자의 허리띠|inv_belt_18|275620|3
+R|lw|295|무리감시자의 발보호대|inv_boots_chain_12|275621|3
+R|lw|295|화산사냥개 장화|inv_boots_07|16982|4
+R|lw|270|눈호랑이 장갑|inv_gauntlets_16|15070|2
+R|lw|270|두꺼운 전갈 투구|inv_helmet_20|15080|2
+R|lw|295|군락파괴자의 장화|inv_boots_07|275615|3
+R|lw|290|군락파괴자의 요대|inv_belt_15|275614|3
+R|lw|290|비늘내장 허리띠|inv_belt_20|275617|3
+R|lw|295|비늘내장 발보호대|inv_boots_chain_11|275618|3
+R|lw|270|폭풍 건틀릿|inv_gauntlets_30|12632|3
+R|lw|270|폭풍안개 어깨보호구|inv_shoulder_05|15058|3
+R|lw|275|무늬새김 가죽 견장|inv_shoulder_08|252558|2
+R|lw|300|검은용비늘 장화|inv_boots_plate_09|16984|4
+R|lw|290|검은용비늘 다리보호구|inv_pants_03|15052|3
+R|lw|270|검은용비늘 어깨보호구|inv_shoulder_01|15051|3
+R|lw|300|붉은호랑이 흉갑|inv_chest_leather_07|19688|3
+R|lw|300|붉은호랑이 어깨보호구|inv_shoulder_23|19689|3
+R|lw|290|푸른용비늘 다리보호구|inv_pants_mail_15|20295|3
+R|lw|280|푸른 고급가죽 모자|inv_helm_armor_buckledhat_b_01_blue|252482|2
+R|lw|300|가시나무 허리띠|inv_belt_17|22761|3
+R|lw|300|가시나무 장화|inv_boots_cloth_04|22760|3
+R|lw|300|가시나무 투구|inv_helmet_58|22759|3
+R|lw|280|충전된 전갈 장화|inv_boots_chain_06|252602|2
+R|lw|300|오색 망토|inv_misc_cape_02|18509|4
+R|lw|300|오색 건틀릿|inv_gauntlets_22|19157|4
+R|lw|300|화산 방어구 키트|inv_misc_armorkit_05|18251|3
+R|lw|300|화산사냥개 허리띠|inv_belt_24|19162|4
+R|lw|290|데빌사우루스 다리보호구|inv_pants_wolf|15062|3
+R|lw|300|꿈비늘 가슴보호갑|inv_chest_plate08|20380|4
+R|lw|290|눈호랑이 튜닉|inv_chest_chain_10|15068|2
+R|lw|290|통찰의 벨트|inv_belt_26|18504|3
+R|lw|295|여명의 황금 어깨보호대|inv_shoulder_26|19058|3
+R|lw|280|두꺼운 전갈 어깨보호구|inv_shoulder_07|15081|2
+R|lw|295|튼튼한 나무구렁 장화|inv_boots_chain_10|19048|3
+R|lw|290|대족장의 투구|inv_helmet_24|12636|3
+R|lw|300|야생의 장막|inv_misc_cape_01|18510|4
+R|lw|300|얼어붙은 미늘 팔보호구|inv_bracer_07|22665|4
+R|lw|300|얼어붙은 미늘 흉갑|inv_chest_plate09|22664|4
+R|lw|300|얼어붙은 미늘 건틀릿|inv_gauntlets_28|22666|4
+R|lw|295|무적의 사슬갑옷|inv_chest_chain_07|12641|4
+R|lw|300|용암 허리띠|inv_belt_32|19149|4
+R|lw|290|살아있는 흉갑|inv_chest_plate07|15059|3
+R|lw|300|작열의 허리띠|inv_belt_13|19163|4
+R|lw|300|화산 투구|inv_helmet_08|16983|4
+R|lw|290|살쾡이 장화|inv_boots_08|18506|3
+R|lw|300|오닉시아 비늘 망토|inv_misc_cape_05|15138|3
+R|lw|300|북극의 팔보호구|inv_bracer_07|22663|4
+R|lw|300|북극의 장갑|inv_gauntlets_06|22662|4
+R|lw|300|북극의 튜닉|inv_chest_cloth_08|22661|4
+R|lw|300|원시 박쥐가죽 팔보호구|inv_bracer_07|19687|3
+R|lw|300|원시 박쥐가죽 장갑|inv_gauntlets_31|19686|3
+R|lw|300|원시 박쥐가죽 웃옷|inv_chest_leather_03|19685|3
+R|lw|290|붉은용비늘 흉갑|inv_chest_chain_06|15047|3
+R|lw|285|룬문자 가죽 갑옷|inv_chest_leather_07|15090|2
+R|lw|275|룬문자 가죽 바지|inv_pants_02|15095|2
+R|lw|285|룬문자 가죽 어깨보호구|inv_shoulder_15|15096|2
+R|lw|300|모래추적자 팔보호구|inv_bracer_12|20476|3
+R|lw|300|모래추적자 흉갑|inv_chest_plate07|20478|3
+R|lw|300|모래추적자 건틀릿|inv_gauntlets_11|20477|3
+R|lw|300|바느질 기계|inv_tailoring_modifiedcraftingreagent_orange|279945|1
+R|lw|300|변화의 망토|inv_misc_cape_20|18511|4
+R|lw|300|독송곳니 팔보호구|inv_bracer_05|20481|3
+R|lw|300|독송곳니 흉갑|inv_chest_leather_02|20479|3
+R|lw|300|독송곳니 건틀릿|inv_gauntlets_11|20480|3
+R|lw|290|폭풍안개 장갑|inv_gauntlets_05|21278|3
+R|lw|280|유연한 전갈 발덮개|inv_boots_chain_04|252601|2
+R|lw|290|날쌘비행 팔보호구|inv_bracer_05|18508|3
+R|lw|295|나무구렁일족 장갑|inv_gauntlets_26|19049|3
+R|lw|280|무늬새김 가죽 바지|inv_pants_10|252560|2
+R|lw|280|화산 어깨보호구|inv_shoulder_13|15055|2
+R|lw|280|악의의 가죽 갑옷|inv_chest_plate06|15085|2
+R|lw|275|악의의 가죽 허리띠|inv_belt_03|15088|2
+R|lw|300|세월숲 바지|inv_pants_cloth_08|279254|4
+R|lw|300|세월숲 허리줄|inv_belt_leather_raiddruidhyjalc60_d_01|279252|4
+R|lw|300|영원의 견갑|inv_shoulder_10|279255|4
+R|lw|300|애도의 손보호대|inv_gauntlets_11|279257|4
+R|lw|300|무법자의 목장식|inv_misc_bandana_03|279253|4
+R|lw|300|고요의 손목보호구|inv_bracer_02|279256|4
+R|lw|300|야생 가죽 방어구 키트|inv_10_inscription_runedwrithebark_color1|279258|3
+R|lw|300|검은용비늘 투구|inv_helmet_09|252605|4
+R|lw|300|푸른용비늘 투구|inv_helmet_09|252604|4
+R|lw|300|여명의 갑옷|inv_chest_leather_08|252483|4
+R|lw|300|섬뜩하게 꿰맨 장화|inv_boot_leather_raidroguehyjalc60_d_01|273931|4
+R|lw|300|섬뜩하게 꿰맨 장갑|inv_glove_leather_raidroguehyjalc60_d_01|273929|4
+R|lw|300|섬뜩하게 꿰맨 바지|inv_pant_leather_raidroguehyjalc60_d_01|273928|4
+R|lw|300|섬뜩하게 꿰맨 어깨덮개|inv_shoulder_leather_raidroguehyjalc60_d_01|273930|4
+R|lw|300|숲지기 장화|inv_boot_leather_raiddruidhyjalc60_d_01|273895|4
+R|lw|300|숲지기 건틀릿|inv_glove_leather_raiddruidhyjalc60_d_01|273897|4
+R|lw|300|숲지기 손장갑|inv_glove_leather_raiddruidhyjalc60_d_01|273885|4
+R|lw|300|숲지기 손보호대|inv_glove_leather_raiddruidhyjalc60_d_01|273893|4
+R|lw|300|숲지기 킬트|inv_pant_leather_raiddruidhyjalc60_d_01|273888|4
+R|lw|300|숲지기 다리보호구|inv_pant_leather_raiddruidhyjalc60_d_01|273896|4
+R|lw|300|숲지기 다리보호대|inv_pant_leather_raiddruidhyjalc60_d_01|273892|4
+R|lw|300|숲지기 어깨덧옷|inv_shoulder_leather_raiddruidhyjalc60_d_01|273890|4
+R|lw|300|숲지기 반장갑|inv_glove_leather_raiddruidhyjalc60_d_01|273889|4
+R|lw|300|숲지기 견갑|inv_shoulder_leather_raiddruidhyjalc60_d_01|273894|4
+R|lw|300|숲지기 덧신|inv_boot_leather_raiddruidhyjalc60_d_01|273891|4
+R|lw|300|숲지기 어깨덧대|inv_shoulder_leather_raiddruidhyjalc60_d_01|273886|4
+R|lw|300|숲지기 어깨덮개|inv_shoulder_leather_raiddruidhyjalc60_d_01|273898|4
+R|lw|300|숲지기 디딤장화|inv_boot_leather_raiddruidhyjalc60_d_01|273887|4
+R|lw|300|숲지기 발보호대|inv_boot_leather_raiddruidhyjalc60_d_01|273899|4
+R|lw|300|숲지기 긴바지|inv_pant_leather_raiddruidhyjalc60_d_01|273884|4
+R|lw|300|무쇠깃털 다리보호구|inv_pants_leather_26|252486|4
+R|lw|300|살아있는 왕관|inv_helmet_32|252561|4
+R|lw|300|온전한 전갈 다리보호구|inv_pants_mail_36|252606|4
+R|lw|300|붉은용비늘 다리보호구|inv_pants_mail_09|252603|4
+R|lw|300|영혼소환사의 발보호대|inv_boot_mail_raidshamanhyjalc60_d_01|273935|4
+R|lw|300|영혼소환사의 견장|inv_shoulder_mail_raidshamanhyjalc60_d_01|273938|4
+R|lw|300|영혼소환사의 건틀릿|inv_glove_mail_raidshamanhyjalc60_d_01|273937|4
+R|lw|300|영혼소환사의 장갑|inv_misc_desecrated_mailglove|276539|4
+R|lw|300|영혼소환사의 경갑|inv_boot_mail_raidshamanhyjalc60_d_01|273939|4
+R|lw|300|영혼소환사의 손장갑|inv_glove_mail_raidshamanhyjalc60_d_01|273933|4
+R|lw|300|영혼소환사의 킬트|inv_misc_desecrated_mailpants|276538|4
+R|lw|300|영혼소환사의 다리보호구|inv_pant_mail_raidshamanhyjalc60_d_01|273932|4
+R|lw|300|영혼소환사의 어깨덧옷|inv_misc_desecrated_mailshoulder|276540|4
+R|lw|300|영혼소환사의 바지|inv_pant_mail_raidshamanhyjalc60_d_01|273936|4
+R|lw|300|영혼소환사의 어깨덮개|inv_shoulder_mail_raidshamanhyjalc60_d_01|273934|4
+R|lw|300|영혼소환사의 장화|inv_misc_desecrated_mailboots|276541|4
+R|lw|300|나무구렁 튜닉|inv_chest_fur|252484|4
+R|lw|300|전투곰 투구|inv_helmet_31|252485|4
+R|lw|300|야생추적자 건틀릿|inv_glove_mail_raidhunterhyjalc60_d_01|273901|4
+R|lw|300|야생추적자 경갑|inv_boot_mail_raidhunterhyjalc60_d_01|273903|4
+R|lw|300|야생추적자 다리보호대|inv_pant_mail_raidhunterhyjalc60_d_01|273900|4
+R|lw|300|야생추적자 어깨덮개|inv_shoulder_l_mail_raidhunterhyjalc60_d_01|273902|4
+R|lw|285|야수척결자의 적응성 팔보호구|spell_shadow_sealofkings||
+R|lw|285|야수척결자의 적응성 조끼|spell_shadow_sealofkings||
+R|lw|285|야수척결자의 적응성 허리싸개|spell_shadow_sealofkings||
+R|lw|285|야수지기의 적응성 요대|spell_shadow_sealofkings||
+R|lw|285|야수지기의 적응성 로브|spell_shadow_sealofkings||
+R|lw|285|야수지기의 적응성 손목고리|spell_shadow_sealofkings||
+R|lw|285|공룡파괴자의 적응성 허리띠|spell_shadow_sealofkings||
+R|lw|285|공룡파괴자의 적응성 가슴보호대|spell_shadow_sealofkings||
+R|lw|285|공룡파괴자의 적응성 손목보호구|spell_shadow_sealofkings||
+R|lw|285|공룡지기의 적응성 사슬|spell_shadow_sealofkings||
+R|lw|285|공룡지기의 적응성 튜닉|spell_shadow_sealofkings||
+R|lw|285|공룡지기의 적응성 손목보호구|spell_shadow_sealofkings||
+R|lw|205|밤하늘 망토|inv_misc_cape_03|8195|2
+R|lw|165|켄타우로스 발굽보온화|inv_boots_05|274490|2
+R|tail|1|리넨 두루마리|inv_fabric_linen_02|2996|1
+R|tail|1|갈색 리넨 셔츠|inv_shirt_02|4344|1
+R|tail|1|리넨 망토|inv_misc_cape_14|2570|1
+R|tail|1|수수한 리넨 바지|inv_pants_11|10045|1
+R|tail|1|흰색 리넨 셔츠|inv_shirt_white_01|2576|1
+R|tail|10|갈색 리넨 조끼|inv_shirt_05|2568|1
+R|tail|15|리넨 허리띠|inv_belt_05|7026|1
+R|tail|20|진영 깃발|inv_banner_03|279972|1
+R|tail|20|수수한 리넨 장화|inv_boots_05|10046|1
+R|tail|25|갈색 리넨 바지|inv_pants_06|4343|2
+R|tail|25|갈색 리넨 로브|inv_chest_cloth_21|6238|2
+R|tail|5|리넨 재료 가방|inv_misc_bag_30|253664|1
+R|tail|25|흰색 리넨 로브|inv_chest_cloth_04|6241|2
+R|tail|25|질긴 리넨 장갑|inv_gauntlets_05|4307|2
+R|tail|25|파란색 리넨 셔츠|inv_shirt_blue_01|2577|1
+R|tail|25|붉은색 리넨 로브|inv_chest_cloth_18|2572|2
+R|tail|25|붉은색 리넨 셔츠|inv_shirt_red_01|2575|1
+R|tail|25|수수한 드레스|inv_shirt_12|6786|1
+R|tail|5|리넨 가방|inv_misc_bag_01|4238|1
+R|tail|50|하늘빛 폭풍매듭 장식끈|inv_belt_cloth_skybornec60_b_01|277037|2
+R|tail|50|하늘빛 폭풍매듭 소매장식|inv_bracer_cloth_skybornec60_b_01|277035|2
+R|tail|35|파란색 리넨 조끼|inv_chest_cloth_37|6240|2
+R|tail|50|구름 폭풍매듭 장식끈|inv_belt_cloth_skybornec60_b_01|277013|2
+R|tail|50|구름 폭풍매듭 소매장식|inv_bracer_cloth_skybornec60_b_01|277011|2
+R|tail|55|수습 비전술사의 장식띠|inv_belt_43a|253885|3
+R|tail|55|수습 은빛 성기사단원의 장식띠|inv_belt_43|253887|3
+R|tail|35|붉은색 리넨 조끼|inv_chest_cloth_40|6239|2
+R|tail|55|하늘빛 폭풍매듭 손등싸개|inv_glove_cloth_skybornec60_b_01|277036|2
+R|tail|55|하늘빛 폭풍매듭 신발|inv_boot_cloth_skybornec60_b_01|277039|2
+R|tail|55|구름 폭풍매듭 손등싸개|inv_glove_cloth_skybornec60_b_01|277012|2
+R|tail|55|구름 폭풍매듭 신발|inv_boot_cloth_skybornec60_b_01|277015|2
+R|tail|35|녹색 리넨 팔보호구|inv_bracer_12|4308|2
+R|tail|35|질긴 리넨 단망토|inv_misc_cape_07|2580|2
+R|tail|60|하늘빛 폭풍매듭 다리보호구|inv_pant_cloth_skybornec60_b_01|277038|2
+R|tail|60|하늘빛 폭풍매듭 조끼|inv_chest-_cloth_skybornec60_b_01|277034|2
+R|tail|60|구름 폭풍매듭 다리보호구|inv_pant_cloth_skybornec60_b_01|277014|2
+R|tail|60|구름 폭풍매듭 조끼|inv_chest-_cloth_skybornec60_b_01|277010|2
+R|tail|40|리넨 장화|inv_boots_09|2569|2
+R|tail|40|야만전사의 리넨 조끼|inv_chest_fur|2578|2
+R|tail|45|파란색 리넨 로브|inv_chest_cloth_23|6242|2
+R|tail|40|녹색 리넨 셔츠|inv_shirt_green_01|2579|1
+R|tail|45|손바느질한 리넨 바지|inv_pants_07|4309|2
+R|tail|50|빨간 리넨 가방|inv_misc_bag_02|5762|1
+R|tail|55|양모 두루마리|inv_fabric_wool_03|2997|1
+R|tail|50|수수한 킬트|inv_pants_11|10047|2
+R|tail|55|양모 단망토|inv_misc_cape_10|2584|2
+R|tail|70|양모 재료 가방|inv_misc_bag_30|253667|1
+R|tail|75|세공된 불꽃 화장복|inv_chest_cloth_02|253905|3
+R|tail|75|세공된 진줏빛 화장복|inv_chest_cloth_51|253909|3
+R|tail|75|세공된 온전한 화장복|inv_chest_cloth_32|253901|3
+R|tail|75|세공된 그림자 화장복|inv_chest_cloth_48|253907|3
+R|tail|75|세공된 빛나는 화장복|inv_chest_cloth_26|253911|3
+R|tail|75|세공된 비단결 화장복|inv_chest_cloth_03|253903|3
+R|tail|55|부드러운 리넨 장화|inv_boots_09|4312|2
+R|tail|50|양모 자루|inv_misc_bag_10|4240|1
+R|tail|60|불꽃 장화|inv_boots_cloth_02|253893|3
+R|tail|60|녹색 양모 조끼|inv_chest_cloth_39|2582|2
+R|tail|60|두꺼운 양모 장갑|inv_gauntlets_05|4310|2
+R|tail|60|진줏빛 장화|inv_boots_05|253897|3
+R|tail|60|온전한 장화|inv_boots_cloth_03|253889|3
+R|tail|60|그림자 장화|inv_boots_cloth_05|253895|3
+R|tail|60|빛나는 장화|inv_boots_cloth_08|253899|3
+R|tail|60|비단결 장화|inv_boots_cloth_01|253891|3
+R|tail|70|진주장식 망토|inv_misc_cape_11|5542|2
+R|tail|75|녹색 양모 자루|inv_misc_bag_10_green|4241|1
+R|tail|75|붉은색 양모 장화|inv_boots_09|4313|2
+R|tail|70|양모 장화|inv_boots_09|2583|2
+R|tail|75|파란색 작업복|inv_shirt_13|6263|2
+R|tail|75|불꽃 장갑|inv_gauntlets_19|253917|3
+R|tail|80|회색 양모 셔츠|inv_shirt_grey_01|2587|1
+R|tail|80|두꺼운 양모 망토|inv_misc_cape_14|4311|2
+R|tail|75|진줏빛 장갑|inv_gauntlets_20|253921|3
+R|tail|75|온전한 장갑|inv_gauntlets_16|253913|3
+R|tail|75|그림자의 장갑|inv_gauntlets_27|253919|3
+R|tail|75|빛나는 장갑|inv_gauntlets_21|253923|3
+R|tail|75|비단결 장갑|inv_gauntlets_17|253915|3
+R|tail|100|세공된 불꽃 다리보호구|inv_pants_06|253941|3
+R|tail|100|세공된 진줏빛 다리보호구|inv_pants_10|253945|3
+R|tail|100|세공된 온전한 다리보호구|inv_pants_01|253937|3
+R|tail|100|세공된 그림자 다리보호구|inv_pants_11|253943|3
+R|tail|100|세공된 빛나는 다리보호구|inv_pants_cloth_01|253947|3
+R|tail|100|세공된 비단결 다리보호구|inv_pants_08|253939|3
+R|tail|80|회색 양모 로브|inv_chest_cloth_13|2585|2
+R|tail|85|이중 양모 어깨보호구|inv_shoulder_06|4314|2
+R|tail|85|불꽃 장식띠|inv_belt_43c|253929|3
+R|tail|85|질긴 양모 바지|inv_pants_01|4316|2
+R|tail|85|진줏빛 장식띠|inv_belt_43a|253933|3
+R|tail|85|온전한 장식띠|inv_belt_43|253925|3
+R|tail|85|그림자 장식띠|inv_belt_43|253931|3
+R|tail|85|빛나는 장식띠|inv_belt_43b|253935|3
+R|tail|85|비단결 장식띠|inv_belt_43a|253927|3
+R|tail|85|세련된 붉은색 셔츠|inv_shirt_red_01|4330|1
+R|tail|85|흰색 양모 드레스|inv_shirt_12|6787|2
+R|tail|90|상급사제용 로브|inv_chest_cloth_24|6264|2
+R|tail|90|붉은색 양모 자루|inv_misc_bag_10_red|5763|1
+R|tail|70|붉은색 킬트|inv_pants_02|10048|2
+R|tail|95|질긴 양모 어깨보호구|inv_shoulder_09|4315|2
+R|tail|95|세련된 파란색 셔츠|inv_shirt_blue_01|6384|1
+R|tail|95|세련된 녹색 셔츠|inv_shirt_green_01|6385|1
+R|tail|100|비단 두루마리|inv_fabric_silk_03|4305|1
+R|tail|100|불꽃 머리장식|inv_crown_01|253953|3
+R|tail|100|진줏빛 머리장식|inv_crown_01|253957|3
+R|tail|125|불사조 손목띠|inv_bracer_25a|210781|3
+R|tail|100|불사조 장갑|inv_gauntlets_19|4331|2
+R|tail|100|불사조 바지|inv_pants_06|4317|2
+R|tail|100|온전한 머리장식|inv_crown_01|253949|3
+R|tail|100|그림자 머리장식|inv_crown_01|253955|3
+R|tail|100|빛나는 머리장식|inv_crown_01|253959|3
+R|tail|100|비단결 머리장식|inv_crown_01|253951|3
+R|tail|100|거미줄 장화|inv_boots_05|4320|3
+R|tail|125|세공된 불꽃 머리장식|inv_crown_01|253979|3
+R|tail|125|세공된 진줏빛 머리장식|inv_crown_01|253983|3
+R|tail|125|세공된 온전한 머리장식|inv_crown_01|253975|3
+R|tail|125|세공된 그림자 머리장식|inv_crown_01|253981|3
+R|tail|125|세공된 빛나는 머리장식|inv_crown_01|253985|3
+R|tail|125|세공된 비단결 머리장식|inv_crown_01|253977|3
+R|tail|110|불꽃 화장복|inv_chest_cloth_02|253965|3
+R|tail|105|명상의 장갑|inv_gauntlets_05|4318|2
+R|tail|110|진줏빛 화장복|inv_chest_cloth_51|253969|3
+R|tail|110|온전한 화장복|inv_chest_cloth_32|253961|3
+R|tail|110|그림자 화장복|inv_chest_cloth_48|253967|3
+R|tail|110|빛나는 화장복|inv_chest_cloth_26|253971|3
+R|tail|110|비단결 화장복|inv_chest_cloth_03|253963|3
+R|tail|110|밝은 노란색 셔츠|inv_shirt_yellow_01|4332|1
+R|tail|110|견습마술사 로브|inv_chest_cloth_17|5766|2
+R|tail|125|비단 재료 가방|inv_misc_bag_01|253973|1
+R|tail|115|감청색 비단 바지|inv_pants_08|7046|2
+R|tail|115|거미줄 슬리퍼|inv_boots_03|4321|2
+R|tail|140|물레|10prof_table_tailoring01|279943|1
+R|tail|120|감청색 비단 장갑|inv_gauntlets_17|4319|2
+R|tail|120|감청색 비단 두건|inv_helmet_29|7048|2
+R|tail|145|검은 끌신|inv_boots_cloth_21|254007|3
+R|tail|145|불타는 끌신|inv_boots_cloth_02|254005|3
+R|tail|125|불꽃 다리보호구|inv_pants_06|253991|3
+R|tail|145|부글거리는 끌신|inv_boots_cloth_03|254003|3
+R|tail|145|금박 끌신|inv_boots_cloth_08|254001|3
+R|tail|145|황금 끌신|inv_boots_cloth_06|254009|3
+R|tail|120|암흑의 장갑|inv_gauntlets_22|7047|2
+R|tail|125|진줏빛 다리보호구|inv_pants_10|253995|3
+R|tail|125|온전한 다리보호구|inv_pants_01|253987|3
+R|tail|145|찬란하게 빛나는 끌신|inv_boots_cloth_26|254011|3
+R|tail|125|그림자 다리보호구|inv_pants_11|253993|3
+R|tail|125|빛나는 다리보호구|inv_pants_cloth_01|253997|3
+R|tail|125|비단결 다리보호구|inv_pants_08|253989|3
+R|tail|125|감청색 비단 조끼|inv_chest_cloth_37|4324|2
+R|tail|125|아카나의 로브|inv_chest_cloth_29|5770|2
+R|tail|125|작은 비단 배낭|inv_misc_bag_07|4245|1
+R|tail|125|신앙의 장갑|inv_gauntlets_16|7049|2
+R|tail|120|암색 비단 셔츠|inv_shirt_black_01|4333|1
+R|tail|140|대지의 다리보호구|inv_pants_09|253999|2
+R|tail|125|비단 머리띠|inv_misc_bandana_01|7050|2
+R|tail|125|흰색 모험가 셔츠|inv_shirt_white_01|6795|1
+R|tail|145|대지의 비단 끌신|inv_boots_cloth_22|254013|2
+R|tail|130|마술사의 두건|inv_helmet_31|4322|2
+R|tail|130|녹색 비단 갑옷|inv_chest_cloth_06|7065|2
+R|tail|150|대지의 비단 두건|inv_helmet_29|254015|2
+R|tail|135|대지의 조끼|inv_shirt_04|7051|2
+R|tail|135|흰색 정장 셔츠|inv_shirt_08|4334|1
+R|tail|150|기원사의 장식끈|inv_belt_03|215366|2
+R|tail|150|기원사의 어깨덧옷|inv_shoulder_02|215365|2
+R|tail|135|그림자 두건|inv_helmet_27|4323|2
+R|tail|140|감청색 비단 허리띠|inv_belt_22|7052|2
+R|tail|140|감청색 비단 망토|inv_chest_cloth_14|7053|2
+R|tail|140|마법 두루마리|inv_fabric_mageweave_03|4339|1
+R|tail|140|마법부여사의 장화|inv_boots_05|4325|2
+R|tail|140|심홍색 비단 허리띠|inv_belt_04|7055|2
+R|tail|140|녹색 비단 배낭|inv_misc_bag_07_green|5764|1
+R|tail|140|붉은색 모험가 셔츠|inv_shirt_red_01|6796|1
+R|tail|145|심홍색 비단 망토|inv_chest_cloth_16|7056|2
+R|tail|160|대지의 비단 장갑|inv_gauntlets_24|254017|2
+R|tail|145|녹색 비단 어깨보호구|inv_shoulder_18|7057|2
+R|tail|145|거미줄 허리띠|inv_belt_25|4328|2
+R|tail|175|하늘빛 폭풍매듭 수도두건|inv_helm_cloth_skybornec60_b_01|277054|2
+R|tail|175|하늘빛 폭풍매듭 견장|inv_shoulder_cloth_skybornec60_b_01|277055|2
+R|tail|165|검은 손등싸개|inv_gauntlets_27|254027|3
+R|tail|150|검은색 비단 배낭|inv_misc_bag_07_black|5765|1
+R|tail|175|구름 폭풍매듭 수도두건|inv_helm_cloth_skybornec60_b_01|277046|2
+R|tail|175|구름 폭풍매듭 견장|inv_shoulder_cloth_skybornec60_b_01|277047|2
+R|tail|150|심홍색 비단 조끼|inv_shirt_04|7058|2
+R|tail|165|대지의 비단 소매장식|inv_bracer_09|254019|2
+R|tail|170|대지의 비단 어깨보호구|inv_shoulder_25|254033|2
+R|tail|165|불타는 손등싸개|inv_gauntlets_13|254025|3
+R|tail|165|부글거리는 손등싸개|inv_gauntlets_30|254023|3
+R|tail|165|금박 손등싸개|inv_gauntlets_29|254021|3
+R|tail|165|황금 손등싸개|inv_gauntlets_23|254029|3
+R|tail|150|긴 비단 망토|inv_misc_cape_02|4326|2
+R|tail|165|찬란하게 빛나는 손등싸개|inv_gauntlets_16|254031|3
+R|tail|150|진보라색 비단 셔츠|inv_shirt_16|4335|1
+R|tail|155|감청색 어깨보호구|inv_shoulder_27|7060|2
+R|tail|155|심홍색 비단 어깨보호구|inv_shoulder_23|7059|2
+R|tail|155|녹색 축제일 셔츠|inv_shirt_green_01|17723|1
+R|tail|155|마력의 로브|inv_chest_cloth_02|7054|3
+R|tail|190|검은 장식끈|inv_belt_09|254043|3
+R|tail|160|심홍색 비단 바지|inv_pants_06|7062|2
+R|tail|160|대지의 비단 허리띠|inv_belt_24|7061|2
+R|tail|190|불타는 장식끈|inv_belt_39c|254041|3
+R|tail|190|부글거리는 장식끈|inv_belt_03|254039|3
+R|tail|190|금박 장식끈|inv_belt_08|254037|3
+R|tail|190|황금 장식끈|inv_belt_34|254045|3
+R|tail|190|찬란하게 빛나는 장식끈|inv_belt_37b|254047|3
+R|tail|165|검은색 모험가 셔츠|inv_shirt_black_01|4336|1
+R|tail|165|얼음 망토|inv_misc_cape_04|4327|3
+R|tail|165|별장식 허리띠|inv_belt_06|4329|2
+R|tail|170|검은 마법매듭 다리보호구|inv_pants_09|9999|2
+R|tail|170|검은 마법매듭 조끼|inv_chest_leather_03|9998|2
+R|tail|170|심홍색 비단 로브|inv_chest_cloth_25|7063|2
+R|tail|190|마법매듭 재료 가방|inv_misc_bag_01|254035|1
+R|tail|175|검은 마법매듭 로브|inv_chest_cloth_13|10001|2
+R|tail|175|심홍색 비단 장갑|inv_gauntlets_05|7064|2
+R|tail|195|황천불꽃 어깨보호구|inv_shoulder_23|254053|3
+R|tail|195|황천거품 어깨보호구|inv_shoulder_02|254051|3
+R|tail|195|황천공물 어깨보호구|inv_shoulder_22|254049|3
+R|tail|195|황천빛 어깨보호구|inv_shoulder_05|254059|3
+R|tail|195|황천진주 어깨보호구|inv_shoulder_25|254055|3
+R|tail|195|황천광채 어깨보호구|inv_shoulder_09|254057|3
+R|tail|175|그림자매듭 바지|inv_pants_11|10002|2
+R|tail|180|검은 마법매듭 장갑|inv_gauntlets_05|10003|2
+R|tail|180|주황색 마법매듭 셔츠|inv_shirt_orange_01|10056|1
+R|tail|180|붉은 마법매듭 바지|inv_pants_06|10009|2
+R|tail|180|붉은 마법매듭 조끼|inv_shirt_09|10007|2
+R|tail|180|그림자매듭 로브|inv_chest_cloth_38|10004|2
+R|tail|180|하얀 산적 복면|inv_helmet_30|10008|2
+R|tail|205|황천불꽃 소매장식|inv_bracer_23a|254065|3
+R|tail|205|황천거품 소매장식|inv_bracer_22a|254063|3
+R|tail|205|황천공물 소매장식|inv_bracer_23b|254061|3
+R|tail|205|황천빛 소매장식|inv_bracer_20b|254071|3
+R|tail|205|황천진주 소매장식|inv_bracer_13|254067|3
+R|tail|205|황천광채 소매장식|inv_bracer_21b|254069|3
+R|tail|185|주황색 무도복|inv_shirt_orange_01|10052|1
+R|tail|190|불매듭 로브|inv_chest_cloth_25|10042|2
+R|tail|190|꿈매듭 장갑|inv_gauntlets_18|10019|3
+R|tail|190|꿈매듭 조끼|inv_chest_cloth_42|10021|3
+R|tail|190|마력 깃든 마법매듭 가방|inv_misc_bag_enchantedmageweave|22246|2
+R|tail|190|마법매듭 가방|inv_misc_bag_10_black|10050|1
+R|tail|190|붉은 마법매듭 장갑|inv_gauntlets_19|10018|2
+R|tail|190|그림자매듭 장갑|inv_gauntlets_09|10023|2
+R|tail|190|검은 마법매듭 장화|inv_boots_05|10026|2
+R|tail|190|검은 마법매듭 머리띠|inv_misc_bandana_01|10024|2
+R|tail|190|검은 마법매듭 어깨보호구|inv_shoulder_25|10027|2
+R|tail|215|검은 허리줄|inv_belt_04|254087|3
+R|tail|215|토양매듭 장식끈|inv_belt_39c|254077|2
+R|tail|215|토양매듭 장갑|inv_gauntlets_21|254075|2
+R|tail|215|불타는 허리줄|inv_belt_37a|254085|3
+R|tail|215|부글거리는 허리줄|inv_belt_39a|254083|3
+R|tail|215|유령매듭 장식끈|inv_belt_16|254073|2
+R|tail|215|금박 허리줄|inv_belt_07|254081|3
+R|tail|215|황금 허리줄|inv_belt_32|254089|3
+R|tail|190|연보라색 마법매듭 셔츠|inv_shirt_purple_01|10054|1
+R|tail|215|찬란하게 빛나는 허리줄|inv_belt_43|254091|3
+R|tail|215|룬매듭 재료 가방|inv_misc_bag_01|254079|1
+R|tail|195|분홍색 마법매듭 셔츠|inv_shirt_red_01|10055|1
+R|tail|195|빨간색 마법매듭 가방|inv_misc_bag_10_red|10051|1
+R|tail|195|붉은 마법매듭 어깨보호구|inv_shoulder_23|10029|2
+R|tail|195|그림자매듭 어깨보호구|inv_shoulder_25|10028|2
+R|tail|195|수수한 검은색 드레스|inv_chest_cloth_21|10053|1
+R|tail|200|함장 모자|inv_helmet_29|10030|2
+R|tail|235|검은 장갑|inv_gauntlets_32|254101|3
+R|tail|225|토양매듭 장화|inv_boots_07|254093|2
+R|tail|235|불타는 장갑|inv_gauntlets_19|254099|3
+R|tail|235|부글거리는 장갑|inv_gauntlets_17|254097|3
+R|tail|235|금박 장갑|inv_gauntlets_11|254095|3
+R|tail|235|황금 장갑|inv_gauntlets_21|254103|3
+R|tail|235|찬란하게 빛나는 장갑|inv_gauntlets_20|254105|3
+R|tail|200|붉은 마법매듭 머리띠|inv_misc_bandana_03|10033|2
+R|tail|200|그림자매듭 장화|inv_boots_05|10031|2
+R|tail|200|턱시도 셔츠|inv_shirt_08|10034|1
+R|tail|200|불매듭 장화|inv_boots_05|10044|2
+R|tail|200|그림자매듭 복면|inv_helmet_27|10025|2
+R|tail|140|턱시도 바지|inv_pants_01|10035|1
+R|tail|235|검은 덧신|inv_boots_05|254113|3
+R|tail|205|룬무늬 두루마리|inv_fabric_purplefire_02|14048|1
+R|tail|205|꿈매듭 머리장식|inv_crown_01|10041|3
+R|tail|205|축제 드레스|inv_chest_cloth_56|21154|1
+R|tail|205|축제 의상|inv_chest_cloth_55|21542|1
+R|tail|235|불타는 덧신|inv_boots_05|254111|3
+R|tail|235|부글거리는 덧신|inv_boots_07|254109|3
+R|tail|235|금박 덧신|inv_boots_cloth_06|254107|3
+R|tail|235|황금 덧신|inv_boots_cloth_11|254115|3
+R|tail|250|초록색 겨울 의복|inv_chest_christmas01|34087|1
+R|tail|230|달빛 옷감|inv_fabric_moonrag_01|14342|1
+R|tail|235|찬란하게 빛나는 덧신|inv_boots_cloth_03|254117|3
+R|tail|250|붉은색 겨울 의복|inv_chest_christmas02|34085|1
+R|tail|140|턱시도 재킷|inv_shirt_black_01|10036|1
+R|tail|140|하얀 웨딩드레스|inv_chest_cloth_04|10040|1
+R|tail|240|토양매듭 어깨덧옷|inv_shoulder_05|254119|2
+R|tail|210|서리매듭 로브|inv_chest_cloth_03|13868|2
+R|tail|210|서리매듭 튜닉|inv_chest_cloth_08|13869|2
+R|tail|210|룬매듭 허리띠|inv_belt_15|13856|2
+R|tail|215|불매듭 조끼|inv_chest_cloth_07|14042|2
+R|tail|245|토양매듭 다리보호구|inv_pants_06|254125|2
+R|tail|215|룬매듭 가방|inv_misc_bag_19|14046|1
+R|tail|215|룬매듭 로브|inv_chest_cloth_04|13858|2
+R|tail|215|룬매듭 튜닉|inv_chest_cloth_04|13857|2
+R|tail|215|영혼의 주머니|inv_misc_bag_soulbag|21340|2
+R|tail|250|토양매듭 조끼|inv_chest_cloth_20|254121|2
+R|tail|215|서리매듭 장갑|inv_gauntlets_05|13870|2
+R|tail|220|유령매듭 허리띠|inv_belt_16|14143|2
+R|tail|255|유령매듭 장화|inv_boots_cloth_17|254129|2
+R|tail|250|유령매듭 어깨덧옷|inv_shoulder_09|254127|2
+R|tail|220|룬매듭 망토|inv_misc_cape_10|13860|2
+R|tail|250|룬매듭 소매장식|inv_bracer_13|254123|2
+R|tail|225|빛매듭 장갑|inv_gauntlets_21|14101|2
+R|tail|225|빛매듭 로브|inv_chest_cloth_26|14100|2
+R|tail|225|불매듭 장갑|inv_gauntlets_05|14043|2
+R|tail|255|토양매듭 소매장식|inv_bracer_13|254131|2
+R|tail|225|유령매듭 장갑|inv_gauntlets_05|14142|2
+R|tail|255|달빛매듭 재료 가방|inv_misc_bag_01|254133|1
+R|tail|230|빛매듭 망토|inv_misc_cape_11|14103|2
+R|tail|230|세나리온 약초 가방|inv_misc_bag_cenarionherbbag|22251|2
+R|tail|230|불매듭 망토|inv_misc_cape_18|14044|2
+R|tail|235|불의 망토|inv_misc_cape_18|14134|3
+R|tail|260|토양매듭 왕관|inv_crown_02|254137|2
+R|tail|230|마력 깃든 룬매듭 가방|inv_misc_bag_enchantedrunecloth|22248|2
+R|tail|230|지옥매듭 바지|inv_pants_06|14107|2
+R|tail|260|유령매듭 두건|inv_helmet_26|254135|2
+R|tail|225|유령매듭 조끼|inv_shirt_08|14141|2
+R|tail|230|룬매듭 장갑|inv_gauntlets_25|13863|2
+R|tail|230|마술매듭 다리보호구|inv_pants_09|14132|2
+R|tail|235|불매듭 바지|inv_pants_06|14045|2
+R|tail|235|서리매듭 바지|inv_pants_08|13871|2
+R|tail|235|룬매듭 장화|inv_boots_05|13864|2
+R|tail|285|지옥매듭 가방|inv_misc_bag_felclothbag|21341|3
+R|tail|240|지옥매듭 장화|inv_boots_05|14108|2
+R|tail|285|고르독 오우거 위장복|inv_chest_chain_14|18258|2
+R|tail|245|겨울밤의 로브|inv_chest_cloth_49|14136|3
+R|tail|240|룬매듭 바지|inv_pants_09|13865|2
+R|tail|255|은빛 여명회 장화|inv_boots_cloth_03|19056|3
+R|tail|245|빛매듭 바지|inv_pants_09|14104|2
+R|tail|245|지옥매듭 두건|inv_helmet_34|14111|2
+R|tail|245|유령매듭 바지|inv_pants_01|14144|2
+R|tail|290|달빛매듭 장화|inv_boots_05|15802|3
+R|tail|245|달빛매듭 다리보호구|inv_pants_13|14137|3
+R|tail|285|무리지기의 장갑|inv_gauntlets_17|275607|3
+R|tail|285|맹독분출 장갑|inv_gauntlets_18|275604|3
+R|tail|255|나무구렁의 지혜|inv_belt_09|19047|3
+R|tail|250|룬매듭 머리띠|inv_misc_bandana_03|13866|2
+R|tail|290|무리지기의 장식끈|inv_belt_03|275608|3
+R|tail|295|무리지기의 발보호구|inv_boots_cloth_01|275609|3
+R|tail|290|맹독분출 장식끈|inv_belt_25|275605|3
+R|tail|295|맹독분출 발보호구|inv_boots_cloth_04|275606|3
+R|tail|290|은빛 여명회 어깨보호구|inv_shoulder_13|19059|3
+R|tail|295|대마법사의 허리띠|inv_belt_31|18405|4
+R|tail|255|큰 마법용품 가방|inv_misc_bag_bigbagofenchantments|22249|2
+R|tail|300|붉은덩굴 장화|inv_boots_cloth_02|19684|3
+R|tail|300|붉은덩굴 다리보호구|inv_pants_cloth_14|19683|3
+R|tail|300|붉은덩굴 조끼|inv_chest_cloth_07|19682|3
+R|tail|300|무한의 가방|inv_misc_bag_13|14156|3
+R|tail|280|수호의 망토|inv_misc_cape_06|18413|3
+R|tail|300|화산핵 지옥매듭 가방|inv_misc_bag_corefelclothbag|21342|4
+R|tail|280|지옥매듭 장갑|inv_gauntlets_19|18407|3
+R|tail|260|지옥매듭 로브|inv_chest_cloth_09|14106|2
+R|tail|265|지옥매듭 어깨보호구|inv_shoulder_23|14112|2
+R|tail|300|화염핵 장갑|inv_gauntlets_26|16979|4
+R|tail|300|화염핵 다리보호구|inv_pants_06|19165|4
+R|tail|300|화염핵 어깨보호대|inv_shoulder_23|16980|4
+R|tail|300|화염핵 로브|inv_chest_cloth_18|19156|4
+R|tail|300|화염핵 손목띠|inv_bracer_09|18263|4
+R|tail|300|가이아의 은총|inv_misc_cape_17|22660|3
+R|tail|300|빙하의 망토|inv_misc_cape_16|22658|4
+R|tail|300|빙하의 장갑|inv_gauntlets_06|22654|4
+R|tail|300|빙하의 조끼|inv_chest_cloth_08|22652|4
+R|tail|300|빙하의 손목보호대|inv_bracer_07|22655|4
+R|tail|295|주문 전문화 장갑|inv_gauntlets_06|14146|4
+R|tail|280|지옥불 장갑|inv_gauntlets_19|18408|3
+R|tail|300|베틀|inv_tailoring_80_tidespraylinen|279959|1
+R|tail|290|나무구렁일족 어깨보호대|inv_shoulder_19|19050|3
+R|tail|255|달빛매듭 가방|inv_misc_bag_14|14155|2
+R|tail|280|달빛매듭 머리장식|inv_misc_bandana_01|14140|3
+R|tail|280|달빛매듭 장갑|inv_gauntlets_17|18409|3
+R|tail|275|달빛매듭 로브|inv_chest_cloth_04|18486|3
+R|tail|275|달빛매듭 어깨보호구|inv_shoulder_02|14139|3
+R|tail|270|달빛매듭 조끼|inv_chest_cloth_08|14138|3
+R|tail|295|대마법사의 로브|inv_chest_cloth_38|14152|4
+R|tail|295|공허의 로브|inv_chest_cloth_51|14153|4
+R|tail|260|룬매듭 어깨보호구|inv_shoulder_21|13867|2
+R|tail|285|저승의 룬매듭 허리띠|inv_belt_14|20539|3
+R|tail|285|저승의 룬매듭 장화|inv_boots_05|20537|3
+R|tail|285|저승의 룬매듭 다리보호구|inv_pants_cloth_05|20538|3
+R|tail|255|세나리우스의 주머니|inv_misc_bag_satchelofcenarius|22252|2
+R|tail|300|숲의 관|inv_crown_01|22757|3
+R|tail|300|숲의 어깨보호구|inv_shoulder_18|22758|3
+R|tail|300|숲의 조끼|inv_chest_plate07|22756|3
+R|tail|295|신앙의 예복|inv_chest_cloth_31|14154|4
+R|tail|255|마술매듭 로브|inv_chest_cloth_46|14128|2
+R|tail|260|마술매듭 터번|inv_helmet_63|14130|2
+R|tail|300|대지와 하늘의 망토|inv_misc_cape_13|279270|4
+R|tail|300|지옥 단망토|inv_misc_cape_01|279269|4
+R|tail|300|지옥피 영혼의 가방|inv_misc_bag_corefelclothbag|279271|4
+R|tail|300|마나 깃든 장식끈|inv_belt_06|279267|4
+R|tail|300|서리로 뒤덮인 장화|inv_boots_cloth_19|279268|4
+R|tail|300|불타는 유린의 로브|inv_chest_cloth_17|279266|4
+R|tail|300|끝없는 재료 가방|inv_misc_bag_01|254139|1
+R|tail|300|신념의 장화|inv_boot_cloth_raidpriesthyjalc60_d_01|273927|4
+R|tail|300|악마심장 장화|inv_boot_cloth_raidwarlockhyjalc60_d_01|273943|4
+R|tail|300|악마심장 장갑|inv_glove_cloth_raidwarlockhyjalc60_d_01|273941|4
+R|tail|300|악마심장 다리보호구|inv_pant_cloth_raidwarlockhyjalc60_d_01|273940|4
+R|tail|300|악마심장 어깨갑옷|inv_shoulder_cloth_raidwarlockhyjalc60_d_01|273942|4
+R|tail|300|신념의 장갑|inv_glove_cloth_raidpriesthyjalc60_d_01|273921|4
+R|tail|300|신념의 손보호대|inv_glove_cloth_raidpriesthyjalc60_d_01|273925|4
+R|tail|300|신념의 다리보호구|inv_pant_cloth_raidpriesthyjalc60_d_01|273924|4
+R|tail|300|마나섬광 장화|inv_boot_cloth_raidmagehyjalc60_d_01|273907|4
+R|tail|300|마나섬광 장갑|inv_glove_cloth_raidmagehyjalc60_d_01|273905|4
+R|tail|300|마나섬광 어깨덧옷|inv_shoulder_cloth_raidmagehyjalc60_d_01|273906|4
+R|tail|300|마나섬광 바지|inv_pant_cloth_raidmagehyjalc60_d_01|273904|4
+R|tail|300|신념의 어깨덧옷|inv_shoulder_r_cloth_raidpriesthyjalc60_d_01|273922|4
+R|tail|300|신념의 바지|inv_pant_cloth_raidpriesthyjalc60_d_01|273920|4
+R|tail|300|신념의 견갑|inv_shoulder_r_cloth_raidpriesthyjalc60_d_01|273926|4
+R|tail|300|신념의 발보호대|inv_boot_cloth_raidpriesthyjalc60_d_01|273923|4
+R|tail|285|점액학살자의 적응성 장식끈|spell_shadow_sealofkings||
+R|tail|285|점액학살자의 적응성 소매장식|spell_shadow_sealofkings||
+R|tail|285|점액학살자의 적응성 로브|spell_shadow_sealofkings||
+R|tail|285|점액지기의 적응성 허리띠|spell_shadow_sealofkings||
+R|tail|285|점액지기의 적응성 팔보호구|spell_shadow_sealofkings||
+R|tail|285|점액지기의 적응성 튜닉|spell_shadow_sealofkings||
+R|tail|185|폭풍매듭 바지|inv_pants_13|10010|2
+R|tail|185|폭풍매듭 장갑|inv_gauntlets_17|10011|2
+R|tail|190|폭풍매듭 조끼|inv_chest_cloth_08|10020|2
+R|tail|200|폭풍매듭 머리띠|inv_helmet_30|10032|2
+R|tail|200|폭풍매듭 어깨보호구|inv_shoulder_25|10038|2
+R|tail|205|폭풍매듭 장화|inv_boots_05|10039|2
+R|cook|45|늑대 숯불구이|inv_misc_food_18|2679|1
+R|cook|45|멧돼지 숯불구이|inv_misc_food_18|2681|1
+R|cook|1|비단잉어 구이|inv_misc_fish_07|6290|1
+R|cook|1|바삭바삭한 박쥐 날개|inv_misc_food_46|12224|1
+R|cook|1|생강 과자빵|inv_misc_food_62|17197|1
+R|cook|1|알 약초구이|inv_egg_03|6888|1
+R|cook|1|줄무늬고등어 구이|inv_misc_fish_24|787|1
+R|cook|25|맹독 스무디|inv_drink_21|249871|1
+R|cook|10|칼도레이 거미 케밥|inv_misc_food_68|5472|1
+R|cook|10|늑대 양념 구이|inv_misc_food_65|2680|1
+R|cook|20|작은 모닥불|inv_camelot_camping_welcomingcampfire|279981|1
+R|cook|20|전갈 별미|inv_misc_food_10|5473|1
+R|cook|25|하늘담 수플레|inv_misc_food_cooked_fishcake|263509|1
+R|cook|25|맥주로 양념한 멧돼지 갈비|inv_misc_food_48|2888|1
+R|cook|25|평화의 차|inv_drink_15|249865|1
+R|cook|35|집게 한입요리|inv_misc_claw_deepcrab_purple|263512|1
+R|cook|35|에그노그|inv_drink_04|17198|1
+R|cook|35|코도 숯불구이|inv_misc_food_60|5474|1
+R|cook|25|맛있는 랩터 한입요리|inv_misc_food_68|250079|1
+R|cook|40|곰고기 숯불구이|inv_misc_food_13|6890|1
+R|cook|50|삶은 조개|inv_misc_shell_02|5525|1
+R|cook|50|코요테 스테이크|inv_misc_food_65|2684|1
+R|cook|50|광포어살 요리|inv_misc_fish_05|5476|1
+R|cook|50|뿔엄니멧돼지 간 파이|inv_misc_food_10|724|1
+R|cook|50|호수프렌지 별미|inv_potion_01|6316|1
+R|cook|50|긴주둥이진흙퉁돔 구이|inv_misc_fish_32|4592|1
+R|cook|50|무지개날개다랑어 구이|inv_misc_fish_27|5095|1
+R|cook|50|타조 스튜|inv_misc_bowl_01|5477|1
+R|cook|60|선지 소시지|inv_misc_food_49|3220|1
+R|cook|60|엉겅퀴 차|inv_drink_milk_05|7676|1
+R|cook|75|아침 오믈렛|inv_misc_food_cooked_fishcake|250080|1
+R|cook|75|게살 케이크|inv_misc_food_08|2683|1
+R|cook|75|서부정통 스튜|inv_misc_bowl_01|733|1
+R|cook|80|동물 쿠키|spell_shadow_sealofkings||
+R|cook|80|악어 스테이크|inv_misc_food_47|3662|1
+R|cook|80|말린 돼지 갈비|inv_misc_food_48|2687|1
+R|cook|80|훈제 총명어|inv_misc_fish_20|21072|1
+R|cook|85|집게발 요리|inv_misc_birdbeck_02|2682|1
+R|cook|100|왕실 차|inv_drink_15|249866|1
+R|cook|85|돌연변이 물고기 별미|inv_misc_monsterhead_04|6657|1
+R|cook|100|끈적한 스무디|inv_drink_15_color03|249872|1
+R|cook|90|조개 수프|inv_potion_01|5526|1
+R|cook|90|들쥐 스튜|inv_misc_bowl_01|5478|1
+R|cook|90|수습 모닥불|inv_camelot_camping_welcomingcampfire|279961|1
+R|cook|90|멀록 지느러미 수프|inv_misc_bowl_01|3663|1
+R|cook|100|표범메기 구이|inv_misc_fish_30|4593|1
+R|cook|100|바삭바삭한 도마뱀 꼬리|inv_misc_food_17|5479|1
+R|cook|100|붉은마루산 굴라시 스튜|inv_misc_bowl_01|1082|1
+R|cook|100|양념 늑대 케밥|inv_misc_food_16|1017|1
+R|cook|110|큰 곰 스테이크|inv_misc_food_47|3726|1
+R|cook|110|쫄깃쫄깃한 거미 케이크|inv_misc_food_10|3666|1
+R|cook|110|사슴 살코기 구이|inv_misc_food_72|5480|1
+R|cook|110|육즙이 많은 돼지 갈비|inv_misc_food_16|2685|1
+R|cook|75|두 번 양념한 랩터 조각|inv_misc_food_legion_saltpeppershank|250077|1
+R|cook|120|악어 검보 스튜|inv_misc_bowl_01|3664|1
+R|cook|125|고블린식 매운 조개 요리|inv_misc_shell_01|5527|1
+R|cook|125|매운 사자 고기|inv_misc_food_18|3727|1
+R|cook|125|늑대 살코기 스테이크|inv_misc_food_47|12209|1
+R|cook|85|맵싸한 엉뚱지느러미 별미|inv_misc_fish_69|251525|1
+R|cook|130|진기한 맛의 오믈렛|inv_egg_04|3665|1
+R|cook|125|므르그옳 스므디|inv_drink_21_color01|249873|1
+R|cook|140|쿠키의 잔칫상|inv_cooking_80_majorfeast|279957|1
+R|cook|150|푸짐한 악어 스튜|inv_misc_food_64|20074|1
+R|cook|150|맛있는 사자 스테이크|inv_misc_food_14|3728|1
+R|cook|125|뿌리 차|inv_drink_15|249867|1
+R|cook|175|대머리수리 날개 구이|inv_misc_food_18|4457|1
+R|cook|175|고기말이 별미|inv_misc_food_49|12213|1
+R|cook|175|대합 구이|inv_ammo_firetar|6038|1
+R|cook|175|황금가시 차|inv_drink_15|10841|1
+R|cook|175|늑대 양념 갈비|inv_misc_food_48|13851|1
+R|cook|175|밀림 스튜|inv_drink_17|12212|1
+R|cook|175|미스릴송어 구이|inv_misc_fish_02|8364|1
+R|cook|175|신비의 스튜|inv_drink_19|12214|1
+R|cook|175|랩터 숯불구이|inv_misc_food_50|12210|1
+R|cook|175|돌비늘대구 구이|inv_misc_fish_04|4594|1
+R|cook|175|총명어 별미|inv_misc_fish_21|21217|1
+R|cook|175|독특한 거북이 비스크|inv_misc_bowl_01|3729|1
+R|cook|275|신속 타격 스테이크|inv_misc_food_49|250072|1
+R|cook|180|석회질 스무디|inv_drink_15_color01|249874|1
+R|cook|180|성난 랩터 갈비|inv_misc_food_legion_spicedribroast|250073|1
+R|cook|175|거대한 스크램블드 에그|inv_misc_bowl_01|250078|1
+R|cook|180|구호의 차|inv_drink_15|249868|1
+R|cook|175|곰 브리스켓|inv_misc_food_47|250074|1
+R|cook|275|조개 링귀니|inv_misc_bowl_01|250081|1
+R|cook|200|용숨결 칠리|inv_drink_17|12217|1
+R|cook|200|숙련 모닥불|inv_camelot_camping_welcomingcampfire|279974|1
+R|cook|200|코도 고기 스튜|inv_drink_19|12215|1
+R|cook|185|평범한 창백엄니|inv_misc_food_16|274976|1
+R|cook|200|거미 소시지|inv_misc_food_66|17222|1
+R|cook|210|가시지느러미넙치 구이|inv_misc_fish_22|8957|1
+R|cook|200|매운 스무디|inv_drink_21_color04|249875|1
+R|cook|200|짭짤한 해산물 스튜|inv_misc_food_154_fish_77green|274971|1
+R|cook|200|햇살 차|inv_drink_15|249869|1
+R|cook|225|빛깔좋은 망둥어 요리|inv_misc_monsterhead_03|13927|1
+R|cook|225|붉은아가미돔 통구이|inv_misc_fish_06|13930|1
+R|cook|225|괴물 오믈렛|inv_misc_food_06|12218|1
+R|cook|225|랩터 고기말이|inv_misc_food_meat_cooked_07|250076|1
+R|cook|225|맛 좋은 수사슴 슬라이더|inv_misc_food_122_steak|250065|1
+R|cook|225|매콤한 칠리 게요리|inv_misc_food_48|12216|1
+R|cook|225|점박이놀래기 구이|inv_misc_fish_01|6887|1
+R|cook|225|연한 늑대 스테이크|inv_misc_food_47|18045|1
+R|cook|225|언더마인 조개 수프|inv_drink_17|16766|1
+R|cook|240|오징어 구이|inv_misc_fish_13|13928|1
+R|cook|240|농어 훈제|inv_misc_fish_03|13929|1
+R|cook|250|사악한 스무디|inv_drink_15_color04|249876|1
+R|cook|225|무쇠비늘 철갑어|inv_misc_fish_04|286152|1
+R|cook|250|밤비늘퉁돔 수프|inv_drink_17|13931|1
+R|cook|250|삶은 해비늘연어|inv_misc_fish_19|13932|1
+R|cook|275|태고의 랩터 고기찜|inv_misc_food_124_skewer|250075|1
+R|cook|250|현자의 차|inv_drink_15|249870|1
+R|cook|275|맛 좋은 거북이 스튜|inv_misc_food_cooked_braisedturtle|250068|1
+R|cook|275|김이 피어오르는 수사슴 스테이크|inv_misc_food_meat_cooked_01|250071|1
+R|cook|275|훈제 연어|inv_misc_fish_20|13935|1
+R|cook|275|곰 브루스케타|inv_misc_food_legion_fighterchow|250070|1
+R|cook|275|바닷가재 스튜|inv_drink_17|13933|1
+R|cook|275|망둥어 스테이크|inv_misc_food_47|13934|1
+R|cook|275|룬툼 줄기 별미|inv_misc_food_63|18254|1
+R|cook|275|치솟는 팜플로나|inv_misc_food_meat_cooked_05|250066|1
+R|cook|275|박쥐 아셰|inv_misc_food_115_condorsoup|250067|1
+R|cook|275|달콤발 잼|inv_misc_bowl_01|267341|1
+R|cook|275|후추 양념 옆구리살|inv_misc_food_meat_cooked_06|250069|1
+R|cook|285|훈제 사막 경단|inv_misc_food_64|20452|1
+R|cook|300|더지의 기똥찬 키메로크 찹스테이크|inv_misc_food_65|21023|1
+R|cook|300|철 가마|achievement_cooking_masteroftheoven|279982|1
+R|cook|9999|정화의 스튜|spell_shadow_sealofkings||
+R|fa|1|리넨 붕대|inv_misc_bandage_15|1251|1
+R|fa|20|응급치료 도구|inv_misc_bandage_11|279968|1
+R|fa|40|두꺼운 리넨 붕대|inv_misc_bandage_18|2581|1
+R|fa|55|최하급 치유 물약|inv_potion_49|118|1
+R|fa|80|해독제|inv_misc_slime_01|6452|1
+R|fa|80|양모 붕대|inv_misc_bandage_14|3530|1
+R|fa|85|하급 치유 물약|inv_potion_50|858|1
+R|fa|90|간단한 찜질약|inv_10_alchemy2_quenchingfluid_color2|255716|1
+R|fa|115|두꺼운 양모 붕대|inv_misc_bandage_17|3531|1
+R|fa|120|양모 지혈대|inv_misc_bandage_05|255720|1
+R|fa|130|강한 해독제|inv_misc_slime_01|6453|1
+R|fa|135|치유 물약|inv_potion_51|929|1
+R|fa|140|독소 연구대|inv_misc_potiona3|279940|1
+R|fa|150|비단 붕대|inv_misc_bandage_01|6450|1
+R|fa|140|영리한 찜질약|inv_10_alchemy2_quenchingfluid_color4|255717|1
+R|fa|155|상급 치유 물약|inv_potion_52|1710|1
+R|fa|180|두꺼운 비단 붕대|inv_misc_bandage_02|6451|1
+R|fa|210|마법 붕대|inv_misc_bandage_19|8544|1
+R|fa|200|가죽 지혈대|inv_misc_bandage_06|255721|1
+R|fa|210|최상급 찜질약|inv_10_alchemy2_quenchingfluid_color3|255718|1
+R|fa|215|최상급 치유 물약|inv_potion_53|3928|1
+R|fa|240|두꺼운 마법 붕대|inv_misc_bandage_20|8545|1
+R|fa|260|룬매듭 붕대|inv_misc_bandage_11|14529|1
+R|fa|265|외과용 지혈대|inv_misc_bandage_09|255722|1
+R|fa|290|두꺼운 룬매듭 붕대|inv_misc_bandage_12|14530|1
+R|fa|275|일급 치유 물약|inv_potion_54|13446|1
+R|fa|280|강력한 찜질약|inv_10_alchemy2_quenchingfluid_color1|255719|1
+R|fa|300|역병 의사의 실험실|inv_10_alchemy_incenseholder_color1|279951|1
+R|fa|300|강력한 해독제|inv_drink_14|19440|1
+R|fa|300|촘촘한 룬무늬 붕대|inv_misc_bandage_netherweave_heavy|232433|1
+R|mine|20|자철석|inv_misc_rune_06|279960|1
+R|mine|25|구리 제련|inv_ingot_02|2840|1
+R|mine|65|청동 제련|inv_ingot_bronze|2841|1
+R|mine|65|주석 제련|inv_ingot_05|3576|1
+R|mine|75|은 제련|inv_ingot_01|2842|2
+R|mine|125|철 제련|inv_ingot_iron|3575|1
+R|mine|140|바위 정원|inv_misc_powder_iron|279948|1
+R|mine|165|강철 제련|inv_ingot_steel|3859|1
+R|mine|170|금 제련|inv_ingot_03|3577|2
+R|mine|175|미스릴 제련|inv_ingot_06|3860|1
+R|mine|230|검은무쇠 제련|inv_ingot_mithril|11371|1
+R|mine|230|진은 제련|inv_ingot_08|6037|2
+R|mine|250|토륨 제련|inv_ingot_07|12359|1
+R|mine|275|아제로시움 녹이기|inv_ingot_livingsteel|249726|2
+R|mine|300|타오르는 주조소|inv_blacksmithingalloys_red|279952|1
+R|mine|300|육중한 토륨 제련|item_elementiumbar|251291|2
+R|mine|310|엘레멘티움 제련|inv_ingot_thorium|17771|5
+M|730|멀록 눈알|inv_misc_eye_01|1
+M|765|은엽수잎|inv_misc_herb_10|1
+M|785|마법초 꽃잎|inv_jewelry_talisman_03|1
+M|1288|큰 독주머니|inv_misc_organ_01|1
+M|2447|평온초|inv_misc_flower_02|1
+M|2449|뱀뿌리|inv_misc_herb_07|1
+M|2450|찔레가시|inv_misc_root_01|1
+M|2452|토끼엉겅퀴풀|inv_misc_herb_04|1
+M|2453|생채기풀|inv_misc_herb_01|1
+M|3355|야생 철쭉|inv_misc_flower_01|1
+M|3356|왕꽃잎풀|inv_misc_herb_03|1
+M|3357|생명의 뿌리|inv_misc_root_02|1
+M|3358|카드가의 수염|inv_misc_herb_08|1
+M|3369|무덤이끼|inv_misc_dust_02|1
+M|3371|유리 약병|inv_potion_84|1
+M|3372|가연 약병|inv_potion_85|1
+M|3575|철 주괴|inv_ingot_iron|1
+M|3818|미명초|inv_misc_herb_12|1
+M|3819|겨울서리풀|inv_misc_flower_03|1
+M|3820|갈래물풀|inv_misc_herb_11|1
+M|3821|황금가시|inv_misc_herb_15|1
+M|3824|암흑 오일|inv_potion_23|1
+M|3858|미스릴 광석|inv_ore_mithril_02|1
+M|3860|미스릴 주괴|inv_ingot_06|1
+M|4342|자색 염료|inv_potion_02|1
+M|4402|작은 불꽃주머니|inv_misc_organ_06|1
+M|4625|화염초|inv_misc_herb_19|1
+M|5635|날카로운 발톱|inv_misc_monsterclaw_03|1
+M|5637|큰 송곳니|inv_misc_bone_08|1
+M|6358|기름기 많은 아귀|inv_misc_monsterhead_04|1
+M|6359|불지느러미퉁돔|inv_misc_monsterhead_01|1
+M|6370|아귀 오일|inv_drink_12|1
+M|6371|화염 오일|inv_potion_38|1
+M|6522|돌연변이 물고기|inv_misc_monsterhead_01|1
+M|7067|대지의 원소|inv_ore_iron_01|1
+M|7068|불의 원소|spell_fire_fire|1
+M|7070|물의 원소|inv_potion_03|1
+M|7076|대지의 정수|spell_nature_strengthofearthtotem02|2
+M|7077|불의 심장|spell_fire_lavaspawn|1
+M|7078|불의 정수|spell_fire_volcano|2
+M|7080|물의 정수|spell_nature_acid_01|2
+M|7082|바람의 정수|spell_nature_earthbind|2
+M|7972|불사의 영액|inv_misc_slime_01|1
+M|8153|야생덩굴|inv_misc_herb_03|1
+M|8831|보라 연꽃|inv_misc_herb_17|1
+M|8836|아서스의 눈물|inv_misc_herb_13|1
+M|8838|태양풀|inv_misc_herb_18|1
+M|8839|실명초|inv_misc_herb_14|1
+M|8845|유령버섯|inv_mushroom_08|1
+M|8846|그롬의 피|inv_misc_herb_16|1
+M|8925|수정 약병|inv_potion_86|1
+M|9260|독한 럼주|inv_drink_01|1
+M|9262|검은 황산|inv_misc_gem_sapphire_03|1
+M|10286|야생의 싹|inv_misc_herb_08|1
+M|10620|토륨 광석|inv_ore_thorium_02|1
+M|11176|꿈가루|inv_enchant_dustdream|1
+M|12359|토륨 주괴|inv_ingot_07|1
+M|12363|신비한 수정|inv_misc_gem_topaz_01|2
+M|12803|생명의 정수|spell_nature_abolishmagic|2
+M|12804|강력한 모조|spell_nature_astralrecalgroup|1
+M|12808|불사의 정수|spell_shadow_shadetruesight|2
+M|12938|영웅의 피|inv_potion_33|1
+M|13422|돌비늘뱀장어|inv_misc_fish_11|1
+M|13423|돌비늘 오일|inv_potion_68|1
+M|13463|꿈풀|inv_misc_herb_dreamfoil|1
+M|13464|황금 산삼|inv_misc_herb_sansamroot|1
+M|13465|은초롱이|inv_misc_herb_mountainsilversage|1
+M|13466|역병초|inv_misc_herb_plaguebloom|1
+M|13467|얼음송이|inv_misc_herb_icecap|1
+M|13468|검은 연꽃|inv_misc_herb_blacklotus|2
+M|18256|마법 약병|inv_potion_87|1
+M|19943|강대한 모조|spell_nature_strength|1
+M|248819|지옥 수정|inv_misc_uncutgemnormal1|2
+M|248821|악마현자|inv_misc_herb_heartblossom|1
+M|248822|죽음 연꽃|inv_nulllotus_void|2
+M|248823|악몽풀|item_herbc|1
+M|249274|가시덩굴|inv_herbalism_70_nightmaredreamleaf|2
+M|249391|황철석|inv_ore_pyrite_nugget|2
+M|249399|주름진 이끼|inv_misc_food_109_honeylichen|2
+M|249424|장미갓|inv_misc_herb_talandrasrose|2
+M|251291|육중한 토륨 주괴|item_elementiumbar|2
+M|273125|리치의 검지|inv_misc_bone_10|2
+M|774|공작석|inv_misc_gem_emerald_03|2
+M|818|호안석|inv_misc_gem_opal_03|2
+M|1206|태마노|inv_misc_gem_emerald_02|2
+M|1210|음영석|inv_misc_gem_amethyst_01|2
+M|1529|비취|inv_misc_gem_stone_01|2
+M|1705|저급 월장석|inv_misc_gem_crystal_01|2
+M|2318|얇은 가죽|inv_misc_leatherscrap_03|1
+M|2319|일반 가죽|inv_misc_leatherscrap_05|1
+M|2320|굵은 실타래|inv_fabric_linen_03|1
+M|2459|신속의 물약|inv_potion_95|1
+M|2589|리넨 옷감|inv_fabric_linen_01|1
+M|2605|녹색 염료|inv_potion_12|1
+M|2835|작은 암석|inv_stone_06|1
+M|2836|일반 암석|inv_stone_09|1
+M|2838|큰 암석|inv_stone_12|1
+M|2840|구리 주괴|inv_ingot_02|1
+M|2841|청동 주괴|inv_ingot_bronze|1
+M|2842|은괴|inv_ingot_01|2
+M|2880|약한 융해촉진제|inv_misc_ammo_gunpowder_02|1
+M|3391|오우거 힘의 비약|inv_potion_57|1
+M|3466|강한 융해촉진제|inv_misc_ammo_gunpowder_01|1
+M|3470|조잡한 연마석|inv_stone_grindingstone_01|1
+M|3478|일반 연마석|inv_stone_grindingstone_02|1
+M|3486|단단한 연마석|inv_stone_grindingstone_03|1
+M|3577|금괴|inv_ingot_03|2
+M|3823|하급 투명 물약|inv_potion_18|1
+M|3829|냉기 오일|inv_potion_20|1
+M|3859|강철 주괴|inv_ingot_steel|1
+M|3864|황수정|inv_misc_gem_opal_02|2
+M|4234|질긴 가죽|inv_misc_leatherscrap_07|1
+M|4255|녹색 가죽 갑옷|inv_chest_leather_08|2
+M|4304|두꺼운 가죽|inv_misc_leatherscrap_08|1
+M|4338|마법 옷감|inv_fabric_mageweave_01|1
+M|5498|반짝이는 작은 진주|inv_misc_gem_pearl_03|2
+M|5500|오색 진주|inv_misc_gem_pearl_02|2
+M|5966|수호 장갑|inv_gauntlets_05|2
+M|6037|진은 주괴|inv_ingot_08|2
+M|7069|바람의 원소|spell_nature_tranquility|1
+M|7071|철제 죔쇠|inv_misc_armorkit_12|1
+M|7075|대지의 핵|inv_stone_05|1
+M|7079|물의 보주|inv_misc_orb_01|1
+M|7081|바람의 숨결|spell_nature_cyclone|1
+M|7909|남옥|inv_misc_gem_crystal_02|2
+M|7910|별루비|inv_misc_gem_ruby_02|2
+M|7912|견고한 암석|inv_stone_10|1
+M|7966|견고한 연마석|inv_stone_grindingstone_04|1
+M|7971|검은 진주|inv_misc_gem_pearl_01|2
+M|8146|뾰족한 발톱|inv_misc_monsterclaw_01|1
+M|8170|튼튼한 가죽|inv_misc_leatherscrap_02|1
+M|10938|하급 마법의 정수|inv_enchant_essencemagicsmall|2
+M|10940|이상한 가루|inv_enchant_duststrange|1
+M|11139|붉게 빛나는 큰 결정|inv_enchant_shardglowinglarge|3
+M|11184|푸른 마력의 수정|inv_misc_gem_sapphire_03|1
+M|11185|녹색 마력의 수정|inv_misc_gem_emerald_02|1
+M|11186|붉은 마력의 수정|inv_misc_gem_ruby_03|1
+M|11188|노란 마력의 수정|inv_misc_gem_topaz_02|1
+M|11371|검은무쇠 주괴|inv_ingot_mithril|1
+M|11382|산의 피|inv_misc_gem_bloodstone_03|2
+M|11754|검은 다이아몬드|inv_misc_gem_01|2
+M|12360|아케이나이트 주괴|inv_misc_stonetablet_05|2
+M|12361|푸른 사파이어|inv_misc_gem_sapphire_02|2
+M|12364|거대한 에메랄드|inv_misc_gem_emerald_01|2
+M|12365|강도 높은 암석|inv_misc_stonetablet_07|1
+M|12644|강도 높은 연마석|inv_stone_grindingstone_05|1
+M|12655|마력 깃든 토륨 주괴|inv_ingot_eternium|1
+M|12662|악마의 룬|inv_misc_rune_04|2
+M|12753|어둠의 허물|inv_misc_shadowegg|2
+M|12799|큰 오팔|inv_misc_gem_opal_01|2
+M|12800|아제로스 다이아몬드|inv_misc_gem_diamond_01|2
+M|12809|수호자의 돌|inv_stone_02|2
+M|12810|마력 깃든 가죽|inv_misc_rune_05|1
+M|12811|정의의 보주|inv_misc_gem_pearl_03|2
+M|13510|티탄의 영약|inv_potion_62|1
+M|13511|순수한 지혜의 영약|inv_potion_97|1
+M|13512|강력한 마력의 영약|inv_potion_41|1
+M|13926|황금 진주|inv_misc_gem_pearl_04|2
+M|15417|데빌사우루스 가죽|inv_misc_pelt_03|1
+M|17010|불꽃의 정수|spell_fire_flamebolt|3
+M|17011|화산의 정수|spell_nature_earthquake|3
+M|17012|용암 가죽|inv_ammo_firetar|1
+M|17203|설퍼론 주괴|spell_fire_sealoffire|4
+M|18567|원소 융해촉진제|spell_frost_fireresistancetotem|1
+M|19726|붉은덩굴|inv_misc_herb_09|2
+M|19774|소울더라이트|inv_misc_gem_01|2
+M|20520|암흑의 룬|spell_shadow_sealofkings|2
+M|20725|마력의 결정체|inv_enchant_shardnexuslarge|4
+M|22202|작은 흑요석 파편|inv_misc_stonetablet_01|1
+M|22203|큰 흑요석 파편|inv_stone_15|1
+M|22682|얼어붙은 룬|inv_misc_rune_09|3
+M|248820|인동석|inv_jewelcrafting_gem_34|2
+M|249410|유황산|trade_alchemy|2
+M|249427|온전한 가죽|item_pristinehide|2
+M|249432|사포|inv_inscription_papyrus|2
+M|249726|아제로시움 주괴|inv_ingot_livingsteel|2
+M|251290|군단석 주괴|inv_blacksmithing_70_demonsteelbar|2
+M|273127|골렘 심장|inv_ore_blackrock_ore|2
+M|274030|유연한 자연의 정수|ability_druid_cyclone|4
+M|2289|힘의 두루마리 II|inv_scroll_02|1
+M|2772|철 광석|inv_ore_iron_01|1
+M|2775|은 광석|inv_stone_16|2
+M|3013|보호의 두루마리|inv_scroll_07|1
+M|4470|장작나무|inv_tradeskillitem_01|1
+M|4605|붉은반점버섯|inv_mushroom_11|1
+M|6048|암흑 보호 물약|inv_potion_44|1
+M|6217|구리마법막대|inv_misc_flute_01|1
+M|6338|은마법막대|inv_staff_01|1
+M|7392|새끼 녹색용 비늘|inv_misc_monsterscales_12|1
+M|9224|악마 사냥의 물약|inv_potion_27|1
+M|10308|지능의 두루마리 IV|inv_scroll_01|1
+M|10939|상급 마법의 정수|inv_enchant_essencemagiclarge|2
+M|10978|희미하게 빛나는 작은 결정|inv_enchant_shardglimmeringsmall|3
+M|10998|하급 별의 정수|inv_enchant_essenceastralsmall|2
+M|11082|상급 별의 정수|inv_enchant_essenceastrallarge|2
+M|11083|영혼 가루|inv_enchant_dustsoul|1
+M|11084|희미하게 빛나는 큰 결정|inv_enchant_shardglimmeringlarge|3
+M|11128|금마법막대|inv_staff_10|1
+M|11134|하급 신비의 정수|inv_enchant_essencemysticalsmall|2
+M|11135|상급 신비의 정수|inv_enchant_essencemysticallarge|2
+M|11137|환상 가루|inv_enchant_dustvision|1
+M|11138|붉게 빛나는 작은 결정|inv_enchant_shardglowingsmall|3
+M|11144|진은마법막대|inv_staff_11|1
+M|11174|하급 황천의 정수|inv_enchant_essencenethersmall|2
+M|11175|상급 황천의 정수|inv_enchant_essencenetherlarge|2
+M|11177|찬란하게 빛나는 작은 결정|inv_enchant_shardradientsmall|3
+M|11178|찬란하게 빛나는 큰 결정|inv_enchant_shardradientlarge|3
+M|11291|별나무|inv_tradeskillitem_03|1
+M|12735|닳아해진 누더기골렘 조각|inv_misc_pelt_boar_ruin_03|2
+M|13180|스트라솔름 성수|inv_potion_75|1
+M|14343|눈부신 작은 결정|inv_enchant_shardbrilliantsmall|3
+M|14344|눈부신 큰 결정|inv_enchant_shardbrilliantlarge|3
+M|15407|거친 경화 가죽|inv_misc_pelt_bear_03|1
+M|16202|하급 영원의 정수|inv_enchant_essenceeternalsmall|2
+M|16203|상급 영원의 정수|inv_enchant_essenceeternallarge|2
+M|16204|환영 가루|inv_enchant_dustillusion|1
+M|16206|아케이나이트 마법막대|inv_staff_19|1
+M|17034|단풍나무 씨앗|inv_misc_food_02|1
+M|17035|가시덩굴 씨앗|inv_misc_food_02|1
+M|18512|산성 유액|inv_potion_22|1
+M|247786|마법의 티끌|inv_elemental_mote_mana|1
+M|249409|감청색 염료|inv_inscription_inkcerulean01|2
+M|249425|보크사이트|inv_ore_manticytenugget|2
+M|249430|자홍색 염료|inv_inscription_inkpurple02|2
+M|249431|청록색 염료|inv_inscription_inkgreen01|2
+M|273128|창조자의 불꽃|inv_enchant_essencecosmicgreater|2
+M|159|맑은 샘물|inv_drink_07|1
+M|814|기름 주머니|inv_drink_07|1
+M|2592|양모 옷감|inv_fabric_wool_01|1
+M|2996|리넨 두루마리|inv_fabric_linen_02|1
+M|4305|비단 두루마리|inv_fabric_silk_03|1
+M|4306|비단 옷감|inv_fabric_silk_01|1
+M|4337|굵은 거미줄|spell_nature_web|1
+M|4339|마법 두루마리|inv_fabric_mageweave_03|1
+M|4357|천연 화약|inv_misc_dust_01|1
+M|4359|구리 나사 한줌|inv_misc_gear_06|1
+M|4360|천연 구리 폭탄|inv_misc_bomb_09|1
+M|4361|구리관|inv_gizmo_pipe_02|1
+M|4363|구리 변조기|inv_gizmo_03|1
+M|4364|굵은 화약|inv_misc_dust_02|1
+M|4368|비호 고글|inv_helmet_47|2
+M|4371|청동관|inv_gizmo_pipe_01|1
+M|4375|청동 회전 장치|inv_gizmo_02|1
+M|4377|강한 화약|inv_misc_dust_06|1
+M|4380|대형 청동 폭탄|inv_misc_bomb_05|1
+M|4382|청동 골격|inv_gizmo_bronzeframework_01|1
+M|4385|녹빛 고글|inv_helmet_47|2
+M|4387|철제 버팀대|inv_spear_05|1
+M|4389|태엽장치|inv_misc_pocketwatch_02|1
+M|4394|대형 철제 폭탄|inv_misc_bomb_01|1
+M|4397|노움 은폐 장치|inv_gizmo_01|1
+M|4399|나무 개머리판|inv_mace_11|1
+M|4400|단단한 개머리판|inv_mace_11|1
+M|4404|은 접지|inv_ingot_04|1
+M|4405|조잡한 조준경|inv_misc_spyglass_02|1
+M|4407|정밀한 조준경|inv_misc_spyglass_02|1
+M|4611|푸른 진주|inv_ore_arcanite_02|1
+M|5507|화려한 망원경|inv_misc_spyglass_01|1
+M|6530|큰지렁이|inv_misc_monstertail_03|1
+M|7191|신관 배선|inv_misc_gear_03|1
+M|7387|거무스름한 허리띠|inv_belt_06|2
+M|8150|깊은바다 소금|inv_misc_dust_02|1
+M|8151|모조 물약|inv_potion_15|1
+M|9060|세공된 미스릴 실린더|inv_musket_01|1
+M|9061|고블린 로켓 연료|inv_cask_02|1
+M|10026|검은 마법매듭 장화|inv_boots_05|2
+M|10285|그늘 거미줄|spell_nature_web|1
+M|10500|화염 고글|inv_helmet_47|2
+M|10502|초강력 화력 고글|inv_helmet_47|2
+M|10505|조밀한 화약|inv_misc_powder_black|1
+M|10507|조밀한 다이너마이트|inv_misc_bomb_06|1
+M|10518|낙하산 망토|inv_misc_cape_11|2
+M|10543|고블린 안전모|inv_helmet_60|2
+M|10546|초정밀 조준경|inv_misc_spyglass_02|1
+M|10558|황금 동력핵|inv_battery_02|1
+M|10559|미스릴관|inv_musket_01|1
+M|10560|유동성 제동장치|inv_battery_01|1
+M|10561|미스릴 형틀|inv_gizmo_mithrilcasing_01|1
+M|10576|소형 미스릴 기계용|inv_misc_head_dragon_01|1
+M|10577|고블린 박격포|inv_musket_01|1
+M|10586|왕폭탄|inv_misc_bomb_04|1
+M|10592|고양이눈 약물|inv_potion_36|1
+M|10647|기술자의 잉크|inv_potion_65|1
+M|10648|빈 양피지|inv_misc_note_02|1
+M|14047|룬무늬 옷감|inv_fabric_purplefire_01|1
+M|14227|강철그물 거미줄|spell_nature_web|1
+M|15992|강도 높은 화약|inv_misc_ammo_gunpowder_01|1
+M|15994|토륨 부품|inv_gizmo_04|1
+M|16000|토륨관|inv_gizmo_pipe_04|1
+M|16005|검은무쇠 폭탄|inv_misc_bomb_05|1
+M|16006|정교한 아케이나이트 변환기|inv_gizmo_07|1
+M|17056|가벼운 깃털|inv_feather_04|1
+M|17202|눈뭉치|inv_ammo_snowball|1
+M|18631|진은 변환기|inv_staff_18|1
+M|18984|차원 분할기 : 눈망루 마을|inv_misc_enggizmos_07|2
+M|18986|안전보증 순간이동기: 가젯잔|inv_misc_enggizmos_12|2
+M|238786|설계도: 땜질: 순간이동|inv_scroll_06|3
+M|238787|설계도: 땜질: 니트로 추진기|inv_scroll_06|3
+M|238788|설계도: 땜질: 자석 변위|inv_scroll_06|3
+M|249426|역청우란광|inv_ore_elethium_nugget|2
+M|249428|온전한 생가죽|inv_leatherworking_90_leatherhide|2
+M|249429|온전한 비늘|inv_misc_monsterscales_09|2
+M|255007|골렘 등가용수철|inv_10_engineering_manufacturedparts_spring_uprez|1
+M|260784|안전-제일 색인표|inv_misc_punchcards_white|1
+M|260794|초보자용 포장재|inv_misc_giftwrap_03|1
+M|260796|미끄럼 방지 안전-제일 충전재|inv_misc_leatherscrap_11|1
+M|260799|안전-제일 종|inv_misc_bell_01|1
+M|260801|초보자용 내화성 도화선|inv_jewelcrafting_delicatecopperwire|1
+M|260804|안전-제일 외피|inv_gizmo_mithrilcasing_02|1
+M|260808|EZ-Thro Tru-Trigger|inv_engineering_loosetrigger|1
+M|260813|안전-제일 관|inv_gizmo_hardenedadamantitetube|1
+M|260815|안전-제일 외장재|inv_qiraj_carapaceoldgod|1
+M|260823|차원 이동기: 하이잘 산|inv_misc_enggizmos_06|2
+M|273129|무질서의 정수|inv_misc_bomb_04|2
+M|783|얇은 통가죽|inv_misc_pelt_wolf_ruin_02|1
+M|2312|고급 가죽 장갑|inv_gauntlets_05|2
+M|2313|일반 방어구 키트|inv_misc_armorkit_15|1
+M|2321|가는 실타래|inv_fabric_wool_02|1
+M|2324|표백제|inv_drink_12|1
+M|2325|흑색 염료|inv_potion_63|1
+M|2454|최하급 힘의 비약|inv_potion_56|1
+M|2455|최하급 마나 물약|inv_potion_70|1
+M|2457|최하급 민첩의 비약|inv_potion_91|1
+M|2458|최하급 인내의 비약|inv_potion_42|1
+M|2934|손상된 가죽 조각|inv_misc_pelt_bear_ruin_05|1
+M|2997|양모 두루마리|inv_fabric_wool_03|1
+M|3182|거미줄|spell_nature_web|1
+M|3383|지혜의 비약|inv_potion_06|1
+M|3385|하급 마나 물약|inv_potion_71|1
+M|3389|하급 방어의 비약|inv_potion_64|1
+M|3390|하급 민첩의 비약|inv_potion_92|1
+M|3827|마나 물약|inv_potion_72|1
+M|4096|굵은 고릴라 털|inv_misc_monstertail_03|1
+M|4231|얇은 경화 가죽|inv_misc_pelt_wolf_01|1
+M|4232|일반 통가죽|inv_misc_pelt_boar_ruin_02|1
+M|4233|일반 경화 가죽|inv_misc_pelt_bear_02|1
+M|4235|질긴 통가죽|inv_misc_pelt_wolf_ruin_03|1
+M|4236|질긴 경화 가죽|inv_misc_pelt_wolf_02|1
+M|4243|고급 가죽 튜닉|inv_chest_leather_09|2
+M|4246|고급 가죽 허리띠|inv_belt_04|2
+M|4265|고급 방어구 키트|inv_misc_armorkit_16|1
+M|4289|소금|inv_misc_dust_02|1
+M|4291|비단 실타래|inv_fabric_silk_02|1
+M|4340|회색 염료|inv_drink_10|1
+M|4461|랩터 통가죽|inv_misc_monsterscales_01|1
+M|5082|얇은 코도 가죽|inv_misc_leatherscrap_06|1
+M|5116|긴 꼬리 깃털|inv_feather_03|1
+M|5373|행운의 펜던트|inv_misc_armorkit_06|1
+M|5633|상급 분노의 물약|inv_potion_21|1
+M|5784|끈끈한 멀록 비늘|inv_misc_monsterscales_02|1
+M|5785|두꺼운 멀록 비늘|inv_misc_monsterscales_03|1
+M|6260|청색 염료|inv_potion_15|1
+M|6261|주황색 염료|inv_potion_35|1
+M|6470|돌연변이 비늘|inv_misc_monsterscales_02|1
+M|6471|완전한 돌연변이 비늘|inv_misc_monsterscales_01|1
+M|6662|성장의 비약|inv_potion_10|1
+M|7286|새끼 검은용 비늘|inv_misc_monsterscales_08|1
+M|7287|새끼 붉은용 비늘|inv_misc_monsterscales_16|1
+M|7428|그림자살쾡이 통가죽|inv_misc_pelt_01|1
+M|8152|왕모조 물약|inv_potion_12|1
+M|8154|전갈 딱지|inv_misc_monsterscales_02|1
+M|8165|닳아해진 용비늘|inv_misc_monsterscales_17|1
+M|8167|거북 등딱지|inv_misc_monsterscales_11|1
+M|8168|새까만 깃털|inv_feather_02|1
+M|8169|두꺼운 통가죽|inv_misc_pelt_bear_ruin_01|1
+M|8171|거친 통가죽|inv_misc_pelt_bear_ruin_02|1
+M|8172|두꺼운 경화 가죽|inv_misc_pelt_bear_01|1
+M|8173|두꺼운 방어구 키트|inv_misc_armorkit_07|1
+M|8343|큰 비단 실타래|inv_fabric_silk_02|1
+M|8368|두꺼운 늑대 가죽|inv_misc_pelt_02|1
+M|8949|민첩의 비약|inv_potion_93|1
+M|8951|방어의 비약|inv_potion_65|1
+M|9206|상급 힘의 비약|inv_potion_59|1
+M|12607|반짝이는 오색 비늘|inv_misc_monsterscales_17|3
+M|13444|일급 마나 물약|inv_potion_76|1
+M|14044|불매듭 망토|inv_misc_cape_18|2
+M|14048|룬무늬 두루마리|inv_fabric_purplefire_02|1
+M|14256|지옥 옷감|inv_fabric_felrag|1
+M|14341|룬문자 실타래|spell_shadow_antimagicshell|1
+M|14342|달빛 옷감|inv_fabric_moonrag_01|1
+M|15408|두꺼운 전갈 딱지|inv_misc_monsterscales_03|1
+M|15409|정제된 깊은바다 소금|inv_misc_dust_01|1
+M|15410|오닉시아 비늘|inv_misc_monsterscales_07|3
+M|15412|녹색용 비늘|inv_misc_monsterscales_11|1
+M|15414|붉은용 비늘|inv_misc_monsterscales_15|1
+M|15415|푸른용 비늘|inv_misc_monsterscales_09|1
+M|15416|검은용 비늘|inv_misc_monsterscales_07|1
+M|15419|전투곰 가죽|inv_misc_pelt_bear_ruin_05|1
+M|15420|무쇠깃털|inv_feather_05|1
+M|15422|눈호랑이 가죽|inv_misc_pelt_06|1
+M|15423|키메라 가죽|inv_misc_leatherscrap_01|1
+M|15564|튼튼한 방어구 키트|inv_misc_armorkit_09|1
+M|18240|오우거 타닌|inv_potion_08|2
+M|19767|원시 박쥐 가죽|inv_misc_pelt_01|1
+M|19768|원시 호랑이 가죽|inv_misc_pelt_04|1
+M|20381|꿈비늘|inv_misc_monsterscales_11|2
+M|20498|실리시드 껍질|inv_misc_monsterscales_13|1
+M|20500|가벼운 실리시드 등껍질|inv_misc_monsterscales_14|1
+M|20501|무거운 실리시드 등껍질|inv_misc_monsterscales_05|1
+M|248824|지옥 통가죽|inv_misc_leatherscrap_13|1
+M|248825|지옥 가죽|inv_misc_leatherscrap_10|1
+M|273130|언데드 동력장치|inv_axe_2h_undeadguitar_c_01|2
+M|118|최하급 치유 물약|inv_potion_49|1
+M|929|치유 물약|inv_potion_51|1
+M|2604|적색 염료|inv_potion_11|1
+M|4341|황색 염료|inv_potion_12|1
+M|4589|길고 고운 깃털|spell_magic_featherfall|1
+M|7072|나가 비늘|inv_misc_monsterscales_01|1
+M|9210|유령 염료|inv_poison_mindnumbing|1
+M|10290|분홍색 염료|inv_potion_09|1
+M|11040|여명초|inv_misc_herb_05|1
+M|273131|병에 담긴 비명|spell_holy_senseundead|2
+M|723|뿔엄니멧돼지 간|inv_misc_organ_04|1
+M|729|식인독수리 고기|inv_misc_food_16|1
+M|731|뿔엄니멧돼지 주둥이|spell_magic_polymorphpig|1
+M|769|멧돼지 고기|inv_misc_food_14|1
+M|1015|늑대 살코기|inv_misc_food_14|1
+M|1080|질긴 독수리 고기|inv_misc_food_72|1
+M|1081|파삭파삭한 거미 고기|inv_misc_monsterspidercarapace_01|1
+M|1179|시원한 우유|inv_drink_milk_01|1
+M|1205|멜론 주스|inv_drink_09|1
+M|1468|멀록 지느러미|inv_misc_monsterscales_02|1
+M|1475|작은 독주머니|inv_misc_organ_02|1
+M|1645|달딸기 주스|inv_drink_02|1
+M|1708|달콤한 과즙|inv_drink_12|1
+M|2251|끈끈한 거미 다리|inv_misc_monsterspidercarapace_01|1
+M|2596|드워프 스타우트 맥주|inv_drink_milk_02|1
+M|2672|질긴 늑대 고기|inv_misc_food_14|1
+M|2673|코요테 고기|inv_misc_food_69|1
+M|2674|게살|inv_misc_food_51|1
+M|2675|집게발|inv_misc_birdbeck_02|1
+M|2677|돼지 갈비|inv_misc_food_16|1
+M|2678|부드러운 양념|inv_misc_food_wheat_02|1
+M|2692|매운 양념|inv_misc_food_legion_dalapenopepper|1
+M|2886|멧돼지 갈비|inv_misc_food_16|1
+M|2894|랩소디 몰트|inv_drink_13|1
+M|2924|악어 고기|inv_misc_food_14|1
+M|3172|멧돼지 창자|inv_misc_organ_05|1
+M|3173|곰 고기|inv_misc_food_71|1
+M|3174|거미 수액|inv_misc_slime_01|1
+M|3404|대머리수리 날개|inv_misc_monsterscales_02|1
+M|3667|연한 악어 고기|inv_misc_food_14|1
+M|3685|랩터 알|inv_egg_03|1
+M|3712|거북이 고기|inv_misc_food_70|1
+M|3713|독특한 양념|inv_misc_food_vendor_rice|1
+M|3730|큰 곰 고기|inv_misc_food_14|1
+M|3731|사자 고기|inv_misc_food_71|1
+M|4536|윤기나는 빨간 사과|inv_misc_food_19|1
+M|4603|점박이놀래기|inv_misc_fish_01|1
+M|4655|커다란 조갯살|inv_misc_food_51|1
+M|5051|들쥐 고기|inv_misc_pelt_bear_ruin_04|1
+M|5465|작은 거미 다리|inv_misc_monsterspidercarapace_01|1
+M|5466|전갈 독침|spell_nature_nullifypoison|1
+M|5467|코도 고기|inv_misc_food_14|1
+M|5468|부드러운 프렌지 살|inv_misc_fish_04|1
+M|5469|타조 고기|inv_misc_food_16|1
+M|5470|천둥도마뱀 꼬리|inv_misc_bone_04|1
+M|5471|사슴 고기|inv_misc_pelt_wolf_ruin_03|1
+M|5503|조갯살|inv_misc_food_51|1
+M|5504|톡 쏘는 조갯살|inv_misc_food_51|1
+M|6289|긴주둥이진흙퉁돔|inv_misc_fish_32|1
+M|6291|비단잉어|inv_misc_fish_08|1
+M|6303|줄무늬고등어|inv_misc_fish_24|1
+M|6308|표범메기|inv_misc_fish_30|1
+M|6317|호수프렌지|inv_misc_fish_03|1
+M|6361|무지개날개다랑어|inv_misc_fish_25|1
+M|6362|돌비늘대구|inv_misc_fish_04|1
+M|6889|작은 알|inv_egg_01|1
+M|7974|고소한 조갯살|inv_misc_food_51|1
+M|8365|미스릴송어|inv_misc_fish_02|1
+M|8766|아침 이슬|inv_potion_01|1
+M|8959|가시지느러미넙치|inv_misc_fish_22|1
+M|10284|밀가루 포대|inv_misc_food_wheat_01|1
+M|12037|연한 살점|inv_misc_food_67|1
+M|12184|랩터 고기|inv_misc_food_69|1
+M|12202|호랑이 고기|inv_misc_food_14|1
+M|12203|붉은 늑대 고기|inv_misc_food_71|1
+M|12204|두꺼운 코도 고기|inv_misc_food_70|1
+M|12205|하얀 거미 고기|inv_misc_food_51|1
+M|12206|연한 게살|inv_misc_food_51|1
+M|12207|거대한 알|inv_egg_03|1
+M|12208|연한 늑대 고기|inv_misc_food_14|1
+M|12223|살이 많은 박쥐 날개|inv_misc_pelt_bear_ruin_05|1
+M|13754|빛깔좋은 망둥어|inv_misc_monsterhead_03|1
+M|13755|날것의 겨울오징어|inv_misc_fish_13|1
+M|13756|넙치농어|inv_misc_fish_03|1
+M|13758|붉은아가미돔|inv_misc_fish_06|1
+M|13759|밤비늘퉁돔|inv_misc_fish_23|1
+M|13760|해비늘연어|inv_misc_fish_19|1
+M|13888|검은발톱 바닷가재|inv_misc_fish_14|1
+M|13889|유리비늘연어|inv_misc_fish_20|1
+M|13890|날것의 무쇠비늘 철갑어|inv_misc_fish_04|1
+M|13893|큰 망둥어|inv_misc_monsterhead_02|1
+M|17194|축제일 향료|inv_misc_bag_11|1
+M|17196|축제일 기념주|inv_drink_10|1
+M|18255|룬툼 줄기|inv_misc_food_55|1
+M|20424|미늘벌레 고기|inv_misc_food_51|1
+M|21024|키메로크 안심|inv_misc_food_70|1
+M|21071|총명어|inv_misc_fish_20|1
+M|21153|대형 총명어|inv_misc_fish_21|1
+M|249796|하이잘 열매|inv_misc_food_40|1
+M|251524|엉뚱지느러미|inv_misc_fish_68|1
+M|252948|정화된 지옥 독초|inv_collections_armor_flowerbracelet_a_01|1
+M|272941|두꺼운 통나무|inv_tradeskillitem_03|1
+M|1251|리넨 붕대|inv_misc_bandage_15|1
+M|2594|벌꿀술|inv_drink_05|1
+M|2686|썬더 에일 맥주|inv_drink_13|1
+M|2723|피노 누아 와인|inv_drink_10|1
+M|6452|해독제|inv_misc_slime_01|1
+M|6453|강한 해독제|inv_misc_slime_01|1
+M|8544|마법 붕대|inv_misc_bandage_19|1
+M|14530|두꺼운 룬매듭 붕대|inv_misc_bandage_12|1
+M|19441|커다란 독주머니|inv_misc_organ_04|1
+M|255645|부푼 독주머니|inv_misc_organ_06|1
+M|2770|구리 광석|inv_ore_copper_01|1
+M|2771|주석 광석|inv_ore_tin_01|1
+M|2776|금 광석|inv_ore_gold_01|2
+M|3576|주석 주괴|inv_ingot_05|1
+M|3857|석탄|inv_ore_tin_01|1
+M|7911|진은 광석|inv_ore_truesilver_01|2
+M|11370|검은무쇠 광석|inv_ore_mithril_01|1
+M|18562|엘레멘티움 광석|inv_stone_sharpeningstone_01|4
+M|248815|육중한 토륨 광석|inv_ore_oxxein|1
