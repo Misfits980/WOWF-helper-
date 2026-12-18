@@ -25,6 +25,8 @@ jobs:
         # 공개용(2026-12-17): 캐릭터가 많으면 한 번에 다 읽지 않음(armory-sync 가 11분 안에서 오래된 것부터) · 쉬는 시간은 20분에서 일한 시간을 뺀 만큼
         env:
           ARM_SCHED: ${{ runner.temp }}/armsched.json
+          # 앱 주인 빼기(친구 칸 🛡) 서명 확인용 — 깃허브 Settings › Secrets › Actions 의 ARM_ADMIN_KEY (없으면 앱 주인 빼기만 안 됨)
+          ARM_ADMIN_KEY: ${{ secrets.ARM_ADMIN_KEY }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -53,7 +55,8 @@ jobs:
               sleep $w
               pull
               node tools/armory-req.mjs || true
-              if ! git diff --quiet -- data/armory/chars.txt; then echo "새 캐릭터 $(date -u +%H:%M)"; node tools/armory-sync.mjs || true; fi
+              # 명단이 바뀌었거나(새로 들어옴·뺌) 숨기기가 바뀌면 그것만 바로 반영
+              if ! git diff --quiet -- data/armory/chars.txt data/armory/own.json || [ -n "$(git status --porcelain -- data/armory/own.json)" ]; then echo "명단 바뀜 $(date -u +%H:%M)"; node tools/armory-sync.mjs || true; fi
               up
             done
             [ $(( $(date +%s) + 60 )) -lt $end ] || break

@@ -244,7 +244,7 @@ function syQueue(){if(!syOn())return;clearTimeout(syT);syT=setTimeout(()=>syPush
 async function syGh(path,opt){const r=await fetch('https://api.github.com'+path,Object.assign({cache:'no-store'},opt||{},{headers:{'Authorization':'Bearer '+SY.tok,'Accept':'application/vnd.github+json','Content-Type':'application/json'}}));
   if(!r.ok){const e=new Error(String(r.status));e.status=r.status;throw e}return r.status===204?null:r.json()}
 /* 캐릭터 말고도 애드온으로 받은 계정 공용 자료(게임 퀘스트 위치·동굴 입구·받은/반납한 자리)도 같이 맞춤 */
-const syBody=()=>JSON.stringify({v:1,t:Date.now(),cur:DB.cur,list:DB.list,del:DB.del||{},gq:DB.gq||{},ent:DB.ent||[],gobs:DB.gobs||{},gql:DB.gql||{},gjp:DB.gjp||{},frsp:DB.frsp||{},frpin:DB.frpin||{}});
+const syBody=()=>JSON.stringify({v:1,t:Date.now(),cur:DB.cur,list:DB.list,del:DB.del||{},gq:DB.gq||{},ent:DB.ent||[],gobs:DB.gobs||{},gql:DB.gql||{},gjp:DB.gjp||{},frsp:DB.frsp||{},frpin:DB.frpin||{},frown:DB.frown||{}});
 function syMergeGame(R){let local=false,remote=false;
   const A=DB.gq||{},B=R.gq||{},q={...A};
   for(const id in B){const a=A[id],b=B[id];if(b&&(!a||(b.at||0)>(a.at||0))){q[id]=b;local=true}}
@@ -265,6 +265,12 @@ function syMergeGame(R){let local=false,remote=false;
   {const FA=DB.frsp||{},FB=R.frsp&&typeof R.frsp==='object'?R.frsp:{},fo={...FA};for(const k in FB){const b=FB[k];if(b&&b.s&&(!fo[k]||(b.t||0)>(fo[k].t||0))){fo[k]=b;local=true}}for(const k in FA){const b=FB[k];if(!b||(FA[k].t||0)>(b.t||0))remote=true}if(Object.keys(fo).length)DB.frsp=fo}
   /* 친구 즐겨찾기(DB.frpin {p,t}): 더 늦게 누른 쪽 (뺀 것도 p:0 으로 남겨 다른 기기에 전함) */
   {const FA=DB.frpin||{},FB=R.frpin&&typeof R.frpin==='object'?R.frpin:{},fo={...FA};for(const k in FB){const b=FB[k];if(b&&typeof b.t==='number'&&(!fo[k]||b.t>(fo[k].t||0))){fo[k]={p:b.p?1:0,t:b.t};local=true}}for(const k in FA){const b=FB[k];if(!b||(FA[k].t||0)>(b.t||0))remote=true}if(Object.keys(fo).length)DB.frpin=fo}
+  /* 친구 칸 빼기 열쇠(DB.frown {k:[열쇠],t,x}): 열쇠는 합침(4개까지) · 뺐는지(x)는 더 늦은 쪽 */
+  {const FA=DB.frown||{},FB=R.frown&&typeof R.frown==='object'?R.frown:{},fo={};const ks=o=>Array.isArray(o&&o.k)?o.k.filter(K=>K&&K.x&&K.d):[];
+    for(const k of new Set([...Object.keys(FA),...Object.keys(FB)])){const a=FA[k],b=FB[k];const A=ks(a),B=ks(b);const K=A.slice();B.forEach(x=>{if(!K.some(y=>y.x===x.x))K.push(x)});
+      const w=(b&&(b.t||0)>((a&&a.t)||0))?b:(a||b);fo[k]={k:K.slice(0,4),t:(w&&w.t)||0,x:w&&w.x?1:0};
+      if(!a||K.length>A.length||(b&&(b.t||0)>(a.t||0)))local=true;if(!b||A.some(x=>!B.some(y=>y.x===x.x))||(a&&b&&(a.t||0)>(b.t||0)))remote=true}
+    if(Object.keys(fo).length)DB.frown=fo}
   return {local,remote}}
 /* 게임에서 불러온 것(애드온 코드)은 「불러온 시각」으로 따로 비교: 다른 기기에서 나중에 사소한 걸 고쳐도 더 새로 불러온 장비·가방이 지워지지 않게 */
 const SY_IMP=['eq','eqv','bag','bank','gold','rep','repT','repSrc','ql','qp','lv','tal','wsk','taxi','sess','xp','profLv','profs','imported','spec','fsT','fsName','realm'];
@@ -352,7 +358,7 @@ let ARMRQ=(()=>{try{const a=JSON.parse(localStorage.getItem(LSK('wfh_armrq'))||'
 const armRqSave=()=>{if(SBX&&!QA)return;try{localStorage.setItem(LSK('wfh_armrq'),JSON.stringify(ARMRQ.slice(-10)))}catch(e){}};
 const ARMQ_N=16;const armQKey=line=>{let h=0;for(const ch of line.toLowerCase())h=(h*31+ch.codePointAt(0))>>>0;const i=h%ARMQ_N;return i?'wfh-armreq-'+i:'wfh-armreq'};
 const armNm=raw=>String(raw||'').trim().replace(/\s+/g,'').replace(/[–—]/g,'-');
-const armNmOk=n=>/^[^\s|/\\-]{2,12}-[^\s|/\\]{2,24}$/.test(n);
+const armNmOk=n=>/^[^\s|/\\-]{1,12}-[^\s|/\\]{2,24}$/.test(n);
 async function armQPut(line){const K=TD+armQKey(line);const lk=line.toLowerCase();const has=t=>String(t||'').split('\n').some(x=>x.trim().toLowerCase()===lk);const nap=ms=>new Promise(z=>setTimeout(z,ms));
   for(let i=0;i<4;i++){try{const r=await fetch(K,{cache:'no-store'});const t=r.ok?(await r.text()):'';
       if(!has(t)){const L=t.split('\n').map(x=>x.trim()).filter(Boolean);L.push(line);const w=await fetch(K,{method:'POST',headers:{'Content-Type':'text/plain'},body:L.slice(-200).join('\n')});if(!w.ok)throw new Error(w.status)}
@@ -362,12 +368,12 @@ async function armQPut(line){const K=TD+armQKey(line);const lk=line.toLowerCase(
 async function armReq(rg,raw){const n=armNm(raw);
   if(!armNmOk(n))return '「이름-서버」 모양으로 넣어 주세요 (예: 개추-피추)';
   if(!/^(kr|us|eu|tw)$/.test(rg))rg='kr';const line=rg+'|'+n;
-  if(ARM[rg+'/'+n.toLowerCase()])return '이미 친구 칸에 있어요';
+  if(ARM[rg+'/'+n.toLowerCase()]){/* 시험용 칸: 이미 있는 캐릭터를 「내가 올린 것」으로 쳐서 빼기·숨기기 줄을 볼 수 있게 (공용 대기열은 안 건드림) */if(QA){try{await frOwnKey(rg+'/'+n.toLowerCase());return '시험용 칸: 내가 올린 캐릭터로 쳐요 · 아래 「내가 올린 캐릭터」'}catch(e){}}return '이미 친구 칸에 있어요'}
   const ex=ARMRQ.find(x=>(x.rg||'kr')===rg&&x.n.toLowerCase()===n.toLowerCase());
   /* 시험용 칸·미리보기: 공용 대기열(textdb)에 읽지도 쓰지도 않음 · 시험 칸 기록(qa_wfh_armrq)에만 남김 */
   if(SBX){if(!ex)ARMRQ.push({n,rg,t:Date.now(),c:1});armRqSave();return '시험용 칸이라 실제로 보내지 않았어요'}
   const r=ARMRS&&ARMRS[line.toLowerCase()];if(r&&r[0]==='nf'&&Date.now()-Date.parse(r[1])<2*3600e3)return '전투정보실에서 못 찾은 이름이에요 · 이름·서버를 확인해 주세요';
-  if(!await armQPut(line))return '보내지 못했어요 · 잠시 뒤 다시 해 주세요';
+  if(!await armQPut(await armRegLine(rg,n)))return '보내지 못했어요 · 잠시 뒤 다시 해 주세요';
   if(ex){ex.t=Date.now();ex.c=(ex.c||1)+1;ex.n=n;ex.rg=rg}else ARMRQ.push({n,rg,t:Date.now(),c:1});armRqSave();
   return '보냈어요! 확인되면 보통 10분 안에 친구 칸에 떠요'}
 /* 보낸 요청의 지금 상태: in 친구 칸에 있음 · soon 명단에 들어감(장비 읽는 중) · nf 못 찾음 · bad 모양 틀림 · full 꽉 참 · wait 확인 기다림 */
@@ -375,14 +381,14 @@ let ARMRS=null,ARMRS_AT=0;
 function armRqSt(x){const rg=x.rg||'kr';const lk=(rg+'|'+x.n).toLowerCase();if(ARM[rg+'/'+x.n.toLowerCase()])return 'in';const r=ARMRS&&ARMRS[lk];
   if(r){if(r[0]==='ok'||r[0]==='have')return 'soon';if(r[0]==='nf'||r[0]==='bad')return Date.parse(r[1])>=(x.t||0)-2*3600e3?r[0]:'wait';if(r[0]==='full')return 'full'}return 'wait'}
 const armRqLive=()=>ARMRQ.some(x=>{const s=armRqSt(x);return s==='wait'||s==='soon'||s==='full'});
-function armRqFetch(force){if(SBX||!ARMRQ.length)return Promise.resolve();if(!force&&Date.now()-ARMRS_AT<90e3)return Promise.resolve();ARMRS_AT=Date.now();
-  return fetch('data/armory/req.json?t='+Math.floor(Date.now()/60e3),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.r)ARMRS=j.r;armRqTidy(!!(j&&j.r))}).catch(()=>{})}
+function armRqFetch(force){if(SBX||!(ARMRQ.length||ARMDQ.length||admKey()))return Promise.resolve();if(!force&&Date.now()-ARMRS_AT<90e3)return Promise.resolve();ARMRS_AT=Date.now();
+  return fetch('data/armory/req.json?t='+Math.floor(Date.now()/60e3),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.r)ARMRS=j.r;if(j&&j.r){ARMD=j.d||{};ARMA=j.a||{};ARMM=j.m||{}}const c1=armDqTidy(!!(j&&j.r));armRqTidy(!!(j&&j.r),c1)}).catch(()=>{})}
 /* 들어간 것은 알리고 목록에서 빼기 · 35분 넘게 결과가 없으면(대기열에서 사라졌을 때) 한 번씩 다시 보냄(최대 4번) */
 let ARMRQ_SIG='';
-function armRqTidy(gotRes){let ch=0;const now=Date.now();
+function armRqTidy(gotRes,c1){let ch=0;const now=Date.now();
   ARMRQ=ARMRQ.filter(x=>{const s=armRqSt(x);if(s==='in'){if(x.t)toast('✅ '+x.n+' 친구 칸에 들어갔어요');ch=1;return false}if((s==='nf'||s==='bad')&&now-(x.t||0)>7*864e5){ch=1;return false}return true});
-  if(gotRes&&!SBX)for(const x of ARMRQ){if(armRqSt(x)==='wait'&&x.t&&now-x.t>35*60e3&&(x.c||1)<4){x.t=now;x.c=(x.c||1)+1;ch=1;armQPut((x.rg||'kr')+'|'+x.n)}}
-  if(ch)armRqSave();const sig=ARMRQ.map(x=>x.n+armRqSt(x)).join(',');if(sig!==ARMRQ_SIG){const had=ARMRQ_SIG!=='';ARMRQ_SIG=sig;if(had||ch)armSoftRender()}}const isTD=()=>/^t/.test(SY.bid||'');
+  if(gotRes&&!SBX)for(const x of ARMRQ){if(armRqSt(x)==='wait'&&x.t&&now-x.t>35*60e3&&(x.c||1)<4){x.t=now;x.c=(x.c||1)+1;ch=1;armRegLine(x.rg||'kr',x.n).then(armQPut)}}
+  if(ch)armRqSave();const sig=ARMRQ.map(x=>x.n+armRqSt(x)).join(',')+'|'+ARMDQ.map(x=>x.a+x.k+armDqSt(x)).join(',')+'|'+Object.keys(ARMA||{}).join(',')+(ADMCK?ADMCK.s+ADMCK.t:'');if(sig!==ARMRQ_SIG){const had=ARMRQ_SIG!=='';ARMRQ_SIG=sig;if(had||ch||c1)armSoftRender()}}const isTD=()=>/^t/.test(SY.bid||'');
 async function syGet(){if(SBX)throw new Error('sbx');if(SY.bid&&isTD()){const r=await fetch(TD+'wfh-'+SY.bid,{cache:'no-store'});if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e}const t=(await r.text()).trim();if(!t)return null;return await syDec(JSON.parse(t))}
   if(SY.bid){const r=await fetch(JB+'/'+SY.bid,{cache:'no-store',headers:{Accept:'application/json'}});if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e}const ex=r.headers.get('X-jsonblob-expires-at');if(ex)SY.exp=ex;return await syDec(await r.json())}
   const g=await syGh('/gists/'+SY.gid);const f=g.files&&g.files[SYNC_F];let txt=f?f.content:'';if(f&&f.truncated)txt=await (await fetch(f.raw_url,{cache:'no-store'})).text();return txt?JSON.parse(txt):null}
@@ -695,7 +701,7 @@ let GSETS=null;
 function gsFetch(){return fetch('data/game-sets.json?t='+Math.floor(Date.now()/36e5)).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{if(!j||!j.s||(GSETS&&GSETS.t===j.t))return;GSETS=j;_SETS=null;SETV++;render()}).catch(()=>{})}
 setTimeout(gsFetch,300);
 setInterval(()=>{if(!document.hidden)armFetch()},10*60e3);
-/* 친구 칸에 보낸 요청이 있으면 2분마다 결과·명단 확인 (들어가면 바로 보이게) */setInterval(()=>{if(!document.hidden&&ARMRQ.length&&armRqLive())armFetch(false,true)},120e3);
+/* 친구 칸에 보낸 요청이 있으면 2분마다 결과·명단 확인 (들어가면 바로 보이게) */setInterval(()=>{if(!document.hidden&&((ARMRQ.length&&armRqLive())||armDqLive()))armFetch(false,true)},120e3);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-ARM_AT>5*60e3)armFetch()});
 /* 💰 경매장 시세도 같은 식으로: 앱 열고 조금 뒤 · 30분마다 · 다시 볼 때 (ahFetch 안에서 10분에 한 번만) */
 setTimeout(()=>ahFetch(),1500);setInterval(()=>{if(!document.hidden)ahFetch()},30*60e3);
@@ -710,7 +716,8 @@ let AHTMRD=null;setInterval(()=>{if(document.hidden)return;const c=me();if(!c||!
 /* 명단에서 고르기: 사람이 많으면(12명 넘게) 이름 찾기 칸 + 맞는 것 8개만 (공개용 — 예전엔 명단 전부를 칩으로 늘어놓았음) */
 const armOkK=k=>{const A=ARM[k];return !!A&&((A.gear&&Object.keys(A.gear).length>0)||A.ng>0)};
 function armPickChips(act,q,on){const K=Object.keys(ARM).filter(armOkK);const qq=String(q||'').replace(/\s+/g,'').toLowerCase();
-  let L=K.length>12?(qq?K.filter(k=>String(ARM[k].name||'').toLowerCase().includes(qq)||k.includes(qq)).slice(0,8):[]):K;if(on&&ARM[on]&&!L.includes(on))L=[on].concat(L);
+  /* 숨긴 캐릭터(올린 사람이 친구 칸에서 숨김)는 이름을 다 넣었을 때만 */const vis=k=>!frHid(k)||String(ARM[k].name||'').toLowerCase()===qq||k.split('/')[1]===qq;
+  let L=(K.length>12?(qq?K.filter(k=>String(ARM[k].name||'').toLowerCase().includes(qq)||k.includes(qq)):[]):K).filter(vis).slice(0,K.length>12?8:99);if(on&&ARM[on]&&!L.includes(on))L=[on].concat(L);
   if(!L.length)return '<p class="note">'+(qq?'「'+esc(q)+'」 캐릭터가 명단에 없어요 · 아래에서 넣을 수 있어요':'캐릭터 이름을 넣으면 찾아 줘요 (명단 '+K.length+'명)')+'</p>';
   return '<div class="chips" style="flex-wrap:wrap">'+L.map(k=>'<button class="chip'+(on===k?' on':'')+'" data-a="'+act+'" data-k="'+esc(k)+'">'+esc(ARM[k].name)+' <span class="n">Lv'+(ARM[k].level||'?')+' '+esc(ARM[k].clsName||'')+(K.length>12&&ARM[k].realm?' · '+esc(ARM[k].realm):'')+'</span></button>').join('')+'</div>'}
 function armPick(act,on){const n=Object.keys(ARM).filter(armOkK).length;ui.armfq=ui.armfq||{};const q=ui.armfq[act]||'';
@@ -724,14 +731,105 @@ function armRqIn(){if(!ARMRQ.length)return '';const now=Date.now();
 /* 등록 칸 (설정·친구 칸 같이): 지역 · 이름-서버 · 보내기 + 공개 안내 한 줄 */
 function armRqForm(){return '<div class="armrq"><select class="inp" data-c="armrgn" aria-label="지역"><option value="kr">한국</option><option value="us">미국</option><option value="eu">유럽</option><option value="tw">대만</option></select><input class="inp" maxlength="40" autocomplete="off" placeholder="예: 개추-피추" data-c="armrqn" aria-label="캐릭터 이름-서버"><button class="btn sm" data-a="armrq">올리기</button></div>'
   +'<p class="armpub">🔓 올리면 캐릭터 이름·레벨·착용 장비가 와포 도우미를 쓰는 모든 사람의 친구 칸에 보여요</p>'}
+/* 🗑 친구 칸에서 빼기·숨기기 (사용자 2026-12-18 「공개하면 … 친구 칸에서 내 캐릭터 빼기」): 올린 사람만 · 앱 주인은 누구든 · 남이 올린 캐릭터는 못 뺌
+   올릴 때 이 기기가 비밀 열쇠(ECDSA P-256)를 만들어 DB.frown[캐릭터]={k:[{x,y,d}],t,x} 에 둠(기기 연동으로 폰·PC 같이) · 대기열엔 공개 열쇠(o=x.y)만
+   빼기 del · 숨기기 hid · 다시 보이기 shw 는 서명만 보냄 → 깃허브가 공개 열쇠로 맞춰 봄(tools/armory-req.mjs) · list.json 의 o(공개 열쇠 앞 8자)로 내 것인지 앎
+   예전에 올렸거나 남이 올린 내 캐릭터: 「빼 달라고 하기」(ask) → 앱 주인 칸에 보임
+   앱 주인: 이 기기에만 둔 열쇠(깃허브 비밀값 ARM_ADMIN_KEY 와 같은 것)로 서명(HMAC) — 열쇠는 기기 연동·백업에 안 들어가고 대기열에도 안 실림 */
+const frB64=u=>{let s='';const a=new Uint8Array(u);for(let i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+async function frKeyNew(){const p=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);const j=await crypto.subtle.exportKey('jwk',p.privateKey);return {x:j.x,y:j.y,d:j.d}}
+async function frSign(K,msg){const key=await crypto.subtle.importKey('jwk',{kty:'EC',crv:'P-256',x:K.x,y:K.y,d:K.d,ext:true},{name:'ECDSA',namedCurve:'P-256'},false,['sign']);return frB64(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,new TextEncoder().encode(msg)))}
+async function admMac(key,msg){const K=await crypto.subtle.importKey('raw',new TextEncoder().encode(key),{name:'HMAC',hash:'SHA-256'},false,['sign']);return frB64(await crypto.subtle.sign('HMAC',K,new TextEncoder().encode(msg)))}
+const armLk=k=>String(k).replace('/','|');
+const frKeys=k=>{const o=DB.frown&&DB.frown[k];return o&&!o.x&&Array.isArray(o.k)?o.k.filter(K=>K&&K.x&&K.y&&K.d):[]};
+/* 깃허브에 적힌 주인 열쇠 중에 이 기기 열쇠가 있나 (list.json o: 공개 열쇠 앞 8자) */
+const frMineK=k=>{if(QA&&frKeys(k).length)return true/* 시험용 칸: 이 기기 열쇠만 있으면 내 것으로 */;const L=ARML[k];const O=L&&Array.isArray(L.o)?L.o:[];return O.length>0&&frKeys(k).some(K=>O.includes(K.x.slice(0,8)))};
+const frHid=k=>!!(ARML[k]&&ARML[k].h);
+async function frOwnKey(k){DB.frown=DB.frown||{};let o=DB.frown[k];
+  if(!o||!Array.isArray(o.k)||!o.k.length){o={k:[await frKeyNew()],t:Date.now(),x:0};DB.frown[k]=o;save()}else if(o.x){o.x=0;o.t=Date.now();save()}
+  return o.k[0]}
+/* 올리기 줄: 열쇠가 있으면 공개 열쇠를 붙임 (다시 보낼 때도) */
+async function armRegLine(rg,n){const k=rg+'/'+n.toLowerCase();const line=rg+'|'+n;try{const K=frKeys(k)[0]||await frOwnKey(k);return line+'|o='+K.x+'.'+K.y}catch(e){return line}}
+const admKey=()=>{try{return localStorage.getItem(LSK('wfh_admk'))||''}catch(e){return ''}};
+/* 보낸 빼기·숨기기·요청 (이 기기에만): {k 캐릭터, a 동작, t 보낸 때, c 보낸 횟수, m 앱 주인 서명 앞 12, sim 시험 칸} */
+let ARMDQ=(()=>{try{const a=JSON.parse(localStorage.getItem(LSK('wfh_armdq'))||'[]');return Array.isArray(a)?a.filter(x=>x&&x.a):[]}catch(e){return []}})();
+const armDqSave=()=>{try{localStorage.setItem(LSK('wfh_armdq'),JSON.stringify(ARMDQ.slice(-30)))}catch(e){}};
+let ARMD=null,ARMA=null,ARMM=null;
+let ADMCK=(()=>{try{return JSON.parse(localStorage.getItem(LSK('wfh_admck'))||'null')}catch(e){return null}})();
+/* 동작 줄 만들기 (서명할 때마다 시각이 새로) */
+async function armDqLine(x){const lk=armLk(x.k);const t=Date.now();
+  if(x.a==='del'||x.a==='hid'||x.a==='shw'){const S=[];for(const K of frKeys(x.k).slice(0,4))S.push(await frSign(K,x.a+'|'+lk+'|'+t));if(!S.length)return null;return {line:x.a+'|'+lk+'|t='+t+'|s='+S.join(','),t}}
+  if(x.a==='ask')return {line:'ask|'+lk,t};
+  const K=admKey();if(!K)return null;
+  if(x.a==='adp'){const m=await admMac(K,'ping|'+t);return {line:'adp|t='+t+'|m='+m,t,m:m.slice(0,12)}}
+  const m=await admMac(K,(x.a==='adm'?'del|':'keep|')+lk+'|'+t);return {line:x.a+'|'+lk+'|t='+t+'|m='+m,t,m:m.slice(0,12)}}
+async function armDo(a,k){const old=a==='ask'&&ARMDQ.find(x=>x.k===k&&x.a==='ask');
+  /* 같은 캐릭터의 앞선 빼기·숨기기(또는 앞선 열쇠 확인)는 새 것으로 바꿈 */ARMDQ=ARMDQ.filter(x=>a==='adp'?x.a!=='adp':(a==='ask'||x.k!==k||x.a==='ask'));
+  const x=old||{k,a,t:Date.now(),c:0};
+  if(SBX){x.sim=1;x.t=Date.now();if(!ARMDQ.includes(x))ARMDQ.push(x);armDqSave();return '시험용 칸이라 실제로 보내지 않았어요'}
+  let L=null;try{L=await armDqLine(x)}catch(e){}
+  if(!L)return a==='adp'||a==='adm'||a==='adk'?'앱 주인 열쇠가 없어요':'이 기기에 열쇠가 없어요';
+  if(!await armQPut(L.line))return '보내지 못했어요 · 잠시 뒤 다시 해 주세요';
+  x.t=L.t;x.c=(x.c||0)+1;if(L.m)x.m=L.m;{const P=a==='ask'?ARMA:ARMD;const v=P&&P[armLk(k)];if(v&&a!=='adp')x.p=v[1]}if(!ARMDQ.includes(x))ARMDQ.push(x);armDqSave();armRqFetch(true);
+  return {del:'빼 달라고 보냈어요 · 보통 10분 안에 빠져요',hid:'숨겨 달라고 보냈어요 · 보통 10분 안에 숨겨져요',shw:'다시 보이게 보냈어요 · 보통 10분 안에 보여요',ask:'앱 주인에게 빼 달라고 보냈어요',adm:'명단에서 빼라고 보냈어요 · 보통 10분 안에 빠져요',adk:'그대로 두기로 보냈어요',adp:'깃허브 열쇠 확인을 보냈어요 · 보통 10분 안에 결과가 와요'}[a]}
+/* 동작 상태: wait 기다림 · 결과(del hid shw deny old gone · asked · ok bad none) · sim 시험 칸 */
+function armDqSt(x){if(x.sim)return 'sim';const lk=armLk(x.k);/* 보낸 뒤에 새로 적힌 결과만 (p: 보낼 때 이미 있던 결과 시각) */const after=v=>v&&v[1]!==x.p&&Date.parse(v[1])>=(x.t||0)-10*60e3;
+  if(x.a==='del'||x.a==='hid'||x.a==='shw'){const d=ARMD&&ARMD[lk];return after(d)&&(d[0]===x.a||/^(deny|old|gone)$/.test(d[0]))?d[0]:'wait'}
+  if(x.a==='ask'){if(!ARML[x.k])return 'gone';const q=ARMA&&ARMA[lk];return after(q)?'asked':'wait'}
+  const r=ARMM&&x.m&&ARMM[x.m];return r?r[0]:'wait'}
+const armDqLive=()=>ARMDQ.some(x=>!x.sim&&x.a!=='ask'||armDqSt(x)==='wait');
+/* 결과가 오면 알리고 목록 정리 · 35분 넘게 결과가 없으면 다시 보냄(서명은 새로, 최대 4번) */
+function armDqTidy(gotRes){if(!gotRes)return 0;let ch=0;const now=Date.now();const nm=k=>(ARM[k]&&ARM[k].name)||k.split('/')[1];
+  ARMDQ=ARMDQ.filter(x=>{if(x.sim)return now-(x.t||0)<864e5;const s=armDqSt(x);
+    if(x.a==='adp'){if(s==='wait')return true;ADMCK={s,t:now};try{localStorage.setItem(LSK('wfh_admck'),JSON.stringify(ADMCK))}catch(e){}ch=1;return false}
+    if(s==='del'||(x.a==='adm'&&s==='ok')||(s==='gone'&&x.a!=='ask')){if(ARML[x.k]&&s!=='gone')return true/* 명단 파일이 바뀔 때까지 「빠지는 중」 */
+      if(DB.frown&&DB.frown[x.k]){DB.frown[x.k].x=1;DB.frown[x.k].t=now;save()}toast('🗑 '+nm(x.k)+' 친구 칸에서 뺐어요');ch=1;return false}
+    if(s==='hid'){if(!frHid(x.k))return true;toast('🙈 '+nm(x.k)+' 숨겼어요 · 다른 사람 친구 칸에 안 보여요');ch=1;return false}
+    if(s==='shw'){if(frHid(x.k))return true;toast('👁 '+nm(x.k)+' 다시 보여요');ch=1;return false}
+    if(x.a==='adk'&&s==='ok'){ch=1;return false}
+    if(s==='deny'){toast('🔒 '+nm(x.k)+' · 이 기기 열쇠가 깃허브에 적힌 것과 달라요');ch=1;return false}
+    if(s==='old'){toast('⏰ 시간이 너무 지난 요청이라 안 받았어요 · 다시 해 주세요');ch=1;return false}
+    if(s==='bad'||s==='none'){toast(s==='bad'?'🛡 앱 주인 열쇠가 깃허브 것과 달라요':'🛡 깃허브에 앱 주인 열쇠가 아직 없어요');ch=1;return false}
+    if(x.a==='ask'){if(s==='gone'){toast('🗑 '+nm(x.k)+' 친구 칸에서 빠졌어요');ch=1;return false}return now-(x.t||0)<7*864e5}
+    if(s==='wait'&&now-(x.t||0)>35*60e3&&(x.c||1)<4){x.t=now;x.c=(x.c||1)+1;ch=1;armDqLine(x).then(L=>{if(!L)return;x.t=L.t;if(L.m)x.m=L.m;armDqSave();armQPut(L.line)}).catch(()=>{})}
+    return true});
+  if(ch)armDqSave();return ch}
+/* 「내 캐릭터」 줄: 이 기기 열쇠가 있는 캐릭터 + 전투정보실에 연결한 내 캐릭터(명단에 있는 것) */
+function frMineList(){const S=new Set();for(const k in (DB.frown||{}))if(frKeys(k).length&&ARML[k])S.add(k);DB.list.forEach(c=>{if(c&&c.arm&&ARML[c.arm])S.add(c.arm)});return [...S].filter(k=>ARM[k])}
+function frMine(){const L=frMineList();if(!L.length)return '';const adm=!!admKey();const cf=ui.frcf||'';const linked=k=>DB.list.some(c=>c&&c.arm===k);
+  return '<div class="frmn"><h4>🧑 내가 올린 캐릭터</h4>'+L.map(k=>{const A=ARM[k];const mine=frMineK(k);const hid=frHid(k);
+    const P=ARMDQ.filter(x=>x.k===k);const pa=P.find(x=>x.a!=='ask'&&x.a!=='adk');const ask=P.find(x=>x.a==='ask');
+    const ps=pa&&!pa.sim?armDqSt(pa):'';
+    const st=pa?(pa.sim?['sim','🧪','시험 칸 · 안 보냄']:(ps===pa.a||(pa.a==='adm'&&ps==='ok'))?['ok','✅','확인됨 · 곧 반영']:{del:['wait','⏳','빼는 중'],adm:['wait','⏳','빼는 중'],hid:['wait','⏳','숨기는 중'],shw:['wait','⏳','다시 보이게 하는 중']}[pa.a]||['wait','⏳','기다리는 중']):hid?['hid','🙈','숨김']:['on','👁','공개'];
+    let b='';
+    if(mine&&!pa){b+='<button class="btn sm ghost" data-a="frhid" data-k="'+esc(k)+'">'+(hid?'👁 다시 보이기':'🙈 숨기기')+'</button>';
+      b+=cf==='del|'+k?'<button class="btn sm danger on" data-a="frdel" data-k="'+esc(k)+'">정말 뺄까요?</button>':'<button class="btn sm ghost" data-a="frdel" data-k="'+esc(k)+'">🗑 빼기</button>'}
+    else if(!mine&&!pa){if(adm)b+=cf==='adm|'+k?'<button class="btn sm danger on" data-a="admdel" data-k="'+esc(k)+'">정말 뺄까요?</button>':'<button class="btn sm ghost" data-a="admdel" data-k="'+esc(k)+'">🛡 빼기</button>';
+      else b+=ask?'<button class="btn sm ghost" disabled>🙋 요청함</button>':'<button class="btn sm ghost" data-a="frask" data-k="'+esc(k)+'">🙋 빼 달라고 하기</button>'}
+    const sub=(cf==='del|'+k||cf==='adm|'+k)?'친구 칸·명단에서 빠져요'+(linked(k)?' · 이 캐릭터 전투정보실 자동 맞추기도 멈춰요 (숨기기는 그대로)':''):
+      !mine&&!pa?(ask?'앱 주인에게 빼 달라고 보냈어요':'예전에 올렸거나 다른 기기·사람이 올려서 여기선 못 빼요'):hid&&!pa?'다른 사람 친구 칸엔 안 보여요'+(linked(k)?' · 내 연결은 그대로':''):'';
+    return '<div class="frmr"><span class="ic0">'+clsIcon(A.cls)+'</span><span class="m"><b style="color:'+(CINFO[A.cls]||['',''])[1]+'">'+esc(A.name||k)+'</b><small>'+esc(frRealm(k)||'')+(sub?' · '+esc(sub):'')+'</small></span><span class="frst '+st[0]+'"><i>'+st[1]+'</i>'+st[2]+'</span><span class="frmb">'+b+'</span></div>'}).join('')+'</div>'}
+/* 🛡 앱 주인 칸 (숨김 — 설정 「⚔️ 전투정보실 연결」 제목을 5번 누르면 열림 · 열쇠가 있으면 늘 보임) */
+function admBox(){const K=admKey();if(!K&&!ui.admOn)return '';const ck=ADMCK;const pend=ARMDQ.find(x=>x.a==='adp');
+  const ckT=pend?['wait','⏳','확인 기다리는 중']:!ck?null:{ok:['ok','✅','깃허브 열쇠와 맞아요'],bad:['bad','❌','깃허브 열쇠와 달라요'],none:['bad','⚠️','깃허브에 열쇠가 아직 없어요'],old:['bad','⏰','다시 확인해 주세요']}[ck.s]||null;
+  let h='<details class="fold admb" open><summary>🛡 앱 주인 칸</summary>';
+  if(!K)h+='<p class="note">앱 주인 열쇠가 있으면 누가 올린 캐릭터든 친구 칸에서 뺄 수 있어요. 열쇠는 이 기기에만 두고 깃허브 비밀값에 같은 걸 넣어요.</p><div class="admbt"><button class="btn sm" data-a="admnew">🔑 열쇠 만들기</button><button class="btn sm ghost" data-a="admpaste">📋 열쇠 붙여 넣기</button></div>';
+  else{h+='<div class="admst"><span class="frst on"><i>🔑</i>이 기기에 열쇠 있음</span>'+(ckT?'<span class="frst '+ckT[0]+'"><i>'+ckT[1]+'</i>'+ckT[2]+'</span>':'')+'</div>'
+    +'<ol class="admsp"><li><i>📋</i><span>열쇠 복사</span><button class="btn sm ghost" data-a="admcp">복사</button></li><li><i>🔗</i><span>깃허브 비밀값 만들기 열기</span><a class="btn sm ghost" href="https://github.com/Misfits980/WOWF-helper-/settings/secrets/actions/new" target="_blank" rel="noopener">열기</a></li><li><i>✍️</i><span>이름 <b>ARM_ADMIN_KEY</b> · 값에 붙여 넣고 Add secret</span></li><li><i>🔍</i><span>맞게 들어갔는지 확인</span><button class="btn sm ghost" data-a="admck">확인</button></li></ol>'
+    +'<div class="admbt">'+(ui.frcf==='admrm|'?'<button class="btn sm danger on" data-a="admrm">정말 지울까요?</button>':'<button class="btn sm ghost" data-a="admrm">🗑 이 기기에서 열쇠 지우기</button>')+'</div>';
+    const Q=Object.entries(ARMA||{}).filter(([lk])=>ARML[lk.replace('|','/')]).sort((a,b)=>Date.parse(b[1][1])-Date.parse(a[1][1]));
+    h+='<h4>🙋 빼 달라는 요청 '+(Q.length?Q.length+'개':'')+'</h4>'+(Q.length?Q.map(([lk,v])=>{const k=lk.replace('|','/');const A=ARM[k]||{};const P=ARMDQ.find(x=>x.k===k&&(x.a==='adm'||x.a==='adk'));
+      return '<div class="frmr"><span class="ic0">'+(A.cls?clsIcon(A.cls):'')+'</span><span class="m"><b>'+esc(A.name||lk)+'</b><small>'+esc(frRealm(k)||'')+' · '+v[0]+'번 · '+armAgo(v[1])+'</small></span><span class="frmb">'+(P?'<span class="frst wait"><i>⏳</i>보내는 중</span>':(ui.frcf==='adm|'+k?'<button class="btn sm danger on" data-a="admdel" data-k="'+esc(k)+'">정말 뺄까요?</button>':'<button class="btn sm ghost" data-a="admdel" data-k="'+esc(k)+'">🗑 빼기</button>')+'<button class="btn sm ghost" data-a="admkeep" data-k="'+esc(k)+'">그대로 두기</button>')+'</span></div>'}).join(''):'<p class="note">지금은 없어요 👍</p>')}
+  return h+'</details>'}
 function armBox(c){const A=c&&ARM[c.arm];
-  let h='<h3>⚔️ 전투정보실 연결</h3>';
+  let h='<h3 data-a="admtap">⚔️ 전투정보실 연결</h3>';
   if(A)h+='<p class="note">연결됨: <b>'+esc(A.name)+'</b> ('+esc(A.key)+') · 레벨 '+(A.level||'?')+' · 마지막 확인 '+armAgo(A.checked)+(A.upd?' · 게임에서 나온 때 '+armAgo(A.upd):'')+'<br>20분마다 전투정보실을 다시 읽어 레벨·장비·특성·평판을 맞춰요. 게임에서 <b>로그아웃해야</b> 전투정보실이 바뀌어요. 경험치·가방·은행·골드는 전투정보실에 없어서 게임 애드온으로 받아요.</p><button class="btn sm" data-a="armref">🔄 새로 고침</button> <button class="btn sm ghost" data-a="armnow">지금 자료로 다시 맞추기</button> <button class="btn sm ghost" data-a="armoff">연결 끊기</button>';
   else{h+='<p class="note">명단에 있는 캐릭터를 고르면 레벨과 착용 장비를 전투정보실에서 그대로 가져와요.</p>';
     h+=Object.keys(ARM).some(armOkK)?armPick('armlink'):'<p class="note">'+(ARM_OK?(ARM_ERR?'명단을 못 받았어요. 잠시 뒤 다시 받아요.':'아직 명단에 캐릭터가 없어요.'):'명단을 불러오는 중…')+'</p>'}
   h+='<details class="fold"'+(ui.armreqOpen?' open':'')+'><summary>명단에 내 캐릭터가 없어요 → 여기서 바로 넣기</summary><p class="note">게임 캐릭터 <b>이름-서버</b>를 넣고 보내면, 전투정보실에서 진짜 있는 캐릭터인지 확인한 뒤 <b>보통 10분 안에 자동으로</b> 명단(장비 → 친구 칸)에 들어가요.</p>'
     +armRqForm()+armRqHtml()+'</details>';
-  return h}
+  {const M=frMine();if(M)h+='<details class="fold"'+(ui.frmnOpen||ARMDQ.some(x=>x.a!=='adp')?' open':'')+'><summary data-a="frmnt">🗑 친구 칸에서 숨기기·빼기</summary>'+M+'</details>'}
+  return h+admBox()}
 
 /* ===================== 퀘스트 상세 (할 일·모을 것·연계) — 필요할 때 불러옴 ===================== */
 const QD=new Map();let QD_OK=false;
@@ -1653,7 +1751,7 @@ function cmpSheet(c,slot,id){const it=IT.get(+id);if(!it)return '';const {csp,w}
   h+=itActs(c,it.id);
   return h}
 /* ===== 👥 친구 장비 (전투정보실) ===== */
-function frList(c){return Object.keys(ARM).filter(k=>k!==c.arm&&armOkK(k)&&CL.includes(ARM[k].cls))}
+function frList(c){return Object.keys(ARM).filter(k=>k!==c.arm&&armOkK(k)&&CL.includes(ARM[k].cls)&&!frHid(k))}
 /* 짧은 명단으로 전문화 짐작 (장비 전체를 받기 전 · frGuess 와 같은 기준): 특성 나무 점수(tl) → 없으면/야성이면 역할(rl) */
 function frGuessL(L){const C=D_CLS[L.cls];if(!C)return null;const tl=L.tl||[];let tsp=null;
   if(tl.length){const P=C.trees.map(n=>{const t=tl.find(x=>x[0]===n)||tl.find(x=>String(x[0]).startsWith(n)||n.startsWith(String(x[0])));return t?+t[1]||0:0});tsp=impSpec({cls:L.cls,spec:''},{tl:P});if(tsp&&!/^feral/.test(tsp))return tsp}
@@ -1815,10 +1913,11 @@ function frView(c){if(!ARM_OK)return '<p class="note">전투정보실 자료를 
   if(!all.length)return h+'<div class="card"><p class="note">아직 친구 칸에 올라온 캐릭터가 없어요. 위에서 내 캐릭터를 올리면 다른 사람들 친구 칸에도 떠요.</p></div>';
   return h+(all.length>FR_BAR?frBar(c,all):'')+'<div id="frlist">'+frListHtml(c)+'</div>'}
 /* 내 캐릭터 올리기: 내 캐릭터(전투정보실 연결)가 명단에 없으면 펼쳐 둠 · 있으면 한 줄 + 접어 둔 「다른 캐릭터 올리기」 */
-function frReg(c){const inR=!!(c.arm&&ARM[c.arm]);const pend=ARMRQ.length>0;const open=ui.frregOpen!=null?ui.frregOpen:pend;
-  const head=inR?'<span class="frrgh"><i>✅</i><b>내 캐릭터가 친구 칸에 올라가 있어요</b><small>'+esc(ARM[c.arm].name)+(frRealm(c.arm)?' · '+esc(frRealm(c.arm)):'')+' · 다른 사람 친구 칸에도 보여요</small></span>'
+function frReg(c){const inR=!!(c.arm&&ARM[c.arm]);const pend=ARMRQ.length>0||ARMDQ.some(x=>x.a!=='ask'&&x.a!=='adp');const open=ui.frregOpen!=null?ui.frregOpen:pend;
+  const head=inR?(frHid(c.arm)?'<span class="frrgh"><i>🙈</i><b>내 캐릭터를 친구 칸에서 숨겨 뒀어요</b><small>'+esc(ARM[c.arm].name)+(frRealm(c.arm)?' · '+esc(frRealm(c.arm)):'')+' · 열면 다시 보이게 하거나 뺄 수 있어요</small></span>'
+      :'<span class="frrgh"><i>✅</i><b>내 캐릭터가 친구 칸에 올라가 있어요</b><small>'+esc(ARM[c.arm].name)+(frRealm(c.arm)?' · '+esc(frRealm(c.arm)):'')+' · 다른 사람 친구 칸에도 보여요 · 숨기기·빼기는 열어서</small></span>')
     :'<span class="frrgh"><i>📝</i><b>친구 칸에 내 캐릭터 올리기</b><small>게임 캐릭터 이름-서버를 넣으면 확인 뒤 모두의 친구 칸에 떠요</small></span>';
-  return '<details class="card frrg'+(inR?' in':'')+'"'+(open?' open':'')+' data-k="frrg"><summary data-a="frrgt">'+head+'<span class="cv">⌄</span></summary><div class="frrgb">'+armRqForm()+armRqHtml()+'</div></details>'}
+  return '<details class="card frrg'+(inR?' in':'')+'"'+(open?' open':'')+' data-k="frrg"><summary data-a="frrgt">'+head+'<span class="cv">⌄</span></summary><div class="frrgb">'+frMine()+(frMineList().length?'<h4>📝 다른 캐릭터 올리기</h4>':'')+armRqForm()+armRqHtml()+'</div></details>'}
 /* 찾기·거르기 막대: 이름 찾기 · 서버 · 정렬 / 전체·⭐·🆕 / 직업 아이콘 / 직업을 고르면 전문화, 아니면 역할 */
 function frBase(c,all,skip){if(all.length<=FR_BAR)return all.slice();if(all.length<=FR_CLS)skip='cl';const q=rlN(ui.frq);const sv=ui.frsv||'';const f=ui.frf||'';return all.filter(k=>{const A=ARM[k];
   if(q&&!rlN(A.name).includes(q)&&!k.includes(q))return false;if(sv&&rlN(frRealm(k))!==rlN(sv))return false;
@@ -1873,7 +1972,7 @@ function frCard(c,k){const A=ARM[k];const L=ARML[k]||A;const full=armHasFull(k);
 r+='<div class="cmpsp frsp">'+C.specs.map(x=>'<button class="'+(x.id===fc.spec?'on':'')+'" data-a="frsp" data-k="'+esc(k)+'|'+x.id+'">'+(RLEMO[ROLE[fc.cls+'/'+x.id]]||'')+esc(x.name)+'</button>').join('')+'</div>';
       r+='<h4>⬆️ '+esc(A.name)+'님이 바꾸면 좋은 칸 '+(U.length?U.length+'개':'')+'</h4>'+(U.length?U.slice(0,ui.frmore===k?20:4).map(x=>{const cur=eqIt(fc,x.slot);return '<div class="frr"><span class="sl">'+SLOT_KO[x.slot]+'</span><span class="m"><span class="fo">'+(cur?esc(cur.nm):'비어 있음')+' →</span><b>'+itName(x.it)+'</b><small>'+esc(srcTxt(x.it,1))+'</small></span>'+gainTag(x.g,x.base,!cur)+'</div>'}).join('')+(U.length>4&&ui.frmore!==k?'<button class="btn ghost sm" data-a="frmore" data-k="'+esc(k)+'">'+(U.length-4)+'개 더</button>':''):'<p class="note">지금 레벨에서 바꿀 게 없어요 👍</p>');
       r+='<h4>🎁 내가 끼면 좋은 '+esc(A.name)+'님 템</h4>'+(mine.length?mine.slice(0,3).map(x=>'<div class="frr tap" data-a="cmpq" data-k="'+x.b.s+':'+x.it.id+'"><span class="sl">'+SLOT_KO[x.b.s]+'</span><span class="m"><b>'+itName(x.it)+'</b><small>나한테 '+(eqIt(c,x.b.s)?esc(eqIt(c,x.b.s).nm)+'보다':'빈 칸에')+'</small></span>'+gainTag(x.b.g,x.b.base,x.b.empty)+'</div>').join(''):'<p class="note">'+esc(A.name)+'님 템 중 나한테 더 좋은 건 없어요.</p>');
-      r+='<div class="cmpa"><button class="btn sm" data-a="frcopy" data-k="'+esc(k)+'">📋 추천 목록 복사</button></div>'}
+      r+='<div class="cmpa"><button class="btn sm" data-a="frcopy" data-k="'+esc(k)+'">📋 추천 목록 복사</button>'+(admKey()?(ARMDQ.some(x=>x.k===k&&x.a==='adm')?'<span class="frst wait"><i>⏳</i>빼는 중</span>':ui.frcf==='adm|'+k?'<button class="btn sm danger on" data-a="admdel" data-k="'+esc(k)+'">정말 뺄까요?</button>':'<button class="btn sm ghost" data-a="admdel" data-k="'+esc(k)+'">🛡 명단에서 빼기</button>'):'')+'</div>'}
   return r+'</div>'}
 function frText(k){const A=ARM[k];const fc=frChar(k);const U=upgrades(fc,fc.lv,'ok').slice(0,6);const sp=D_CLS[fc.cls].specs.find(x=>x.id===fc.spec);
   return '['+A.name+' '+fc.lv+' '+(sp?sp.name:'')+' '+CINFO[fc.cls][0]+'] 바꾸면 좋은 장비\n'+(U.length?U.map(x=>'· '+SLOT_KO[x.slot]+': '+x.it.nm+' (+'+(x.g>=10?Math.round(x.g):x.g.toFixed(1))+'점) — '+srcTxt(x.it,1)).join('\n'):'· 지금은 없어요')+'\n— 와포 도우미'}
@@ -9447,6 +9546,20 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='frmore'){ui.frmore=k;rerender(true);return}
   /* 친구 칸 찾기·거르기·⭐ (공개용) */
   if(a==='frrgt'){const d=b.closest('details');ui.frregOpen=!(d&&d.open);return}/* 접기·펴기는 브라우저가 함 — 다시 그릴 때 그대로 두려고 기억만 */
+  /* 🗑 친구 칸 빼기·숨기기 · 🙋 빼 달라고 하기 · 🛡 앱 주인 — 빼기는 두 번 눌러야(첫 번째는 「정말 뺄까요?」, 5초 지나면 돌아옴) */
+  if(a==='frhid'){armDo(frHid(k)?'shw':'hid',k).then(m=>{toast(m);rerender(true)});return}
+  if(a==='frdel'||a==='admdel'||a==='admrm'){const ck=(a==='frdel'?'del|':a==='admdel'?'adm|':'admrm|')+(a==='admrm'?'':k);
+    if(ui.frcf!==ck){ui.frcf=ck;clearTimeout(ui._frcfT);ui._frcfT=setTimeout(()=>{if(ui.frcf===ck){ui.frcf='';rerender(true)}},5000);rerender(true);return}
+    ui.frcf='';if(a==='admrm'){try{localStorage.removeItem(LSK('wfh_admk'));localStorage.removeItem(LSK('wfh_admck'))}catch(e){}ADMCK=null;ui.admOn=0;toast('이 기기에서 앱 주인 열쇠를 지웠어요');rerender(true);return}
+    armDo(a==='frdel'?'del':'adm',k).then(m=>{toast(m);rerender(true)});return}
+  if(a==='frask'){armDo('ask',k).then(m=>{toast(m);rerender(true)});return}
+  if(a==='admkeep'){armDo('adk',k).then(m=>{toast(m);rerender(true)});return}
+  if(a==='admck'){armDo('adp').then(m=>{toast(m);rerender(true)});return}
+  if(a==='frmnt'){const d=b.closest('details');ui.frmnOpen=!(d&&d.open);return}
+  if(a==='admtap'){const now=Date.now();ui._admT=(ui._admT||[]).filter(t=>now-t<4000);ui._admT.push(now);if(ui._admT.length>=5&&!ui.admOn&&!admKey()){ui.admOn=1;ui._admT=[];toast('🛡 앱 주인 칸을 열었어요 · 아래에 있어요');rerender(true)}return}
+  if(a==='admnew'){if(!(window.crypto&&crypto.getRandomValues)){toast('이 브라우저에선 열쇠를 못 만들어요');return}const K=frB64(crypto.getRandomValues(new Uint8Array(32)));try{localStorage.setItem(LSK('wfh_admk'),K)}catch(e){}ADMCK=null;toast('🔑 열쇠를 만들었어요 · 복사해서 깃허브 비밀값에 넣어 주세요');rerender(true);return}
+  if(a==='admpaste'){const v=(prompt('앱 주인 열쇠를 붙여 넣으세요')||'').trim();if(!v)return;if(!/^[A-Za-z0-9_-]{20,100}$/.test(v)){toast('열쇠 모양이 아니에요');return}try{localStorage.setItem(LSK('wfh_admk'),v)}catch(e){}ADMCK=null;toast('🔑 열쇠를 넣었어요 · 「확인」을 눌러 보세요');rerender(true);return}
+  if(a==='admcp'){const t=admKey();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('📋 열쇠를 복사했어요 · 깃허브 비밀값에만 붙여 넣어 주세요'),()=>{prompt('이 열쇠를 복사하세요',t)});return}
   if(a==='frpin'){DB.frpin=DB.frpin||{};const on=!frPinned(k);DB.frpin[k]={p:on?1:0,t:Date.now()};save();toast(on?'⭐ 즐겨찾기 · 맨 위에 보여요':'즐겨찾기에서 뺐어요');rerender(true);return}
   if(a==='frf'){ui.frf=ui.frf===k?'':(k||'');ui.frn=12;rerender(true);return}
   if(a==='frcl'){ui.frcl=ui.frcl===k?'':k;ui.frro='';ui.frn=12;rerender(true);return}

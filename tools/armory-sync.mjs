@@ -82,10 +82,13 @@ const RS={HEALING:'h',SPELL_HEALING:'h',BONUS_HEALING:'h',SPELL_HEALING_DONE:'h'
 function role(G){let h=0,t=0,c=0,m=0;for(const g of Object.values(G||{})){if(/SHIRT|TABARD/.test(g.slot||''))continue;let hh=0,dd=0;for(const [k,v] of g.stats||[]){const r=RS[k];if(r==='h')hh+=+v||0;else if(r==='d')dd+=+v||0;else if(r==='t')t+=k==='DODGE_RATING'||k==='PARRY_RATING'?(+v||0)/12:k==='BLOCK_VALUE'?0:+v||0;else if(r==='c')c+=+v||0;else if(r==='m')m+=+v||0}h+=Math.max(0,hh-dd);c+=Math.max(hh,dd)}
   return h>=8?'치유':t>=6?'탱커':c>m?'원거리 딜':'근접 딜'}
 const Q=G=>{let e=0,r=0;for(const g of Object.values(G||{})){if(/SHIRT|TABARD/.test(g.slot||''))continue;if(g.q==='EPIC'||g.q==='LEGENDARY')e++;else if(g.q==='RARE')r++}return [e,r]};
+/* 친구 칸에서 숨긴 캐릭터(올린 사람이 숨김 — own.json h, armory-req 가 적음): 명단·연결은 그대로, 앱이 남의 친구 칸에서 뺌
+   o: 올린 사람 공개 열쇠 앞 8자 — 앱이 「내가 올린 캐릭터」인지(빼기·숨기기 버튼) 알게 (확인은 armory-req 가 서명으로) */
+const OWNJ=rj(D+'/own.json')||{};const HID=OWNJ.h||{},OWNO=OWNJ.o||{};
 const LS={};for(const [k,o] of Object.entries(ALL)){const g=o.gear||{};const ng=Object.keys(g).length;const q=Q(g);
   const x={key:k,region:o.region,slug:o.slug,name:o.name,level:o.level,race:o.race,raceName:o.raceName,cls:o.cls,clsName:o.clsName,spec:o.spec||'',checked:o.checked,f:fid(k),ng};
   const i=String(o.slug||'').indexOf('-');x.realm=o.realm||(i>0?String(o.slug).slice(i+1):'');
-  if(o.upd)x.upd=o.upd;if(o.at)x.at=o.at;if(o.err)x.err=o.err;
+  if(o.upd)x.upd=o.upd;if(o.at)x.at=o.at;if(o.err)x.err=o.err;{const lk=k.replace('/','|');if(HID[lk])x.h=1;if(Array.isArray(OWNO[lk])&&OWNO[lk].length)x.o=OWNO[lk].map(p=>String(p).slice(0,8))}
   if(ng){x.tl=(o.tal||[]).filter(t=>t.pts>0).map(t=>[t.name,t.pts]);x.rl=role(g);x.q=q}
   LS[k]=x}
 /* 게임 세트 정보: 모든 캐릭터가 낀 세트를 합침 (앱 setGame 이 쓰던 「ARM 전체의 sets」 대신) — 세트마다 조각이 가장 많은 것 + 다른 캐릭터에서만 나온 조각 */
