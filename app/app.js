@@ -278,9 +278,17 @@ const impT=c=>(c&&c.imported&&c.imported.t)||0;
 /* 둘 중 이긴 쪽(w)에 진 쪽(o)의 더 새 불러오기와 끝낸 퀘스트 표시를 합침. 바뀌면 true */
 function syFold(w,o){let ch=false;
   if(impT(o)>impT(w)){SY_IMP.forEach(k=>{if(k in o&&JSON.stringify(w[k])!==JSON.stringify(o[k])){w[k]=JSON.parse(JSON.stringify(o[k]));ch=true}})}
-  ['mq','dq','fq'].forEach(k=>{const A=o[k];if(!A||typeof A!=='object')return;const B=w[k]=w[k]||{};for(const id in A)if(A[id]&&!B[id]){B[id]=A[id];ch=true}});
+  /* PC가 게임 파일로 다시 맞춘 기록(fxT: 그 시각 · fxQ: 그때 뺀 다른 캐릭터 퀘스트)이 더 새것이면 끝낸 퀘스트·일지·골드 기록은 그쪽을 따름 —
+     예전 기록에 섞여 있던 다른 캐릭터 것이 합칠 때 되살아나지 않게(사용자 2026-12-18 「모든 기록이 돌아온 게 아니구나」). 그 뒤 이 기기에서 더한 것만 얹음 */
+  const fw=w.fxT||0,fo=o.fxT||0;
+  if(fo>fw){const X=o.fxQ||{};['mq','dq'].forEach(k=>{const A=w[k]||{},B=JSON.parse(JSON.stringify(o[k]||{}));for(const id in A)if(A[id]&&!B[id]&&!X[id])B[id]=A[id];w[k]=B});
+    const oj=Array.isArray(o.jl)?o.jl:[],ot=new Set(oj.map(x=>x&&x.t));w.jl=JSON.parse(JSON.stringify(oj)).concat((Array.isArray(w.jl)?w.jl:[]).filter(x=>x&&x.t>fo&&!ot.has(x.t))).sort((x,y)=>x.t-y.t).slice(-300);
+    const og=Array.isArray(o.gl)?o.gl:[],last=og.length?og[og.length-1][0]:0;w.gl=JSON.parse(JSON.stringify(og)).concat((Array.isArray(w.gl)?w.gl:[]).filter(x=>Array.isArray(x)&&x[0]*1e3>fo&&x[0]>last)).slice(-500);
+    w.fxT=fo;w.fxQ=JSON.parse(JSON.stringify(X));ch=true}
+  const fxS=fw>fo?(w.fxQ||{}):{};
+  ['mq','dq','fq'].forEach(k=>{const A=o[k];if(!A||typeof A!=='object')return;const B=w[k]=w[k]||{};for(const id in A)if(A[id]&&!B[id]&&!(k!=='fq'&&fxS[id])){B[id]=A[id];ch=true}});
   /* 플레이 일지: 두 기기 줄을 시각(t)으로 합침 */
-  if(Array.isArray(o.jl)&&o.jl.length){const A=w.jl=Array.isArray(w.jl)?w.jl:[];const has=new Set(A.map(x=>x&&x.t));const add=o.jl.filter(x=>x&&!has.has(x.t));
+  if(Array.isArray(o.jl)&&o.jl.length){const A=w.jl=Array.isArray(w.jl)?w.jl:[];const has=new Set(A.map(x=>x&&x.t));const add=o.jl.filter(x=>x&&!has.has(x.t)&&!(fw>fo&&x.t<=fw));
     if(add.length){w.jl=A.concat(JSON.parse(JSON.stringify(add))).sort((x,y)=>x.t-y.t).slice(-300);ch=true}}
   /* 메모: 퀘스트 메모는 이긴 쪽에 없는 번호만 더함(지운 메모는 ''로 남겨 되살아나지 않음) · 지도 핀은 만든 시각(at)으로 합치고 지운 핀(x)은 양쪽에서 지움 */
   if(o.notes&&typeof o.notes==='object'){const a=o.notes,N=w.notes=w.notes&&typeof w.notes==='object'?w.notes:{};
@@ -294,9 +302,9 @@ function syFold(w,o){let ch=false;
 const gameNm=c=>String((c&&(c.fsName||c.name))||'').trim();
 const syNm=c=>{const n=gameNm(c).toLowerCase();return n?n+'|'+((c&&c.cls)||''):''};
 /* 합칠 때 남는 쪽(w)에 없는 기기 저장 자료를 지워지는 쪽(o)에서 채움 — 메모·퀘스트 체크 등은 syFold, 그 밖의 칸(종족·찜·계획 등)은 비었거나 없는 것만 */
-const CF_SKIP=new Set(['id','name','_t','dk','notes','jl','mq','dq','fq']);
+const CF_SKIP=new Set(['id','name','_t','dk','notes','jl','mq','dq','fq','fxT','fxQ']);
 const isObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
-function charFill(w,o){let ch=false;for(const k of Object.keys(o)){if(CF_SKIP.has(k)||SY_IMP.includes(k))continue;const a=w[k],b=o[k];if(b==null)continue;
+function charFill(w,o){let ch=false;for(const k of Object.keys(o)){if(CF_SKIP.has(k)||SY_IMP.includes(k)||(k==='gl'&&(w.fxT||0)!==(o.fxT||0)))continue;const a=w[k],b=o[k];if(b==null)continue;
     if(a==null||a===''||(Array.isArray(a)&&!a.length&&Array.isArray(b)&&b.length)||(isObj(a)&&!Object.keys(a).length&&isObj(b))){w[k]=JSON.parse(JSON.stringify(b));ch=ch||JSON.stringify(a)!==JSON.stringify(b);continue}
     if(isObj(a)&&isObj(b))for(const s2 in b)if(!(s2 in a)){a[s2]=JSON.parse(JSON.stringify(b[s2]));ch=true}}
   return ch}
@@ -664,27 +672,39 @@ function armAuto(){let ch=charFix();if(ch)charDedupNow();DB.list.forEach(c=>{con
    ① fsName이 다른 직업 캐릭터 이름이면 내 게임 이름(전투정보실 이름 · PC 파일 중 같은 직업 하나)으로 ② 이 직업이 못 끼는 템, 다른 직업 내 캐릭터가 끼는 템은 빼고
    전투정보실 같은 칸 템으로(빈 칸도 채움) ③ 다른 직업 캐릭터와 똑같은 가방·은행·골드는 비움 ④ PC에서는 내 게임 파일을 한 번 다시 읽게(fsRedo).
    바로잡은 기록은 불러온 시각을 1ms 올려 다른 기기의 섞인 기록보다 이기게 함(새로 읽은 게임 파일보다는 늘 짐). 내 파일로 바르게 불러온 기록(imported.cls·nm이 맞음)은 장비를 믿음 */
-function charFix(L){L=L||ui.fsList||[];let n=0;const msg=[];
-  (DB.list||[]).forEach(c=>{if(!c||!CINFO[c.cls])return;/* 전투정보실이 연결돼 있는데 아직 자료를 못 받았으면 받은 뒤(armAuto)에 — 내 게임 이름·장비를 거기서 알아냄 */if(c.arm&&(!ARM_OK||(ARML[c.arm]&&ARML[c.arm].ng>0&&!armHasFull(c.arm)&&ARMFX[c.arm]!==ARML[c.arm].checked/* 못 받은 판이면 기다리지 않음 */)))return;const A=c.arm?ARM[c.arm]:null;const AA=A&&A.cls===c.cls?A:null;const own=AA&&AA.name?String(AA.name).trim():'';
-    const oc=y=>!!(y&&y.cls&&y.cls!==c.cls);const others=(DB.list||[]).filter(y=>y&&y!==c&&oc(y));let bad=false;
-    const fn=String(c.fsName||'').trim();
-    if(fn&&fn!==own){const im=c.imported||{};
-      const wrong=others.some(y=>gameNm(y)===fn&&(!y.realm||!c.realm||y.realm===c.realm))||Object.values(ARML||{}).some(a=>oc(a)&&a.name===fn&&a.realm&&c.realm&&a.realm===c.realm)||L.some(x=>oc(x)&&x.name===fn)||(im.nm===fn&&oc(im));
-      if(wrong){let nm=own;if(!nm){const mine=L.filter(x=>x.cls===c.cls&&!(DB.list||[]).some(y=>y&&y!==c&&y.cls===c.cls&&gameNm(y)===x.name));if(mine.length===1)nm=mine[0].name}
-        if(nm)c.fsName=nm;else delete c.fsName;c.fsT=0;c.fsRedo=1;bad=true}}
-    const E=c.eq=c.eq||{};const im=c.imported||{};const trust=im.cls===c.cls&&im.nm&&im.nm===gameNm(c)&&!bad;
+function charFix(L){L=L||ui.fsList||[];let n=0;const msg=[];const list=(DB.list||[]).filter(c=>c&&CINFO[c.cls]);
+  /* 이 이름이 그 캐릭터 것인가: 앱 이름 · 전투정보실 이름(같은 직업) · 같은 직업 파일로 읽은 이름. 게임 파일 이름(fsName)만으로는 아님 —
+     섞인 쪽(사제)이 드루 이름을 fsName으로 갖고 있으면 예전엔 진짜 드루 캐릭터를 「섞인 쪽」으로 보고 드루 장비·가방·골드를 지웠음(사용자 2026-12-18 「사제 캐릭터만의 기록이 아니라」) */
+  const owns=(y,nm)=>{const B=y.arm&&ARM[y.arm],im=y.imported||{};return String(y.name||'').trim()===nm||!!(B&&B.cls===y.cls&&B.name===nm)||(im.cls===y.cls&&im.nm===nm)};
+  const oc=(c,y)=>!!(y&&y.cls&&y.cls!==c.cls);
+  /* ① 먼저 모두 살펴보고(누가 섞였는지) ② 그다음 고침 — 예전엔 목록 순서대로 고쳐서, 먼저 고친 캐릭터 기록이 다음 캐릭터 판단을 바꿨음(드루 가방을 지우고 사제가 드루 가방을 그대로 가짐) */
+  const plan=new Map();
+  list.forEach(c=>{/* 전투정보실이 연결돼 있는데 아직 자료를 못 받았으면 받은 뒤(armAuto)에 — 내 게임 이름·장비를 거기서 알아냄 */if(c.arm&&(!ARM_OK||(ARML[c.arm]&&ARML[c.arm].ng>0&&!armHasFull(c.arm)&&ARMFX[c.arm]!==ARML[c.arm].checked/* 못 받은 판이면 기다리지 않음 */)))return;const A=c.arm?ARM[c.arm]:null;const AA=A&&A.cls===c.cls?A:null;const own=AA&&AA.name?String(AA.name).trim():'';
+    const others=list.filter(y=>y!==c&&oc(c,y));let bad=false,wrong=false;
+    const fn=String(c.fsName||'').trim();const im=c.imported||{};
+    if(fn&&fn!==own&&!L.some(x=>x.name===fn&&x.cls===c.cls)/* 같은 직업 내 파일 이름이면 맞음 */){
+      wrong=others.some(y=>owns(y,fn)&&(!y.realm||!c.realm||y.realm===c.realm))||Object.values(ARML||{}).some(a=>oc(c,a)&&a.name===fn&&a.realm&&c.realm&&a.realm===c.realm)||L.some(x=>oc(c,x)&&x.name===fn)||(im.nm===fn&&oc(c,im));
+      if(wrong)bad=true}
+    const E=c.eq||{};const trust=im.cls===c.cls&&im.nm&&im.nm===gameNm(c)&&!wrong;
     const G={},byS={};if(AA&&AA.gear)for(const g of Object.values(AA.gear)){const s=ARM_SLOT[g.slot];if(s){byS[s]=g;G[s]=g.id}}
     const no=s=>{const it=IT.get(E[s]);return !!it&&!usable(it,c,60)&&E[s]!==G[s]};
     if(!trust&&Object.keys(E).some(no))bad=true;
-    if(!bad)return;
+    if(bad)plan.set(c,{own,others,wrong,G,byS,no})});
+  plan.forEach((p,c)=>{const {own,others,wrong,G,byS}=p;
+    if(wrong){let nm=own;if(!nm){const mine=L.filter(x=>x.cls===c.cls&&!list.some(y=>y!==c&&y.cls===c.cls&&gameNm(y)===x.name));if(mine.length===1)nm=mine[0].name}
+      if(nm)c.fsName=nm;else delete c.fsName}
+    c.fsT=0;c.fsRedo=1;/* PC에서 내 게임 파일을 한 번 다시 읽게(파일이 그대로여도) */
+    const E=c.eq=c.eq||{};const no=s=>{const it=IT.get(E[s]);return !!it&&!usable(it,c,60)&&E[s]!==G[s]};
+    /* 다른 직업 캐릭터 것으로 볼 기록은 섞이지 않은 캐릭터 것만 — 둘 다 섞였으면 어느 쪽 것인지 몰라 건드리지 않음(PC 게임 파일로 다시 맞춤) */
+    const clean=others.filter(y=>!plan.has(y));
     let gone=0;
-    {const oth=new Set();others.forEach(y=>{Object.values(y.eq||{}).forEach(i=>oth.add(+i));const B=y.arm&&ARM[y.arm];if(B&&B.gear)Object.values(B.gear).forEach(g=>oth.add(+g.id))});
+    {const oth=new Set();clean.forEach(y=>{Object.values(y.eq||{}).forEach(i=>oth.add(+i))});others.forEach(y=>{const B=y.arm&&ARM[y.arm];if(B&&B.cls===y.cls&&B.gear)Object.values(B.gear).forEach(g=>oth.add(+g.id))});
       c.eqv=c.eqv||{};for(const s of Object.keys(E)){if(no(s)||(oth.has(+E[s])&&E[s]!==G[s])){delete E[s];delete c.eqv[s];gone++}}
       for(const s in byS){if(E[s])continue;if(s==='off'&&E.main&&(IT.get(E.main)||{}).sl==='2h')continue;const g=byS[s];const base=IT.get(g.id);const it=armItem(g);if(!usable(it,c,60))continue;E[s]=g.id;delete c.eqv[s];if(base){const gs=armSt(g);if(varDiff(base,g.nm,gs))c.eqv[s]={id:g.id,nm:g.nm,st:gs}}}
       if(G.main&&IT.get(G.main)&&IT.get(G.main).sl==='2h'&&E.main===G.main)delete E.off}
-    ['bag','bank','gold'].forEach(k=>{const v=c[k];if(v==null||(typeof v==='object'&&!Object.keys(v).length)||(typeof v==='number'&&!v))return;if(others.some(y=>JSON.stringify(y[k])===JSON.stringify(v)))c[k]=null});
-    if(AA&&+AA.level>0)c.lv=Math.max(1,Math.min(60,+AA.level));
-    c.imported=Object.assign({},c.imported||{},{t:impT(c)+1,cls:c.cls,nm:gameNm(c)});c.fsRedo=1;
+    ['bag','bank','gold'].forEach(k=>{const v=c[k];if(v==null||(typeof v==='object'&&!Object.keys(v).length)||(typeof v==='number'&&!v))return;if(clean.some(y=>JSON.stringify(y[k])===JSON.stringify(v)))c[k]=null});
+    const AA=c.arm&&ARM[c.arm]&&ARM[c.arm].cls===c.cls?ARM[c.arm]:null;if(AA&&+AA.level>0)c.lv=Math.max(1,Math.min(60,+AA.level));
+    c.imported=Object.assign({},c.imported||{},{t:impT(c)+1,cls:c.cls,nm:gameNm(c)});
     n++;msg.push(gameNm(c)+(gone?' 장비 '+gone+'칸':''))});
   if(n){saveRaw();syQueue();setTimeout(()=>toast('🧹 '+msg.join(' · ')+' — 다른 직업 캐릭터 기록이 섞여 있어서 바로잡았어요'),900)}
   return n}
@@ -9031,13 +9051,45 @@ async function fsLoad(repick,silent){try{let h=repick?null:await idbH('get');
     toast('애드온 파일 찾는 중…');const L=await fsTO(fsScan(h),30000);ui.fsList=L;ui.fsDir=h.name;ui.fsListAt=Date.now();
     if(!L.length){ui.sheet='imp';ui.fsMsg='「'+h.name+'」 폴더에서 애드온 저장 파일을 못 찾았어요. 내 PC의 와우 설치 폴더(배틀넷 앱 → 와우 → 톱니바퀴 → 「탐색기에서 보기」로 찾을 수 있어요)나 그 안의 WTF 폴더를 골라 주세요. 게임에서 /reload 를 한 번 해야 파일이 생겨요.';rerender(true);return}
     fsAutoSet(true);ui.fsNeed=false;
-    const c=me();if(silent){await fsAuto(true);rerender(true);return}const nm=c&&(c.fsName||c.name);/* 지금 캐릭터 파일(이름·직업이 같은 것) 먼저, 없으면 같은 직업 파일 — 예전엔 못 찾으면 가장 최근 파일(다른 직업 캐릭터일 수 있음)을 골라 둬서 그대로 적용하기 쉬웠음 */let i=L.findIndex(x=>nm&&x.name===nm&&(!x.cls||!c.cls||x.cls===c.cls));if(i<0&&c)i=L.findIndex(x=>x.cls===c.cls);fsPick(Math.max(0,i))}
+    const c=me();if(silent){await fsAuto(true);rerender(true);return}/* 지금 캐릭터 파일(이름·직업이 같은 것, fsFind) 먼저, 없으면 같은 직업 파일 — 예전엔 못 찾으면 가장 최근 파일(다른 직업 캐릭터일 수 있음)을 골라 둬서 그대로 적용하기 쉬웠음 */let i=c?L.indexOf(fsFind(c,L)):-1;if(i<0&&c)i=L.findIndex(x=>x.cls===c.cls);fsPick(Math.max(0,i))}
   catch(e){if(e&&e.name==='AbortError')return;if(e&&e.name==='FsTimeout'){ui.fsList=null;ui.fsNeed='stuck';rerender(true);toast('와우 폴더가 응답하지 않아요 · 위 버튼으로 폴더를 다시 골라 주세요');return}toast('파일을 못 읽었어요: '+((e&&e.message)||e))}}
 function fsPick(i){const x=(ui.fsList||[])[i];if(!x)return;ui.fsCur=i;ui.fsMsg='';ui.fsPickCode=x.code;ui.fsPickT=x.t;ui.sheet='imp';ui.impraw=x.code;ui.imp=impParse(x.code);if(!QDB)qdbLoad();rerender(true)}
 /* 🔄 PC 자동 맞춤: 게임에서 /reload·접속 종료 → 브라우저로 돌아오면 저장 파일이 바뀌었는지 보고 저절로 불러옴 */
 const fsAutoOn=()=>{if(QA)return false;try{return localStorage.getItem('wowf_fsauto')!=='0'}catch(e){return true}};
 function fsAutoSet(v){if(QA)return;try{localStorage.setItem('wowf_fsauto',v?'1':'0')}catch(e){}}
 let fsBusy=false,fsLastChk=0;
+/* 이 캐릭터의 게임 이름 후보: 게임 파일 이름(fsName) · 전투정보실 이름(같은 직업) · 마지막으로 바르게 읽은 파일 이름 · 앱 이름 */
+function fsNames(c){const A=c&&c.arm&&ARM[c.arm],im=(c&&c.imported)||{};return [...new Set([c.fsName,A&&A.cls===c.cls?A.name:'',im.cls===c.cls?im.nm:'',c.name].map(s=>String(s||'').trim()).filter(Boolean))]}
+/* 이 캐릭터의 게임 파일 찾기. 서버 이름은 맞는 게 먼저지만, 다른 캐릭터 파일을 읽어 서버 이름까지 바뀐 기록이 있어(사용자 2026-12-18 사제 ← 드루 파일 —
+   그래서 사제 자기 파일을 못 찾아 가방·골드가 빈 채였음) 같은 이름·직업 파일이 하나뿐이면 서버가 달라도 그 파일.
+   loose: 다시 맞출 캐릭터면 이름이 안 맞아도 같은 직업 파일이 하나뿐이고 다른 캐릭터 것이 아니면 그 파일 */
+function fsFind(c,L,loose){if(!c||!L||!L.length)return null;const okC=y=>!y.cls||!c.cls||y.cls===c.cls;const N=fsNames(c);
+  for(const nm of N){const M=L.filter(y=>y.name===nm&&okC(y));const x=M.find(y=>!y.realm||!c.realm||y.realm===c.realm)||(M.length===1?M[0]:null);if(x)return x}
+  if(!loose||!c.cls)return null;const mine=L.filter(y=>y.cls===c.cls&&!(DB.list||[]).some(z=>z&&z!==c&&z.cls===c.cls&&fsNames(z).includes(y.name)));return mine.length===1?mine[0]:null}
+/* 한 번 PC 게임 파일로 모두 다시 맞추기(사용자 2026-12-18 「가방 기록도 안 맞고 다 바뀐 거 같아」): 캐릭터마다 자기 파일을 다시 읽고,
+   다른 캐릭터 파일이 섞여 들어온 캐릭터는 그 파일에서 온 끝낸 퀘스트·평판·전문기술·경험치·골드 기록·일지를 뺌 */
+const FX_K='wfh_fx1218';
+function fxDue(){if(QA)return false;try{return localStorage.getItem(FX_K)!=='1'}catch(e){return false}}
+/* 섞여 들어온 파일 찾기: 내 게임엔 없는데 내 기록엔 있는 그 파일 퀘스트가 대부분이면(10개 중 6개 이상, 3개 이상) 그 파일이 섞였던 것 */
+function fxSrc(c,P,L,me){const own=new Set(P.done);const out=[];
+  for(const x of L){if(x===me||!x.code||(x.name===me.name&&x.cls===me.cls))continue;let Q;try{Q=impParse(x.code)}catch(e){Q=null}if(!Q||Q.cut||!Q.done.length)continue;
+    const D=Q.done.filter(id=>!own.has(id));if(D.length<3)continue;const hit=D.filter(id=>c.mq&&c.mq[id]).length;if(hit>=3&&hit>=D.length*.6)out.push({x,Q,D})}
+  return out}
+/* 다른 직업 퀘스트가 내 기록에 있으면(내 게임엔 없음) 섞였다는 표시 */
+function fxClsQ(c,P){const own=new Set(P.done),b=CLS_BIT[c.cls]||0;if(!b||typeof D_QCR==='undefined')return 0;let n=0;for(const id in c.mq||{}){const r=D_QCR[id];if(r&&r[0]>0&&!(r[0]&b)&&!own.has(+id))n++}return n}
+/* 섞인 캐릭터를 자기 파일로 다시 덮기 전: 파일에서 오는 칸을 비워 두어 내 파일에 없는 칸(드루 평판·전문기술·경험치 등)이 남지 않게,
+   섞였던 파일에서 온 끝낸 퀘스트·골드 기록·일지 줄은 뺌(그 뒤 impApply가 내 파일 것을 넣음) → 뺀 퀘스트 수 */
+function fxFix(c,P,S){['ql','qp','rep','repT','repSrc','profLv','profs','taxi','wsk','xp','sess','gold','bag','bank'].forEach(k=>{delete c[k]});
+  const own=new Set(P.done);const rm={};let nq=0;
+  const out=id=>{if(c.mq&&c.mq[id]&&!own.has(+id)){delete c.mq[id];if(c.dq)delete c.dq[id];rm[id]=1;nq++}};
+  S.forEach(s=>s.D.forEach(out));
+  /* 섞였던 파일이 이 PC에 없어도: 다른 직업 퀘스트(이 직업은 못 받음)는 내 게임에 없으면 뺌 */const b=CLS_BIT[c.cls]||0;if(b&&typeof D_QCR!=='undefined')Object.keys(c.mq||{}).forEach(id=>{const r=D_QCR[id];if(r&&r[0]>0&&!(r[0]&b))out(id)});
+  const others=(DB.list||[]).filter(y=>y&&y!==c&&y.cls!==c.cls);const srcGold=new Set(S.map(s=>s.Q.gold).filter(g=>g>0));
+  /* 골드 기록: 섞였던 파일 골드와 같거나, 다른 직업 캐릭터가 같은 무렵(1시간 안) 똑같은 골드였던 점은 그 캐릭터 것 */
+  if(Array.isArray(c.gl))c.gl=c.gl.filter(e=>!(Array.isArray(e)&&e[1]>0&&(srcGold.has(e[1])||others.some(y=>Array.isArray(y.gl)&&y.gl.some(z=>Array.isArray(z)&&z[1]===e[1]&&Math.abs(z[0]-e[0])<=3600)))));
+  /* 플레이 일지: 다른 직업 캐릭터 일지에 같은 무렵(2시간 안) 레벨·경험치·접속 시간까지 똑같은 줄이 있으면 그 캐릭터 파일에서 온 줄 */
+  if(Array.isArray(c.jl))c.jl=c.jl.filter(e=>!(e&&others.some(y=>Array.isArray(y.jl)&&y.jl.some(z=>z&&z.lv===e.lv&&z.xp===e.xp&&z.ss===e.ss&&z.sx===e.sx&&(z.ss>0||z.xp!=null)&&Math.abs(z.t-e.t)<2*3600e3))));
+  c.fxT=Date.now();c.fxQ=Object.assign({},c.fxQ||{},rm);return nq}
 /* 저장해 둔 와우 폴더가 응답을 안 할 때가 있음(크롬이 그 폴더를 다시 못 잡으면 queryPermission·entries가 끝나지 않음 — 11/24 사용자 크롬에서 재현).
    그러면 fsBusy가 영영 풀리지 않아 자동 맞춤이 조용히 멈췄음 → 정해진 시간이 넘으면 「멈춤」으로 보고 폴더를 다시 고르게 함 */
 const fsTO=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(Object.assign(new Error('폴더가 응답하지 않아요'),{name:'FsTimeout'})),ms))]);
@@ -9052,24 +9104,28 @@ async function fsAuto(force){if(!FSA||!fsAutoOn()||fsBusy||(ui.fsNeed==='stuck'&
       if(st!=='granted'){if(!ui.fsNeed){ui.fsNeed=true;rerender(true)}return}
       L=await fsTO(fsScan(h),30000);ui.fsList=L;ui.fsDir=h.name;ui.fsListAt=Date.now()}
     charFix(L);/* fsName이 다른 직업 캐릭터 파일을 가리키던 기록 먼저 바로잡기(사용자 2026-12-18) */
-    const snap=JSON.stringify(DB);const got=[],alt=[];let any=false;
+    const snap=JSON.stringify(DB);const got=[],alt=[],fixed=[];let any=false;const fx=fxDue();
     const ids=[c0.id,...DB.list.filter(y=>y&&y.id!==c0.id).map(y=>y.id)];
-    for(const id of ids){let c=DB.list.find(y=>y.id===id);if(!c)continue;const nm=c.fsName||c.name;if(!nm)continue;
-      const x=L.find(y=>y.name===nm&&(!y.realm||!c.realm||y.realm===c.realm)&&(!y.cls||!c.cls||y.cls===c.cls));if(!x||!x.fh)continue;
-      const f=await fsTO(x.fh.getFile(),4000);const ft=f.lastModified;if(ft<=(c.fsT||0))continue;
-      if(ft<impT(c)-60e3&&!c.fsRedo){c.fsT=ft;any=true;continue}/* 코드를 붙여 넣는 등 이 파일보다 늦게 받은 게 있음 */
+    for(const id of ids){let c=DB.list.find(y=>y.id===id);if(!c)continue;const redo=!!c.fsRedo||fx;
+      const x=fsFind(c,L,redo&&!!(c.fsT||c.imported||c.fsRedo));if(!x||!x.fh)continue;const nm=x.name;
+      const f=await fsTO(x.fh.getFile(),4000);const ft=f.lastModified;if(ft<=(c.fsT||0)&&!redo)continue;
+      if(ft<impT(c)-60e3&&!redo){c.fsT=ft;any=true;continue}/* 코드를 붙여 넣는 등 이 파일보다 늦게 받은 게 있음 */
       const t=await fsTO(f.text(),4000);const m=t.match(/\["last"\]\s*=\s*"((?:[^"\\]|\\[\s\S])*)"/);if(!m)continue;
       /* 읽는 사이 다른 탭이 저장해 기록이 바뀌었을 수 있어 지금 기록의 같은 캐릭터를 다시 잡음 */c=DB.list.find(y=>y.id===id);if(!c)continue;
       const code=luaStr(m[1]);x.code=code;x.t=ft;const P=impParse(code);if(!P||P.name!==nm||impClsBad(P,c)){c.fsT=ft;any=true;continue}/* 다른 직업 파일은 안 넣음 */
       const cur=id===c0.id,A=ARM[c.arm];/* 전투정보실이 이 파일보다 새것이거나, 부캐를 앱에서 이 파일 뒤에 고쳤으면 장비·특성은 그대로 */const old=!!(A&&armRepT(A)>ft+10*60e3)||(!cur&&ft<(c._t||0)-60e3);
-      const lv0=c.lv;const r=impApply(c,P,{eq:!old,sp:false,tl:old?false:undefined,ft});c.fsT=ft;delete c.fsRedo;any=true;
+      /* 다시 맞출 캐릭터: 다른 캐릭터 파일이 섞였던 흔적(그 파일 퀘스트 · 다른 직업 퀘스트 · 바로잡기 표시)이 있으면 그 기록부터 빼고 내 파일로 */
+      const S=redo&&!P.cut&&P.done.length?fxSrc(c,P,L,x):[];const mix=!P.cut&&(S.length>0||c.fsRedo===1||(redo&&fxClsQ(c,P)>0));const nq=mix?fxFix(c,P,S):0;
+      const lv0=c.lv;const r=impApply(c,P,{eq:!old,sp:false,tl:old?false:undefined,ft});c.fsT=ft;delete c.fsRedo;any=true;if(nm!==c.name)c.fsName=nm;else delete c.fsName;
+      if(mix)fixed.push(nm+(nq?'(다른 캐릭터 퀘스트 '+nq+'개 뺌)':''))
       if(old&&A&&+A.level>c.lv)c.lv=+A.level;if(!cur&&c.lv<lv0)c.lv=lv0;/* 부캐 레벨은 오래된 파일로 내려가지 않게 */
       if(id===c0.id){if(c.lv>lv0)got.push(c.lv+'레벨');if(r.n)got.push('끝낸 퀘스트 +'+r.n);if(!P.thin||P.log.length)got.push('퀘스트창 '+P.log.length+'개')}else alt.push(c.name)}
+    if(fx)try{localStorage.setItem(FX_K,'1')}catch(e){}
     if(!any)return;
     charDedupNow();/* 부캐 알림으로 같은 캐릭터가 하나 더 생겼으면 바로 합침 */
     if(ARM_OK)armAuto();/* 파일이 전투정보실보다 오래됐으면 전투정보실 평판을 다시 얹음 */
-    save();rerender(true);if(!got.length&&!alt.length)return;
-    toastUndo('🎮 게임 파일에서 맞췄어요 · '+got.concat(alt.length?['부캐 '+alt.slice(0,3).join(', ')+(alt.length>3?' 외 '+(alt.length-3)+'명':'')]:[]).join(' · '),()=>{const o=JSON.parse(snap);Object.keys(DB).forEach(k=>delete DB[k]);Object.assign(DB,o);save();rerender(true);toast('되돌렸어요')},true)}
+    save();rerender(true);if(!got.length&&!alt.length&&!fixed.length)return;
+    toastUndo((fixed.length?'🧹 섞인 기록을 게임 파일로 되돌렸어요 · '+fixed.join(' · ')+(got.length||alt.length?' · ':''):'🎮 게임 파일에서 맞췄어요 · ')+got.concat(alt.length?['부캐 '+alt.slice(0,3).join(', ')+(alt.length>3?' 외 '+(alt.length-3)+'명':'')]:[]).join(' · '),()=>{const o=JSON.parse(snap);Object.keys(DB).forEach(k=>delete DB[k]);Object.assign(DB,o);save();rerender(true);toast('되돌렸어요')},true)}
   catch(e){if(e&&e.name==='FsTimeout'){ui.fsList=null;if(ui.fsNeed!=='stuck'){ui.fsNeed='stuck';rerender(true)}}}finally{fsBusy=false}}
 function fsNeedBar(){return FSA&&ui.fsNeed==='stuck'&&fsAutoOn()?'<button class="fsneed" data-a="fsload" data-k="reauto">🔄 게임 파일 자동 맞춤이 멈췄어요 — 와우 폴더를 한 번 다시 골라 주세요 <small>World of Warcraft 폴더를 고르면 다음부터 다시 저절로 맞춰요</small></button>':FSA&&ui.fsNeed&&fsAutoOn()?'<button class="fsneed" data-a="fsload" data-k="auto">🔄 게임 파일 자동 맞춤을 다시 켜려면 눌러 주세요 <small>브라우저를 새로 열면 한 번 허락이 필요해요</small></button>':''}
 function fsBox(){if(!FSA)return '';const L=ui.fsList||[];let h='<div class="card fsimp"><h3>📂 PC에서 바로 불러오기 <small class="mute">크롬·엣지</small></h3>';
