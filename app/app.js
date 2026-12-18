@@ -9004,8 +9004,8 @@ function navLog(){const k=ui.tab+(ui.tab==='quest'?'/'+(ui.qmode||''):ui.tab==='
 function render(){{const c1=me();/* 던전 탭을 탭 단추 말고 다른 길(레벨업 계획에 넣기·동선 지도·단축키)로 떠나도 탭 단추와 같게: 이 창에서 도는 던전으로(없으면 비움) */if(ui._ptab==='dungeon'&&ui.tab!=='dungeon'&&c1)ui.dg=dgRunOf(c1);ui._ptab=ui.tab}if(ui.sheet!=='chars')ui.delAsk=0;if(ui.tab!=='quest')ui.amForce=0;/* 지우기 「한 번 더」는 캐릭터 창이 열려 있는 동안만 */{const c0=me();if(c0&&ui._ifc!==c0.id){/* 다른 캐릭터로 바뀌면(첫 그리기는 빼고) 앞 캐릭터가 보던 화면 상태를 비움 — 예전엔 둘째 특성 보기·특성 보기 칩·고른 특성 칸·비교 점수 기준·열린 장비 칸·얻는 곳 칩·여정에서 고른 지역·퀘스트 지도 위치/고른 퀘스트가 다른 캐릭터로 넘어갔음 */if(ui._ifc!=null){ui.dsp=null;ui.tlv=null;ui.tsel=null;ui.cmpsp=null;ui.gslot=null;ui.upf=null;ui.pz=null;ui.am=null;ui.amq=null;ui.amstep=0;ui.amseq=null;ui.amsel=null;ui.amzone=null;ui.amhub=null;/* 메모 줄로 연 「이번만 우리 지도」(amForce)도 앞 캐릭터 것 — 예전엔 게임 지도 모양 캐릭터로 바꿔도 우리 지도가 남았음 */ui.amForce=0;/* 마을별 지역 칩·펼침, 던전 풀 짜기(지금 풀·여러 풀 고르기·풀 메뉴 — dmD를 비워 던전 초기화를 다시 돌림), 앞 캐릭터에 묶인 되돌리기 알림도 */ui.rz=null;ui.hall=false;ui.hopen={};ui.hfocus=null;ui.dmD=null;ui.mdSel=null;ui.dpMenu=null;{let n=0;document.querySelectorAll('.toast.undo[data-cid]').forEach(e=>{e.remove();n=1});if(n)syHold=0}}ui._ifc=c0.id;ui.ifil=c0.ifil||'ok'}/* 캐릭터나 레벨이 바뀌면 지도·옆 화면이 쓰는 동선(ui._st)도 새로 — 예전엔 다른 캐릭터로 바꿔도 지도에 예전 캐릭터 동선이 남았음 */if(c0){const k=c0.id+':'+c0.lv+':'+c0.race+':'+c0.cls;if(ui._stk!==k){ui._stk=k;ui._st=null}}}/* 퀘스트 탭 칩 줄(옆으로 밀기): 다시 그리기 전 밀어 둔 위치 기억 */ui._qcs=document.querySelector('#app.t-quest')?[...document.querySelectorAll('#app.t-quest .chips')].map(e=>e.scrollLeft):null;const app=$('#app');{const t=document.querySelector('.ttip');if(t)t.style.display='none'}const c=me();app.className='t-'+(c&&!ui.onb?ui.tab:'onb')+(ui.tab==='quest'?' q-'+(ui.qmode||'route'):'');if(ui._tin){app.className+=' tin-'+ui._tin;ui._tin=null}
   if(ui.onb||!c){if(!ui.onb)ui.onb={name:'',race:'',cls:'',spec:'',lv:1};setTabs(false);app.innerHTML=(QA?QABAR:'')+onboard()+(ui.sheet==='bkask'?'<div class="sheet-bg" data-a="bg"><div class="sheet"><div class="grab"></div>'+bkAskSheet()+'</div></div>':'');return}
   dRetry();let v='';if(ui.tab==='home')v=home(c);else if(ui.tab==='gear')v=gear(dspView(c));else if(ui.tab==='quest')v=quest(c);else if(ui.tab==='dungeon')v=dungeon(c);else if(ui.tab==='ah')v=ahPage(c);else if(ui.tab==='prof')v=profPage(c);else v=klass(c);
-  app.innerHTML=hIco(topBar(c)+(PVP&&!QA?'<div class="pvbar"><b>🧪 새 화면 미리보기</b><span>여기서 바꾼 건 실제 앱에 안 들어가요</span><button class="lnk" data-a="pvreset">실제 기록 다시 가져오기</button><a href="./">실제 앱 ›</a></div>':QA?QABAR:'')+fsNeedBar()+v+'<p class="foot">자료: <a href="https://forg.gg/forever" target="_blank" rel="noopener">forg.gg</a> (와우헤드 포에버·Questie 정리) · 입력한 내용은 이 기기에만 저장돼요<br><span class="bld">사이트 업데이트 '+BUILD+'</span></p>'
-    +(ui.sheet?'<div class="sheet-bg" data-a="bg"><div class="sheet"><div class="grab"></div>'+(ui.sheet==='chars'?charsSheet():ui.sheet==='stuck'?stuckSheet(c):ui.sheet==='imp'?impSheet(c):ui.sheet==='wfr'?wfrSheet(c):ui.sheet.startsWith('note:')?noteSheet(c,ui.sheet.slice(5)):ui.sheet==='bkask'?bkAskSheet():ui.sheet.startsWith('info:')?infoSheet(c,ui.sheet.slice(5)):ui.sheet.startsWith('q:')?questSheet(c,ui.sheet.slice(2)):ui.sheet.startsWith('dgend:')?dgEndSheet(c,ui.sheet.slice(6)):ui.sheet.startsWith('cmp:')?cmpSheet(c,ui.sheet.split(':')[1],ui.sheet.split(':')[2]):slotSheet(ui.tab==='gear'?dspView(c):c,ui.sheet.slice(5)))+'</div></div>':''))
+  app.innerHTML=hIco(topBar(c)+(PVP&&!QA?'<div class="pvbar"><b>🧪 새 화면 미리보기</b><span>여기서 바꾼 건 실제 앱에 안 들어가요</span><button class="lnk" data-a="pvreset">실제 기록 다시 가져오기</button><a href="./">실제 앱 ›</a></div>':QA?QABAR:'')+fsNeedBar()+v+fBtns()+'<p class="foot">자료: <a href="https://forg.gg/forever" target="_blank" rel="noopener">forg.gg</a> (와우헤드 포에버·Questie 정리) · 입력한 내용은 이 기기에만 저장돼요<br><span class="bld">사이트 업데이트 '+BUILD+'</span></p>'
+    +(ui.sheet?'<div class="sheet-bg" data-a="bg"><div class="sheet"><div class="grab"></div>'+(ui.sheet==='news'?newsSheet(c):ui.sheet==='chars'?charsSheet():ui.sheet==='stuck'?stuckSheet(c):ui.sheet==='imp'?impSheet(c):ui.sheet==='wfr'?wfrSheet(c):ui.sheet.startsWith('note:')?noteSheet(c,ui.sheet.slice(5)):ui.sheet==='bkask'?bkAskSheet():ui.sheet.startsWith('info:')?infoSheet(c,ui.sheet.slice(5)):ui.sheet.startsWith('q:')?questSheet(c,ui.sheet.slice(2)):ui.sheet.startsWith('dgend:')?dgEndSheet(c,ui.sheet.slice(6)):ui.sheet.startsWith('cmp:')?cmpSheet(c,ui.sheet.split(':')[1],ui.sheet.split(':')[2]):slotSheet(ui.tab==='gear'?dspView(c):c,ui.sheet.slice(5)))+'</div></div>':''))
   setTabs(true);
   if(ui.side&&c)app.insertAdjacentHTML('beforeend','<div class="sidev">'+sideView(c)+'</div>');
   if(ui.tab==='quest'&&ui.qmode==='atlas')amInit();if(me()&&!ui.onb)navLog();fitsCheck();mmFix();pvtbFade();qChipsFix();topH()}
@@ -9731,3 +9731,42 @@ function stGlow(n,on){const map=document.querySelector('.rmap');if(!map)return;c
 document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('.nxr3[data-st]');if(!r)return;const n=r.dataset.st;ui._stsel=ui._stsel===n?null:n;stGlow(ui._stsel||0,ui._stsel?'tap':false)});
 document.addEventListener('mouseover',e=>{if(!isPC())return;const r=e.target.closest&&e.target.closest('.nxr3[data-st]');if(r)stGlow(r.dataset.st,'hover')});
 document.addEventListener('mouseout',e=>{if(!isPC())return;const r=e.target.closest&&e.target.closest('.nxr3[data-st]');if(r&&!(e.relatedTarget&&r.contains(e.relatedTarget)))stGlow(ui._stsel||0,ui._stsel?'hover':false)});
+/* ===== 🆕 새 소식 (2026-12-18 사용자 「1번부터 5번」 중 ② 새 소식 카드) =====
+   소식은 data/news.json(적는 법 data/news.md) → build.py가 D_NEWS로 넣음.
+   앱을 열 때 안 본 줄만 카드로 한 번 띄우고(본 줄은 「묶음 id|줄 이름」으로 이 기기에 기억), 맨 아래 「🆕 새 소식」에서 지난 소식 다시 보기.
+   이 칸 함수는 render()가 첫 그리기 때 부르므로 위로 끌어올려지는 function만 씀(const는 아직 안 만들어진 때라 안 됨) */
+function newsP(){return typeof D_NEWS!=='undefined'&&D_NEWS&&Array.isArray(D_NEWS.posts)?D_NEWS.posts:[]}
+function newsKey(p,it){return p.id+'|'+it.t}
+function newsSt(){try{const o=JSON.parse(localStorage.getItem(LSK('wfh_news'))||'null');return o&&Array.isArray(o.s)?o:null}catch(e){return null}}
+/* 안 본 소식 묶음 — 본 기록이 아예 없으면(새 소식 카드 전부터 쓰던 사람) 최근 두 묶음만 */
+function newsUnseen(){const P=newsP(),st=newsSt();if(!st)return P.slice(0,2).map(p=>({p,items:p.items}));const S=new Set(st.s);return P.map(p=>({p,items:p.items.filter(it=>!S.has(newsKey(p,it)))})).filter(g=>g.items.length)}
+function newsMark(){const s=[];newsP().forEach(p=>p.items.forEach(it=>s.push(newsKey(p,it))));try{localStorage.setItem(LSK('wfh_news'),JSON.stringify({s:s.slice(0,500),at:Date.now()}))}catch(e){}}
+function newsDay(id){const m=String(id).match(/^\d{4}-(\d\d)-(\d\d)/);return m?(+m[1])+'/'+(+m[2]):id}
+/* 맨 아래(사이트 업데이트 위) 단추 줄 — 단추를 더 넣을 땐 이 배열에 하나 더 */
+function fBtns(){const b=[newsBtn()].filter(Boolean);return b.length?'<div class="fbtns">'+b.join('')+'</div>':''}
+function newsBtn(){const P=newsP();if(!P.length)return '';const n=newsUnseen().reduce((a,g)=>a+g.items.length,0);
+  return '<button class="fbtn" data-a="news"><span class="fbi">🆕</span><b>새 소식</b><small>'+newsDay(P[0].id)+'</small>'+(n?'<i class="nwdot">'+n+'</i>':'')+'</button>'}
+function newsSheet(c){const P=newsP();const K={new:['새 기능','n'],fix:['고침','f'],data:['자료','d']};
+  const row=it=>{const k=K[it.k]||K.new;const r='<span class="nwi">'+esc(it.i)+'</span><span class="nwt"><b>'+esc(it.t)+' <i class="nwk '+k[1]+'">'+k[0]+'</i></b>'+(it.x?'<small>'+esc(it.x)+'</small>':'')+'</span>';
+    return it.g?'<button class="nwr" data-a="newsgo" data-k="'+esc(it.g)+'">'+r+'<span class="nwg">›</span></button>':'<div class="nwr">'+r+'</div>'};
+  const grp=(p,L,neu)=>'<div class="nwp"><div class="nwph"><b>'+newsDay(p.id)+'</b><span>'+esc(p.t)+'</span>'+(neu?'<i class="nwnew">새로</i>':'')+'</div><div class="nwl">'+L.map(row).join('')+'</div></div>';
+  let h='<div class="sh"><h2>🆕 새 소식</h2><button class="x" data-a="close">✕</button></div><div class="nws">';
+  if(ui.newsPop){/* 열 때 뜬 카드: 그때 안 본 줄만 */h+=ui.newsPop.map(g=>{const p=P.find(x=>x.id===g.id);return p?grp(p,p.items.filter(it=>g.ks.includes(it.t)),false):''}).join('')
+    +'<div class="nwf"><button class="btn full" data-a="close">확인</button><button class="lnk" data-a="newsall">지난 소식 모두 보기 ›</button></div>'}
+  else{const U=ui.newsNew||[];h+=P.slice(0,3).map(p=>grp(p,p.items,U.includes(p.id))).join('')+(P.length>3?'<details class="nwold"><summary>이전 소식 '+(P.length-3)+'개</summary>'+P.slice(3).map(p=>grp(p,p.items,U.includes(p.id))).join('')+'</details>':'')}
+  return h+'</div>'}
+/* 열 때 한 번: 캐릭터가 없는 첫 사용자는 지난 소식을 본 것으로 · 다른 창(연동·옆 화면 등)이 열려 있으면 이번엔 안 띄움 */
+function newsBoot(n){if(!newsP().length)return;if(!DB.list.length){if(!newsSt())newsMark();return}
+  const U=newsUnseen();if(!U.length)return;
+  if(document.hidden){if(!n)document.addEventListener('visibilitychange',function f(){if(!document.hidden){document.removeEventListener('visibilitychange',f);setTimeout(()=>newsBoot(1),600)}});return}
+  if(!me()||ui.onb||ui.sheet||ui.side||ui.dfs||ui.amfull||PVP&&!QA)return;
+  ui.newsPop=U.map(g=>({id:g.p.id,ks:g.items.map(it=>it.t)}));ui.newsNew=null;newsMark();ui.sheet='news';rerender(true)}
+setTimeout(()=>newsBoot(0),900);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,k=b.dataset.k||'';
+  if(a==='news'){const U=newsUnseen();ui.newsNew=U.map(g=>g.p.id);if(U.length)newsMark();ui.newsPop=null;ui.sheet='news';rerender(true);return}
+  if(a==='newsall'){ui.newsPop=null;ui.newsNew=[];rerender(true);const s=document.querySelector('.sheet');if(s)s.scrollTop=0;return}
+  if(a==='newsgo'){const [t,sb]=k.split(':');if(!TABS.some(x=>x[0]===t))return;ui.sheet=null;ui.newsPop=null;
+    if(t==='dungeon'){if(sb)ui.dtab=sb;ui.tab='dungeon';ui.amback=null;qdbLoad();dggLoad();render();window.scrollTo(0,0);return}
+    /* 나머지는 홈의 칸 바로 가기(mgo)와 같은 길 — 장비 칸·홈 칸·전문기술·경매장·퀘스트 칸까지 맞춰 줌 */
+    const m=document.createElement('button');m.dataset.a='mgo';m.dataset.k=k;m.hidden=true;document.body.appendChild(m);m.click();m.remove();if(ui.tab!==t){ui.tab=t;render();window.scrollTo(0,0)}return}
+});

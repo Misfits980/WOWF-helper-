@@ -3529,6 +3529,39 @@ data = '\n'.join([
 (ROOT / 'app-data.js').write_text(data, encoding='utf-8')
 ver = hashlib.md5(data.encode()).hexdigest()[:8]
 app = rd(A / 'app.js') + '\n' + rd(A / 'gearcalc.js'); css = rd(A / 'style.css') + ('\n' + rd(A / 'theme.css') if (A / 'theme.css').exists() else '')
+# 🆕 새 소식 (data/news.json, 적는 법 data/news.md) — 작아서 index.html에 넣음: 소식만 바꿔도 무거운 app-data.js는 그대로
+def _news():
+    p = ROOT / 'data' / 'news.json'
+    if not p.exists():
+        return {'posts': []}
+    d = json.loads(p.read_text(encoding='utf-8'))
+    TAB = {'home', 'gear', 'quest', 'dungeon', 'class', 'prof', 'ah'}
+    SUB = {'gear': {'up', 'rm', 'bag', 'cmp', 'fr', 'raid', 'ench'}, 'dungeon': {'route', 'loot', 'quest'}}
+    out, ids = [], set()
+    for po in d.get('posts', []):
+        pid = str(po.get('id', ''))
+        if not re.fullmatch(r'\d{4}-\d\d-\d\d(-[2-9])?', pid) or pid in ids:
+            raise SystemExit(f'data/news.json: 묶음 id가 이상해요(YYYY-MM-DD, 둘째부터 -2~-9, 겹치면 안 됨): {pid!r}')
+        ids.add(pid)
+        its, tt = [], set()
+        for it in po.get('items', []):
+            k, g, t = it.get('kind', 'new'), str(it.get('go', '') or ''), str(it.get('title', '')).strip()
+            if k not in ('new', 'fix', 'data'):
+                raise SystemExit(f'data/news.json {pid}: kind는 new·fix·data 중 하나: {k!r}')
+            if not t or t in tt:
+                raise SystemExit(f'data/news.json {pid}: 줄 title이 비었거나 겹쳐요: {t!r}')
+            tt.add(t)
+            if g:
+                tb, _, sb = g.partition(':')
+                if tb not in TAB or (sb and tb in SUB and sb not in SUB[tb]):
+                    raise SystemExit(f'data/news.json {pid} {t}: 모르는 go: {g!r} (data/news.md 참고)')
+            its.append({'i': str(it.get('icon', '') or '•'), 'k': k, 't': t, 'x': str(it.get('text', '')), 'g': g})
+        if its:
+            out.append({'id': pid, 't': str(po.get('title', '')), 'items': its})
+    if [p['id'] for p in out] != sorted([p['id'] for p in out], reverse=True):
+        raise SystemExit('data/news.json: 묶음은 새것부터(맨 위가 가장 최근) 적어 주세요')
+    return {'posts': out}
+app = 'const D_NEWS=' + json.dumps(_news(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\n' + app
 # 글씨 크기 설정(--fs 배율): 모든 font-size px를 배율과 곱함
 css = re.sub(r'font-size:\s*([\d.]+)px', r'font-size:calc(\1px*var(--fs,1))', css)
 css = re.sub(r'(font:\s*(?:(?:italic|normal|bold|[1-9]00)\s+)*)([\d.]+)px', r'\1calc(\2px*var(--fs,1))', css)
