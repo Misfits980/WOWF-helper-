@@ -1502,6 +1502,7 @@ h2.hh small{font-size:calc(13px*var(--fs,1));color:var(--mute);font-weight:600}
 .imps .btn{margin-left:6px;vertical-align:middle}
 .impta{width:100%;font-family:ui-monospace,monospace;font-size:calc(12px*var(--fs,1))}
 .impok{margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(60,120,50,.12);border:1px solid #4f7a3c;font-size:calc(13px*var(--fs,1))}.impok ul{margin:6px 0 10px;padding-left:18px;line-height:1.6}.impok .warn{color:#ffb36b;font-size:calc(12.5px*var(--fs,1))}
+/* 다른 직업 코드: 어느 캐릭터로 가는지 카드(사용자 2026-12-18) */.impto{display:flex;gap:10px;align-items:center;margin:8px 0 10px;padding:9px 11px;border-radius:10px;background:rgba(232,192,106,.10);border:1px solid rgba(232,192,106,.45)}.impto>span:last-child{min-width:0;line-height:1.45}.impto small{display:block;color:var(--mute);font-size:calc(12px*var(--fs,1))}.impto .ic{flex:none;width:30px;height:30px}
 .impl{display:flex;align-items:center;gap:6px;width:100%;margin:10px 0;padding:10px 12px;border-radius:12px;border:1px dashed var(--line);background:none;color:#cfc6b3;font-size:calc(13px*var(--fs,1));font-family:inherit;cursor:pointer;text-align:left}.impl small{margin-left:auto;color:var(--mute);font-size:calc(11px*var(--fs,1))}
 
 /* 🎒 지금 퀘스트창 */
@@ -5862,7 +5863,7 @@ span.ddq{cursor:default}
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=a2233ce2" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* v7c1e84 @12/18 12:09 */
+<script>/* v643de9 @12/18 12:10 */
 const D_NEWS={"posts":[{"id":"2026-12-18","t":"공개 준비","items":[{"i":"🆕","k":"new","t":"새 소식 카드","x":"바뀐 점을 앱을 열 때 한 번 보여 줘요. 맨 아래 「새 소식」에서 지난 소식도 다시 봐요","g":""}]},{"id":"2026-12-17","t":"친구 칸 공개 · 던전 드랍 · 전문기술 정리","items":[{"i":"👥","k":"new","t":"친구 칸 공개 등록","x":"누구나 캐릭터를 올리면 모두의 친구 칸에 같이 떠요","g":"gear:fr"},{"i":"📜","k":"new","t":"던전 도안·퀘스트 템 카드","x":"던전마다 몹이 떨구는 도안과 퀘스트 템을 한 카드에 모았어요","g":"dungeon:loot"},{"i":"🛠️","k":"fix","t":"전문기술 정리","x":"빨리 올리기는 Wowhead·Icy Veins 등 6곳 가이드로, 마부·도안은 부위·숙련 구간으로 묶었어요","g":"prof"},{"i":"📘","k":"data","t":"이번 주 Method 소식","x":"로드맵에 녹슨 언더마인 레알 장비, 지하굴 마지막 3 우두머리 여는 법, 감시자 반지 단계가 생겼어요","g":"gear:rm"},{"i":"🧩","k":"fix","t":"애드온 v4.1.1","x":"게임에서 「지원하는 기능이 차단되었습니다」 창이 뜨던 것을 고쳤어요. 애드온을 새로 받아 주세요","g":""},{"i":"🐉","k":"data","t":"레이드 템 출처","x":"레이드 템에 「레이드 · 우두머리」 출처가 나오고, T1 세트는 한 벌로 보며 조각 능력치는 정확한 값이에요","g":"gear:raid"},{"i":"💰","k":"new","t":"경매장 ↔ 전문기술","x":"도안·재료 값 칩을 누르면 경매장 시세로, 경매장 템에서는 전문기술 칸 그 주문식으로 가요","g":"ah"}]},{"id":"2026-12-13","t":"전문기술 칸 · PC 화면","items":[{"i":"⚒️","k":"new","t":"전문기술 칸 따로","x":"아래 바에 전문기술 칸이 생기고 직업 칸은 「특성」이 됐어요. 마부 주문식을 체크하면 재료를 합쳐 줘요","g":"prof"},{"i":"💻","k":"fix","t":"PC 넓은 화면","x":"만렙 할 일·모든 퀘스트·티어·전문기술을 넓은 화면에서 2~3단으로 보여 줘요","g":""},{"i":"🏠","k":"fix","t":"홈 줄이기","x":"레벨 카드는 칩 한 줄, 레벨별 할 일은 최근 것만, 아래 묶음은 아이콘 한 줄로","g":"home"},{"i":"⏱️","k":"new","t":"경매장 도안 타이머·배우는 곳","x":"한정 판매 도안이 다시 채워지는 시간, 희귀 몹 도안 리젠 시간, 제작품마다 배우는 곳","g":"ah"},{"i":"🔄","k":"fix","t":"기기 연동·같은 캐릭터 두 줄","x":"PC에서 부캐만 바뀌어도 올라가고, 같은 캐릭터가 두 줄로 나오던 것을 하나로 합쳤어요","g":""}]}]};
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
@@ -5877,7 +5878,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 /* 아이폰 상태 표시줄 높이 시험(주소에 ?sat=59): 컴퓨터 브라우저엔 상태 표시줄이 없어 위쪽 여백(--sat)을 직접 넣어 봄 */{const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/18 12:09';
+const BUILD='12/18 12:10';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -6517,7 +6518,37 @@ function armApply(c,silent,link,auto){const A=ARM[c.arm];if(!A||!A.gear)return f
   c.armTs=ts;c.armAt=A.checked;
   if(auto){saveRaw();syQueue()}else save();if(!silent)toast('전투정보실에서 불러왔어요');return auto?chg:true}
 /* 새 자료가 왔거나 다른 기기 기록을 합친 뒤: 연결된 캐릭터마다 자동으로 맞춤 → 실제로 바뀐 캐릭터 수 */
-function armAuto(){let ch=0;DB.list.forEach(c=>{const A=c&&ARM[c.arm];if(A&&A.checked&&A.gear&&(A.checked!==c.armAt||!c.armG||armFixable(c,A)||armRepNew(c,A))&&armApply(c,true,false,true))ch++});return ch}
+function armAuto(){let ch=charFix();if(ch)charDedupNow();DB.list.forEach(c=>{const A=c&&ARM[c.arm];if(A&&A.checked&&A.gear&&(A.checked!==c.armAt||!c.armG||armFixable(c,A)||armRepNew(c,A))&&armApply(c,true,false,true))ch++});return ch}
+/* 다른 직업 캐릭터 기록이 섞인 캐릭터 바로잡기 (사용자 2026-12-18 「연동 기기가 사제인데 사제 기록에 드루 템이 끼어 있어」)
+   예전엔 다른 직업 게임 파일·코드도 경고만 하고 지금 캐릭터에 그대로 넣었고(장비·가방·골드·레벨), 그 파일 이름을 fsName으로 적어 PC 자동 맞춤이 계속 그 파일을 읽었음.
+   그 뒤 전투정보실 자동 맞춤은 바뀐 칸만 고쳐 드루 템이 사제 템 사이에 섞여 남았음. 이제 그런 기록을 찾아:
+   ① fsName이 다른 직업 캐릭터 이름이면 내 게임 이름(전투정보실 이름 · PC 파일 중 같은 직업 하나)으로 ② 이 직업이 못 끼는 템, 다른 직업 내 캐릭터가 끼는 템은 빼고
+   전투정보실 같은 칸 템으로(빈 칸도 채움) ③ 다른 직업 캐릭터와 똑같은 가방·은행·골드는 비움 ④ PC에서는 내 게임 파일을 한 번 다시 읽게(fsRedo).
+   바로잡은 기록은 불러온 시각을 1ms 올려 다른 기기의 섞인 기록보다 이기게 함(새로 읽은 게임 파일보다는 늘 짐). 내 파일로 바르게 불러온 기록(imported.cls·nm이 맞음)은 장비를 믿음 */
+function charFix(L){L=L||ui.fsList||[];let n=0;const msg=[];
+  (DB.list||[]).forEach(c=>{if(!c||!CINFO[c.cls])return;/* 전투정보실이 연결돼 있는데 아직 자료를 못 받았으면 받은 뒤(armAuto)에 — 내 게임 이름·장비를 거기서 알아냄 */if(c.arm&&(!ARM_OK||(ARML[c.arm]&&ARML[c.arm].ng>0&&!armHasFull(c.arm)&&ARMFX[c.arm]!==ARML[c.arm].checked/* 못 받은 판이면 기다리지 않음 */)))return;const A=c.arm?ARM[c.arm]:null;const AA=A&&A.cls===c.cls?A:null;const own=AA&&AA.name?String(AA.name).trim():'';
+    const oc=y=>!!(y&&y.cls&&y.cls!==c.cls);const others=(DB.list||[]).filter(y=>y&&y!==c&&oc(y));let bad=false;
+    const fn=String(c.fsName||'').trim();
+    if(fn&&fn!==own){const im=c.imported||{};
+      const wrong=others.some(y=>gameNm(y)===fn&&(!y.realm||!c.realm||y.realm===c.realm))||Object.values(ARML||{}).some(a=>oc(a)&&a.name===fn&&a.realm&&c.realm&&a.realm===c.realm)||L.some(x=>oc(x)&&x.name===fn)||(im.nm===fn&&oc(im));
+      if(wrong){let nm=own;if(!nm){const mine=L.filter(x=>x.cls===c.cls&&!(DB.list||[]).some(y=>y&&y!==c&&y.cls===c.cls&&gameNm(y)===x.name));if(mine.length===1)nm=mine[0].name}
+        if(nm)c.fsName=nm;else delete c.fsName;c.fsT=0;c.fsRedo=1;bad=true}}
+    const E=c.eq=c.eq||{};const im=c.imported||{};const trust=im.cls===c.cls&&im.nm&&im.nm===gameNm(c)&&!bad;
+    const G={},byS={};if(AA&&AA.gear)for(const g of Object.values(AA.gear)){const s=ARM_SLOT[g.slot];if(s){byS[s]=g;G[s]=g.id}}
+    const no=s=>{const it=IT.get(E[s]);return !!it&&!usable(it,c,60)&&E[s]!==G[s]};
+    if(!trust&&Object.keys(E).some(no))bad=true;
+    if(!bad)return;
+    let gone=0;
+    {const oth=new Set();others.forEach(y=>{Object.values(y.eq||{}).forEach(i=>oth.add(+i));const B=y.arm&&ARM[y.arm];if(B&&B.gear)Object.values(B.gear).forEach(g=>oth.add(+g.id))});
+      c.eqv=c.eqv||{};for(const s of Object.keys(E)){if(no(s)||(oth.has(+E[s])&&E[s]!==G[s])){delete E[s];delete c.eqv[s];gone++}}
+      for(const s in byS){if(E[s])continue;if(s==='off'&&E.main&&(IT.get(E.main)||{}).sl==='2h')continue;const g=byS[s];const base=IT.get(g.id);const it=armItem(g);if(!usable(it,c,60))continue;E[s]=g.id;delete c.eqv[s];if(base){const gs=armSt(g);if(varDiff(base,g.nm,gs))c.eqv[s]={id:g.id,nm:g.nm,st:gs}}}
+      if(G.main&&IT.get(G.main)&&IT.get(G.main).sl==='2h'&&E.main===G.main)delete E.off}
+    ['bag','bank','gold'].forEach(k=>{const v=c[k];if(v==null||(typeof v==='object'&&!Object.keys(v).length)||(typeof v==='number'&&!v))return;if(others.some(y=>JSON.stringify(y[k])===JSON.stringify(v)))c[k]=null});
+    if(AA&&+AA.level>0)c.lv=Math.max(1,Math.min(60,+AA.level));
+    c.imported=Object.assign({},c.imported||{},{t:impT(c)+1,cls:c.cls,nm:gameNm(c)});c.fsRedo=1;
+    n++;msg.push(gameNm(c)+(gone?' 장비 '+gone+'칸':''))});
+  if(n){saveRaw();syQueue();setTimeout(()=>toast('🧹 '+msg.join(' · ')+' — 다른 직업 캐릭터 기록이 섞여 있어서 바로잡았어요'),900)}
+  return n}
 function armAgo(t){if(!t)return '';const m=Math.round((Date.now()-new Date(t))/60000);return m<1?'방금':m<60?m+'분 전':m<1440?Math.round(m/60)+'시간 전':Math.round(m/1440)+'일 전'}
 /* 전투정보실 자료 받기: 앱 열 때 · 10분마다 · 다시 볼 때 · 「새로 고침」 버튼
    공개용(2026-12-17): 사람이 많아져도 가볍게 — data/armory/list.json(모두의 짧은 명단: 이름·레벨·직업·서버·특성 점수·역할 짐작) 하나만 먼저 받고,
@@ -14675,7 +14706,15 @@ function impTal(cls,tu){const C=D_CLS[cls];if(!C||!tu||!tu.length)return null;co
 function impSpec(c,P){if(!P.tl||!P.tl.length)return null;const tot=P.tl.reduce((a,b)=>a+b,0);if(tot<10)return null;const i=P.tl.indexOf(Math.max(...P.tl));const C=D_CLS[c.cls];if(!C)return null;
   if(c.cls==='druid'){if(i===1)return /^feral/.test(c.spec)?c.spec:'feral-cat';return [C.specs[0].id,null,C.specs[3]&&C.specs[3].id][i]||null}
   return C.specs[i]?C.specs[i].id:null}
+/* 코드 속 캐릭터가 다른 직업이면 지금 캐릭터에 넣지 않음 (사용자 2026-12-18 「사제 기록에 드루 템이 끼어 있어」):
+   예전엔 ⚠ 경고만 하고 「이 캐릭터에 적용하기」로 장비·가방·골드·레벨까지 덮어썼음 → 코드 주인 캐릭터(게임 이름·전투정보실 이름이 같은 같은 직업, 없으면 그 직업 하나뿐인 캐릭터)로 보내거나 새 캐릭터로 */
+const impClsBad=(P,c)=>!!(P&&c&&P.cls&&c.cls&&CINFO[P.cls]&&P.cls!==c.cls);
+function impOwner(P){const pn=String((P&&P.name)||'').trim();if(!pn||!P.cls||!CINFO[P.cls])return null;const rOk=y=>!y.realm||!P.realm||y.realm===P.realm;const L=(DB.list||[]).filter(y=>y&&y.cls===P.cls&&rOk(y));
+  return L.find(y=>gameNm(y)===pn)||L.find(y=>String(y.name||'').trim()===pn)||L.find(y=>y.arm&&ARM[y.arm]&&ARM[y.arm].name===pn)||(()=>{const f=L.filter(y=>!y.fsName&&!(y.arm&&ARM[y.arm]&&ARM[y.arm].name&&ARM[y.arm].name!==pn));return f.length===1&&L.length===1?f[0]:null})()}
+function impNewC(P,c0){const ok=r=>(RACE_CLS[r]||[]).includes(P.cls);const race=RACES.some(r=>r[0]===P.race)&&ok(P.race)?P.race:/sky/i.test(P.race||'')&&ok('skyborne')?'skyborne':c0&&ok(c0.race)?c0.race:(Object.keys(RACE_CLS).find(ok)||'human');
+  return {name:String(P.name||'').trim()||CINFO[P.cls][0],race,cls:P.cls,spec:D_CLS[P.cls].specs[0].id,lv:Math.max(1,Math.min(60,P.lv||1)),eq:{},fq:{},dq:{}}}
 function impPreview(c){const P=ui.imp;if(!P)return ui.impraw?'<p class="note warn">코드를 못 읽었어요. 게임 창의 글자를 처음부터 끝까지 다 복사했는지 봐 주세요 (WFH1; 또는 WFH2; 로 시작해요).</p>':'';
+  const c0=c;let tgt=null;if(impClsBad(P,c)){tgt=impOwner(P)||'new';c=tgt==='new'?impNewC(P,c0):tgt}
   const known=P.done.filter(id=>QDB&&QDB.has(id)).length;const ld=P.log.filter(x=>x.done).length;const nObj=P.log.reduce((n,x)=>n+x.obj.length,0);
   const eqK=P.eq.filter(([s,id])=>IT.has(id)).length;const same=!P.cls||P.cls===c.cls;const sp=same?impSpec(c,P):null;const spN=sp&&(D_CLS[c.cls].specs.find(x=>x.id===sp)||{}).name;
   if(ui.impEq==null)ui.impEq=true;if(ui.impSp==null)ui.impSp=true;
@@ -14700,17 +14739,18 @@ function impPreview(c){const P=ui.imp;if(!P)return ui.impraw?'<p class="note war
      if(P.cut||!sp||sp===c.spec||!same)return '';const L2=Math.max(c.lv||1,P.lv||1)>=40,oth=P.z?impSpec(c,{tl:P.z.tl}):null;if(L2&&((c.spec2&&sp===c.spec2)||(oth&&oth===c.spec)))return '';const T=impTal(c.cls,P.tu);if(!T||!T.n)return '';const cn=(D_CLS[c.cls].specs.find(x=>x.id===c.spec)||{}).name||c.spec;
      return '<p class="warn impspw"'+(ui.impSp===false&&ui.impTl!==false?'':' style="display:none"')+'>⚠ 특성 맞추기를 끄고 적용하면 「내 특성」에 '+esc(spN||sp)+' 트리 점수가 들어가요. 지금 전문화('+esc(cn)+')는 그대로예요.</p>'})()
    +(P.cls&&P.cls!==c.cls?'<p class="warn">⚠ 지금 캐릭터('+CINFO[c.cls][0]+')와 직업이 달라요. 맞는 캐릭터를 골랐는지 확인해 주세요.</p>':'')
-   +(()=>{/* 이름이 다른 캐릭터 코드: 흐름은 그대로(지금 캐릭터에 적용), 경고만 — PC 자동 맞춤(fsAuto)은 이름이 다르면 안 맞춤 */const pn=String(P.name||'').trim();const my=[c.name,c.fsName].map(x=>String(x||'').trim()).filter(Boolean);return pn&&my.length&&!my.includes(pn)?'<p class="warn">⚠ 코드 속 캐릭터 이름(<b>'+esc(pn)+'</b>)이 지금 캐릭터(<b>'+esc(my[0])+'</b>)와 달라요. 맞는 캐릭터를 골랐는지 확인해 주세요.</p>':''})()+(P.fac==='Horde'||HORDE_RC.test(P.race)?'<p class="warn">⚠ 호드 캐릭터 코드예요. 이 앱은 얼라이언스 퀘스트·지역 기준이라 끝낸 퀘스트·동선이 맞지 않을 수 있어요.</p>':'')
+   +(()=>{/* 이름이 다른 캐릭터 코드: 흐름은 그대로(지금 캐릭터에 적용), 경고만 — PC 자동 맞춤(fsAuto)은 이름이 다르면 안 맞춤 · 다른 직업이라 다른 캐릭터로 보낼 땐 아래에 따로 */if(tgt)return '';const pn=String(P.name||'').trim();const my=[c.name,c.fsName].map(x=>String(x||'').trim()).filter(Boolean);return pn&&my.length&&!my.includes(pn)?'<p class="warn">⚠ 코드 속 캐릭터 이름(<b>'+esc(pn)+'</b>)이 지금 캐릭터(<b>'+esc(my[0])+'</b>)와 달라요. 맞는 캐릭터를 골랐는지 확인해 주세요.</p>':''})()+(P.fac==='Horde'||HORDE_RC.test(P.race)?'<p class="warn">⚠ 호드 캐릭터 코드예요. 이 앱은 얼라이언스 퀘스트·지역 기준이라 끝낸 퀘스트·동선이 맞지 않을 수 있어요.</p>':'')
    +(P.cut?'<p class="warn">⚠ 코드 끝부분이 없어요 — 복사하다 잘린 것 같아요. 애드온 창(<code>/wfh</code>)에서 다시 끝까지 복사해 주세요. 이대로 적용하면 끝낸 퀘스트만 더하고 장비·퀘스트창은 지금 그대로 둬요.</p>':'')+(P.thin?'<p class="note warn">게임을 끝낼 때 저장된 코드라 장비·가방·돈·경험치가 비어 있어요. 그 칸은 지금 앱 기록을 그대로 둬요. 애드온을 새로 받으면(v3.8.1) 다 담겨요.</p>':'')
    +(P.ver===1?'<p class="note">새 애드온(v2)을 쓰면 퀘스트 진행도·장비·전문기술·특성·경험치도 같이 옮겨져요.</p>':'')
-   +'<button class="btn full" data-a="impgo">이 캐릭터에 적용하기</button><p class="note">이미 체크한 건 그대로 두고, 끝낸 것만 더해요.</p></div>'}
+   +(tgt?'<div class="impto">'+clsIcon(P.cls)+'<span><b>'+esc(P.name)+'</b> · '+CINFO[P.cls][0]+' 코드예요<small>지금 캐릭터('+esc(gameNm(c0)||c0.name)+' · '+CINFO[c0.cls][0]+')에는 넣지 않고 '+(tgt==='new'?'새 캐릭터로 만들어 넣어요':'<b>'+esc(gameNm(c)||c.name)+'</b> 캐릭터에 넣어요')+'</small></span></div>':'')
+   +'<button class="btn full" data-a="impgo"'+(tgt?' data-k="'+(tgt==='new'?'new':esc(tgt.id))+'"':'')+'>'+(tgt==='new'?esc(P.name)+' 새 캐릭터로 넣기':tgt?esc(gameNm(c)||c.name)+'에 적용하기':'이 캐릭터에 적용하기')+'</button><p class="note">이미 체크한 건 그대로 두고, 끝낸 것만 더해요.</p></div>'}
 function impSpW(){document.querySelectorAll('.impspw').forEach(w=>{w.style.display=ui.impSp===false&&ui.impTl!==false?'':'none'})}
 /* 애드온 코드 적용 (붙여 넣기·PC 파일·자동 맞춤이 같이 씀) */
 function impApply(c,P,o){o=o||{};const U={eq:o.eq!=null?o.eq:ui.impEq,sp:o.sp!=null?o.sp:ui.impSp,tl:o.tl!=null?o.tl:ui.impTl,alt:o.alt!=null?o.alt:ui.impAlt};
     if(P.realm)c.realm=P.realm;/* 경매장 시세를 서버에 맞춰 고름(ahPick) */
     c.mq=c.mq||{};c.dq=c.dq||{};let n=0;const dqIds=new Set(DGS.flatMap(d=>d.q.map(q=>+q.id)));P.done.forEach(id=>{if(!c.mq[id]){c.mq[id]=1;n++}if(dqIds.has(id))c.dq[id]=1});
-    if(P.cut){c.imported=Object.assign({},c.imported||{},{t:Date.now(),n:P.done.length,v:P.ver});return {n,extra:[]}}/* 잘린 코드: 안내대로 끝낸 퀘스트만 더함 */
-    if(!P.cut&&(!P.thin||P.log.length)){c.ql={};c.qp={};P.log.forEach(x=>{c.ql[x.id]=x.done?2:1;if(x.obj.length)c.qp[x.id]=x.obj})}if(P.lv>0&&P.lv<=60)c.lv=P.lv;c.imported={t:Date.now(),n:P.done.length,v:P.ver};if(P.tuSeen&&!P.tu.length&&!P.thin&&P.lv>=10)c.imported.nt=1;
+    if(P.cut){c.imported=Object.assign({},c.imported||{},{t:Date.now(),n:P.done.length,v:P.ver,cls:P.cls||c.cls,nm:String(P.name||'').trim()||undefined});return {n,extra:[]}}/* 잘린 코드: 안내대로 끝낸 퀘스트만 더함 */
+    if(!P.cut&&(!P.thin||P.log.length)){c.ql={};c.qp={};P.log.forEach(x=>{c.ql[x.id]=x.done?2:1;if(x.obj.length)c.qp[x.id]=x.obj})}if(P.lv>0&&P.lv<=60)c.lv=P.lv;c.imported={t:Date.now(),n:P.done.length,v:P.ver,cls:P.cls||c.cls,nm:String(P.name||'').trim()||undefined}/* 누구 코드였는지 — 다른 캐릭터 기록이 섞였는지 볼 때(charFix) */;if(P.tuSeen&&!P.tu.length&&!P.thin&&P.lv>=10)c.imported.nt=1;
     const extra=[];if(P.eq.length&&U.eq&&!P.cut){const ne={};P.eq.forEach(([sl,id])=>{if(IT.has(id))ne[sl]=id});c.eq=ne;extra.push('장비 '+Object.keys(ne).length+'칸');
       if(P.eqv){c.eqv={};for(const sl in ne){const v=P.eqv[sl];if(v&&v.id===ne[sl]&&varDiff(IT.get(v.id),v.nm,v.st))c.eqv[sl]={id:v.id,nm:v.nm||undefined,st:v.st}}const nv=Object.keys(c.eqv).length;if(nv)extra.push('게임 능력치로 맞춘 장비 '+nv+'칸')}}
     const s1o=c.spec,s2o=c.spec2;if(!P.cls||P.cls===c.cls){/* 다른 직업 코드면 특성·전문화는 건너뜀(그 직업 트리를 지금 직업 칸으로 바꿔 넣었음) · 이중 특성(40레벨~): 게임에서 지금 쓰는 특성이 둘째 특성이면 둘째 칸(spec2·tal2)에 — 예전엔 첫째 특성을 둘째 것으로 덮었음.
@@ -14751,7 +14791,7 @@ async function fsScan(root){const out=[];let seen=0;
   const walk=async(d,path,depth)=>{if(depth>7||seen>30000)return;for await(const [n,e] of d.entries()){seen++;
       if(e.kind==='directory'){if(!FS_SKIP.test(n))await walk(e,path.concat(n),depth+1)}
       else if(n==='WowfHelper.lua'&&path[path.length-1]==='SavedVariables'&&path.length>=3&&path[path.length-3]!=='Account'){const f=await e.getFile();const t=await f.text();
-        const m=t.match(/\["last"\]\s*=\s*"((?:[^"\\]|\\[\s\S])*)"/);if(m){const code=luaStr(m[1]);if(/^WFH[12];/.test(code)){const F=code.split(';');out.push({name:F[1]||path[path.length-2].split('-')[0],realm:F[2]||'',code,t:f.lastModified,fh:e})}}}}};
+        const m=t.match(/\["last"\]\s*=\s*"((?:[^"\\]|\\[\s\S])*)"/);if(m){const code=luaStr(m[1]);if(/^WFH[12];/.test(code)){const F=code.split(';');out.push({name:F[1]||path[path.length-2].split('-')[0],realm:F[2]||'',cls:(F[3]||'').toLowerCase(),code,t:f.lastModified,fh:e})}}}}};
   await walk(root,[root.name],0);return out.sort((a,b)=>b.t-a.t)}
 async function fsLoad(repick,silent){try{let h=repick?null:await idbH('get');
     if(!h){h=await window.showDirectoryPicker({id:'wfh-wtf',mode:'read'});await idbH('put',h)}
@@ -14759,7 +14799,7 @@ async function fsLoad(repick,silent){try{let h=repick?null:await idbH('get');
     toast('애드온 파일 찾는 중…');const L=await fsTO(fsScan(h),30000);ui.fsList=L;ui.fsDir=h.name;ui.fsListAt=Date.now();
     if(!L.length){ui.sheet='imp';ui.fsMsg='「'+h.name+'」 폴더에서 애드온 저장 파일을 못 찾았어요. 내 PC의 와우 설치 폴더(배틀넷 앱 → 와우 → 톱니바퀴 → 「탐색기에서 보기」로 찾을 수 있어요)나 그 안의 WTF 폴더를 골라 주세요. 게임에서 /reload 를 한 번 해야 파일이 생겨요.';rerender(true);return}
     fsAutoSet(true);ui.fsNeed=false;
-    const c=me();if(silent){await fsAuto(true);rerender(true);return}const nm=c&&(c.fsName||c.name);const i=Math.max(0,L.findIndex(x=>nm&&x.name===nm));fsPick(i)}
+    const c=me();if(silent){await fsAuto(true);rerender(true);return}const nm=c&&(c.fsName||c.name);/* 지금 캐릭터 파일(이름·직업이 같은 것) 먼저, 없으면 같은 직업 파일 — 예전엔 못 찾으면 가장 최근 파일(다른 직업 캐릭터일 수 있음)을 골라 둬서 그대로 적용하기 쉬웠음 */let i=L.findIndex(x=>nm&&x.name===nm&&(!x.cls||!c.cls||x.cls===c.cls));if(i<0&&c)i=L.findIndex(x=>x.cls===c.cls);fsPick(Math.max(0,i))}
   catch(e){if(e&&e.name==='AbortError')return;if(e&&e.name==='FsTimeout'){ui.fsList=null;ui.fsNeed='stuck';rerender(true);toast('와우 폴더가 응답하지 않아요 · 위 버튼으로 폴더를 다시 골라 주세요');return}toast('파일을 못 읽었어요: '+((e&&e.message)||e))}}
 function fsPick(i){const x=(ui.fsList||[])[i];if(!x)return;ui.fsCur=i;ui.fsMsg='';ui.fsPickCode=x.code;ui.fsPickT=x.t;ui.sheet='imp';ui.impraw=x.code;ui.imp=impParse(x.code);if(!QDB)qdbLoad();rerender(true)}
 /* 🔄 PC 자동 맞춤: 게임에서 /reload·접속 종료 → 브라우저로 돌아오면 저장 파일이 바뀌었는지 보고 저절로 불러옴 */
@@ -14779,17 +14819,18 @@ async function fsAuto(force){if(!FSA||!fsAutoOn()||fsBusy||(ui.fsNeed==='stuck'&
       const st=h.queryPermission?await fsTO(h.queryPermission({mode:'read'}),4000):'granted';
       if(st!=='granted'){if(!ui.fsNeed){ui.fsNeed=true;rerender(true)}return}
       L=await fsTO(fsScan(h),30000);ui.fsList=L;ui.fsDir=h.name;ui.fsListAt=Date.now()}
+    charFix(L);/* fsName이 다른 직업 캐릭터 파일을 가리키던 기록 먼저 바로잡기(사용자 2026-12-18) */
     const snap=JSON.stringify(DB);const got=[],alt=[];let any=false;
     const ids=[c0.id,...DB.list.filter(y=>y&&y.id!==c0.id).map(y=>y.id)];
     for(const id of ids){let c=DB.list.find(y=>y.id===id);if(!c)continue;const nm=c.fsName||c.name;if(!nm)continue;
-      const x=L.find(y=>y.name===nm&&(!y.realm||!c.realm||y.realm===c.realm));if(!x||!x.fh)continue;
+      const x=L.find(y=>y.name===nm&&(!y.realm||!c.realm||y.realm===c.realm)&&(!y.cls||!c.cls||y.cls===c.cls));if(!x||!x.fh)continue;
       const f=await fsTO(x.fh.getFile(),4000);const ft=f.lastModified;if(ft<=(c.fsT||0))continue;
-      if(ft<impT(c)-60e3){c.fsT=ft;any=true;continue}/* 코드를 붙여 넣는 등 이 파일보다 늦게 받은 게 있음 */
+      if(ft<impT(c)-60e3&&!c.fsRedo){c.fsT=ft;any=true;continue}/* 코드를 붙여 넣는 등 이 파일보다 늦게 받은 게 있음 */
       const t=await fsTO(f.text(),4000);const m=t.match(/\["last"\]\s*=\s*"((?:[^"\\]|\\[\s\S])*)"/);if(!m)continue;
       /* 읽는 사이 다른 탭이 저장해 기록이 바뀌었을 수 있어 지금 기록의 같은 캐릭터를 다시 잡음 */c=DB.list.find(y=>y.id===id);if(!c)continue;
-      const code=luaStr(m[1]);x.code=code;x.t=ft;const P=impParse(code);if(!P||P.name!==nm){c.fsT=ft;any=true;continue}
+      const code=luaStr(m[1]);x.code=code;x.t=ft;const P=impParse(code);if(!P||P.name!==nm||impClsBad(P,c)){c.fsT=ft;any=true;continue}/* 다른 직업 파일은 안 넣음 */
       const cur=id===c0.id,A=ARM[c.arm];/* 전투정보실이 이 파일보다 새것이거나, 부캐를 앱에서 이 파일 뒤에 고쳤으면 장비·특성은 그대로 */const old=!!(A&&armRepT(A)>ft+10*60e3)||(!cur&&ft<(c._t||0)-60e3);
-      const lv0=c.lv;const r=impApply(c,P,{eq:!old,sp:false,tl:old?false:undefined,ft});c.fsT=ft;any=true;
+      const lv0=c.lv;const r=impApply(c,P,{eq:!old,sp:false,tl:old?false:undefined,ft});c.fsT=ft;delete c.fsRedo;any=true;
       if(old&&A&&+A.level>c.lv)c.lv=+A.level;if(!cur&&c.lv<lv0)c.lv=lv0;/* 부캐 레벨은 오래된 파일로 내려가지 않게 */
       if(id===c0.id){if(c.lv>lv0)got.push(c.lv+'레벨');if(r.n)got.push('끝낸 퀘스트 +'+r.n);if(!P.thin||P.log.length)got.push('퀘스트창 '+P.log.length+'개')}else alt.push(c.name)}
     if(!any)return;
@@ -14805,7 +14846,7 @@ function fsBox(){if(!FSA)return '';const L=ui.fsList||[];let h='<div class="card
   if(ui.fsDir||L.length)h+='<label class="impck"><input type="checkbox" data-c="fsauto"'+(fsAutoOn()?' checked':'')+'> 🔄 자동으로 맞추기 <small>게임에서 /reload 하거나 접속을 끝내면 1분 안에 저절로 불러와요 · 부캐 파일도 함께(가방·은행·골드) · 이 창을 켜 두면 폰에도 넘어가요 · 바로 「되돌리기」도 돼요</small></label>';
   if(ui.fsMsg)h+='<p class="note warn">'+esc(ui.fsMsg)+'</p>';
   if(L.length){const x=L[ui.fsCur||0];h+='<p class="note">「'+esc(ui.fsDir||'')+'」에서 <b>'+esc(x.name)+'</b> 파일을 읽었어요 · 게임이 저장한 때 '+new Date(x.t).toLocaleString('ko-KR')+(Date.now()-x.t>3*3600e3?' <b>(오래됐어요 · 게임에서 /reload)</b>':'')+'</p>';
-    if(L.length>1)h+='<div class="chips wr">'+L.map((y,i)=>'<button class="chip'+(i===(ui.fsCur||0)?' on':'')+'" data-a="fspick" data-k="'+i+'">'+esc(y.name)+'</button>').join('')+'</div>'}
+    if(L.length>1)h+='<div class="chips wr">'+L.map((y,i)=>'<button class="chip'+(i===(ui.fsCur||0)?' on':'')+'" data-a="fspick" data-k="'+i+'">'+esc(y.name)+(CINFO[y.cls]?' <small>'+CINFO[y.cls][0]+'</small>':'')+'</button>').join('')+'</div>'}
   return h+'</div>'}
 function impSheet(c){let h='<div class="sh"><h2>🧩 게임에서 불러오기</h2><button class="x" data-a="close">✕</button></div>';
   h+='<p class="note">애드온으로 게임 안의 <b>끝낸 퀘스트 · 퀘스트 목록(진행도) · 장비 · 전문기술 · 특성 · 경험치</b>를 한 번에 옮겨요. 인터넷으로 보내는 건 없고, 게임에 뜬 글자를 직접 복사해서 붙여 넣는 방식이에요. PC에서 하는 게 편해요.</p>';
@@ -15085,8 +15126,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
     toastUndo('「'+((X&&X.n)||id)+'」 건너뛰었어요 · 동선을 다시 짰어요',()=>{const cc=me();if(!cc||!cc.rsSkip)return;delete cc.rsSkip[id];if(!Object.keys(cc.rsSkip).length)delete cc.rsSkip;save();rerender(true)});rerender(true);return}
   if(a==='rsunskip'){if(!c.rsSkip)return;if(k==='all')delete c.rsSkip;else{delete c.rsSkip[k];if(!Object.keys(c.rsSkip).length)delete c.rsSkip}save();toast('↩ 다시 넣었어요 · 동선을 다시 짰어요');rerender(true);return}
   if(a==='qldone'){c.mq=c.mq||{};c.mq[+k]=1;if(c.ql)delete c.ql[+k];save();toast('끝냄으로 표시하고 퀘스트창에서 뺐어요');rerender(true);return}
-  if(a==='impgo'){const P=ui.imp;if(!P)return;const {n,extra}=impApply(c,P);if(ui.fsPickCode&&ui.impraw===ui.fsPickCode){c.fsT=ui.fsPickT;c.fsName=P.name}charDedupNow();/* 이 파일 캐릭터가 이미 따로 있었으면 하나로 */
-    ui.impExtra=extra.join(' · ');ui.imp=null;ui.impraw='';ui.sheet=null;if(P.log.length){ui.tab='quest';ui.qmode='log'}const t0=Date.now();save();if(SAVE_ERR>=t0)toast('⚠ 저장 공간이 모자라 불러온 기록을 저장하지 못했어요 · 새로고침하면 사라져요');else toast('✓ 끝낸 퀘스트 '+P.done.length+'개를 불러왔어요 (새로 '+n+'개)'+(ui.impExtra?' · '+ui.impExtra:''));ui.impEq=null;ui.impSp=null;/* 부캐·찍은 특성 체크도 다음 불러오기엔 다시 켜짐(네 칸 같게) */ui.impAlt=null;ui.impTl=null;rerender(true);return}
+  if(a==='impgo'){const P=ui.imp;if(!P)return;/* 다른 직업 코드는 코드 주인(data-k) 또는 새 캐릭터로 — 지금 캐릭터에는 절대 안 넣음(사용자 2026-12-18) */let T=c;
+    if(k==='new'){if(!CINFO[P.cls])return;T=Object.assign(impNewC(P,c),{id:newId(),_t:Date.now()});DB.list.push(T)}else if(k){T=DB.list.find(y=>y&&y.id===k);if(!T)return}
+    if(impClsBad(P,T)){toast('⚠ 코드 속 캐릭터('+(CINFO[P.cls]?CINFO[P.cls][0]:P.cls)+')와 직업이 달라서 넣지 않았어요');return}
+    const {n,extra}=impApply(T,P);if(ui.fsPickCode&&ui.impraw===ui.fsPickCode){T.fsT=ui.fsPickT;T.fsName=P.name}if(T!==c){DB.cur=T.id;ui.qz=null;ui.dg=dgRunOf(T)}charDedupNow();/* 이 파일 캐릭터가 이미 따로 있었으면 하나로 */
+    ui.impExtra=extra.join(' · ');ui.imp=null;ui.impraw='';ui.sheet=null;if(P.log.length){ui.tab='quest';ui.qmode='log'}const t0=Date.now();save();if(SAVE_ERR>=t0)toast('⚠ 저장 공간이 모자라 불러온 기록을 저장하지 못했어요 · 새로고침하면 사라져요');else toast((T!==c?'「'+(gameNm(T)||T.name)+'」 캐릭터에 넣었어요 · ':'')+'✓ 끝낸 퀘스트 '+P.done.length+'개를 불러왔어요 (새로 '+n+'개)'+(ui.impExtra?' · '+ui.impExtra:''));ui.impEq=null;ui.impSp=null;/* 부캐·찍은 특성 체크도 다음 불러오기엔 다시 켜짐(네 칸 같게) */ui.impAlt=null;ui.impTl=null;rerender(true);return}
   if(a==='pick'){DB.cur=k;save();ui.sheet=null;ui.dg=dgRunOf(me())/* 그 캐릭터가 이 창에서 돌던 던전 */;ui.qz=null;render();window.scrollTo(0,0);toast('캐릭터를 바꿨어요');return}
   if(a==='add'){ui.sheet=null;ui.onb={name:'',race:c.race,cls:'',spec:'',lv:1};render();window.scrollTo(0,0);return}
   if(a==='del'){/* 한 번 더 누르기는 같은 캐릭터에서만 (창 안에서 다른 캐릭터로 바꾸면 처음부터) */if(ui.delAsk!==c.id){ui.delAsk=c.id;rerender(true);return}DB.del=DB.del||{};DB.del[c.id]=Date.now();DB.list=DB.list.filter(x=>x.id!==c.id);DB.cur=DB.list[0]?DB.list[0].id:null;save();ui.delAsk=0;ui.sheet=null;dgRunSet(c,null);/* 다음 캐릭터가 이 창에서 돌던 던전(pick과 같음) — 예전엔 지운 캐릭터가 보던 던전이 남았음 */ui.dg=dgRunOf(me());render();toast('지웠어요');return}
@@ -15526,7 +15570,7 @@ try{const v=JSON.parse(sessionStorage.getItem(LSK('wfh_view'))||'null');if(v&&['
 {const go=new URLSearchParams(location.search).get('go');if(go){try{/* go만 지움 — ?qa(시험용 칸)는 남겨 새로고침해도 시험 칸 */history.replaceState(null,'',location.pathname+location.search.replace(/([?&])go=[^&#]*&?/,'$1').replace(/[?&]$/,'')+location.hash)}catch(e){}
   if(me()){if(go==='rec'||go==='side'){ui.tab='quest';ui.qmode='rec';ui.sheet=null}else if(go==='gear'){ui.tab='gear';ui.sheet=null}else if(go==='imp'){ui.sheet='imp'}if(ui.tab!=='dungeon')ui.dg=dgRunOf(me())/* 새로고침 복원이 던전 탭에서 보던 칩을 넣어도 다른 탭으로 열면 이 창의 도는 던전 */
     if(go==='side')setTimeout(()=>{if(!QDB)qdbLoad();sideOn(true)},400)}}}
-charDedupNow();/* 예전에 두 줄로 생긴 같은 게임 캐릭터를 켤 때 합침(사용자 2026-12-13 「사제」·「개추」) */
+charFix();/* 다른 직업 캐릭터 기록이 섞인 캐릭터 바로잡기(사용자 2026-12-18) */charDedupNow();/* 예전에 두 줄로 생긴 같은 게임 캐릭터를 켤 때 합침(사용자 2026-12-13 「사제」·「개추」) */
 render();
 /* 기기 연동: 열 때 · 다시 돌아올 때 · 켜 둔 동안 2분마다 다른 기기 기록 가져오기 */
 {/* 받은 연동 링크(#sync=코드)로 열면 바로 연결 */

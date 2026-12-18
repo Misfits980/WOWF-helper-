@@ -1493,6 +1493,7 @@ h2.hh small{font-size:13px;color:var(--mute);font-weight:600}
 .imps .btn{margin-left:6px;vertical-align:middle}
 .impta{width:100%;font-family:ui-monospace,monospace;font-size:12px}
 .impok{margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(60,120,50,.12);border:1px solid #4f7a3c;font-size:13px}.impok ul{margin:6px 0 10px;padding-left:18px;line-height:1.6}.impok .warn{color:#ffb36b;font-size:12.5px}
+/* 다른 직업 코드: 어느 캐릭터로 가는지 카드(사용자 2026-12-18) */.impto{display:flex;gap:10px;align-items:center;margin:8px 0 10px;padding:9px 11px;border-radius:10px;background:rgba(232,192,106,.10);border:1px solid rgba(232,192,106,.45)}.impto>span:last-child{min-width:0;line-height:1.45}.impto small{display:block;color:var(--mute);font-size:12px}.impto .ic{flex:none;width:30px;height:30px}
 .impl{display:flex;align-items:center;gap:6px;width:100%;margin:10px 0;padding:10px 12px;border-radius:12px;border:1px dashed var(--line);background:none;color:#cfc6b3;font-size:13px;font-family:inherit;cursor:pointer;text-align:left}.impl small{margin-left:auto;color:var(--mute);font-size:11px}
 
 /* 🎒 지금 퀘스트창 */
