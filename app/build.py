@@ -3355,6 +3355,86 @@ DVER['ahc'] = fp('data/ah-craft.txt')
 # 전문기술 루트 계산 (data/pf-route.txt, 앱 pfRtLoad)
 (ROOT / 'data' / 'pf-route.txt').write_text(_pfroute(), encoding='utf-8')
 DVER['pfr'] = fp('data/pf-route.txt')
+# 🔎 앱 전체 검색 (2026-12-18 사용자 「1번부터 5번 하고」 → ① 앱 전체 검색): 검색 창을 처음 열 때만 받는 작은 목록 — 첫 화면 자료(app-data.js)엔 안 넣음
+#  data/search.txt  = R|전문기술|숙련|한글 이름|아이콘|만드는 템 번호|등급  (도안·마부)  ·  M|번호|한글 이름|아이콘|등급  (재료)
+#  data/search-en.txt = 영어로 칠 때만 받음: r|전문기술|한글 이름|영어 · m|번호|영어 · i|장비 번호|영어
+def _search_idx():
+    PF = {'alchemy': 'alch', 'blacksmithing': 'bs', 'enchanting': 'ench', 'engineering': 'eng', 'leatherworking': 'lw',
+          'tailoring': 'tail', 'cooking': 'cook', 'first-aid': 'fa', 'mining': 'mine'}
+    cl = lambda x: re.sub(r'[|\r\n]+', ' ', str(x or '')).strip()
+    lat = lambda x: bool(x) and bool(re.search(r'[A-Za-z]', x)) and not re.search(r'[가-힣]', x)
+    pr = json.loads((ROOT / 'data' / 'wythic' / 'recipes.json').read_text(encoding='utf-8'))['profs']
+    K, E, M, ME, seen = [], [], {}, {}, set()
+    for pk, v in pr.items():
+        pid = PF.get(pk)
+        if not pid:
+            continue
+        for sp in v.get('spells') or []:
+            ko = cl(sp.get('nameKo'))
+            if not ko or (pid, ko) in seen:
+                continue
+            seen.add((pid, ko))
+            cr = sp.get('creates') or {}
+            K.append('|'.join(['R', pid, str(sp.get('learnedat') or 0), ko, cl(sp.get('icon') or cr.get('icon')).lower(), str(cr.get('id') or ''), str(cr.get('quality') if cr.get('quality') is not None else '')]))
+            en = cl(sp.get('name'))
+            if lat(en):
+                E.append('|'.join(['r', pid, ko, en]))
+        for mid, m in (v.get('mats') or {}).items():
+            ko = cl(m.get('nameKo'))
+            if ko and str(mid).isdigit() and mid not in M:
+                M[mid] = '|'.join(['M', str(mid), ko, cl(m.get('icon')).lower(), str(m.get('quality') if m.get('quality') is not None else 1)])
+                en = cl(m.get('name'))
+                if lat(en):
+                    ME[mid] = '|'.join(['m', str(mid), en])
+    # 장비 영어 이름: 와포 아이템 자료 「영어 이름」 줄 → 애드온 자료 sub 앞부분 → 영어↔한글 표(한글 이름이 하나로 맞을 때만)
+    have = {}
+    for l in ITEMS_TXT.split('\n'):
+        f = l.split('|')
+        if len(f) > 12 and f[0].isdigit():
+            have[int(f[0])] = f[12]
+    IE = {}
+    q = ROOT / 'data' / 'qdb'
+    for fn in ('items-wowf.jsonl', 'items-addon.jsonl'):
+        pth = q / fn
+        if not pth.exists():
+            continue
+        for l in pth.read_text(encoding='utf-8').splitlines():
+            try:
+                o = json.loads(l)
+            except Exception:
+                continue
+            i = o.get('id')
+            if i not in have or i in IE:
+                continue
+            en = ''
+            L = o.get('lines') or []
+            if '영어 이름' in L:
+                j = L.index('영어 이름')
+                en = L[j + 1] if j + 1 < len(L) else ''
+            if not lat(en):
+                en = (o.get('sub') or '').split(' · ')[0]
+            en = cl(en)
+            if lat(en):
+                IE[i] = en
+    kv = {}
+    pth = q / 'item-en-ko.txt'
+    if pth.exists():
+        for l in pth.read_text(encoding='utf-8').splitlines():
+            a = l.split('|')
+            if len(a) == 2 and a[0] and a[1]:
+                kv.setdefault(a[1].strip(), set()).add(a[0].strip())
+    for i, ko in have.items():
+        if i not in IE and len(kv.get(ko, ())) == 1:
+            en = cl(next(iter(kv[ko])))
+            if lat(en):
+                IE[i] = en
+    E += list(ME.values()) + ['|'.join(['i', str(i), IE[i]]) for i in sorted(IE)]
+    return '\n'.join(K + list(M.values())) + '\n', '\n'.join(E) + '\n'
+_SI = _search_idx()
+(ROOT / 'data' / 'search.txt').write_text(_SI[0], encoding='utf-8')
+(ROOT / 'data' / 'search-en.txt').write_text(_SI[1], encoding='utf-8')
+DVER['gs'] = fp('data/search.txt')
+DVER['gse'] = fp('data/search-en.txt')
 # 길 따라 동선 격자(data/route/*.png, tools/route/build_grid.py): 파일 전체 지문 하나 + 있는 지역 번호
 _rg = sorted((ROOT / 'data' / 'route').glob('*.png'))
 DVER['rg'] = hashlib.md5(b''.join(p.read_bytes() for p in _rg)).hexdigest()[:10] if _rg else '0'
@@ -3558,7 +3638,7 @@ html = f'''<!DOCTYPE html>
 # 새 화면(preview.css)은 2026-11-19부터 실제 앱에도 — 글씨 크기 조절(--fs)도 같이
 pcss = ''
 if (A / 'preview.css').exists():
-    pcss = rd(A / 'preview.css')
+    pcss = rd(A / 'preview.css') + ('\n' + rd(A / 'search.css') if (A / 'search.css').exists() else '')  # search.css = 🔎 앱 전체 검색 (2026-12-18)
     pcss = re.sub(r'font-size:\s*([\d.]+)px', r'font-size:calc(\1px*var(--fs,1))', pcss)
     pcss = re.sub(r'(font:\s*(?:(?:italic|normal|bold|[1-9]00)\s+)*)([\d.]+)px', r'\1calc(\2px*var(--fs,1))', pcss)
     html = html.replace('<style>' + css + '</style>', '<style>' + css + '\n' + pcss + '</style>', 1)
