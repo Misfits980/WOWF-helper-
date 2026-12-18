@@ -9263,6 +9263,7 @@ Vile Fin Attacker|썩은지느러미 공격자
 Goma Barkskin|고마 바크스킨
 Evin Schmidtt|에빈 슈미트
 Paladin Trainee|성기사 훈련생
+The Baron|남작
 Tabitha Heartweaver|타비사 하트위버
 Vuldren|벌드렌
 Juvenile Vuldren|어린 벌드렌
@@ -9887,6 +9888,7 @@ Bloodsnout|핏빛코
 Argo Brinewhistle|아르고 브라인휘슬
 Trapclaw|덫발톱
 Monstrous Threshadon|거대한 트레샤돈
+Relic Guardian|유물 수호자
 Maka|마카
 Sadi|사디
 Sergeant Ulka|하사관 울카
@@ -10054,6 +10056,7 @@ Hawk|무엇인가
 Earthseer Farsen|대지선견자 파르센
 Farsen's Totem|파르센의 토템
 Afadra Dunwall|아파드라 던월
+Ghostly Attendant|유령 수행원
 Thom Filch|톰 필치
 Murkborn Elemental|진흙살이 정령
 Aurian Highgrove|아우리안 하이그로브
@@ -10194,6 +10197,7 @@ Mogra|모그라
 Puk|푸크
 Thatog|타토그
 Aka'rai|아카라이
+Rexxie Copperclutch|렉시 코퍼클러치
 Mayhoa Skyhoof|메이호아 스카이후프
 Randal|랜달
 Brazier of Offering|공물의 화로

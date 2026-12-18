@@ -455,7 +455,6 @@
 3~드랍 · 냉혈한 말레키 (스트라솔름)~
 3~드랍 · 남작부인 아나스타리 (스트라솔름)~
 3~드랍 · 네룹엔칸 (스트라솔름)~
-1~퀘스트 · 사자 키르토노스~wh:quest=5384
 1~퀘스트 · <NYI> <TXT> Necklace of the Dawn~wh:quest=5530
 1~퀘스트 · <NYI> <TXT> Ring of the Dawn~wh:quest=5532
 3~드랍 · 사자 키르토노스 (스칼로맨스)~
@@ -477,6 +476,7 @@
 1~퀘스트 · 깊고 푸른 바다~wh:quest=982
 1~퀘스트 · 바다의 열매~wh:quest=1138
 1~퀘스트 · 탤런의 꿈~wh:quest=5944
+1~퀘스트 · Hidden Enemies~wh:quest=5730
 1~퀘스트 · The Power to Destroy...~wh:quest=14356
 1~퀘스트 · Arikara~wh:quest=5088
 1~퀘스트 · 경호원 고용~wh:quest=5821
