@@ -9144,7 +9144,7 @@ function render(){{const c1=me();/* 던전 탭을 탭 단추 말고 다른 길(�
   if(ui.onb||!c){if(!ui.onb)ui.onb={name:'',race:'',cls:'',spec:'',lv:1};setTabs(false);app.innerHTML=(QA?QABAR:'')+onboard()+(ui.sheet==='bkask'?'<div class="sheet-bg" data-a="bg"><div class="sheet"><div class="grab"></div>'+bkAskSheet()+'</div></div>':'');return}
   dRetry();let v='';if(ui.tab==='home')v=home(c);else if(ui.tab==='gear')v=gear(dspView(c));else if(ui.tab==='quest')v=quest(c);else if(ui.tab==='dungeon')v=dungeon(c);else if(ui.tab==='ah')v=ahPage(c);else if(ui.tab==='prof')v=profPage(c);else v=klass(c);
   app.innerHTML=hIco(topBar(c)+(PVP&&!QA?'<div class="pvbar"><b>🧪 새 화면 미리보기</b><span>여기서 바꾼 건 실제 앱에 안 들어가요</span><button class="lnk" data-a="pvreset">실제 기록 다시 가져오기</button><a href="./">실제 앱 ›</a></div>':QA?QABAR:'')+fsNeedBar()+v+fBtns()+'<p class="foot">자료: <a href="https://forg.gg/forever" target="_blank" rel="noopener">forg.gg</a> (와우헤드 포에버·Questie 정리) · 입력한 내용은 이 기기에만 저장돼요<br><span class="bld">사이트 업데이트 '+BUILD+'</span></p>'
-    +(ui.sheet?'<div class="sheet-bg" data-a="bg"><div class="sheet'+(ui.sheet==='srch'?' gsheet':'')+'"><div class="grab"></div>'+gsBackBtn()+(ui.sheet==='srch'?gsSheet(c):ui.sheet==='jb'?jbSheet(c):ui.sheet==='jbbox'?jbBoxSheet(c):ui.sheet==='news'?newsSheet(c):ui.sheet==='chars'?charsSheet():ui.sheet==='stuck'?stuckSheet(c):ui.sheet==='imp'?impSheet(c):ui.sheet==='wfr'?wfrSheet(c):ui.sheet.startsWith('note:')?noteSheet(c,ui.sheet.slice(5)):ui.sheet==='bkask'?bkAskSheet():ui.sheet.startsWith('info:')?infoSheet(c,ui.sheet.slice(5)):ui.sheet.startsWith('q:')?questSheet(c,ui.sheet.slice(2)):ui.sheet.startsWith('dgend:')?dgEndSheet(c,ui.sheet.slice(6)):ui.sheet.startsWith('cmp:')?cmpSheet(c,ui.sheet.split(':')[1],ui.sheet.split(':')[2]):slotSheet(ui.tab==='gear'?dspView(c):c,ui.sheet.slice(5)))+jbTail(c,ui.sheet)+'</div></div>':''))
+    +(ui.sheet?'<div class="sheet-bg" data-a="bg"><div class="sheet'+(ui.sheet==='srch'?' gsheet':'')+'"><div class="grab"></div>'+gsBackBtn()+(ui.sheet==='srch'?gsSheet(c):ui.sheet==='jb'?jbSheet(c):ui.sheet==='jbbox'?jbBoxSheet(c):ui.sheet==='chars'?charsSheet():ui.sheet==='stuck'?stuckSheet(c):ui.sheet==='imp'?impSheet(c):ui.sheet==='wfr'?wfrSheet(c):ui.sheet.startsWith('note:')?noteSheet(c,ui.sheet.slice(5)):ui.sheet==='bkask'?bkAskSheet():ui.sheet.startsWith('info:')?infoSheet(c,ui.sheet.slice(5)):ui.sheet.startsWith('q:')?questSheet(c,ui.sheet.slice(2)):ui.sheet.startsWith('dgend:')?dgEndSheet(c,ui.sheet.slice(6)):ui.sheet.startsWith('cmp:')?cmpSheet(c,ui.sheet.split(':')[1],ui.sheet.split(':')[2]):slotSheet(ui.tab==='gear'?dspView(c):c,ui.sheet.slice(5)))+jbTail(c,ui.sheet)+'</div></div>':''))
   setTabs(true);
   if(ui.side&&c)app.insertAdjacentHTML('beforeend','<div class="sidev">'+sideView(c)+'</div>');
   if(ui.tab==='quest'&&ui.qmode==='atlas')amInit();if(me()&&!ui.onb)navLog();fitsCheck();mmFix();pvtbFade();qChipsFix();topH()}
@@ -10025,42 +10025,7 @@ function stGlow(n,on){const map=document.querySelector('.rmap');if(!map)return;c
 document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('.nxr3[data-st]');if(!r)return;const n=r.dataset.st;ui._stsel=ui._stsel===n?null:n;stGlow(ui._stsel||0,ui._stsel?'tap':false)});
 document.addEventListener('mouseover',e=>{if(!isPC())return;const r=e.target.closest&&e.target.closest('.nxr3[data-st]');if(r)stGlow(r.dataset.st,'hover')});
 document.addEventListener('mouseout',e=>{if(!isPC())return;const r=e.target.closest&&e.target.closest('.nxr3[data-st]');if(r&&!(e.relatedTarget&&r.contains(e.relatedTarget)))stGlow(ui._stsel||0,ui._stsel?'hover':false)});
-/* ===== 🆕 새 소식 (2026-12-18 사용자 「1번부터 5번」 중 ② 새 소식 카드) =====
-   소식은 data/news.json(적는 법 data/news.md) → build.py가 D_NEWS로 넣음.
-   앱을 열 때 안 본 줄만 카드로 한 번 띄우고(본 줄은 「묶음 id|줄 이름」으로 이 기기에 기억), 맨 아래 「🆕 새 소식」에서 지난 소식 다시 보기.
-   이 칸 함수는 render()가 첫 그리기 때 부르므로 위로 끌어올려지는 function만 씀(const는 아직 안 만들어진 때라 안 됨) */
-function newsP(){return typeof D_NEWS!=='undefined'&&D_NEWS&&Array.isArray(D_NEWS.posts)?D_NEWS.posts:[]}
-function newsKey(p,it){return p.id+'|'+it.t}
-function newsSt(){try{const o=JSON.parse(localStorage.getItem(LSK('wfh_news'))||'null');return o&&Array.isArray(o.s)?o:null}catch(e){return null}}
-/* 안 본 소식 묶음 — 본 기록이 아예 없으면(새 소식 카드 전부터 쓰던 사람) 최근 두 묶음만 */
-function newsUnseen(){const P=newsP(),st=newsSt();if(!st)return P.slice(0,2).map(p=>({p,items:p.items}));const S=new Set(st.s);return P.map(p=>({p,items:p.items.filter(it=>!S.has(newsKey(p,it)))})).filter(g=>g.items.length)}
-function newsMark(){const s=[];newsP().forEach(p=>p.items.forEach(it=>s.push(newsKey(p,it))));try{localStorage.setItem(LSK('wfh_news'),JSON.stringify({s:s.slice(0,500),at:Date.now()}))}catch(e){}}
-function newsDay(id){const m=String(id).match(/^\d{4}-(\d\d)-(\d\d)/);return m?(+m[1])+'/'+(+m[2]):id}
-/* 맨 아래(사이트 업데이트 위) 단추 줄 — 단추를 더 넣을 땐 이 배열에 하나 더 */
-function fBtns(){const b=[newsBtn(),jbBtn(),jbBoxBtn()].filter(Boolean);return b.length?'<div class="fbtns">'+b.join('')+'</div>':''}
-function newsBtn(){const P=newsP();if(!P.length)return '';const n=newsUnseen().reduce((a,g)=>a+g.items.length,0);
-  return '<button class="fbtn" data-a="news"><span class="fbi">🆕</span><b>새 소식</b><small>'+newsDay(P[0].id)+'</small>'+(n?'<i class="nwdot">'+n+'</i>':'')+'</button>'}
-function newsSheet(c){const P=newsP();const K={new:['새 기능','n'],fix:['고침','f'],data:['자료','d']};
-  const row=it=>{const k=K[it.k]||K.new;const r='<span class="nwi">'+esc(it.i)+'</span><span class="nwt"><b>'+esc(it.t)+' <i class="nwk '+k[1]+'">'+k[0]+'</i></b>'+(it.x?'<small>'+esc(it.x)+'</small>':'')+'</span>';
-    return it.g?'<button class="nwr" data-a="newsgo" data-k="'+esc(it.g)+'">'+r+'<span class="nwg">›</span></button>':'<div class="nwr">'+r+'</div>'};
-  const grp=(p,L,neu)=>'<div class="nwp"><div class="nwph"><b>'+newsDay(p.id)+'</b><span>'+esc(p.t)+'</span>'+(neu?'<i class="nwnew">새로</i>':'')+'</div><div class="nwl">'+L.map(row).join('')+'</div></div>';
-  let h='<div class="sh"><h2>🆕 새 소식</h2><button class="x" data-a="close">✕</button></div><div class="nws">';
-  if(ui.newsPop){/* 열 때 뜬 카드: 그때 안 본 줄만 */h+=ui.newsPop.map(g=>{const p=P.find(x=>x.id===g.id);return p?grp(p,p.items.filter(it=>g.ks.includes(it.t)),false):''}).join('')
-    +'<div class="nwf"><button class="btn full" data-a="close">확인</button><button class="lnk" data-a="newsall">지난 소식 모두 보기 ›</button></div>'}
-  else{const U=ui.newsNew||[];h+=P.slice(0,3).map(p=>grp(p,p.items,U.includes(p.id))).join('')+(P.length>3?'<details class="nwold"><summary>이전 소식 '+(P.length-3)+'개</summary>'+P.slice(3).map(p=>grp(p,p.items,U.includes(p.id))).join('')+'</details>':'')}
-  return h+'</div>'}
-/* 열 때 한 번: 캐릭터가 없는 첫 사용자는 지난 소식을 본 것으로 · 다른 창(연동·옆 화면 등)이 열려 있으면 이번엔 안 띄움 */
-function newsBoot(n){if(!newsP().length)return;if(!DB.list.length){if(!newsSt())newsMark();return}
-  const U=newsUnseen();if(!U.length)return;
-  if(document.hidden){if(!n)document.addEventListener('visibilitychange',function f(){if(!document.hidden){document.removeEventListener('visibilitychange',f);setTimeout(()=>newsBoot(1),600)}});return}
-  if(!me()||ui.onb||ui.sheet||ui.side||ui.dfs||ui.amfull||PVP&&!QA)return;
-  ui.newsPop=U.map(g=>({id:g.p.id,ks:g.items.map(it=>it.t)}));ui.newsNew=null;newsMark();ui.sheet='news';rerender(true)}
-setTimeout(()=>newsBoot(0),900);
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,k=b.dataset.k||'';
-  if(a==='news'){const U=newsUnseen();ui.newsNew=U.map(g=>g.p.id);if(U.length)newsMark();ui.newsPop=null;ui.sheet='news';rerender(true);return}
-  if(a==='newsall'){ui.newsPop=null;ui.newsNew=[];rerender(true);const s=document.querySelector('.sheet');if(s)s.scrollTop=0;return}
-  if(a==='newsgo'){if(k==='srch'){ui.newsPop=null;gsOpen();return}/* 🔎 전체 검색 소식 → 검색 창 */const [t,sb]=k.split(':');if(!TABS.some(x=>x[0]===t))return;ui.sheet=null;ui.newsPop=null;
-    if(t==='dungeon'){if(sb)ui.dtab=sb;ui.tab='dungeon';ui.amback=null;qdbLoad();dggLoad();render();window.scrollTo(0,0);return}
-    /* 나머지는 홈의 칸 바로 가기(mgo)와 같은 길 — 장비 칸·홈 칸·전문기술·경매장·퀘스트 칸까지 맞춰 줌 */
-    const m=document.createElement('button');m.dataset.a='mgo';m.dataset.k=k;m.hidden=true;document.body.appendChild(m);m.click();m.remove();if(ui.tab!==t){ui.tab=t;render();window.scrollTo(0,0)}return}
-});
+/* 맨 아래(사이트 업데이트 위) 단추 줄 — 단추를 더 넣을 땐 이 배열에 하나 더.
+   (12/18 「🆕 새 소식」 칸은 사용자 「새소식 없애자」로 뺌 — 이 기기에 남은 본 기록도 지움) */
+function fBtns(){const b=[jbBtn(),jbBoxBtn()].filter(Boolean);return b.length?'<div class="fbtns">'+b.join('')+'</div>':''}
+try{localStorage.removeItem(LSK('wfh_news'))}catch(e){}

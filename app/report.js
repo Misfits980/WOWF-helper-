@@ -35,7 +35,7 @@ function jbMeta(c){let cc='';try{if(c){const sp=specOf(c);cc=(sp?sp.name+' ':'')
   return {c:cc.slice(0,40),d:d.slice(0,40),txt:[cc,d,'앱 '+BUILD].filter(Boolean).join(' · ')}}
 
 /* ---------- 맨 아래 줄 · 창 맨 아래 링크 ---------- */
-/* 맨 아래 단추 줄(새 소식 칸의 fBtns — 사이트 업데이트 위)에 같은 모양으로 붙음 */
+/* 맨 아래 단추 줄(app.js fBtns — 사이트 업데이트 위)에 같은 모양으로 붙음 */
 function jbBtn(){return '<button class="fbtn" data-a="jbo"><span class="fbi">💬</span><b>틀린 곳·깨진 화면 알려 주기</b></button>'}
 function jbBoxBtn(){if(!jbAdm())return '';const n=jbNewN();return '<button class="fbtn jbboxb" data-a="jbbox"><span class="fbi">📮</span><b>제보함</b>'+(n?'<i class="nwdot">'+n+'</i>':'')+'</button>'}
 function jbTail(c,sh){if(!sh||!/^(q|info):\d+/.test(sh))return '';return '<button class="jbtl" data-a="jbo" data-k="'+esc(sh)+'">💬 이 정보가 틀렸나요? 알려 주기</button>'}
