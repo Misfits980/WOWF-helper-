@@ -5,7 +5,7 @@
 
 /* 보내기 창 */
 .jbw{padding-bottom:6px}
-.jbk{display:grid;grid-template-columns:jbeat(4,minmax(0,1fr));gap:6px;margin:2px 0 10px}
+.jbk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:2px 0 10px}
 .jbkb{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 9px;border-radius:10px;border:1px solid var(--line);
   background:linear-gradient(180deg,#1d160e,#140f09);color:var(--txt);font-size:12.5px;font-weight:600;line-height:1.2;text-align:center}
 .jbkb span{font-size:22px;line-height:1}
@@ -46,7 +46,7 @@
 
 /* 📮 제보함 */
 .sheet:has(.jbbox){max-width:760px}
-.jbsum{display:grid;grid-template-columns:jbeat(3,minmax(0,1fr));gap:6px;margin:2px 0 10px}
+.jbsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:2px 0 10px}
 .jbsum>div{display:flex;flex-direction:column;align-items:center;padding:9px 4px;border-radius:8px;border:1px solid #3d2f19;background:linear-gradient(180deg,#120d08,#18120b);box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
 .jbsum b{font-size:22px;color:#f6e7c1;line-height:1.1;font-family:var(--title)}
 .jbsum small{font-size:12px;color:var(--mute)}
@@ -77,7 +77,7 @@
 .jbbn{text-align:center;font-size:11.5px}
 @media (min-width:1000px){
   .sheet:has(.jbbox){max-width:980px}
-  .jbcl{grid-template-columns:jbeat(2,minmax(0,1fr));align-items:start}
+  .jbcl{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
   .jbcb .btn{flex:0 0 auto}
 }
-@media (max-width:360px){.jbk{grid-template-columns:jbeat(2,minmax(0,1fr))}.jbkb{flex-direction:row;justify-content:center;gap:6px}.jbkb span{font-size:18px}}
+@media (max-width:360px){.jbk{grid-template-columns:repeat(2,minmax(0,1fr))}.jbkb{flex-direction:row;justify-content:center;gap:6px}.jbkb span{font-size:18px}}
