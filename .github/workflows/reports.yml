@@ -1,0 +1,48 @@
+name: 제보 모으기
+# 앱의 「💬 틀린 곳·깨진 화면 알려 주기」로 들어온 제보를 data/reports/ 에 모음 (tools/report-collect.mjs).
+# GitHub이 예약 실행을 하루 몇 번만 돌려 주어서, 한 번 돌기 시작하면 main 에서는 5시간 30분 동안 안에서 15분마다 되풀이함.
+# 새 제보가 없으면 아무것도 올리지 않음. 같은 때 둘이 돌지 않게 하나만(나머지는 기다림).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
+  push:
+    branches: [main]
+    paths: ['tools/report-collect.mjs', '.github/workflows/reports.yml']
+permissions:
+  contents: write
+concurrency:
+  group: reports-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: 15분마다 모으기
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          end=0; [ "$GITHUB_REF" = "refs/heads/main" ] && end=$(( $(date +%s) + 330*60 ))
+          pull(){ git pull -q --rebase || { git rebase --abort 2>/dev/null; git fetch -q origin "$GITHUB_REF_NAME"; git reset -q --hard "origin/$GITHUB_REF_NAME"; }; }
+          up(){
+            git add data/reports
+            if ! git diff --cached --quiet; then
+              git commit -q -m "제보 모으기"
+              ok=0; for i in 1 2 3 4; do git pull -q --rebase && git push -q && { ok=1; break; }; git rebase --abort 2>/dev/null; sleep $((i*15)); done
+              [ $ok = 1 ] || { echo "올리기 실패 — 다음에 다시"; git fetch -q origin "$GITHUB_REF_NAME"; git reset -q --hard "origin/$GITHUB_REF_NAME"; }
+            else echo "새 제보 없음"; fi; }
+          n=0
+          while :; do
+            n=$((n+1)); st=$(date +%s); echo "::group::$n번째 $(date -u +%H:%M)"
+            pull
+            node tools/report-collect.mjs || echo "모으기 실패(다음에 다시)"
+            up
+            echo "::endgroup::"
+            left=$(( 900 - ($(date +%s) - st) )); [ $left -lt 30 ] && left=30
+            [ $(( $(date +%s) + left + 60 )) -lt $end ] || break
+            sleep $left
+          done
