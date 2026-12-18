@@ -1,5 +1,5 @@
 /* ===================== 💬 제보 (공개 준비, 사용자 2026-12-18 「1번부터 5번」 중 3번 「제보 버튼」) =====================
-   보내기: 각 탭 맨 아래 「💬 틀린 곳·깨진 화면 알려 주기」 · 퀘스트·템 창 맨 아래 「💬 이 정보가 틀렸나요?」 → 보내기 창(ui.sheet='jb')
+   보내기: 각 탭 맨 아래 단추 줄(fBtns) 「💬 틀린 곳·깨진 화면 알려 주기」 · 퀘스트·템 창 맨 아래 「💬 이 정보가 틀렸나요?」 → 보내기 창(ui.sheet='jb')
      textdb 대기열 8칸(wfh-rep, wfh-rep-1~7) 중 아무 칸에 JSON 한 줄 더하고 다시 읽어 들어갔는지 확인 (친구 칸 대기열과 같은 방식)
      막기(이 기기): 4~500자 · 1분에 1번 · 1시간 5번 · 하루 15번 · 같은 글 다시 X  — 모으는 쪽(tools/report-collect.mjs)에서도 자르고 거름
    모으기: GitHub 「제보 모으기」(.github/workflows/reports.yml)가 15분쯤마다 → data/reports/reports.json(최근 500) · ids.txt
@@ -35,10 +35,11 @@ function jbMeta(c){let cc='';try{if(c){const sp=specOf(c);cc=(sp?sp.name+' ':'')
   return {c:cc.slice(0,40),d:d.slice(0,40),txt:[cc,d,'앱 '+BUILD].filter(Boolean).join(' · ')}}
 
 /* ---------- 맨 아래 줄 · 창 맨 아래 링크 ---------- */
-function jbFoot(){const adm=jbAdm();const n=adm?jbNewN():0;
-  return '<span class="jbft"><button class="jbfb" data-a="jbo">💬 틀린 곳·깨진 화면 알려 주기</button>'+(adm?'<button class="jbfb box" data-a="jbbox">📮 제보함'+(n?'<i class="jbn">'+n+'</i>':'')+'</button>':'')+'</span>'}
+/* 맨 아래 단추 줄(새 소식 칸의 fBtns — 사이트 업데이트 위)에 같은 모양으로 붙음 */
+function jbBtn(){return '<button class="fbtn" data-a="jbo"><span class="fbi">💬</span><b>틀린 곳·깨진 화면 알려 주기</b></button>'}
+function jbBoxBtn(){if(!jbAdm())return '';const n=jbNewN();return '<button class="fbtn jbboxb" data-a="jbbox"><span class="fbi">📮</span><b>제보함</b>'+(n?'<i class="nwdot">'+n+'</i>':'')+'</button>'}
 function jbTail(c,sh){if(!sh||!/^(q|info):\d+/.test(sh))return '';return '<button class="jbtl" data-a="jbo" data-k="'+esc(sh)+'">💬 이 정보가 틀렸나요? 알려 주기</button>'}
-function jbBadge(){const n=jbAdm()?jbNewN():0;document.querySelectorAll('.jbfb.box').forEach(b=>{b.innerHTML='📮 제보함'+(n?'<i class="jbn">'+n+'</i>':'')})}
+function jbBadge(){document.querySelectorAll('.jbboxb').forEach(b=>{b.outerHTML=jbBoxBtn()})}
 
 /* ---------- 보내기 창 ---------- */
 function jbOpen(k){const ctx=k?jbCtxOf(k):{w:jbWhere(),x:''};const R=ui.jb;

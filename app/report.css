@@ -1,12 +1,4 @@
 /* ===================== 💬 제보 (report.js) ===================== */
-/* 맨 아래 줄: 각 탭 끝 */
-.jbft{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 14px}
-.jbfb{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid #6b5126;
-  background:linear-gradient(180deg,#2a2014,#1a130b);color:#f2e6cc;font-size:13.5px;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,214,140,.10),0 0 0 1px #000}
-.jbfb:hover{border-color:#c79a3a;color:var(--gold)}
-.jbfb.box{color:var(--gold)}
-.jbn{font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;
-  background:radial-gradient(circle at 50% 35%,#ff6a4a,#b3200c 70%);color:#fff;font-size:12px;font-weight:800;box-shadow:0 0 0 1px #000}
 /* 퀘스트·템 창 맨 아래 */
 .jbtl{display:block;width:100%;margin:12px 0 2px;padding:10px;border:1px dashed #5d4622;border-radius:8px;background:transparent;color:var(--mute);font-size:13px;text-align:center}
 .jbtl:hover{color:var(--gold);border-color:#8a6a30}

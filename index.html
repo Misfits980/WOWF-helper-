@@ -3380,6 +3380,40 @@ button.ahrcp{cursor:pointer}button.ahrcp:active{background:rgba(255,255,255,.04)
 .ahtmd .ahtmpr+.ahtmpr{margin-top:6px}
 .ahtmsec .ahfn{margin:9px 0 0}
 /* 자세히 창 「어디서 얻나요」 T1 증표 줄: .src b{display:block} 때문에 🐉 · 우두머리 이름 · 레이드가 세 줄로 갈라지던 것 → 한 줄로 */.src.t1s .nm{font-size:calc(13px*var(--fs,1));line-height:1.7}.src.t1s .nm b{display:inline;font-size:inherit;color:var(--gold)}.src.t1s .nm small{color:var(--mute);font-weight:400;font-size:calc(11.5px*var(--fs,1))}
+/* ===== 🆕 새 소식 — 맨 아래 단추 줄(.fbtns) · 새 소식 창(.nws): 줄마다 아이콘 칸 + 이름·꼬리표 + 한 줄 설명, 누르면 그 칸으로(›) · 넓은 화면은 두 단 ===== */
+.fbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:22px 14px 0}
+.fbtn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 16px 6px 7px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font-size:calc(13.5px*var(--fs,1));cursor:pointer}
+.fbtn:hover{border-color:var(--gold2)}
+.fbtn .fbi{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--panel2);font-size:calc(15px*var(--fs,1))}
+.fbtn small{color:var(--mute);font-size:calc(11.5px*var(--fs,1))}
+.nwdot{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--bad);color:#fff;font-style:normal;font-size:calc(11px*var(--fs,1));font-weight:700;line-height:19px;text-align:center;box-shadow:0 0 0 2px var(--bg)}
+.nws{padding:2px 0 4px}
+.nwp{margin:2px 0 14px}
+.nwph{display:flex;align-items:baseline;gap:8px;margin:4px 2px 8px}
+.nwph b{color:var(--gold);font-size:calc(14px*var(--fs,1));font-variant-numeric:tabular-nums}
+.nwph span{flex:1;min-width:0;font-size:calc(13px*var(--fs,1));color:var(--mute)}
+.nwnew{flex:none;font-style:normal;font-size:calc(11px*var(--fs,1));font-weight:700;color:#14210f;background:var(--good);border-radius:8px;padding:1px 7px}
+.nwl{display:grid;gap:8px}
+.nwr{display:flex;align-items:center;gap:11px;width:100%;margin:0;text-align:left;padding:10px 10px 10px 11px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font:inherit}
+button.nwr{cursor:pointer}
+button.nwr:hover{border-color:var(--gold2)}
+button.nwr:active{transform:scale(.99)}
+.nwi{flex:none;width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:calc(21px*var(--fs,1));background:var(--panel2);border:1px solid var(--line)}
+.nwt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.nwt b{font-size:calc(14.5px*var(--fs,1));line-height:1.35}
+.nwt small{font-size:calc(12.5px*var(--fs,1));line-height:1.45;color:var(--mute)}
+.nwk{display:inline-block;vertical-align:1px;font-style:normal;font-size:calc(10.5px*var(--fs,1));font-weight:700;line-height:1.5;padding:0 6px;border-radius:7px;border:1px solid;white-space:nowrap}
+.nwk.n{color:var(--good);border-color:rgba(95,209,107,.45);background:rgba(95,209,107,.1)}
+.nwk.f{color:#8cc2ff;border-color:rgba(140,194,255,.45);background:rgba(140,194,255,.1)}
+.nwk.d{color:var(--gold);border-color:rgba(230,190,110,.45);background:rgba(230,190,110,.1)}
+.nwg{flex:none;color:var(--gold);font-size:calc(24px*var(--fs,1));line-height:1;padding:0 2px}
+.nwf{position:sticky;bottom:0;z-index:2;margin:4px -14px 0;padding:16px 14px 6px;display:flex;flex-direction:column;align-items:center;gap:10px;background:linear-gradient(rgba(20,15,9,0),#140f09 18px)}
+.nwf .btn{max-width:420px}
+.nwf .lnk{font-size:calc(13px*var(--fs,1))}
+.nwold{margin-top:4px}
+.nwold summary{cursor:pointer;color:var(--mute);font-size:calc(13px*var(--fs,1));padding:8px 2px 12px}
+@media (min-width:640px){.nwl{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.sheet:has(.nws){max-width:780px}}
 
 /* ===================================================================
    와포 도우미 — 와우 게임 창 테마 (2026-11 대격변)
@@ -3789,6 +3823,90 @@ h3 .gic.h{width:20px;height:20px;vertical-align:-4px;margin-right:8px;border-rad
 .frpg{margin:4px 0 10px}
 .armfind{margin:4px 0;height:40px}
 .dollf summary>b{white-space:nowrap;flex:none}
+
+/* ===================== 💬 제보 (report.js) ===================== */
+/* 퀘스트·템 창 맨 아래 */
+.jbtl{display:block;width:100%;margin:12px 0 2px;padding:10px;border:1px dashed #5d4622;border-radius:8px;background:transparent;color:var(--mute);font-size:calc(13px*var(--fs,1));text-align:center}
+.jbtl:hover{color:var(--gold);border-color:#8a6a30}
+
+/* 보내기 창 */
+.jbw{padding-bottom:6px}
+.jbk{display:grid;grid-template-columns:jbeat(4,minmax(0,1fr));gap:6px;margin:2px 0 10px}
+.jbkb{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 9px;border-radius:10px;border:1px solid var(--line);
+  background:linear-gradient(180deg,#1d160e,#140f09);color:var(--txt);font-size:calc(12.5px*var(--fs,1));font-weight:600;line-height:1.2;text-align:center}
+.jbkb span{font-size:calc(22px*var(--fs,1));line-height:1}
+.jbkb.on{border-color:#e5c47a;background:linear-gradient(180deg,#3a2c16,#241a0e);color:var(--gold);box-shadow:0 0 0 1px #000,0 0 10px rgba(255,200,60,.25)}
+.jbwh{display:flex;align-items:center;gap:10px;padding:8px 10px;margin:0 0 8px;border:1px solid #3d2f19;border-radius:8px;background:linear-gradient(180deg,#120d08,#18120b)}
+.jbwh .i{font-size:calc(18px*var(--fs,1))}
+.jbwh .t{flex:1;min-width:0;display:flex;flex-direction:column}
+.jbwh .t small{color:var(--mute);font-size:calc(11.5px*var(--fs,1))}
+.jbwh .t b{color:#f6e7c1;font-size:calc(14px*var(--fs,1));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jbwh .lnk{flex:none;font-size:calc(12.5px*var(--fs,1));color:var(--mute);padding:6px 4px}
+.jbta{height:auto;min-height:118px;padding:10px 12px;line-height:1.5;resize:vertical;font-family:inherit;color:var(--txt);word-break:keep-all;overflow-wrap:anywhere}
+.jbcnt{text-align:right;font-size:calc(11.5px*var(--fs,1));color:var(--mute);margin:3px 2px 6px}
+.jbcnt .hi{color:#ff9a6a;font-weight:700}
+.jbat{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);margin:0 0 6px;cursor:pointer}
+.jbat input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:#c79a3a}
+.jbat span{display:flex;flex-direction:column;min-width:0}
+.jbat b{font-size:calc(13px*var(--fs,1));color:#f6e7c1}
+.jbat small{font-size:calc(12px*var(--fs,1));color:var(--mute)}
+.jbnote{font-size:calc(12px*var(--fs,1));color:var(--mute);margin:6px 2px 10px}
+.jbgo{font-size:calc(16px*var(--fs,1))}
+.jberr{color:#ff9a6a;font-size:calc(13px*var(--fs,1));margin:8px 2px 0}
+.jbbk{display:block;margin:10px auto 0;color:var(--mute);font-size:calc(13px*var(--fs,1))}
+.jbok{text-align:center;padding:18px 6px 8px}
+.jbok .big,.jbempty .big{font-size:calc(44px*var(--fs,1));line-height:1.1}
+.jbok b{display:block;font-size:calc(17px*var(--fs,1));color:var(--gold);margin:8px 0 4px;font-family:var(--title)}
+.jbok p{color:var(--mute);font-size:calc(13px*var(--fs,1));margin:0 0 14px}
+.jbokb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.jbokb .btn{min-width:130px}
+.jbmy{margin-top:16px;border-top:1px solid rgba(93,70,34,.45);padding-top:10px}
+.jbmyh{font-size:calc(12.5px*var(--fs,1));color:var(--mute);font-weight:700;margin:0 0 6px}
+.jbmi{display:grid;grid-template-columns:22px minmax(0,1fr) auto;grid-template-areas:"i m e" "i s s";column-gap:8px;align-items:center;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);margin-bottom:5px}
+.jbmi i{grid-area:i;font-style:normal;text-align:center;font-size:calc(16px*var(--fs,1))}
+.jbmi .m{grid-area:m;font-size:calc(13px*var(--fs,1));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jbmi em{grid-area:e;font-style:normal;font-size:calc(11.5px*var(--fs,1));color:var(--mute);white-space:nowrap}
+.jbmi em.ok{color:#8fe07a}
+.jbmi small{grid-area:s;font-size:calc(11px*var(--fs,1));color:var(--mute)}
+.jbbx{margin-top:12px}
+
+/* 📮 제보함 */
+.sheet:has(.jbbox){max-width:760px}
+.jbsum{display:grid;grid-template-columns:jbeat(3,minmax(0,1fr));gap:6px;margin:2px 0 10px}
+.jbsum>div{display:flex;flex-direction:column;align-items:center;padding:9px 4px;border-radius:8px;border:1px solid #3d2f19;background:linear-gradient(180deg,#120d08,#18120b);box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
+.jbsum b{font-size:calc(22px*var(--fs,1));color:#f6e7c1;line-height:1.1;font-family:var(--title)}
+.jbsum small{font-size:calc(12px*var(--fs,1));color:var(--mute)}
+.jbsum .hot b{color:#ffb35a}
+.jbf{margin:0 0 6px}
+.jbf .jbre{margin-left:auto;font-weight:800}
+.jbat2{font-size:calc(12px*var(--fs,1));color:var(--mute);margin:2px 2px 10px}
+.jbcl{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.jbc{border:1px solid #5d4622;border-radius:10px;padding:10px 12px;background:linear-gradient(180deg,#231a10,#19130c);box-shadow:inset 0 1px 0 rgba(255,214,140,.08),0 0 0 1px #000;border-left-width:4px}
+.jbc.k-info{border-left-color:#d9b25a}.jbc.k-ui{border-left-color:#5aa9e6}.jbc.k-bug{border-left-color:#e0563c}.jbc.k-idea{border-left-color:#8fd16a}
+.jbc.new{box-shadow:inset 0 1px 0 rgba(255,214,140,.08),0 0 0 1px #000,0 0 12px rgba(255,170,60,.22)}
+.jbc.done{opacity:.62}
+.jbch{display:flex;align-items:center;gap:7px;min-width:0}
+.jbch .ic{font-size:calc(18px*var(--fs,1));line-height:1}
+.jbch b{font-size:calc(14px*var(--fs,1));color:#f6e7c1}
+.jbch .nw{font-style:normal;font-size:calc(11px*var(--fs,1));font-weight:800;padding:1px 7px;border-radius:9px;background:#b3200c;color:#fff}
+.jbch time{margin-left:auto;font-size:calc(12px*var(--fs,1));color:var(--mute);white-space:nowrap}
+.jbcw{font-size:calc(12.5px*var(--fs,1));color:var(--gold);margin:5px 0 0}
+.jbcm{margin:6px 0 8px;font-size:calc(14.5px*var(--fs,1));line-height:1.5;white-space:pre-wrap;color:var(--txt);overflow-wrap:anywhere}
+.jbcx{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
+.jbcx span{font-size:calc(11.5px*var(--fs,1));color:var(--mute);padding:2px 8px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.25);white-space:nowrap}
+.jbcb{display:flex;flex-wrap:wrap;gap:6px}
+.jbcb .btn{flex:1 1 auto;min-width:0}
+.jbempty{text-align:center;padding:26px 0 18px;color:var(--mute)}
+.jbempty b{display:block;margin-top:6px;color:#f6e7c1}
+.jbbf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 2px 0;font-size:calc(12.5px*var(--fs,1))}
+.jbbf a,.jbbf .lnk{color:var(--mute)}
+.jbbn{text-align:center;font-size:calc(11.5px*var(--fs,1))}
+@media (min-width:1000px){
+  .sheet:has(.jbbox){max-width:980px}
+  .jbcl{grid-template-columns:jbeat(2,minmax(0,1fr));align-items:start}
+  .jbcb .btn{flex:0 0 auto}
+}
+@media (max-width:360px){.jbk{grid-template-columns:jbeat(2,minmax(0,1fr))}.jbkb{flex-direction:row;justify-content:center;gap:6px}.jbkb span{font-size:calc(18px*var(--fs,1))}}
 
 /* ===================================================================
    🧪 새 화면 미리보기 (preview/ 주소에서만 붙음)
@@ -5744,7 +5862,8 @@ span.ddq{cursor:default}
 </style></head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v=a2233ce2" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script>/* vde7dc9 @12/18 08:03 */
+<script>/* vd0c804 @12/18 12:06 */
+const D_NEWS={"posts":[{"id":"2026-12-18","t":"공개 준비","items":[{"i":"🆕","k":"new","t":"새 소식 카드","x":"바뀐 점을 앱을 열 때 한 번 보여 줘요. 맨 아래 「새 소식」에서 지난 소식도 다시 봐요","g":""}]},{"id":"2026-12-17","t":"친구 칸 공개 · 던전 드랍 · 전문기술 정리","items":[{"i":"👥","k":"new","t":"친구 칸 공개 등록","x":"누구나 캐릭터를 올리면 모두의 친구 칸에 같이 떠요","g":"gear:fr"},{"i":"📜","k":"new","t":"던전 도안·퀘스트 템 카드","x":"던전마다 몹이 떨구는 도안과 퀘스트 템을 한 카드에 모았어요","g":"dungeon:loot"},{"i":"🛠️","k":"fix","t":"전문기술 정리","x":"빨리 올리기는 Wowhead·Icy Veins 등 6곳 가이드로, 마부·도안은 부위·숙련 구간으로 묶었어요","g":"prof"},{"i":"📘","k":"data","t":"이번 주 Method 소식","x":"로드맵에 녹슨 언더마인 레알 장비, 지하굴 마지막 3 우두머리 여는 법, 감시자 반지 단계가 생겼어요","g":"gear:rm"},{"i":"🧩","k":"fix","t":"애드온 v4.1.1","x":"게임에서 「지원하는 기능이 차단되었습니다」 창이 뜨던 것을 고쳤어요. 애드온을 새로 받아 주세요","g":""},{"i":"🐉","k":"data","t":"레이드 템 출처","x":"레이드 템에 「레이드 · 우두머리」 출처가 나오고, T1 세트는 한 벌로 보며 조각 능력치는 정확한 값이에요","g":"gear:raid"},{"i":"💰","k":"new","t":"경매장 ↔ 전문기술","x":"도안·재료 값 칩을 누르면 경매장 시세로, 경매장 템에서는 전문기술 칸 그 주문식으로 가요","g":"ah"}]},{"id":"2026-12-13","t":"전문기술 칸 · PC 화면","items":[{"i":"⚒️","k":"new","t":"전문기술 칸 따로","x":"아래 바에 전문기술 칸이 생기고 직업 칸은 「특성」이 됐어요. 마부 주문식을 체크하면 재료를 합쳐 줘요","g":"prof"},{"i":"💻","k":"fix","t":"PC 넓은 화면","x":"만렙 할 일·모든 퀘스트·티어·전문기술을 넓은 화면에서 2~3단으로 보여 줘요","g":""},{"i":"🏠","k":"fix","t":"홈 줄이기","x":"레벨 카드는 칩 한 줄, 레벨별 할 일은 최근 것만, 아래 묶음은 아이콘 한 줄로","g":"home"},{"i":"⏱️","k":"new","t":"경매장 도안 타이머·배우는 곳","x":"한정 판매 도안이 다시 채워지는 시간, 희귀 몹 도안 리젠 시간, 제작품마다 배우는 곳","g":"ah"},{"i":"🔄","k":"fix","t":"기기 연동·같은 캐릭터 두 줄","x":"PC에서 부캐만 바뀌어도 올라가고, 같은 캐릭터가 두 줄로 나오던 것을 하나로 합쳤어요","g":""}]}]};
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 /* 칸: PVP = 미리보기 주소(preview/) · QA = 실제 사이트의 시험용 칸(?qa) — 둘 다 실제 기록·기기 연동을 안 건드림(SBX)
    PVE = 새 화면(로드맵 · 홈 할 일 · 막혔어요 · 장비 한 마디 · 루트 3가지 · 던전 꼭 알아야 할 것 …) — 2026-12-01 실제 앱에 정식으로.
@@ -5758,7 +5877,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 /* 아이폰 상태 표시줄 높이 시험(주소에 ?sat=59): 컴퓨터 브라우저엔 상태 표시줄이 없어 위쪽 여백(--sat)을 직접 넣어 봄 */{const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/18 08:03';
+const BUILD='12/18 12:06';
 'use strict';
 /* ===================== 기본 자료 ===================== */
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -14751,8 +14870,8 @@ function navLog(){const k=ui.tab+(ui.tab==='quest'?'/'+(ui.qmode||''):ui.tab==='
 function render(){{const c1=me();/* 던전 탭을 탭 단추 말고 다른 길(레벨업 계획에 넣기·동선 지도·단축키)로 떠나도 탭 단추와 같게: 이 창에서 도는 던전으로(없으면 비움) */if(ui._ptab==='dungeon'&&ui.tab!=='dungeon'&&c1)ui.dg=dgRunOf(c1);ui._ptab=ui.tab}if(ui.sheet!=='chars')ui.delAsk=0;if(ui.tab!=='quest')ui.amForce=0;/* 지우기 「한 번 더」는 캐릭터 창이 열려 있는 동안만 */{const c0=me();if(c0&&ui._ifc!==c0.id){/* 다른 캐릭터로 바뀌면(첫 그리기는 빼고) 앞 캐릭터가 보던 화면 상태를 비움 — 예전엔 둘째 특성 보기·특성 보기 칩·고른 특성 칸·비교 점수 기준·열린 장비 칸·얻는 곳 칩·여정에서 고른 지역·퀘스트 지도 위치/고른 퀘스트가 다른 캐릭터로 넘어갔음 */if(ui._ifc!=null){ui.dsp=null;ui.tlv=null;ui.tsel=null;ui.cmpsp=null;ui.gslot=null;ui.upf=null;ui.pz=null;ui.am=null;ui.amq=null;ui.amstep=0;ui.amseq=null;ui.amsel=null;ui.amzone=null;ui.amhub=null;/* 메모 줄로 연 「이번만 우리 지도」(amForce)도 앞 캐릭터 것 — 예전엔 게임 지도 모양 캐릭터로 바꿔도 우리 지도가 남았음 */ui.amForce=0;/* 마을별 지역 칩·펼침, 던전 풀 짜기(지금 풀·여러 풀 고르기·풀 메뉴 — dmD를 비워 던전 초기화를 다시 돌림), 앞 캐릭터에 묶인 되돌리기 알림도 */ui.rz=null;ui.hall=false;ui.hopen={};ui.hfocus=null;ui.dmD=null;ui.mdSel=null;ui.dpMenu=null;{let n=0;document.querySelectorAll('.toast.undo[data-cid]').forEach(e=>{e.remove();n=1});if(n)syHold=0}}ui._ifc=c0.id;ui.ifil=c0.ifil||'ok'}/* 캐릭터나 레벨이 바뀌면 지도·옆 화면이 쓰는 동선(ui._st)도 새로 — 예전엔 다른 캐릭터로 바꿔도 지도에 예전 캐릭터 동선이 남았음 */if(c0){const k=c0.id+':'+c0.lv+':'+c0.race+':'+c0.cls;if(ui._stk!==k){ui._stk=k;ui._st=null}}}/* 퀘스트 탭 칩 줄(옆으로 밀기): 다시 그리기 전 밀어 둔 위치 기억 */ui._qcs=document.querySelector('#app.t-quest')?[...document.querySelectorAll('#app.t-quest .chips')].map(e=>e.scrollLeft):null;const app=$('#app');{const t=document.querySelector('.ttip');if(t)t.style.display='none'}const c=me();app.className='t-'+(c&&!ui.onb?ui.tab:'onb')+(ui.tab==='quest'?' q-'+(ui.qmode||'route'):'');if(ui._tin){app.className+=' tin-'+ui._tin;ui._tin=null}
   if(ui.onb||!c){if(!ui.onb)ui.onb={name:'',race:'',cls:'',spec:'',lv:1};setTabs(false);app.innerHTML=(QA?QABAR:'')+onboard()+(ui.sheet==='bkask'?'<div class="sheet-bg" data-a="bg"><div class="sheet"><div class="grab"></div>'+bkAskSheet()+'</div></div>':'');return}
   dRetry();let v='';if(ui.tab==='home')v=home(c);else if(ui.tab==='gear')v=gear(dspView(c));else if(ui.tab==='quest')v=quest(c);else if(ui.tab==='dungeon')v=dungeon(c);else if(ui.tab==='ah')v=ahPage(c);else if(ui.tab==='prof')v=profPage(c);else v=klass(c);
-  app.innerHTML=hIco(topBar(c)+(PVP&&!QA?'<div class="pvbar"><b>🧪 새 화면 미리보기</b><span>여기서 바꾼 건 실제 앱에 안 들어가요</span><button class="lnk" data-a="pvreset">실제 기록 다시 가져오기</button><a href="./">실제 앱 ›</a></div>':QA?QABAR:'')+fsNeedBar()+v+'<p class="foot">자료: <a href="https://forg.gg/forever" target="_blank" rel="noopener">forg.gg</a> (와우헤드 포에버·Questie 정리) · 입력한 내용은 이 기기에만 저장돼요<br><span class="bld">사이트 업데이트 '+BUILD+'</span></p>'
-    +(ui.sheet?'<div class="sheet-bg" data-a="bg"><div class="sheet"><div class="grab"></div>'+(ui.sheet==='chars'?charsSheet():ui.sheet==='stuck'?stuckSheet(c):ui.sheet==='imp'?impSheet(c):ui.sheet==='wfr'?wfrSheet(c):ui.sheet.startsWith('note:')?noteSheet(c,ui.sheet.slice(5)):ui.sheet==='bkask'?bkAskSheet():ui.sheet.startsWith('info:')?infoSheet(c,ui.sheet.slice(5)):ui.sheet.startsWith('q:')?questSheet(c,ui.sheet.slice(2)):ui.sheet.startsWith('dgend:')?dgEndSheet(c,ui.sheet.slice(6)):ui.sheet.startsWith('cmp:')?cmpSheet(c,ui.sheet.split(':')[1],ui.sheet.split(':')[2]):slotSheet(ui.tab==='gear'?dspView(c):c,ui.sheet.slice(5)))+'</div></div>':''))
+  app.innerHTML=hIco(topBar(c)+(PVP&&!QA?'<div class="pvbar"><b>🧪 새 화면 미리보기</b><span>여기서 바꾼 건 실제 앱에 안 들어가요</span><button class="lnk" data-a="pvreset">실제 기록 다시 가져오기</button><a href="./">실제 앱 ›</a></div>':QA?QABAR:'')+fsNeedBar()+v+fBtns()+'<p class="foot">자료: <a href="https://forg.gg/forever" target="_blank" rel="noopener">forg.gg</a> (와우헤드 포에버·Questie 정리) · 입력한 내용은 이 기기에만 저장돼요<br><span class="bld">사이트 업데이트 '+BUILD+'</span></p>'
+    +(ui.sheet?'<div class="sheet-bg" data-a="bg"><div class="sheet"><div class="grab"></div>'+(ui.sheet==='jb'?jbSheet(c):ui.sheet==='jbbox'?jbBoxSheet(c):ui.sheet==='news'?newsSheet(c):ui.sheet==='chars'?charsSheet():ui.sheet==='stuck'?stuckSheet(c):ui.sheet==='imp'?impSheet(c):ui.sheet==='wfr'?wfrSheet(c):ui.sheet.startsWith('note:')?noteSheet(c,ui.sheet.slice(5)):ui.sheet==='bkask'?bkAskSheet():ui.sheet.startsWith('info:')?infoSheet(c,ui.sheet.slice(5)):ui.sheet.startsWith('q:')?questSheet(c,ui.sheet.slice(2)):ui.sheet.startsWith('dgend:')?dgEndSheet(c,ui.sheet.slice(6)):ui.sheet.startsWith('cmp:')?cmpSheet(c,ui.sheet.split(':')[1],ui.sheet.split(':')[2]):slotSheet(ui.tab==='gear'?dspView(c):c,ui.sheet.slice(5)))+jbTail(c,ui.sheet)+'</div></div>':''))
   setTabs(true);
   if(ui.side&&c)app.insertAdjacentHTML('beforeend','<div class="sidev">'+sideView(c)+'</div>');
   if(ui.tab==='quest'&&ui.qmode==='atlas')amInit();if(me()&&!ui.onb)navLog();fitsCheck();mmFix();pvtbFade();qChipsFix();topH()}
@@ -15478,6 +15597,45 @@ function stGlow(n,on){const map=document.querySelector('.rmap');if(!map)return;c
 document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('.nxr3[data-st]');if(!r)return;const n=r.dataset.st;ui._stsel=ui._stsel===n?null:n;stGlow(ui._stsel||0,ui._stsel?'tap':false)});
 document.addEventListener('mouseover',e=>{if(!isPC())return;const r=e.target.closest&&e.target.closest('.nxr3[data-st]');if(r)stGlow(r.dataset.st,'hover')});
 document.addEventListener('mouseout',e=>{if(!isPC())return;const r=e.target.closest&&e.target.closest('.nxr3[data-st]');if(r&&!(e.relatedTarget&&r.contains(e.relatedTarget)))stGlow(ui._stsel||0,ui._stsel?'hover':false)});
+/* ===== 🆕 새 소식 (2026-12-18 사용자 「1번부터 5번」 중 ② 새 소식 카드) =====
+   소식은 data/news.json(적는 법 data/news.md) → build.py가 D_NEWS로 넣음.
+   앱을 열 때 안 본 줄만 카드로 한 번 띄우고(본 줄은 「묶음 id|줄 이름」으로 이 기기에 기억), 맨 아래 「🆕 새 소식」에서 지난 소식 다시 보기.
+   이 칸 함수는 render()가 첫 그리기 때 부르므로 위로 끌어올려지는 function만 씀(const는 아직 안 만들어진 때라 안 됨) */
+function newsP(){return typeof D_NEWS!=='undefined'&&D_NEWS&&Array.isArray(D_NEWS.posts)?D_NEWS.posts:[]}
+function newsKey(p,it){return p.id+'|'+it.t}
+function newsSt(){try{const o=JSON.parse(localStorage.getItem(LSK('wfh_news'))||'null');return o&&Array.isArray(o.s)?o:null}catch(e){return null}}
+/* 안 본 소식 묶음 — 본 기록이 아예 없으면(새 소식 카드 전부터 쓰던 사람) 최근 두 묶음만 */
+function newsUnseen(){const P=newsP(),st=newsSt();if(!st)return P.slice(0,2).map(p=>({p,items:p.items}));const S=new Set(st.s);return P.map(p=>({p,items:p.items.filter(it=>!S.has(newsKey(p,it)))})).filter(g=>g.items.length)}
+function newsMark(){const s=[];newsP().forEach(p=>p.items.forEach(it=>s.push(newsKey(p,it))));try{localStorage.setItem(LSK('wfh_news'),JSON.stringify({s:s.slice(0,500),at:Date.now()}))}catch(e){}}
+function newsDay(id){const m=String(id).match(/^\d{4}-(\d\d)-(\d\d)/);return m?(+m[1])+'/'+(+m[2]):id}
+/* 맨 아래(사이트 업데이트 위) 단추 줄 — 단추를 더 넣을 땐 이 배열에 하나 더 */
+function fBtns(){const b=[newsBtn(),jbBtn(),jbBoxBtn()].filter(Boolean);return b.length?'<div class="fbtns">'+b.join('')+'</div>':''}
+function newsBtn(){const P=newsP();if(!P.length)return '';const n=newsUnseen().reduce((a,g)=>a+g.items.length,0);
+  return '<button class="fbtn" data-a="news"><span class="fbi">🆕</span><b>새 소식</b><small>'+newsDay(P[0].id)+'</small>'+(n?'<i class="nwdot">'+n+'</i>':'')+'</button>'}
+function newsSheet(c){const P=newsP();const K={new:['새 기능','n'],fix:['고침','f'],data:['자료','d']};
+  const row=it=>{const k=K[it.k]||K.new;const r='<span class="nwi">'+esc(it.i)+'</span><span class="nwt"><b>'+esc(it.t)+' <i class="nwk '+k[1]+'">'+k[0]+'</i></b>'+(it.x?'<small>'+esc(it.x)+'</small>':'')+'</span>';
+    return it.g?'<button class="nwr" data-a="newsgo" data-k="'+esc(it.g)+'">'+r+'<span class="nwg">›</span></button>':'<div class="nwr">'+r+'</div>'};
+  const grp=(p,L,neu)=>'<div class="nwp"><div class="nwph"><b>'+newsDay(p.id)+'</b><span>'+esc(p.t)+'</span>'+(neu?'<i class="nwnew">새로</i>':'')+'</div><div class="nwl">'+L.map(row).join('')+'</div></div>';
+  let h='<div class="sh"><h2>🆕 새 소식</h2><button class="x" data-a="close">✕</button></div><div class="nws">';
+  if(ui.newsPop){/* 열 때 뜬 카드: 그때 안 본 줄만 */h+=ui.newsPop.map(g=>{const p=P.find(x=>x.id===g.id);return p?grp(p,p.items.filter(it=>g.ks.includes(it.t)),false):''}).join('')
+    +'<div class="nwf"><button class="btn full" data-a="close">확인</button><button class="lnk" data-a="newsall">지난 소식 모두 보기 ›</button></div>'}
+  else{const U=ui.newsNew||[];h+=P.slice(0,3).map(p=>grp(p,p.items,U.includes(p.id))).join('')+(P.length>3?'<details class="nwold"><summary>이전 소식 '+(P.length-3)+'개</summary>'+P.slice(3).map(p=>grp(p,p.items,U.includes(p.id))).join('')+'</details>':'')}
+  return h+'</div>'}
+/* 열 때 한 번: 캐릭터가 없는 첫 사용자는 지난 소식을 본 것으로 · 다른 창(연동·옆 화면 등)이 열려 있으면 이번엔 안 띄움 */
+function newsBoot(n){if(!newsP().length)return;if(!DB.list.length){if(!newsSt())newsMark();return}
+  const U=newsUnseen();if(!U.length)return;
+  if(document.hidden){if(!n)document.addEventListener('visibilitychange',function f(){if(!document.hidden){document.removeEventListener('visibilitychange',f);setTimeout(()=>newsBoot(1),600)}});return}
+  if(!me()||ui.onb||ui.sheet||ui.side||ui.dfs||ui.amfull||PVP&&!QA)return;
+  ui.newsPop=U.map(g=>({id:g.p.id,ks:g.items.map(it=>it.t)}));ui.newsNew=null;newsMark();ui.sheet='news';rerender(true)}
+setTimeout(()=>newsBoot(0),900);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,k=b.dataset.k||'';
+  if(a==='news'){const U=newsUnseen();ui.newsNew=U.map(g=>g.p.id);if(U.length)newsMark();ui.newsPop=null;ui.sheet='news';rerender(true);return}
+  if(a==='newsall'){ui.newsPop=null;ui.newsNew=[];rerender(true);const s=document.querySelector('.sheet');if(s)s.scrollTop=0;return}
+  if(a==='newsgo'){const [t,sb]=k.split(':');if(!TABS.some(x=>x[0]===t))return;ui.sheet=null;ui.newsPop=null;
+    if(t==='dungeon'){if(sb)ui.dtab=sb;ui.tab='dungeon';ui.amback=null;qdbLoad();dggLoad();render();window.scrollTo(0,0);return}
+    /* 나머지는 홈의 칸 바로 가기(mgo)와 같은 길 — 장비 칸·홈 칸·전문기술·경매장·퀘스트 칸까지 맞춰 줌 */
+    const m=document.createElement('button');m.dataset.a='mgo';m.dataset.k=k;m.hidden=true;document.body.appendChild(m);m.click();m.remove();if(ui.tab!==t){ui.tab=t;render();window.scrollTo(0,0)}return}
+});
 
 /* ===== 📐 장비 비교 「실제 수치」 (2026-12-01) =====
    근거: 사용자가 준 WoWF_무기와_스킬_재검토.xlsx(챗GPT 정리) → 2차 검증(게임 애드온 툴팁·앱 특성 자료·클래식 공식과 대조).
@@ -15842,6 +16000,166 @@ function gcCard(c,slot,id){if(typeof GCX==='undefined'||!c||!slot||!id)return ''
   const ST=gcSelf();const ok=ST.filter(x=>x.ok).length;
   h+='<details class="gcself" data-tg="gcself"'+(ui.gcself?' open':'')+'><summary>엑셀 기본값 재현 <b class="'+(ok===ST.length?'g':'b')+'">'+ok+'/'+ST.length+'</b></summary>'+(ui.gcself?'<div class="gcst">'+ST.map(x=>'<div class="'+(x.ok?'':'bad')+'"><span>'+esc(x.sh)+' '+x.cell+'</span><span>'+esc(x.nm)+'</span><span>'+gcF(x.exp)+'</span><span>'+(x.ok?'✓':'✗ '+gcF(x.got))+'</span></div>').join('')+'</div><p class="note">방어도 감소율은 시트식(400+85×레벨)으로 맞춘 값 — 앱 화면은 공격자 60레벨 이상에 클래식 보정식을 써요.</p>':'')+'</details>';
   return h+'</details>'}
+
+/* ===================== 💬 제보 (공개 준비, 사용자 2026-12-18 「1번부터 5번」 중 3번 「제보 버튼」) =====================
+   보내기: 각 탭 맨 아래 단추 줄(fBtns) 「💬 틀린 곳·깨진 화면 알려 주기」 · 퀘스트·템 창 맨 아래 「💬 이 정보가 틀렸나요?」 → 보내기 창(ui.sheet='jb')
+     textdb 대기열 8칸(wfh-rep, wfh-rep-1~7) 중 아무 칸에 JSON 한 줄 더하고 다시 읽어 들어갔는지 확인 (친구 칸 대기열과 같은 방식)
+     막기(이 기기): 4~500자 · 1분에 1번 · 1시간 5번 · 하루 15번 · 같은 글 다시 X  — 모으는 쪽(tools/report-collect.mjs)에서도 자르고 거름
+   모으기: GitHub 「제보 모으기」(.github/workflows/reports.yml)가 15분쯤마다 → data/reports/reports.json(최근 500) · ids.txt
+   보기: 📮 제보함(ui.sheet='jbbox') — 앱 주인 기기에서만. 주소 끝에 ?inbox 를 붙여 한 번 열면 그 기기에 켜짐(끄기는 제보함 맨 아래).
+     아직 모으기 전(대기열에 있는 것)도 「⏳ 모으는 중」으로 같이 보임 · 끝냄·숨김 표시는 그 기기에만
+   시험용 칸(?qa)·미리보기: 공용 대기열에 쓰지 않음 — 이 기기 시험 기록(qa_wfh_replog)에만 남기고 제보함에 「🧪 시험」으로 보임
+   ※ 이 파일은 app.js 뒤에 붙음. 첫 그리기(render)가 이 파일 위쪽 코드보다 먼저 돌아서 맨 위 값은 var·함수로만 둠 */
+var JEBO_N=8,JEBO_MAX=500,JEBO_MIN=4;
+var JEBO_K=[['info','📝','정보가 틀려요','어디가 어떻게 틀렸는지 적어 주세요\n예: 신성 사제 BiS에 드루이드 템이 섞여 있어요'],['ui','🧩','화면이 깨져요','어느 화면에서 어떻게 깨지는지 적어 주세요\n예: PC에서 마부 카드 글이 잘려요'],['bug','🐞','안 돼요','무엇을 눌렀을 때 안 되는지 적어 주세요\n예: 친구 칸 「올리기」를 눌러도 그대로예요'],['idea','💡','바라는 점','있으면 좋을 기능을 적어 주세요']];
+var JEBO_ST=null,JEBO_IDS=null,JEBO_IDS_AT=0,JEBOB=null;
+function jbKOf(k){return JEBO_K.find(x=>x[0]===k)||['etc','💬','기타','']}
+function jbRid(n){return Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('')}
+/* 이 기기에서 보낸 것 {u: 기기 번호(무작위), log:[{i,t,k,m,w,qa}]} — 이름·연락처 같은 것은 없음 */
+function jbSt(){if(JEBO_ST)return JEBO_ST;let o=null;try{o=JSON.parse(localStorage.getItem(LSK('wfh_replog'))||'null')}catch(e){}
+  if(!o||typeof o!=='object')o={};if(!Array.isArray(o.log))o.log=[];if(!/^[a-z0-9]{6,12}$/.test(o.u||''))o.u=jbRid(8);JEBO_ST=o;return o}
+function jbSave(){const S=jbSt();try{localStorage.setItem(LSK('wfh_replog'),JSON.stringify({u:S.u,log:S.log.slice(-30)}))}catch(e){}}
+function jbAdm(){try{return localStorage.getItem(LSK('wfh_repadm'))==='1'}catch(e){return false}}
+/* 제보함 표시(주인 기기에만): d 끝냄 · h 숨김 · seen 마지막으로 본 시각 */
+function jbMk(){let o=null;try{o=JSON.parse(localStorage.getItem(LSK('wfh_repmk'))||'null')}catch(e){}if(!o||typeof o!=='object')o={};o.d=o.d&&typeof o.d==='object'?o.d:{};o.h=o.h&&typeof o.h==='object'?o.h:{};o.seen=+o.seen||0;return o}
+function jbMkSave(o){/* 오래된 표시는 지금 목록에 없는 것부터 정리 */const live=new Set(jbAll().map(x=>x.i));for(const f of ['d','h']){const K=Object.keys(o[f]);if(K.length>600)K.filter(i=>!live.has(i)).forEach(i=>delete o[f][i])}try{localStorage.setItem(LSK('wfh_repmk'),JSON.stringify(o))}catch(e){}}
+function jbAgo(t){const d=Date.now()-t;if(!(t>0))return '';if(d<60e3)return '방금';if(d<3600e3)return Math.floor(d/60e3)+'분 전';if(d<864e5)return Math.floor(d/3600e3)+'시간 전';const D=new Date(t);return (D.getMonth()+1)+'/'+D.getDate()+' '+String(D.getHours()).padStart(2,'0')+':'+String(D.getMinutes()).padStart(2,'0')}
+/* 지금 보던 곳: 탭 이름 + 고른 작은 칸(장비 · 친구 같은) */
+function jbWhere(){const t=(TABS.find(x=>x[0]===ui.tab)||['','',''])[2];let s='';
+  try{const o=document.querySelector('#app .pvtb .on,#app [data-a=gsub].on,#app [data-a=qmode].on,#app [data-a=dtab].on,#app [data-a=ahv].on,#app [data-a=pftab].on,#app [data-a=csec].on');if(o)s=o.textContent.replace(/\s+/g,' ').replace(/\s*\d+$/,'').trim().slice(0,20)}catch(e){}
+  return (t+(s&&s!==t?' · '+s:'')).slice(0,60)}
+/* 퀘스트·템 창에서 열면 그 퀘스트·템을 같이 */
+function jbCtxOf(sh){let m=/^q:(\d+)/.exec(sh||'');if(m){const id=+m[1];let nm='';try{const f=questById(id);nm=f&&f.q?f.q.nm:'';if(!nm&&typeof QDB!=='undefined'&&QDB&&QDB.get(id))nm=QDB.get(id).n}catch(e){}return {x:'q:'+id,w:('퀘스트 · '+(nm||id)).slice(0,60)}}
+  m=/^info:(\d+)/.exec(sh||'');if(m){let nm='';try{const it=IT.get(+m[1]);nm=it?it.nm:''}catch(e){}return {x:'i:'+m[1],w:('템 · '+(nm||m[1])).slice(0,60)}}return null}
+/* 같이 보내는 것: 직업·특성·레벨, 폰/PC·화면 크기, 앱 날짜 (이름·서버는 안 보냄) */
+function jbMeta(c){let cc='';try{if(c){const sp=specOf(c);cc=(sp?sp.name+' ':'')+CINFO[c.cls][0]+' '+c.lv}}catch(e){}
+  const w=window.innerWidth,hh=window.innerHeight,ua=navigator.userAgent||'';const os=/iPhone|iPad|iPod/.test(ua)?'아이폰':/Android/.test(ua)?'안드로이드':/Windows/.test(ua)?'윈도우':/Mac OS/.test(ua)?'맥':'';
+  let ap=false;try{ap=isApp()}catch(e){}const d=(w<1000?'폰':'PC')+(os?' '+os:'')+' '+w+'×'+hh+(ap?' 홈 화면 앱':'');
+  return {c:cc.slice(0,40),d:d.slice(0,40),txt:[cc,d,'앱 '+BUILD].filter(Boolean).join(' · ')}}
+
+/* ---------- 맨 아래 줄 · 창 맨 아래 링크 ---------- */
+/* 맨 아래 단추 줄(새 소식 칸의 fBtns — 사이트 업데이트 위)에 같은 모양으로 붙음 */
+function jbBtn(){return '<button class="fbtn" data-a="jbo"><span class="fbi">💬</span><b>틀린 곳·깨진 화면 알려 주기</b></button>'}
+function jbBoxBtn(){if(!jbAdm())return '';const n=jbNewN();return '<button class="fbtn jbboxb" data-a="jbbox"><span class="fbi">📮</span><b>제보함</b>'+(n?'<i class="nwdot">'+n+'</i>':'')+'</button>'}
+function jbTail(c,sh){if(!sh||!/^(q|info):\d+/.test(sh))return '';return '<button class="jbtl" data-a="jbo" data-k="'+esc(sh)+'">💬 이 정보가 틀렸나요? 알려 주기</button>'}
+function jbBadge(){document.querySelectorAll('.jbboxb').forEach(b=>{b.outerHTML=jbBoxBtn()})}
+
+/* ---------- 보내기 창 ---------- */
+function jbOpen(k){const ctx=k?jbCtxOf(k):{w:jbWhere(),x:''};const R=ui.jb;
+  if(R&&!R.sent)R.ctx=ctx;else ui.jb={k:'info',m:'',ctx,att:true};ui.jb.prev=k||null;ui.jb.err='';ui.sheet='jb';rerender(true);const sh=document.querySelector('.sheet');if(sh)sh.scrollTop=0}
+function jbSheet(c){const R=ui.jb||(ui.jb={k:'info',m:'',ctx:{w:jbWhere(),x:''},att:true});const S=jbSt();
+  let h='<div class="sh"><h2>💬 틀린 곳 알려 주기</h2><button class="x" data-a="close">✕</button></div><div class="jbw">';
+  if(R.sent){h+='<div class="jbok"><div class="big">'+(R.sent.qa?'🧪':'✅')+'</div><b>'+(R.sent.qa?'시험용 칸이라 실제로 보내지 않았어요':'보냈어요, 고마워요!')+'</b>'
+      +'<p>'+(R.sent.qa?'이 기기 시험 기록에만 남겼어요':'앱 주인이 보고 고쳐요 · 보통 30분 안에 제보함에 모여요')+'</p>'
+      +'<div class="jbokb"><button class="btn ghost" data-a="jbmore">하나 더 보내기</button><button class="btn" data-a="'+(R.prev?'jbback':'close')+'">'+(R.prev?'‹ 보던 창으로':'닫기')+'</button></div></div>'}
+  else{
+    h+='<div class="jbk" role="group" aria-label="무엇인가요">'+JEBO_K.map(k=>'<button class="jbkb'+(R.k===k[0]?' on':'')+'" data-a="jbk" data-k="'+k[0]+'" aria-pressed="'+(R.k===k[0])+'"><span>'+k[1]+'</span>'+k[2]+'</button>').join('')+'</div>';
+    if(R.ctx&&R.ctx.w)h+='<div class="jbwh"><span class="i">📍</span><span class="t"><small>보던 곳</small><b>'+esc(R.ctx.w)+'</b></span><button class="lnk" data-a="jbwx">빼기</button></div>';
+    const K=jbKOf(R.k);
+    h+='<textarea class="inp jbta" data-c="jbm" maxlength="'+JEBO_MAX+'" rows="5" placeholder="'+esc(K[3])+'" aria-label="제보 내용">'+esc(R.m||'')+'</textarea>'
+      +'<div class="jbcnt"><span id="jbcn"'+((R.m||'').length>JEBO_MAX-40?' class="hi"':'')+'>'+(R.m||'').length+'/'+JEBO_MAX+'</span></div>';
+    const M=jbMeta(c);
+    h+='<label class="jbat"><input type="checkbox" data-c="jbat"'+(R.att!==false?' checked':'')+'><span><b>같이 보내기</b><small>'+esc(M.txt)+'</small></span></label>'
+      +'<p class="jbnote">🔓 보낸 글은 누구나 볼 수 있는 곳에 모여요 · 이름·연락처는 적지 말아 주세요</p>'
+      +'<button class="btn full jbgo" data-a="jbsend"'+(R.busy?' disabled':'')+'>'+(R.busy?'보내는 중…':'📨 보내기')+'</button>'+(R.err?'<p class="jberr">'+esc(R.err)+'</p>':'');
+    if(R.prev)h+='<button class="lnk jbbk" data-a="jbback">‹ 보던 창으로</button>'}
+  /* 내가 보낸 것 (최근 5) — 모은 파일(ids.txt)에 들어가면 「닿았어요」 */
+  const mine=S.log.filter(x=>!x.qa===!SBX).slice(-5).reverse();
+  if(mine.length){jbIdsFetch();h+='<div class="jbmy"><div class="jbmyh">내가 보낸 제보</div>'+mine.map(x=>{const got=JEBO_IDS&&JEBO_IDS.has(x.i);const K=jbKOf(x.k);
+      return '<div class="jbmi"><i aria-hidden="true">'+K[1]+'</i><span class="m">'+esc(x.m)+'</span><em class="'+(x.qa?'qa':got?'ok':'')+'">'+(x.qa?'🧪 시험':got?'✅ 닿았어요':'⏳ 보냄')+'</em><small>'+jbAgo(x.t)+'</small></div>'}).join('')+'</div>'}
+  if(jbAdm())h+='<button class="btn ghost full jbbx" data-a="jbbox">📮 제보함 열기'+(jbNewN()?' · 새 제보 '+jbNewN():'')+'</button>';
+  return h+'</div>'}
+function jbLimit(m){const L=jbSt().log.filter(x=>!x.qa===!SBX);const now=Date.now();const last=L[L.length-1];
+  if(last&&now-last.t<60e3)return '조금 전에 보냈어요 · 1분 뒤에 다시 보내 주세요';
+  if(L.filter(x=>now-x.t<3600e3).length>=5)return '한 시간에 5번까지 보낼 수 있어요 · 조금 뒤에 다시 보내 주세요';
+  if(L.filter(x=>now-x.t<864e5).length>=15)return '오늘은 많이 보냈어요 · 내일 다시 보내 주세요';
+  const nk=s=>String(s||'').replace(/\s+/g,' ').trim().toLowerCase().slice(0,80);if(L.some(x=>now-x.t<7*864e5&&nk(x.m)===nk(m)))return '같은 내용을 이미 보냈어요';return ''}
+/* 대기열 칸 하나에 한 줄 더하기 — 읽기 실패(404 말고)면 쓰지 않음(남의 줄을 지우지 않게) · 쓰고 다시 읽어 확인, 없으면 쉬었다 다시(4번) */
+async function jbPut(line){const i=Math.floor(Math.random()*JEBO_N);const K=TD+(i?'wfh-rep-'+i:'wfh-rep');const nap=ms=>new Promise(z=>setTimeout(z,ms));const has=t=>String(t||'').split('\n').some(x=>x.trim()===line);
+  for(let j=0;j<4;j++){try{const r=await fetch(K,{cache:'no-store'});if(!r.ok&&r.status!==404)throw new Error(r.status);const t=r.ok?(await r.text()):'';
+      if(!has(t)){const L=t.split('\n').map(x=>x.trim()).filter(Boolean);L.push(line);const w=await fetch(K,{method:'POST',headers:{'Content-Type':'text/plain'},body:L.slice(-150).join('\n')});if(!w.ok)throw new Error(w.status)}
+      await nap(1000+Math.random()*800);const r2=await fetch(K,{cache:'no-store'});if(r2.ok&&has(await r2.text()))return true}catch(e){}
+    await nap(600+Math.random()*1200*(j+1))}
+  return false}
+async function jbSend(c){const R=ui.jb;if(!R||R.busy||R.sent)return;const m=String(R.m||'').replace(/\r/g,'').replace(/\n{3,}/g,'\n\n').trim();
+  if(m.length<JEBO_MIN){toast('조금만 더 자세히 적어 주세요');const t=document.querySelector('[data-c=jbm]');if(t)t.focus();return}
+  const lim=jbLimit(m);if(lim){toast(lim);return}
+  if(!SBX&&navigator.onLine===false){R.err='인터넷에 연결되어 있지 않아요 · 연결된 뒤 다시 눌러 주세요';rerender(true);return}
+  const o={i:jbRid(10),u:jbSt().u,t:Date.now(),k:R.k,w:R.ctx?R.ctx.w:'',x:R.ctx?R.ctx.x:'',m:m.slice(0,JEBO_MAX),v:String(BUILD).slice(0,20)};
+  if(R.att!==false){const M=jbMeta(c);o.c=M.c;o.d=M.d}
+  R.busy=1;R.err='';rerender(true);
+  const ok=SBX?true:await jbPut(JSON.stringify(o));R.busy=0;
+  if(!ok){R.err='보내지 못했어요 · 인터넷을 확인하고 잠시 뒤 다시 눌러 주세요 (쓴 글은 그대로 있어요)';if(ui.sheet==='jb')rerender(true);return}
+  const S=jbSt();S.log.push({i:o.i,t:o.t,k:o.k,m:o.m.slice(0,80),w:o.w,qa:SBX?1:0});jbSave();
+  R.sent={i:o.i,qa:SBX};R.m='';if(SBX)JEBOB=null;if(ui.sheet==='jb')rerender(true)}
+function jbIdsFetch(force){if(SBX||(!force&&Date.now()-JEBO_IDS_AT<90e3))return;JEBO_IDS_AT=Date.now();
+  fetch('data/reports/ids.txt?t='+Math.floor(Date.now()/60e3),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const had=JEBO_IDS?JEBO_IDS.size:-1;JEBO_IDS=new Set(String(t||'').split('\n').map(s=>s.trim()).filter(Boolean));if(JEBO_IDS.size!==had&&ui.sheet==='jb'&&!document.querySelector('[data-c=jbm]:focus'))rerender(true)}).catch(()=>{})}
+
+/* ---------- 📮 제보함 (주인 기기) ---------- */
+function jbParse(l){l=String(l||'').trim();if(!l||l.length>3000||l[0]!=='{')return null;let o;try{o=JSON.parse(l)}catch(e){return null}
+  if(!o||typeof o!=='object'||typeof o.i!=='string'||typeof o.m!=='string')return null;const s=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+  return {i:s(o.i,20),t:+o.t||0,k:s(o.k,8),w:s(o.w,60),x:s(o.x,20),m:s(o.m,600),v:s(o.v,20),d:s(o.d,40),c:s(o.c,40),pend:1}}
+function jbAll(){if(!JEBOB)return [];const have=new Set((JEBOB.r||[]).map(x=>x.i));return (JEBOB.r||[]).concat((JEBOB.pend||[]).filter(x=>!have.has(x.i)))}
+function jbNewN(){if(!JEBOB)return 0;const M=jbMk();return jbAll().filter(x=>x.t>M.seen&&!M.h[x.i]&&!M.d[x.i]).length}
+async function jbBoxLoad(force){if(JEBOB&&JEBOB.busy)return;if(!force&&JEBOB&&Date.now()-JEBOB.t0<60e3)return;const B=JEBOB=JEBOB||{r:[],pend:[]};B.busy=1;B.t0=Date.now();
+  const P=[fetch('data/reports/reports.json?t='+Math.floor(Date.now()/20e3),{cache:'no-store'}).then(async r=>{if(r.ok){const j=await r.json();B.r=Array.isArray(j.r)?j.r.filter(x=>x&&typeof x.i==='string'):[];B.at=j.at||'';B.err=''}else if(r.status===404){B.r=[];B.err=''}else B.err='모은 제보 파일을 못 받았어요 ('+r.status+')'}).catch(()=>{B.err='모은 제보 파일을 못 받았어요 · 인터넷을 확인해 주세요'})];
+  /* 아직 모으기 전(대기열) — 시험용 칸은 이 기기 시험 기록 */
+  if(SBX)B.pend=jbSt().log.filter(x=>x.qa).map(x=>({i:x.i,t:x.t,k:x.k,m:x.m,w:x.w,pend:1,qa:1}));
+  else{const got=[];for(let i=0;i<JEBO_N;i++)P.push(fetch(TD+(i?'wfh-rep-'+i:'wfh-rep'),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{for(const l of String(t).split('\n').slice(-300)){const o=jbParse(l);if(o)got.push(o)}}).catch(()=>{}));
+    await Promise.all(P);const seen=new Set();B.pend=got.filter(o=>!seen.has(o.i)&&seen.add(o.i));B.busy=0;return}
+  await Promise.all(P);B.busy=0}
+function jbOpenBox(){const M=jbMk();ui.jbSeen0=M.seen;ui.sheet='jbbox';rerender(true);const sh=document.querySelector('.sheet');if(sh)sh.scrollTop=0;
+  jbBoxLoad(true).then(()=>{const M2=jbMk();const A=jbAll();if(ui.sheet==='jbbox'){M2.seen=Math.max(M2.seen,...A.map(x=>+x.t||0),0);jbMkSave(M2)}if(ui.sheet==='jbbox')rerender(true);jbBadge()})}
+function jbCard(x,M){const K=jbKOf(x.k);const done=!!M.d[x.i],hid=!!M.h[x.i];const nw=!done&&!hid&&x.t>(ui.jbSeen0||0);
+  const meta=[x.c?'🧙 '+esc(x.c):'',x.d?(/^PC/.test(x.d)?'🖥 ':'📱 ')+esc(x.d):'',x.v?'🕒 앱 '+esc(x.v):'',x.n>1?'👥 같은 제보 '+x.n+'번':'',x.qa?'🧪 시험':x.pend?'⏳ 모으는 중':''].filter(Boolean);
+  const qm=/^q:(\d+)$/.exec(x.x||''),im=/^i:(\d+)$/.exec(x.x||'');
+  return '<div class="jbc k-'+esc(x.k||'etc')+(nw?' new':'')+(done?' done':'')+'"><div class="jbch"><span class="ic" aria-hidden="true">'+K[1]+'</span><b>'+esc(K[2])+'</b>'+(nw?'<i class="nw">새</i>':'')+'<time>'+jbAgo(+x.t)+'</time></div>'
+    +(x.w?'<div class="jbcw">📍 '+esc(x.w)+'</div>':'')
+    +'<p class="jbcm">'+esc(x.m)+'</p>'
+    +(meta.length?'<div class="jbcx">'+meta.map(s=>'<span>'+s+'</span>').join('')+'</div>':'')
+    +'<div class="jbcb">'+(qm?'<button class="btn sm ghost" data-a="qopen" data-k="'+qm[1]+'">📜 퀘스트 보기</button>':im?'<button class="btn sm ghost" data-a="info" data-k="'+im[1]+'">🛡 템 보기</button>':'')
+    +'<button class="btn sm '+(done?'':'ghost')+'" data-a="jbdone" data-k="'+esc(x.i)+'">'+(done?'↩ 다시 열기':'✓ 끝냄')+'</button><button class="btn sm ghost" data-a="jbcp" data-k="'+esc(x.i)+'">📋 복사</button><button class="btn sm ghost" data-a="jbhide" data-k="'+esc(x.i)+'">'+(hid?'👁 보이기':'🙈 숨기기')+'</button></div></div>'}
+function jbBoxSheet(c){if(!jbAdm())return '<div class="sh"><h2>📮 제보함</h2><button class="x" data-a="close">✕</button></div><p class="note">이 기기에서는 제보함이 꺼져 있어요.</p>';
+  if(!JEBOB)jbBoxLoad().then(()=>{if(ui.sheet==='jbbox')rerender(true)});
+  const M=jbMk();const A=jbAll().slice().sort((a,b)=>(+b.t||0)-(+a.t||0));const f=ui.jbf||'all';
+  const live=A.filter(x=>!M.h[x.i]&&!M.d[x.i]),done=A.filter(x=>M.d[x.i]&&!M.h[x.i]),hid=A.filter(x=>M.h[x.i]);const nn=live.filter(x=>x.t>(ui.jbSeen0||0)).length;
+  let h='<div class="sh"><h2>📮 제보함</h2><button class="x" data-a="close">✕</button></div><div class="jbbox">';
+  h+='<div class="jbsum"><div class="'+(nn?'hot':'')+'"><b>'+nn+'</b><small>새 제보</small></div><div><b>'+live.length+'</b><small>남은 것</small></div><div><b>'+done.length+'</b><small>끝낸 것</small></div></div>';
+  const cnt=k=>live.filter(x=>(x.k||'etc')===k).length;
+  h+='<div class="chips wr jbf">'+[['all','전체 '+live.length]].concat(JEBO_K.map(k=>[k[0],k[1]+' '+cnt(k[0])])).concat([['done','✓ 끝낸 것 '+done.length]]).concat(hid.length?[['hid','🙈 숨긴 것 '+hid.length]]:[]).map(x=>'<button class="chip'+(f===x[0]?' on':'')+'" data-a="jbf" data-k="'+x[0]+'">'+x[1]+'</button>').join('')+'<button class="chip jbre" data-a="jbre" aria-label="새로 받기">↻</button></div>';
+  const L=f==='done'?done:f==='hid'?hid:f==='all'?live:live.filter(x=>(x.k||'etc')===f);
+  const B=JEBOB||{};
+  h+='<p class="jbat2">'+(B.busy&&!B.at?'불러오는 중…':(B.err?'⚠️ '+esc(B.err)+' · ':'')+'깃허브가 15분쯤마다 모아요'+(B.at?' · 마지막으로 새 제보를 모은 때 '+jbAgo(Date.parse(B.at)):'')+((B.pend||[]).length?' · 모으는 중 '+B.pend.length+'개':''))+'</p>';
+  h+=L.length?'<div class="jbcl">'+L.slice(0,ui.jbn||60).map(x=>jbCard(x,M)).join('')+'</div>'+(L.length>(ui.jbn||60)?'<button class="btn ghost full" data-a="jbmorebox">더 보기 ('+(L.length-(ui.jbn||60))+'개 남음)</button>':'')
+    :'<div class="jbempty"><div class="big">'+(f==='all'&&!A.length?'📭':'✨')+'</div><b>'+(f==='all'&&!A.length?'아직 들어온 제보가 없어요':f==='all'?'남은 제보가 없어요':'여기는 비어 있어요')+'</b></div>';
+  h+='<div class="jbbf"><a href="https://github.com/Misfits980/WOWF-helper-/blob/main/data/reports/reports.json" target="_blank" rel="noopener">깃허브에서 원본 보기 ↗</a><button class="lnk" data-a="jbadm0">이 기기에서 제보함 끄기</button></div>';
+  return h+'<p class="note jbbn">✓ 끝냄·숨기기 표시는 이 기기에만 남아요</p></div>'}
+function jbFind(i){return jbAll().find(x=>x.i===i)}
+
+/* ---------- 누름 · 글쓰기 ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,k=b.dataset.k;if(!/^jb/.test(a))return;const c=me();
+  if(a==='jbo'){jbOpen(k);return}
+  if(a==='jbk'){if(ui.jb){ui.jb.k=k;rerender(true)}return}
+  if(a==='jbwx'){if(ui.jb){ui.jb.ctx=null;rerender(true)}return}
+  if(a==='jbsend'){jbSend(c);return}
+  if(a==='jbmore'){const p=ui.jb&&ui.jb.prev;ui.jb={k:'info',m:'',ctx:p?jbCtxOf(p):{w:ui.jb&&ui.jb.ctx?ui.jb.ctx.w:'',x:''},att:true,prev:p};rerender(true);return}
+  if(a==='jbback'){const p=ui.jb&&ui.jb.prev;if(ui.jb&&ui.jb.sent)ui.jb=null;ui.sheet=p||null;rerender(true);return}
+  if(a==='jbbox'){jbOpenBox();return}
+  if(a==='jbf'){ui.jbf=k;ui.jbn=60;rerender(true);return}
+  if(a==='jbre'){toast('새로 받는 중…');jbBoxLoad(true).then(()=>{if(ui.sheet==='jbbox')rerender(true);jbBadge()});return}
+  if(a==='jbmorebox'){ui.jbn=(ui.jbn||60)+60;rerender(true);return}
+  if(a==='jbdone'||a==='jbhide'){const M=jbMk();const f=a==='jbdone'?'d':'h';if(M[f][k])delete M[f][k];else M[f][k]=1;jbMkSave(M);rerender(true);jbBadge();return}
+  if(a==='jbcp'){const x=jbFind(k);if(!x)return;const K=jbKOf(x.k);const t='[와포 도우미 제보] '+K[1]+' '+K[2]+(x.w?' · '+x.w:'')+'\n'+x.m+'\n('+[x.c,x.d,x.v?'앱 '+x.v:'',jbAgo(+x.t)].filter(Boolean).join(' · ')+')';
+    (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('복사했어요'),()=>toast('복사하지 못했어요'));return}
+  if(a==='jbadm0'){try{localStorage.removeItem(LSK('wfh_repadm'))}catch(e){}ui.sheet=null;toast('이 기기에서 제보함을 껐어요 · 다시 켜려면 주소 끝에 ?inbox');rerender(true);return}
+});
+document.addEventListener('input',e=>{const t=e.target;if(!t||!t.dataset||t.dataset.c!=='jbm'||!ui.jb)return;ui.jb.m=t.value.slice(0,JEBO_MAX);const n=document.getElementById('jbcn');if(n){n.textContent=ui.jb.m.length+'/'+JEBO_MAX;n.classList.toggle('hi',ui.jb.m.length>JEBO_MAX-40)}});
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.c==='jbat'&&ui.jb)ui.jb.att=t.checked});
+/* 주소에 ?inbox(또는 #inbox) → 이 기기에 제보함 켜고 바로 열기 · 켜진 기기는 켤 때 새 제보 수를 받아 맨 아래 단추에 표시 */
+(function(){try{const q=location.search,hs=location.hash==='#inbox';
+  if(/[?&]inbox(=|&|$)/.test(q)||hs){localStorage.setItem(LSK('wfh_repadm'),'1');try{history.replaceState(null,'',location.pathname+q.replace(/([?&])inbox(=[^&#]*)?&?/,'$1').replace(/[?&]$/,'')+(hs?'':location.hash))}catch(e){}
+    if(me()&&!ui.onb){jbOpenBox();return}}
+  if(jbAdm())setTimeout(()=>jbBoxLoad().then(()=>{jbBadge();const n=jbNewN();if(n&&ui.sheet!=='jbbox')toast('📮 새 제보 '+n+'개 · 맨 아래 제보함에서 봐요')}),2500)}catch(e){}})();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body></html>
