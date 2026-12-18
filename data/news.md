@@ -23,7 +23,7 @@
 | `text` | 한 줄 설명, 50자 안쪽. 사용자 말투로 (「~해요」) |
 | `go` | 누르면 갈 칸. 없으면 `""` |
 
-`go` 값: `home` · `gear` · `quest` · `dungeon` · `class`(특성) · `prof`(전문기술) · `ah`(경매장).
+`go` 값: `home` · `gear` · `quest` · `dungeon` · `class`(특성) · `prof`(전문기술) · `ah`(경매장) · `srch`(🔎 전체 검색 창 열기).
 뒤에 `:칸`을 붙이면 그 안 칸으로 가요 — 장비 `gear:up` `gear:rm`(로드맵) `gear:bag` `gear:cmp` `gear:fr`(친구) `gear:raid` `gear:ench`,
 던전 `dungeon:route` `dungeon:loot`(템) `dungeon:quest`, 홈 `home:칸`, 전문기술 `prof:칸`, 경매장 `ah:칸`, 퀘스트 `quest:칸`.
 

@@ -10059,7 +10059,7 @@ setTimeout(()=>newsBoot(0),900);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,k=b.dataset.k||'';
   if(a==='news'){const U=newsUnseen();ui.newsNew=U.map(g=>g.p.id);if(U.length)newsMark();ui.newsPop=null;ui.sheet='news';rerender(true);return}
   if(a==='newsall'){ui.newsPop=null;ui.newsNew=[];rerender(true);const s=document.querySelector('.sheet');if(s)s.scrollTop=0;return}
-  if(a==='newsgo'){const [t,sb]=k.split(':');if(!TABS.some(x=>x[0]===t))return;ui.sheet=null;ui.newsPop=null;
+  if(a==='newsgo'){if(k==='srch'){ui.newsPop=null;gsOpen();return}/* 🔎 전체 검색 소식 → 검색 창 */const [t,sb]=k.split(':');if(!TABS.some(x=>x[0]===t))return;ui.sheet=null;ui.newsPop=null;
     if(t==='dungeon'){if(sb)ui.dtab=sb;ui.tab='dungeon';ui.amback=null;qdbLoad();dggLoad();render();window.scrollTo(0,0);return}
     /* 나머지는 홈의 칸 바로 가기(mgo)와 같은 길 — 장비 칸·홈 칸·전문기술·경매장·퀘스트 칸까지 맞춰 줌 */
     const m=document.createElement('button');m.dataset.a='mgo';m.dataset.k=k;m.hidden=true;document.body.appendChild(m);m.click();m.remove();if(ui.tab!==t){ui.tab=t;render();window.scrollTo(0,0)}return}

@@ -3616,7 +3616,7 @@ def _news():
     if not p.exists():
         return {'posts': []}
     d = json.loads(p.read_text(encoding='utf-8'))
-    TAB = {'home', 'gear', 'quest', 'dungeon', 'class', 'prof', 'ah'}
+    TAB = {'home', 'gear', 'quest', 'dungeon', 'class', 'prof', 'ah', 'srch'}  # srch = 🔎 전체 검색 창
     SUB = {'gear': {'up', 'rm', 'bag', 'cmp', 'fr', 'raid', 'ench'}, 'dungeon': {'route', 'loot', 'quest'}}
     out, ids = [], set()
     for po in d.get('posts', []):
