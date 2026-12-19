@@ -1,18 +1,18 @@
 # forg 출처에 번호만 있는 몹: 번호|영어|한글 (import.py가 QuestieDB에서 만듦)
 247237|Blackmaw Berserker|검은아귀 광전사
-249787||
-249790||
+249787|Anara Chillwind|
+249790|Bandalar, Summit Guardian|
 250023|Blackmaw Thrall|검은아귀 노예
 250027|Blackmaw Headhunter|검은아귀 인간사냥꾼
-250070||
-250074||
-250076||
-250077||
-250078||
-250081||
+250070|Old Gloomlurker|
+250074|Tracker Stillwind|
+250076|Ancient of Decay|
+250077|Kathris|
+250078|Nythus the Dreambound|
+250081|Vaelorian|
 253861||
 255247|Swarming Imp|몰려드는 임프
-257638||
+257638|Sylvestris Dusksong|
 259866||
 259867||
 259902||
