@@ -168,7 +168,7 @@ Morganth|모건스
 Stitches|누더기
 Verner Osgood|베르너 오스구드
 Lazkol|임프
-Luudhun|무엇인가
+Luudhun|지옥사냥개
 Murloc Flesheater|멀록 청소부
 Redridge Mongrel|붉은마루일족 싸움꾼
 Redridge Poacher|붉은마루일족 밀렵꾼
@@ -1253,7 +1253,7 @@ Darkmaster Gandling|암흑스승 간들링
 High Priest Thel'danis|대사제 텔다니스
 Tirion Fordring|티리온 폴드링
 Voidwalker|공허방랑자
-Hellia|서큐버스
+Brywena|서큐버스
 Ravenclaw Raider|까마귀발톱 약탈자
 Ravenclaw Slave|까마귀발톱 노예
 Dalaran Apprentice|달라란 수습마법사
@@ -2052,6 +2052,7 @@ Glyx Brewright|글릭스 브루라이트
 Qixdi Goodstitch|킥스디 굿스티치
 Broken Tooth|부러진 송곳니
 Urda|우르다
+Enslaved Druid of the Talon|풀려난 갈퀴발톱의 드루이드
 Freed Druid of the Talon|풀려난 갈퀴발톱의 드루이드
 Snang|스낭
 Angrun|앵그런
@@ -2653,8 +2654,7 @@ Pyrewood Armorer|장작나무 마을 무기 제작자
 Moonrage Armorer|달의분노일족 대장장이
 Pyrewood Tailor|장작나무 마을 재봉사
 Moonrage Tailor|달의분노일족 재봉사
-Pyrewood Leatherworker|장작나무 마을 가죽세공업자
-Moonrage Leatherworker|달의분노일족 가죽세공사
+Moonrage Leatherworker|장작나무 마을 가죽세공업자
 Wallace the Blind|장님 왈레스
 Blackmoss the Fetid|악취나는 검은이끼괴물
 Kris Legace|크리스 리게이스
@@ -4234,9 +4234,8 @@ Apothecary Katrina|연금술사 카트리나
 Apothecary Lycanus|연금술사 라이카누스
 Apothecary Keever|연금술사 키버
 Caged Human Female|우리에 갇힌 인간 여자
-Caged Human Male|우리에 갇힌 양
+Caged Squirrel|우리에 갇힌 양
 Caged Dwarf Male|우리에 갇힌 드워프 남자
-Caged Squirrel|우리에 갇힌 다람쥐
 Caged Rabbit|우리에 갇힌 토끼
 Caged Toad|우리에 갇힌 개구리
 Caged Sheep|우리에 갇힌 양
@@ -4491,7 +4490,7 @@ Dead-Tooth Jack|썩은니 잭
 Byancie|비얀시
 Azuregos|아주어고스
 Fire Nova Totem II|불꽃 회오리 토템 II
-Windfury Totem|무엇인가
+Windfury Totem|질풍의 토템
 Vejrek|베즈렉
 Muren Stormpike|무렌 스톰파이크
 Felguard|지옥수호병
@@ -4803,9 +4802,10 @@ Innkeeper Wiley|여관주인 윌리
 Tannok Frosthammer|탄노크 프로스트해머
 Innkeeper Skindle|여관주인 스킨들
 Talvash del Kissel|탈바쉬 델 키젤
+Crab|게
 Defias Dockmaster|데피아즈단 부두주임
 Defias Bodyguard|데피아즈단 경호원
-Tracking Hound|무엇인가
+Tracking Hound|추적용 사냥개
 Jarkal Mossmeld|자칼 모스멜드
 Onin MacHammar|오닌 맥해머
 Yalda|얄다
@@ -5021,14 +5021,14 @@ Deadwind Mauler|죽음의고개 싸움꾼
 Deadwind Warlock|죽음의고개 흑마법사
 Sky Shadow|하늘그늘독수리
 Deadwind Ogre Mage|죽음의고개 오우거마법사
-Siamese|무엇인가
+Siamese|샴고양이
 Silver Tabby|은빛띠고양이
 Orange Tabby|주황띠고양이
 Black Tabby|검은얼룩고양이
 Cornish Rex|주황얼룩고양이
 Bombay|검은고양이
 White Kitten|하얀집고양이
-Green Wing Macaw|무엇인가
+Green Wing Macaw|초록금강앵무
 Senegal|긴날개앵무
 Cockatiel|왕관앵무
 Hyacinth Macaw|유리금강앵무
@@ -5052,7 +5052,7 @@ Faltering Draenethyst Sphere|흔들리는 드레니시스트 결정
 Thelman Slatefist|텔만 슬레이트피스트
 Spirit of Sathrah|사스라의 혼
 Frost Resistance Totem II|냉기 저항 토템 II
-Mana Spring Totem II|무엇인가
+Mana Spring Totem II|마나샘 토템 II
 Mana Spring Totem IV|마나샘 토템 IV
 Fire Resistance Totem II|화염 저항 토템 II
 Taim Ragetotem|타임 레이지토템
@@ -5096,7 +5096,7 @@ Magma Totem II|용암 토템 II
 Magma Totem IV|용암 토템 IV
 Nature Resistance Totem|자연 저항 토템
 Nature Resistance Totem II|자연 저항 토템 II
-Windfury Totem II|무엇인가
+Windfury Totem II|질풍의 토템 II
 Nargatt|나르가트
 Grace of Air Totem|은총의 토템
 Grace of Air Totem II|은총의 토템 II
@@ -5108,7 +5108,7 @@ Bloodmage Lynnore|혈법사 린노어
 Suffering Highborne|괴로워하는 명가의 원혼
 Anguished Highborne|고통받는 명가의 원혼
 Goblin Land Mine|고블린 지뢰
-Dark Whelpling|무엇인가
+Dark Whelpling|작은 암흑 새끼용
 Crimson Whelpling|작은 붉은 새끼용
 Emerald Whelpling|작은 에메랄드 새끼용
 Bronze Whelpling|작은 청동 새끼용
@@ -5120,7 +5120,7 @@ Dart Frog|황소개구리
 Island Frog|섬개구리
 Great Horned Owl|큰뿔부엉이
 Snowy Owl|흰부엉이
-Hawk Owl|무엇인가
+Hawk Owl|솔부엉이
 Eagle Owl|솔부엉이
 Cottontail Rabbit|솜꼬리토끼
 Arctic Hare|점박이토끼
@@ -5626,7 +5626,7 @@ Emerald Dragon Whelp|새끼 에메랄드 용
 Deathly Usher|죽음의 안내인
 Battle Chicken|쌈닭
 Muck Splash|그을린 오염물
-Tyrion's Spybot|여사제 티리오나
+Tyrion's Spybot|티리온의 첩보로봇
 Sandfury Acolyte|성난모래부족 수행사제
 Sandfury Zealot|성난모래부족 광신도
 Muuran|무란
@@ -6338,6 +6338,8 @@ Balnazzar|발나자르
 Chromatic Elite Guard|오색용혈족 정예병
 Wandering Skeleton|떠도는 해골
 Duggan Wildhammer|두간 와일드해머
+Death Knight Soulbearer|죽음의 기사 소울베어러
+Baron Bloodbane|남작 블러드베인
 Duke Ragereaver|공작 레이지리버
 Hed'mush the Rotting|부패의 헤드무쉬
 Warlord Thresh'jin|장군 트레쉬진
@@ -6423,7 +6425,7 @@ Enraged Panther|성난 퓨마
 Twizwick Sprocketgrind|트위직 스프로켓그라인드
 Fallen Hero|영웅의 넋
 Cannon Master Willey|포병대장 윌리
-Captured Arko'narin|아르코나린
+Captured Arko'narin|사로잡힌 아르코나린
 Roxxik|록시크
 Arko'narin|아르코나린
 Jessir Moonbow|제시 문보우
@@ -7063,7 +7065,7 @@ Mark of Detonation (SW)|폭파 지점 (SW)
 Zaeldarr the Outcast|추방자 잴다르
 Mark of Detonation (NE)|폭파 지점 (NE)
 Mark of Detonation (SE)|폭파 지점 (SE)
-Mechanical Yeti|무엇인가
+Mechanical Yeti|기계설인
 Razorlash|칼날채찍
 Gehennas|게헨나스
 Onyxian Drake|오닉시아의 비룡
@@ -9023,7 +9025,9 @@ Isirami Fairwind|이시라미 페어윈드
 Galkara the Assassin|암살자 갈카라
 Coira Longrifle|코이라 롱라이플
 Dalaran Citizen|달라란 시민
+Seiren|세이렌
 Alfred Copperworth|알프레드 코퍼워스
+Colin|콜린
 Darthalia Ebonscorch|다르살리아 에본스코치
 Archmage Tenaj|대마법사 테나즈
 Illusionist Karina|환영술사 카리나
@@ -9490,6 +9494,7 @@ Belandiel Farflight|벨란디엘 파플라이트
 Quel'dora Quickgale|퀠도라 퀵게일
 Desolace Bone Worm|잊혀진 땅 뼈 벌레
 Tree Branch|나뭇가지
+Personal Survival Pack|개인용 생존 꾸러미
 Twilight Shadowmancer|황혼의 망치단 흑마술사
 Rowdy Rose|소란스러운 장미
 Terrible Tulip|끔찍한 튤립
@@ -9499,7 +9504,6 @@ Windsong Crawler|바람노래 집게발
 Vulgara the Insatiable|탐욕의 불가라
 Al'Aketh Healer|알아케스 치유사
 Al'Aketh Assassin|알아케스 암살자
-Personal Survival Pack|개인용 생존 꾸러미
 Magister Kirandis|마법학자 키란디스
 Woodwyrd|우드와이어드
 Repair Bot|수리 로봇
@@ -9508,6 +9512,7 @@ Ball and Chain|족쇄
 Pelluk|펠루크
 Karana|카라나
 Thisalee Crow|티살리 크로우
+Ryff|리프
 Gimashi|기마쉬
 Veteran of the Third War|3차 대전쟁의 역전용사
 Tobin Wheeldon|토빈 휠돈
@@ -9645,7 +9650,6 @@ Overlord Kilgar|대군주 킬가르
 Executioner Morg|집행자 모르그
 Kargra the Blind|눈먼 카르그라
 Chogg'Zac|초그자크
-Farholde Scout|파홀드 정찰병
 Captured Bandit|붙잡힌 산적
 Malduko Cloudcrush|말두코 클라우드크러시
 Twilight Raider|황혼의 약탈병
@@ -9723,6 +9727,7 @@ Eastsea Buccaneer|동쪽바다 해적단원
 Eastsea Musketeer|동쪽바다 총병
 Eastsea Raider|동쪽바다 약탈병
 Eastsea Bombardier|동쪽바다 폭격수
+Farholde Scout|파홀드 정찰병
 Elegael Thornpaw|엘레게일 쏜포우
 Sergeant Riftan|하사관 리프탄
 Neza Bloodsnout|핏빛코 네자
@@ -9730,6 +9735,7 @@ Twilight Forgemaster|황혼의 제련장인
 Norric Lochthane|노릭 록세인
 Jom-jom|좀좀
 Eldrun Stormbreaker|엘드룬 스톰브레이커
+Twilight Warlock|황혼의 흑마법사
 Ingrid Dunwald|잉그리드 던왈드
 Jorel Windsinger|조렐 윈드싱어
 Naanel Shadowfoot|나아넬 섀도풋
@@ -10052,7 +10058,6 @@ Blackthorne Adept|검은가시 숙련병
 Dead Orc|죽은 오크
 Marn Euhorn|마른 유혼
 Aisarra Nightmeadow|아이사라 나이트메도우
-Hawk|무엇인가
 Earthseer Farsen|대지선견자 파르센
 Farsen's Totem|파르센의 토템
 Afadra Dunwall|아파드라 던월
@@ -10115,6 +10120,7 @@ Pa'zula|파줄라
 Ofalo Stonesnow|오팔로 스톤스노우
 Pexmit|펙스미트
 Turroc|투로크
+Liam|리암
 Paige|페이지
 Cody|코디
 Luna|루나
@@ -10310,14 +10316,12 @@ Elder Wendigo|장로 웬디고
 Mountaineer Gretchen|산악경비대원 그레첸
 Frosthowl|서리울음
 Unfinished Abomination|미완성 누더기골렘
-Weevil K. Neevil|무엇인가
 Restless Spirit|쉬지 않는 정신력
 Juvenile Cloudrunner|어린 구름길잡이
 Cloudrunner Matriarch|구름길잡이 어미
 Cloudrunner|구름길잡이
 Abbot Schuncke|수도원장 슝케
 Corporal Twohig|하사관 투히그
-Pachimari|무엇인가
 Stormscale Beastmistress|폭풍비늘 야수조련사
 Plagued Cockroach|역병 걸린 바퀴벌레
 Undercity Cockroach|언더시티 바퀴벌레
@@ -10341,6 +10345,7 @@ Harvest Sentry|수확 파수기
 Lost Stalker|방황하는 추적자
 Lost Watcher|방황하는 감시자
 Swiftwind|돌개바람 석궁
+Keenclaw|예리발톱
 Lost Defender|방황하는 수호자
 Lost Knight|방황하는 기사
 Brineshell Clacker|바닷물비늘 딸깍이
@@ -10385,6 +10390,9 @@ Coldrasp|서리울음
 Hyjal Protector|하이잘 수호병
 Countess Bunidict|여백작 버니딕트
 Count Ash Bunnington|백작 애쉬 베닝턴
+Duchess Elisabun|여공작 엘리사번
+Baron Von Bunwick|남작 폰 번윅
+Nyx|닉스
 Bub|버브
 Yiyo Nightwalker|이요 나이트워커
 Kitzy Werkblaster|키치 워크블래스터
@@ -10402,7 +10410,6 @@ Maximus Warwick|막시무스 워윅
 Culli Springwind|쿨리 스프링윈드
 Pallwick Boneset|폴윅 본셋
 Barrelmaker Ishtar|통 제작자 이슈타르
-Nyx|닉스
 Poe|포
 Relogrim Goreaxe|렐로그림 고어액스
 Gabbel Shattergale|개블 섀터게일
@@ -10411,6 +10418,7 @@ Battlesmith Vaelgrim|전투대장장이 밸그림
 Stormwind City Defender|스톰윈드 파수병
 Stormwind Harbor Defender|스톰윈드 항구 파수병
 Larkin Smokethorn|라킨 스모크쏜
+Seajay the Oar-Fetcher|노 물어오는 시제이
 Elyquen Starwatch|엘리퀜 스타워치
 Belarysa Moonveil|벨라리사 문베일
 Eviatar Achitov|에비아타르 아치토브
@@ -10457,7 +10465,7 @@ Revantusk Hunter|레반터스크 사냥꾼
 Enraged Rog'mar Grunt|격노한 로그마 그런트
 Enraged Stonard Grunt|격노한 스토나드 그런트
 Tarren Mill Elite|타렌 밀농장 정예병
-Theramore Defender|무엇인가
+Theramore Defender|테라모어 파수병
 Mesa Brave|고원 용사
 Deathguard Veteran|죽음경비대 역전용사
 Arcane Sentry|비전 파수병
@@ -10486,7 +10494,6 @@ Dorothy Egan|도로시 에간
 Arcane Familiar|비전 전령
 Arcanist Braedin|신비술사 브래딘
 Dark Enforcer|어둠의 집행자
-Azurky|무엇인가
 Randal Emerson|랜들 에머슨
 Rafael Langrom|라파엘 랭롬
 Valerie Langrom|발레리 랭롬
@@ -10587,6 +10594,7 @@ Bloodwing Bat|흡혈날개 박쥐
 Foothills Duskbat|구릉지 그늘박쥐
 Abigail Lawson|애비게일 로슨
 Morty|모티
+Adem Spiresong|에이뎀 스파이어송
 Fungal Bloom|곰팡이 번식
 Mountaineer Cornelius|산악경비대원 코넬리우스
 Velician|벨리시안
@@ -10605,7 +10613,7 @@ Cyriden Farseeker|시리든 파시커
 Relathor Moonsong|렐라토르 문송
 Doomed Naturalist|파멸의 식물학자
 Forlorn Sentinel|버려진 파수꾼
-Kroog|크루그
+Kroog (크롤도크 보루)|크루그
 Mopes (검은아귀 요새)|모페스
 Sabella No-Eyes (검은아귀 요새)|눈 없는 사벨라
 Old Rusthowl (하이잘 산)|늙은 녹슨울음
