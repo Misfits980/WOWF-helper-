@@ -6985,7 +6985,8 @@ function dungeon(c){const L=c.lv;
   /* 다른 칩을 보다가 도는 던전으로 돌아오면(탭을 떠났다 오기·칩·다른 길) 공략 칸 — 진행 막대(보스 n/N · 끝내고 정리)가 보이게. 같은 던전에서 보던 칸(퀘스트·템)은 그대로 (사용자 결정 2026-12-04 「다른 칩에서 돌아올 때만 공략 칸」: 예전엔 퀘스트 칸에 머물러 막대가 안 보였음) */
   /* 직전에 그린 던전은 캐릭터마다(다른 캐릭터가 보던 칩이 같은 던전이어도 다른 것) — 바뀌었으면 층·펼친 단계도 처음부터(칩 dgo와 같게: 예전엔 탭을 떠났다 오거나 캐릭터를 바꾸면 앞 던전의 2층·펼친 단계가 남았음) */
   {const rn=dgRunOf(c),pv=c.id+'|'+ui.dg;if(ui._dgPv&&ui._dgPv!==pv){ui.stopen={};ui.dfloor=0;if(rn&&ui.dg===rn)ui.dtab='route'}ui._dgPv=pv}
-  return dgChips(c,ui.dg)+dgDetail(c,DG[ui.dg])+(L>=55?methRaid(c)+mbRaid(c):'')}
+  /* ⚔ 레이드 우두머리 공략은 던전 탭 맨 위(용현 2026-12-21 「레이드 카드 위로 옮겨줘」: 예전엔 맨 아래 레이드 전리품 밑이라 못 찾음) — 접힌 한 줄·55레벨부터는 그대로 */
+  return (L>=55?mbRaid(c):'')+dgChips(c,ui.dg)+dgDetail(c,DG[ui.dg])+(L>=55?methRaid(c):'')}
 /* 보스 모습 (wythic.com → 와우헤드 모델 썸네일) */
 const BIMG={};{const nz=x=>String(x||'').replace(/[\s:·,'"!.\-]/g,'').replace(/의/g,'');D_BOSS.split('\n').filter(Boolean).forEach(l=>{const [dn,bn,u]=l.split('|');(BIMG[nz(dn)]=BIMG[nz(dn)]||[]).push({n:nz(bn),u})});
   window.bossImg=(d,boss,i)=>{const on=d.old||d.ko;const L=BIMG[nz(d.ko)]||BIMG[nz(on)]||BIMG[nz(on.split(':')[0])]||[];const f=L.find(x=>x.n&&(x.n===nz(boss)||x.n.includes(nz(boss))||nz(boss).includes(x.n)));return f?f.u:(L.length===d.bosses.length&&!on.includes(':')&&L[i]?L[i].u:'')}}
