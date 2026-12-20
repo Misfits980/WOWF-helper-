@@ -15,7 +15,7 @@ def db(cls):
     return {'cur': 'q', 'list': [{'id': 'q', 'name': 'QA', 'race': r, 'cls': cls, 'spec': sp, 'lv': 60, 'eq': {}, 'fq': {}, 'dq': {}}]}
 
 
-with sync_playwright() as p:
+def main(p):
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
 
     def page(w, h, cls):
@@ -100,13 +100,18 @@ with sync_playwright() as p:
     shot(pg, 'pc-1-boss-tab.png')
     pg.click('[data-a=tab][data-k=dungeon]'); pg.wait_for_timeout(600)
     pg.click('.mbrd > details > summary'); pg.wait_for_timeout(1500)
-    open_card(pg, '#mbr-barrow-deeps-7')
-    top(pg, '#mbr-barrow-deeps-0', 140)
     fire(pg, 'mbr', 'barrow-deeps', 1200)
+    pg.wait_for_selector('#mbr-barrow-deeps-7', timeout=20000)
+    open_card(pg, '#mbr-barrow-deeps-7')
     top(pg, '#mbr-barrow-deeps-7', 140)
     shot(pg, 'pc-2-raid-card.png')
     pg.close()
     b.close()
 
+with sync_playwright() as p:
+    try:
+        main(p)
+    except Exception as e:
+        log.append('ERR ' + str(e)[:300])
 open(OUT + 'log.txt', 'w').write('\n'.join(log) + '\n')
 print('\n'.join(log))
