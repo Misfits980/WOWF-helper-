@@ -1,4 +1,4 @@
-/* vda5b2d @12/20 16:45 */
+/* ve687ce @12/20 16:48 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -7,7 +7,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/20 16:45';
+const BUILD='12/20 16:48';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -6743,7 +6743,7 @@ A.forEach(a=>abKinds(a).forEach(k=>(CAN[k]||[]).forEach(([cl,sp])=>{const lv=cl=
 const has=Object.keys(MBKO).map(k=>MBKO[k]).filter(cl=>M[cl]);if(!has.length&&!M[c.cls])return '';
 const ord=[c.cls,...['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'].filter(x=>x!==c.cls)];
 const row=cl=>{const mine=cl===c.cls,L=M[cl]||[];return '<div class="mbcr'+(mine?' me':'')+'"><span class="ic" style="background-image:url('+ICO('classicon_'+cl)+')"></span><span class="m"><b>'+esc(CINFO[cl][0])+(mine?' · 내 직업':'')+'</b>'
-+(L.length?'<ul>'+L.map(([k,x])=>'<li><i class="mbk k-'+k+'">'+(k==='m'?'Method':MBK[k])+'</i>'+esc(x)+'</li>').join('')+'</ul>':'<small>이 우두머리엔 직업 기술로 따로 할 일이 없어요 · 위 역할 할 일대로</small>')+'</span></div>'};
++(L.length?'<ul>'+L.map(([k,x])=>'<li><i class="mbk k-'+k+'">'+(k==='m'?'공략':MBK[k])+'</i>'+esc(x)+'</li>').join('')+'</ul>':'<small>이 우두머리엔 직업 기술로 따로 할 일이 없어요 · 위 역할 할 일대로</small>')+'</span></div>'};
 const rest=ord.filter(cl=>cl!==c.cls&&!M[cl]);
 return '<div class="mbcl"><b>👥 직업별로</b>'+ord.filter(cl=>cl===c.cls||M[cl]).map(row).join('')+(rest.length?'<p class="mbcn">'+rest.map(cl=>esc(CINFO[cl][0])).join('·')+' — 직업 기술로 따로 할 일 없음, 역할 할 일대로</p>':'')+'</div>'}
 function mbCard(c,b,key,id,no,por,me,emo){const A=mbAb(b);const sub=(b.i&&b.i[0]||'').split(/\s*·\s*/)[0];const empty=!A.length&&!(b.r||[]).length;ui.mfo=ui.mfo||{};

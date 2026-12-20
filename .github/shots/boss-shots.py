@@ -1,4 +1,5 @@
 """임시 화면 사진: 📘 Method 우두머리 공략 (던전 「보스」 칸·공략 칸 단추·레이드 우두머리 공략) — 폰 390·PC 1280"""
+# 12/20 직업별로 칸 꼬리표 「Method」 → 「공략」 (다른 공략에서 보충한 직업 줄도 있어서)
 import os, json
 from playwright.sync_api import sync_playwright
 

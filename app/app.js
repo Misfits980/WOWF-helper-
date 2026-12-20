@@ -8150,7 +8150,7 @@ function mbCls(c,b,A){const M={};const add=(cl,k,x)=>{const L=M[cl]=M[cl]||[];if
   const has=Object.keys(MBKO).map(k=>MBKO[k]).filter(cl=>M[cl]);if(!has.length&&!M[c.cls])return '';
   const ord=[c.cls,...['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'].filter(x=>x!==c.cls)];
   const row=cl=>{const mine=cl===c.cls,L=M[cl]||[];return '<div class="mbcr'+(mine?' me':'')+'"><span class="ic" style="background-image:url('+ICO('classicon_'+cl)+')"></span><span class="m"><b>'+esc(CINFO[cl][0])+(mine?' · 내 직업':'')+'</b>'
-    +(L.length?'<ul>'+L.map(([k,x])=>'<li><i class="mbk k-'+k+'">'+(k==='m'?'Method':MBK[k])+'</i>'+esc(x)+'</li>').join('')+'</ul>':'<small>이 우두머리엔 직업 기술로 따로 할 일이 없어요 · 위 역할 할 일대로</small>')+'</span></div>'};
+    +(L.length?'<ul>'+L.map(([k,x])=>'<li><i class="mbk k-'+k+'">'+(k==='m'?'공략':MBK[k])+'</i>'+esc(x)+'</li>').join('')+'</ul>':'<small>이 우두머리엔 직업 기술로 따로 할 일이 없어요 · 위 역할 할 일대로</small>')+'</span></div>'};
   const rest=ord.filter(cl=>cl!==c.cls&&!M[cl]);
   return '<div class="mbcl"><b>👥 직업별로</b>'+ord.filter(cl=>cl===c.cls||M[cl]).map(row).join('')+(rest.length?'<p class="mbcn">'+rest.map(cl=>esc(CINFO[cl][0])).join('·')+' — 직업 기술로 따로 할 일 없음, 역할 할 일대로</p>':'')+'</div>'}
 function mbCard(c,b,key,id,no,por,me,emo){const A=mbAb(b);const sub=(b.i&&b.i[0]||'').split(/\s*·\s*/)[0];const empty=!A.length&&!(b.r||[]).length;ui.mfo=ui.mfo||{};
