@@ -8127,7 +8127,7 @@ function mbAb(b){return (b.a||[]).map(([t,k,n,e,x])=>({t,k,n,e,x,w:t==='tk'?['tk
 function mbBody(c,b,me){const A=mbAb(b);const info=b.i||[];let h='';
   if(info.length)h+='<p class="mbi">'+esc(info[0])+'</p>'+(info[1]?'<div class="mbf">'+info[1].split(/\s*·\s*/).filter(Boolean).map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>':'');
   /* ⏱ 싸움 흐름 (12/20 용현 「조금 더 자세하게」): 언제 무엇이 오는지 → 할 일 */
-  if(b.t&&b.t.length)h+='<div class="mbtl2"><b>⏱ 싸움 흐름</b><ol>'+b.t.map(([w,x])=>{const i=x.indexOf('→');return '<li><span class="w">'+esc(w)+'</span><span class="x">'+esc(i<0?x:x.slice(0,i).trim())+(i<0?'':'<em>→ '+esc(x.slice(i+1).trim())+'</em>')+'</span></li>'}).join('')+'</ol></div>';
+  if(b.t&&b.t.length)h+='<div class="mbtl2"><b>⏱ 싸움 흐름</b><ol>'+b.t.map(([w,x])=>{const i=x.indexOf('→');return '<li><span class="mtw">'+esc(w)+'</span><span class="mtx">'+esc(i<0?x:x.slice(0,i).trim())+(i<0?'':'<em>→ '+esc(x.slice(i+1).trim())+'</em>')+'</span></li>'}).join('')+'</ol></div>';
   if(A.length)h+=abList(A,c,me);
   const R={};(b.r||[]).forEach(([r,t])=>(R[r]=R[r]||[]).push(t));
   const ord=[me,...['tk','dp','hl'].filter(r=>r!==me),'al'].filter(r=>R[r]&&R[r].length);

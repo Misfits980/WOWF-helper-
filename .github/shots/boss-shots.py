@@ -49,7 +49,9 @@ def main(p):
 
     # 12/20 자세한 판: 우두머리 카드 한 장씩 통째로 (흐름·기술·역할·직업별)
     def card(pg, sel, name):
+        pg.evaluate("()=>document.querySelectorAll('body *').forEach(e=>{const p=getComputedStyle(e).position;if(p==='fixed'||p==='sticky')e.style.visibility='hidden'})")
         pg.locator(sel).screenshot(path=OUT + name)
+        pg.evaluate("()=>document.querySelectorAll('body *').forEach(e=>{if(e.style.visibility==='hidden')e.style.visibility=''})")
         log.append('shot ' + name)
     for cls, nm in (('priest', 'healer-priest'), ('rogue', 'dps-rogue'), ('warrior', 'tank-warrior')):
         pg = page(390, 844, cls)

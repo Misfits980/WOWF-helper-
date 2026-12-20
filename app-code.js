@@ -1,4 +1,4 @@
-/* v006833 @12/20 12:30 */
+/* vd40a24 @12/20 12:33 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -7,7 +7,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/20 12:30';
+const BUILD='12/20 12:33';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -6723,7 +6723,7 @@ return B.findIndex(b=>{const be=mbNz(b.en),bk=mbNz(b.ko);return (e.length>3&&(be
 function mbAb(b){return (b.a||[]).map(([t,k,n,e,x])=>({t,k,n,e,x,w:t==='tk'?['tk']:t==='hl'||t==='dis'?['hl']:t==='int'||t==='add'?['dp']:[]}))}
 function mbBody(c,b,me){const A=mbAb(b);const info=b.i||[];let h='';
 if(info.length)h+='<p class="mbi">'+esc(info[0])+'</p>'+(info[1]?'<div class="mbf">'+info[1].split(/\s*·\s*/).filter(Boolean).map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>':'');
-if(b.t&&b.t.length)h+='<div class="mbtl2"><b>⏱ 싸움 흐름</b><ol>'+b.t.map(([w,x])=>{const i=x.indexOf('→');return '<li><span class="w">'+esc(w)+'</span><span class="x">'+esc(i<0?x:x.slice(0,i).trim())+(i<0?'':'<em>→ '+esc(x.slice(i+1).trim())+'</em>')+'</span></li>'}).join('')+'</ol></div>';
+if(b.t&&b.t.length)h+='<div class="mbtl2"><b>⏱ 싸움 흐름</b><ol>'+b.t.map(([w,x])=>{const i=x.indexOf('→');return '<li><span class="mtw">'+esc(w)+'</span><span class="mtx">'+esc(i<0?x:x.slice(0,i).trim())+(i<0?'':'<em>→ '+esc(x.slice(i+1).trim())+'</em>')+'</span></li>'}).join('')+'</ol></div>';
 if(A.length)h+=abList(A,c,me);
 const R={};(b.r||[]).forEach(([r,t])=>(R[r]=R[r]||[]).push(t));
 const ord=[me,...['tk','dp','hl'].filter(r=>r!==me),'al'].filter(r=>R[r]&&R[r].length);
