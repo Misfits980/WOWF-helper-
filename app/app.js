@@ -6676,11 +6676,14 @@ function dgEndSheet(c,slug){const d=DG[slug];if(!d||!ui.de)return '';const L=c.l
 function dgUps(c,d){const L=c.lv;return dgItems(c,d).filter(it=>usable(it,c)&&it.lv<=Math.max(L,d.hi)).map(it=>({it,b:bestSlot(it,c)})).filter(x=>x.b&&x.b.g>.01)}
 const DG_NOFORG={'alcaz-prison':16620,'blackmaw-hold':16554,'shapers-terrace':16667};/* forg 로딩 그림이 없는 신규 던전(404 확인) → wythic 그림 */
 const DG_IMG=slug=>(typeof DG!=='undefined'&&DG[slug]&&(DG[slug].wy||DG_NOFORG[slug])?'https://wythic.com/dungeons/'+(DG[slug].wy||DG_NOFORG[slug])+'.jpg?v=2':'https://forg.gg/images/wow-forever/dungeons/'+slug+'-loading.webp')/* 신규 던전은 forg 그림이 없어 wythic.com 그림 */;
-function dgChips(c,cur){const L=c.lv;
+function dgChips(c,cur,rk){const L=c.lv;
   const near=DGS.filter(d=>L>=d.lo&&L<=d.hi).sort((a,b)=>b.fit-a.fit),up=DGS.filter(d=>d.lo>L).sort((a,b)=>a.fit-b.fit),past=DGS.filter(d=>d.hi<L).sort((a,b)=>b.fit-a.fit);
   const grp=(t,arr)=>arr.length?'<span class="dgl">'+t+'</span>'+arr.map(chip).join(''):'';
   const chip=d=>{const inr=L>=d.lo&&L<=d.hi;return '<button class="dchip'+(d.slug===cur?' on':'')+(inr?' near':'')+'" data-a="dgo" data-k="'+d.slug+'"><img src="'+DG_IMG(d.slug)+'" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'dno\',textContent:\'🏰\'}))"><span class="t"><b>'+esc(d.ko)+'</b><small>'+d.lo+'–'+d.hi+(d.soon?' · 🚧 개방 예정':inr?' · 지금':'')+(()=>{const S=dgState(c,d);return S.all?' · ✅ 퀘스트 다 함':S.inLog.length?' · 📜 '+S.inLog.length:''})()+'</small></span></button>'};
-  return '<div class="dcw"><button class="dcb l" data-a="dcs" data-k="-1" aria-label="왼쪽">‹</button><div class="dchips">'+grp('지금 레벨',near)+grp('다음 던전',up)+grp('지나간 던전',past)+'</div><button class="dcb r" data-a="dcs" data-k="1" aria-label="오른쪽">›</button></div>'}
+  /* ⚔ 1페이즈 레이드 칩(55레벨부터) — 60레벨이면 맨 앞, 55~59레벨이면 「지금 레벨」 다음 */const RK=L>=55?rdKeys():[];
+  const rchip=k=>'<button class="dchip rchip'+(k===rk?' on':'')+(L>=60?' near':'')+'" data-a="rgo" data-k="'+k+'">'+rdImg(k)+'<span class="t"><b>'+esc(rdName(k))+'</b><small>60 · 레이드 · 우두머리 '+rdNb(k)+'</small></span></button>';
+  const rg=RK.length?'<span class="dgl">1페이즈 레이드</span>'+RK.map(rchip).join(''):'';
+  return '<div class="dcw"><button class="dcb l" data-a="dcs" data-k="-1" aria-label="왼쪽">‹</button><div class="dchips">'+(L>=60?rg:'')+grp('지금 레벨',near)+(L>=60?'':rg)+grp('다음 던전',up)+grp('지나간 던전',past)+'</div><button class="dcb r" data-a="dcs" data-k="1" aria-label="오른쪽">›</button></div>'}
 /* Method(method.gg) 와우 포에버 가이드 정리 — data/guides/method.json (build.py D_METH). 원문 복사 없이 사실만 우리 말로, 항목마다 Method 원문 링크.
    레벨업 보충(강점·약점, 레벨업 특성, 사냥하는 법, 직업 퀘스트, 레벨별 추천 장비, 전문기술, 팁)은 직업 탭 「운영 순서」 아래,
    1페이즈 레이드 전리품·T1 세트 얻는 법은 던전 탭 아래(55레벨부터). 접힘 상태는 ui.mfo[키] (toggle 이벤트 · ui.mf는 퀘스트 지도 거르기 글자라 따로) */
@@ -6721,7 +6724,7 @@ function t1Go(c,cls,my,ST){const k=typeof rpKey==='function'?rpKey(c):'';const s
   const v=typeof t1Var==='function'?t1Var(cls,sp):null;if(!v)return '';const o=t1SetOf(v);const g=my&&ST[my];
   return '<button class="t1go" data-a="t1go" data-k="'+esc(cls)+'"><span class="t1gi">🏆</span><span class="t1gt"><b>'+esc(o?o.n:v[1])+' · T1 세트 한 벌 보기'+(t1Seen()?'':' <i class="t1new">새로</i>')+'</b>'
     +'<small>'+(g?esc(g[0])+' 증표로 받는 세트 · ':'')+'부위마다 능력치·세트 효과·떨구는 우두머리</small></span><i class="t1ga">›</i></button>'}
-function raidLoot(c,cls){const R=D_METH.raid;const {L,my,ST}=rlList(cls);const V=ui.rl=ui.rl||{};const f=V.f==='a'?'a':'m',v=V.v==='b'?'b':'s';
+function raidLoot(c,cls,only){const R=D_METH.raid;const RL0=rlList(cls),my=RL0.my,ST=RL0.ST;const L=only!=null?RL0.L.filter(o=>o.ri===only):RL0.L;/* only = 레이드 상세 「템」 칸(그 레이드만) */const V=ui.rl=ui.rl||{};const f=V.f==='a'?'a':'m',v=V.v==='b'?'b':'s';
   const S=f==='m'?L.filter(o=>o.m):L.slice().sort((a,b)=>(a.m?a.m:3)-(b.m?b.m:3));const nm=L.filter(o=>o.m).length;raidLoot.t1=0;
   const ch=(k,lb,on)=>'<button class="chip'+(on?' on':'')+'" data-a="rlv" data-k="'+esc(k)+'" aria-pressed="'+!!on+'">'+lb+'</button>';
   const what=o=>o.k==='T1 증표'?'🎟 '+o.t+' 증표'+(ST[o.x[3]]?' → '+ST[o.x[3]][0]+' T1 ('+(ST[o.x[3]][1]||[]).map(x=>(CINFO[x]||[x])[0]).join('·')+')':''):o.k==='무기'||o.k==='기타'?o.t:o.k+(o.t?' '+o.t:'');
@@ -6731,9 +6734,9 @@ function raidLoot(c,cls){const R=D_METH.raid;const {L,my,ST}=rlList(cls);const V
     h+='<div class="chips wr rlsl">'+K.map(k=>ch('s:'+k,esc(k)+' <small>'+n[k]+'</small>',k===s)).join('')+'</div>'
       +(s==='T1 증표'?(raidLoot.t1=1,t1Go(c,cls,my,ST)):'')
       +'<ul class="mlist rll">'+S.filter(o=>o.k===s).map(o=>row(o,false)).join('')+'</ul>'}
-  else{const ri=R.r[V.r]?+V.r:0;
-    h+='<div class="chips wr rlsl">'+R.r.map((r,i)=>ch('r:'+i,esc(r.n)+' <small>'+S.filter(o=>o.ri===i).length+'</small>',i===ri)).join('')+'</div>'
-      +(R.r[ri].p||R.r[ri].loc?'<p class="note rlri">🏰 '+esc(R.r[ri].n)+(R.r[ri].p?' · '+R.r[ri].p+'인':'')+(R.r[ri].loc?' · '+esc(R.r[ri].loc):'')+'</p>':'')
+  else{const ri=only!=null?only:R.r[V.r]?+V.r:0;
+    h+=(only==null?'<div class="chips wr rlsl">'+R.r.map((r,i)=>ch('r:'+i,esc(r.n)+' <small>'+S.filter(o=>o.ri===i).length+'</small>',i===ri)).join('')+'</div>':'')
+      +(only==null&&(R.r[ri].p||R.r[ri].loc)?'<p class="note rlri">🏰 '+esc(R.r[ri].n)+(R.r[ri].p?' · '+R.r[ri].p+'인':'')+(R.r[ri].loc?' · '+esc(R.r[ri].loc):'')+'</p>':'')
       +R.r[ri].b.map((b,bi)=>{const I=S.filter(o=>o.ri===ri&&o.bi===bi).sort((a,z)=>RL_ORD.indexOf(a.k)-RL_ORD.indexOf(z.k));const mt=I.find(o=>o.x[3]&&o.x[3]===my);
         const sum='<b>'+esc(b.n)+'</b> <small class="mute">'+(f==='m'?'내 것 ':'')+I.length+'개</small>'+(mt?' <small class="mtag">내 T1 '+esc(mt.t)+'</small>':'');
         const mg=mbRaidIdx(R.r[ri],b);const go=mg?'<button class="lnk mbgo2" data-a="mbrgo" data-k="'+mg[0]+':'+mg[1]+'">⚔️ 이 우두머리 공략 보기 ›</button>':'';
@@ -6985,8 +6988,10 @@ function dungeon(c){const L=c.lv;
   /* 다른 칩을 보다가 도는 던전으로 돌아오면(탭을 떠났다 오기·칩·다른 길) 공략 칸 — 진행 막대(보스 n/N · 끝내고 정리)가 보이게. 같은 던전에서 보던 칸(퀘스트·템)은 그대로 (사용자 결정 2026-12-04 「다른 칩에서 돌아올 때만 공략 칸」: 예전엔 퀘스트 칸에 머물러 막대가 안 보였음) */
   /* 직전에 그린 던전은 캐릭터마다(다른 캐릭터가 보던 칩이 같은 던전이어도 다른 것) — 바뀌었으면 층·펼친 단계도 처음부터(칩 dgo와 같게: 예전엔 탭을 떠났다 오거나 캐릭터를 바꾸면 앞 던전의 2층·펼친 단계가 남았음) */
   {const rn=dgRunOf(c),pv=c.id+'|'+ui.dg;if(ui._dgPv&&ui._dgPv!==pv){ui.stopen={};ui.dfloor=0;if(rn&&ui.dg===rn)ui.dtab='route'}ui._dgPv=pv}
-  /* ⚔ 레이드 우두머리 공략은 던전 탭 맨 위(용현 2026-12-21 「레이드 카드 위로 옮겨줘」: 예전엔 맨 아래 레이드 전리품 밑이라 못 찾음) — 접힌 한 줄·55레벨부터는 그대로 */
-  return (L>=55?mbRaid(c):'')+dgChips(c,ui.dg)+dgDetail(c,DG[ui.dg])+(L>=55?methRaid(c):'')}
+  /* ⚔ 1페이즈 레이드도 던전처럼(용현 2026-12-21 「지금 던전카테고리에있는 방식처럼 정리해줘」): 칩 줄의 레이드 칩을 고르면 레이드 상세(보스·템 칸).
+     예전 맨 위 「⚔️ 레이드 우두머리 공략」(12/21 옮김)·맨 아래 「🐉 1페이즈 레이드 전리품」 카드는 레이드 상세 안으로 합침 */
+  const rk=L>=55&&ui.rsel&&rdRi(ui.rsel)>=0?ui.rsel:null;
+  return dgChips(c,rk?null:ui.dg,rk)+(rk?rdDetail(c,rk):dgDetail(c,DG[ui.dg]))}
 /* 보스 모습 (wythic.com → 와우헤드 모델 썸네일) */
 const BIMG={};{const nz=x=>String(x||'').replace(/[\s:·,'"!.\-]/g,'').replace(/의/g,'');D_BOSS.split('\n').filter(Boolean).forEach(l=>{const [dn,bn,u]=l.split('|');(BIMG[nz(dn)]=BIMG[nz(dn)]||[]).push({n:nz(bn),u})});
   window.bossImg=(d,boss,i)=>{const on=d.old||d.ko;const L=BIMG[nz(d.ko)]||BIMG[nz(on)]||BIMG[nz(on.split(':')[0])]||[];const f=L.find(x=>x.n&&(x.n===nz(boss)||x.n.includes(nz(boss))||nz(boss).includes(x.n)));return f?f.u:(L.length===d.bosses.length&&!on.includes(':')&&L[i]?L[i].u:'')}}
@@ -8178,6 +8183,29 @@ function mbRaid(c){if(typeof D_MBS==='undefined'||!D_MBS.raid)return '';const K=
       +G.b.map((b,i)=>mbCard(c,b,'mbr:'+rk+':'+i,'mbr-'+rk+'-'+i,i+1,'',me,'🐉')).join('')
       +'<p class="mute src">Method 레이드 우두머리 글을 우리 말로 짧게 옮겼어요 · 우두머리 한글 이름은 와포 한글 도감 · 패치로 달라질 수 있어요 · '+mLink(G.u)+'</p>'}}}
   return '<div class="card ktip kmeth krl mbrd">'+mFold('mbraid','<b>⚔️ 1페이즈 레이드 우두머리 공략</b> <small class="mute">Method · '+K.map(k=>esc(MBRN[k][0])+' '+D_MBS.raid[k].length).join(' · ')+'</small>',body)+'</div>'}
+/* ⚔ 레이드 상세 (던전 칩 줄의 레이드 칩 → 던전 상세와 같은 모양: 그림 머리 + [보스 | 템] 칸) — ui.rsel 고른 레이드, ui.rtab 칸 */
+const RD_ICO={'hyjal-summit':'spell_nature_tranquility','barrow-deeps':'inv_misc_gem_amethyst_02','onyxias-lair':'inv_misc_head_dragon_01'};
+function rdRi(rk){const R=typeof D_METH!=='undefined'&&D_METH.raid;const m=MBRN[rk];if(!R||!R.r||!m)return -1;return R.r.findIndex(r=>r.en===m[1]||r.n===m[0])}
+function rdKeys(){return Object.keys(MBRN).filter(k=>rdRi(k)>=0)}
+function rdName(rk){const r=D_METH.raid.r[rdRi(rk)];return (r&&r.n)||MBRN[rk][0]}
+function rdNb(rk){const L=typeof D_MBS!=='undefined'&&D_MBS.raid&&D_MBS.raid[rk];if(L&&L.length)return L.length;const r=D_METH.raid.r[rdRi(rk)];return r?r.b.length:0}
+/* 그림: forg 레이드 그림 → 없으면 아이콘 → 그래도 없으면 🐉 */
+function rdImg(rk,hero){const ic=ICO(RD_ICO[rk]||'inv_misc_head_dragon_01');return '<img src="https://forg.gg/images/wow-forever/raids/'+rk+'-loading.webp" alt="" loading="lazy" onerror="'+(hero?'this.remove()':'if(this.dataset.f)this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'dno\',textContent:\'🐉\'}));else{this.dataset.f=1;this.src=\''+ic+'\'}')+'">'}
+function rdDetail(c,rk){const R=D_METH.raid,ri=rdRi(rk),r=R.r[ri],m=MBRN[rk];const hasMB=!!(typeof D_MBS!=='undefined'&&D_MBS.raid&&(D_MBS.raid[rk]||[]).length);
+  const nMy=rlList(c.cls).L.filter(o=>o.ri===ri&&o.m).length;
+  let h='<div class="wrap"><div class="dhero2 rhero">'+rdImg(rk,1)+'<div class="dt"><h2>'+esc(r.n||m[0])+'</h2><small>'+esc(r.en||m[1])+'</small><div class="meta"><span class="pill lvp">Lv 60</span><span class="pill">⚔️ '+(r.p?r.p+'인 ':'')+'공격대</span>'+(r.loc?'<span class="pill"><span class="ic" style="background-image:url('+ICO('inv_misc_map_01')+')"></span>'+esc(r.loc)+'</span>':'')+'<span class="pill"><span class="ic" style="background-image:url('+ICO('inv_misc_bone_humanskull_01')+')"></span>보스 '+rdNb(rk)+'</span></div></div></div>';
+  const rt=ui.rtab==='loot'||!hasMB?'loot':'boss';if(rt==='boss'&&!MB)mbLoad();
+  h+='<div class="tabs3 t2">'+[...(hasMB?[['boss','inv_misc_bone_humanskull_01','보스','']]:[]),['loot','inv_misc_bag_10','템',nMy?'⭐'+nMy:'']].map(x=>'<button class="'+(rt===x[0]?'on':'')+'" data-a="rtab" data-k="'+x[0]+'"><span class="ic" style="background-image:url('+ICO(x[1])+')"></span>'+x[2]+(x[3]?' <em>'+x[3]+'</em>':'')+'</button>').join('')+'</div>';
+  if(rt==='boss')return h+rdBoss(c,rk)+'</div>';
+  return h+'<div class="card ktip kmeth krl rdloot">'+raidLoot(c,c.cls,ri)+t1How(c)
+    +'<button class="lnk rlgo" data-a="mgo" data-k="gear:raid">내 특성 적중 목표 · 레이드 전 BiS는 장비 탭 「레이드」 ›</button>'
+    +'<p class="mute src">'+(R.note?esc(R.note)+' · ':'')+'Method 1페이즈 레이드 전리품('+esc(R.d)+') · 우두머리·템 한글 이름은 와포 한글 도감 · 떨어질 확률은 아직 어느 도감에도 없어요 · '+mLink(R.u)+'</p></div></div>'}
+function rdBoss(c,rk){if(!MB)return mbWait();const G=(MB.raid||{})[rk];if(!G)return '<p class="empty-st">이 레이드는 Method 공략이 아직 없어요.</p>';const me=myRole(c);
+  const keys=G.b.map((b,i)=>'mbr:'+rk+':'+i);const allOpen=keys.every(k=>ui.mfo&&ui.mfo[k]);
+  let h='<div class="card ready2 mbtop"><div class="ready">'+mbRoles(me)+'<div class="mbhd"><b>📘 Method 우두머리 공략</b><small>우두머리 '+G.b.length+'명 · '+RNM[me]+' 기준으로 내 일을 초록색으로 보여 줘요</small></div></div></div>';
+  h+='<div class="tlh mbtl"><b>우두머리마다</b><small>눌러서 펼치기</small><button class="btn sm ghost" data-a="mball" data-k="raid:'+rk+'">'+(allOpen?'모두 접기':'모두 펼치기')+'</button></div>';
+  h+=G.b.map((b,i)=>mbCard(c,b,keys[i],'mbr-'+rk+'-'+i,i+1,'',me,'🐉')).join('');
+  return h+'<p class="mute src">Method 레이드 우두머리 글을 우리 말로 짧게 옮겼어요 · 우두머리 한글 이름은 와포 한글 도감 · 패치로 달라질 수 있어요 · '+mLink(G.u)+'</p>'}
 /* 레이드 전리품 「우두머리별」 칸의 우두머리 → 공략 카드 번호 */
 function mbRaidIdx(r,b){const rk=Object.keys(MBRN).find(k=>MBRN[k][1]===r.en||MBRN[k][0]===r.n);const L=rk&&typeof D_MBS!=='undefined'&&D_MBS.raid&&D_MBS.raid[rk];if(!L)return null;const i=L.findIndex(x=>mbNz(x)===mbNz(b.en||b.n));return i>=0?[rk,i]:null}
 function bossTacOnly(g){return '<ol class="route">'+Object.entries(g.boss).map(([nm,b],i)=>'<li class="rs boss"><span class="no">'+(i+1)+'</span><div class="rb2"><div class="rt3"><b>'+esc(nm)+'</b></div>'+(b.tac?'<ul class="roles">'+roleLines(b.tac)+'</ul>':'')+'</div></li>').join('')+'</ol>'}
@@ -9765,10 +9793,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='drole'){c.drole=k;save();rerender(true);return}
   /* 📘 Method 우두머리 공략: 공략 칸 → 보스 칸 그 우두머리 펼쳐서 · 모두 펼치기/접기 · 레이드 고르기 · 전리품 → 레이드 공략 */
   if(a==='mbgo'){const d=DG[ui.dg];if(!d)return;ui.dtab='boss';ui.mfo=ui.mfo||{};ui.mfo['mb:'+d.slug+':'+k]=true;rerender(true);requestAnimationFrame(()=>{const e=document.getElementById('mb-'+d.slug+'-'+k);if(e)e.scrollIntoView({block:'start'})});return}
-  if(a==='mball'){const G=MB&&MB.dg&&MB.dg[k];if(!G)return;ui.mfo=ui.mfo||{};const K=G.b.map((b,i)=>'mb:'+k+':'+i);const on=!K.every(x=>ui.mfo[x]);K.forEach(x=>ui.mfo[x]=on);rerender(true);return}
+  if(a==='mball'){const rr=String(k).startsWith('raid:')?k.slice(5):null;const G=MB&&(rr?MB.raid&&MB.raid[rr]:MB.dg&&MB.dg[k]);if(!G)return;ui.mfo=ui.mfo||{};const K=G.b.map((b,i)=>(rr?'mbr:'+rr:'mb:'+k)+':'+i);const on=!K.every(x=>ui.mfo[x]);K.forEach(x=>ui.mfo[x]=on);rerender(true);return}
   if(a==='mbretry'){mbLoad(true);rerender(true);return}
   if(a==='mbr'){ui.mbr=k;rerender(true);return}
-  if(a==='mbrgo'){const [rk,i]=k.split(':');ui.mbr=rk;ui.mfo=ui.mfo||{};ui.mfo.mbraid=true;ui.mfo['mbr:'+rk+':'+i]=true;rerender(true);requestAnimationFrame(()=>{const e=document.getElementById('mbr-'+rk+'-'+i);if(e)e.scrollIntoView({block:'start'})});return}
+  if(a==='mbrgo'){const [rk,i]=k.split(':');ui.mbr=rk;ui.mfo=ui.mfo||{};ui.mfo.mbraid=true;ui.mfo['mbr:'+rk+':'+i]=true;/* 레이드 상세 「보스」 칸으로(장비 탭 레이드 템에서 눌러도) */ui.tab='dungeon';ui.rsel=rk;ui.rtab='boss';ui.sheet=null;render();requestAnimationFrame(()=>{const e=document.getElementById('mbr-'+rk+'-'+i);if(e)e.scrollIntoView({block:'start'})});return}
   if(a==='bo'){ui.bopen=ui.bopen||{};const cur=b.closest('.st').classList.contains('open');ui.bopen[k]=!cur;rerender(true);return}
   if(a==='mh'){ui.mhopen=ui.mhopen||{};const cur=b.closest('.st').classList.contains('open');ui.mhopen[k]=!cur;rerender(true);return}
   if(a==='myprof'){c.profs=c.profs||[];const i=c.profs.indexOf(k);if(i>=0)c.profs.splice(i,1);else{c.profs.push(k);if(c.profs.length>2&&!['요리','응급치료','낚시'].includes(k)){const pri=c.profs.filter(x=>!['요리','응급치료','낚시'].includes(x));if(pri.length>2)c.profs.splice(c.profs.indexOf(pri[0]),1)}}
@@ -9787,8 +9815,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='hub'){ui.hopen=ui.hopen||{};const st=b.closest('.st');const cur=st?st.classList.contains('open'):!!ui.hopen[k];ui.hopen[k]=!cur;rerender(true);return}
   if(a==='mzgo'){ui.tab='quest';ui.qmode='map';ui.mc=k.split('|')[0];ui.mz=k;ui.mf='all';ui.sheet=null;render();window.scrollTo(0,0);return}
   if(a==='goz'){ui.tab='quest';ui.qmode='map';ui.mz='?|'+k;ui.mc=null;ui.mf='near';ui.sheet=null;render();window.scrollTo(0,0);return}
-  if(a==='dgo'){const fromChip=b.classList.contains('dchip');const sx=fromChip?document.querySelector('.dchips').scrollLeft:0;ui.tab='dungeon';if(ui.dg!==k){ui.stopen={};ui.dfloor=0}ui.dg=k;/* 퀘스트 탭 던전 목록에서: 그 던전 「퀘스트」 칸으로 바로 */if(b.dataset.t){ui.dtab=b.dataset.t;const c0=me();if(c0)ui._dgPv=c0.id+'|'+k}ui.dga=null;ui.sheet=null;render();window.scrollTo(0,0);if(b.dataset.t)dtabTop(true);const dc=document.querySelector('.dchips');if(dc){if(fromChip)dc.scrollLeft=sx;else{const on=dc.querySelector('.on');if(on)dc.scrollLeft=on.offsetLeft-20}}return}
-  if(a==='dgback'){ui.dg=null;render();window.scrollTo(0,0);return}
+  if(a==='rgo'){const fromChip=b.classList.contains('dchip');const sx=fromChip?document.querySelector('.dchips').scrollLeft:0;ui.tab='dungeon';if(ui.rsel!==k)ui.rtab=null;ui.rsel=k;if(b.dataset.t)ui.rtab=b.dataset.t;ui.sheet=null;render();window.scrollTo(0,0);const dc=document.querySelector('.dchips');if(dc){if(fromChip)dc.scrollLeft=sx;else{const on=dc.querySelector('.on');if(on)dc.scrollLeft=on.offsetLeft-20}}return}
+  if(a==='rtab'){ui.rtab=k;rerender(true);dtabTop();return}
+  if(a==='dgo'){ui.rsel=null;const fromChip=b.classList.contains('dchip');const sx=fromChip?document.querySelector('.dchips').scrollLeft:0;ui.tab='dungeon';if(ui.dg!==k){ui.stopen={};ui.dfloor=0}ui.dg=k;/* 퀘스트 탭 던전 목록에서: 그 던전 「퀘스트」 칸으로 바로 */if(b.dataset.t){ui.dtab=b.dataset.t;const c0=me();if(c0)ui._dgPv=c0.id+'|'+k}ui.dga=null;ui.sheet=null;render();window.scrollTo(0,0);if(b.dataset.t)dtabTop(true);const dc=document.querySelector('.dchips');if(dc){if(fromChip)dc.scrollLeft=sx;else{const on=dc.querySelector('.on');if(on)dc.scrollLeft=on.offsetLeft-20}}return}
+  if(a==='dgback'){ui.dg=null;ui.rsel=null;render();window.scrollTo(0,0);return}
   if(a==='dgf'){ui.dgf=k;rerender(true);return}
   if(a==='upf'){ui.upf=k||null;rerender(true);return}
   if(a==='qtab'){ui.qtab=k;rerender(true);return}

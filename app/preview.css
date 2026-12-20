@@ -2002,3 +2002,7 @@ details.mbx[open]>summary .cv{transform:rotate(180deg)}
 .mbk.k-magic,.mbk.k-curse,.mbk.k-poison,.mbk.k-disease,.mbk.k-purge{border-color:#8a5cd6;color:#c9a8ff}.mbk.k-int{border-color:#c9a227;color:#e7c76a}
 .mbk.k-fear,.mbk.k-root,.mbk.k-tranq{border-color:#3f8fcf;color:#8cc4f0}.mbk.k-m{border-color:var(--gold2);color:var(--gold)}
 .mbcn{margin:4px 0 0;font-size:11.5px;color:var(--mute);line-height:1.45}
+/* ⚔ 레이드 상세 (12/21 레이드도 던전처럼) */
+.tabs3.t2{grid-template-columns:repeat(2,1fr)}
+.dchip.rchip img{object-fit:cover}
+.dhero2.rhero{min-height:110px}

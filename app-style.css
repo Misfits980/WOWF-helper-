@@ -5314,6 +5314,9 @@ details.mbx[open]>summary .cv{transform:rotate(180deg)}
 .mbk.k-magic,.mbk.k-curse,.mbk.k-poison,.mbk.k-disease,.mbk.k-purge{border-color:#8a5cd6;color:#c9a8ff}.mbk.k-int{border-color:#c9a227;color:#e7c76a}
 .mbk.k-fear,.mbk.k-root,.mbk.k-tranq{border-color:#3f8fcf;color:#8cc4f0}.mbk.k-m{border-color:var(--gold2);color:var(--gold)}
 .mbcn{margin:4px 0 0;font-size:calc(11.5px*var(--fs,1));color:var(--mute);line-height:1.45}
+.tabs3.t2{grid-template-columns:repeat(2,1fr)}
+.dchip.rchip img{object-fit:cover}
+.dhero2.rhero{min-height:110px}
 .gsbtn{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;width:42px;height:42px;padding:0;border-radius:50%;
 background:radial-gradient(circle at 50% 35%,#3a2b17,#140e07 75%);border:2px solid #8a6a30;box-shadow:0 0 0 1px #000,0 2px 6px rgba(0,0,0,.5);color:var(--mute)}
 .gsbtn:active{transform:scale(.95)}
