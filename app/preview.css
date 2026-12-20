@@ -1980,3 +1980,25 @@ details.mbx[open]>summary .cv{transform:rotate(180deg)}
 .mbgo2{display:block;margin:6px 2px 2px;font-size:12px}
 .mbrd details.mfold>summary small{font-weight:400}
 @media (max-width:420px){.mbx .fl2 .abk{padding:0 4px}.mbx .fl2 .abk:nth-child(2){display:none}.mbp li{flex-direction:column;gap:1px}.mbp li b{width:auto}}
+/* 📘 Method 공략 자세히 (12/20): ⏱ 싸움 흐름 · 👥 직업별로 */
+.mbtl2{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:linear-gradient(90deg,rgba(232,192,106,.08),var(--bg));border:1px solid var(--gold2)}
+.mbtl2>b{font-size:12.5px;color:var(--gold)}
+.mbtl2 ol{margin:5px 0 0;padding:0;list-style:none;position:relative}
+.mbtl2 li{display:flex;gap:8px;align-items:baseline;padding:4px 0 4px 14px;position:relative;font-size:12.5px;line-height:1.45}
+.mbtl2 li::before{content:'';position:absolute;left:3px;top:10px;width:7px;height:7px;border-radius:50%;background:var(--gold2)}
+.mbtl2 li+li::after{content:'';position:absolute;left:6px;top:-6px;height:14px;border-left:1px dashed var(--gold2)}
+.mbtl2 .w{flex:none;min-width:70px;font-weight:800;color:#f1d79a;font-size:12px}
+.mbtl2 .x{flex:1;min-width:0;color:#e8dcc0}.mbtl2 .x em{display:block;font-style:normal;color:#9fdf8a;font-size:12px}
+.mbcl{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.mbcl>b{font-size:12.5px;color:#e8dcc0}
+.mbcr{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px dashed var(--line)}.mbcl>b+.mbcr{border-top:0}
+.mbcr .ic{width:24px;height:24px;border-radius:50%;flex:none;background-size:cover;margin-top:1px;opacity:.8}
+.mbcr .m{flex:1;min-width:0;display:flex;flex-direction:column}.mbcr .m>b{font-size:12.5px;color:#cfc6b3}
+.mbcr .m small{font-size:11.5px;color:var(--mute)}
+.mbcr ul{margin:2px 0 0;padding:0;list-style:none}.mbcr li{font-size:12px;line-height:1.45;color:#d9cfba;padding:1px 0}
+.mbcr.me{margin:2px -6px;padding:7px 6px;border-radius:9px;background:rgba(90,160,80,.12);border:1.5px solid #4f7a3c}.mbcr.me+.mbcr{border-top:0}
+.mbcr.me .ic{opacity:1;box-shadow:0 0 0 1.5px #7bea7b;width:28px;height:28px}.mbcr.me .m>b{color:#9fdf8a;font-size:13.5px}.mbcr.me li{color:#efe6d2;font-size:12.5px}
+.mbk{font-style:normal;font-size:10px;line-height:15px;padding:0 5px;margin-right:5px;border-radius:5px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.mbk.k-magic,.mbk.k-curse,.mbk.k-poison,.mbk.k-disease,.mbk.k-purge{border-color:#8a5cd6;color:#c9a8ff}.mbk.k-int{border-color:#c9a227;color:#e7c76a}
+.mbk.k-fear,.mbk.k-root,.mbk.k-tranq{border-color:#3f8fcf;color:#8cc4f0}.mbk.k-m{border-color:var(--gold2);color:var(--gold)}
+.mbcn{margin:4px 0 0;font-size:11.5px;color:var(--mute);line-height:1.45}

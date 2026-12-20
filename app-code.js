@@ -1,4 +1,4 @@
-/* v391d8b @12/19 16:48 */
+/* v006833 @12/20 12:30 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -7,7 +7,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/19 16:48';
+const BUILD='12/20 12:30';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -6723,16 +6723,29 @@ return B.findIndex(b=>{const be=mbNz(b.en),bk=mbNz(b.ko);return (e.length>3&&(be
 function mbAb(b){return (b.a||[]).map(([t,k,n,e,x])=>({t,k,n,e,x,w:t==='tk'?['tk']:t==='hl'||t==='dis'?['hl']:t==='int'||t==='add'?['dp']:[]}))}
 function mbBody(c,b,me){const A=mbAb(b);const info=b.i||[];let h='';
 if(info.length)h+='<p class="mbi">'+esc(info[0])+'</p>'+(info[1]?'<div class="mbf">'+info[1].split(/\s*·\s*/).filter(Boolean).map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>':'');
+if(b.t&&b.t.length)h+='<div class="mbtl2"><b>⏱ 싸움 흐름</b><ol>'+b.t.map(([w,x])=>{const i=x.indexOf('→');return '<li><span class="w">'+esc(w)+'</span><span class="x">'+esc(i<0?x:x.slice(0,i).trim())+(i<0?'':'<em>→ '+esc(x.slice(i+1).trim())+'</em>')+'</span></li>'}).join('')+'</ol></div>';
 if(A.length)h+=abList(A,c,me);
 const R={};(b.r||[]).forEach(([r,t])=>(R[r]=R[r]||[]).push(t));
 const ord=[me,...['tk','dp','hl'].filter(r=>r!==me),'al'].filter(r=>R[r]&&R[r].length);
 if(ord.length)h+='<div class="rtk mbrl">'+ord.map(r=>{const mine=r===me;return '<div class="rtr'+(mine?' me':'')+(r==='al'?' al':'')+'">'+ricon(r)+'<div class="rb-t"><b>'+(r==='al'?'모두 할 일':RNM[r]+(mine?' · 내 할 일':''))+'</b><ul>'
 +R[r].map(t=>{const m=t.match(/^(근접|원거리):\s*/);return '<li>'+(m?'<em class="mbt">'+m[1]+'</em>':'')+esc(m?t.slice(m[0].length):t)+'</li>'}).join('')+'</ul></div></div>'}).join('')+'</div>';
-if(b.p&&b.p.length)h+='<div class="mbp"><b>⏱ 단계별로</b><ol>'+b.p.map(([n,t])=>'<li><b>'+esc(n)+'</b><span>'+esc(t)+'</span></li>').join('')+'</ol></div>';
+h+=mbCls(c,b,A);
+if(b.p&&b.p.length)h+='<div class="mbp"><b>📍 단계별로</b><ol>'+b.p.map(([n,t])=>'<li><b>'+esc(n)+'</b><span>'+esc(t)+'</span></li>').join('')+'</ol></div>';
 if(b.n&&b.n.length)h+=b.n.map(t=>'<p class="mbn">ℹ️ '+esc(t)+'</p>').join('');
 if(!A.length&&!(b.r||[]).length&&!(b.p||[]).length&&!info.length&&!(b.n||[]).length)h+='<p class="mbn">Method 글에 이 우두머리 공략이 아직 없어요.</p>';
 if(b.u)h+='<p class="mute src">Method '+(b.d?mbDay(b.d)+' 글':'글')+' · '+mLink(b.u)+'</p>';
 return '<div class="mbb">'+h+'</div>'}
+const MBK={magic:'마법 해제',curse:'저주 해제',poison:'독 해제',disease:'질병 해제',purge:'정화',int:'끊기',fear:'공포 막기',root:'묶임 풀기',tranq:'광폭 풀기'};
+const MBKO={'흑마법사':'warlock','전사':'warrior','성기사':'paladin','사냥꾼':'hunter','도적':'rogue','사제':'priest','주술사':'shaman','마법사':'mage','드루이드':'druid'};
+function mbCls(c,b,A){const M={};const add=(cl,k,x)=>{const L=M[cl]=M[cl]||[];if(!L.some(y=>y[1]===x))L.push([k,x])};
+A.forEach(a=>abKinds(a).forEach(k=>(CAN[k]||[]).forEach(([cl,sp])=>{const lv=cl===c.cls?abLv(c,sp):0;add(cl,k,a.n+' → '+sp+(lv>(c.lv||1)?' ('+lv+'레벨부터)':''))})));
+(b.r||[]).forEach(([r,x])=>{const S=new Set((x.match(/흑마법사|전사|성기사|사냥꾼|도적|사제|주술사|마법사|드루이드/g)||[]).map(k=>MBKO[k]));S.forEach(cl=>add(cl,'m',x.replace(/^(근접|원거리):\s*/,'')))});
+const has=Object.keys(MBKO).map(k=>MBKO[k]).filter(cl=>M[cl]);if(!has.length&&!M[c.cls])return '';
+const ord=[c.cls,...['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'].filter(x=>x!==c.cls)];
+const row=cl=>{const mine=cl===c.cls,L=M[cl]||[];return '<div class="mbcr'+(mine?' me':'')+'"><span class="ic" style="background-image:url('+ICO('classicon_'+cl)+')"></span><span class="m"><b>'+esc(CINFO[cl][0])+(mine?' · 내 직업':'')+'</b>'
++(L.length?'<ul>'+L.map(([k,x])=>'<li><i class="mbk k-'+k+'">'+(k==='m'?'Method':MBK[k])+'</i>'+esc(x)+'</li>').join('')+'</ul>':'<small>이 우두머리엔 직업 기술로 따로 할 일이 없어요 · 위 역할 할 일대로</small>')+'</span></div>'};
+const rest=ord.filter(cl=>cl!==c.cls&&!M[cl]);
+return '<div class="mbcl"><b>👥 직업별로</b>'+ord.filter(cl=>cl===c.cls||M[cl]).map(row).join('')+(rest.length?'<p class="mbcn">'+rest.map(cl=>esc(CINFO[cl][0])).join('·')+' — 직업 기술로 따로 할 일 없음, 역할 할 일대로</p>':'')+'</div>'}
 function mbCard(c,b,key,id,no,por,me,emo){const A=mbAb(b);const sub=(b.i&&b.i[0]||'').split(/\s*·\s*/)[0];const empty=!A.length&&!(b.r||[]).length;ui.mfo=ui.mfo||{};
 return '<details class="mfold mbx'+(empty?' mb0':'')+'" data-k="'+esc(key)+'" id="'+esc(id)+'"'+(ui.mfo[key]?' open':'')+'><summary><span class="mbpo"'+(por?' style="background-image:url('+por+'),url('+ICO('inv_misc_bone_humanskull_01')+')"':'')+'>'+(por?'':emo||'👹')+'<span class="no">'+no+'</span></span>'
 +'<span class="t"><b>'+esc(b.ko||b.en)+'</b><small>'+esc(empty?'공략 아직 없음':sub||b.en)+'</small></span><span class="fl2">'+abChips(A)+'</span><span class="cv">⌄</span></summary>'+(ui.mfo[key]?mbBody(c,b,me):'')+'</details>'}
