@@ -6,7 +6,8 @@ URL = 'http://localhost:8765/'
 OUT = '.github/shots/out/'
 os.makedirs(OUT, exist_ok=True)
 CH = {'priest': ('gnome', 'holy'), 'rogue': ('gnome', 'combat'), 'warrior': ('human', 'protection')}
-DG = 'city-of-dalaran'; BI = 3  # 비전 수수께끼(Arcanic Enigma): 끊기 + 마법 해제가 같이 있는 우두머리
+DG = 'deadmines'; BI = 7  # 12/20 전부 넓힌 판: 에드윈 밴클리프
+RK = 'barrow-deeps'; RI = 0  # 한기포효
 log = []
 
 
@@ -62,9 +63,11 @@ def main(p):
         if cls != 'warrior':
             pg.click('[data-a=tab][data-k=dungeon]'); pg.wait_for_timeout(600)
             pg.click('.mbrd > details > summary'); pg.wait_for_timeout(1500)
-            pg.wait_for_selector('#mbr-hyjal-summit-0', timeout=20000)
-            open_card(pg, '#mbr-hyjal-summit-0')
-            card(pg, '#mbr-hyjal-summit-0', 'phone-raid-card-%s.png' % nm)
+            fire(pg, 'mbr', RK, 1500)
+            sel = '#mbr-%s-%d' % (RK, RI)
+            pg.wait_for_selector(sel, timeout=20000)
+            open_card(pg, sel)
+            card(pg, sel, 'phone-raid-card-%s.png' % nm)
         pg.close()
     pg = page(1280, 900, 'priest')
     boss_tab(pg)
