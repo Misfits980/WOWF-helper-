@@ -1,8 +1,0 @@
-VER https://misfits980.github.io/WOWF-helper-/app-code.js?v=a1baa64e
-ORDER mbrd-before-chips=True
-shot phone-1
-shot phone-2
-VER https://misfits980.github.io/WOWF-helper-/app-code.js?v=a1baa64e
-ORDER mbrd-before-chips=True
-shot pc-1
-shot pc-2
