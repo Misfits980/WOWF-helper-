@@ -2013,6 +2013,12 @@ _METH = json.loads(rd(ROOT / 'data/guides/method.json')) if (ROOT / 'data/guides
 #  data/guides/raid-ko.json(wowf.io 한글 도감 우두머리 페이지) 으로 Method 영어 이름 위에 덮어씀. method.json 은 매주 확인 때 다시 받아도 그대로 둠.
 #  raid.r[].n 한글 레이드 이름(+p 인원·loc 위치) · b.n 한글 우두머리(b.en 영어 그대로) · raid.ko {번호: [한글 이름, 아이콘]} (도감 템 목록에 없는 증표·새 템)
 #  t1.tok/q 우두머리 한글 · t1.sets[k] = [한글 무리 이름, 직업들, 영어]
+def _mbs():
+    p_ = ROOT / 'data/guides/method-boss.json'
+    if not p_.exists():
+        return {}
+    M = json.loads(rd(p_))
+    return {'dg': {k: len(v.get('b') or []) for k, v in (M.get('dg') or {}).items()}, 'raid': {k: [b.get('en') for b in v.get('b') or []] for k, v in (M.get('raid') or {}).items()}}
 def _raid_ko():
     p_ = ROOT / 'data/guides/raid-ko.json'
     R = _METH.get('raid') or {}
@@ -3363,7 +3369,7 @@ ITEMS_TXT = _armor_est(_exact_fix(ITEMS_TXT))
 _RC3 = _rcp()
 (ROOT / 'data' / 'rcp.json').write_text(json.dumps({'r': _RC3[0], 'm': _RC3[1], 'n': _RC3[2]}, ensure_ascii=False, separators=(',', ':'), sort_keys=True), encoding='utf-8')
 (ROOT / 'data' / 'tip.json').write_text(json.dumps(_tips(), ensure_ascii=False, separators=(',', ':'), sort_keys=True), encoding='utf-8')
-DVER = {k: fp(v) for k, v in {'rcp': 'data/rcp.json', 'tip': 'data/tip.json', 'fq': 'data/forg/quests.jsonl', 'rw': 'data/forg/rewards.jsonl', 'qdb': 'data/qdb/quests.jsonl', 'dgg': 'data/forg/dungeon-guide.json', 'm3': 'data/guides/dungeon-maps3d.json', 'rp': 'data/guides/dungeon-replays.json', 'fdt': 'data/guides/fdt-map.json', 'world': 'data/qdb/world.json', 'wy': 'data/wythic/dungeons.json', 'bag': 'data/qdb/item-bag.txt'}.items()}
+DVER = {k: fp(v) for k, v in {'rcp': 'data/rcp.json', 'tip': 'data/tip.json', 'fq': 'data/forg/quests.jsonl', 'rw': 'data/forg/rewards.jsonl', 'qdb': 'data/qdb/quests.jsonl', 'dgg': 'data/forg/dungeon-guide.json', 'm3': 'data/guides/dungeon-maps3d.json', 'rp': 'data/guides/dungeon-replays.json', 'fdt': 'data/guides/fdt-map.json', 'world': 'data/qdb/world.json', 'wy': 'data/wythic/dungeons.json', 'bag': 'data/qdb/item-bag.txt', 'mb': 'data/guides/method-boss.json'}.items()}
 # 장비 탭 「✨ 마부」 (data/ench.json, 앱 enchLoad — 마부 칸을 열 때만 받음)
 (ROOT / 'data' / 'ench.json').write_text(json.dumps(_ench(), ensure_ascii=False, separators=(',', ':'), sort_keys=True), encoding='utf-8')
 DVER['ench'] = fp('data/ench.json')
@@ -3609,6 +3615,8 @@ data = '\n'.join([
     'const D_CLS=' + json.dumps(slim, ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_CAMP=' + (json.dumps(json.loads(rd(ROOT / 'data/guides/camp.json')), ensure_ascii=False, separators=(',', ':')) if (ROOT / 'data/guides/camp.json').exists() else '{}') + ';',
     'const D_METH=' + json.dumps({k: v for k, v in _METH.items() if k not in ('src', 'pages')}, ensure_ascii=False, separators=(',', ':')) + ';',
+    # 📘 Method 우두머리 공략(data/guides/method-boss.json, 만드는 곳 /mnt/project-files/wowf-method/tools/method_boss.py) — 자료는 던전 탭에서 따로 받고, 여기엔 어느 던전·레이드에 공략이 있는지(우두머리 수)만 (2026-12-19)
+    'const D_MBS=' + json.dumps(_mbs(), ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_DLV=' + (json.dumps(json.loads(rd(ROOT / 'data/guides/deliver.json')), ensure_ascii=False, separators=(',', ':')) if (ROOT / 'data/guides/deliver.json').exists() else '{}') + ';',
     'const D_LEG=' + (json.dumps(json.loads(rd(ROOT / 'data/guides/legacy.json')), ensure_ascii=False, separators=(',', ':')) if (ROOT / 'data/guides/legacy.json').exists() else '{}') + ';',
     'const D_ZONEN=' + (json.dumps(json.loads(rd(ROOT / 'data/guides/zones-new.json')), ensure_ascii=False, separators=(',', ':')) if (ROOT / 'data/guides/zones-new.json').exists() else '{}') + ';',
