@@ -16,12 +16,15 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: pip install playwright==1.49.1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.49.1
       - name: 사진 찍기
         run: |
           python3 -m http.server 8765 >/dev/null 2>&1 &
           sleep 2
-          python3 .github/shots/boss-shots.py
+          python .github/shots/boss-shots.py
       - name: 사진 올리기
         run: |
           git config user.name 'github-actions[bot]'
