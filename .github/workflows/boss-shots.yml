@@ -1,0 +1,31 @@
+# 임시: 📘 Method 우두머리 공략 화면 사진 (2026-12-20, 올리기 전 사용자 확인용) — main 에 합치기 전에 지움
+name: boss-shots (임시 화면 사진)
+on:
+  push:
+    branches: [claude/project-thread-i5r1yx]
+    paths: ['.github/shots/*.py', '.github/workflows/boss-shots.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: boss-shots
+  cancel-in-progress: true
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright==1.49.1
+      - name: 사진 찍기
+        run: |
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 2
+          python3 .github/shots/boss-shots.py
+      - name: 사진 올리기
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .github/shots/out
+          git commit -m "boss-shots 화면 사진 (임시)" || exit 0
+          git push
