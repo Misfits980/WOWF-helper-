@@ -640,7 +640,6 @@
 3~드랍 · 무적의 판저~
 1~퀘스트 · 죽음의 미끼~/forever/quest/89015
 1~퀘스트 · 죽음의 미끼~/forever/quest/91611
-1~퀘스트 · 길 잃은 양~/forever/quest/96674
 3~드랍 · 현자 아쿠바르~
 3~드랍 · 하크조르~
 3~드랍 · 고르고노취~
@@ -674,9 +673,6 @@
 3~드랍 · 재앙의 피조물~
 3~드랍 · 광신자 고로쉬~
 0~검은바위 나락 · 마그무스~dg:blackrock-depths
-1~퀘스트 · 내용물 주의~/forever/quest/93383
-1~퀘스트 · 실험의 정석~/forever/quest/95316
-1~퀘스트 · 재의 맛~/forever/quest/95318
 3~드랍 · 두간 와일드해머~
 3~드랍 · 포효의 메찌르~
 3~드랍 · 247237~
@@ -731,7 +727,6 @@
 0~스칼로맨스 · 마르두크 블랙풀~dg:scholomance
 1~퀘스트 · 예킨야와의 대면~/forever/quest/8181
 1~퀘스트 · 현상 수배: 사막의 난폭자 죽음의 갈고리~/forever/quest/8283
-1~퀘스트 · 뒤틀린 도구~/forever/quest/92533
 1~퀘스트 · 정상의 파수꾼~/forever/quest/93127
 3~드랍 · 마르두크 블랙풀~
 3~드랍 · 에즈라 그림~
@@ -749,8 +744,8 @@
 0~스트라솔름: 정문 · 스컬~dg:stratholme-live
 0~스트라솔름: 정문 · 잔혹한 티미~dg:stratholme-live
 0~검은바위 첨탑 상층 · 고랄루크 앤빌크랙~dg:upper-blackrock-spire
-1~스칼로맨스 · 퀘스트 보상~dg:scholomance
 1~검은바위 첨탑 하층 · 퀘스트 보상~dg:lower-blackrock-spire
+1~스칼로맨스 · 퀘스트 보상~dg:scholomance
 1~퀘스트 · 숨겨진 보물~/forever/quest/5942
 0~검은바위 첨탑 하층 · 대군주 웜타라크~dg:lower-blackrock-spire
 0~스칼로맨스 · 라스 프로스트위스퍼~dg:scholomance
@@ -942,7 +937,6 @@
 3~드랍 · 쑨~
 1~퀘스트 · 정예 용사의 전투장비~/forever/quest/8572
 1~퀘스트 · 영웅의 전투장비~/forever/quest/8573
-1~퀘스트 · The Path of the Protector~
 1~퀘스트 · The Protector of Kalimdor~
 1~퀘스트 · The Path of the Conqueror~
 1~퀘스트 · The Qiraji Conqueror~
@@ -1124,8 +1118,8 @@
 8~상인 · 픽스 시직스~
 6~상인 · 픽스 시직스~
 8~평판 보상~
-9~평판 보상~
 7~평판 보상~
+9~평판 보상~
 3~드랍 · 250076~
 3~드랍 · 250081~
 3~드랍 · 257638~

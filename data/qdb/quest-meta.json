@@ -1,6 +1,6 @@
 {
  "_": "퀘스트 자료 정리 점검 (tools/qdb/quest-meta.py)",
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "n": 4180,
  "kinds": {
   "zone": 2599,
@@ -12,27 +12,11 @@
   "pvp": 75,
   "raid": 256
  },
- "newToday": [
-  93314,
-  96266,
-  96344,
-  96351,
-  96404,
-  96414,
-  96422,
-  96918,
-  99600,
-  99602
- ],
+ "newToday": [],
  "unsorted": {},
  "noLvOrZone": [],
  "latinNames": 82,
- "pendingNowIn": [
-  [
-   "The Gods of the Summit",
-   93314
-  ]
- ],
+ "pendingNowIn": [],
  "pendingLeft": [
   "The Eyes Of The Spire",
   "The Weight Of The World",
