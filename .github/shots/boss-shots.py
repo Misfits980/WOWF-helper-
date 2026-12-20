@@ -3,7 +3,7 @@
 import os, json
 from playwright.sync_api import sync_playwright
 
-URL = 'http://localhost:8765/'
+URL = 'https://misfits980.github.io/WOWF-helper-/'  # 12/20 올린 뒤 실제 사이트 확인
 OUT = '.github/shots/out/'
 os.makedirs(OUT, exist_ok=True)
 CH = {'priest': ('gnome', 'holy'), 'rogue': ('gnome', 'combat'), 'warrior': ('human', 'protection')}
@@ -24,6 +24,7 @@ def main(p):
         pg = b.new_page(viewport={'width': w, 'height': h}, device_scale_factor=2)
         pg.on('pageerror', lambda e: log.append('PAGEERR ' + str(e)[:200]))
         pg.goto(URL); pg.wait_for_timeout(1500)
+        log.append('VER ' + str(pg.evaluate("()=>[...document.scripts].map(s=>s.src).filter(x=>/app-code/.test(x)).join(',')")))
         pg.evaluate("d=>localStorage.setItem('wowf2',JSON.stringify(d))", db(cls))
         pg.reload(); pg.wait_for_timeout(3000)
         return pg
@@ -70,7 +71,7 @@ def main(p):
             open_card(pg, sel)
             card(pg, sel, 'phone-raid-card-%s.png' % nm)
         pg.close()
-    pg = page(1280, 900, 'priest')
+    pg = page(1280, 1100, 'priest')
     boss_tab(pg)
     open_card(pg, '#mb-%s-%d' % (DG, BI))
     card(pg, '#mb-%s-%d' % (DG, BI), 'pc-dungeon-card-healer-priest.png')
