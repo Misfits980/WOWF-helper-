@@ -289,6 +289,9 @@ def _setst(t):
     if m:
         for k in ('str', 'agi', 'sta', 'int', 'spi'):
             st[k] = int(m.group(1))
+    m = re.match(r'^방어(?:가|이) (\d+)만큼 증가', t)  # T1 탱 2세트 「방어가 7만큼 증가합니다」 (2026-12-21)
+    if m:
+        st['def'] = int(m.group(1))
     m = re.match(r'^방어도(?:가|이) (\d+)만큼 증가', t) or re.match(r'^방어도 \+(\d+)$', t)
     if m:
         st['armor'] = int(m.group(1))

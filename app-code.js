@@ -1,4 +1,4 @@
-/* vc582a2 @12/21 15:26 */
+/* vfd2e92 @12/21 15:39 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -7,7 +7,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/21 15:26';
+const BUILD='12/21 15:39';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -73,7 +73,7 @@ else if(role==='tank'){const u=sim?simU(sim):{};Object.assign(w,{dodge:12,hit:(u
 else if(role==='heal'){w.scrit=(ex&&ex.scrit)||6;if(HGD[c+'/'+s])src='forg 기본표 · 순서는 '+HGD[c+'/'+s]+'에 맞춤'}
 else if(role==='cast')Object.assign(w,{scrit:10,shit:15});
 else Object.assign(w,{crit:13,hit:15});
-if((role==='phys'||role==='tank')&&!(wse&&w.exp!=null))w.exp=(w.hit||0)*(c==='rogue'||s==='feral-cat'?1.1:.85);if(c==='hunter'&&w.rap==null)w.rap=w.ap??.5;
+if((role==='phys'||role==='tank')&&!(wse&&w.exp!=null))w.exp=(w.hit||0)*(c==='rogue'||s==='feral-cat'?1.1:.85);if(c==='hunter'&&w.rap==null)w.rap=w.ap??.5; if(c==='hunter'&&wse&&wse.w.rap!=null)w.ap=Math.round(((wse.w.ap||0)+(wse.w.rap||0))*1e4)/1e4;
 if(c==='shaman'&&s==='restoration')w.scrit=10;
 if(c==='druid'&&s==='feral-cat'&&w.dps2h)w.dps1h=w.dps2h;
 if(c==='warlock'&&s==='destruction'){w.scrit=Math.max(w.scrit||0,12);w.shit=Math.min(w.shit||9,9)}
@@ -1659,8 +1659,13 @@ const ofn={};(typeof D_SETS!=='undefined'?D_SETS:[]).forEach(([n,parts,bon,tot,a
 if(al)(al.r||[]).forEach((id,i)=>{ps[i]=IT.get(id)||null});
 if(!ps.some(Boolean))return;const o={n,parts,ps,bon,tot,N:Math.max(tot||0,parts.length) ,pk:new Map()};S.push(o);ps.forEach(it=>{if(it)of[it.id]=o});parts.forEach(pn=>{ofn[pn]=o});
 if(al){o.t1=1;ps.forEach((it,i)=>{if(it)o.pk.set(it.id,i)});for(const k in al.c||{})if(IT.has(+k)){of[k]=o;o.pk.set(+k,al.c[k])}}});
-setBlk(S,of,ofn);setGame(S,of,ofn,byNm);
+setBlk(S,of,ofn);setGame(S,of,ofn,byNm);setHid(S);
 _SETS={S,of,ofn,byNm};return _SETS}
+const SET_HID={2098:'sp',2099:'ap',2100:'sp',2101:'ap',2102:'ap',2105:'sp',2106:'ap',2110:'ap',2111:'sp',2114:'sp',2115:'ap'};
+const SET_HID_NM={'마나섬광 예복':2098,'섬뜩하게 꿰맨 방어구':2099,'악마심장 의복':2100,'야생추적자 방어구':2101,'영광의 전투장비':2102,'신념의 의복':2105,'정의의 전투장비':2106,'영혼소환사의 분노':2110,'영혼소환사의 폭풍':2111,'숲지기의 일식':2114,'숲지기의 야성':2115};
+function setHid(S){for(const o of S){const id=o.gid&&SET_HID[o.gid]?o.gid:o.t1?SET_HID_NM[o.n]:0;const k=id&&SET_HID[id];if(!k)continue;
+const add=k==='ap'?[4,'전투력 +24 (게임 툴팁엔 안 보이고 Wowhead·wowsims엔 있는 효과)',{ap:24}]:[4,'모든 주문 및 효과에 의한 피해와 치유량이 최대 14만큼 증가합니다. (게임 툴팁엔 안 보이고 Wowhead·wowsims엔 있는 효과)',{sp:14,heal:14}];
+if(o.bon.some(b=>b[0]===4&&b[2]&&(k==='ap'?b[2].ap:b[2].sp&&b[2].heal)))continue;o.bon=o.bon.concat([add]).sort((a,b)=>a[0]-b[0])}}
 function setBlk(S,of,ofn){const pre=o=>{let p=o.parts[0]||'';for(const pn of o.parts)while(p&&!pn.startsWith(p))p=p.slice(0,-1);const k=p.lastIndexOf(' ');return k>=2?p.slice(0,k+1):''};
 const A=new Map();for(const a of ITEMS){const o=a.id>=200000&&ofn[a.nm];if(o){if(!A.has(o))A.set(o,[]);A.get(o).push(a)}}
 const done=new Set();for(const [o,L] of A){const P=pre(o);if(!P||/^최고급/.test(P))continue; const slOf=o.parts.map((pn,i)=>(o.ps[i]||{}).sl||'');
@@ -1699,6 +1704,7 @@ const PR={'힘':'str','민첩성':'agi','민첩':'agi','체력':'sta','지능':'
 if((m=t.match(/^(힘|민첩성|민첩|체력|지능|정신력)(?:이|가) (\d+)만큼 증가/)||t.match(/^(힘|민첩성|민첩|체력|지능|정신력) \+(\d+)$/)))st[PR[m[1]]]=+m[2];
 else if((m=t.match(/^\+(\d+) (힘|민첩성|민첩|체력|지능|정신력)$/)))st[PR[m[2]]]=+m[1];
 if((m=t.match(/^모든 능력치(?:가|이) (\d+)만큼 증가/)))['str','agi','sta','int','spi'].forEach(k=>{st[k]=+m[1]});
+if((m=t.match(/^방어(?:가|이) (\d+)만큼 증가/)))st.def=+m[1];
 if((m=t.match(/^방어도(?:가|이) (\d+)만큼 증가/)||t.match(/^방어도 \+(\d+)$/)||t.match(/^\+(\d+) 방어도$/)))st.armor=+m[1];
 if((m=t.match(/치유량이 최대 (\d+)만큼,\s*(?:주문 및 효과의 |주문 )?공격력(?:은|이)? 최대 (\d+)/))){st.heal=+m[1];st.sp=+m[2]}
 else if((m=t.match(/피해와 치유량이 최대 (\d+)/))){st.sp=+m[1];st.heal=+m[1]}

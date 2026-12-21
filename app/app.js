@@ -97,7 +97,7 @@ for(const c in FS)for(const s in FS[c]){if(!W[c]||!W[c][s])continue;const [b,ex]
   else if(role==='cast')Object.assign(w,{scrit:10,shit:15});
   else Object.assign(w,{crit:13,hit:15});
   /* 포에버 새 능력치: 회피·막기 당할 확률 감소(근접·원거리 물리 딜) · 원거리 전투력(사냥꾼) */
-  if((role==='phys'||role==='tank')&&!(wse&&w.exp!=null))w.exp=(w.hit||0)*(c==='rogue'||s==='feral-cat'?1.1:.85);if(c==='hunter'&&w.rap==null)w.rap=w.ap??.5;
+  if((role==='phys'||role==='tank')&&!(wse&&w.exp!=null))w.exp=(w.hit||0)*(c==='rogue'||s==='feral-cat'?1.1:.85);if(c==='hunter'&&w.rap==null)w.rap=w.ap??.5;/* 사냥꾼 wowsims 값(12/21): 「전투력」은 근접 전투력, 「원거리 전투력」은 따로 — 템의 그냥 「전투력 +N」은 게임에서 둘 다 올려서 템 전투력 1 = 근접+원거리 값 */if(c==='hunter'&&wse&&wse.w.rap!=null)w.ap=Math.round(((wse.w.ap||0)+(wse.w.rap||0))*1e4)/1e4;
   /* Icy Veins 포에버 우선순위(11/4): 복원 주술사는 치명타가 지능보다 위, 파괴 흑마는 치명타 > 지능 > 적중 */
   if(c==='shaman'&&s==='restoration')w.scrit=10;
   /* 포에버 야성: 변신 중 자동 공격 DPS = 낀 무기 DPS (한손·양손 구분 없음, 블리자드 개발 노트·Icy Veins) */
@@ -2052,8 +2052,16 @@ let _SETS=null;var SETV=0;/* 게임 세트 자료(전투정보실)가 새로 오
     /* 레이드 T1(al): 조각은 번호로(고전 3티어와 이름이 같은 「신념의 로브」 등) · 같은 세트로 세는 제작 조각 al.c {번호: 부위 칸} */if(al)(al.r||[]).forEach((id,i)=>{ps[i]=IT.get(id)||null});
     if(!ps.some(Boolean))return;const o={n,parts,ps,bon,tot,N:Math.max(tot||0,parts.length)/* 게임 툴팁 (0/N) — 부위 이름이 N개보다 적은 세트(숲지기 등)도 6 */,pk:new Map()};S.push(o);ps.forEach(it=>{if(it)of[it.id]=o});parts.forEach(pn=>{ofn[pn]=o});
     if(al){o.t1=1;ps.forEach((it,i)=>{if(it)o.pk.set(it.id,i)});for(const k in al.c||{})if(IT.has(+k)){of[k]=o;o.pk.set(+k,al.c[k])}}});
-  setBlk(S,of,ofn);setGame(S,of,ofn,byNm);
+  setBlk(S,of,ofn);setGame(S,of,ofn,byNm);setHid(S);
   _SETS={S,of,ofn,byNm};return _SETS}
+/* T1 딜 세트 4조각의 두 번째 효과 (사용자 2026-12-21 「넣고 올리기」): 게임 툴팁 글(wowf.io)엔 「인간형에 대한 전투력 36」처럼 몹 종류 효과 한 줄만 있는데,
+   Wowhead 세트 페이지(item-set=2098~2115)와 wowsims 포에버 시뮬(sim/warrior/items.go 등)엔 늘 붙는 능력치 줄이 하나 더 있음 — 전투력 +24(주문 1335843) · 주문 피해·치유 +14(주문 1335846).
+   블리자드 세트 자료(GSETS, 영혼소환사의 폭풍 등)에 이미 그 줄이 있으면 그대로 둠 · 이름이 같은 고전 세트(고전 3티어 「신념의 의복」)는 T1(t1)·게임 번호(gid)로만 고름 */
+const SET_HID={2098:'sp',2099:'ap',2100:'sp',2101:'ap',2102:'ap',2105:'sp',2106:'ap',2110:'ap',2111:'sp',2114:'sp',2115:'ap'};
+const SET_HID_NM={'마나섬광 예복':2098,'섬뜩하게 꿰맨 방어구':2099,'악마심장 의복':2100,'야생추적자 방어구':2101,'영광의 전투장비':2102,'신념의 의복':2105,'정의의 전투장비':2106,'영혼소환사의 분노':2110,'영혼소환사의 폭풍':2111,'숲지기의 일식':2114,'숲지기의 야성':2115};
+function setHid(S){for(const o of S){const id=o.gid&&SET_HID[o.gid]?o.gid:o.t1?SET_HID_NM[o.n]:0;const k=id&&SET_HID[id];if(!k)continue;
+  const add=k==='ap'?[4,'전투력 +24 (게임 툴팁엔 안 보이고 Wowhead·wowsims엔 있는 효과)',{ap:24}]:[4,'모든 주문 및 효과에 의한 피해와 치유량이 최대 14만큼 증가합니다. (게임 툴팁엔 안 보이고 Wowhead·wowsims엔 있는 효과)',{sp:14,heal:14}];
+  if(o.bon.some(b=>b[0]===4&&b[2]&&(k==='ap'?b[2].ap:b[2].sp&&b[2].heal)))continue;o.bon=o.bon.concat([add]).sort((a,b)=>a[0]-b[0])}}
 /* 포에버 새 번호 세트 조각 (사용자 2026-12-12 「세트템을 제대로 꼈는데 적용이 안 돼」): 같은 세트가 번호 8개쯤 이어서 나오는데,
    부위 몇 개는 고전 이름과 달라(고결의 장갑 → 고결의 반장갑) 이름으로 못 맞춰 0조각으로 셌음.
    → 이름이 맞은 포에버 조각(200000번 이상) 옆 번호에서, 이름 앞부분(「고결의 」)·재질이 같고 부위가 겹치지 않는 동안을 한 벌로 보고, 그 부위 조각으로 셈 */
@@ -2104,6 +2112,7 @@ function setStJs(t){t=String(t||'');const st={};if(/확률로|초 동안|적중 
   if((m=t.match(/^(힘|민첩성|민첩|체력|지능|정신력)(?:이|가) (\d+)만큼 증가/)||t.match(/^(힘|민첩성|민첩|체력|지능|정신력) \+(\d+)$/)))st[PR[m[1]]]=+m[2];
   else if((m=t.match(/^\+(\d+) (힘|민첩성|민첩|체력|지능|정신력)$/)))st[PR[m[2]]]=+m[1];
   if((m=t.match(/^모든 능력치(?:가|이) (\d+)만큼 증가/)))['str','agi','sta','int','spi'].forEach(k=>{st[k]=+m[1]});
+  if((m=t.match(/^방어(?:가|이) (\d+)만큼 증가/)))st.def=+m[1];/* T1 탱 2세트 「방어가 7만큼 증가합니다」(2026-12-21) */
   if((m=t.match(/^방어도(?:가|이) (\d+)만큼 증가/)||t.match(/^방어도 \+(\d+)$/)||t.match(/^\+(\d+) 방어도$/)))st.armor=+m[1];
   if((m=t.match(/치유량이 최대 (\d+)만큼,\s*(?:주문 및 효과의 |주문 )?공격력(?:은|이)? 최대 (\d+)/))){st.heal=+m[1];st.sp=+m[2]}
   else if((m=t.match(/피해와 치유량이 최대 (\d+)/))){st.sp=+m[1];st.heal=+m[1]}
