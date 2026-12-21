@@ -1,7 +1,8 @@
-"""임시 화면 사진(12/21 넷째): 🎲 레이드 드랍 확률·드랍 테이블 + 새 레이드 템 한글 이름 — 올리기 전 이 브랜치 판"""
+"""임시 화면 사진(12/21 다섯째, 실제 사이트 확인): 🎲 레이드 드랍 확률·드랍 테이블 + 새 레이드 템 한글 이름 — 올리기 전 이 브랜치 판"""
 import os
 from playwright.sync_api import sync_playwright
-URL = os.environ.get('SHOT_URL', 'http://localhost:8765/')
+URL = 'https://misfits980.github.io/WOWF-helper-/'
+WANT = 'bde5e34e'
 OUT = '.github/shots/out/'
 os.makedirs(OUT, exist_ok=True)
 log = []
@@ -26,7 +27,10 @@ def main(p):
     def start(w, h, db):
         pg = b.new_page(viewport={'width': w, 'height': h}, device_scale_factor=2)
         pg.on('pageerror', lambda e: log.append('PAGEERR ' + str(e)[:200]))
-        pg.goto(URL); pg.wait_for_timeout(1500)
+        for _ in range(20):
+            pg.goto(URL + '?t=' + str(_)); pg.wait_for_timeout(1500)
+            if WANT in pg.content(): break
+            pg.wait_for_timeout(15000)
         pg.evaluate("d=>localStorage.setItem('wowf2',JSON.stringify(d))", db)
         pg.reload(); pg.wait_for_timeout(3000)
         log.append('VER ' + str(pg.evaluate("[...document.scripts].map(s=>s.src).filter(s=>/app-code/.test(s)).join(' ')")))
