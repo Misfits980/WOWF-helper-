@@ -79,29 +79,42 @@ const WSRC={};
 const HGD={'paladin/holy':'Method','priest/holy':'Method','priest/discipline':'Icy Veins','shaman/restoration':'Method','druid/restoration':'Method'};
 /* 시뮬 기본 장비가 이미 적중 상한을 채운 특성(야수·생존 사냥꾼 0.1·0.6, 방어 전사 0.4)은 적중 값이 0 가까이 나옴.
    상한 전 값은 보통 치명타 이상이라 치명타 값으로 둠. 상한 넘은 캐릭터는 hitInfo·capF가 따로 깎음 */
+/* wowsims 프리셋 이름 → 한글 (data/wowsims/ep.json ko) */
+const wsKo=n=>((typeof D_WSEP!=='undefined'&&D_WSEP.ko)||{})[n]||SIM_KO[n]||n;
+/* 무기 속도 기준(초): 사냥꾼 Weave 처럼 「평균 한 방」·「무기 속도」 값이 있는 점수에서, 속도 몫을 이 속도와의 차이로 셈 → 빈 칸과 견줄 때 값이 너무 커지지 않게 */
+const WREF={main:2.5,off:2.5,ranged:3};
 function simU(sim){const u=Object.assign({},sim.unscored||{});if(u.crit&&u.hit!=null&&u.hit<u.crit*.3)u.hit=u.crit;return u}
 for(const c in FS)for(const s in FS[c]){if(!W[c]||!W[c][s])continue;const [b,ex]=FS[c][s];let w=Object.assign({},b?FB[b]:{},ex||{});const role=b==='tank'||s==='feral-bear'?'tank':b==='heal'?'heal':b==='cast'?'cast':'phys';
   const sim=(typeof D_SIMW!=='undefined'&&D_SIMW.specs||{})[c+'/'+s];let src='forg 기본표';
-  if(sim&&role!=='tank'){const keep={sta:w.sta||0};/* 시뮬엔 마법봉이 없어 forg 기본표 값(시전자 1)을 남김 — 레벨업 중 마법봉 DPS가 0점이던 것 */if(w.dpsWand!=null)keep.dpsWand=w.dpsWand;w=Object.assign({},sim.weights,keep);const u=simU(sim);
+  /* 2026-12-21 용현 「아이템 점수 즉 클래스별 가중치를 wowsims로 갱신해줘 · 커렌트에 있는 가중치를 참고」: wowsims 포에버 Current EP(data/wowsims/ep.json)가 있는 특성은 그 값.
+     값이 비어 있는 특성(마법사·흑마법사 = 아래 forg 시뮬 표, 힐러 = forg 기본표·가이드 순서, 보호 기사 = 탱커 표)은 예전 그대로. 체력·마법봉은 forg 기본표 값을 남김(예전과 같음) */
+  const wse=(typeof D_WSEP!=='undefined'&&D_WSEP.specs||{})[c+'/'+s];
+  if(wse&&role!=='tank'&&role!=='heal'){const keep={sta:Math.max(w.sta||0,wse.w.sta||0)};if(w.dpsWand!=null)keep.dpsWand=w.dpsWand;w=Object.assign({},wse.w,keep);src='wowsims 포에버 Current EP ('+wsKo(wse.preset)+')'}
+  else if(sim&&role!=='tank'){const keep={sta:w.sta||0};/* 시뮬엔 마법봉이 없어 forg 기본표 값(시전자 1)을 남김 — 레벨업 중 마법봉 DPS가 0점이던 것 */if(w.dpsWand!=null)keep.dpsWand=w.dpsWand;w=Object.assign({},sim.weights,keep);const u=simU(sim);
     if(role==='cast'){w.scrit=u.crit||0;w.shit=u.hit||0}else{w.crit=u.crit||0;w.hit=u.hit||0}src='포에버 시뮬레이터 ('+(SIM_KO[sim.preset]||sim.preset)+')'}
   else if(role==='tank'){const u=sim?simU(sim):{};Object.assign(w,{dodge:12,hit:(u.hit||14)*.4,crit:(u.crit||12)*.25});if(s!=='feral-bear')Object.assign(w,{parry:10,blockp:6})}
   else if(role==='heal'){w.scrit=(ex&&ex.scrit)||6;if(HGD[c+'/'+s])src='forg 기본표 · 순서는 '+HGD[c+'/'+s]+'에 맞춤'}
   else if(role==='cast')Object.assign(w,{scrit:10,shit:15});
   else Object.assign(w,{crit:13,hit:15});
   /* 포에버 새 능력치: 회피·막기 당할 확률 감소(근접·원거리 물리 딜) · 원거리 전투력(사냥꾼) */
-  if(role==='phys'||role==='tank')w.exp=(w.hit||0)*(c==='rogue'||s==='feral-cat'?1.1:.85);if(c==='hunter')w.rap=w.ap??.5;
+  if((role==='phys'||role==='tank')&&!(wse&&w.exp!=null))w.exp=(w.hit||0)*(c==='rogue'||s==='feral-cat'?1.1:.85);if(c==='hunter'&&w.rap==null)w.rap=w.ap??.5;
   /* Icy Veins 포에버 우선순위(11/4): 복원 주술사는 치명타가 지능보다 위, 파괴 흑마는 치명타 > 지능 > 적중 */
   if(c==='shaman'&&s==='restoration')w.scrit=10;
   /* 포에버 야성: 변신 중 자동 공격 DPS = 낀 무기 DPS (한손·양손 구분 없음, 블리자드 개발 노트·Icy Veins) */
   if(c==='druid'&&s==='feral-cat'&&w.dps2h)w.dps1h=w.dps2h;
   if(c==='warlock'&&s==='destruction'){w.scrit=Math.max(w.scrit||0,12);w.shit=Math.min(w.shit||9,9)}
   /* 화면 표시·예전 계산용 */
-  w.dps=w.dpsMain??w.dps2h??w.dps1h??0;w.rdps=w.dpsRanged??w.dpsWand??0;
+  w.dps=(w.dpsMain??w.dps2h??w.dps1h??0)+(w.avgMain||0)*WREF.main;w.rdps=(w.dpsRanged??w.dpsWand??0)+(w.avgRanged||0)*WREF.ranged;
   W[c][s]=w;WSRC[c+'/'+s]=src}
-function dpsW(it,slot,w){if(slot==='ranged')return it.cs==='2.19'?(w.dpsWand??0):(w.dpsRanged??0);
-  if(slot==='off')return w.dpsOff??((w.dpsMain??w.dps1h??0)*.35);
-  if(it.sl==='2h')return (w.dps2h??w.dpsMain??w.dps1h??0)*mhSpdF(it,w);
-  return (w.dpsMain??w.dps1h??(w.dps2h!=null?w.dps2h*.6:0))*mhSpdF(it,w)}
+/* wowsims 「평균 한 방(Average Hit)」 가치 = 한 방 피해(DPS × 속도) × 값 → DPS 1당으로는 값 × 속도 (사냥꾼 Weave) */
+const avgW=(it,slot,w)=>{const a=slot==='ranged'?w.avgRanged:slot==='off'?w.avgOff:w.avgMain;if(!a)return 0;const sp=mhSpd(it);return sp>0?a*sp:0};
+/* 무기 속도 몫(DPS와 상관없이 붙는 값): 주무기·보조 = 속도 1초당, 원거리 = 초당 공격 횟수당 — WREF 와의 차이 */
+function wpnK(it,slot,w){if(!it||!/^2\./.test(it.cs||''))return 0;const sp=mhSpd(it);if(!(sp>0))return 0;
+  if(slot==='ranged')return w.apsRanged?w.apsRanged*(1/sp-1/WREF.ranged):0;const k=slot==='off'?w.spdOff:w.spdMain;return k?k*(sp-(slot==='off'?WREF.off:WREF.main)):0}
+function dpsW(it,slot,w){if(slot==='ranged')return (it.cs==='2.19'?(w.dpsWand??0):(w.dpsRanged??0))+(it.cs==='2.19'?0:avgW(it,slot,w));
+  if(slot==='off')return (w.dpsOff??((w.dpsMain??w.dps1h??0)*.35))+avgW(it,slot,w);
+  if(it.sl==='2h')return (w.dps2h??w.dpsMain??w.dps1h??0)*mhSpdF(it,w)+avgW(it,slot,w);
+  return (w.dpsMain??w.dps1h??(w.dps2h!=null?w.dps2h*.6:0))*mhSpdF(it,w)+avgW(it,slot,w)}
 /* 도적 주무기 속도 (2026-12-01 사용자 「전투 도적 가이드」 → 「그래 그렇게 해줘」): 사악한 일격·과다출혈은 정규화(한손 2.4) — 무기 몫은 1회 공격력 W = DPS × 속도.
    시뮬 가중치(dpsMain)는 주무기 2.8초(강권의 망치, wowsims 「Combat SS」·「Slow Main Hand」 장비)로 잰 값이라, 같은 DPS면 느린 무기일수록 기술 1회가 셈.
    주무기 무기 몫 = 평타(DPS) + 기술(W ÷ 기술 간격 T) → 배율 (1 + 속도/T) ÷ (1 + 2.8/T). T = 기술 간격 어림 3.5초(기력 초당 약 13, 사악한 일격 40 + 마무리 몫) */
@@ -143,7 +156,7 @@ function normST(st){const h=Math.max(st.hit||0,st.shit||0),c=Math.max(st.crit||0
 const ITEMS=D_ITEMS.split('\n').filter(Boolean).map(l=>{const f=l.split('|');const st={};for(const tok of (f[5]||'').split(' ')){const m=tok.match(/^(mp5|[a-z]+)(-?[\d.]+)$/);if(m)st[m[1]]=+m[2]}normST(st);
   return {id:+f[0],lv:parseInt(f[1])||1,est:/\?/.test(f[1]),nr:/!/.test(f[1])/* 게임에 착용 레벨 제한 없음(build.py 「!」) — 숫자는 얻는 레벨 어림 */,sl:f[2],cs:f[3],q:f[4]||'c',st,eff:f[6]==='1',src:f[7]?f[7].split(';').map(Number):[],mask:+f[8],ph:f[9]||'',allow:f[10]?f[10].split(','):null,prof:f[11]||'',nm:f[12],ic:f[13]||''}}).filter(i=>i.lv<=60);/* 착용 레벨 60 넘는 템(다른 확장팩 자료)은 뺌 */
 const IT=new Map(ITEMS.map(i=>[i.id,i]));
-/* 무기 공격력 최소·최대·속도 (build.py _wdmg · a 게임 툴팁 · w wowf.io) — 점수(mhSpdF)와 실제 수치(gearcalc GC_WD)가 같이 씀 */
+/* 무기 공격력 최소·최대·속도 (build.py _wdmg · a 게임 툴팁 · w wowf.io · h Wowhead) — 점수(mhSpdF)와 실제 수치(gearcalc GC_WD)가 같이 씀 */
 const WDM=new Map();if(typeof D_WDMG==='string')D_WDMG.split(';').forEach(x=>{if(!x)return;const f=x.split(',');WDM.set(+f[0],{lo:+f[1],hi:+f[2],spd:+f[3],src:f[4]})});
 const ICO=n=>n?'https://wow.zamimg.com/images/wow/icons/medium/'+String(n).toLowerCase()+'.jpg':'';
 /* 카드 제목 앞 이모지 → 게임 아이콘 (제목 글자는 그대로) */
@@ -579,9 +592,14 @@ const TW={
  'druid/feral-bear':{def:{sta:1,def:.8,armor:.14,agi:.9,dodge:12,str:.4,ap:.2,hit:5,crit:2,dps2h:1.9,dps1h:1.9},
    bal:{sta:1,agi:.8,str:.7,ap:.35,armor:.09,def:.5,hit:12,crit:6,dodge:9,dps2h:2.9,dps1h:2.9},
    off:{hit:25,str:1,agi:.7,ap:.5,crit:12,sta:.6,armor:.046,def:.2,dodge:4,dps2h:4.8,dps1h:4.8}}};
+/* 2026-12-21 wowsims 포에버 Current EP(data/wowsims/ep.json tank): 균형 = wowsims 기본 탱커 프리셋(곰 「Bear」·방어 전사 「BiS - Balanced」), 위협 = 공격형(「Hybrid」·「BiS - Offensive」).
+   생존은 wowsims 에 그런 프리셋이 없어 위 Wowhead 탱커 가이드 표 그대로. 보호 성기사는 wowsims 값이 비어 있어 위 표 그대로 */
+const TWSRC={};{const T=(typeof D_WSEP!=='undefined'&&D_WSEP.tank)||{};for(const k in T)for(const m in T[k])if(TW[k]&&T[k][m].w&&T[k][m].w.def){TW[k][m]=Object.assign({},T[k][m].w);TWSRC[k+'/'+m]=T[k][m].preset}}
+/* 분노 전사 양손 방식: wowsims 「BiS - Fury 2H」 */const F2H=(typeof D_WSEP!=='undefined'&&D_WSEP.fury2h)||null;
 const TMODE=[['def','생존','안 죽게','ability_warrior_defensivestance'],['bal','균형','처음엔 이것','inv_shield_06'],['off','위협','어그로·TPS','ability_warrior_sunder']];
 const isTank=c=>!!TW[c.cls+'/'+c.spec];
 const shieldTank=c=>c.spec==='protection'&&(c.cls==='warrior'||c.cls==='paladin');
+function tankSrc(c){const m=c.tmode||'bal';const p=TWSRC[c.cls+'/'+c.spec+'/'+m];return p?'wowsims 포에버 Current EP ('+wsKo(p)+')':'Wowhead 탱커 가이드 표 ('+((TMODE.find(x=>x[0]===m)||[])[1]||m)+')'}
 const _tw={};function tankW(c){const bear=c.spec==='feral-bear',lo=bear&&(c.lv||60)<40;const k=c.cls+'/'+c.spec+'/'+(c.tmode||'bal')+(lo?'/lo':'');if(_tw[k])return _tw[k];const w=Object.assign({},TW[c.cls+'/'+c.spec][c.tmode||'bal']);if(lo)w.armor=+(w.armor*2.8/4.6).toFixed(3);w.dps=w.dps1h||w.dps2h||0;w.rdps=.03;return _tw[k]=w}
 /* 분노 전사 무기 방식: 쌍수(한손 둘, 기본) / 양손(양손 무기 하나). 쌍수는 20레벨에 배워서 그 전엔 둘 다 봄(null)
    포에버 시뮬레이터 분노 점수표는 쌍수 기준(주무기 4.26 · 보조 1.52) → 양손 방식은 양손 무기에 주무기 값을 씀 */
@@ -592,7 +610,7 @@ function gmOther(c){if(!SOLO[c.cls]||!isHealSp(c.cls,c.spec))return null;const s
 function gmEff(c){if(!SOLO[c.cls]||!isHealSp(c.cls,c.spec))return '';if(gmOther(c))return 'heal';return c.gmode==='solo'?'solo':'heal'}
 function wsetOf(c,lv){if(!c||c.cls!=='warrior'||c.spec!=='fury')return null;if(Math.max(lv||0,c.lv||1)<DWLV.warrior)return null;return c.wset==='2h'?'2h':'dw'}
 function wOf0(c){if(isTank(c))return tankW(c);const w=(W[c.cls]||{})[c.spec]||Object.values(W[c.cls]||{})[0]||{};
-  if(wsetOf(c)==='2h'){const k='warrior/fury/2h';return _wc[k]&&_wc[k].b===w?_wc[k].r:(_wc[k]={b:w,r:Object.assign({},w,{dps2h:w.dpsMain??1.5,dpsOff:0})}).r}
+  if(wsetOf(c)==='2h'){const k='warrior/fury/2h';return _wc[k]&&_wc[k].b===w?_wc[k].r:(_wc[k]={b:w,r:Object.assign({},w,F2H?F2H.w:{dps2h:w.dpsMain??1.5},{dpsOff:0})}).r}
   if(!w.heal||!SOLO[c.cls])return w;const m=gmEff(c)==='solo'?'solo':'heal';const k=c.cls+'/'+c.spec+'/'+m;if(_wc[k])return _wc[k];
   let r;if(m==='heal'){r=Object.assign({},w,{dpsWand:0,rdps:0})}else{r=Object.assign({},SOLO[c.cls]);r.dps=r.dpsMain??r.dps2h??0;r.rdps=r.dpsWand??0}
   return _wc[k]=r}
@@ -1363,7 +1381,7 @@ function fits(it,slot,c,lv){const S=SLOTS.find(s=>s[0]===slot);if(!S||!S[2].incl
   if(slot==='off'){if(it.sl==='1h'||(it.sl==='oh'&&it.cs!=='4.6'))return DW.has(c.cls)&&DWLV[c.cls]<=Math.max(lv||0,c.lv||1);return true}
   return true}
 function slotsFor(it,c){return SLOTS.filter(s=>fits(it,s[0],c)).map(s=>s[0])}
-function sc(it,slot,w,c){if(!it)return 0;let s=c?setGain(c,it,slot,w):0;for(const k in it.st){const v=it.st[k];/* bar = 게임 툴팁 방어도 전체(방어구) → 탱커 방어도 가중치. 있으면 armor(추가 방어도)는 그 안에 들어 있어 따로 안 셈 */if(k==='bar'||k==='bare'){s+=v*(w.armor||0);continue}if(k==='armor'&&(it.st.bar!=null||it.st.bare!=null))continue;/* bare = 방어도 자료 없는 방어구의 어림값(build.py _armor_est) */if(k==='ap'&&it.sl==='ra'&&!(w.dpsRanged>0)&&/^2\.(2|3|18|16)$/.test(it.cs||''))continue;/* 활·총·석궁·투척의 전투력은 원거리 전투력 → 사냥꾼만 */if(k==='dps'){s+=v*dpsW(it,slot,w);continue}s+=v*(w[k]||0)}return s}
+function sc(it,slot,w,c){if(!it)return 0;let s=c?setGain(c,it,slot,w):0;for(const k in it.st){const v=it.st[k];/* bar = 게임 툴팁 방어도 전체(방어구) → 탱커 방어도 가중치. 있으면 armor(추가 방어도)는 그 안에 들어 있어 따로 안 셈 */if(k==='bar'||k==='bare'){s+=v*(w.armor||0);continue}if(k==='armor'&&(it.st.bar!=null||it.st.bare!=null))continue;/* bare = 방어도 자료 없는 방어구의 어림값(build.py _armor_est) */if(k==='ap'&&it.sl==='ra'&&!(w.dpsRanged>0)&&/^2\.(2|3|18|16)$/.test(it.cs||''))continue;/* 활·총·석궁·투척의 전투력은 원거리 전투력 → 사냥꾼만 */if(k==='dps'){s+=v*dpsW(it,slot,w)+wpnK(it,slot,w);continue}s+=v*(w[k]||0)}return s}
 /* 착용 장비: 앱 자료 + 게임(애드온·전투정보실)이 읽은 실제 능력치. 무작위 옵션(「산적의 궁수 장화」)·포에버에서 바뀐 템을 맞추려고.
    주 능력치(힘·민첩·체력·지능·정신)는 게임 값을 그대로, 나머지는 게임이 알려 준 것만 덮고 적중·치명타 같은 건 앱 자료 유지 */
 const GPRI=['str','agi','sta','int','spi'];
@@ -1718,7 +1736,7 @@ function cmpC(c){const C=D_CLS[c.cls];const csp=(ui.cmpsp&&C.specs.some(x=>x.id=
 function cmpW(c){const cc=cmpC(c);return {csp:cc.spec,w:wOf(cc)}}
 function cmpBasis(c,csp){const C=D_CLS[c.cls];const role=ROLE[c.cls+'/'+csp]||'';const src=WSRC[c.cls+'/'+csp]||'';
   return '<div class="cmpb2"><span class="k">점수 기준</span><div class="cmpsp">'+C.specs.map(x=>{const r=ROLE[c.cls+'/'+x.id]||'';return '<button class="'+(x.id===csp?'on':'')+'" data-a="cmpsp" data-k="'+x.id+'">'+(RLEMO[r]||'')+esc(x.name)+'</button>'}).join('')+'</div>'
-   +'<p class="mute cmpsrc">'+(/시뮬레이터/.test(src)?'⚔️ 딜러: <b>wowsims 포에버 시뮬레이터</b> 능력치 가치':role==='치유'?'💚 힐러: <b>치유량·지능·정신력·5초당 마나</b> 위주':role==='탱커'?'🛡️ 탱커: 방어도·체력·방어 위주':'forg 기본표')+(csp!==c.spec?' · <span class="warn">내 전문화가 아닌 기준</span>':'')+'</p></div>'}
+   +'<p class="mute cmpsrc">'+(/시뮬레이터|wowsims/.test(src)?'⚔️ 딜러: <b>wowsims 포에버 시뮬레이터</b> 능력치 가치':role==='탱커'&&TWSRC[c.cls+'/'+csp+'/bal']?'🛡️ 탱커: <b>wowsims 포에버</b> 탱커 값 (생존 모드는 가이드 표)':role==='치유'?'💚 힐러: <b>치유량·지능·정신력·5초당 마나</b> 위주':role==='탱커'?'🛡️ 탱커: 방어도·체력·방어 위주':'forg 기본표')+(csp!==c.spec?' · <span class="warn">내 전문화가 아닌 기준</span>':'')+'</p></div>'}
 /* 비교 표: 결론(🏆) → 점수 막대 → 능력치 줄
    2026-12-12 사용자 「장비창에 오류가많네 비교가 똑바로 안된다든지」 → 템마다 「바꾸면 실제로 빠지는 것」과 견줌:
    · 두 손 무기는 주무기 + 보조를 같이 빼고 셈 (예전엔 주무기만 빼서 추천 목록 +220인데 표는 +258처럼 숫자가 달랐음) — 보조도 착용 칸으로 같이 보여 줌
@@ -3606,9 +3624,9 @@ function gear(c){/* 퀘스트 자료가 있어야 다른 직업·호드·이미 
    +(w.heal&&HEALER_NOTE[c.cls]?'<p class="note">💡 힐러는 레벨업 동안 방어도보다 <b>치유량·지능</b>이 중요해서 천·가죽 옷도 추천에 많이 나와요. 다른 직업과 겹치지 않게 파티에서 미리 얘기해 두세요.</p>':'')+'</div>';
   {const rows=Object.entries(w).filter(([k,v])=>v>0&&(STAT_KO[k]||k==='rdps')&&k!=='armor').sort((a,b)=>b[1]-a[1]);
    const nm=k=>k==='dps'?'무기 초당 공격력 1':k==='rdps'?'원거리 무기 초당 공격력 1':/crit|hit|dodge|parry|blockp/.test(k)?STAT_KO[k].replace(' %','')+' 1%':STAT_KO[k]+' 1';
-   h+='<details class="card fold sform"><summary>📐 점수는 어떻게 매겨요? ('+esc(sp?sp.name:'')+')</summary><p class="note">점수 = 능력치 × 아래 숫자를 모두 더한 값이에요. forg.gg와 같은 틀이에요: 딜러는 <b>포에버 시뮬레이터(wowsims/forever, 60레벨)</b> 값, 힐러·시뮬 없는 특성은 forg 기본표예요. 지금 기준: <b>'+esc(WSRC[c.cls+'/'+c.spec]||'forg 기본표')+'</b></p>'
+   h+='<details class="card fold sform"><summary>📐 점수는 어떻게 매겨요? ('+esc(sp?sp.name:'')+')</summary><p class="note">점수 = 능력치 × 아래 숫자를 모두 더한 값이에요. 딜러·탱커는 <b>wowsims 포에버 Current EP</b>(12/20 판) 값이에요. wowsims 값이 비어 있는 마법사·흑마법사는 forg가 같은 시뮬로 잰 값, 힐러·보호 성기사는 따로 만든 표(가이드 순서)예요. 지금 기준: <b>'+esc(isTank(c)?tankSrc(c):(WSRC[c.cls+'/'+c.spec]||'forg 기본표'))+'</b></p>'
     +'<div class="stats">'+rows.map(([k,v])=>'<div><span>'+nm(k)+'</span><b>'+(v>=1?Math.round(v*10)/10:v.toFixed(2).replace(/0$/,''))+'점</b></div>').join('')+'</div>'
-    +'<p class="note">'+(c.cls==='hunter'?'사냥꾼은 원거리 무기 DPS가 제일 중요해요.':w.rdps&&w.rdps<.1?'원거리 칸은 당기기용이라 DPS는 거의 안 세고, 힘·민첩 같은 능력치를 봐요. 활·총의 전투력은 원거리 전투력이라 빼요.':'')
+    +'<p class="note">'+(c.cls==='hunter'?(w.avgRanged?'사냥꾼은 wowsims 「근접 섞어 쏘기」 값이라 무기는 한 방 피해(초당 공격력 × 속도)와 속도로 셈해요. 근접 무기는 느릴수록, 원거리 무기도 느린 쪽이 점수가 높아요.':'사냥꾼은 원거리 무기 DPS가 제일 중요해요.'):w.rdps&&w.rdps<.1?'원거리 칸은 당기기용이라 DPS는 거의 안 세고, 힘·민첩 같은 능력치를 봐요. 활·총의 전투력은 원거리 전투력이라 빼요.':'')
     +' 치명타·적중 같은 % 효과는 "착용 효과" 글에서 읽어서 넣어요. 그 밖의 특수 효과(발동 효과 등)는 점수에 안 들어가니 <b>효과</b> 표시 장비는 직접 견줘 보세요.</p></details>'}
   return h+'</details><button class="wfrb" data-a="wfr">🎮 게임 툴팁에 앱 추천 넣기 <small>애드온 /wfh 추천</small></button></div></div>'}
 /* 끼면 달라지는 것 — 저울: 얻는 것(점수) vs 잃는 것(점수) + 결론 (추천 점수 sc와 같은 계산)
