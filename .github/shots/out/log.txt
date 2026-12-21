@@ -1,0 +1,14 @@
+VER http://localhost:8765/app-code.js?v=5919c408
+shot phone-1
+shot phone-2
+shot phone-3
+shot phone-4
+VER http://localhost:8765/app-code.js?v=5919c408
+shot phone-5
+shot phone-6
+shot phone-7
+VER http://localhost:8765/app-code.js?v=5919c408
+shot pc-1
+shot pc-2
+VER http://localhost:8765/app-code.js?v=5919c408
+shot pc-5
