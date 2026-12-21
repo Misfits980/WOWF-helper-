@@ -2026,3 +2026,12 @@ details.mbx[open]>summary .cv{transform:rotate(180deg)}
 .ci.rdt,.ci.rdu{cursor:default}.ci .ic{display:flex;align-items:center;justify-content:center;background-size:cover;border-radius:7px}
 .bs2 .mbgo2{display:block;margin:0 12px 10px}
 .mfold.rdfo{margin-top:8px}
+/* 🎲 레이드 떨어질 확률 (12/21 「드랍테이블」) — 템 칸 배지 · 우두머리별 드랍 테이블 */
+.drp{display:inline-block;margin-left:6px;padding:0 6px;border-radius:8px;font-style:normal;font-size:10.5px;font-weight:700;line-height:16px;vertical-align:1px;background:var(--panel2);color:var(--mute);white-space:nowrap}
+.drp.hi{background:rgba(95,209,107,.16);color:var(--good)}.drp.md{background:rgba(232,192,106,.15);color:var(--gold)}.drp.c{background:rgba(124,184,255,.14);color:var(--blue)}
+.drt{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.drr{display:grid;grid-template-columns:30px 1fr 64px 40px;align-items:center;gap:8px;width:100%;padding:5px 8px;border-radius:10px;background:var(--panel);border:1px solid var(--line);color:var(--txt);text-align:left;font:inherit}
+.drr .ic{width:30px;height:30px;font-size:14px}.drr .m{min-width:0;display:flex;flex-direction:column}.drr .m b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.drr .m small{font-size:11px;color:var(--mute)}
+.drr .dbar{height:8px;border-radius:5px;background:var(--panel2);overflow:hidden}.drr .dbar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--gold2),var(--gold))}.drr .dbar.none{background:none}
+.drr .dp{font-size:12px;text-align:right;white-space:nowrap}.drr .dp.mute{font-weight:500;font-size:11px}
+.drr.mk{border-color:rgba(95,209,107,.45)}.drr.mk .dbar i{background:linear-gradient(90deg,#3e9a4a,var(--good))}.drr.no{opacity:.5}
