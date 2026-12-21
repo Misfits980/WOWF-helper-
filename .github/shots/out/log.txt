@@ -4,7 +4,7 @@ shot phone-3
 shot phone-4
 shot phone-5
 shot phone-6
-IMGS https://wow.zamimg.com/images/wow/icons/medium/spell_nature_tranquility.jpg 36 | https://wow.zamimg.com/images/wow/icons/medium/inv_misc_gem_amethyst_02.jpg 36 |  0
-BACK-TO-DUNGEON True
+shot phone-7
+shot phone-8
 shot pc-1
 shot pc-2
