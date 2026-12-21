@@ -1,0 +1,1425 @@
+{
+ "source": "wowsims 포에버 Current EP (www.wowsims.com/forever)",
+ "game": "1.60.1.71542",
+ "built": "2026-12-20",
+ "commit": "d500f7e",
+ "read": "2026-12-21",
+ "specs": {
+  "druid/balance": {
+   "page": "druid/balance",
+   "preset": "Pre-Raid BiS",
+   "ref": "sp",
+   "w": {
+    "int": 0.23,
+    "sp": 1.0,
+    "arcane": 0.62,
+    "nature": 0.38,
+    "spi": 0.02,
+    "shit": 11.5,
+    "scrit": 10.08,
+    "mp5": 0.08
+   },
+   "hitFix": false
+  },
+  "druid/feral-cat": {
+   "page": "druid/feralcat",
+   "preset": "Cat",
+   "ref": "str",
+   "w": {
+    "str": 1.0,
+    "agi": 1.1333,
+    "spi": 0.0333,
+    "ap": 0.4,
+    "hit": 9.5833,
+    "crit": 12.3667,
+    "exp": 9.1667,
+    "dps2h": 3.6167
+   },
+   "hitFix": false
+  },
+  "hunter/beast-mastery": {
+   "page": "hunter/dps",
+   "preset": "Weave",
+   "ref": "agi",
+   "w": {
+    "str": 0.22,
+    "agi": 1.0,
+    "int": 0.44,
+    "spi": 0.03,
+    "ap": 0.2,
+    "rap": 0.19,
+    "hit": 14.3,
+    "crit": 11.62,
+    "exp": 6.4,
+    "mp5": 0.1,
+    "dpsRanged": 0.31,
+    "avgMain": 0.61,
+    "avgRanged": 0.5,
+    "spdMain": 60.9,
+    "apsRanged": -264.77
+   },
+   "hitFix": false
+  },
+  "hunter/marksmanship": {
+   "page": "hunter/dps",
+   "preset": "Weave",
+   "ref": "agi",
+   "w": {
+    "str": 0.22,
+    "agi": 1.0,
+    "int": 0.44,
+    "spi": 0.03,
+    "ap": 0.2,
+    "rap": 0.19,
+    "hit": 14.3,
+    "crit": 11.62,
+    "exp": 6.4,
+    "mp5": 0.1,
+    "dpsRanged": 0.31,
+    "avgMain": 0.61,
+    "avgRanged": 0.5,
+    "spdMain": 60.9,
+    "apsRanged": -264.77
+   },
+   "hitFix": false
+  },
+  "hunter/survival": {
+   "page": "hunter/dps",
+   "preset": "Weave",
+   "ref": "agi",
+   "w": {
+    "str": 0.22,
+    "agi": 1.0,
+    "int": 0.44,
+    "spi": 0.03,
+    "ap": 0.2,
+    "rap": 0.19,
+    "hit": 14.3,
+    "crit": 11.62,
+    "exp": 6.4,
+    "mp5": 0.1,
+    "dpsRanged": 0.31,
+    "avgMain": 0.61,
+    "avgRanged": 0.5,
+    "spdMain": 60.9,
+    "apsRanged": -264.77
+   },
+   "hitFix": false
+  },
+  "paladin/retribution": {
+   "page": "paladin/retribution",
+   "preset": "Unsealed Wrath",
+   "ref": "str",
+   "w": {
+    "str": 1.0,
+    "agi": 0.7958,
+    "int": 0.6167,
+    "sp": 0.8125,
+    "holy": 0.6625,
+    "spen": 0.275,
+    "ap": 0.4167,
+    "hit": 32.3333,
+    "crit": 15.9833,
+    "exp": 22.7083,
+    "mp5": 0.0042,
+    "dps2h": 5.8917
+   },
+   "hitFix": false
+  },
+  "priest/shadow-magic": {
+   "page": "priest/dps",
+   "preset": "Shadow",
+   "ref": "sp",
+   "w": {
+    "int": 0.26,
+    "sp": 1.0,
+    "shadow": 1.0,
+    "spen": 2.49,
+    "shit": 12.0,
+    "scrit": 13.86,
+    "mp5": 0.01
+   },
+   "hitFix": false
+  },
+  "rogue/assassination": {
+   "page": "rogue/dps",
+   "preset": "Assassination",
+   "ref": "agi",
+   "w": {
+    "str": 0.534,
+    "agi": 1.0,
+    "sta": 0.0049,
+    "spen": 0.3155,
+    "ap": 0.4854,
+    "hit": 13.5922,
+    "crit": 13.7282,
+    "exp": 13.4466,
+    "dpsMain": 4.0971,
+    "dpsOff": 2.0194
+   },
+   "hitFix": false
+  },
+  "rogue/combat": {
+   "page": "rogue/dps",
+   "preset": "Combat Sinister",
+   "ref": "agi",
+   "w": {
+    "str": 0.5612,
+    "agi": 1.0,
+    "sta": 0.0051,
+    "spen": 0.0969,
+    "ap": 0.5102,
+    "hit": 12.3469,
+    "crit": 12.1429,
+    "exp": 13.0102,
+    "dpsMain": 5.3929,
+    "dpsOff": 1.4949
+   },
+   "hitFix": false
+  },
+  "rogue/subtlety": {
+   "page": "rogue/dps",
+   "preset": "Subtlety",
+   "ref": "agi",
+   "w": {
+    "str": 0.5699,
+    "agi": 1.0,
+    "sta": 0.0052,
+    "spen": 0.0829,
+    "ap": 0.5181,
+    "hit": 10.9845,
+    "crit": 11.8238,
+    "exp": 12.5389,
+    "dpsMain": 5.4249,
+    "dpsOff": 1.1762
+   },
+   "hitFix": false
+  },
+  "shaman/elemental-combat": {
+   "page": "shaman/elemental",
+   "preset": "Default",
+   "ref": "sp",
+   "w": {
+    "int": 0.19,
+    "sp": 1.0,
+    "fire": 0.31,
+    "nature": 0.69,
+    "spen": 1.81,
+    "spi": 0.02,
+    "shit": 11.8,
+    "scrit": 8.54,
+    "mp5": 0.04
+   },
+   "hitFix": false
+  },
+  "shaman/enhancement": {
+   "page": "shaman/enhancement",
+   "preset": "Pre-Raid BiS",
+   "ref": "str",
+   "w": {
+    "str": 1.0,
+    "agi": 0.7,
+    "int": 1.0045,
+    "sp": 0.6273,
+    "fire": 0.3136,
+    "nature": 0.3136,
+    "spen": 1.4045,
+    "spi": 0.1273,
+    "ap": 0.4545,
+    "hit": 35.0,
+    "crit": 18.5182,
+    "exp": 22.8182,
+    "dps2h": 6.5636
+   },
+   "hitFix": false
+  },
+  "warrior/arms": {
+   "page": "warrior/dps",
+   "preset": "BiS - Arms",
+   "ref": "str",
+   "w": {
+    "str": 1.0,
+    "agi": 0.8409,
+    "ap": 0.4545,
+    "hit": 15.1455,
+    "crit": 15.1455,
+    "exp": 7.4545,
+    "dps2h": 7.85
+   },
+   "hitFix": true
+  },
+  "warrior/fury": {
+   "page": "warrior/dps",
+   "preset": "BiS - Fury",
+   "ref": "str",
+   "w": {
+    "str": 1.0,
+    "agi": 0.7682,
+    "ap": 0.4545,
+    "hit": 9.7273,
+    "crit": 14.0636,
+    "exp": 10.4091,
+    "dpsMain": 4.7364,
+    "dpsOff": 1.8773
+   },
+   "hitFix": false
+  }
+ },
+ "tank": {
+  "druid/feral-bear": {
+   "bal": {
+    "page": "druid/feralbear",
+    "preset": "Bear",
+    "ref": "sta",
+    "w": {
+     "str": 0.4144,
+     "agi": 0.3964,
+     "sta": 1.0,
+     "ap": 0.1892,
+     "hit": 6.6036,
+     "crit": 4.3514,
+     "exp": 19.3604,
+     "def": 1.6847,
+     "dodge": 2.4054,
+     "armor": 0.1802,
+     "hpr": 0.045,
+     "dps2h": 2.6306,
+     "dps1h": 2.6306
+    },
+    "hitFix": false
+   },
+   "off": {
+    "page": "druid/feralbear",
+    "preset": "Hybrid",
+    "ref": "sta",
+    "w": {
+     "str": 1.0,
+     "agi": 1.0,
+     "sta": 1.0,
+     "spi": 0.0196,
+     "ap": 0.4314,
+     "hit": 13.1569,
+     "crit": 11.7647,
+     "exp": 20.0,
+     "def": 0.4314,
+     "armor": 0.1961,
+     "dps2h": 4.7647,
+     "dps1h": 4.7647
+    },
+    "hitFix": false
+   }
+  },
+  "warrior/protection": {
+   "bal": {
+    "page": "warrior/protection",
+    "preset": "BiS - Balanced",
+    "ref": "sta",
+    "w": {
+     "str": 0.5478,
+     "agi": 0.5739,
+     "sta": 1.0,
+     "ap": 0.2348,
+     "hit": 5.913,
+     "crit": 5.9652,
+     "exp": 6.8696,
+     "def": 0.4348,
+     "block": 0.8261,
+     "dodge": 2.087,
+     "parry": 2.8696,
+     "armor": 0.0696,
+     "hpr": 0.0609,
+     "dps1h": 1.1478
+    },
+    "hitFix": false
+   },
+   "off": {
+    "page": "warrior/protection",
+    "preset": "BiS - Offensive",
+    "ref": "sta",
+    "w": {
+     "str": 0.5565,
+     "agi": 0.6435,
+     "sta": 1.0,
+     "ap": 0.2348,
+     "hit": 5.7217,
+     "crit": 5.7217,
+     "exp": 8.2609,
+     "def": 0.5304,
+     "block": 0.9565,
+     "dodge": 2.9217,
+     "parry": 3.5217,
+     "armor": 0.087,
+     "hpr": 0.0609,
+     "dps1h": 1.1739
+    },
+    "hitFix": true
+   }
+  }
+ },
+ "fury2h": {
+  "page": "warrior/dps",
+  "preset": "BiS - Fury 2H",
+  "ref": "str",
+  "w": {
+   "str": 1.0,
+   "agi": 0.85,
+   "ap": 0.4545,
+   "hit": 15.9727,
+   "crit": 15.9727,
+   "exp": 7.5,
+   "dps2h": 6.3864
+  },
+  "hitFix": true
+ },
+ "ko": {
+  "Pre-Raid BiS": "레이드 전 장비",
+  "Cat": "표범",
+  "Bear": "곰",
+  "Hybrid": "곰·표범 겸용",
+  "Weave": "근접 섞어 쏘기",
+  "Unsealed Wrath": "징벌 기본",
+  "Shadow": "암흑",
+  "Assassination": "암살",
+  "Combat Sinister": "전투 사악한 일격",
+  "Subtlety": "잠행",
+  "Default": "정기 기본",
+  "BiS - Arms": "무기 BiS",
+  "BiS - Fury": "분노 쌍수 BiS",
+  "BiS - Fury 2H": "분노 양손 BiS",
+  "BiS - Balanced": "방어 균형 BiS",
+  "BiS - Offensive": "방어 공격형 BiS"
+ },
+ "empty": [
+  "druid/restoration",
+  "mage/dps",
+  "paladin/protection",
+  "shaman/restoration",
+  "warlock/dps",
+  "paladin/holy"
+ ],
+ "raw": {
+  "druid/balance": {
+   "DEFAULT": {
+    "planner": false,
+    "ep": {
+     "Intellect": 0.23,
+     "Spell Damage": 1.0,
+     "Arcane Spell Damage": 0.62,
+     "Nature Spell Damage": 0.38,
+     "Spell Piercing": 0.0,
+     "Spirit": 0.02,
+     "1% Hit": 11.5,
+     "1% Crit": 10.08,
+     "1% Haste": 10.0,
+     "MP5": 0.08
+    }
+   },
+   "Pre-Raid BiS": {
+    "planner": false,
+    "ep": {
+     "Intellect": 0.23,
+     "Spell Damage": 1.0,
+     "Arcane Spell Damage": 0.62,
+     "Nature Spell Damage": 0.38,
+     "Spell Piercing": 0.0,
+     "Spirit": 0.02,
+     "1% Hit": 11.5,
+     "1% Crit": 10.08,
+     "1% Haste": 10.0,
+     "MP5": 0.08
+    }
+   }
+  },
+  "druid/feralcat": {
+   "DEFAULT": {
+    "planner": false,
+    "ep": {
+     "Strength": 0.6,
+     "Agility": 0.68,
+     "Spirit": 0.02,
+     "Attack Power": 0.24,
+     "1% Hit": 5.75,
+     "1% Crit": 7.42,
+     "1% Haste": 2.07,
+     "Armor Penetration": 0.08,
+     "1% Expertise": 5.5,
+     "Bonus Weapon Damage": 1.88,
+     "Main Hand DPS": 2.17,
+     "Feral Combat Skill": 4.84
+    }
+   },
+   "Cat": {
+    "planner": false,
+    "ep": {
+     "Strength": 0.6,
+     "Agility": 0.68,
+     "Spirit": 0.02,
+     "Attack Power": 0.24,
+     "1% Hit": 5.75,
+     "1% Crit": 7.42,
+     "1% Haste": 2.07,
+     "Armor Penetration": 0.08,
+     "1% Expertise": 5.5,
+     "Bonus Weapon Damage": 1.88,
+     "Main Hand DPS": 2.17,
+     "Feral Combat Skill": 4.84
+    }
+   },
+   "Hybrid": {
+    "planner": false,
+    "ep": {
+     "Strength": 0.51,
+     "Agility": 0.51,
+     "Spirit": 0.01,
+     "Attack Power": 0.22,
+     "1% Hit": 6.71,
+     "1% Crit": 6.0,
+     "1% Haste": 2.45,
+     "Armor Penetration": 0.08,
+     "1% Expertise": 10.2,
+     "Bonus Weapon Damage": 1.53,
+     "Main Hand DPS": 2.43,
+     "Feral Combat Skill": 3.51
+    }
+   }
+  },
+  "druid/feralbear": {
+   "DEFAULT": {
+    "planner": false,
+    "ep": {
+     "Strength": 0.46,
+     "Agility": 0.44,
+     "Stamina": 1.11,
+     "Spirit": 0.0,
+     "Attack Power": 0.21,
+     "1% Hit": 7.33,
+     "1% Crit": 4.83,
+     "1% Haste": 1.49,
+     "Armor Penetration": 0.07,
+     "1% Expertise": 21.49,
+     "Defense": 1.87,
+     "1% Dodge": 2.67,
+     "Armor": 0.2,
+     "Bonus Armor": 0.2,
+     "Bonus Weapon Damage": 1.05,
+     "Armor (No Mods)": 0.04,
+     "HP5": 0.05,
+     "Main Hand DPS": 2.92,
+     "Feral Combat Skill": 6.77
+    }
+   },
+   "Bear": {
+    "planner": false,
+    "ep": {
+     "Strength": 0.46,
+     "Agility": 0.44,
+     "Stamina": 1.11,
+     "Spirit": 0.0,
+     "Attack Power": 0.21,
+     "1% Hit": 7.33,
+     "1% Crit": 4.83,
+     "1% Haste": 1.49,
+     "Armor Penetration": 0.07,
+     "1% Expertise": 21.49,
+     "Defense": 1.87,
+     "1% Dodge": 2.67,
+     "Armor": 0.2,
+     "Bonus Armor": 0.2,
+     "Bonus Weapon Damage": 1.05,
+     "Armor (No Mods)": 0.04,
+     "HP5": 0.05,
+     "Main Hand DPS": 2.92,
+     "Feral Combat Skill": 6.77
+    }
+   },
+   "Hybrid": {
+    "planner": false,
+    "ep": {
+     "Strength": 0.51,
+     "Agility": 0.51,
+     "Stamina": 0.51,
+     "Spirit": 0.01,
+     "Attack Power": 0.22,
+     "1% Hit": 6.71,
+     "1% Crit": 6.0,
+     "1% Haste": 2.45,
+     "Armor Penetration": 0.08,
+     "1% Expertise": 10.2,
+     "Defense": 0.22,
+     "1% Dodge": 0.0,
+     "Armor": 0.1,
+     "Bonus Armor": 0.1,
+     "Bonus Weapon Damage": 1.53,
+     "Armor (No Mods)": 0.02,
+     "HP5": 0.0,
+     "Main Hand DPS": 2.43,
+     "Feral Combat Skill": 3.51
+    }
+   }
+  },
+  "druid/restoration": {
+   "DEFAULT": {
+    "planner": true,
+    "ep": {
+     "Intellect": 0.0,
+     "Healing Power": 0.0,
+     "Spirit": 0.0,
+     "1% Crit": 0.0,
+     "1% Haste": 0.0,
+     "MP5": 0.0
+    }
+   }
+  },
+  "hunter/dps": {
+   "DEFAULT": {
+    "planner": false,
+    "ep": {
+     "Strength": 0.22,
+     "Agility": 1.0,
+     "Intellect": 0.44,
+     "Spirit": 0.03,
+     "Attack Power": 0.2,
+     "Ranged Attack Power": 0.19,
+     "1% Hit": 14.3,
+     "1% Crit": 11.62,
+     "1% Haste": 5.2,
+     "Armor Penetration": 0.14,
+     "1% Expertise": 6.4,
+     "MP5": 0.1,
+     "Bonus Weapon Damage": 0.0,
+     "Main Hand DPS": 0.0,
+     "Off Hand DPS": 0.0,
+     "Ranged DPS": 0.31,
+     "1% Ranged Hit": 0.0,
+     "1% Ranged Crit": 0.0,
+     "Main Hand Weapon Skill": 0.0,
+     "Main Hand Average Hit": 0.61,
+     "Off Hand Average Hit": 0.0,
+     "Ranged Average Hit": 0.5,
+     "Main Hand Weapon Speed": 60.9,
+     "Off Hand Weapon Speed": 0.0,
+     "Ranged Attacks per Second": -264.77
+    }
+   },
+   "Weave": {
+    "planner": false,
+    "ep": {
+     "Strength": 0.22,
+     "Agility": 1.0,
+     "Intellect": 0.44,
+     "Spirit": 0.03,
+     "Attack Power": 0.2,
+     "Ranged Attack Power": 0.19,
+     "1% Hit": 14.3,
+     "1% Crit": 11.62,
+     "1% Haste": 5.2,
+     "Armor Penetration": 0.14,
+     "1% Expertise": 6.4,
+     "MP5": 0.1,
+     "Bonus Weapon Damage": 0.0,
+     "Main Hand DPS": 0.0,
+     "Off Hand DPS": 0.0,
+     "Ranged DPS": 0.31,
+     "1% Ranged Hit": 0.0,
+     "1% Ranged Crit": 0.0,
+     "Main Hand Weapon Skill": 0.0,
+     "Main Hand Average Hit": 0.61,
+     "Off Hand Average Hit": 0.0,
+     "Ranged Average Hit": 0.5,
+     "Main Hand Weapon Speed": 60.9,
+     "Off Hand Weapon Speed": 0.0,
+     "Ranged Attacks per Second": -264.77
+    }
+   },
+   "Turret": {
+    "planner": false,
+    "ep": {
+     "Strength": 0.0,
+     "Agility": 1.0,
+     "Intellect": 0.81,
+     "Spirit": 0.21,
+     "Attack Power": 0.0,
+     "Ranged Attack Power": 0.34,
+     "1% Hit": 13.2,
+     "1% Crit": 12.18,
+     "1% Haste": 7.1,
+     "Armor Penetration": 0.12,
+     "1% Expertise": 0.0,
+     "MP5": 0.66,
+     "Bonus Weapon Damage": 0.0,
+     "Main Hand DPS": 0.0,
+     "Off Hand DPS": 0.0,
+     "Ranged DPS": 2.63,
+     "1% Ranged Hit": 0.0,
+     "1% Ranged Crit": 0.0,
+     "Main Hand Weapon Skill": 0.0,
+     "Main Hand Average Hit": 0.0,
+     "Off Hand Average Hit": 0.0,
+     "Ranged Average Hit": 0.21,
+     "Main Hand Weapon Speed": 0.0,
+     "Off Hand Weapon Speed": 0.0,
+     "Ranged Attacks per Second": 120.86
+    }
+   },
+   "Melee": {
+    "planner": false,
+    "ep": {
+     "Strength": 0.38,
+     "Agility": 1.0,
+     "Intellect": 0.69,
+     "Spirit": 0.0,
+     "Attack Power": 0.34,
+     "Ranged Attack Power": 0.14,
+     "1% Hit": 23.2,
+     "1% Crit": 15.82,
+     "1% Haste": 8.3,
+     "Armor Penetration": 0.15,
+     "1% Expertise": 18.4,
+     "MP5": 0.22,
+     "Bonus Weapon Damage": 0.0,
+     "Main Hand DPS": 2.28,
+     "Off Hand DPS": 1.11,
+     "Ranged DPS": 0.06,
+     "1% Ranged Hit": 0.0,
+     "1% Ranged Crit": 0.0,
+     "Main Hand Weapon Skill": 0.0,
+     "Main Hand Average Hit": 0.72,
+     "Off Hand Average Hit": 0.01,
+     "Ranged Average Hit": 0.1,
+     "Main Hand Weapon Speed": 22.43,
+     "Off Hand Weapon Speed": -60.4,
+     "Ranged Attacks per Second": 113.12
+    }
+   }
+  },
+  "mage/dps": {
+   "DEFAULT": {
+    "planner": false,
+    "ep": {
+     "Intellect": 0.0,
+     "Spell Damage": 0.0,
+     "Arcane Spell Damage": 0.0,
+     "Fire Spell Damage": 0.0,
+     "Frost Spell Damage": 0.0,
+     "Spell Piercing": 0.0,
+     "Spirit": 0.0,
+     "1% Hit": 0.0,
+     "1% Crit": 0.0,
+     "1% Haste": 0.0,
+     "Mana": 0.0,
+     "MP5": 0.0,
+     "1% Spell Hit Arcane": 0.0,
+     "1% Spell Hit Fire": 0.0,
+     "1% Spell Hit Frost": 0.0
+    }
+   }
+  },
+  "paladin/protection": {
+   "DEFAULT": {
+    "planner": false,
+    "ep": {
+     "Strength": 0.0,
+     "Agility": 0.0,
+     "Stamina": 0.0,
+     "Spell Damage": 0.0,
+     "Holy Spell Damage": 0.0,
+     "Spirit": 0.0,
+     "Attack Power": 0.0,
+     "1% Hit": 0.0,
+     "1% Crit": 0.0,
+     "1% Haste": 0.0,
+     "Armor Penetration": 0.0,
+     "1% Expertise": 0.0,
+     "Defense": 0.0,
+     "1% Block": 0.0,
+     "Block Value": 0.0,
+     "1% Dodge": 0.0,
+     "1% Parry": 0.0,
+     "Armor": 0.0,
+     "Bonus Armor": 0.0,
+     "Armor (No Mods)": 0.0,
+     "HP5": 0.0,
+     "Main Hand DPS": 0.0,
+     "1% Ranged Hit": 0.0,
+     "Main Hand Weapon Skill": 0.0
+    }
+   }
+  },
+  "paladin/retribution": {
+   "DEFAULT": {
+    "planner": false,
+    "ep": {
+     "Strength": 2.4,
+     "Agility": 1.91,
+     "Intellect": 1.48,
+     "Spell Damage": 1.95,
+     "Holy Spell Damage": 1.59,
+     "Spell Piercing": 0.66,
+     "Spirit": 0.0,
+     "Attack Power": 1.0,
+     "1% Hit": 77.6,
+     "1% Crit": 38.36,
+     "1% Haste": 35.3,
+     "Armor Penetration": 0.23,
+     "1% Expertise": 54.5,
+     "MP5": 0.01,
+     "Main Hand DPS": 14.14,
+     "1% Spell Hit Holy": 5.1,
+     "1% Ranged Hit": 2.5,
+     "Main Hand Weapon Skill": 0.0
+    }
+   },
+   "Unsealed Wrath": {
+    "planner": false,
+    "ep": {
+     "Strength": 2.4,
+     "Agility": 1.91,
+     "Intellect": 1.48,
+     "Spell Damage": 1.95,
+     "Holy Spell Damage": 1.59,
+     "Spell Piercing": 0.66,
+     "Spirit": 0.0,
+     "Attack Power": 1.0,
+     "1% Hit": 77.6,
+     "1% Crit": 38.36,
+     "1% Haste": 35.3,
+     "Armor Penetration": 0.23,
+     "1% Expertise": 54.5,
+     "MP5": 0.01,
+     "Main Hand DPS": 14.14,
+     "1% Spell Hit Holy": 5.1,
+     "1% Ranged Hit": 2.5,
+     "Main Hand Weapon Skill": 0.0
+    }
+   },
+   "Holy Shock": {
+    "planner": false,
+    "ep": {
+     "Strength": 2.4,
+     "Agility": 1.91,
+     "Intellect": 1.77,
+     "Spell Damage": 2.47,
+     "Holy Spell Damage": 2.06,
+     "Spell Piercing": 0.84,
+     "Spirit": 0.0,
+     "Attack Power": 1.0,
+     "1% Hit": 72.3,
+     "1% Crit": 42.0,
+     "1% Haste": 27.3,
+     "Armor Penetration": 0.22,
+     "1% Expertise": 48.1,
+     "MP5": 0.01,
+     "Main Hand DPS": 14.02,
+     "1% Spell Hit Holy": 13.5,
+     "1% Ranged Hit": 3.4,
+     "Main Hand Weapon Skill": 0.0
+    }
+   }
+  },
+  "priest/dps": {
+   "DEFAULT": {
+    "planner": false,
+    "ep": {
+     "Intellect": 0.26,
+     "Spell Damage": 1.0,
+     "Holy Spell Damage": 0.0,
+     "Shadow Spell Damage": 1.0,
+     "Spell Piercing": 2.49,
+     "Spirit": 0.0,
+     "1% Hit": 12.0,
+     "1% Crit": 13.86,
+     "1% Haste": -0.9,
+     "Mana": 0.0,
+     "MP5": 0.01,
+     "1% Spell Hit Holy": 0.0,
+     "1% Spell Hit Shadow": 0.0
+    }
+   },
+   "Shadow": {
+    "planner": false,
+    "ep": {
+     "Intellect": 0.26,
+     "Spell Damage": 1.0,
+     "Holy Spell Damage": 0.0,
+     "Shadow Spell Damage": 1.0,
+     "Spell Piercing": 2.49,
+     "Spirit": 0.0,
+     "1% Hit": 12.0,
+     "1% Crit": 13.86,
+     "1% Haste": -0.9,
+     "Mana": 0.0,
+     "MP5": 0.01,
+     "1% Spell Hit Holy": 0.0,
+     "1% Spell Hit Shadow": 0.0
+    }
+   },
+   "Smite": {
+    "planner": false,
+    "ep": {
+     "Intellect": 0.58,
+     "Spell Damage": 1.0,
+     "Holy Spell Damage": 0.81,
+     "Shadow Spell Damage": 0.19,
+     "Spell Piercing": 0.0,
+     "Spirit": 0.57,
+     "1% Hit": 3.7,
+     "1% Crit": 4.48,
+     "1% Haste": 4.3,
+     "Mana": 0.0,
+     "MP5": 1.46,
+     "1% Spell Hit Holy": 0.0,
+     "1% Spell Hit Shadow": 0.0
+    }
+   }
+  },
+  "rogue/dps": {
+   "DEFAULT": {
+    "planner": false,
+    "ep": {
+     "Strength": 1.1,
+     "Agility": 1.96,
+     "Stamina": 0.01,
+     "Spell Piercing": 0.19,
+     "Spirit": 0.0,
+     "Attack Power": 1.0,
+     "1% Hit": 24.2,
+     "1% Crit": 23.8,
+     "1% Haste": 17.2,
+     "Armor Penetration": 0.41,
+     "1% Expertise": 25.5,
+     "Bonus Weapon Damage": 7.97,
+     "Main Hand DPS": 10.57,
+     "Off Hand DPS": 2.93,
+     "Main Hand Weapon Skill": 0.0,
+     "Off Hand Weapon Skill": 0.0
+    }
+   },
+   "Assassination": {
+    "planner": false,
+    "ep": {
+     "Strength": 1.1,
+     "Agility": 2.06,
+     "Stamina": 0.01,
+     "Spell Piercing": 0.65,
+     "Spirit": 0.0,
+     "Attack Power": 1.0,
+     "1% Hit": 28.0,
+     "1% Crit": 28.28,
+     "1% Haste": 19.3,
+     "Armor Penetration": 0.4,
+     "1% Expertise": 27.7,
+     "Bonus Weapon Damage": 10.55,
+     "Main Hand DPS": 8.44,
+     "Off Hand DPS": 4.16,
+     "Main Hand Weapon Skill": 0.0,
+     "Off Hand Weapon Skill": 0.0
+    }
+   },
+   "Combat Daggers": {
+    "planner": false,
+    "ep": {
+     "Strength": 1.1,
+     "Agility": 1.95,
+     "Stamina": 0.01,
+     "Spell Piercing": 0.21,
+     "Spirit": 0.0,
+     "Attack Power": 1.0,
+     "1% Hit": 23.5,
+     "1% Crit": 23.52,
+     "1% Haste": 17.0,
+     "Armor Penetration": 0.43,
+     "1% Expertise": 22.1,
+     "Bonus Weapon Damage": 9.9,
+     "Main Hand DPS": 10.18,
+     "Off Hand DPS": 2.97,
+     "Main Hand Weapon Skill": 0.0,
+     "Off Hand Weapon Skill": 0.0
+    }
+   },
+   "Combat Sinister": {
+    "planner": false,
+    "ep": {
+     "Strength": 1.1,
+     "Agility": 1.96,
+     "Stamina": 0.01,
+     "Spell Piercing": 0.19,
+     "Spirit": 0.0,
+     "Attack Power": 1.0,
+     "1% Hit": 24.2,
+     "1% Crit": 23.8,
+     "1% Haste": 17.2,
+     "Armor Penetration": 0.41,
+     "1% Expertise": 25.5,
+     "Bonus Weapon Damage": 7.97,
+     "Main Hand DPS": 10.57,
+     "Off Hand DPS": 2.93,
+     "Main Hand Weapon Skill": 0.0,
+     "Off Hand Weapon Skill": 0.0
+    }
+   },
+   "Subtlety": {
+    "planner": false,
+    "ep": {
+     "Strength": 1.1,
+     "Agility": 1.93,
+     "Stamina": 0.01,
+     "Spell Piercing": 0.16,
+     "Spirit": 0.0,
+     "Attack Power": 1.0,
+     "1% Hit": 21.2,
+     "1% Crit": 22.82,
+     "1% Haste": 14.3,
+     "Armor Penetration": 0.33,
+     "1% Expertise": 24.2,
+     "Bonus Weapon Damage": 6.83,
+     "Main Hand DPS": 10.47,
+     "Off Hand DPS": 2.27,
+     "Main Hand Weapon Skill": 0.0,
+     "Off Hand Weapon Skill": 0.0
+    }
+   }
+  },
+  "shaman/elemental": {
+   "DEFAULT": {
+    "planner": false,
+    "ep": {
+     "Intellect": 0.19,
+     "Spell Damage": 1.0,
+     "Fire Spell Damage": 0.31,
+     "Nature Spell Damage": 0.69,
+     "Spell Piercing": 1.81,
+     "Spirit": 0.02,
+     "1% Hit": 11.8,
+     "1% Crit": 8.54,
+     "1% Haste": 12.3,
+     "MP5": 0.04
+    }
+   },
+   "Default": {
+    "planner": false,
+    "ep": {
+     "Intellect": 0.19,
+     "Spell Damage": 1.0,
+     "Fire Spell Damage": 0.31,
+     "Nature Spell Damage": 0.69,
+     "Spell Piercing": 1.81,
+     "Spirit": 0.02,
+     "1% Hit": 11.8,
+     "1% Crit": 8.54,
+     "1% Haste": 12.3,
+     "MP5": 0.04
+    }
+   }
+  },
+  "shaman/enhancement": {
+   "DEFAULT": {
+    "planner": false,
+    "ep": {
+     "Strength": 2.2,
+     "Agility": 1.54,
+     "Intellect": 2.21,
+     "Spell Damage": 1.38,
+     "Fire Spell Damage": 0.69,
+     "Nature Spell Damage": 0.69,
+     "Spell Piercing": 3.09,
+     "Spirit": 0.28,
+     "Attack Power": 1.0,
+     "1% Hit": 77.0,
+     "1% Crit": 40.74,
+     "1% Haste": 25.2,
+     "Armor Penetration": 0.39,
+     "1% Expertise": 50.2,
+     "Main Hand DPS": 14.44,
+     "Main Hand Weapon Skill": 0.0
+    }
+   },
+   "Pre-Raid BiS": {
+    "planner": false,
+    "ep": {
+     "Strength": 2.2,
+     "Agility": 1.54,
+     "Intellect": 2.21,
+     "Spell Damage": 1.38,
+     "Fire Spell Damage": 0.69,
+     "Nature Spell Damage": 0.69,
+     "Spell Piercing": 3.09,
+     "Spirit": 0.28,
+     "Attack Power": 1.0,
+     "1% Hit": 77.0,
+     "1% Crit": 40.74,
+     "1% Haste": 25.2,
+     "Armor Penetration": 0.39,
+     "1% Expertise": 50.2,
+     "Main Hand DPS": 14.44,
+     "Main Hand Weapon Skill": 0.0
+    }
+   }
+  },
+  "shaman/restoration": {
+   "DEFAULT": {
+    "planner": true,
+    "ep": {
+     "Intellect": 0.0,
+     "Healing Power": 0.0,
+     "Spirit": 0.0,
+     "1% Crit": 0.0,
+     "1% Haste": 0.0,
+     "MP5": 0.0
+    }
+   }
+  },
+  "warlock/dps": {
+   "DEFAULT": {
+    "planner": false,
+    "ep": {
+     "Stamina": 0.0,
+     "Intellect": 0.0,
+     "Spell Damage": 0.0,
+     "Fire Spell Damage": 0.0,
+     "Shadow Spell Damage": 0.0,
+     "Spell Piercing": 0.0,
+     "Spirit": 0.0,
+     "1% Hit": 0.0,
+     "1% Crit": 0.0,
+     "1% Haste": 0.0,
+     "MP5": 0.0
+    }
+   }
+  },
+  "warrior/dps": {
+   "DEFAULT": {
+    "planner": false,
+    "ep": {
+     "Strength": 2.2,
+     "Agility": 1.69,
+     "Spirit": 0.0,
+     "Attack Power": 1.0,
+     "1% Hit": 21.4,
+     "1% Crit": 30.94,
+     "1% Haste": 20.1,
+     "Armor Penetration": 0.45,
+     "1% Expertise": 22.9,
+     "Main Hand DPS": 10.42,
+     "Off Hand DPS": 4.13,
+     "Main Hand Weapon Skill": 0.0,
+     "Off Hand Weapon Skill": 0.0
+    }
+   },
+   "Pre-BiS - Fury": {
+    "planner": false,
+    "ep": {
+     "Strength": 2.2,
+     "Agility": 1.7,
+     "Spirit": 0.0,
+     "Attack Power": 1.0,
+     "1% Hit": 16.9,
+     "1% Crit": 31.64,
+     "1% Haste": 17.6,
+     "Armor Penetration": 0.39,
+     "1% Expertise": 23.5,
+     "Main Hand DPS": 12.59,
+     "Off Hand DPS": 2.66,
+     "Main Hand Weapon Skill": 0.0,
+     "Off Hand Weapon Skill": 0.0
+    }
+   },
+   "Pre-BiS - Fury 2H": {
+    "planner": false,
+    "ep": {
+     "Strength": 2.2,
+     "Agility": 1.94,
+     "Spirit": 0.0,
+     "Attack Power": 1.0,
+     "1% Hit": 51.7,
+     "1% Crit": 35.7,
+     "1% Haste": 20.6,
+     "Armor Penetration": 0.46,
+     "1% Expertise": 22.6,
+     "Main Hand DPS": 13.89,
+     "Off Hand DPS": 0.0,
+     "Main Hand Weapon Skill": 0.0,
+     "Off Hand Weapon Skill": 0.0
+    }
+   },
+   "Pre-BiS - Arms": {
+    "planner": false,
+    "ep": {
+     "Strength": 2.2,
+     "Agility": 1.76,
+     "Spirit": 0.0,
+     "Attack Power": 1.0,
+     "1% Hit": 50.3,
+     "1% Crit": 32.48,
+     "1% Haste": 12.9,
+     "Armor Penetration": 0.46,
+     "1% Expertise": 15.7,
+     "Main Hand DPS": 16.71,
+     "Off Hand DPS": 0.0,
+     "Main Hand Weapon Skill": 0.0,
+     "Off Hand Weapon Skill": 0.0
+    }
+   },
+   "BiS - Fury": {
+    "planner": false,
+    "ep": {
+     "Strength": 2.2,
+     "Agility": 1.69,
+     "Spirit": 0.0,
+     "Attack Power": 1.0,
+     "1% Hit": 21.4,
+     "1% Crit": 30.94,
+     "1% Haste": 20.1,
+     "Armor Penetration": 0.45,
+     "1% Expertise": 22.9,
+     "Main Hand DPS": 10.42,
+     "Off Hand DPS": 4.13,
+     "Main Hand Weapon Skill": 0.0,
+     "Off Hand Weapon Skill": 0.0
+    }
+   },
+   "BiS - Fury 2H": {
+    "planner": false,
+    "ep": {
+     "Strength": 2.2,
+     "Agility": 1.87,
+     "Spirit": 0.0,
+     "Attack Power": 1.0,
+     "1% Hit": 1.3,
+     "1% Crit": 35.14,
+     "1% Haste": 20.9,
+     "Armor Penetration": 0.47,
+     "1% Expertise": 16.5,
+     "Main Hand DPS": 14.05,
+     "Off Hand DPS": 0.0,
+     "Main Hand Weapon Skill": 0.0,
+     "Off Hand Weapon Skill": 0.0
+    }
+   },
+   "BiS - Arms": {
+    "planner": false,
+    "ep": {
+     "Strength": 2.2,
+     "Agility": 1.85,
+     "Spirit": 0.0,
+     "Attack Power": 1.0,
+     "1% Hit": 0.9,
+     "1% Crit": 33.32,
+     "1% Haste": 13.6,
+     "Armor Penetration": 0.5,
+     "1% Expertise": 16.4,
+     "Main Hand DPS": 17.27,
+     "Off Hand DPS": 0.0,
+     "Main Hand Weapon Skill": 0.0,
+     "Off Hand Weapon Skill": 0.0
+    }
+   }
+  },
+  "warrior/protection": {
+   "DEFAULT": {
+    "planner": false,
+    "ep": {
+     "Strength": 0.63,
+     "Agility": 0.66,
+     "Stamina": 1.15,
+     "Spirit": 0.0,
+     "Attack Power": 0.27,
+     "1% Hit": 6.8,
+     "1% Crit": 6.86,
+     "1% Haste": 2.8,
+     "Armor Penetration": 0.12,
+     "1% Expertise": 7.9,
+     "Defense": 0.5,
+     "1% Block": 0.0,
+     "Block Value": 0.95,
+     "1% Dodge": 2.4,
+     "1% Parry": 3.3,
+     "Armor": 0.08,
+     "Bonus Armor": 0.08,
+     "Armor (No Mods)": 0.08,
+     "HP5": 0.07,
+     "Main Hand DPS": 1.32,
+     "Main Hand Weapon Skill": 0.0
+    }
+   },
+   "Pre-BiS - Offensive": {
+    "planner": false,
+    "ep": {
+     "Strength": 0.62,
+     "Agility": 0.6,
+     "Stamina": 1.15,
+     "Spirit": 0.0,
+     "Attack Power": 0.27,
+     "1% Hit": 0.7,
+     "1% Crit": 6.16,
+     "1% Haste": 2.7,
+     "Armor Penetration": 0.11,
+     "1% Expertise": 35.5,
+     "Defense": 0.54,
+     "1% Block": 0.0,
+     "Block Value": 0.78,
+     "1% Dodge": 1.32,
+     "1% Parry": 2.55,
+     "Armor": 0.09,
+     "Bonus Armor": 0.09,
+     "Armor (No Mods)": 0.09,
+     "HP5": 0.13,
+     "Main Hand DPS": 1.41,
+     "Main Hand Weapon Skill": 0.0
+    }
+   },
+   "Pre-BiS - Balanced": {
+    "planner": false,
+    "ep": {
+     "Strength": 0.62,
+     "Agility": 0.56,
+     "Stamina": 1.15,
+     "Spirit": 0.0,
+     "Attack Power": 0.27,
+     "1% Hit": 0.4,
+     "1% Crit": 6.16,
+     "1% Haste": 2.7,
+     "Armor Penetration": 0.11,
+     "1% Expertise": 21.6,
+     "Defense": 0.32,
+     "1% Block": 0.0,
+     "Block Value": 0.74,
+     "1% Dodge": 1.08,
+     "1% Parry": 1.65,
+     "Armor": 0.07,
+     "Bonus Armor": 0.07,
+     "Armor (No Mods)": 0.07,
+     "HP5": 0.07,
+     "Main Hand DPS": 1.39,
+     "Main Hand Weapon Skill": 0.0
+    }
+   },
+   "BiS - Offensive": {
+    "planner": false,
+    "ep": {
+     "Strength": 0.64,
+     "Agility": 0.74,
+     "Stamina": 1.15,
+     "Spirit": 0.0,
+     "Attack Power": 0.27,
+     "1% Hit": 0.2,
+     "1% Crit": 6.58,
+     "1% Haste": 3.3,
+     "Armor Penetration": 0.12,
+     "1% Expertise": 9.5,
+     "Defense": 0.61,
+     "1% Block": 0.0,
+     "Block Value": 1.1,
+     "1% Dodge": 3.36,
+     "1% Parry": 4.05,
+     "Armor": 0.1,
+     "Bonus Armor": 0.1,
+     "Armor (No Mods)": 0.1,
+     "HP5": 0.07,
+     "Main Hand DPS": 1.35,
+     "Main Hand Weapon Skill": 0.0
+    }
+   },
+   "BiS - Balanced": {
+    "planner": false,
+    "ep": {
+     "Strength": 0.63,
+     "Agility": 0.66,
+     "Stamina": 1.15,
+     "Spirit": 0.0,
+     "Attack Power": 0.27,
+     "1% Hit": 6.8,
+     "1% Crit": 6.86,
+     "1% Haste": 2.8,
+     "Armor Penetration": 0.12,
+     "1% Expertise": 7.9,
+     "Defense": 0.5,
+     "1% Block": 0.0,
+     "Block Value": 0.95,
+     "1% Dodge": 2.4,
+     "1% Parry": 3.3,
+     "Armor": 0.08,
+     "Bonus Armor": 0.08,
+     "Armor (No Mods)": 0.08,
+     "HP5": 0.07,
+     "Main Hand DPS": 1.32,
+     "Main Hand Weapon Skill": 0.0
+    }
+   }
+  },
+  "priest/healer": {
+   "DEFAULT": {
+    "planner": true,
+    "ep": {
+     "Intellect": 0.0,
+     "Healing Power": 0.0,
+     "Spirit": 0.0,
+     "1% Crit": 0.0,
+     "1% Haste": 0.0,
+     "Mana": 0.0,
+     "MP5": 0.0
+    }
+   },
+   "Holy Raid Healing": {
+    "planner": true,
+    "ep": {
+     "Intellect": 0.3,
+     "Healing Power": 1.0,
+     "Spirit": 0.25,
+     "1% Crit": 3.22,
+     "1% Haste": 4.8,
+     "Mana": 0.0,
+     "MP5": 0.6
+    }
+   },
+   "Holy Single-Target": {
+    "planner": true,
+    "ep": {
+     "Intellect": 0.35,
+     "Healing Power": 1.0,
+     "Spirit": 0.3,
+     "1% Crit": 4.2,
+     "1% Haste": 5.0,
+     "Mana": 0.0,
+     "MP5": 0.6
+    }
+   },
+   "Disc Raid Healing": {
+    "planner": true,
+    "ep": {
+     "Intellect": 0.2,
+     "Healing Power": 1.0,
+     "Spirit": 0.1,
+     "1% Crit": 6.72,
+     "1% Haste": 1.0,
+     "Mana": 0.0,
+     "MP5": 0.19
+    }
+   },
+   "Disc Single-Target": {
+    "planner": true,
+    "ep": {
+     "Intellect": 0.2,
+     "Healing Power": 1.0,
+     "Spirit": 0.15,
+     "1% Crit": 9.8,
+     "1% Haste": 1.5,
+     "Mana": 0.0,
+     "MP5": 0.4
+    }
+   }
+  },
+  "paladin/holy": {
+   "DEFAULT": {
+    "planner": true,
+    "ep": {
+     "Intellect": 0.0,
+     "Healing Power": 0.0,
+     "Spirit": 0.0,
+     "1% Crit": 0.0,
+     "1% Haste": 0.0,
+     "MP5": 0.0
+    }
+   }
+  }
+ }
+}
