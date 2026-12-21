@@ -1,4 +1,4 @@
-/* vfd2e92 @12/21 15:39 */
+/* v488427 @12/21 16:16 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -7,7 +7,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/21 15:39';
+const BUILD='12/21 16:16';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -467,8 +467,8 @@ return _wc[k]=r}
 let ARM={};let ARM_OK=false;
 const ARM_SLOT={HEAD:'head',NECK:'neck',SHOULDER:'shoulder',BACK:'back',CHEST:'chest',WRIST:'wrist',HANDS:'hands',WAIST:'waist',LEGS:'legs',FEET:'feet',FINGER_1:'ring1',FINGER_2:'ring2',TRINKET_1:'trink1',TRINKET_2:'trink2',MAIN_HAND:'main',OFF_HAND:'off',RANGED:'ranged'};
 const ARM_INV={CLOAK:'ba',CHEST:'ch',ROBE:'ch',FEET:'fe',HAND:'ha',HEAD:'he',FINGER:'fi',LEGS:'le',SHOULDER:'sh',WAIST:'wa',WRIST:'wr',NECK:'ne',TRINKET:'tr',TWOHWEAPON:'2h',WEAPON:'1h',WEAPONMAINHAND:'mh',WEAPONOFFHAND:'oh',SHIELD:'oh',HOLDABLE:'ho',RANGED:'ra',RANGEDRIGHT:'ra',THROWN:'ra',RELIC:'ra'};
-const ARM_RATE={HIT_RATING:['hit',10],CRIT_RATING:['crit',14],CRITICAL_STRIKE_RATING:['crit',14],DODGE_RATING:['dodge',12],PARRY_RATING:['parry',15]};
-const ARM_STAT={SPELL_DAMAGE_DONE:'sp',SPELL_HEALING_DONE:'heal',STRENGTH:'str',AGILITY:'agi',STAMINA:'sta',INTELLECT:'int',SPIRIT:'spi',SPELL_POWER:'sp',BONUS_HEALING:'heal',SPELL_HEALING:'heal',HEALING:'heal',MANA_REGENERATION:'mp5',ATTACK_POWER:'ap',RANGED_ATTACK_POWER:'ap',DEFENSE_SKILL_RATING:'def',DEFENSE:'def',BLOCK_VALUE:'block',FIRE_SPELL_POWER:'fire',FROST_SPELL_POWER:'frost',NATURE_SPELL_POWER:'nature',SHADOW_SPELL_POWER:'shadow',ARCANE_SPELL_POWER:'arcane',HOLY_SPELL_POWER:'holy'};
+const ARM_RATE={HIT_RATING:['hit',10],CRIT_RATING:['crit',14],CRITICAL_STRIKE_RATING:['crit',14],DODGE_RATING:['dodge',12],PARRY_RATING:['parry',15],EXPERTISE_RATING:['exp',10] };
+const ARM_STAT={SPELL_DAMAGE_DONE:'sp',SPELL_HEALING_DONE:'heal',STRENGTH:'str',AGILITY:'agi',STAMINA:'sta',INTELLECT:'int',SPIRIT:'spi',SPELL_POWER:'sp',BONUS_HEALING:'heal',SPELL_HEALING:'heal',HEALING:'heal',MANA_REGENERATION:'mp5',ATTACK_POWER:'ap',RANGED_ATTACK_POWER:'ap',DEFENSE_SKILL_RATING:'def',DEFENSE:'def',EXTRA_ARMOR:'armor',HEALTH_REGEN:'hpr',BLOCK_VALUE:'block',FIRE_SPELL_POWER:'fire',FROST_SPELL_POWER:'frost',NATURE_SPELL_POWER:'nature',SHADOW_SPELL_POWER:'shadow',ARCANE_SPELL_POWER:'arcane',HOLY_SPELL_POWER:'holy'};
 const ARM_Q={POOR:'p',COMMON:'c',UNCOMMON:'u',RARE:'r',EPIC:'e',LEGENDARY:'l'};
 function armRace(r){r=String(r||'').toLowerCase();return /night|나이트/.test(r)?'nightelf':/gnome|노움/.test(r)?'gnome':/dwarf|드워프/.test(r)?'dwarf':/human|인간/.test(r)?'human':/sky|스카이/.test(r)?'skyborne':null}
 function armSt(g){const st={};(g.stats||[]).forEach(([k,v])=>{const m=ARM_STAT[k];if(m)st[m]=(st[m]||0)+v;const r=ARM_RATE[k];if(r)st[r[0]]=+((st[r[0]]||0)+v/r[1]).toFixed(2)});
@@ -1704,7 +1704,7 @@ const PR={'힘':'str','민첩성':'agi','민첩':'agi','체력':'sta','지능':'
 if((m=t.match(/^(힘|민첩성|민첩|체력|지능|정신력)(?:이|가) (\d+)만큼 증가/)||t.match(/^(힘|민첩성|민첩|체력|지능|정신력) \+(\d+)$/)))st[PR[m[1]]]=+m[2];
 else if((m=t.match(/^\+(\d+) (힘|민첩성|민첩|체력|지능|정신력)$/)))st[PR[m[2]]]=+m[1];
 if((m=t.match(/^모든 능력치(?:가|이) (\d+)만큼 증가/)))['str','agi','sta','int','spi'].forEach(k=>{st[k]=+m[1]});
-if((m=t.match(/^방어(?:가|이) (\d+)만큼 증가/)))st.def=+m[1];
+if((m=t.match(/^방어(?:가|이) (\d+)만큼 증가/)))st.def=+m[1]; if((m=t.match(/매 5초마다 (\d+)의 생명력이 회복/)))st.hpr=+m[1];if((m=t.match(/^무기 막기 확률이 ([\d.]+)%만큼 증가/)))st.parry=+m[1];if((m=t.match(/^자신과 야수의 전투력이 (\d+)만큼 증가/)))st.ap=+m[1];
 if((m=t.match(/^방어도(?:가|이) (\d+)만큼 증가/)||t.match(/^방어도 \+(\d+)$/)||t.match(/^\+(\d+) 방어도$/)))st.armor=+m[1];
 if((m=t.match(/치유량이 최대 (\d+)만큼,\s*(?:주문 및 효과의 |주문 )?공격력(?:은|이)? 최대 (\d+)/))){st.heal=+m[1];st.sp=+m[2]}
 else if((m=t.match(/피해와 치유량이 최대 (\d+)/))){st.sp=+m[1];st.heal=+m[1]}

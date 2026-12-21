@@ -620,8 +620,8 @@ let ARM={};let ARM_OK=false;
 const ARM_SLOT={HEAD:'head',NECK:'neck',SHOULDER:'shoulder',BACK:'back',CHEST:'chest',WRIST:'wrist',HANDS:'hands',WAIST:'waist',LEGS:'legs',FEET:'feet',FINGER_1:'ring1',FINGER_2:'ring2',TRINKET_1:'trink1',TRINKET_2:'trink2',MAIN_HAND:'main',OFF_HAND:'off',RANGED:'ranged'};
 const ARM_INV={CLOAK:'ba',CHEST:'ch',ROBE:'ch',FEET:'fe',HAND:'ha',HEAD:'he',FINGER:'fi',LEGS:'le',SHOULDER:'sh',WAIST:'wa',WRIST:'wr',NECK:'ne',TRINKET:'tr',TWOHWEAPON:'2h',WEAPON:'1h',WEAPONMAINHAND:'mh',WEAPONOFFHAND:'oh',SHIELD:'oh',HOLDABLE:'ho',RANGED:'ra',RANGEDRIGHT:'ra',THROWN:'ra',RELIC:'ra'};
 /* 등급(rating)은 60레벨 %로: 적중 10·치명타 14·회피 12·무기 막기 15 */
-const ARM_RATE={HIT_RATING:['hit',10],CRIT_RATING:['crit',14],CRITICAL_STRIKE_RATING:['crit',14],DODGE_RATING:['dodge',12],PARRY_RATING:['parry',15]};
-const ARM_STAT={SPELL_DAMAGE_DONE:'sp',SPELL_HEALING_DONE:'heal',STRENGTH:'str',AGILITY:'agi',STAMINA:'sta',INTELLECT:'int',SPIRIT:'spi',SPELL_POWER:'sp',BONUS_HEALING:'heal',SPELL_HEALING:'heal',HEALING:'heal',MANA_REGENERATION:'mp5',ATTACK_POWER:'ap',RANGED_ATTACK_POWER:'ap',DEFENSE_SKILL_RATING:'def',DEFENSE:'def',BLOCK_VALUE:'block',FIRE_SPELL_POWER:'fire',FROST_SPELL_POWER:'frost',NATURE_SPELL_POWER:'nature',SHADOW_SPELL_POWER:'shadow',ARCANE_SPELL_POWER:'arcane',HOLY_SPELL_POWER:'holy'};
+const ARM_RATE={HIT_RATING:['hit',10],CRIT_RATING:['crit',14],CRITICAL_STRIKE_RATING:['crit',14],DODGE_RATING:['dodge',12],PARRY_RATING:['parry',15],EXPERTISE_RATING:['exp',10]/* 12/21 적응성 전투 보조기 11 → 1.1% */};
+const ARM_STAT={SPELL_DAMAGE_DONE:'sp',SPELL_HEALING_DONE:'heal',STRENGTH:'str',AGILITY:'agi',STAMINA:'sta',INTELLECT:'int',SPIRIT:'spi',SPELL_POWER:'sp',BONUS_HEALING:'heal',SPELL_HEALING:'heal',HEALING:'heal',MANA_REGENERATION:'mp5',ATTACK_POWER:'ap',RANGED_ATTACK_POWER:'ap',DEFENSE_SKILL_RATING:'def',DEFENSE:'def',EXTRA_ARMOR:'armor',HEALTH_REGEN:'hpr',BLOCK_VALUE:'block',FIRE_SPELL_POWER:'fire',FROST_SPELL_POWER:'frost',NATURE_SPELL_POWER:'nature',SHADOW_SPELL_POWER:'shadow',ARCANE_SPELL_POWER:'arcane',HOLY_SPELL_POWER:'holy'};
 const ARM_Q={POOR:'p',COMMON:'c',UNCOMMON:'u',RARE:'r',EPIC:'e',LEGENDARY:'l'};
 function armRace(r){r=String(r||'').toLowerCase();return /night|나이트/.test(r)?'nightelf':/gnome|노움/.test(r)?'gnome':/dwarf|드워프/.test(r)?'dwarf':/human|인간/.test(r)?'human':/sky|스카이/.test(r)?'skyborne':null}/* 모르는 종족(호드 등)은 null — 예전엔 다 스카이본 */
 function armSt(g){const st={};(g.stats||[]).forEach(([k,v])=>{const m=ARM_STAT[k];if(m)st[m]=(st[m]||0)+v;const r=ARM_RATE[k];if(r)st[r[0]]=+((st[r[0]]||0)+v/r[1]).toFixed(2)});
@@ -2112,7 +2112,7 @@ function setStJs(t){t=String(t||'');const st={};if(/확률로|초 동안|적중 
   if((m=t.match(/^(힘|민첩성|민첩|체력|지능|정신력)(?:이|가) (\d+)만큼 증가/)||t.match(/^(힘|민첩성|민첩|체력|지능|정신력) \+(\d+)$/)))st[PR[m[1]]]=+m[2];
   else if((m=t.match(/^\+(\d+) (힘|민첩성|민첩|체력|지능|정신력)$/)))st[PR[m[2]]]=+m[1];
   if((m=t.match(/^모든 능력치(?:가|이) (\d+)만큼 증가/)))['str','agi','sta','int','spi'].forEach(k=>{st[k]=+m[1]});
-  if((m=t.match(/^방어(?:가|이) (\d+)만큼 증가/)))st.def=+m[1];/* T1 탱 2세트 「방어가 7만큼 증가합니다」(2026-12-21) */
+  if((m=t.match(/^방어(?:가|이) (\d+)만큼 증가/)))st.def=+m[1];/* 12/21 「더확인해봐」: 5초당 생명력·무기 막기 %·사냥꾼 T3 「자신과 야수의 전투력」 */if((m=t.match(/매 5초마다 (\d+)의 생명력이 회복/)))st.hpr=+m[1];if((m=t.match(/^무기 막기 확률이 ([\d.]+)%만큼 증가/)))st.parry=+m[1];if((m=t.match(/^자신과 야수의 전투력이 (\d+)만큼 증가/)))st.ap=+m[1];/* T1 탱 2세트 「방어가 7만큼 증가합니다」(2026-12-21) */
   if((m=t.match(/^방어도(?:가|이) (\d+)만큼 증가/)||t.match(/^방어도 \+(\d+)$/)||t.match(/^\+(\d+) 방어도$/)))st.armor=+m[1];
   if((m=t.match(/치유량이 최대 (\d+)만큼,\s*(?:주문 및 효과의 |주문 )?공격력(?:은|이)? 최대 (\d+)/))){st.heal=+m[1];st.sp=+m[2]}
   else if((m=t.match(/피해와 치유량이 최대 (\d+)/))){st.sp=+m[1];st.heal=+m[1]}

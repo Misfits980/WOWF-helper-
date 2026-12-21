@@ -289,6 +289,15 @@ def _setst(t):
     if m:
         for k in ('str', 'agi', 'sta', 'int', 'spi'):
             st[k] = int(m.group(1))
+    m = re.search(r'매 5초마다 (\d+)의 생명력이 회복', t)  # T0 6세트·T0.5 3세트 (2026-12-21)
+    if m:
+        st['hpr'] = int(m.group(1))
+    m = re.match(r'^무기 막기 확률이 ([\d.]+)%만큼 증가', t)
+    if m:
+        st['parry'] = float(m.group(1))
+    m = re.match(r'^자신과 야수의 전투력이 (\d+)만큼 증가', t)
+    if m:
+        st['ap'] = int(m.group(1))
     m = re.match(r'^방어(?:가|이) (\d+)만큼 증가', t)  # T1 탱 2세트 「방어가 7만큼 증가합니다」 (2026-12-21)
     if m:
         st['def'] = int(m.group(1))
@@ -2244,6 +2253,55 @@ def _wh_items(items):
     print('Wowhead 능력치로 고침', nf, '· 옛 사본이라 둠', ns, '· 등급', nq, '/', len(W_))
     return items
 items = _wh_items(items)
+
+
+# 🧩 전투정보실(블리자드 API, 20분마다 data/armory/c/*.json) 낀 템 능력치 = 지금 게임 값 (사용자 2026-12-21 「더확인해봐」 점검):
+#  도감(애드온·wowf.io·Wowhead)과 다르면 API 값으로 — 숲지기 머리장식 힘 18→19·체력 24→25, 야생의정수 손장갑 회피 1%가 없음, 굳건한 망토 추가 방어도 80이 없음.
+#  API 「stats」 칸에 있는 능력치만 바꾸고(착용 효과 글은 spells라 건드리지 않음) 없는 키는 그대로 둠. 등급(rating)은 60레벨 %로(앱 ARM_RATE와 같은 값)
+_ARMS = {'STRENGTH': 'str', 'AGILITY': 'agi', 'STAMINA': 'sta', 'INTELLECT': 'int', 'SPIRIT': 'spi', 'ATTACK_POWER': 'ap', 'DEFENSE_SKILL_RATING': 'def', 'MANA_REGENERATION': 'mp5', 'HEALTH_REGEN': 'hpr'}
+_ARMR = {'HIT_RATING': ('hit', 10), 'CRIT_RATING': ('crit', 14), 'CRITICAL_STRIKE_RATING': ('crit', 14), 'DODGE_RATING': ('dodge', 12), 'PARRY_RATING': ('parry', 15), 'EXPERTISE_RATING': ('exp', 10)}
+def _arm_items(items):
+    A = {}
+    for f_ in sorted((ROOT / 'data' / 'armory' / 'c').glob('*.json')):
+        try:
+            j = json.loads(rd(f_))
+        except Exception:
+            continue
+        for g in (j.get('gear') or {}).values():
+            st = {}
+            for k, v in g.get('stats') or []:
+                if k in _ARMS:
+                    st[_ARMS[k]] = st.get(_ARMS[k], 0) + v
+                elif k in _ARMR:
+                    a, r = _ARMR[k]
+                    st[a] = round(st.get(a, 0) + v / r, 2)
+            if st and g.get('id'):
+                A[int(g['id'])] = (st, dict(g.get('stats') or []).get('EXTRA_ARMOR'))
+    nf = 0
+    for k, l_ in enumerate(items):
+        f = l_.split('|')
+        if len(f) < 13 or not f[0].isdigit() or int(f[0]) not in A:
+            continue
+        st, xa = A[int(f[0])]
+        cur = dict((a, float(b)) for a, b in re.findall(r'(?:^|\s)(mp5|[a-z]+)(-?[\d.]+)(?=\s|$)', f[5]))
+        out = dict(cur)
+        for a, v in st.items():
+            if a in ('hit', 'crit', 'dodge', 'parry', 'exp'):
+                # 등급 → % 는 어림이라(회피 13 = 툴팁 1%) 도감에 이미 있는 %는 그대로, 없을 때만 넣음
+                if cur.get(a) or cur.get('s' + a):
+                    continue
+            out[a] = float(v)
+        if xa and not cur.get('armor'):
+            out['armor'] = float(xa)
+            if out.get('bar') is not None:
+                out['bar'] = out['bar'] + float(xa)  # bar = 툴팁 방어도 전체(추가 방어도 포함)
+        if out != cur:
+            f[5] = ' '.join('%s%s' % (a, '%g' % b) for a, b in out.items())
+            items[k] = '|'.join(f)
+            nf += 1
+    print('전투정보실 능력치로 고침', nf, '/', len(A))
+    return items
+items = _arm_items(items)
 items, srcs = _raid_src(items, srcs)
 
 # 🛡 레이드 준비 「BiS」 표 한글로 (12/17 장비 탭 다시 점검 — 「Blackmaw Hold · Blackmaw Behemoth」, 퀘스트 「In Dreams」, 「Virtuous Robe」처럼 영어로 남아 있었음)
