@@ -1,4 +1,4 @@
-"""임시 화면 사진(12/21): ⚔ 레이드도 던전처럼 — 칩 줄의 레이드 칩, 레이드 머리·보스·템 칸 (폰 390·PC 1280, 60레벨 신성 사제), 올리기 전 이 브랜치 판"""
+"""임시 화면 사진(12/21 둘째): ⚔ 레이드 공략·템 칸 보강 + 레이드도 던전처럼 — 칩 줄의 레이드 칩, 레이드 머리·보스·템 칸 (폰 390·PC 1280, 60레벨 신성 사제), 올리기 전 이 브랜치 판"""
 import os
 from playwright.sync_api import sync_playwright
 URL = 'http://localhost:8765/'
@@ -32,19 +32,19 @@ def main(p):
         pg.screenshot(path=OUT + nm + '-2-raid-top.png'); log.append('shot ' + nm + '-2')
         if nm == 'phone':
             at(pg, '.tabs3', 150)
-            pg.screenshot(path=OUT + nm + '-3-boss-tab.png'); log.append('shot ' + nm + '-3')
-            pg.click('#mbr-hyjal-summit-0 > summary'); pg.wait_for_timeout(1500)
-            at(pg, '#mbr-hyjal-summit-0', 130)
-            pg.screenshot(path=OUT + nm + '-4-boss-open.png'); log.append('shot ' + nm + '-4')
+            pg.screenshot(path=OUT + nm + '-3-guide.png'); log.append('shot ' + nm + '-3')
+            at(pg, '.rdw', 120)
+            pg.screenshot(path=OUT + nm + '-4-order.png'); log.append('shot ' + nm + '-4')
+            at(pg, '.rdk', 160)
+            pg.screenshot(path=OUT + nm + '-5-prep.png'); log.append('shot ' + nm + '-5')
             fire(pg, 'rtab', 'loot', 2000)
             at(pg, '.tabs3', 150)
-            pg.screenshot(path=OUT + nm + '-5-loot-tab.png'); log.append('shot ' + nm + '-5')
-            fire(pg, 'rlv', 'v:b', 1500)
+            pg.screenshot(path=OUT + nm + '-6-loot.png'); log.append('shot ' + nm + '-6')
+            at(pg, '.bs2', 130)
+            pg.screenshot(path=OUT + nm + '-7-loot-boss.png'); log.append('shot ' + nm + '-7')
+            fire(pg, 'rtab', 'boss', 2000)
             at(pg, '.tabs3', 150)
-            pg.screenshot(path=OUT + nm + '-6-loot-byboss.png'); log.append('shot ' + nm + '-6')
-            log.append('IMGS ' + str(pg.evaluate("()=>[...document.querySelectorAll('.rchip img,.rhero img')].map(i=>i.currentSrc+' '+i.naturalWidth).join(' | ')")))
-            fire(pg, 'dgo', 'deadmines', 1500)
-            log.append('BACK-TO-DUNGEON ' + str(pg.evaluate("()=>!!document.querySelector('.dhero2:not(.rhero)')&&!document.querySelector('.rhero')")))
+            pg.screenshot(path=OUT + nm + '-8-boss.png'); log.append('shot ' + nm + '-8')
         pg.close()
     b.close()
 
