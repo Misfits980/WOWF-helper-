@@ -2160,6 +2160,46 @@ def _raid_src(items, srcs):
             f[7] = ';'.join(map(str, keep)); items[k] = '|'.join(f); n2 += 1
     print('레이드 우두머리 출처: 몹 번호 줄', n1, '· 템', n2)
     return items, '\n'.join(SL)
+# Wowhead 포에버 레이드 템 (12/21 용현 「드랍테이블도 와우헤드나 이런거찾아서」·「장비창도 … 연동이 잘되게」)
+#  forg·wowf.io·게임 캐시 어디에도 없던 레이드 템 169개(새 템·바뀐 번호) → 연동으로 끼면 장비창에서 빈칸, 레이드 템 칸에선 「능력치 몰라요」였음
+#  data/qdb/items-raid-wh.txt (wowf-method/tools/wh_raid_items.py ← raw/raid-wh.txt, Wowhead 템 페이지) 줄로 채움
+#  - 출처 칸은 비워 두면 바로 아래 _raid_src 가 「드랍 · 우두머리 (레이드)」로 채움
+#  - 한글 이름·아이콘: 레이드 한글 표(raid.ko — 게임 가방 자료·wowf.io) → item-ko.txt → 없으면 영어, 아이콘 없으면 부위의 흔한 아이콘
+#  - 이미 도감에 있는 템은 능력치에 없던 키(숙련·주문 관통·무기 막기 등)만 더함. 12/15 핫픽스 전 사본(끝 칸 old)은 안 씀
+def _raid_wh(items):
+    p_ = Q / 'items-raid-wh.txt'
+    if not p_.exists():
+        return items
+    RK_ = (_METH.get('raid') or {}).get('ko') or {}
+    pos = {int(l.split('|', 1)[0]): k for k, l in enumerate(items) if l.split('|', 1)[0].isdigit()}
+    na = nk = 0
+    for l_ in rd(p_).splitlines():
+        if not l_ or l_.startswith('#'):
+            continue
+        f = l_.split('|')
+        got = f[14] if len(f) > 14 else ''
+        f = f[:14]
+        i_ = int(f[0])
+        if i_ in pos:
+            if got == 'old':
+                continue
+            g = items[pos[i_]].split('|')
+            cur = dict(re.findall(r'(?:^|\s)(mp5|[a-z]+)(-?[\d.]+)(?=\s|$)', g[5]))
+            add = [(k, v) for k, v in re.findall(r'(?:^|\s)(mp5|[a-z]+)(-?[\d.]+)(?=\s|$)', f[5]) if k not in cur and k in ('exp', 'spen', 'parry', 'dodge', 'blockp', 'hpr')]
+            if add:
+                g[5] = (g[5] + ' ' if g[5] else '') + ' '.join(k + v for k, v in add); items[pos[i_]] = '|'.join(g); nk += 1
+            continue
+        k_ = RK_.get(i_) or RK_.get(str(i_))
+        if k_ and k_[0] and not lat(k_[0]):
+            f[12] = k_[0]
+        elif ko.get(i_) and not lat(ko[i_]):
+            f[12] = ko[i_]
+        if k_ and len(k_) > 1 and k_[1]:
+            f[13] = k_[1]
+        items.append('|'.join(f)); na += 1
+    print('Wowhead 레이드 템: 새로 넣음', na, '· 빠진 능력치 키 보탬', nk)
+    return items
+items = _raid_wh(items)
 items, srcs = _raid_src(items, srcs)
 
 # 🛡 레이드 준비 「BiS」 표 한글로 (12/17 장비 탭 다시 점검 — 「Blackmaw Hold · Blackmaw Behemoth」, 퀘스트 「In Dreams」, 「Virtuous Robe」처럼 영어로 남아 있었음)

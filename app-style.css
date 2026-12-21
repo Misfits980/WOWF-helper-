@@ -5336,6 +5336,15 @@ details.mbx[open]>summary .cv{transform:rotate(180deg)}
 .ci.rdt,.ci.rdu{cursor:default}.ci .ic{display:flex;align-items:center;justify-content:center;background-size:cover;border-radius:7px}
 .bs2 .mbgo2{display:block;margin:0 12px 10px}
 .mfold.rdfo{margin-top:8px}
+.drp{display:inline-block;margin-left:6px;padding:0 6px;border-radius:8px;font-style:normal;font-size:calc(10.5px*var(--fs,1));font-weight:700;line-height:16px;vertical-align:1px;background:var(--panel2);color:var(--mute);white-space:nowrap}
+.drp.hi{background:rgba(95,209,107,.16);color:var(--good)}.drp.md{background:rgba(232,192,106,.15);color:var(--gold)}.drp.c{background:rgba(124,184,255,.14);color:var(--blue)}
+.drt{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.drr{display:grid;grid-template-columns:30px 1fr 64px 40px;align-items:center;gap:8px;width:100%;padding:5px 8px;border-radius:10px;background:var(--panel);border:1px solid var(--line);color:var(--txt);text-align:left;font:inherit}
+.drr .ic{width:30px;height:30px;font-size:calc(14px*var(--fs,1))}.drr .m{min-width:0;display:flex;flex-direction:column}.drr .m b{font-size:calc(13px*var(--fs,1));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.drr .m small{font-size:calc(11px*var(--fs,1));color:var(--mute)}
+.drr .dbar{height:8px;border-radius:5px;background:var(--panel2);overflow:hidden}.drr .dbar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--gold2),var(--gold))}.drr .dbar.none{background:none}
+.drr .dp{font-size:calc(12px*var(--fs,1));text-align:right;white-space:nowrap}.drr .dp.mute{font-weight:500;font-size:calc(11px*var(--fs,1))}
+.drr.mk{border-color:rgba(95,209,107,.45)}.drr.mk .dbar i{background:linear-gradient(90deg,#3e9a4a,var(--good))}.drr.no{opacity:.5}
+@media (min-width:900px){.drt{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:6px}}
 .gsbtn{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;width:42px;height:42px;padding:0;border-radius:50%;
 background:radial-gradient(circle at 50% 35%,#3a2b17,#140e07 75%);border:2px solid #8a6a30;box-shadow:0 0 0 1px #000,0 2px 6px rgba(0,0,0,.5);color:var(--mute)}
 .gsbtn:active{transform:scale(.95)}

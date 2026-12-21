@@ -1,4 +1,4 @@
-/* vd53f31 @12/21 10:16 */
+/* v4207fa @12/21 13:18 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -7,7 +7,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/21 10:16';
+const BUILD='12/21 13:18';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -6818,6 +6818,10 @@ function rdEv(c,x,my,ST){const it=IT.get(+x[0]);const st=!!(it&&it.st&&Object.ke
 function rdLootSum(c,ri){const R=D_METH.raid,r=R.r[ri];if(!r)return {nG:0};const {my,ST}=rlList(c.cls);let nG=0;r.b.forEach(b=>b.i.forEach(x=>{const e=rdEv(c,x,my,ST);if(e.b||(e.tk&&e.tk.mine))nG++}));return {nG}}
 function rdMine(c,rk,ri){const R=D_METH.raid,r=R.r[ri];const {my,ST}=rlList(c.cls);const out={};r.b.forEach(b=>{const g=mbRaidIdx(r,b);if(!g||g[0]!==rk)return;const o=out[g[1]]=out[g[1]]||{t1:[],up:0};
 b.i.forEach(x=>{const e=rdEv(c,x,my,ST);if(e.tk&&e.tk.mine)o.t1.push(((x[2]||'').split(' ')[0])||'증표');else if(e.b)o.up++})});return out}
+const rdDr=id=>{const D=D_METH.raid&&D_METH.raid.dr;return D&&D[id]||null};
+const rdPct=id=>{const d=rdDr(id);return d&&d[0]!=null?d[0]:-1};
+const rdPf=p=>p>=10?String(Math.round(p)):p.toFixed(1).replace(/\.0$/,'');
+const rdDrTag=id=>{const d=rdDr(id);if(!d)return '';if(d[0]!=null){const p=d[0];return '<i class="drp '+(p>=15?'hi':p>=8?'md':'lo')+'">🎲 '+rdPf(p)+'%</i>'}return d[1]==='c'?'<i class="drp c">📦 상자</i>':''};
 function rdLoot(c,rk,ri){const R=D_METH.raid,r=R.r[ri];const RL=rlList(c.cls),my=RL.my,ST=RL.ST;const lf=ui.rlf==='mine'||ui.rlf==='all'?ui.rlf:'good';const KO=(R.ko||{}),BK=(D_METH.bis||{}).rk||{},BKO=(D_METH.bis||{}).ko||{};
 const mOf=new Map();RL.L.forEach(o=>{if(o.ri===ri)mOf.set(o.x,o)});const w=wOf(c);
 const why=(it,b)=>{const cur=eqIt(c,b.s);return Object.keys(it.st).filter(k=>STAT_KO[k]&&(w[k]||0)>0&&!SHDUP(k,it.st)).map(k=>[k,(it.st[k]||0)-((cur&&cur.st[k])||0)]).filter(x=>x[1]>0).sort((x,y)=>y[1]*(w[y[0]]||0)-x[1]*(w[x[0]]||0)).slice(0,2).map(([k,v])=>STAT_KO[k].replace('무기 초당 공격력','DPS')+' +'+(k==='dps'?v.toFixed(1):Math.round(v))).join(' · ')};
@@ -6829,9 +6833,16 @@ const all=B.flatMap(x=>x.E);const nUp=all.filter(e=>e.b).length,nT1=all.filter(e
 const top=all.filter(e=>e.b).sort((p,q)=>q.b.g-p.b.g)[0];const bossOf=e=>(B.find(x=>x.E.includes(e))||{b:{n:''}}).b.n;
 const nmOf=x=>{const k=KO[x[0]]||BK[x[0]];return k?k[0]:BKO[x[0]]||x[1]||'#'+x[0]};const icOf=x=>{const k=KO[x[0]]||BK[x[0]];return k&&k[1]?ICO(k[1]):''};
 const tile=e=>{const x=e.x;
-if(e.tk)return '<div class="ci rdt'+(e.tk.mine?' best':' no')+'">'+(icOf(x)?'<span class="ic q-e" style="background-image:url('+icOf(x)+')"></span>':'<span class="ic">🎟</span>')+'<span class="m"><b class="qe">'+esc(nmOf(x))+'</b><small>🎟 '+esc((e.o&&e.o.t)||'')+' 증표'+(e.tk.set?' → '+esc(e.tk.set[0])+' T1':'')+'</small></span>'+(e.tk.mine?'<em class="g">내 T1</em>':'')+'</div>';
-if(e.it){const it=e.it,b=e.b,wy=b?why(it,b):'';return '<button class="ci'+(b&&top&&top===e?' best':'')+(e.use?'':' no')+'" data-a="'+(b?'cmpq':'info')+'" data-k="'+(b?b.s+':'+it.id:it.id)+'">'+itIcon(it)+'<span class="m"><b class="q'+it.q+'">'+wishMark(c,it.id)+esc(it.nm)+'</b><small>'+esc((SL_KO[it.sl]||'')+(e.use?'':' · 못 씀'))+'</small>'+(b&&wy?'<small class="why">'+esc(wy)+'</small>':'')+'</span>'+(b?'<em class="g">+'+Math.round(b.g)+'</em>':'')+'</button>'}
-return '<div class="ci rdu">'+(icOf(x)?'<span class="ic" style="background-image:url('+icOf(x)+')"></span>':'<span class="ic">❔</span>')+'<span class="m"><b>'+esc(nmOf(x))+'</b><small>'+esc((x[2]||'').replace(/^장착 무기 /,''))+' · 능력치 아직 몰라요</small></span></div>'};
+if(e.tk)return '<div class="ci rdt'+(e.tk.mine?' best':' no')+'">'+(icOf(x)?'<span class="ic q-e" style="background-image:url('+icOf(x)+')"></span>':'<span class="ic">🎟</span>')+'<span class="m"><b class="qe">'+esc(nmOf(x))+'</b><small>🎟 '+esc((e.o&&e.o.t)||'')+' 증표'+(e.tk.set?' → '+esc(e.tk.set[0])+' T1':'')+rdDrTag(x[0])+'</small></span>'+(e.tk.mine?'<em class="g">내 T1</em>':'')+'</div>';
+if(e.it){const it=e.it,b=e.b,wy=b?why(it,b):'';return '<button class="ci'+(b&&top&&top===e?' best':'')+(e.use?'':' no')+'" data-a="'+(b?'cmpq':'info')+'" data-k="'+(b?b.s+':'+it.id:it.id)+'">'+itIcon(it)+'<span class="m"><b class="q'+it.q+'">'+wishMark(c,it.id)+esc(it.nm)+'</b><small>'+esc((SL_KO[it.sl]||'')+(e.use?'':' · 못 씀'))+rdDrTag(x[0])+'</small>'+(b&&wy?'<small class="why">'+esc(wy)+'</small>':'')+'</span>'+(b?'<em class="g">+'+Math.round(b.g)+'</em>':'')+'</button>'}
+return '<div class="ci rdu">'+(icOf(x)?'<span class="ic" style="background-image:url('+icOf(x)+')"></span>':'<span class="ic">❔</span>')+'<span class="m"><b>'+esc(nmOf(x))+'</b><small>'+esc((x[2]||'').replace(/^장착 무기 /,''))+' · 능력치 아직 몰라요'+rdDrTag(x[0])+'</small></span></div>'};
+const drTab=x=>{const E=x.E.slice().sort((p,q)=>rdPct(q.x[0])-rdPct(p.x[0]));if(!E.some(e=>rdDr(e.x[0])))return '';const mx=Math.max(1,...E.map(e=>rdPct(e.x[0])));
+const row=e=>{const x=e.x,id=x[0],p=rdPct(id),d=rdDr(id),it=e.it;const mk=e.tk&&e.tk.mine?'🎟':e.b?'⭐':'';const ic=it?itIcon(it):(icOf(x)?'<span class="ic q-e" style="background-image:url('+icOf(x)+')"></span>':'<span class="ic">'+(e.tk?'🎟':'❔')+'</span>');
+const nm=it?it.nm:nmOf(x),q=it?'q'+it.q:'qe',sl=it?(SL_KO[it.sl]||''):(e.tk?((e.o&&e.o.t)||'')+' 증표':(x[2]||'').replace(/^장착 무기 /,''));
+const bar=p>=0?'<span class="dbar"><i style="width:'+Math.max(4,Math.round(p/mx*100))+'%"></i></span><b class="dp">'+rdPf(p)+'%</b>':'<span class="dbar none"></span><b class="dp mute">'+(d&&d[1]==='c'?'📦 상자':'?')+'</b>';
+const cls='drr'+((it&&!e.use)||(e.tk&&!e.tk.mine)?' no':'')+(mk?' mk':'');const inner=ic+'<span class="m"><b class="'+q+'">'+(mk?mk+' ':'')+esc(nm)+'</b><small>'+esc(sl)+'</small></span>'+bar;
+return it?'<button class="'+cls+'" data-a="info" data-k="'+it.id+'">'+inner+'</button>':'<div class="'+cls+'">'+inner+'</div>'};
+return mFold('rddr:'+rk+':'+x.bi,'<b>🎲 드랍 테이블</b> <small class="mute">'+E.length+'개 · 떨어질 확률 높은 순</small>','<div class="drt">'+E.map(row).join('')+'</div>','rdfo')};
 let h='';
 if(top)h+='<button class="lsum" data-a="cmpq" data-k="'+top.b.s+':'+top.it.id+'">'+itIcon(top.it)+'<span class="m"><b class="q'+top.it.q+'">'+esc(top.it.nm)+'</b><small>이 레이드 최고 · '+esc(bossOf(top))+' · '+esc(SL_KO[top.it.sl]||'')+'</small>'+(why(top.it,top.b)?'<small class="why">'+esc(why(top.it,top.b))+' 덕분</small>':'')+'</span><span class="g">+'+Math.round(top.b.g)+'</span></button>';
 h+='<div class="rdsm"><span><b>🎟 '+nT1+'</b><small>내 T1 증표</small></span><span><b>⬆ '+nUp+'</b><small>지금보다 좋은 템</small></span><span><b>❔ '+nUnk+'</b><small>능력치 미공개 내 템</small></span></div>';
@@ -6839,10 +6850,10 @@ if(nT1)h+=t1Go(c,c.cls,my,ST);
 h+='<div class="flt2">'+[['good','⭐ 챙길 것 '+nG],['mine','내 것 전부 '+nM],['all','전부 '+all.length]].map(x=>'<button class="'+(lf===x[0]?'on':'')+'" data-a="rlf" data-k="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>';
 h+=B.map(x=>{const show=lf==='good'?x.good:lf==='mine'?x.mine:x.E.slice().sort((p,q)=>val(q)-val(p)||(x.mine.includes(q)-x.mine.includes(p)));const t1=x.good.filter(e=>e.tk&&e.tk.mine);
 return '<div class="bs2"><div class="h"><span class="por">🐉</span><span class="m"><b>'+esc(x.b.n)+'</b><small>'+(x.g?(x.o+1)+'번째 · ':'')+'드랍 '+x.E.length+(t1.length?' · 🎟 내 T1 '+esc(t1.map(e=>(e.o&&e.o.t)||'').join('·')):'')+'</small></span><span class="cnt'+(x.good.length?'':' none')+'">'+(x.good.length?'챙길 것 '+x.good.length:'챙길 것 없음')+'</span></div>'
-+(show.length?'<div class="dgg2">'+show.map(tile).join('')+'</div>':'')+(x.g?'<button class="lnk mbgo2" data-a="mbrgo" data-k="'+x.g[0]+':'+x.g[1]+'">⚔️ 이 우두머리 공략 보기 ›</button>':'')+'</div>'}).join('');
++(show.length?'<div class="dgg2">'+show.map(tile).join('')+'</div>':'')+drTab(x)+(x.g?'<button class="lnk mbgo2" data-a="mbrgo" data-k="'+x.g[0]+':'+x.g[1]+'">⚔️ 이 우두머리 공략 보기 ›</button>':'')+'</div>'}).join('');
 h+='<div class="card ktip kmeth krl rdloot">'+t1How(c)+mFold('rdall:'+rk,'<b>📋 부위별로 전부 보기</b> <small class="mute">머리·어깨·반지… 부위마다</small>',raidLoot(c,c.cls,ri))
 +'<button class="lnk rlgo" data-a="mgo" data-k="gear:raid">내 특성 적중 목표 · 레이드 전 BiS는 장비 탭 「레이드」 ›</button>'
-+'<p class="mute src">⬆ = 지금 낀 장비와 비교한 점수(템 탭과 같은 기준) · 능력치가 아직 안 나온 템은 점수가 없어요 · '+(R.note?esc(R.note)+' · ':'')+'Method 1페이즈 레이드 전리품('+esc(R.d)+') · 떨어질 확률은 아직 어느 도감에도 없어요 · '+mLink(R.u)+'</p></div>';
++'<p class="mute src">⬆ = 지금 낀 장비와 비교한 점수(템 탭과 같은 기준) · 능력치가 아직 안 나온 템은 점수가 없어요 · '+(R.note?esc(R.note)+' · ':'')+'Method 1페이즈 레이드 전리품('+esc(R.d)+') · 🎲 떨어질 확률은 Wowhead 이용자들이 모은 값'+(R.drs?'('+esc(R.drs.d)+')':'')+'이라 조금씩 달라져요 · 📦 상자 = 우두머리를 잡으면 나오는 상자에서 · '+mLink(R.u)+'</p></div>';
 return h}
 function rdBoss(c,rk){if(!MB)return mbWait();const G=(MB.raid||{})[rk];if(!G)return '<p class="empty-st">이 레이드는 Method 공략이 아직 없어요.</p>';const me=myRole(c);
 const keys=G.b.map((b,i)=>'mbr:'+rk+':'+i);const allOpen=keys.every(k=>ui.mfo&&ui.mfo[k]);

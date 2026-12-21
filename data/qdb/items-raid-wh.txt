@@ -1,0 +1,290 @@
+# Wowhead 포에버 레이드 템 (raw/raid-wh.txt → tools/wh_raid_items.py, 2026-12-21) · 칸은 forg items.txt 와 같음 · build.py 가 도감에 없는 번호만 씀
+278206|60|he|4.3|e|bar338 sta27 int13 mp58 heal40 sp13|||39|hyjal-summit|||Dreamcaller's Visage|ability_creature_disease_04|live
+278212|60|sh|4.2|e|bar148 str11 agi11 sta24 def11|||303|hyjal-summit|||Mantle of the Greatstag|inv_shoulder_02|live
+278215|60|ba|4.1|e|bar50 sta14 crit1 ap28|||511|hyjal-summit|||Drape of the Black Thorn|inv_misc_cape_02|live
+278509|60|ch|4.2|e|bar197 str23 agi18 sta15 hit1 crit1.5|||303|hyjal-summit|||Vest of the Lightless Sky|inv_chest_chain_05|live
+278207|60|ch|4.4|e|bar738 str10 sta37 def11|||3|hyjal-summit|||Ironoak Breastplate|inv_chest_chain_05|live
+278210|60|wr|4.1|e|bar44 sta10 spi12 hit1 sp15 heal15|||511|hyjal-summit|||Moonwake Bands|inv_bracer_07|live
+278213|60|wr|4.3|e|bar182 sta10 int7 spi6 sp21 heal21|||39|hyjal-summit|||Stormroot Bindings|inv_bracer_07|live
+278205|60|ha|4.3|e|bar260 agi27 int13 crit1|||39|hyjal-summit|||Longwatch Handguards|inv_gauntlets_26|live
+278496|60|ha|4.3|e|bar298 str23 sta10 int15 crit1 nature19|||39|hyjal-summit|||Starbreaker Gauntlets|inv_gauntlets_05|live
+278204|60|wa|4.2|e|bar111 sta13 int11 mp55 hit1.5 sp16 heal16|||303|hyjal-summit|||Wildkeeper's Cord|inv_belt_03|live
+278513|60|wa|4.4|e|bar415 str14 sta21 def7 parry1|||3|hyjal-summit|||Belt of Fallen Kingdoms|inv_belt_33|live
+278203|60|le|4.1|e|bar88 sta22 int15 mp512 heal22 sp7|1||511|hyjal-summit|||Moonwoven Leggings|inv_pants_cloth_02|live
+278211|60|fe|4.2|e|bar136 str10 agi20 hit1|1||303|hyjal-summit|||Grovewalker Treads|inv_boots_05|live
+278214|60|fe|4.4|e|bar507 str18 agi14 sta14|1||3|hyjal-summit|||Rootbreaker Boots|inv_boots_05|live
+278519|60|fi|4.0|e|sta10 int10 spi11 heal33 sp11|||511|hyjal-summit|||Votive Ring|inv_jewelry_ring_56|live
+278208|60|tr|4.0|e|sta10 def10|1||511|hyjal-summit|||Seed of Eternity|spell_lifegivingseed|live
+278209|60|1h|2.13|e|dps34.23 sta6 hit1.1 sp98 heal98|1||301|hyjal-summit|||Bandalar's Grasp|inv_gauntlets_04|live
+278202|60|2h|2.6|e|dps67.03 str22 sta19 spi15|1||263|hyjal-summit|||Dreampiercer|inv_spear_04|live
+18202|60|oh|2.13|e|dps51.67 str7 agi9|1||301|hyjal-summit|||Eskhandar's Left Claw|inv_gauntlets_04|live
+278247|60|he|4.1|e|bar81 int22 spi16 crit2 heal29 sp10|||511|hyjal-summit|||Hood of Twisted Renewal|inv_helmet_03|live
+279484|60|he|4.1|e|bar81 sta26 spi15 hit1 shadow37|||511|hyjal-summit|||Shawl of the Seventh Vision|inv_helmet_38|live
+278237|60|he|4.2|e|bar160 agi27 sta17 hit1.2 ap22|1||303|hyjal-summit|||Mask of Festering Madness|inv_helmet_03|live
+278271|60|ne|4.0|e|int9 crit1 ap36|||511|hyjal-summit|||Seed of Unreason|inv_jewelry_necklace_07|live
+278270|60|ba|4.1|e|bar50 sta8 hit1 sp16 heal16 spen5|||511|hyjal-summit|||Decayer's Drape|inv_misc_cape_02|live
+278236|60|ch|4.1|e|bar100 sta11 int12 hit2 sp30 heal30|1||511|hyjal-summit|||Robe of Withered Boughs|inv_chest_chain_05|live
+278251|60|ch|4.3|e|bar416 sta16 int14 spi14 hit1.6 sp27 heal27|1||39|hyjal-summit|||Blightbark Hauberk|inv_chest_chain_05|live
+279486|60|ch|4.4|e|bar738 str24 sta21 hit1.3 crit1.5|||3|hyjal-summit|||Dynastic Breastplate|inv_chest_chain_05|live
+278250|60|wr|4.2|e|bar86 sta10 int7 heal26 sp9|1||303|hyjal-summit|||Sporebloom Bracers|inv_bracer_07|live
+279485|60|ha|4.2|e|bar123 sta13 int20 crit1 sp18 heal18|||303|hyjal-summit|||Gloves of Unbound Thought|inv_gauntlets_05|live
+278239|60|ha|4.4|e|bar461 str26 sta-20 hpr9 crit1.5|||3|hyjal-summit|||Grips of Fading Life|inv_gauntlets_28|live
+278497|60|wa|4.2|e|bar125 str7 agi26 sta15 def12|||303|hyjal-summit|||Cord of Ancient Burden|inv_belt_leather_raiddruidhyjalc60_d_01|live
+278240|60|wa|4.4|e|bar415 sta21 def6 hit1 sp21 heal21|||3|hyjal-summit|||Rootbound Girdle|inv_belt_35|live
+272403|60|wa|4.4|e|bar385 str14 agi24 sta11|||1|hyjal-summit|warrior||Valiant's Waistguard|inv_belt_03|live
+278248|60|le|4.2|e|bar173 str24 sta24 def14 exp0.5|||303|hyjal-summit|||Leggings of Forgotten Duty|inv_pants_09|live
+278511|60|le|4.3|e|bar364 str23 agi10 sta22 int16|1||39|hyjal-summit|||Kaldorei Resistance Leggings|inv_pants_06|live
+278238|60|fe|4.3|e|bar286 sta8 int18 heal18 sp6|1||39|hyjal-summit|||Thornrot Treads|inv_boots_04|live
+278253|60|fe|4.4|e|bar507 sta16 int12 spi13 heal29 sp10|1||3|hyjal-summit|||Fallen Grove Sabatons|inv_boots_plate_05|live
+278217|60|2h|2.1|e|dps67.03 str29 sta24|1||39|hyjal-summit|||Wyr'raendor, the Rotcleaver|inv_axe_03|live
+278216|60|oh|4.6|e|bar2645 block48 sta13 def8|1||35|hyjal-summit|||Bulwark of Lost Seasons|inv_shield_1h_raidhyjalc60_d_01|live
+278258|60|he|4.4|e|bar626 str33 sta23 hit1|1||3|hyjal-summit|||Greathelm of the Colossus|inv_helmet_01|live
+278263|60|sh|4.1|e|bar78 sta11 int26 crit1 heal31 sp10|||511|hyjal-summit|||Spritewing Mantle|inv_shoulder_05|live
+278526|60|sh|4.4|e|bar578 str17 sta13 int13 exp1 sp18 heal18|||3|hyjal-summit|||Pauldrons of Zin-Azshari|inv_shoulder_21|live
+278539|60|ba|4.1|e|bar52 sta10 int10 hit1.1 sp19 heal19|||511|hyjal-summit|||Astral Veil|inv_cape_cloth_raidmagehyjalc60_d_01|live
+278259|60|ba|4.1|e|bar52 agi23 ap10|1||511|hyjal-summit|||Phantom Commander Cloak|inv_cape_leather_raidroguehyjalc60_d_01|live
+278255|60|ch|4.2|e|bar205 sta18 int27 spi20 heal37 sp12|||303|hyjal-summit|||Echoesworn Brigandine|inv_chest_plate06|live
+278257|60|wr|4.3|e|bar190 sta10 int9 spi15 heal29 sp10|||39|hyjal-summit|||Spiritbound Wristguards|inv_bracer_06|live
+278264|60|ha|4.2|e|bar128 str10 agi17 sta11|1||303|hyjal-summit|||Vaelorian's Clutches|inv_gauntlets_22|live
+278256|60|wa|4.3|e|bar244 agi27 sta8 int15 spi8|||39|hyjal-summit|||Belt of Endless Marches|inv_belt_mail_raidhunterhyjalc60_d_01|live
+279489|60|wa|4.3|e|bar244 sta17 int15 sp25 heal25 spen3|||39|hyjal-summit|||Starcaller Cord|inv_belt_15|live
+278268|60|wa|4.4|e|bar433 int15 heal40 sp13|1||3|hyjal-summit|||Girdle of Living Granite|inv_belt_plate_raidpaladinhyjalc60_d_01|live
+278520|60|le|4.1|e|bar92 sta17 int32 hit1 sp26 heal26|||511|hyjal-summit|||Moonscribe Trousers|inv_pants_cloth_12|live
+278267|60|le|4.4|e|bar674 sta32 int12 def10 blockp1 sp25 heal25|||3|hyjal-summit|||Legguards of the Last Stand|inv_pants_plate_15|live
+278254|60|fe|4.1|e|bar72 sta14 int14 spi12 sp19 heal19|1||511|hyjal-summit|||Footwraps of the Fallen Watch|inv_boots_cloth_19|live
+278266|60|fe|4.3|e|bar298 sta11 int12 ap50|1||39|hyjal-summit|||Legionstriders|inv_boots_chain_06|live
+278498|60|fi|4.0|e|sta10 int11 spi14 heal40 sp13|||511|hyjal-summit|||Astraea's Promise|inv_jewelry_ring_31|1216+
+278269|60|fi|4.0|e|str9 sta15 block23 def6|||511|hyjal-summit|||Basaltus' Seal|inv_jewelry_ring_37|1216+
+278218|60|1h|2.7|e|dps51.6 ap24|1||207|hyjal-summit|||Rumination|inv_sword_04|1216+
+278260|60|ra|2.16|e|dps46.39 sta7 hit1.1 ap10|1||13|hyjal-summit|||Wraithfang Knives|inv_throwingknife_04|1216+
+278280|60|he|4.1|e|bar87 sta15 int28 spi9 crit1.5 sp20 heal20|||511|hyjal-summit|||Tempestwing Circlet|inv_helmet_03|1216+
+278273|60|he|4.2|e|bar171 str22 sta32 def11 exp0.9|||303|hyjal-summit|||Roostkeeper's Visage|inv_helmet_03|1216+
+278546|60|ne|4.0|e|sta13 crit1 sp15 heal15 spen3|||511|hyjal-summit|||Shockseed Amulet|inv_jewelry_necklace_07|1216+
+278298|60|ne|4.0|e|agi13 sta6 hit1 crit0.5|1||511|hyjal-summit|||Skywarden Pendant|inv_jewelry_necklace_07|1216+
+278297|60|sh|4.4|e|bar594 str25 agi11 sta17 def8 exp1.1|||3|hyjal-summit|||Thundercrest Pauldrons|inv_shoulder_02|1216+
+278275|60|ch|4.3|e|bar446 agi27 sta21 int18 crit1.5|||39|hyjal-summit|||Cuirass of the Broken Oath|inv_chest_chain_05|1216+
+278296|60|ch|4.4|e|bar792 sta18 int32 spi10 heal51 sp17|||3|hyjal-summit|||Aerieguard Breastplate|inv_chest_chain_05|1216+
+278499|60|wr|4.3|e|bar208 agi19 sta12 int11 hit1|||39|hyjal-summit|||Kindred Bands|inv_bracer_mail_raidshamanhyjalc60_d_01|1216+
+278537|60|ha|4.4|e|bar495 str22 sta15 hit1.1 crit1|1||3|hyjal-summit|||Great-Horn Gauntlets|inv_gauntlets_05|1216+
+278277|60|ha|4.4|e|bar495 str23 sta16 int12 exp1.1 sp13 heal13|||3|hyjal-summit|||Huntmaster's Gauntlets|inv_gauntlets_05|1216+
+278272|60|wa|4.1|e|bar60 int15 spi15 heal59 sp20|||511|hyjal-summit|||Belt of Restorative Gales|inv_belt_03|1216+
+278295|60|wa|4.3|e|bar251 sta16 int21 crit1 heal37 sp12|||39|hyjal-summit|||Girdle of Soothing Winds|inv_belt_03|1216+
+278294|60|le|4.2|e|bar184 agi27 sta21 crit1 exp1.1|||303|hyjal-summit|||Dusksong Dungarees|inv_pants_03|1216+
+278274|60|fe|4.2|e|bar144 sta18 int15 spi11 hit1.9 sp14 heal14|||303|hyjal-summit|||Summitrider Footpads|inv_boots_05|1216+
+278547|60|fi|4.0|e|str9 agi9 sta10 int8 sp14 heal14|||511|hyjal-summit|||Nighthunt Signet|inv_jewelry_ring_03|1216+
+18203|60|mh|2.13|e|dps51.67|1||301|hyjal-summit|||Eskhandar's Right Claw|inv_gauntlets_04|1216+
+278220|60|1h|2.13|e|dps51.43 agi6 sta11 crit0.5 exp1.1|||301|hyjal-summit|||Stormwraith's Talon|inv_gauntlets_04|1216+
+278219|60|ra|2.2|e|dps40.17|1||13|hyjal-summit|||Featherstorm Longbow|inv_weapon_bow_02|1216+
+278278|60|ra|4.7|e||1||2|hyjal-summit|||Libram of the Wild Sky|inv_misc_book_02|1216+
+278417|60|he|4.3|e|bar338 sta23 int17 spi10 hit1.2 sp23 heal23|||39|hyjal-summit|||Helm of the Murkwatch|inv_helmet_03|1216+
+278421|60|sh|4.2|e|bar148 agi18 sta16 hit1|1||303|hyjal-summit|||Spaulders of Lost Paths|inv_shoulder_02|1216+
+278425|60|sh|4.4|e|bar553 sta19 int16 crit1 heal24 sp8|||3|hyjal-summit|||Patient Terror Pauldrons|inv_shoulder_02|1216+
+278514|60|ba|4.1|e|bar50 str11 agi11 sta12 int11|||511|hyjal-summit|||Shroud of Bygone Thrones|inv_cape_mail_raidshamanhyjalc60_d_01|1216+
+278420|55|ch|4.1|e|bar100 sta18 int18 spi19 heal51 sp17|||511|hyjal-summit|||Robe of Unseen Whispers|inv_chest_chain_05|1216+
+278422|60|ch|4.3|e|bar416 int21 spi15 crit1 heal68 sp23|||39|hyjal-summit|||Gloomhide Chestguard|inv_chest_chain_05|1216+
+278508|60|ha|4.1|e|bar63 sta15 int21 spi10 heal33 sp11|||511|hyjal-summit|||Last Seer's Handwraps|inv_gauntlets_23|1216+
+278413|60|ha|4.1|e|bar63 sta12 int12 spi12 hit1.2 shadow26|||511|hyjal-summit|||Mirewoven Mitts|inv_gauntlets_05|1216+
+278510|60|ha|4.3|e|bar260 sta18 int10 hit1.4 sp20 heal20|||39|hyjal-summit|||Thunderwake Handguards|inv_gauntlets_05|1216+
+278418|60|ha|4.4|e|bar461 str16 sta24 def7 blockp2|||3|hyjal-summit|||Suffocating Gauntlets|inv_gauntlets_29|1216+
+278416|60|wa|4.3|e|bar234 str18 sta14 int14 crit1|||39|hyjal-summit|||Belt of Faded Steps|inv_belt_03|1216+
+278424|60|wa|4.4|e|bar415 str16 sta14 int13 hit1 sp14 heal14|||3|hyjal-summit|||Girdle of the Drowned|inv_belt_27|1216+
+278414|60|le|4.2|e|bar173 int12 crit2 sp36 heal36|||303|hyjal-summit|||Miststalker Leggings|inv_pants_03|1216+
+278503|60|fe|4.2|e|bar153 agi30 sta12|1||303|hyjal-summit|||Boots of Hidden Tracks|inv_boots_05|1216+
+278426|60|fi|4.0|e|agi13 sta13 hit1.5|||511|hyjal-summit|||Gloomrunner's Ring|inv_jewelry_ring_08|1216+
+278419|60|tr|4.0|e||1||511|hyjal-summit|||Old Gloomlurker Eye|inv_elemental_primal_life|1216+
+278227|60|1h|2.0|e|dps51.48 str12 sta7|1||47|hyjal-summit|||Dreadmire Hatchet|inv_axe_03|1216+
+278226|60|ra|2.19|e|dps85.5 sta5 int7 sp14 heal14|||208|hyjal-summit|||Wand of Forgotten Wails|inv_wand_04|1216+
+278432|60|he|4.4|e|bar626 str20 sta22 int18 exp1.2 sp14 heal14|||3|hyjal-summit|||Helm of the Empty Vessel|inv_helmet_13|1216+
+278504|60|ne|4.0|e||1||511|hyjal-summit|||Gharalis' Nightmare|spell_shadow_evileye|1216+
+278442|60|sh|4.2|e|bar154 sta15 int22 crit1 heal24 sp8|||303|hyjal-summit|||Sunken Spaulders|inv_shoulder_01|1216+
+278431|60|sh|4.3|e|bar326 sta10 int22 hit1.5 sp18 heal18|||39|hyjal-summit|||Pauldrons of the Hollow God|inv_shoulder_14|1216+
+278434|60|wr|4.1|e|bar46 sta10 int10 spi6 heal26 sp9|||511|hyjal-summit|||Specterskin Bracers|inv_bracer_cloth_raidpriesthyjalc60_d_01|1216+
+278435|60|wr|4.2|e|bar90 agi17 sta8 ap16|1||303|hyjal-summit|||Bands of the Abyss|inv_bracer_leather_raidroguehyjalc60_d_01|1216+
+278545|60|wr|4.4|e|bar337 sta12 int17 heal18 sp6|1||3|hyjal-summit|||Dawnbloom Bracers|inv_bracer_03|1216+
+278430|60|ha|4.2|e|bar128 sta19 int14 heal37 sp12|||303|hyjal-summit|||Rothide Handguards|inv_gauntlets_15|1216+
+278438|60|ha|4.3|e|bar271 sta19 int9 spi14 crit1 heal24 sp8|||39|hyjal-summit|||Soulwake Gauntlets|inv_misc_desecrated_mailglove|1216+
+278428|60|wa|4.1|e|bar59 sta6 int16 sp15 heal15 spen5|||511|hyjal-summit|||Cincture of Possession|inv_belt_cloth_raidmagehyjalc60_d_01|1216+
+279491|60|wa|4.1|e|bar59 sta15 int12 spi22 heal29 sp10|||511|hyjal-summit|||Stagspeaker Sash|inv_belt_10|1216+
+278436|60|le|4.3|e|bar380 agi32 int21 rap24 crit1|1||39|hyjal-summit|||Leggings of Borrowed Flesh|inv_pants_03|1216+
+279492|60|fe|4.3|e|bar298 sta15 int16 mp56 heal33 sp11|||39|hyjal-summit|||Boots of Gentle Rain|inv_boots_01|1216+
+278439|60|fe|4.4|e|bar530 str17 sta15 def10 hit1|||3|hyjal-summit|||Monolith Sabatons|inv_boots_plate_09|1216+
+278433|60|fi|4.0|e|int9 crit1 ap38|1||511|hyjal-summit|||Loop of Lingering Echoes|inv_jewelry_ring_39|1216+
+280206|60|2h|2.5|e|dps67.08 str27 sta25|1||291|hyjal-summit|||Abysswalker Greathammer|inv_mace_2h_raidbarrowc60_d_01|1216+
+278228|60|2h|2.6|e|dps66.88 str17 agi10 sta31 def11|||263|hyjal-summit|||Halberd of Regret|inv_polearm_2h_raidhyjalc60_d_01|1216+
+278440|60|ra|4.9|e||1||32|hyjal-summit|||Totem of The Undergrove|spell_nature_diseasecleansingtotem|1216+
+278450|60|he|4.3|e|bar362 sta19 int24 spi15 crit1 heal35 sp12|1||39|hyjal-summit|||Phantomspeaker Mask|inv_helmet_03|1216+
+278453|60|ne|4.0|e|sta13 crit1 heal24 sp8|||511|hyjal-summit|||Whisperchain Amulet|inv_jewelry_necklace_07|1216+
+278449|60|ch|4.2|e|bar210 agi31 sta20 hit1.3|1||303|hyjal-summit|||Tunic of the Restless|inv_chest_chain_05|1216+
+278505|60|wr|4.1|e|bar50 sta15 spi13 heal42 sp14|||511|hyjal-summit|||Shackles of Lost Sisters|inv_bracer_11|1216+
+278445|60|wr|4.4|e|bar346 str9 sta19 def4 parry0.8|||3|hyjal-summit|||Vambraces of Bound Spirit|inv_bracer_07|1216+
+278474|60|le|4.4|e|bar693 sta15 int26 mp58 heal40 sp13|||3|hyjal-summit|||Legplates of Mourning|inv_pants_03|1216+
+278463|60|fe|4.1|e|bar74 int19 hit1.3 shadow36|||511|hyjal-summit|||Shriekstep Slippers|inv_boots_cloth_10|1216+
+278229|60|2h|2.10|e|dps49.84 sta28 int19 crit2 sp98 heal98|1||501|hyjal-summit|||Soulrip Staff|inv_staff_08|1216+
+278302|60|he|4.3|e|bar338 agi32 sta20 int14 hit1.3|||39|hyjal-summit|||Crown of the Crescent Hunt|inv_helmet_03|1216+
+278524|60|he|4.3|e|bar338 sta20 crit0.5 ap58|1||39|hyjal-summit|||Moon Guard Warhelm|inv_helmet_43|1216+
+278538|60|ne|4.0|e|str8 sta18 def5 dodge1|||511|hyjal-summit|||Oath of Elune|inv_jewelry_necklace_11|1216+
+279487|60|sh|4.1|e|bar75 sta11 int10 spi24 heal35 sp12|||511|hyjal-summit|||Shoulders of the First Priestess|inv_shoulder_02|1216+
+278299|60|ch|4.1|e|bar100 sta21 int13 heal37 sp12|1||511|hyjal-summit|||Robe of Veiled Stars|inv_shirt_17|1216+
+278307|60|ch|4.2|e|bar197 sta15 int21 crit1 sp36 heal36|||303|hyjal-summit|||Starshaper Vestments|inv_chest_chain_05|1216+
+278500|60|ch|4.4|e|bar846 str26 sta23 int16 exp1.2 holy24|||3|hyjal-summit|||Convergence Plate|inv_chest_plate10|1216+
+278300|60|wr|4.2|e|bar86 str10 sta18 def6 exp0.9|||303|hyjal-summit|||Astral Bindings|inv_bracer_07|1216+
+278310|60|ha|4.4|e|bar461 sta16 int11 spi15 heal35 sp12|||3|hyjal-summit|||Gauntlets of Lunar Resolve|inv_gauntlets_30|1216+
+278308|60|wa|4.2|e|bar111 agi24 int13 hit1 crit1|||303|hyjal-summit|||Moonsplitter Cord|inv_belt_leather_raidroguehyjalc60_d_01|1216+
+278303|60|wa|4.4|e|bar415 str16 sta24 hit0.5 crit1|||3|hyjal-summit|||Shattering Star Girdle|inv_belt_plate_raidwarriorhyjalc60_d_01|1216+
+278309|60|le|4.3|e|bar364 sta15 int12 spi22 heal40 sp13|||39|hyjal-summit|||Starfall Leggings|inv_pants_03|1216+
+278306|60|fe|4.1|e|bar69 sta17 int14 mp57 heal31 sp10|||511|hyjal-summit|||Moonstep Slippers|inv_boots_05|1216+
+278301|60|fe|4.3|e|bar286 int17 sp28 heal28 spen5|||39|hyjal-summit|||Phasewalkers|inv_boots_cloth_14|1216+
+278311|60|fi|4.0|e|str12 sta10 hit0.8 crit1|||511|hyjal-summit|||Ring of Last Light|inv_jewelry_ring_03|1216+
+278304|60|tr|4.0|e|hit1.2|1||511|hyjal-summit|||Prism of Duality|ability_druid_eclipse|1216+
+278221|60|mh|2.7|e|dps34.32 crit1 sp98 heal98|1||207|hyjal-summit|||Eventide Blade|inv_sword_04|1216+
+278305|60|ra|2.19|e|dps85.29 sta11 heal24 sp8|||208|hyjal-summit|||Wand of Pale Light|inv_wand_04|1216+
+278318|60|he|4.1|e|bar85 sta15 int22 spi30 heal31 sp10|||511|hyjal-summit|||Headdress of Enduring Faith|inv_helmet_03|1216+
+278313|60|he|4.2|e|bar167 sta23 int21 crit1 heal35 sp12|||303|hyjal-summit|||Cowl of Winter's Grace|inv_helmet_21|1216+
+278315|60|he|4.4|e|bar626 str18 sta29 def8 exp1.5|||3|hyjal-summit|||Helm of the Unbreakable|inv_helmet_25|1216+
+278323|60|ne|4.0|e|str12 sta16 def5 exp1|||511|hyjal-summit|||Great Bear's Mark|inv_jewelry_necklace_04|1216+
+278312|60|sh|4.1|e|bar78 sta17 int23 frost27|||511|hyjal-summit|||Frozen Shoulderpads|inv_shoulder_02|1216+
+278317|60|ba|4.1|e|bar52 sta8 int7 spi15 heal37 sp12|||511|hyjal-summit|||Shroud of Vitality|inv_misc_cape_02|1216+
+278541|60|ch|4.1|e|bar105 sta13 int23 sp30 heal30 spen5|1||511|hyjal-summit|||Vest of Unshackled Beasts|inv_chest_chain_05|1216+
+278314|60|ch|4.3|e|bar434 str28 agi19 int17 sp19 heal19|||39|hyjal-summit|||Chain of the Dark Elder|inv_chest_chain_07|1216+
+278544|60|ch|4.3|e|bar434 agi23 sta16 int22 hit1|1||39|hyjal-summit|||Wildfang Chainmail|inv_chest_chain_05|1216+
+278542|60|wr|4.2|e|bar90 sta7 int10 spi11 hit1 sp12 heal12|||303|hyjal-summit|||Dreamsap Wristguards|inv_bracer_07|1216+
+278321|60|wr|4.3|e|bar190 sta12 int19 crit0.5 heal18 sp6|||39|hyjal-summit|||Snowdrift Bindings|inv_bracer_07|1216+
+278322|60|wr|4.4|e|bar337 str14 sta15 crit1|||3|hyjal-summit|||Bearclaw Bracers|inv_bracer_07|1216+
+278320|60|wa|4.3|e|bar244 sta19 int14 hit1 sp20 heal20|||39|hyjal-summit|||Waistband of Ala'ro|inv_belt_03|1216+
+278319|60|le|4.2|e|bar179 str22 sta28 hit1.3 crit1|||303|hyjal-summit|||Leggings of the White Summit|inv_pants_03|1216+
+278501|60|fe|4.1|e|bar79 sta12 int12 spi11 heal37 sp12|1||511|hyjal-summit|||Blackthorne Boots|inv_boots_cloth_11|1216+
+278480|60|fe|4.2|e|bar141 agi21 sta19 crit1|1||303|hyjal-summit|||Foreststalker Treads|inv_boots_05|1216+
+278316|60|fe|4.4|e|bar530 sta15 int22 heal29 sp10|1||3|hyjal-summit|||Froststride Sabatons|inv_boots_plate_07|1216+
+278222|60|1h|2.4|e|dps51.58 sta7 ap18|1||315|hyjal-summit|||Beastbreaker|inv_mace_01|1216+
+278451|60|he|4.4|e|bar643 sta20 int30 crit1 heal40 sp13|||3|hyjal-summit|||Crown of Vigilance|inv_helmet_19|1216+
+278410|60|sh|4.3|e|bar335 agi19 sta15 int15 hit1.1|1||39|hyjal-summit|||Spaulders of the King's Hunt|inv_shoulder_02|1216+
+278412|60|ba|4.1|e|bar54 str16 agi7 sta12 hit1|||511|hyjal-summit|||Cloak of the Unerring|inv_misc_cape_02|1216+
+278502|60|wr|4.2|e|bar97 agi15 sta11 hit1|1||303|hyjal-summit|||Stillwind's Bindings|inv_bracer_13|1216+
+278390|60|ha|4.2|e|bar131 str18 agi19 sta15 hit0.5|1||303|hyjal-summit|||Godhunter Grips|inv_gauntlets_05|1216+
+278389|60|le|4.1|e|bar94 sta19 int21 hit1.6 sp27 heal27|||511|hyjal-summit|||Wildweave Pants|inv_pants_07|1216+
+278411|60|le|4.4|e|bar693 str24 sta22 int16 hit1.5 sp13 heal13|||3|hyjal-summit|||Legplates of Predatory Instinct|inv_pants_mail_21|1216+
+278224|60|1h|2.7|e|dps51.54 agi7 sta6 hit1.1|1||207|hyjal-summit|||Yjn'raathma, Sword of the Still Wind|inv_sword_1h_raidhyjalc60_d_01|1216+
+278457|60|he|4.2|e|bar171 sta21 int13 hit1.8 sp29 heal29 spen5|||303|hyjal-summit|||Starsong Circlet|inv_helmet_55|1216+
+279490|60|he|4.4|e|bar643 sta33 int10 def7 sp30 heal30|||3|hyjal-summit|||Vanguard Greathelm|inv_helmet_03|1216+
+278458|60|wr|4.3|e|bar195 str16 sta12 int11 sp9 heal9|||39|hyjal-summit|||Bracers of Natural Order|inv_bracer_16|1216+
+278407|60|ha|4.1|e|bar67 sta24 int14 crit1 heal31 sp10|||511|hyjal-summit|||Gloves of Flourishing Grace|inv_gauntlets_06|1216+
+278408|60|le|4.2|e|bar188 int27 mp58 heal66 sp22|||303|hyjal-summit|||Chaps of Faded Reverie|inv_pants_cloth_06|1216+
+279488|60|le|4.2|e|bar184 agi28 sta29 hit1|1||303|hyjal-summit|||Nightsaber Leggings|inv_pants_cloth_08|1216+
+278443|60|le|4.3|e|bar390 sta19 int15 crit1.5 sp30 heal30|||39|hyjal-summit|||Leggings of Ancient Council|inv_pants_mail_06|1216+
+278455|60|fe|4.1|e|bar74 sta18 int11 spi18 crit1 heal29 sp10|||511|hyjal-summit|||Footwraps of Serenity|inv_boots_cloth_05|1216+
+278409|60|fe|4.2|e|bar144 str16 sta26 def8 hit1.2|||303|hyjal-summit|||Ashleaf Treads|inv_boots_07|1216+
+278456|60|fe|4.2|e|bar144 sta21 int11 heal24 sp8|1||303|hyjal-summit|||Rootbinder's Boots|inv_boots_cloth_04|1216+
+278506|60|fi|4.0|e|str7 sta15 def4 exp1.1|1||511|hyjal-summit|||Ring of Root and Star|inv_misc_root_02|1216+
+278454|60|mh|2.15|e|dps34.12 sta6 sp98 heal98 spen3|1||509|hyjal-summit|||Astralthorn Dagger|inv_knife_1h_raidhyjalc60_d_01|1216+
+278447|60|1h|2.7|e|dps51.59 str10 agi9 sta5|1||207|hyjal-summit|||Sacred Glade Talwar|inv_sword_37|1216+
+278475|60|ne|4.0|e|str17 sta14 spi-5 hit0.5 exp1.1|||511|hyjal-summit|||Gorget of Remorse|inv_jewelry_necklace_07|1216+
+278441|60|sh|4.1|e|bar83 sta11 int19 hit1.4 sp21 heal21|||511|hyjal-summit|||Dreamless Sky Epaulets|inv_shoulder_18|1216+
+278394|60|sh|4.4|e|bar610 str19 agi16 sta16|1||3|hyjal-summit|||Drake Root Pauldrons|inv_shoulder_02|1216+
+278429|60|ch|4.2|e|bar215 str33 agi13 sta21 def12|||303|hyjal-summit|||Dreambound Husk|inv_chest_chain_05|1216+
+278473|60|wr|4.3|e|bar201 agi15 sta5 int13|1||39|hyjal-summit|||Sky-Shorn Bracers|inv_bracer_07|1216+
+278507|60|wr|4.4|e|bar370 sta17 def5 hit0.9 sp20 heal20|||3|hyjal-summit|||Dream Prison Shackles|inv_bracer_15|1216+
+278464|60|ha|4.2|e|bar134 str19 sta15 def10 hit1.1 exp0.8|||303|hyjal-summit|||Gloves of Bitter Service|inv_gauntlets_05|1216+
+278448|60|le|4.1|e|bar97 sta17 int18 spi19 heal64 sp21|||511|hyjal-summit|||Lucid Slumber Leggings|inv_pants_cloth_02|1216+
+278395|60|fi|4.0|e|sta8 hit1.3 sp15 heal15|1||511|hyjal-summit|||Band of the Bound Wyrm|inv_jewelry_ring_41|1216+
+278461|60|1h|2.15|e|dps51.25 sta8 hit1.3|1||509|hyjal-summit|||Secare'alas, Edge of Shattering Skies|inv_weapon_shortblade_39|1216+
+266151|60|2h|2.10|e|dps45.67 sta10 int38 spi15 heal176 sp58|1||304|hyjal-summit|priest,shaman,druid||Twisted Bough of the World Tree|7957679|1216+
+278405|60|ho|4.0|e|sta15 int13 heal33 sp11|||511|hyjal-summit|||Despair's End|inv_misc_orb_01|1216+
+278488|60|he|4.2|e|bar180 str28 agi20 sta15 crit1.5 exp1|||303|hyjal-summit|||Thaloruun, Crown of the Wild King|inv_helm_armor_wildkingc60_d_01|1216+
+279482|60|sh|4.2|e|bar161 sta12 int16 crit1 sp27 heal27|||303|hyjal-summit|||Mantle of Malignant Ascension|inv_shoulder_04|1216+
+278481|60|sh|4.3|e|bar344 int20 mp54 heal55 sp18|||39|hyjal-summit|||Final Bloom Spaulders|inv_misc_desecrated_mailshoulder|1216+
+280205|60|ba|4.1|e|bar55 sta11 int11 spi6 heal33 sp11|1||511|hyjal-summit|||Cloak of Wild Majesty|inv_misc_cape_03|1216+
+280210|60|ch|4.3|e|bar458 str21 sta21 int15 hit1 sp23 heal23|||39|hyjal-summit|||Ritualforged Breastplate|inv_chest_leather_08|1216+
+280211|60|wr|4.4|e|bar356 str16 agi9 sta12 int9 holy13|||3|hyjal-summit|||Bracers of Borrowed Power|inv_bracer_plate_raidpaladinhyjalc60_d_01|1216+
+280209|60|ha|4.2|e|bar134 str13 agi22 sta12 crit1|1||303|hyjal-summit|||Gloves of Stolen Divinity|inv_gauntlets_25|1216+
+278486|60|le|4.4|e|bar712 str26 agi16 sta19 crit1 exp1.3|||3|hyjal-summit|||Mortal King Legguards|inv_pants_plate_05|1216+
+280213|60|fi|4.0|e|sta10 int9 heal40 sp13|1||511|hyjal-summit|||Darkened Apotheosis Signet|inv_jewelry_ring_45|1216+
+291869|60|tr|4.0|e||1||511|hyjal-summit|||Wild God's Blessing|icon_upgradestone_beast_epic|1216+
+278487|60|tr|4.0|e||1||511|hyjal-summit|||Wild God's Favor|icon_upgradestone_beast_legendary|1216+
+280207|60|1h|2.0|e|dps51.5 agi14 sta9|1||47|hyjal-summit|||Amalgamation Splitter|spell_fire_enchantweapon|1216+
+278477|60|2h|2.10|e|dps67.22 str17 agi25 sta19 int16|1||501|hyjal-summit|||Sorlandris, Branch of a Thousand Shapes|inv_staff_2h_raidhyjalc60_d_01|1216+
+278427|60|2h|2.5|e|dps67 str22 sta32 crit1 sp20 heal20|||291|hyjal-summit|||Worldspine Maul|inv_mace_2h_raidhyjalc60_d_01|1216+
+279515|60|he|4.3|e|bar338 agi27 sta19 int21|||39|hyjal-summit|||Howling Peak Helm|inv_helm_mail_skybornec60_b_01|1216+
+279514|60|wa|4.2|e|bar111 sta16 int24 mp54 heal24 sp8|||303|hyjal-summit|||Springtide Sash|inv_belt_21|1216+
+279517|60|wa|4.4|e|bar415 str24 sta11 crit1|||3|hyjal-summit|||Frost Giant Belt|inv_belt_14|live
+279516|60|le|4.3|e|bar364 sta24 int21 hit1 sp27 heal27|||39|hyjal-summit|||Overgrowth Leggings|inv_pants_leather_12|live
+279518|60|fi|4.0|e|str8 sta18 bar80 armor80 def8|||511|hyjal-summit|||Nordrassil's Ward|inv_jewelry_ring_64|live
+279513|57|mh|2.15|e|dps29.72 sta11 int7 hit1 sp90 heal90|||509|hyjal-summit|||Dream's Divide|inv_throwingknife_06|live
+278615|60|he|4.1|e|bar81 sta19 int18 hit1 sp29 heal29 spen3|||511|barrow-deeps|||Crown of the Hollow Queen|inv_helmet_03|live
+278607|60|sh|4.2|e|bar148 int10 hit2.1 sp26 heal26|||303|barrow-deeps|||Auroral Epaulets|inv_shoulder_02|live
+18204|60|ba|4.1|e|bar50 sta10 hit1 crit1 ap16|1||511|barrow-deeps|||Eskhandar's Pelt|inv_misc_cape_02|live
+278657|60|wr|4.4|e|bar323 sta13 int10 heal26 sp9|1||3|barrow-deeps|||Deepwell Armguards|inv_bracer_07|live
+279493|60|ha|4.4|e|bar529 str24 sta12 def6|1||3|barrow-deeps|||Chillhowl's Dominion|inv_gauntlets_32|live
+278616|60|wa|4.2|e|bar111 str13 sta14 int13 crit1 exp0.9|||303|barrow-deeps|||Winterhide Cinch|inv_belt_03|live
+278611|60|le|4.3|e|bar364 str26 sta18 int17|1||39|barrow-deeps|||Legguards of Bitter Cold|inv_pants_mail_15|live
+278656|60|fe|4.3|e|bar286 sta16 int13|1||39|barrow-deeps|||Snowrunners|inv_boots_cloth_16|live
+278555|60|1h|2.4|e|dps51.48 sta5 crit0.5 ap18|1||315|barrow-deeps|||Deepscar Knucklebreaker|inv_mace_01|live
+278666|60|ra|2.2|e|dps40.19 sta6 hit1.1 ap14|||13|barrow-deeps|||Crystalstring Hornbow|inv_weapon_bow_02|live
+278960|60|he|4.4|e|bar599 str21 sta23 crit1|1||3|barrow-deeps|||Crown of the Blackmaw|inv_helmet_03|live
+278959|60|sh|4.3|e|bar312 int11 hit1 sp28 heal28 spen5|||39|barrow-deeps|||Skyhowl Spaulder|inv_shoulder_02|live
+278962|60|ba|4.1|e|bar50 agi18 sta10 hit1.3|||511|barrow-deeps|||Omenfur Pelt|inv_misc_cape_02|live
+278947|60|ha|4.2|e|bar123 int16 spi16 heal53 sp18|||303|barrow-deeps|||Hands of the Ancestors|inv_gauntlets_07|live
+279497|60|wa|4.3|e|bar268 str26 sta18 int12 hit0.8 sp9 heal9|||39|barrow-deeps|||Warbelt of the Wildlord|inv_belt_03|live
+278958|60|le|4.2|e|bar173 str19 agi14 sta27 def10 exp1|||303|barrow-deeps|||Greatbear Legguards|inv_pants_14|live
+278961|60|fe|4.4|e|bar507 str18 sta19 exp1.3|||3|barrow-deeps|||Earthshaker Sabatons|inv_boots_05|live
+278669|60|2h|2.1|e|dps67.12 agi32 sta23 int15 hit1.5|||39|barrow-deeps|||Blackmaw Chopper|inv_axe_03|live
+278668|60|mh|2.13|e|dps34.17 sta8 int8 sp98 heal98 spen3|1||301|barrow-deeps|||The Tangleclaw|inv_misc_monsterclaw_03|live
+278963|60|ra|4.9|e||1||32|barrow-deeps|||Totem of Elders|inv_relics_totemofrebirth|live
+278936|60|he|4.2|e|bar167 str19 agi14 sta28 def10|1||303|barrow-deeps|||Mask of the Dreadmother|inv_misc_bandana_03|live
+278660|60|sh|4.2|e|bar154 str19 agi14 sta16 int11 hit0.5|||303|barrow-deeps|||Twin Fang Mantle|inv_shoulder_07|live
+278942|60|sh|4.3|e|bar326 sta21 int15 mp54 heal33 sp11|||39|barrow-deeps|||Gravesilk Mantle|inv_misc_bone_taurenskull_01|live
+278935|60|ch|4.2|e|bar205 agi38 hit2 exp1.1|||303|barrow-deeps|||Scarletfang Vest|inv_chest_fur|live
+278938|60|ha|4.4|e|bar482 sta19 crit1 heal33 sp11|1||3|barrow-deeps|||Venomclasp Gauntlets|inv_gauntlets_10|live
+278659|60|wa|4.1|e|bar59 sta16 int16 hit1 sp13 heal13|1||511|barrow-deeps|||Webwoven Sash|inv_belt_07|live
+278934|60|le|4.1|e|bar92 sta20 int10 hit1.5 crit1 sp21 heal21|||511|barrow-deeps|||Dreadspun Legwraps|inv_pants_13|live
+279496|60|fe|4.4|e|bar581 sta15 int14 heal66 sp22|||3|barrow-deeps|||Broodweaver's Sabatons|inv_boots_plate_02|live
+278939|60|tr|4.0|e|sta10 ap30|1||511|barrow-deeps|||The Hanging Thread|spell_nature_web|live
+278664|60|2h|2.10|e|dps49.85 sta24 int32 crit1.5 heal184 sp61|||501|barrow-deeps|||Gallowsbough|inv_staff_08|live
+278929|60|he|4.2|e|bar167 sta14 int28 spi19 heal29 sp10|1||303|barrow-deeps|||Moonmist Mask|inv_helm_leather_skybornec60_b_01|live
+278933|60|ne|4.0|e|str17 sta10 crit1|||511|barrow-deeps|||Riptide Pendant|inv_jewelry_necklace_29|live
+278931|60|ch|4.3|e|bar434 sta12 int23 crit1.5 sp27 heal27|||39|barrow-deeps|||Breastplate of the Drowned Moon|inv_chest_chain_11|live
+278928|60|wr|4.1|e|bar46 sta8 int9 mp54 frost21|||511|barrow-deeps|||Manaflow Bracers|inv_bracer_12|live
+279495|60|le|4.1|e|bar100 sta10 int18 hit1 shadow54|||511|barrow-deeps|||Leggings of Overwhelming Power|inv_pants_cloth_18|live
+278932|60|le|4.4|e|bar674 str28 int12 crit1.5 holy26|||3|barrow-deeps|||Undertow Legplates|inv_pants_plate_10|live
+278930|60|fe|4.2|e|bar141 agi26 sta16|1||303|barrow-deeps|||Stillwater Striders|inv_boots_cloth_12|live
+278927|60|fi|4.0|e|sta13 int8 def6 holy23|||511|barrow-deeps|||Purified Loop|inv_jewelry_ring_29|live
+278661|60|2h|2.8|e|dps67.06 str28 sta20 int16 holy13|1||7|barrow-deeps|||Hexcalibur|inv_sword_04|live
+278667|60|ra|2.19|e|dps85.56 sta4 crit0.5 heal24 sp8|||208|barrow-deeps|||Sorrow's Reflection|inv_wand_1h_raidbarrowc60_d_01|live
+278914|60|he|4.3|e|bar338 int24 spi23 heal55 sp18|||39|barrow-deeps|||Crystalheart Skullcap|inv_helmet_14|live
+278662|60|ch|4.1|e|bar100 sta26 int12 crit1 heal29 sp10|||511|barrow-deeps|||Garb of Endless Gleam|inv_chest_cloth_12|live
+279494|60|wr|4.3|e|bar208 sta8 int7 crit1 sp23 heal23|||39|barrow-deeps|||Vambraces of Echoing Stone|inv_bracer_04|live
+278918|60|ha|4.3|e|bar260 str21 sta12 crit1|1||39|barrow-deeps|||Gemcutter's Grips|inv_gauntlets_17|live
+278663|60|le|4.2|e|bar173 sta23 int13 crit1 sp28 heal28|||303|barrow-deeps|||Cabochon-Stitched Leggings|inv_pants_leather_21|live
+278920|60|le|4.4|e|bar646 str25 sta20 block30 def9|1||3|barrow-deeps|||Talusguard Legplates|inv_pants_04|live
+278919|60|fe|4.3|e|bar286 agi24 sta12 crit1|1||39|barrow-deeps|||Pulsewalker Boots|inv_boots_05|live
+278921|60|fi|4.0|e|str11 int10 exp1 sp19 heal19|||511|barrow-deeps|||Ring of Violet Diamonds|inv_jewelry_ring_03|live
+278614|60|2h|2.6|e|dps67.08 agi25 sta14 int24 crit1|1||263|barrow-deeps|||Strataspike|inv_spear_04|live
+278658|60|oh|4.6|e|bar2645 block48 sta11 int11 hit1 sp19 heal19|||35|barrow-deeps|||Crystalline Rampart|inv_shield_04|live
+278937|60|fe|4.3|e|bar307 str22 sta14 int18|1||39|barrow-deeps|||Flickerstep Treads|inv_boots_chain_10|live
+278975|60|tr|4.0|e||1||511|barrow-deeps|||Inverted Stopwatch|inv_misc_pocketwatch_02|live
+278964|60|ch|4.1|e|bar107 sta19 sp30 heal30 spen6|1||511|barrow-deeps|||Darlissa's Embrace|inv_chest_cloth_17|live
+278969|60|ra|4.8|e||1||256|barrow-deeps|||Idol of Primal Attraction|inv_relics_idolofferocity|live
+278916|60|wa|4.4|e|bar445 sta7 int9 crit2 heal29 sp10|||3|barrow-deeps|||Waistguard of Hidden Splendor|inv_belt_28|live
+278977|60|wr|4.2|e|bar94 agi19 sta10 hit1.5|||303|barrow-deeps|||Nightwarden Bindings|inv_bracer_leather_raiddruidhyjalc60_d_01|live
+278946|60|sh|4.1|e|bar83 sta11 hit1.5 crit1 sp26 heal26|||511|barrow-deeps|||Deepburn Mantle|inv_shoulder_03|live
+278988|60|ha|4.3|e|bar286 sta12 hit1.2 crit1 sp23 heal23 spen4|||39|barrow-deeps|||Legionmaster's Handgrips|inv_glove_leather_skybornec60_b_01|live
+278913|60|ne|4.0|e|sta12 int10 spi11 heal40 sp13|||511|barrow-deeps|||Umbrinoth's Heart|inv_misc_organ_01|live
+279511|60|wr|4.1|e|bar154 sta13 int12 armor110 heal22 sp7|||511|barrow-deeps|||Rootsilk Cuffs|inv_bracer_13|live
+279512|60|fi|4.0|e|str13 sta12 int10 sp13 heal13|||511|barrow-deeps|||Ring of Feral Hunger|inv_jewelry_ring_24|live
+278992|60|oh|4.6|e|bar2468 block44 sta15 def6 dodge1|||35|barrow-deeps|||Barrow Bastion|inv_shield_1h_raidbarrowc60_d_01|live
+18205|60|ne|4.0|e|sta12 crit1 ap22|1||511|onyxias-lair|||Eskhandar's Collar|inv_belt_12|live
+278550|60|ba|4.1|e|bar52 str7 sta21 def4 hit1|||511|onyxias-lair|||Regent's Veil|inv_cape_plate_raidpaladinhyjalc60_d_01|live
+17078|60|ba|4.1|e|bar52 sta9 int11 crit0.5 sp18 heal18|||511|onyxias-lair|||Sapphiron Drape|inv_misc_cape_16|live
+279047|60|wr|4.1|e|bar50 sta10 hit1 fire33|||511|onyxias-lair|||Black Court Bindings|inv_bracer_cloth_raidwarlockhyjalc60_d_01|live
+278549|60|wr|4.4|e|bar337 str23 sta10 hit0.5|||3|onyxias-lair|||Bracers of Royal Authority|inv_bracer_14|live
+278552|60|ha|4.2|e|bar128 sta8 int14 sp18 heal18 spen8|||303|onyxias-lair|||Grips of Influence|inv_glove_leather_skybornec60_b_02|live
+278548|60|wa|4.1|e|bar59 sta16 int10 spi10 heal44 sp15|||511|onyxias-lair|||Sash of the Broodmother|inv_belt_30|live
+278553|60|le|4.3|e|bar380 agi26 sta20 int15 hit1|1||39|onyxias-lair|||Prestor's Stride|inv_pant_mail_raidshamanhyjalc60_d_01|live
+18813|60|fi|4.0|e|bar40 armor40 def6 exp0.5|||511|onyxias-lair|||Ring of Binding|inv_jewelry_ring_13|live
+17064|60|tr|4.0|e|mp58|1||511|onyxias-lair|||Shard of the Scale|inv_misc_monsterscales_15|live
+17068|60|1h|2.0|e|dps51.55|1||47|onyxias-lair|||Deathbringer|inv_axe_09|live
+228162|60|mh|2.15|e|dps51.25 sta9 dodge1|1||509|onyxias-lair|||Deceit|inv_sword_13|live
+228166|60|2h|2.10|e|dps49.85 sta22 int23 spi18 crit1 sp98 heal98 spen5|1||501|onyxias-lair|||Key to the Kingdom|inv_staff_08|live
+278551|60|mh|2.4|e|dps34.35 sta9 int5 spi11 heal184 sp61|1||315|onyxias-lair|||Matron's Call|inv_mace_08|live
+17075|60|1h|2.7|e|dps51.54|1||207|onyxias-lair|||Vis'kag the Bloodletter|inv_sword_18|live
+17067|60|ho|4.0|e|sta8 int14 spi7 sp21 heal21|1||511|onyxias-lair|||Ancient Cornerstone Grimoire|inv_misc_book_07|live
+228165|60|ra|2.16|e|dps46.35 sta4 crit0.5 ap12|1||13|onyxias-lair|||Dragonslayer's Javelin|inv_spear_07|live
