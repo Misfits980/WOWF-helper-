@@ -40,11 +40,11 @@ def main(p):
         at(pg, '.bs2', 120)
         pg.screenshot(path=OUT + nm + '-1-loot-badges.png'); log.append('shot ' + nm + '-1')
         open_dt(pg, 0)
-        at(pg, 'details[data-k^="rddr:"]', 90, 0)
+        at(pg, 'details[data-k^="rddr:"]', 270, 0)
         pg.screenshot(path=OUT + nm + '-2-droptable-bandalar.png'); log.append('shot ' + nm + '-2')
         if nm == 'phone':
             open_dt(pg, 3)
-            at(pg, 'details[data-k^="rddr:"]', 90, 3)
+            at(pg, 'details[data-k^="rddr:"]', 270, 3)
             pg.screenshot(path=OUT + nm + '-3-droptable-kathris.png'); log.append('shot ' + nm + '-3')
             fire(pg, 'rlf', 'all', 2000)
             at(pg, '.bs2', 120, 10)
