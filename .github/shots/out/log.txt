@@ -1,9 +1,0 @@
-AH 14 prices, 1 none/wait
-shot phone-1
-shot phone-2
-shot phone-3
-shot phone-4
-shot phone-5
-shot phone-6
-AH 14 prices, 1 none/wait
-shot pc-1

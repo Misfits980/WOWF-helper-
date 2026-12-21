@@ -1,7 +1,8 @@
-"""임시 화면 사진(12/21 일곱째): 🧪 레이드 준비물 체크 + 경매장 시세 — 올리기 전 이 브랜치 판 (60레벨 신성 사제)"""
+"""임시 화면 사진(12/21 여덟째): 🧪 레이드 준비물 체크 — 실제 사이트(main 1016da5) 확인"""
 import os
 from playwright.sync_api import sync_playwright
-URL = 'http://localhost:8765/'
+URL = 'https://misfits980.github.io/WOWF-helper-/'
+WANT = '154fa92e'
 OUT = '.github/shots/out/'
 os.makedirs(OUT, exist_ok=True)
 log = []
@@ -21,9 +22,15 @@ def main(p):
     for w, h, nm in ((390, 844, 'phone'), (1280, 900, 'pc')):
         pg = b.new_page(viewport={'width': w, 'height': h}, device_scale_factor=2)
         pg.on('pageerror', lambda e: log.append('PAGEERR ' + str(e)[:200]))
-        pg.goto(URL); pg.wait_for_timeout(1500)
+        for _ in range(40):
+            pg.goto(URL + '?r=' + str(_)); pg.wait_for_timeout(1500)
+            if WANT in pg.content():
+                log.append('live ' + WANT + ' ' + nm); break
+            pg.wait_for_timeout(15000)
+        else:
+            log.append('NOT LIVE ' + nm)
         pg.evaluate("d=>localStorage.setItem('wowf2',JSON.stringify(d))", {'cur': 'q', 'list': [P0]})
-        pg.reload(); pg.wait_for_timeout(4000)
+        pg.goto(URL); pg.wait_for_timeout(4000)
         pg.click('[data-a=tab][data-k=dungeon]'); pg.wait_for_timeout(1500)
         pg.click('.dchip.rchip[data-k="hyjal-summit"]'); pg.wait_for_timeout(4000)
         log.append('AH ' + str(pg.evaluate("document.querySelectorAll('.rprep button.rpp').length+' prices, '+document.querySelectorAll('.rprep span.rpp').length+' none/wait'")))
