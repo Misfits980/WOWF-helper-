@@ -31,13 +31,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           end=0; [ "$GITHUB_REF" = "refs/heads/main" ] && end=$(( $(date +%s) + 340*60 ))
-          pull(){ git pull -q --rebase || { git rebase --abort 2>/dev/null; git fetch -q origin "$GITHUB_REF_NAME"; git reset -q --hard "origin/$GITHUB_REF_NAME"; }; }
+          # 깃허브에 잠깐 못 닿아도(2026-12-19 04:57 KST 처럼) 한 번만 건너뛰고 다음에 다시 — 몇 시간 도는 작업 전체가 멈추지 않게
+          pull(){ git pull -q --rebase || { git rebase --abort 2>/dev/null; git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME"; } || echo "깃허브 연결 안 됨 — 이번엔 건너뜀"; }
           up(){
             git add data/armory
             if ! git diff --cached --quiet; then
               git commit -q -m "전투정보실 갱신"
               ok=0; for i in 1 2 3 4; do git pull -q --rebase && git push -q && { ok=1; break; }; git rebase --abort 2>/dev/null; sleep $((i*15)); done
-              [ $ok = 1 ] || { echo "올리기 실패 — 다음에 다시"; git fetch -q origin "$GITHUB_REF_NAME"; git reset -q --hard "origin/$GITHUB_REF_NAME"; }
+              [ $ok = 1 ] || { echo "올리기 실패 — 다음에 다시"; git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME" || true; }
             else echo "바뀐 것 없음"; fi; }
           n=0
           while :; do
