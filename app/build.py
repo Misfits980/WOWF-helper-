@@ -2200,6 +2200,47 @@ def _raid_wh(items):
     print('Wowhead 레이드 템: 새로 넣음', na, '· 빠진 능력치 키 보탬', nk)
     return items
 items = _raid_wh(items)
+# Wowhead 포에버 템 능력치로 다시 맞추기 (12/21 용현 「아이템 데이터베이스를 와우헤드로 다시갱신」)
+#  data/qdb/items-wh.txt (app/wh_items.py ← data/qdb/wh-items-raw.tsv, Wowhead 템 XML) — 55레벨 이상 희귀·영웅 중 애드온·핫픽스·레이드 Wowhead 자료가 없던 템
+#  - 능력치 칸을 Wowhead 값으로 바꿈. Wowhead 에 주 능력치·효과가 하나도 없는데 앱엔 있으면 바꾸지 않음(옛 사본 — 하이잘 세트 9/28 사본이 방어도만 있음)
+#  - Wowhead 가 모르는 앱 키(툴팁 전용 hcrit·kc* 등)는 그대로 둠 · 효과 표시(1)는 둘 중 하나라도 있으면 · 등급은 Wowhead · 요구 레벨·이름·아이콘·출처는 그대로
+_WHK = set('str agi sta int spi bar bare armor mp5 hpr block dps shit scrit hit crit sp heal fire frost shadow arcane nature holy def ap rap fap exp spen dodge parry blockp'.split())
+_WHP = ('str', 'agi', 'sta', 'int', 'spi', 'sp', 'heal', 'ap', 'hit', 'crit', 'def', 'mp5', 'dps')
+def _wh_items(items):
+    p_ = Q / 'items-wh.txt'
+    if not p_.exists():
+        return items
+    W_ = {}
+    for l_ in rd(p_).splitlines():
+        if l_ and not l_.startswith('#'):
+            g = l_.split('|')
+            W_[int(g[0])] = g
+    nf = ns = nq = 0
+    for k, l_ in enumerate(items):
+        f = l_.split('|')
+        if len(f) < 13 or not f[0].isdigit() or int(f[0]) not in W_:
+            continue
+        g = W_[int(f[0])]
+        new = dict((a, float(b)) for a, b in re.findall(r'(?:^|\s)(mp5|[a-z]+)(-?[\d.]+)(?=\s|$)', g[3]))
+        cur = dict((a, float(b)) for a, b in re.findall(r'(?:^|\s)(mp5|[a-z]+)(-?[\d.]+)(?=\s|$)', f[5]))
+        if not any(new.get(x) for x in _WHP) and any(cur.get(x) for x in _WHP):
+            ns += 1
+            continue
+        out = dict(new)
+        for a, b in cur.items():
+            if a not in _WHK:
+                out[a] = b
+        if out != cur:
+            f[5] = ' '.join('%s%s' % (a, '%g' % b) for a, b in out.items())
+            nf += 1
+        if g[4] == '1':
+            f[6] = '1'
+        if g[2] and g[2] in 'pcurel' and f[4] in 'pcurel' and f[4] != g[2]:
+            f[4] = g[2]; nq += 1
+        items[k] = '|'.join(f)
+    print('Wowhead 능력치로 고침', nf, '· 옛 사본이라 둠', ns, '· 등급', nq, '/', len(W_))
+    return items
+items = _wh_items(items)
 items, srcs = _raid_src(items, srcs)
 
 # 🛡 레이드 준비 「BiS」 표 한글로 (12/17 장비 탭 다시 점검 — 「Blackmaw Hold · Blackmaw Behemoth」, 퀘스트 「In Dreams」, 「Virtuous Robe」처럼 영어로 남아 있었음)
@@ -3601,6 +3642,14 @@ def _wdmg():
             r = weapon_dmg(o.get('lines'))
             if r:
                 got[o['id']] = (r[0], r[1], r[2], tag)
+    # wowf.io·애드온에 없던 무기는 Wowhead 템 XML 값(h)으로 (items-wh.txt 6번째 칸 「최소-최대-속도」)
+    if (Q / 'items-wh.txt').exists():
+        for l in rd(Q / 'items-wh.txt').splitlines():
+            g = l.split('|')
+            if l.startswith('#') or len(g) < 6 or not g[5] or not g[0].isdigit() or int(g[0]) not in wid or int(g[0]) in got:
+                continue
+            lo, hi, sp = g[5].split('-')
+            got[int(g[0])] = (int(lo), int(hi), float(sp), 'h')
     print('무기 공격력·속도', len(got), '/', len(wid))
     return ';'.join('%d,%d,%d,%g,%s' % ((k,) + got[k]) for k in sorted(got))
 WDMG_TXT = _wdmg()
@@ -3645,6 +3694,8 @@ data = '\n'.join([
     'const D_QN=' + json.dumps(_qnmap(), ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_HQ=' + json.dumps([int(x) for x in (rd(Q / 'horde-quests.txt').split() if (Q / 'horde-quests.txt').exists() else [])], separators=(',', ':')) + ';',
     'const D_SIMW=' + (rd(F / 'sim-weights.json') if (F / 'sim-weights.json').exists() else '{}') + ';',
+    # wowsims 포에버 Current EP (data/wowsims/ep.json ← app/wowsims_ep.py ← ep.txt, 2026-12-21) — 원본(raw)은 앱에 안 넣음
+    'const D_WSEP=' + (json.dumps({k: v for k, v in json.loads(rd(ROOT / 'data' / 'wowsims' / 'ep.json')).items() if k != 'raw'}, ensure_ascii=False, separators=(',', ':')) if (ROOT / 'data' / 'wowsims' / 'ep.json').exists() else '{}') + ';',
     'const D_DGL=' + js_str(_dgl()) + ';',
     'const D_DQ=' + js_str(_dq()) + ';',
     'const D_NPCKO=' + json.dumps(_npcko_q(), ensure_ascii=False, separators=(',', ':')) + ';',

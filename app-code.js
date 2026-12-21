@@ -1,4 +1,4 @@
-/* v4207fa @12/21 13:18 */
+/* v40d218 @12/21 14:48 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -7,7 +7,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/21 13:18';
+const BUILD='12/21 14:48';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -60,25 +60,32 @@ mage:{arcane:['cast',{arcane:.9}],fire:['cast',{fire:1}],frost:['cast',{frost:.8
 druid:{balance:['cast',{dpsWand:0,nature:.5,arcane:.5}],'feral-cat':['str',{agi:.8,dps2h:2}],'feral-bear':[null,{str:1,agi:.8,ap:.5,sta:.5,armor:.02,def:.4,dps2h:2}],restoration:['heal',{dpsWand:0,mp5:1}]}};
 const WSRC={};
 const HGD={'paladin/holy':'Method','priest/holy':'Method','priest/discipline':'Icy Veins','shaman/restoration':'Method','druid/restoration':'Method'};
+const wsKo=n=>((typeof D_WSEP!=='undefined'&&D_WSEP.ko)||{})[n]||SIM_KO[n]||n;
+const WREF={main:2.5,off:2.5,ranged:3};
 function simU(sim){const u=Object.assign({},sim.unscored||{});if(u.crit&&u.hit!=null&&u.hit<u.crit*.3)u.hit=u.crit;return u}
 for(const c in FS)for(const s in FS[c]){if(!W[c]||!W[c][s])continue;const [b,ex]=FS[c][s];let w=Object.assign({},b?FB[b]:{},ex||{});const role=b==='tank'||s==='feral-bear'?'tank':b==='heal'?'heal':b==='cast'?'cast':'phys';
 const sim=(typeof D_SIMW!=='undefined'&&D_SIMW.specs||{})[c+'/'+s];let src='forg 기본표';
-if(sim&&role!=='tank'){const keep={sta:w.sta||0}; if(w.dpsWand!=null)keep.dpsWand=w.dpsWand;w=Object.assign({},sim.weights,keep);const u=simU(sim);
+const wse=(typeof D_WSEP!=='undefined'&&D_WSEP.specs||{})[c+'/'+s];
+if(wse&&role!=='tank'&&role!=='heal'){const keep={sta:Math.max(w.sta||0,wse.w.sta||0)};if(w.dpsWand!=null)keep.dpsWand=w.dpsWand;w=Object.assign({},wse.w,keep);src='wowsims 포에버 Current EP ('+wsKo(wse.preset)+')'}
+else if(sim&&role!=='tank'){const keep={sta:w.sta||0}; if(w.dpsWand!=null)keep.dpsWand=w.dpsWand;w=Object.assign({},sim.weights,keep);const u=simU(sim);
 if(role==='cast'){w.scrit=u.crit||0;w.shit=u.hit||0}else{w.crit=u.crit||0;w.hit=u.hit||0}src='포에버 시뮬레이터 ('+(SIM_KO[sim.preset]||sim.preset)+')'}
 else if(role==='tank'){const u=sim?simU(sim):{};Object.assign(w,{dodge:12,hit:(u.hit||14)*.4,crit:(u.crit||12)*.25});if(s!=='feral-bear')Object.assign(w,{parry:10,blockp:6})}
 else if(role==='heal'){w.scrit=(ex&&ex.scrit)||6;if(HGD[c+'/'+s])src='forg 기본표 · 순서는 '+HGD[c+'/'+s]+'에 맞춤'}
 else if(role==='cast')Object.assign(w,{scrit:10,shit:15});
 else Object.assign(w,{crit:13,hit:15});
-if(role==='phys'||role==='tank')w.exp=(w.hit||0)*(c==='rogue'||s==='feral-cat'?1.1:.85);if(c==='hunter')w.rap=w.ap??.5;
+if((role==='phys'||role==='tank')&&!(wse&&w.exp!=null))w.exp=(w.hit||0)*(c==='rogue'||s==='feral-cat'?1.1:.85);if(c==='hunter'&&w.rap==null)w.rap=w.ap??.5;
 if(c==='shaman'&&s==='restoration')w.scrit=10;
 if(c==='druid'&&s==='feral-cat'&&w.dps2h)w.dps1h=w.dps2h;
 if(c==='warlock'&&s==='destruction'){w.scrit=Math.max(w.scrit||0,12);w.shit=Math.min(w.shit||9,9)}
-w.dps=w.dpsMain??w.dps2h??w.dps1h??0;w.rdps=w.dpsRanged??w.dpsWand??0;
+w.dps=(w.dpsMain??w.dps2h??w.dps1h??0)+(w.avgMain||0)*WREF.main;w.rdps=(w.dpsRanged??w.dpsWand??0)+(w.avgRanged||0)*WREF.ranged;
 W[c][s]=w;WSRC[c+'/'+s]=src}
-function dpsW(it,slot,w){if(slot==='ranged')return it.cs==='2.19'?(w.dpsWand??0):(w.dpsRanged??0);
-if(slot==='off')return w.dpsOff??((w.dpsMain??w.dps1h??0)*.35);
-if(it.sl==='2h')return (w.dps2h??w.dpsMain??w.dps1h??0)*mhSpdF(it,w);
-return (w.dpsMain??w.dps1h??(w.dps2h!=null?w.dps2h*.6:0))*mhSpdF(it,w)}
+const avgW=(it,slot,w)=>{const a=slot==='ranged'?w.avgRanged:slot==='off'?w.avgOff:w.avgMain;if(!a)return 0;const sp=mhSpd(it);return sp>0?a*sp:0};
+function wpnK(it,slot,w){if(!it||!/^2\./.test(it.cs||''))return 0;const sp=mhSpd(it);if(!(sp>0))return 0;
+if(slot==='ranged')return w.apsRanged?w.apsRanged*(1/sp-1/WREF.ranged):0;const k=slot==='off'?w.spdOff:w.spdMain;return k?k*(sp-(slot==='off'?WREF.off:WREF.main)):0}
+function dpsW(it,slot,w){if(slot==='ranged')return (it.cs==='2.19'?(w.dpsWand??0):(w.dpsRanged??0))+(it.cs==='2.19'?0:avgW(it,slot,w));
+if(slot==='off')return (w.dpsOff??((w.dpsMain??w.dps1h??0)*.35))+avgW(it,slot,w);
+if(it.sl==='2h')return (w.dps2h??w.dpsMain??w.dps1h??0)*mhSpdF(it,w)+avgW(it,slot,w);
+return (w.dpsMain??w.dps1h??(w.dps2h!=null?w.dps2h*.6:0))*mhSpdF(it,w)+avgW(it,slot,w)}
 let _wspdM=null;function wSpdMed(cs){if(!_wspdM){const A={};WDM.forEach((d,id)=>{const it=IT.get(id);if(it&&/^(1h|mh|oh|2h)$/.test(it.sl)&&d.spd>0)(A[it.cs]=A[it.cs]||[]).push(d.spd)});_wspdM={};for(const k in A){const a=A[k].sort((x,y)=>x-y);_wspdM[k]=a[Math.floor(a.length/2)]}}return _wspdM[cs]||0}
 function mhSpd(it){const d=WDM.get(it.id);return d&&d.spd>0?d.spd:wSpdMed(it.cs)}
 function mhSpdF(it,w){const ref=w&&w.mhRef;if(!ref||!it)return 1;const sp=mhSpd(it);if(!(sp>0))return 1;const T=w.mhT||3.5;return (1+sp/T)/(1+ref/T)}
@@ -440,9 +447,12 @@ off:{sp:1,holy:1,hit:21,crit:12,sta:.6,str:.15,agi:.2,def:.3,armor:.01,blockp:2,
 'druid/feral-bear':{def:{sta:1,def:.8,armor:.14,agi:.9,dodge:12,str:.4,ap:.2,hit:5,crit:2,dps2h:1.9,dps1h:1.9},
 bal:{sta:1,agi:.8,str:.7,ap:.35,armor:.09,def:.5,hit:12,crit:6,dodge:9,dps2h:2.9,dps1h:2.9},
 off:{hit:25,str:1,agi:.7,ap:.5,crit:12,sta:.6,armor:.046,def:.2,dodge:4,dps2h:4.8,dps1h:4.8}}};
+const TWSRC={};{const T=(typeof D_WSEP!=='undefined'&&D_WSEP.tank)||{};for(const k in T)for(const m in T[k])if(TW[k]&&T[k][m].w&&T[k][m].w.def){TW[k][m]=Object.assign({},T[k][m].w);TWSRC[k+'/'+m]=T[k][m].preset}}
+const F2H=(typeof D_WSEP!=='undefined'&&D_WSEP.fury2h)||null;
 const TMODE=[['def','생존','안 죽게','ability_warrior_defensivestance'],['bal','균형','처음엔 이것','inv_shield_06'],['off','위협','어그로·TPS','ability_warrior_sunder']];
 const isTank=c=>!!TW[c.cls+'/'+c.spec];
 const shieldTank=c=>c.spec==='protection'&&(c.cls==='warrior'||c.cls==='paladin');
+function tankSrc(c){const m=c.tmode||'bal';const p=TWSRC[c.cls+'/'+c.spec+'/'+m];return p?'wowsims 포에버 Current EP ('+wsKo(p)+')':'Wowhead 탱커 가이드 표 ('+((TMODE.find(x=>x[0]===m)||[])[1]||m)+')'}
 const _tw={};function tankW(c){const bear=c.spec==='feral-bear',lo=bear&&(c.lv||60)<40;const k=c.cls+'/'+c.spec+'/'+(c.tmode||'bal')+(lo?'/lo':'');if(_tw[k])return _tw[k];const w=Object.assign({},TW[c.cls+'/'+c.spec][c.tmode||'bal']);if(lo)w.armor=+(w.armor*2.8/4.6).toFixed(3);w.dps=w.dps1h||w.dps2h||0;w.rdps=.03;return _tw[k]=w}
 const WSET=[['dw','쌍수','한손 무기 둘','ability_dualwield'],['2h','양손','양손 무기 하나','inv_axe_09']];
 function isHealSp(cls,sp){return !!((W[cls]||{})[sp]&&W[cls][sp].heal)}
@@ -450,7 +460,7 @@ function gmOther(c){if(!SOLO[c.cls]||!isHealSp(c.cls,c.spec))return null;const s
 function gmEff(c){if(!SOLO[c.cls]||!isHealSp(c.cls,c.spec))return '';if(gmOther(c))return 'heal';return c.gmode==='solo'?'solo':'heal'}
 function wsetOf(c,lv){if(!c||c.cls!=='warrior'||c.spec!=='fury')return null;if(Math.max(lv||0,c.lv||1)<DWLV.warrior)return null;return c.wset==='2h'?'2h':'dw'}
 function wOf0(c){if(isTank(c))return tankW(c);const w=(W[c.cls]||{})[c.spec]||Object.values(W[c.cls]||{})[0]||{};
-if(wsetOf(c)==='2h'){const k='warrior/fury/2h';return _wc[k]&&_wc[k].b===w?_wc[k].r:(_wc[k]={b:w,r:Object.assign({},w,{dps2h:w.dpsMain??1.5,dpsOff:0})}).r}
+if(wsetOf(c)==='2h'){const k='warrior/fury/2h';return _wc[k]&&_wc[k].b===w?_wc[k].r:(_wc[k]={b:w,r:Object.assign({},w,F2H?F2H.w:{dps2h:w.dpsMain??1.5},{dpsOff:0})}).r}
 if(!w.heal||!SOLO[c.cls])return w;const m=gmEff(c)==='solo'?'solo':'heal';const k=c.cls+'/'+c.spec+'/'+m;if(_wc[k])return _wc[k];
 let r;if(m==='heal'){r=Object.assign({},w,{dpsWand:0,rdps:0})}else{r=Object.assign({},SOLO[c.cls]);r.dps=r.dpsMain??r.dps2h??0;r.rdps=r.dpsWand??0}
 return _wc[k]=r}
@@ -1078,7 +1088,7 @@ if(c&&c.cls==='rogue'&&(slot==='main'&&(c.spec==='assassination'||c.spec==='subt
 if(slot==='off'){if(it.sl==='1h'||(it.sl==='oh'&&it.cs!=='4.6'))return DW.has(c.cls)&&DWLV[c.cls]<=Math.max(lv||0,c.lv||1);return true}
 return true}
 function slotsFor(it,c){return SLOTS.filter(s=>fits(it,s[0],c)).map(s=>s[0])}
-function sc(it,slot,w,c){if(!it)return 0;let s=c?setGain(c,it,slot,w):0;for(const k in it.st){const v=it.st[k]; if(k==='bar'||k==='bare'){s+=v*(w.armor||0);continue}if(k==='armor'&&(it.st.bar!=null||it.st.bare!=null))continue; if(k==='ap'&&it.sl==='ra'&&!(w.dpsRanged>0)&&/^2\.(2|3|18|16)$/.test(it.cs||''))continue; if(k==='dps'){s+=v*dpsW(it,slot,w);continue}s+=v*(w[k]||0)}return s}
+function sc(it,slot,w,c){if(!it)return 0;let s=c?setGain(c,it,slot,w):0;for(const k in it.st){const v=it.st[k]; if(k==='bar'||k==='bare'){s+=v*(w.armor||0);continue}if(k==='armor'&&(it.st.bar!=null||it.st.bare!=null))continue; if(k==='ap'&&it.sl==='ra'&&!(w.dpsRanged>0)&&/^2\.(2|3|18|16)$/.test(it.cs||''))continue; if(k==='dps'){s+=v*dpsW(it,slot,w)+wpnK(it,slot,w);continue}s+=v*(w[k]||0)}return s}
 const GPRI=['str','agi','sta','int','spi'];
 function mergeGameSt(db,g){const r=Object.assign({},db||{});GPRI.forEach(k=>{if(g[k])r[k]=g[k];else delete r[k]});for(const k in g)if(!GPRI.includes(k))r[k]=g[k];return normST(r)}
 function varDiff(it,nm,g){if(!it)return false;if(nm&&nm!==it.nm)return true;const m=mergeGameSt(it.st,g);return [...new Set([...Object.keys(m),...Object.keys(it.st||{})])].some(k=>Math.abs((m[k]||0)-((it.st||{})[k]||0))>.5)}
@@ -1380,7 +1390,7 @@ function cmpC(c){const C=D_CLS[c.cls];const csp=(ui.cmpsp&&C.specs.some(x=>x.id=
 function cmpW(c){const cc=cmpC(c);return {csp:cc.spec,w:wOf(cc)}}
 function cmpBasis(c,csp){const C=D_CLS[c.cls];const role=ROLE[c.cls+'/'+csp]||'';const src=WSRC[c.cls+'/'+csp]||'';
 return '<div class="cmpb2"><span class="k">점수 기준</span><div class="cmpsp">'+C.specs.map(x=>{const r=ROLE[c.cls+'/'+x.id]||'';return '<button class="'+(x.id===csp?'on':'')+'" data-a="cmpsp" data-k="'+x.id+'">'+(RLEMO[r]||'')+esc(x.name)+'</button>'}).join('')+'</div>'
-+'<p class="mute cmpsrc">'+(/시뮬레이터/.test(src)?'⚔️ 딜러: <b>wowsims 포에버 시뮬레이터</b> 능력치 가치':role==='치유'?'💚 힐러: <b>치유량·지능·정신력·5초당 마나</b> 위주':role==='탱커'?'🛡️ 탱커: 방어도·체력·방어 위주':'forg 기본표')+(csp!==c.spec?' · <span class="warn">내 전문화가 아닌 기준</span>':'')+'</p></div>'}
++'<p class="mute cmpsrc">'+(/시뮬레이터|wowsims/.test(src)?'⚔️ 딜러: <b>wowsims 포에버 시뮬레이터</b> 능력치 가치':role==='탱커'&&TWSRC[c.cls+'/'+csp+'/bal']?'🛡️ 탱커: <b>wowsims 포에버</b> 탱커 값 (생존 모드는 가이드 표)':role==='치유'?'💚 힐러: <b>치유량·지능·정신력·5초당 마나</b> 위주':role==='탱커'?'🛡️ 탱커: 방어도·체력·방어 위주':'forg 기본표')+(csp!==c.spec?' · <span class="warn">내 전문화가 아닌 기준</span>':'')+'</p></div>'}
 const jIG=w=>{const ch=String(w||'').trim().slice(-1).charCodeAt(0);return ch>=0xAC00&&ch<=0xD7A3?((ch-0xAC00)%28?'이':'가'):'이(가)'};
 const stSum=L=>{const r={};L.forEach(it=>{for(const k in it.st)r[k]=(r[k]||0)+it.st[k]});return r};
 const cmpFam=s=>s?String(s).replace(/[12]$/,''):s;
@@ -2928,9 +2938,9 @@ h+='<div class="card"><h3>능력치 합계 (장비)</h3>'+(all.length?'<div clas
 +(w.heal&&HEALER_NOTE[c.cls]?'<p class="note">💡 힐러는 레벨업 동안 방어도보다 <b>치유량·지능</b>이 중요해서 천·가죽 옷도 추천에 많이 나와요. 다른 직업과 겹치지 않게 파티에서 미리 얘기해 두세요.</p>':'')+'</div>';
 {const rows=Object.entries(w).filter(([k,v])=>v>0&&(STAT_KO[k]||k==='rdps')&&k!=='armor').sort((a,b)=>b[1]-a[1]);
 const nm=k=>k==='dps'?'무기 초당 공격력 1':k==='rdps'?'원거리 무기 초당 공격력 1':/crit|hit|dodge|parry|blockp/.test(k)?STAT_KO[k].replace(' %','')+' 1%':STAT_KO[k]+' 1';
-h+='<details class="card fold sform"><summary>📐 점수는 어떻게 매겨요? ('+esc(sp?sp.name:'')+')</summary><p class="note">점수 = 능력치 × 아래 숫자를 모두 더한 값이에요. forg.gg와 같은 틀이에요: 딜러는 <b>포에버 시뮬레이터(wowsims/forever, 60레벨)</b> 값, 힐러·시뮬 없는 특성은 forg 기본표예요. 지금 기준: <b>'+esc(WSRC[c.cls+'/'+c.spec]||'forg 기본표')+'</b></p>'
+h+='<details class="card fold sform"><summary>📐 점수는 어떻게 매겨요? ('+esc(sp?sp.name:'')+')</summary><p class="note">점수 = 능력치 × 아래 숫자를 모두 더한 값이에요. 딜러·탱커는 <b>wowsims 포에버 Current EP</b>(12/20 판) 값이에요. wowsims 값이 비어 있는 마법사·흑마법사는 forg가 같은 시뮬로 잰 값, 힐러·보호 성기사는 따로 만든 표(가이드 순서)예요. 지금 기준: <b>'+esc(isTank(c)?tankSrc(c):(WSRC[c.cls+'/'+c.spec]||'forg 기본표'))+'</b></p>'
 +'<div class="stats">'+rows.map(([k,v])=>'<div><span>'+nm(k)+'</span><b>'+(v>=1?Math.round(v*10)/10:v.toFixed(2).replace(/0$/,''))+'점</b></div>').join('')+'</div>'
-+'<p class="note">'+(c.cls==='hunter'?'사냥꾼은 원거리 무기 DPS가 제일 중요해요.':w.rdps&&w.rdps<.1?'원거리 칸은 당기기용이라 DPS는 거의 안 세고, 힘·민첩 같은 능력치를 봐요. 활·총의 전투력은 원거리 전투력이라 빼요.':'')
++'<p class="note">'+(c.cls==='hunter'?(w.avgRanged?'사냥꾼은 wowsims 「근접 섞어 쏘기」 값이라 무기는 한 방 피해(초당 공격력 × 속도)와 속도로 셈해요. 근접 무기는 느릴수록, 원거리 무기도 느린 쪽이 점수가 높아요.':'사냥꾼은 원거리 무기 DPS가 제일 중요해요.'):w.rdps&&w.rdps<.1?'원거리 칸은 당기기용이라 DPS는 거의 안 세고, 힘·민첩 같은 능력치를 봐요. 활·총의 전투력은 원거리 전투력이라 빼요.':'')
 +' 치명타·적중 같은 % 효과는 "착용 효과" 글에서 읽어서 넣어요. 그 밖의 특수 효과(발동 효과 등)는 점수에 안 들어가니 <b>효과</b> 표시 장비는 직접 견줘 보세요.</p></details>'}
 return h+'</details><button class="wfrb" data-a="wfr">🎮 게임 툴팁에 앱 추천 넣기 <small>애드온 /wfh 추천</small></button></div></div>'}
 function statChange(c,slot,it,W){const w=W||wOf(c);const a=statTotals(c),b=statTotals(c,it,null,slot);const cur=eqIt(c,slot);
@@ -8707,7 +8717,7 @@ const res={rows,A,B,role,notes:[],eff:[],sk:null,I};
 if(role!=='heal'&&role!=='cast'||opt.allW){
 const off=gcOffM(c);
 const wRow=(nm,s)=>{const ha=A.hand[s],hb=B.hand[s];if(!ha.isW&&!hb.isW)return;const t=h=>!h.it?'비어 있음':!h.isW?GC_KO[h.kind]||'':!h.w?'자료 없음':Math.round(h.w.lo)+'~'+Math.round(h.w.hi)+' · '+h.w.spd+'초';
-const v=h=>!h.it||!h.isW?0:h.w?h.w.W:null;const src=[ha,hb].filter(h=>h.w).map(h=>h.w.src==='a'?'게임 툴팁':'wowf.io').filter((x,i,a)=>a.indexOf(x)===i).join('·');
+const v=h=>!h.it||!h.isW?0:h.w?h.w.W:null;const src=[ha,hb].filter(h=>h.w).map(h=>h.w.src==='a'?'게임 툴팁':h.w.src==='h'?'Wowhead':'wowf.io').filter((x,i,a)=>a.indexOf(x)===i).join('·');
 R(nm+' 자체 W',v(ha),v(hb),{f:'(최소+최대)/2 · '+t(ha)+' → '+t(hb),vt:[ha,hb].some(h=>h.isW&&!h.w)?'x':'g',src,u:'회'})};
 if(c.cls!=='hunter'||A.hand.main.isW||B.hand.main.isW){wRow('주무기','main');wRow('보조','off')}
 if(c.cls==='hunter'||A.hand.ranged.isW||B.hand.ranged.isW)wRow('원거리','ranged');

@@ -1,0 +1,289 @@
+# Wowhead 포에버 템 능력치 (data/qdb/wh-items-raw.tsv → app/wh_items.py, 2026-12-21) · 번호|요구 레벨|등급|능력치|효과|무기 최소-최대-속도|이름
+1728|60|e|dps47.24|1|96-178-2.9|Teebu's Blazing Longsword
+22343|58|r|sta13 int10 bar231 ap36|||Handguards of Savagery
+12757||e|str17 agi29 sta20 bar190 hit1|||Breastplate of Bloodthirst
+18757|57|r|sta16 bar66 mp55 fire17|||Diabolic Mantle
+13260|56|r|agi12 spi16 bar247 dodge1|||Wind Dancer Boots
+226772||r|sta10 int14 bar102 crit1 sp11 heal11|||Feralheart Sash
+226779||r|sta13 int16 spi11 bar160 sp25 heal25|||Feralheart Kilt
+226785||r|sta12 int13 spi12 bar136 heal22 sp7|||Feralheart Mantle
+226789||r|str10 agi10 sta11 int11 bar102 hit0.7|||Feralheart Girdle
+226791||r|str16 agi10 sta17 int12 spi9 bar160|||Feralheart Trousers
+226798||r|str12 agi8 sta18 bar136 armor50 def5|||Feralheart Pauldrons
+226826||r|agi23 sta10 bar136 hit0.6|||Darkmantle Spaulders
+226858||r|str12 agi12 sta19 bar507|||Spaulders of Heroism
+226864||r|str15 agi10 sta14 bar380 hpr14|||Belt of Heroism
+226868||r|str16 sta24 spi10 bar601 block21 def7|||Legguards of Heroism
+226910||r|sta21 int18 bar81 hit1 sp15 heal15|||Deathmist Leggings
+226936||r|sta11 int16 bar69 crit1 sp7 heal7|||Sorcerer's Mantle
+226951||r|sta12 int13 spi12 bar69 heal22 sp7|||Virtuous Mantle
+226956||r|sta13 int16 spi11 bar81 sp25 heal25|||Virtuous Leggings
+226979||r|sta12 int13 spi12 bar507 heal22 sp7|||Soulforge Epaulets
+226987||r|sta18 int12 bar507 def5 blockp1 sp9 heal9|||Soulforge Pauldrons
+227003||r|sta11 int12 bar286 hit1 sp19 heal19|||Pauldrons of The Five Thunders
+227008||r|sta10 int14 bar214 crit1 sp11 heal11|||Cord of The Five Thunders
+227011||r|sta12 int13 spi12 bar286 heal22 sp7|||Mantle of The Five Thunders
+227018||r|str10 sta11 int11 bar214 hit1 sp8 heal8|||Girdle of The Five Thunders
+22327|58|r|sta9 int10 spi8 heal15 sp5|||Amulet of the Redeemed
+22339|58|r|sta7 hit1 sp13 heal13|||Rune Band of Wizardry
+22342|58|r|sta16 int16 bar78 shadow34|||Leggings of Torment
+18736|57|r|agi30 sta9 bar152 hit1|||Plaguehound Leggings
+18756|57|r|str18 sta5 armor2121 block39|||Dreadguard's Protector
+22332|57|r|dps27 sp72 heal72|1|28-53-1.5|Blade of Necromancy
+22334|57|r|sta7 int7 spi6 heal31 sp10|||Band of Mending
+22317|56|r|str8 agi12 dps40||42-78-1.5|Lefty's Brass Knuckle
+22319|56|r|sta6 int6 mp54 heal26 sp9|||Tome of Divine Right
+22325|56|r|agi22 sta9 bar97|||Belt of the Trickster
+275711||r|sta10 bar43 heal22 sp8|||Chimaera Wing Cape
+18387|55|r|sta9 int16 bar53 crit1|||Brightspark Gloves
+226774||e|sta11 int16 spi10 bar127 sp22 heal22|||Feralheart Galoshes
+226781||e|sta11 int13 spi20 bar127 mp52 heal20 sp7|||Feralheart Sandals
+226786||e|sta16 int17 spi16 bar150 crit1 heal33 sp11|||Feralheart Headdress
+226794||e|str12 agi11 sta13 int12 spi10 bar127|||Feralheart Walkers
+226801||e|str18 agi11 sta30 bar150 armor70 def4|||Feralheart Faceguard
+226804||e|str18 agi12 sta29 bar185 armor120 def5|||Feralheart Armor
+226829||e|agi25 sta21 spi10 bar150 crit1|1||Darkmantle Cap
+226857||e|str20 sta20 bar470 hit1|||Battleboots of Heroism
+226862||e|str21 agi13 sta26 bar684 hit1|||Breastplate of Heroism
+226871||e|str12 sta26 bar470 def3 hit0.7|||Sabatons of Heroism
+226881||e|agi24 sta13 int7 bar266|1||Beastmaster's Treads
+226887||e|agi23 sta23 int14 bar314 hit1|1||Beastmaster's Cap
+226908||e|sta22 int14 spi10 bar64 sp12 heal12|||Deathmist Sandals
+226931||e|sta12 int16 spi11 bar64 sp21 heal21|||Sorcerer's Sandals
+226935||e|sta12 int25 bar75 crit1 sp21 heal21 spen3|||Sorcerer's Crown
+226947||e|sta16 int17 spi16 bar75 crit1 heal33 sp11|||Virtuous Crown
+226957||e|sta15 int18 spi12 bar75 crit1 sp26 heal26|||Virtuous Cowl
+226960||e|sta17 int18 spi18 bar93 sp26 heal26|||Virtuous Gown
+226974||e|str12 sta13 int12 bar470 mp54 sp13 heal13|||Soulforge Warboots
+226981||e|sta16 int17 spi16 bar556 crit1 heal33 sp11|||Soulforge Crown
+226984||e|sta23 int16 spi15 bar684 heal37 sp12|||Soulforge Embrace
+226991||e|sta26 int12 bar470 def3 sp8 heal8|||Soulforge Sabatons
+227002||e|sta12 int25 bar314 crit1 sp21 heal21 spen3|||Coif of The Five Thunders
+227007||e|sta12 int16 spi11 bar266 sp21 heal21|||Slippers of The Five Thunders
+227015||e|sta11 int13 spi20 bar266 mp52 heal20 sp7|||Greaves of The Five Thunders
+227021||e|str16 sta17 int17 bar314 mp52 crit1 sp14 heal14|||Face of The Five Thunders
+227024||e|str16 sta17 int17 bar387 crit1 sp18 heal18|||Chain of The Five Thunders
+272698|55|r|str8 agi8 sta8 int8 spi8 bar43|||Premier Sergeant's Cloak
+280450|60|e|bar100|||Manaflare Robes
+280452|60|e|sta16 int13 bar74 sp28 heal28|||Manaflare Boots
+280872|60|e|str19 agi22 sta23 bar188 hit1.7|||Grimstitch Pants
+280876|60|e|bar148|||Grimstitch Spaulders
+280878|60|e|bar136|||Grimstitch Boots
+280454|60|e|sta16 int14 bar80 hit1 sp16 heal16 spen4|||Manaflare Mantle
+280882|60|e|bar75|||Demonheart Spaulders
+280886|60|e|bar88|||Demonheart Leggings
+280888|60|e|bar63|||Demonheart Gloves
+280893|60|e|bar260|||Wildstalker's Gauntlets
+280895|60|e|bar364|||Wildstalker's Legguards
+280897|60|e|bar312|||Wildstalker's Spaulders
+280899|60|e|bar461|||Gauntlets of Glory
+280901|60|e|bar646|||Legplates of Glory
+280903|60|e|bar553|||Shoulders of Glory
+280905|60|e|bar461|||Handguards of Glory
+280909|60|e|bar553|||Pauldrons of Glory
+280912|60|e|bar100|||Robes of Conviction
+280907|60|e|bar646|||Legguards of Glory
+280914|60|e|bar69|||Boots of Conviction
+280917|60|e|bar75|||Pauldrons of Conviction
+280919|60|e|bar100|||Garb of Conviction
+280921|60|e|bar69|||Treads of Conviction
+280923|60|e|bar75|||Mantle of Conviction
+280925|60|e|bar461|||Justice Gauntlets
+280927|60|e|bar646|||Justice Leggings
+280929|60|e|bar553|||Justice Spaulders
+280933|60|e|bar646|||Justice Legplates
+280935|60|e|bar553|||Justice Epaulets
+280937|60|e|bar599|||Justice Greathelm
+280941|60|e|bar738|||Justice Chestguard
+280931|60|e|bar461|||Justice Gloves
+280939|60|e|bar507|||Justice Sabatons
+280944|60|e|bar312|||Spiritcaller Epaulets
+280947|60|e|bar364|||Spiritcaller Pants
+280950|60|e|bar416|||Spiritcaller Breastplate
+280952|60|e|bar260|||Spiritcaller Grips
+280954|60|e|bar364|||Spiritcaller Leggings
+280958|60|e|bar260|||Spiritcaller Gloves
+280962|60|e|bar312|||Spiritcaller Mantle
+280965|60|e|bar123|||Grovekeeper Handguards
+280971|60|e|bar173|||Grovekeeper Legguards
+280976|60|e|bar148|||Grovekeeper Pauldrons
+226815||r|str6 agi6 sta6 int12 spi5 bar79 sp5 heal5|||Feralheart Wrists
+280956|60|e|bar312|||Spiritcaller Spaulders
+226817||r|str8 agi5 sta9 int16 spi8 bar136 mp52 sp6 heal6|||Feralheart Shoulders
+226845||r|str7 agi15 sta7 bar79|||Darkmantle Wrists
+226847||r|agi24 sta10 bar136|||Darkmantle Shoulders
+226873||r|str9 agi5 sta14 bar296 def3|||Wrists of Heroism
+226875||r|str12 agi12 sta18 bar507|||Shoulders of Heroism
+226897||r|agi16 sta7 int5 bar167|||Beastmaster's Wrists
+226899||r|agi12 sta18 int10 bar286|||Beastmaster's Shoulders
+226921||r|sta12 int12 bar40 sp8 heal8|||Deathmist Wrists
+226923||r|sta16 int16 bar69 sp12 heal12|||Deathmist Shoulders
+226939||r|sta11 int17 spi7 bar69 sp9 heal9|||Sorcerer's Shoulders
+226961||r|sta8 int8 spi8 bar40 mp52 sp9 heal9|||Virtuous Wrists
+226963||r|sta12 int13 spi12 bar69 sp12 heal12|||Virtuous Shoulders
+226993||r|str9 sta10 int9 bar296 sp8 heal8|||Soulforge Wrists
+226995||r|str10 sta11 int11 bar507 mp54 sp12 heal12|||Soulforge Shoulders
+227033||r|sta10 int9 spi9 bar167 sp8 heal8|||Wrists of The Five Thunders
+227035||r|str10 sta11 int11 spi10 bar286 sp12 heal12|||Shoulders of The Five Thunders
+226819||e|str14 agi9 sta17 int17 spi16 bar150 sp16 heal16|||Feralheart Helm
+226822||e|str16 agi9 sta17 int17 spi14 bar185 mp54 sp12 heal12|||Feralheart Chest
+226877||e|str18 sta32 bar556 crit1|||Helm of Heroism
+226880||e|str21 agi13 sta26 bar684 hit1|||Chest of Heroism
+226903||e|agi24 sta9 bar266|1||Beastmaster's Boots
+272589|55|r|sta16 bar43 armor67|||Premier Sergeant's Cape
+226925||e|sta24 int24 bar75 hit1 sp16 heal16|||Deathmist Helm
+226943||e|sta14 int16 spi10 bar64 sp21 heal21|||Sorcerer's Boots
+226965||e|sta16 int17 spi16 bar75 mp56 crit1 sp11 heal11|||Virtuous Helm
+226968||e|sta21 int22 spi12 bar93 mp56 sp14 heal14|||Virtuous Chest
+226999||e|str12 sta13 int12 spi10 bar470 mp54 sp12 heal12|||Soulforge Boots
+227037||e|sta22 int21 spi12 bar314 crit1 sp14 heal14|||Helm of The Five Thunders
+227040||e|str12 sta17 int17 spi16 bar387 crit1 sp14 heal14|||Chest of The Five Thunders
+3475|60|e|bar50 hit1|1||Cloak of Flames
+280451|60|e|bar63|||Manaflare Gloves
+226778||r|sta11 int12 bar136 hit1 sp19 heal19|||Feralheart Spaulders
+18755|57|r|agi4 sta4 dps31.73|1|57-108-2.6|Xorothian Firestick
+22345|57|r||1||Totem of Tides
+12756||e|int20 spi26 bar166 sp27 heal27|||Leggings of Arcana
+22401|57|r||1||Libram of Hope
+22330|56|r|sta10 int10 bar43 spen4|||Shroud of Arcane Mastery
+226787||r|sta15 int16 spi18 bar160 heal31 sp10|||Feralheart Pants
+226790||r|str10 agi10 sta11 int11 bar136 crit0.5|||Feralheart Epaulets
+226797||r|str11 agi9 sta18 bar102 def7|||Feralheart Waistguard
+226799||r|str16 agi9 sta31 bar160 def9|||Feralheart Legguards
+226780||r|sta12 int13 spi12 bar102 mp52 heal20 sp7|||Feralheart Cord
+226827||r|agi26 sta14 spi15 bar160 hit0.5|||Darkmantle Pants
+226859||r|str27 agi12 sta15 bar601|||Legplates of Heroism
+226867||r|str12 agi10 sta18 bar507 def5|||Pauldrons of Heroism
+226882||r|agi28 sta14 int11 bar339|||Beastmaster's Pants
+226933||r|sta13 int16 spi11 bar81 hit1 sp19 heal19|||Sorcerer's Leggings
+226946||r|sta15 int16 spi18 bar81 heal31 sp10|||Virtuous Skirt
+226955||r|sta11 int12 bar69 hit1 sp19 heal19|||Virtuous Epaulets
+226969||r|str10 sta11 int11 bar507 exp1 sp8 heal8|||Soulforge Spaulders
+226980||r|sta15 int16 spi18 bar601 heal31 sp10|||Soulforge Leggings
+227005||r|sta13 int16 spi11 bar339 hit1 sp19 heal19|||Kilt of The Five Thunders
+227010||r|sta12 int13 spi12 bar214 crit0.5 heal18 sp6|||Sash of The Five Thunders
+227012||r|sta15 int16 spi18 bar339 heal31 sp10|||Leggings of The Five Thunders
+227020||r|str17 sta17 int19 bar339 sp11 heal11|||Legplates of The Five Thunders
+14558|59|e|sta10 int19 sp11 heal11|||Lady Maye's Pendant
+226988||r|sta24 int16 bar601 block14 def9 sp16 heal16|||Soulforge Legguards
+22326|58|r|sta5 int6 mp53 crit1|||Amalgam's Band
+22328|58|r|sta22 bar575 def15 hit1|||Legplates of Vigilance
+22337|58|r|str17 sta8 bar45|||Shroud of Domination
+22340|58|r|agi10 hit1|||Pendant of Celerity
+14554|57|e|str20 agi20 sta20 bar617|1||Cloudkeeper Legplates
+18754|57|r|str12 sta12 bar283 def3|||Fel Hardened Bracers
+22331|57|r|str7 sta12 def7|||Band of the Steadfast Hero
+22333|57|r|sta21 int26 dps39.29 heal135 sp45||66-99-2.1|Hammer of Divine Might
+944|56|e|int26 dps42.66 fire100 frost100||109-164-3.2|Elemental Mage Staff
+22315|56|r|sta5 mp55 dps26.67 heal131 sp43||50-94-2.7|Hammer of Revitalization
+22318|56|r|sta4 dps31.21 ap18||63-118-2.9|Malgen's Long Bow
+22472|56|r|str12 agi9 sta13 bar118 def6|||Boots of Ferocity
+286590|56|r|sta23 bar637 crit1 ap24|1||Silithid Queen's Husk
+22322|56|r|dps40.31 crit1 ap6|1|45-84-1.6|The Jaw Breaker
+226773||e|sta15 int18 spi12 bar150 crit1 sp26 heal26|||Feralheart Cowl
+226776||e|sta17 int18 bar185 sp26 heal26 spen6|||Feralheart Vest
+226783||e|sta16 int16 spi15 bar185 armor140 heal37 sp12|||Feralheart Embrace
+226792||e|str17 agi16 sta17 int14 bar150 crit1|||Feralheart Cap
+226795||e|str16 agi15 sta17 int12 spi11 bar185 crit1|||Feralheart Tunic
+226803||e|str12 agi7 sta26 bar127 def3|||Feralheart Treads
+226825||e|agi31 sta15 spi10 bar185 hit1.5|||Darkmantle Tunic
+226831||e|agi24 sta15 bar127 hit0.7|1||Darkmantle Footpads
+226860||e|str19 sta30 bar556 crit1|||Crown of Heroism
+226869||e|str18 sta33 bar556 def9|||Faceguard of Heroism
+226872||e|str18 agi12 sta29 bar684 def9|||Chestguard of Heroism
+226886||e|agi25 sta16 int13 bar387 crit1|1||Beastmaster's Tunic
+226906||e|sta23 int22 spi14 bar93 sp11 heal11 spen4|||Deathmist Robe
+226909||e|sta24 int24 bar75 hit1 sp18 heal18|||Deathmist Mask
+226932||e|sta14 int25 spi11 bar93 sp16 heal16 spen5|||Sorcerer's Robes
+226945||e|sta16 int16 spi15 bar93 crit1 heal37 sp12|||Virtuous Robe
+226952||e|sta11 int13 spi20 bar64 mp52 heal20 sp7|||Virtuous Sandals
+226959||e|sta11 int16 spi10 bar64 sp22 heal22|||Virtuous Slippers
+226973||e|str16 sta17 int17 bar684 crit1 sp18 heal18|||Soulforge Breastplate
+226976||e|str16 sta17 int17 bar556 mp52 crit1 sp14 heal14|||Soulforge Greathelm
+226983||e|sta11 int13 spi20 bar470 mp52 heal20 sp7|||Soulforge Treads
+226989||e|sta33 int18 bar556 def4 sp13 heal13|||Soulforge Faceguard
+226992||e|sta29 int18 bar684 def5 exp1.2 sp14 heal14|||Soulforge Chestguards
+227004||e|sta14 int25 spi11 bar387 sp16 heal16 spen5|||Vest of The Five Thunders
+227013||e|sta16 int17 spi16 bar314 crit1 heal33 sp11|||Crown of The Five Thunders
+227016||e|sta16 int16 spi15 bar387 crit1 heal37 sp12|||Tunic of The Five Thunders
+227023||e|str12 sta13 int12 bar266 mp54 sp13 heal13|||Treads of The Five Thunders
+272578|55|r|str8 agi8 sta8 int8 spi8 bar43|||Premier Sergeant's Cloak
+22632|60|l|sta28 int28 spi27 mp511 dps64.37 ap420 heal300|1|130-243-2.9|Atiesh, Greatstaff of the Guardian
+280453|60|e|bar88|||Manaflare Pants
+280455|60|e|bar81|||Manaflare Crown
+280875|60|e|bar123|||Grimstitch Gloves
+280877|60|e|bar160|||Grimstitch Mask
+280879|60|e|bar197|||Grimstitch Chestpiece
+280883|60|e|bar100|||Demonheart Robes
+280887|60|e|sta21 int18 bar87 hit1.1 sp22 heal22 spen4|||Demonheart Skullcap
+280894|60|e|bar286|||Wildstalker's Greaves
+280896|60|e|bar416|||Wildstalker's Breastplate
+280898|60|e|bar338|||Wildstalker's Helm
+280900|60|e|str24 sta17 bar544 crit1|||Greaves of Glory
+280902|60|e|str22 sta23 bar814 hit1.9 exp1.7|||Breastplate of Glory
+280904|60|e|str30 sta21 bar643 crit1.1|1||Helm of Glory
+280906|60|e|str15 sta23 bar544 def10 exp0.8|||Sabatons of Glory
+280908|60|e|bar738|||Chestguard of Glory
+280910|60|e|str17 sta32 bar643 def11 exp1.3|||Greathelm of Glory
+280918|60|e|bar81|||Halo of Conviction
+280920|60|e|bar63|||Gloves of Conviction
+280922|60|e|bar88|||Pants of Conviction
+280924|60|e|bar81|||Crown of Conviction
+280928|60|e|bar738|||Justice Breastplate
+280913|60|e|bar63|||Handguards of Conviction
+280915|60|e|bar88|||Leggings of Conviction
+280926|60|e|bar507|||Justice Greaves
+280930|60|e|bar599|||Justice Crown
+280932|60|e|bar507|||Justice Treads
+280936|60|e|bar599|||Justice Headpiece
+280938|60|e|bar461|||Justice Handguards
+280934|60|e|bar738|||Justice Tunic
+280940|60|e|bar646|||Justice Legguards
+280942|60|e|bar553|||Justice Pauldrons
+280949|60|e|bar260|||Spiritcaller Gauntlets
+280951|60|e|bar338|||Spiritcaller Helmet
+280945|60|e|bar286|||Spiritcaller Greaves
+280953|60|e|bar286|||Spiritcaller Treads
+280959|60|e|sta16 int13 bar307 sp28 heal28|||Spiritcaller Boots
+280961|60|e|bar416|||Spiritcaller Embrace
+280963|60|e|bar338|||Spiritcaller Headdress
+280967|60|e|bar136|||Grovekeeper Boots
+280957|60|e|bar338|||Spiritcaller Crown
+280974|60|e|bar197|||Grovekeeper Chestguard
+280977|60|e|bar160|||Grovekeeper Cover
+226818||r|str14 agi12 sta14 int14 spi14 bar160 sp9 heal9|||Feralheart Legs
+226846||r|str10 agi17 sta13 bar102|||Darkmantle Waist
+226848||r|str15 agi25 sta15 bar160|||Darkmantle Legs
+226874||r|str15 agi9 sta12 bar380 def7|||Waist of Heroism
+226816||r|str6 agi7 sta9 int12 spi8 bar102 sp7 heal7|||Feralheart Waist
+226876||r|str25 agi11 sta16 bar601 def5|||Legs of Heroism
+226898||r|agi16 sta16 int10 bar214|||Beastmaster's Waist
+226922||r|sta16 int16 bar52 sp12 heal12|||Deathmist Waist
+226924||r|sta22 int21 bar81 sp16 heal16|||Deathmist Legs
+226938||r|sta12 int14 spi7 bar52 sp14 heal14|||Sorcerer's Waist
+226940||r|sta17 int22 spi10 bar81 sp16 heal16|||Sorcerer's Legs
+226900||r|agi28 sta14 int9 bar339|||Beastmaster's Legs
+226962||r|sta12 int13 spi12 bar52 sp12 heal12|||Virtuous Waist
+226994||r|str10 sta11 int11 bar380 mp54 sp12 heal12|||Soulforge Waist
+226996||r|str16 sta17 int17 spi10 bar601 sp11 heal11|||Soulforge Legs
+227034||r|str10 sta11 int11 bar214 mp54 sp12 heal12|||Waist of The Five Thunders
+227036||r|str10 sta17 int17 spi16 bar339 sp11 heal11|||Legs of The Five Thunders
+226964||r|sta13 int14 spi12 bar81 mp56 sp16 heal16|||Virtuous Legs
+280991|60|e|str17 sta21 bar131 def9 exp1.1|||Grovekeeper Gauntlets
+280993|60|e|str17 agi10 sta21 int14 bar157|||Grovekeeper Mantle
+280995|60|e|str21 agi16 sta23 int18 bar188|||Grovekeeper Kilt
+280997|60|e|str14 agi16 sta17 int13 bar131|||Grovekeeper Mitts
+272699|55|r|sta16 bar43 armor67|||Premier Sergeant's Cape
+226821||e|str12 agi7 sta13 int12 spi10 bar127 mp52 sp11 heal11|||Feralheart Boots
+226852||e|agi31 sta15 bar185 hit2|||Darkmantle Chest
+226879||e|str20 sta20 bar470 hit1|||Boots of Heroism
+226904||e|agi25 sta16 int13 bar387 crit1|1||Beastmaster's Chest
+226849||e|str13 agi26 sta18 bar150 crit1|||Darkmantle Helm
+226901||e|agi22 sta21 int12 bar314 hit1|1||Beastmaster's Helm
+226927||e|sta24 int14 bar64 sp12 heal12|||Deathmist Boots
+226941||e|sta16 int25 spi14 bar75 crit1 sp11 heal11|||Sorcerer's Helm
+226944||e|sta14 int25 spi9 bar93 sp16 heal16 spen5|||Sorcerer's Chest
+226967||e|sta12 int13 spi12 bar64 mp57 sp12 heal12|||Virtuous Boots
+226997||e|str16 sta17 int17 spi12 bar556 crit1 sp14 heal14|||Soulforge Helm
+227000||e|str16 sta17 int17 spi12 bar684 crit1 sp14 heal14|||Soulforge Chest
+227039||e|str12 sta13 int12 spi10 bar266 mp54 sp12 heal12|||Boots of The Five Thunders

@@ -176,7 +176,7 @@ function gcEval(c,eqA,eqB,opt){opt=opt||{};const I=Object.assign({},gcIn(c),opt.
   if(role!=='heal'&&role!=='cast'||opt.allW){
     const off=gcOffM(c);
     const wRow=(nm,s)=>{const ha=A.hand[s],hb=B.hand[s];if(!ha.isW&&!hb.isW)return;const t=h=>!h.it?'비어 있음':!h.isW?GC_KO[h.kind]||'':!h.w?'자료 없음':Math.round(h.w.lo)+'~'+Math.round(h.w.hi)+' · '+h.w.spd+'초';
-      const v=h=>!h.it||!h.isW?0:h.w?h.w.W:null;const src=[ha,hb].filter(h=>h.w).map(h=>h.w.src==='a'?'게임 툴팁':'wowf.io').filter((x,i,a)=>a.indexOf(x)===i).join('·');
+      const v=h=>!h.it||!h.isW?0:h.w?h.w.W:null;const src=[ha,hb].filter(h=>h.w).map(h=>h.w.src==='a'?'게임 툴팁':h.w.src==='h'?'Wowhead':'wowf.io').filter((x,i,a)=>a.indexOf(x)===i).join('·');
       R(nm+' 자체 W',v(ha),v(hb),{f:'(최소+최대)/2 · '+t(ha)+' → '+t(hb),vt:[ha,hb].some(h=>h.isW&&!h.w)?'x':'g',src,u:'회'})};
     if(c.cls!=='hunter'||A.hand.main.isW||B.hand.main.isW){wRow('주무기','main');wRow('보조','off')}
     if(c.cls==='hunter'||A.hand.ranged.isW||B.hand.ranged.isW)wRow('원거리','ranged');
