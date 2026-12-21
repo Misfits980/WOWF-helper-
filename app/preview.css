@@ -2049,3 +2049,4 @@ details.mbx[open]>summary .cv{transform:rotate(180deg)}
 span.rpp{border-color:var(--line);background:none;font-size:11px;color:var(--mute);padding:4px 6px}
 .rpsm span b{font-size:14px}.rpclr{margin:6px 0 2px}
 @media (min-width:900px){.rprep .rprl button{flex:0 1 auto}}
+@media (min-width:900px){.rpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:0 8px}}

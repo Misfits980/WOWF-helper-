@@ -5357,6 +5357,7 @@ details.mbx[open]>summary .cv{transform:rotate(180deg)}
 span.rpp{border-color:var(--line);background:none;font-size:calc(11px*var(--fs,1));color:var(--mute);padding:4px 6px}
 .rpsm span b{font-size:calc(14px*var(--fs,1))}.rpclr{margin:6px 0 2px}
 @media (min-width:900px){.rprep .rprl button{flex:0 1 auto}}
+@media (min-width:900px){.rpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:0 8px}}
 .gsbtn{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;width:42px;height:42px;padding:0;border-radius:50%;
 background:radial-gradient(circle at 50% 35%,#3a2b17,#140e07 75%);border:2px solid #8a6a30;box-shadow:0 0 0 1px #000,0 2px 6px rgba(0,0,0,.5);color:var(--mute)}
 .gsbtn:active{transform:scale(.95)}
