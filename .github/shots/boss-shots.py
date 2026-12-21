@@ -1,4 +1,4 @@
-"""임시 화면 사진(12/21 셋째): 🎲 레이드 드랍 확률·우두머리별 드랍 테이블 + Wowhead 로 채운 새 레이드 템(장비창) — 올리기 전 이 브랜치 판"""
+"""임시 화면 사진(12/21 넷째): 🎲 레이드 드랍 확률·드랍 테이블 + 새 레이드 템 한글 이름 — 올리기 전 이 브랜치 판"""
 import os
 from playwright.sync_api import sync_playwright
 URL = os.environ.get('SHOT_URL', 'http://localhost:8765/')
