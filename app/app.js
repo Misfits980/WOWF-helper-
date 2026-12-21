@@ -8236,10 +8236,10 @@ function rdPrep(c,rk){const P=D_METH.raid&&D_METH.raid.prep;if(!P||!P.i||!P.i.le
   const row=x=>{const on=!!CK[x[0]];const cl=x[8].length?' · '+x[8].map(k=>RP_CLS[k]||k).join('·'):'';
     return '<div class="rpr'+(on?' on':'')+(x[7]?' alt':'')+'"><button class="rpck" data-a="rpck" data-k="'+rk+':'+x[0]+'" aria-label="챙김 표시">'+(on?'✓':'')+'</button>'
       +'<span class="ic q-c" style="background-image:url('+ICO(x[2])+')"></span><span class="m"><b>'+(x[7]?'<i class="or">또는</i>':'')+esc(x[1])+'</b><small>'+esc(x[6]+cl)+'</small></span>'+price(x)+'</div>'};
-  let body='';RP_KIND.forEach(([k,e,nm,sub])=>{const G=L.filter(x=>x[5]===k);if(!G.length)return;body+='<p class="rdk">'+e+' '+nm+(sub?' <small class="mute">'+sub+'</small>':'')+'</p>'+G.map(row).join('')});
+  let body='';RP_KIND.forEach(([k,e,nm,sub])=>{const G=L.filter(x=>x[5]===k);if(!G.length)return;body+='<p class="rdk">'+e+' '+nm+(sub?' <small class="mute">'+sub+'</small>':'')+'</p><div class="rpg">'+G.map(row).join('')+'</div>'});
   let h='<div class="card rdov rprep"><h3>🧪 준비물 체크 <small class="mute">'+(own?'내 역할':'다른 역할 보기')+'</small></h3>';
   h+='<div class="flt2 rprl">'+RP_ROLE.map(([k,e,nm])=>'<button class="'+(role===k?'on':'')+'" data-a="rprole" data-k="'+k+'">'+e+' '+nm+(k===mine?' ·나':'')+'</button>').join('')+'</div>';
-  h+='<div class="rdsm rpsm"><span><b>✓ '+nOn+'/'+L.length+'</b><small>챙긴 것</small></span><span><b>'+(nP?ahG(tot):'–')+'</b><small>남은 첫째 고른 것 한 개씩</small></span><span><b>'+(hs?nNo:'…')+'</b><small>경매장에 없는 것</small></span></div>';
+  h+='<div class="rdsm rpsm"><span><b>✓ '+nOn+'/'+L.length+'</b><small>챙긴 것</small></span><span><b>'+(nP?esc(goldShort(tot)):'–')+'</b><small>안 챙긴 것 한 개씩 사면</small></span><span><b>'+(hs?nNo:'…')+'</b><small>경매장에 없는 것</small></span></div>';
   h+=body+(nOn?'<button class="btn sm ghost rpclr" data-a="rpclr" data-k="'+rk+'">✓ 모두 지우기</button>':'');
   h+='<p class="mute src">값을 누르면 경매장에서 찾아요 · '+(hs?esc(hs.H.nm||'경매장')+' 최저가 '+ahAge(hs.e.t):'경매장 시세를 받는 중이에요')+' · 「또는」은 첫째 고른 것 대신 쓸 수 있는 것 · 월드 버프는 레이드 안에서 효과가 없어요 · 소모품 공략('+esc(P.d)+') '+mLink(P.u,'원문')+'</p></div>';
   return h}

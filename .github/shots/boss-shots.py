@@ -1,4 +1,4 @@
-"""임시 화면 사진(12/21 여섯째): 🧪 레이드 준비물 체크 + 경매장 시세 — 올리기 전 이 브랜치 판 (60레벨 신성 사제)"""
+"""임시 화면 사진(12/21 일곱째): 🧪 레이드 준비물 체크 + 경매장 시세 — 올리기 전 이 브랜치 판 (60레벨 신성 사제)"""
 import os
 from playwright.sync_api import sync_playwright
 URL = 'http://localhost:8765/'
