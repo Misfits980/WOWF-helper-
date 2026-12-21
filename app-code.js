@@ -1,4 +1,4 @@
-/* vcc5d6a @12/21 07:43 */
+/* vd53f31 @12/21 10:16 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -7,7 +7,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/21 07:43';
+const BUILD='12/21 10:16';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -5480,11 +5480,14 @@ return h+'<button class="btn full" data-a="deok" data-k="'+slug+'">정리하기<
 function dgUps(c,d){const L=c.lv;return dgItems(c,d).filter(it=>usable(it,c)&&it.lv<=Math.max(L,d.hi)).map(it=>({it,b:bestSlot(it,c)})).filter(x=>x.b&&x.b.g>.01)}
 const DG_NOFORG={'alcaz-prison':16620,'blackmaw-hold':16554,'shapers-terrace':16667};
 const DG_IMG=slug=>(typeof DG!=='undefined'&&DG[slug]&&(DG[slug].wy||DG_NOFORG[slug])?'https://wythic.com/dungeons/'+(DG[slug].wy||DG_NOFORG[slug])+'.jpg?v=2':'https://forg.gg/images/wow-forever/dungeons/'+slug+'-loading.webp') ;
-function dgChips(c,cur){const L=c.lv;
+function dgChips(c,cur,rk){const L=c.lv;
 const near=DGS.filter(d=>L>=d.lo&&L<=d.hi).sort((a,b)=>b.fit-a.fit),up=DGS.filter(d=>d.lo>L).sort((a,b)=>a.fit-b.fit),past=DGS.filter(d=>d.hi<L).sort((a,b)=>b.fit-a.fit);
 const grp=(t,arr)=>arr.length?'<span class="dgl">'+t+'</span>'+arr.map(chip).join(''):'';
 const chip=d=>{const inr=L>=d.lo&&L<=d.hi;return '<button class="dchip'+(d.slug===cur?' on':'')+(inr?' near':'')+'" data-a="dgo" data-k="'+d.slug+'"><img src="'+DG_IMG(d.slug)+'" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'dno\',textContent:\'🏰\'}))"><span class="t"><b>'+esc(d.ko)+'</b><small>'+d.lo+'–'+d.hi+(d.soon?' · 🚧 개방 예정':inr?' · 지금':'')+(()=>{const S=dgState(c,d);return S.all?' · ✅ 퀘스트 다 함':S.inLog.length?' · 📜 '+S.inLog.length:''})()+'</small></span></button>'};
-return '<div class="dcw"><button class="dcb l" data-a="dcs" data-k="-1" aria-label="왼쪽">‹</button><div class="dchips">'+grp('지금 레벨',near)+grp('다음 던전',up)+grp('지나간 던전',past)+'</div><button class="dcb r" data-a="dcs" data-k="1" aria-label="오른쪽">›</button></div>'}
+const RK=L>=55?rdKeys():[];
+const rchip=k=>'<button class="dchip rchip'+(k===rk?' on':'')+(L>=60?' near':'')+'" data-a="rgo" data-k="'+k+'">'+rdImg(k)+'<span class="t"><b>'+esc(rdName(k))+'</b><small>60 · 레이드 · 우두머리 '+rdNb(k)+'</small></span></button>';
+const rg=RK.length?'<span class="dgl">1페이즈 레이드</span>'+RK.map(rchip).join(''):'';
+return '<div class="dcw"><button class="dcb l" data-a="dcs" data-k="-1" aria-label="왼쪽">‹</button><div class="dchips">'+(L>=60?rg:'')+grp('지금 레벨',near)+(L>=60?'':rg)+grp('다음 던전',up)+grp('지나간 던전',past)+'</div><button class="dcb r" data-a="dcs" data-k="1" aria-label="오른쪽">›</button></div>'}
 const MCLS={warrior:'전사',paladin:'성기사',hunter:'사냥꾼',rogue:'도적',priest:'사제',shaman:'주술사',mage:'마법사',warlock:'흑마법사',druid:'드루이드'};
 function mFold(k,sum,body,cls){ui.mfo=ui.mfo||{};return '<details class="mfold '+(cls||'')+'" data-k="'+k+'"'+(ui.mfo[k]?' open':'')+'><summary>'+sum+'</summary>'+body+'</details>'}
 function mLink(u,t){return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t||'Method 원문')+'</a>':''}
@@ -5516,7 +5519,7 @@ function t1Go(c,cls,my,ST){const k=typeof rpKey==='function'?rpKey(c):'';const s
 const v=typeof t1Var==='function'?t1Var(cls,sp):null;if(!v)return '';const o=t1SetOf(v);const g=my&&ST[my];
 return '<button class="t1go" data-a="t1go" data-k="'+esc(cls)+'"><span class="t1gi">🏆</span><span class="t1gt"><b>'+esc(o?o.n:v[1])+' · T1 세트 한 벌 보기'+(t1Seen()?'':' <i class="t1new">새로</i>')+'</b>'
 +'<small>'+(g?esc(g[0])+' 증표로 받는 세트 · ':'')+'부위마다 능력치·세트 효과·떨구는 우두머리</small></span><i class="t1ga">›</i></button>'}
-function raidLoot(c,cls){const R=D_METH.raid;const {L,my,ST}=rlList(cls);const V=ui.rl=ui.rl||{};const f=V.f==='a'?'a':'m',v=V.v==='b'?'b':'s';
+function raidLoot(c,cls,only){const R=D_METH.raid;const RL0=rlList(cls),my=RL0.my,ST=RL0.ST;const L=only!=null?RL0.L.filter(o=>o.ri===only):RL0.L; const V=ui.rl=ui.rl||{};const f=V.f==='a'?'a':'m',v=V.v==='b'?'b':'s';
 const S=f==='m'?L.filter(o=>o.m):L.slice().sort((a,b)=>(a.m?a.m:3)-(b.m?b.m:3));const nm=L.filter(o=>o.m).length;raidLoot.t1=0;
 const ch=(k,lb,on)=>'<button class="chip'+(on?' on':'')+'" data-a="rlv" data-k="'+esc(k)+'" aria-pressed="'+!!on+'">'+lb+'</button>';
 const what=o=>o.k==='T1 증표'?'🎟 '+o.t+' 증표'+(ST[o.x[3]]?' → '+ST[o.x[3]][0]+' T1 ('+(ST[o.x[3]][1]||[]).map(x=>(CINFO[x]||[x])[0]).join('·')+')':''):o.k==='무기'||o.k==='기타'?o.t:o.k+(o.t?' '+o.t:'');
@@ -5526,9 +5529,9 @@ if(v==='s'){const n={};S.forEach(o=>n[o.k]=(n[o.k]||0)+1);const K=RL_ORD.filter(
 h+='<div class="chips wr rlsl">'+K.map(k=>ch('s:'+k,esc(k)+' <small>'+n[k]+'</small>',k===s)).join('')+'</div>'
 +(s==='T1 증표'?(raidLoot.t1=1,t1Go(c,cls,my,ST)):'')
 +'<ul class="mlist rll">'+S.filter(o=>o.k===s).map(o=>row(o,false)).join('')+'</ul>'}
-else{const ri=R.r[V.r]?+V.r:0;
-h+='<div class="chips wr rlsl">'+R.r.map((r,i)=>ch('r:'+i,esc(r.n)+' <small>'+S.filter(o=>o.ri===i).length+'</small>',i===ri)).join('')+'</div>'
-+(R.r[ri].p||R.r[ri].loc?'<p class="note rlri">🏰 '+esc(R.r[ri].n)+(R.r[ri].p?' · '+R.r[ri].p+'인':'')+(R.r[ri].loc?' · '+esc(R.r[ri].loc):'')+'</p>':'')
+else{const ri=only!=null?only:R.r[V.r]?+V.r:0;
+h+=(only==null?'<div class="chips wr rlsl">'+R.r.map((r,i)=>ch('r:'+i,esc(r.n)+' <small>'+S.filter(o=>o.ri===i).length+'</small>',i===ri)).join('')+'</div>':'')
++(only==null&&(R.r[ri].p||R.r[ri].loc)?'<p class="note rlri">🏰 '+esc(R.r[ri].n)+(R.r[ri].p?' · '+R.r[ri].p+'인':'')+(R.r[ri].loc?' · '+esc(R.r[ri].loc):'')+'</p>':'')
 +R.r[ri].b.map((b,bi)=>{const I=S.filter(o=>o.ri===ri&&o.bi===bi).sort((a,z)=>RL_ORD.indexOf(a.k)-RL_ORD.indexOf(z.k));const mt=I.find(o=>o.x[3]&&o.x[3]===my);
 const sum='<b>'+esc(b.n)+'</b> <small class="mute">'+(f==='m'?'내 것 ':'')+I.length+'개</small>'+(mt?' <small class="mtag">내 T1 '+esc(mt.t)+'</small>':'');
 const mg=mbRaidIdx(R.r[ri],b);const go=mg?'<button class="lnk mbgo2" data-a="mbrgo" data-k="'+mg[0]+':'+mg[1]+'">⚔️ 이 우두머리 공략 보기 ›</button>':'';
@@ -5747,7 +5750,8 @@ const was=ui.dg;if(ui.dg&&ui.dga&&ui.dga[0]===ui.dg&&ui.dga[1]!==L&&!((c.dk||{})
 if((!ui.dg||!DG[ui.dg])&&dgRunOf(c))ui.dg=dgRunOf(c);
 if(!ui.dg||!DG[ui.dg]){const n=dgNow(L).sort((a,b)=>b.fit-a.fit);ui.dg=(n[0]||DGS.slice().sort((a,b)=>Math.abs(a.fit-L)-Math.abs(b.fit-L))[0]).slug;ui.dga=[ui.dg,L];if(was&&was!==ui.dg){ui.stopen={};ui.dfloor=0}}
 {const rn=dgRunOf(c),pv=c.id+'|'+ui.dg;if(ui._dgPv&&ui._dgPv!==pv){ui.stopen={};ui.dfloor=0;if(rn&&ui.dg===rn)ui.dtab='route'}ui._dgPv=pv}
-return (L>=55?mbRaid(c):'')+dgChips(c,ui.dg)+dgDetail(c,DG[ui.dg])+(L>=55?methRaid(c):'')}
+const rk=L>=55&&ui.rsel&&rdRi(ui.rsel)>=0?ui.rsel:null;
+return dgChips(c,rk?null:ui.dg,rk)+(rk?rdDetail(c,rk):dgDetail(c,DG[ui.dg]))}
 const BIMG={};{const nz=x=>String(x||'').replace(/[\s:·,'"!.\-]/g,'').replace(/의/g,'');D_BOSS.split('\n').filter(Boolean).forEach(l=>{const [dn,bn,u]=l.split('|');(BIMG[nz(dn)]=BIMG[nz(dn)]||[]).push({n:nz(bn),u})});
 window.bossImg=(d,boss,i)=>{const on=d.old||d.ko;const L=BIMG[nz(d.ko)]||BIMG[nz(on)]||BIMG[nz(on.split(':')[0])]||[];const f=L.find(x=>x.n&&(x.n===nz(boss)||x.n.includes(nz(boss))||nz(boss).includes(x.n)));return f?f.u:(L.length===d.bosses.length&&!on.includes(':')&&L[i]?L[i].u:'')}}
 function statTop(it,c,n){const w=wOf(c);return Object.keys(it.st).filter(k=>STAT_KO[k]&&k!=='armor'&&!SHDUP(k,it.st)).sort((a,b)=>(w[b]||0)*it.st[b]-(w[a]||0)*it.st[a]).slice(0,n||3).map(k=>STAT_KO[k].replace('무기 초당 공격력','DPS')+' '+(k==='dps'?it.st[k].toFixed(1):'+'+Math.round(it.st[k]))).join(' · ')}
@@ -6768,6 +6772,84 @@ if(G){body+='<div class="ready mbrr">'+mbRoles(me)+'<small class="mute">'+RNM[me
 +G.b.map((b,i)=>mbCard(c,b,'mbr:'+rk+':'+i,'mbr-'+rk+'-'+i,i+1,'',me,'🐉')).join('')
 +'<p class="mute src">Method 레이드 우두머리 글을 우리 말로 짧게 옮겼어요 · 우두머리 한글 이름은 와포 한글 도감 · 패치로 달라질 수 있어요 · '+mLink(G.u)+'</p>'}}}
 return '<div class="card ktip kmeth krl mbrd">'+mFold('mbraid','<b>⚔️ 1페이즈 레이드 우두머리 공략</b> <small class="mute">Method · '+K.map(k=>esc(MBRN[k][0])+' '+D_MBS.raid[k].length).join(' · ')+'</small>',body)+'</div>'}
+const RD_ICO={'hyjal-summit':'spell_nature_tranquility','barrow-deeps':'inv_misc_gem_amethyst_02','onyxias-lair':'inv_misc_head_dragon_01'};
+function rdRi(rk){const R=typeof D_METH!=='undefined'&&D_METH.raid;const m=MBRN[rk];if(!R||!R.r||!m)return -1;return R.r.findIndex(r=>r.en===m[1]||r.n===m[0])}
+function rdKeys(){return Object.keys(MBRN).filter(k=>rdRi(k)>=0)}
+function rdName(rk){const r=D_METH.raid.r[rdRi(rk)];return (r&&r.n)||MBRN[rk][0]}
+function rdNb(rk){const L=typeof D_MBS!=='undefined'&&D_MBS.raid&&D_MBS.raid[rk];if(L&&L.length)return L.length;const r=D_METH.raid.r[rdRi(rk)];return r?r.b.length:0}
+function rdImg(rk,hero){const ic=ICO(RD_ICO[rk]||'inv_misc_head_dragon_01');return '<img src="https://forg.gg/images/wow-forever/raids/'+rk+'-loading.webp" alt="" loading="lazy" onerror="'+(hero?'this.remove()':'if(this.dataset.f)this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'dno\',textContent:\'🐉\'}));else{this.dataset.f=1;this.src=\''+ic+'\'}')+'">'}
+function rdDetail(c,rk){const R=D_METH.raid,ri=rdRi(rk),r=R.r[ri],m=MBRN[rk];const hasMB=!!(typeof D_MBS!=='undefined'&&D_MBS.raid&&(D_MBS.raid[rk]||[]).length);
+const LS=rdLootSum(c,ri);
+let h='<div class="wrap"><div class="dhero2 rhero">'+rdImg(rk,1)+'<div class="dt"><h2>'+esc(r.n||m[0])+'</h2><small>'+esc(r.en||m[1])+'</small><div class="meta"><span class="pill lvp">Lv 60</span><span class="pill">⚔️ '+(r.p?r.p+'인 ':'')+'공격대</span>'+(r.loc?'<span class="pill"><span class="ic" style="background-image:url('+ICO('inv_misc_map_01')+')"></span>'+esc(r.loc)+'</span>':'')+'<span class="pill"><span class="ic" style="background-image:url('+ICO('inv_misc_bone_humanskull_01')+')"></span>보스 '+rdNb(rk)+'</span></div></div></div>';
+const T=[...(hasMB?[['guide','inv_misc_map02','공략',''],['boss','inv_misc_bone_humanskull_01','보스','']]:[]),['loot','inv_misc_bag_10','템',LS.nG?'⭐'+LS.nG:'']];
+const rt=T.some(x=>x[0]===ui.rtab)?ui.rtab:T[0][0];if(rt!=='loot'&&!MB)mbLoad();
+h+='<div class="tabs3'+(T.length===2?' t2':'')+'">'+T.map(x=>'<button class="'+(rt===x[0]?'on':'')+'" data-a="rtab" data-k="'+x[0]+'"><span class="ic" style="background-image:url('+ICO(x[1])+')"></span>'+x[2]+(x[3]?' <em>'+x[3]+'</em>':'')+'</button>').join('')+'</div>';
+if(rt==='guide')return h+rdGuide(c,rk,ri)+'</div>';
+if(rt==='boss')return h+rdBoss(c,rk)+'</div>';
+return h+rdLoot(c,rk,ri)+'</div>'}
+function rdOrd(G){const ov=G.ov;const O=ov&&ov.o?ov.o.map(([en])=>G.b.findIndex(b=>b.en===en)).filter(i=>i>=0):[];G.b.forEach((b,i)=>{if(!O.includes(i))O.push(i)});return O}
+const RD_KI={저항:'🛡️',소모품:'🧪',구성:'👥',버프:'✨',기타:'💡'};
+function rdGuide(c,rk,ri){if(!MB)return mbWait();const G=(MB.raid||{})[rk];if(!G)return '<p class="empty-st">이 레이드는 공략이 아직 없어요.</p>';const ov=G.ov||{g:[],w:[],o:[],k:[],n:[]};
+const gm={};ov.g.forEach(([k,v])=>{(gm[k]=gm[k]||[]).push(v)});const TOP=[['👥','인원'],['🔄','초기화'],['📍','위치'],['🚪','들어가는 법']];
+const TR=/^(입구|가는 길|비행|가까운 비행|조율|잠긴 문|브로치|유령|숨은|마지막 구역|구조)/;
+let h='<div class="card rdov"><h3>🧭 한눈에</h3><div class="rdfx">'+TOP.filter(x=>gm[x[1]]).map(x=>'<div class="rdf"><span class="e">'+x[0]+'</span><span class="m"><small>'+x[1]+'</small><b>'+esc(gm[x[1]].join(' · '))+'</b></span></div>').join('')+'</div>';
+const tr=ov.g.filter(([k])=>TR.test(k));
+if(tr.length)h+=mFold('rdtr:'+rk,'<b>🗺️ 가는 길·여는 법</b> <small class="mute">'+tr.length+'가지</small>','<ul class="rdl">'+tr.map(([k,v])=>'<li><b>'+esc(k)+'</b><span>'+esc(v)+'</span></li>').join('')+'</ul>','rdfo');
+h+='</div>';
+const me=myRole(c);const MY=rdMine(c,rk,ri);const O=rdOrd(G);const note={};ov.o.forEach(([en,t])=>note[en]=t);
+const lv=b=>{const m=(b.i||[]).join(' ').match(/난이도\s*(\d)\s*\/\s*5/);return m?+m[1]:0};
+const comp=b=>{const m=(b.i||[]).join(' ').match(/탱\s*([\d~]+)\s*·\s*힐\s*([\d~]+)\s*·\s*딜\s*([\d~]+)/);return m?'탱'+m[1]+'·힐'+m[2]+'·딜'+m[3]:''};
+const tm=b=>{const m=(b.i||[]).join(' ').match(/(\d+(?:~\d+)?)\s*분/);return m?m[1]+'분':''};
+const row=(i,no)=>{const b=G.b[i];const L=lv(b),cp=comp(b),t=tm(b),y=MY[i]||{};
+return '<button class="rdo" data-a="mbrgo" data-k="'+rk+':'+i+'"><span class="no">'+no+'</span><span class="m"><b>'+esc(b.ko)+'</b>'+(note[b.en]?'<small>'+esc(note[b.en])+'</small>':'')
++'<span class="tg">'+(L?'<i class="lv lv'+L+'">난이도 '+L+'/5</i>':'')+(cp?'<i>'+cp+'</i>':'')+(t?'<i>⏱ '+t+'</i>':'')+(y.t1&&y.t1.length?'<i class="t1">🎟 내 T1 '+esc(y.t1.join('·'))+'</i>':'')+(y.up?'<i class="up">⬆ 바꿀 템 '+y.up+'</i>':'')+'</span></span><span class="go">›</span></button>'};
+const pos={};O.forEach((i,n)=>pos[i]=n+1);let body='';
+if(ov.w.length){const used=new Set();ov.w.forEach(([wn,mem])=>{const M=mem.split('·').map(x=>x.trim());const I=O.filter(i=>M.includes(G.b[i].ko)&&!used.has(i));I.forEach(i=>used.add(i));if(I.length)body+='<p class="rdw">'+esc(wn)+'</p>'+I.map(i=>row(i,pos[i])).join('')});
+const rest=O.filter(i=>!used.has(i));if(rest.length)body+='<p class="rdw">그 밖</p>'+rest.map(i=>row(i,pos[i])).join('')}
+else body=O.map(i=>row(i,pos[i])).join('');
+h+='<div class="card rdov"><h3>⚔️ 잡는 순서 <small class="mute">누르면 그 우두머리 공략</small></h3>'+body+'<p class="mute rdlg">'+RNM[me]+' 기준 · 🎟 내 T1 증표가 나오는 곳 · ⬆ 지금 장비보다 좋은 템 수</p></div>';
+if(ov.k.length){const K={};ov.k.forEach(([k,v])=>{(K[k]=K[k]||[]).push(v)});
+h+='<div class="card rdov"><h3>🎒 준비하기</h3>'+Object.keys(K).map(k=>'<p class="rdk">'+(RD_KI[k]||'•')+' '+esc(k)+'</p><ul class="rdl">'+K[k].map(v=>'<li><span>'+esc(v)+'</span></li>').join('')+'</ul>').join('')+'</div>'}
+const rest=ov.g.filter(([k])=>!TOP.some(x=>x[1]===k)&&!TR.test(k));
+if(rest.length)h+='<div class="card rdov">'+mFold('rdmore:'+rk,'<b>📌 알아 둘 것</b> <small class="mute">'+rest.map(x=>x[0]).filter((x,i,a)=>a.indexOf(x)===i).slice(0,4).join('·')+'…</small>','<ul class="rdl">'+rest.map(([k,v])=>'<li><b>'+esc(k)+'</b><span>'+esc(v)+'</span></li>').join('')+'</ul>','rdfo')+'</div>';
+h+='<p class="mute src">Method 레이드 목록·우두머리 글'+(ov.n.length?' · 그 밖은 '+esc([...new Set(ov.n.join(' ').match(/warcrafttavern|icy-veins|conquestcapped|mobalytics|wowhead|timesaver|endgametools|forevermeta|finalboss|kami-labs/g)||[])].join('·'))+' 공략에서 보충':'')+' · 패치로 달라질 수 있어요 · '+mLink(ov.u||G.u)+'</p>';
+return h}
+function rdEv(c,x,my,ST){const it=IT.get(+x[0]);const st=!!(it&&it.st&&Object.keys(it.st).length);let b=null,use=false;if(st){use=usable(it,c);if(use){b=bestSlot(it,c);if(!(b&&b.g>.01))b=null}}return {x,it:st?it:null,use,b,tk:x[3]?{mine:x[3]===my,set:ST[x[3]]}:null}}
+function rdLootSum(c,ri){const R=D_METH.raid,r=R.r[ri];if(!r)return {nG:0};const {my,ST}=rlList(c.cls);let nG=0;r.b.forEach(b=>b.i.forEach(x=>{const e=rdEv(c,x,my,ST);if(e.b||(e.tk&&e.tk.mine))nG++}));return {nG}}
+function rdMine(c,rk,ri){const R=D_METH.raid,r=R.r[ri];const {my,ST}=rlList(c.cls);const out={};r.b.forEach(b=>{const g=mbRaidIdx(r,b);if(!g||g[0]!==rk)return;const o=out[g[1]]=out[g[1]]||{t1:[],up:0};
+b.i.forEach(x=>{const e=rdEv(c,x,my,ST);if(e.tk&&e.tk.mine)o.t1.push(((x[2]||'').split(' ')[0])||'증표');else if(e.b)o.up++})});return out}
+function rdLoot(c,rk,ri){const R=D_METH.raid,r=R.r[ri];const RL=rlList(c.cls),my=RL.my,ST=RL.ST;const lf=ui.rlf==='mine'||ui.rlf==='all'?ui.rlf:'good';const KO=(R.ko||{}),BK=(D_METH.bis||{}).rk||{},BKO=(D_METH.bis||{}).ko||{};
+const mOf=new Map();RL.L.forEach(o=>{if(o.ri===ri)mOf.set(o.x,o)});const w=wOf(c);
+const why=(it,b)=>{const cur=eqIt(c,b.s);return Object.keys(it.st).filter(k=>STAT_KO[k]&&(w[k]||0)>0&&!SHDUP(k,it.st)).map(k=>[k,(it.st[k]||0)-((cur&&cur.st[k])||0)]).filter(x=>x[1]>0).sort((x,y)=>y[1]*(w[y[0]]||0)-x[1]*(w[x[0]]||0)).slice(0,2).map(([k,v])=>STAT_KO[k].replace('무기 초당 공격력','DPS')+' +'+(k==='dps'?v.toFixed(1):Math.round(v))).join(' · ')};
+const val=e=>(e.tk&&e.tk.mine?1e6:0)+(e.b?e.b.g:0);
+const ord=(()=>{const G=MB&&MB.raid&&MB.raid[rk];const P={};if(G)rdOrd(G).forEach((i,n)=>P[i]=n);return P})();
+const B=r.b.map((b,bi)=>{const E=b.i.map(x=>Object.assign(rdEv(c,x,my,ST),{o:mOf.get(x)}));const good=E.filter(e=>e.b||(e.tk&&e.tk.mine)).sort((p,q)=>val(q)-val(p));
+const mine=E.filter(e=>good.includes(e)||(e.o&&e.o.m&&!(e.it&&!e.use))).sort((p,q)=>val(q)-val(p));const g=mbRaidIdx(r,b);return {b,bi,E,good,mine,g,o:g&&ord[g[1]]!=null?ord[g[1]]:99+bi}}).sort((x,y)=>x.o-y.o);
+const all=B.flatMap(x=>x.E);const nUp=all.filter(e=>e.b).length,nT1=all.filter(e=>e.tk&&e.tk.mine).length,nUnk=B.flatMap(x=>x.mine).filter(e=>!e.it&&!e.tk).length,nG=nUp+nT1,nM=B.reduce((n,x)=>n+x.mine.length,0);
+const top=all.filter(e=>e.b).sort((p,q)=>q.b.g-p.b.g)[0];const bossOf=e=>(B.find(x=>x.E.includes(e))||{b:{n:''}}).b.n;
+const nmOf=x=>{const k=KO[x[0]]||BK[x[0]];return k?k[0]:BKO[x[0]]||x[1]||'#'+x[0]};const icOf=x=>{const k=KO[x[0]]||BK[x[0]];return k&&k[1]?ICO(k[1]):''};
+const tile=e=>{const x=e.x;
+if(e.tk)return '<div class="ci rdt'+(e.tk.mine?' best':' no')+'">'+(icOf(x)?'<span class="ic q-e" style="background-image:url('+icOf(x)+')"></span>':'<span class="ic">🎟</span>')+'<span class="m"><b class="qe">'+esc(nmOf(x))+'</b><small>🎟 '+esc((e.o&&e.o.t)||'')+' 증표'+(e.tk.set?' → '+esc(e.tk.set[0])+' T1':'')+'</small></span>'+(e.tk.mine?'<em class="g">내 T1</em>':'')+'</div>';
+if(e.it){const it=e.it,b=e.b,wy=b?why(it,b):'';return '<button class="ci'+(b&&top&&top===e?' best':'')+(e.use?'':' no')+'" data-a="'+(b?'cmpq':'info')+'" data-k="'+(b?b.s+':'+it.id:it.id)+'">'+itIcon(it)+'<span class="m"><b class="q'+it.q+'">'+wishMark(c,it.id)+esc(it.nm)+'</b><small>'+esc((SL_KO[it.sl]||'')+(e.use?'':' · 못 씀'))+'</small>'+(b&&wy?'<small class="why">'+esc(wy)+'</small>':'')+'</span>'+(b?'<em class="g">+'+Math.round(b.g)+'</em>':'')+'</button>'}
+return '<div class="ci rdu">'+(icOf(x)?'<span class="ic" style="background-image:url('+icOf(x)+')"></span>':'<span class="ic">❔</span>')+'<span class="m"><b>'+esc(nmOf(x))+'</b><small>'+esc((x[2]||'').replace(/^장착 무기 /,''))+' · 능력치 아직 몰라요</small></span></div>'};
+let h='';
+if(top)h+='<button class="lsum" data-a="cmpq" data-k="'+top.b.s+':'+top.it.id+'">'+itIcon(top.it)+'<span class="m"><b class="q'+top.it.q+'">'+esc(top.it.nm)+'</b><small>이 레이드 최고 · '+esc(bossOf(top))+' · '+esc(SL_KO[top.it.sl]||'')+'</small>'+(why(top.it,top.b)?'<small class="why">'+esc(why(top.it,top.b))+' 덕분</small>':'')+'</span><span class="g">+'+Math.round(top.b.g)+'</span></button>';
+h+='<div class="rdsm"><span><b>🎟 '+nT1+'</b><small>내 T1 증표</small></span><span><b>⬆ '+nUp+'</b><small>지금보다 좋은 템</small></span><span><b>❔ '+nUnk+'</b><small>능력치 미공개 내 템</small></span></div>';
+if(nT1)h+=t1Go(c,c.cls,my,ST);
+h+='<div class="flt2">'+[['good','⭐ 챙길 것 '+nG],['mine','내 것 전부 '+nM],['all','전부 '+all.length]].map(x=>'<button class="'+(lf===x[0]?'on':'')+'" data-a="rlf" data-k="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>';
+h+=B.map(x=>{const show=lf==='good'?x.good:lf==='mine'?x.mine:x.E.slice().sort((p,q)=>val(q)-val(p)||(x.mine.includes(q)-x.mine.includes(p)));const t1=x.good.filter(e=>e.tk&&e.tk.mine);
+return '<div class="bs2"><div class="h"><span class="por">🐉</span><span class="m"><b>'+esc(x.b.n)+'</b><small>'+(x.g?(x.o+1)+'번째 · ':'')+'드랍 '+x.E.length+(t1.length?' · 🎟 내 T1 '+esc(t1.map(e=>(e.o&&e.o.t)||'').join('·')):'')+'</small></span><span class="cnt'+(x.good.length?'':' none')+'">'+(x.good.length?'챙길 것 '+x.good.length:'챙길 것 없음')+'</span></div>'
++(show.length?'<div class="dgg2">'+show.map(tile).join('')+'</div>':'')+(x.g?'<button class="lnk mbgo2" data-a="mbrgo" data-k="'+x.g[0]+':'+x.g[1]+'">⚔️ 이 우두머리 공략 보기 ›</button>':'')+'</div>'}).join('');
+h+='<div class="card ktip kmeth krl rdloot">'+t1How(c)+mFold('rdall:'+rk,'<b>📋 부위별로 전부 보기</b> <small class="mute">머리·어깨·반지… 부위마다</small>',raidLoot(c,c.cls,ri))
++'<button class="lnk rlgo" data-a="mgo" data-k="gear:raid">내 특성 적중 목표 · 레이드 전 BiS는 장비 탭 「레이드」 ›</button>'
++'<p class="mute src">⬆ = 지금 낀 장비와 비교한 점수(템 탭과 같은 기준) · 능력치가 아직 안 나온 템은 점수가 없어요 · '+(R.note?esc(R.note)+' · ':'')+'Method 1페이즈 레이드 전리품('+esc(R.d)+') · 떨어질 확률은 아직 어느 도감에도 없어요 · '+mLink(R.u)+'</p></div>';
+return h}
+function rdBoss(c,rk){if(!MB)return mbWait();const G=(MB.raid||{})[rk];if(!G)return '<p class="empty-st">이 레이드는 Method 공략이 아직 없어요.</p>';const me=myRole(c);
+const keys=G.b.map((b,i)=>'mbr:'+rk+':'+i);const allOpen=keys.every(k=>ui.mfo&&ui.mfo[k]);
+let h='<div class="card ready2 mbtop"><div class="ready">'+mbRoles(me)+'<div class="mbhd"><b>📘 Method 우두머리 공략</b><small>우두머리 '+G.b.length+'명 · '+RNM[me]+' 기준으로 내 일을 초록색으로 보여 줘요</small></div></div></div>';
+h+='<div class="tlh mbtl"><b>우두머리마다</b><small>눌러서 펼치기</small><button class="btn sm ghost" data-a="mball" data-k="raid:'+rk+'">'+(allOpen?'모두 접기':'모두 펼치기')+'</button></div>';
+h+=rdOrd(G).map((i,n)=>mbCard(c,G.b[i],keys[i],'mbr-'+rk+'-'+i,n+1,'',me,'🐉')).join('');
+return h+'<p class="mute src">Method 레이드 우두머리 글을 우리 말로 짧게 옮겼어요 · 우두머리 한글 이름은 와포 한글 도감 · 패치로 달라질 수 있어요 · '+mLink(G.u)+'</p>'}
 function mbRaidIdx(r,b){const rk=Object.keys(MBRN).find(k=>MBRN[k][1]===r.en||MBRN[k][0]===r.n);const L=rk&&typeof D_MBS!=='undefined'&&D_MBS.raid&&D_MBS.raid[rk];if(!L)return null;const i=L.findIndex(x=>mbNz(x)===mbNz(b.en||b.n));return i>=0?[rk,i]:null}
 function bossTacOnly(g){return '<ol class="route">'+Object.entries(g.boss).map(([nm,b],i)=>'<li class="rs boss"><span class="no">'+(i+1)+'</span><div class="rb2"><div class="rt3"><b>'+esc(nm)+'</b></div>'+(b.tac?'<ul class="roles">'+roleLines(b.tac)+'</ul>':'')+'</div></li>').join('')+'</ol>'}
 function dgQBanner(c,d){const S=dgState(c,d);if(!S.Q.length)return '';const notTaken=S.Q.filter(q=>dqPick(c,d,q)).length;
@@ -8117,10 +8199,10 @@ if(a==='msok'){c.ms=c.ms||{};c.ms[k]=c.ms[k]?0:1;save(); if(c.ms[k]){const id=c.
 if(a==='trn'){c.trn=c.lv;save();toast('교관에서 배운 걸로 표시했어요');rerender(true);return}
 if(a==='drole'){c.drole=k;save();rerender(true);return}
 if(a==='mbgo'){const d=DG[ui.dg];if(!d)return;ui.dtab='boss';ui.mfo=ui.mfo||{};ui.mfo['mb:'+d.slug+':'+k]=true;rerender(true);requestAnimationFrame(()=>{const e=document.getElementById('mb-'+d.slug+'-'+k);if(e)e.scrollIntoView({block:'start'})});return}
-if(a==='mball'){const G=MB&&MB.dg&&MB.dg[k];if(!G)return;ui.mfo=ui.mfo||{};const K=G.b.map((b,i)=>'mb:'+k+':'+i);const on=!K.every(x=>ui.mfo[x]);K.forEach(x=>ui.mfo[x]=on);rerender(true);return}
+if(a==='mball'){const rr=String(k).startsWith('raid:')?k.slice(5):null;const G=MB&&(rr?MB.raid&&MB.raid[rr]:MB.dg&&MB.dg[k]);if(!G)return;ui.mfo=ui.mfo||{};const K=G.b.map((b,i)=>(rr?'mbr:'+rr:'mb:'+k)+':'+i);const on=!K.every(x=>ui.mfo[x]);K.forEach(x=>ui.mfo[x]=on);rerender(true);return}
 if(a==='mbretry'){mbLoad(true);rerender(true);return}
 if(a==='mbr'){ui.mbr=k;rerender(true);return}
-if(a==='mbrgo'){const [rk,i]=k.split(':');ui.mbr=rk;ui.mfo=ui.mfo||{};ui.mfo.mbraid=true;ui.mfo['mbr:'+rk+':'+i]=true;rerender(true);requestAnimationFrame(()=>{const e=document.getElementById('mbr-'+rk+'-'+i);if(e)e.scrollIntoView({block:'start'})});return}
+if(a==='mbrgo'){const [rk,i]=k.split(':');ui.mbr=rk;ui.mfo=ui.mfo||{};ui.mfo.mbraid=true;ui.mfo['mbr:'+rk+':'+i]=true; ui.tab='dungeon';ui.rsel=rk;ui.rtab='boss';ui.sheet=null;render();requestAnimationFrame(()=>{const e=document.getElementById('mbr-'+rk+'-'+i);if(e)e.scrollIntoView({block:'start'})});return}
 if(a==='bo'){ui.bopen=ui.bopen||{};const cur=b.closest('.st').classList.contains('open');ui.bopen[k]=!cur;rerender(true);return}
 if(a==='mh'){ui.mhopen=ui.mhopen||{};const cur=b.closest('.st').classList.contains('open');ui.mhopen[k]=!cur;rerender(true);return}
 if(a==='myprof'){c.profs=c.profs||[];const i=c.profs.indexOf(k);if(i>=0)c.profs.splice(i,1);else{c.profs.push(k);if(c.profs.length>2&&!['요리','응급치료','낚시'].includes(k)){const pri=c.profs.filter(x=>!['요리','응급치료','낚시'].includes(x));if(pri.length>2)c.profs.splice(c.profs.indexOf(pri[0]),1)}}
@@ -8139,8 +8221,11 @@ if(a==='qsclr'){ui.qsrch='';render();return}
 if(a==='hub'){ui.hopen=ui.hopen||{};const st=b.closest('.st');const cur=st?st.classList.contains('open'):!!ui.hopen[k];ui.hopen[k]=!cur;rerender(true);return}
 if(a==='mzgo'){ui.tab='quest';ui.qmode='map';ui.mc=k.split('|')[0];ui.mz=k;ui.mf='all';ui.sheet=null;render();window.scrollTo(0,0);return}
 if(a==='goz'){ui.tab='quest';ui.qmode='map';ui.mz='?|'+k;ui.mc=null;ui.mf='near';ui.sheet=null;render();window.scrollTo(0,0);return}
-if(a==='dgo'){const fromChip=b.classList.contains('dchip');const sx=fromChip?document.querySelector('.dchips').scrollLeft:0;ui.tab='dungeon';if(ui.dg!==k){ui.stopen={};ui.dfloor=0}ui.dg=k; if(b.dataset.t){ui.dtab=b.dataset.t;const c0=me();if(c0)ui._dgPv=c0.id+'|'+k}ui.dga=null;ui.sheet=null;render();window.scrollTo(0,0);if(b.dataset.t)dtabTop(true);const dc=document.querySelector('.dchips');if(dc){if(fromChip)dc.scrollLeft=sx;else{const on=dc.querySelector('.on');if(on)dc.scrollLeft=on.offsetLeft-20}}return}
-if(a==='dgback'){ui.dg=null;render();window.scrollTo(0,0);return}
+if(a==='rgo'){const fromChip=b.classList.contains('dchip');const sx=fromChip?document.querySelector('.dchips').scrollLeft:0;ui.tab='dungeon';if(ui.rsel!==k)ui.rtab=null;ui.rsel=k;if(b.dataset.t)ui.rtab=b.dataset.t;ui.sheet=null;render();window.scrollTo(0,0);const dc=document.querySelector('.dchips');if(dc){if(fromChip)dc.scrollLeft=sx;else{const on=dc.querySelector('.on');if(on)dc.scrollLeft=on.offsetLeft-20}}return}
+if(a==='rtab'){ui.rtab=k;rerender(true);dtabTop();return}
+if(a==='rlf'){ui.rlf=k;rerender(true);return}
+if(a==='dgo'){ui.rsel=null;const fromChip=b.classList.contains('dchip');const sx=fromChip?document.querySelector('.dchips').scrollLeft:0;ui.tab='dungeon';if(ui.dg!==k){ui.stopen={};ui.dfloor=0}ui.dg=k; if(b.dataset.t){ui.dtab=b.dataset.t;const c0=me();if(c0)ui._dgPv=c0.id+'|'+k}ui.dga=null;ui.sheet=null;render();window.scrollTo(0,0);if(b.dataset.t)dtabTop(true);const dc=document.querySelector('.dchips');if(dc){if(fromChip)dc.scrollLeft=sx;else{const on=dc.querySelector('.on');if(on)dc.scrollLeft=on.offsetLeft-20}}return}
+if(a==='dgback'){ui.dg=null;ui.rsel=null;render();window.scrollTo(0,0);return}
 if(a==='dgf'){ui.dgf=k;rerender(true);return}
 if(a==='upf'){ui.upf=k||null;rerender(true);return}
 if(a==='qtab'){ui.qtab=k;rerender(true);return}

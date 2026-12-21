@@ -2002,3 +2002,27 @@ details.mbx[open]>summary .cv{transform:rotate(180deg)}
 .mbk.k-magic,.mbk.k-curse,.mbk.k-poison,.mbk.k-disease,.mbk.k-purge{border-color:#8a5cd6;color:#c9a8ff}.mbk.k-int{border-color:#c9a227;color:#e7c76a}
 .mbk.k-fear,.mbk.k-root,.mbk.k-tranq{border-color:#3f8fcf;color:#8cc4f0}.mbk.k-m{border-color:var(--gold2);color:var(--gold)}
 .mbcn{margin:4px 0 0;font-size:11.5px;color:var(--mute);line-height:1.45}
+/* ⚔ 레이드 상세 (12/21 레이드도 던전처럼) */
+.tabs3.t2{grid-template-columns:repeat(2,1fr)}
+.dchip.rchip img{object-fit:cover}
+.dhero2.rhero{min-height:110px}
+/* ⚔ 레이드 공략 칸·템 칸 (12/21) */
+.rdov h3{margin:0 0 8px;font-size:15px}.rdov h3 small{font-weight:400;font-size:11.5px}
+.rdfx{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.rdf{display:flex;gap:8px;align-items:flex-start;padding:8px 9px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.rdf .e{font-size:18px;line-height:1.2}.rdf .m{display:flex;flex-direction:column;min-width:0;line-height:1.35}.rdf small{font-size:11px;color:var(--mute)}.rdf b{font-size:12.5px;font-weight:600}
+.rdl{list-style:none;margin:4px 0 0;padding:0}.rdl li{display:flex;gap:8px;padding:6px 2px;border-bottom:1px dashed var(--line);font-size:12.5px;line-height:1.45}.rdl li:last-child{border-bottom:0}
+.rdl li b{flex:none;min-width:72px;color:var(--gold);font-weight:700;font-size:12px}
+.rdk{margin:10px 0 2px;font-weight:700;font-size:13px;color:#e9dcc0}
+.rdw{margin:10px 2px 4px;font-size:12px;font-weight:700;color:var(--gold)}
+.rdo{display:flex;align-items:center;gap:10px;width:100%;margin:4px 0;padding:9px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--line);color:inherit;font-family:inherit;text-align:left;cursor:pointer}
+.rdo .no{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#3a2c16;color:var(--gold);font-weight:800;font-size:12.5px}
+.rdo .m{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.rdo .m b{font-size:14px}.rdo .m small{font-size:11.5px;color:var(--mute);line-height:1.4}
+.rdo .tg{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}.rdo .tg i{font-style:normal;font-size:10.5px;padding:1px 6px;border-radius:7px;background:var(--panel);border:1px solid var(--line);color:#d8ccb2}
+.rdo .tg i.lv4,.rdo .tg i.lv5{border-color:#7a3a2c;color:#f0a58f}.rdo .tg i.lv3{border-color:#6b5a2a;color:#e8cd7a}.rdo .tg i.t1{border-color:#6a4f9a;color:#c9a8ff}.rdo .tg i.up{border-color:#4f7a3c;color:var(--good)}
+.rdo .go{flex:none;color:var(--mute);font-size:18px}
+.rdlg{margin:6px 2px 0;font-size:11px}
+.rdsm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 8px}.rdsm span{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}.rdsm b{font-size:16px}.rdsm small{font-size:10.5px;color:var(--mute);text-align:center}
+.ci.rdt,.ci.rdu{cursor:default}.ci .ic{display:flex;align-items:center;justify-content:center;background-size:cover;border-radius:7px}
+.bs2 .mbgo2{display:block;margin:0 12px 10px}
+.mfold.rdfo{margin-top:8px}
