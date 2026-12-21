@@ -1,4 +1,4 @@
-/* v40d218 @12/21 14:48 */
+/* v6c9044 @12/21 15:20 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -7,7 +7,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/21 14:48';
+const BUILD='12/21 15:20';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -6799,6 +6799,24 @@ if(rt==='boss')return h+rdBoss(c,rk)+'</div>';
 return h+rdLoot(c,rk,ri)+'</div>'}
 function rdOrd(G){const ov=G.ov;const O=ov&&ov.o?ov.o.map(([en])=>G.b.findIndex(b=>b.en===en)).filter(i=>i>=0):[];G.b.forEach((b,i)=>{if(!O.includes(i))O.push(i)});return O}
 const RD_KI={저항:'🛡️',소모품:'🧪',구성:'👥',버프:'✨',기타:'💡'};
+const RP_ROLE=[['str','💪','힘 근접'],['agi','🗡️','민첩 근접'],['hunt','🏹','사냥꾼'],['cast','🔮','캐스터'],['heal','💚','힐러'],['tank','🛡️','탱커']];
+const RP_KIND=[['flask','🧪','영약','2시간 · 죽어도 남아요'],['elixir','🧴','비약','1시간 · 죽으면 사라져요'],['food','🍖','음식','배부름 15분'],['pot','❤️','물약·룬','물약끼리 재사용 2분'],['res','🔥','저항 물약','이 레이드 우두머리용'],['wep','⚔️','무기 강화','']];
+const RP_CLS={warrior:'전사',paladin:'성기사',hunter:'사냥꾼',rogue:'도적',priest:'사제',shaman:'주술사',mage:'마법사',warlock:'흑마법사',druid:'드루이드'};
+function rpRoleOf(c){const r=ROLE[c.cls+'/'+c.spec]||'';if(r==='치유')return 'heal';if(r==='탱커')return 'tank';if(c.cls==='hunter')return 'hunt';if(c.cls==='rogue')return 'agi';if(r==='원거리 딜')return 'cast';return 'str'}
+function rdPrep(c,rk){const P=D_METH.raid&&D_METH.raid.prep;if(!P||!P.i||!P.i.length)return '';const mine=rpRoleOf(c);const role=RP_ROLE.some(x=>x[0]===ui.rprole)?ui.rprole:mine;const own=role===mine;
+const seen=new Set();const L=P.i.filter(x=>(x[3].includes(role)||x[3].includes('all'))&&(x[4].includes('*')||x[4].includes(rk))&&(!own||!x[8].length||x[8].includes(c.cls))&&!seen.has(x[0])&&seen.add(x[0]));
+const CK=(c.rprep&&c.rprep[rk])||{};const hs=ahPick(c);let tot=0,nP=0,nNo=0;const nOn=L.filter(x=>CK[x[0]]).length;
+const price=x=>{if(!hs)return '<span class="rpp wait">시세 받는 중</span>';const A=ahGet(c,x[0]);if(!A||A.none){nNo++;return '<span class="rpp none">경매장에 없음</span>'}if(!x[7]&&!CK[x[0]]){tot+=A.u;nP++}return '<button class="rpp" data-a="pfah" data-k="'+x[0]+'" aria-label="경매장에서 보기"><b>'+ahG(A.u)+'</b><small>매물 '+A.q+'</small></button>'};
+const row=x=>{const on=!!CK[x[0]];const cl=x[8].length?' · '+x[8].map(k=>RP_CLS[k]||k).join('·'):'';
+return '<div class="rpr'+(on?' on':'')+(x[7]?' alt':'')+'"><button class="rpck" data-a="rpck" data-k="'+rk+':'+x[0]+'" aria-label="챙김 표시">'+(on?'✓':'')+'</button>'
++'<span class="ic q-c" style="background-image:url('+ICO(x[2])+')"></span><span class="m"><b>'+(x[7]?'<i class="or">또는</i>':'')+esc(x[1])+'</b><small>'+esc(x[6]+cl)+'</small></span>'+price(x)+'</div>'};
+let body='';RP_KIND.forEach(([k,e,nm,sub])=>{const G=L.filter(x=>x[5]===k);if(!G.length)return;body+='<p class="rdk">'+e+' '+nm+(sub?' <small class="mute">'+sub+'</small>':'')+'</p>'+G.map(row).join('')});
+let h='<div class="card rdov rprep"><h3>🧪 준비물 체크 <small class="mute">'+(own?'내 역할':'다른 역할 보기')+'</small></h3>';
+h+='<div class="flt2 rprl">'+RP_ROLE.map(([k,e,nm])=>'<button class="'+(role===k?'on':'')+'" data-a="rprole" data-k="'+k+'">'+e+' '+nm+(k===mine?' ·나':'')+'</button>').join('')+'</div>';
+h+='<div class="rdsm rpsm"><span><b>✓ '+nOn+'/'+L.length+'</b><small>챙긴 것</small></span><span><b>'+(nP?ahG(tot):'–')+'</b><small>남은 첫째 고른 것 한 개씩</small></span><span><b>'+(hs?nNo:'…')+'</b><small>경매장에 없는 것</small></span></div>';
+h+=body+(nOn?'<button class="btn sm ghost rpclr" data-a="rpclr" data-k="'+rk+'">✓ 모두 지우기</button>':'');
+h+='<p class="mute src">값을 누르면 경매장에서 찾아요 · '+(hs?esc(hs.H.nm||'경매장')+' 최저가 '+ahAge(hs.e.t):'경매장 시세를 받는 중이에요')+' · 「또는」은 첫째 고른 것 대신 쓸 수 있는 것 · 월드 버프는 레이드 안에서 효과가 없어요 · 소모품 공략('+esc(P.d)+') '+mLink(P.u,'원문')+'</p></div>';
+return h}
 function rdGuide(c,rk,ri){if(!MB)return mbWait();const G=(MB.raid||{})[rk];if(!G)return '<p class="empty-st">이 레이드는 공략이 아직 없어요.</p>';const ov=G.ov||{g:[],w:[],o:[],k:[],n:[]};
 const gm={};ov.g.forEach(([k,v])=>{(gm[k]=gm[k]||[]).push(v)});const TOP=[['👥','인원'],['🔄','초기화'],['📍','위치'],['🚪','들어가는 법']];
 const TR=/^(입구|가는 길|비행|가까운 비행|조율|잠긴 문|브로치|유령|숨은|마지막 구역|구조)/;
@@ -6820,6 +6838,7 @@ else body=O.map(i=>row(i,pos[i])).join('');
 h+='<div class="card rdov"><h3>⚔️ 잡는 순서 <small class="mute">누르면 그 우두머리 공략</small></h3>'+body+'<p class="mute rdlg">'+RNM[me]+' 기준 · 🎟 내 T1 증표가 나오는 곳 · ⬆ 지금 장비보다 좋은 템 수</p></div>';
 if(ov.k.length){const K={};ov.k.forEach(([k,v])=>{(K[k]=K[k]||[]).push(v)});
 h+='<div class="card rdov"><h3>🎒 준비하기</h3>'+Object.keys(K).map(k=>'<p class="rdk">'+(RD_KI[k]||'•')+' '+esc(k)+'</p><ul class="rdl">'+K[k].map(v=>'<li><span>'+esc(v)+'</span></li>').join('')+'</ul>').join('')+'</div>'}
+h+=rdPrep(c,rk);
 const rest=ov.g.filter(([k])=>!TOP.some(x=>x[1]===k)&&!TR.test(k));
 if(rest.length)h+='<div class="card rdov">'+mFold('rdmore:'+rk,'<b>📌 알아 둘 것</b> <small class="mute">'+rest.map(x=>x[0]).filter((x,i,a)=>a.indexOf(x)===i).slice(0,4).join('·')+'…</small>','<ul class="rdl">'+rest.map(([k,v])=>'<li><b>'+esc(k)+'</b><span>'+esc(v)+'</span></li>').join('')+'</ul>','rdfo')+'</div>';
 h+='<p class="mute src">Method 레이드 목록·우두머리 글'+(ov.n.length?' · 그 밖은 '+esc([...new Set(ov.n.join(' ').match(/warcrafttavern|icy-veins|conquestcapped|mobalytics|wowhead|timesaver|endgametools|forevermeta|finalboss|kami-labs/g)||[])].join('·'))+' 공략에서 보충':'')+' · 패치로 달라질 수 있어요 · '+mLink(ov.u||G.u)+'</p>';
@@ -8220,6 +8239,9 @@ if(a==='msok'){c.ms=c.ms||{};c.ms[k]=c.ms[k]?0:1;save(); if(c.ms[k]){const id=c.
 if(a==='trn'){c.trn=c.lv;save();toast('교관에서 배운 걸로 표시했어요');rerender(true);return}
 if(a==='drole'){c.drole=k;save();rerender(true);return}
 if(a==='mbgo'){const d=DG[ui.dg];if(!d)return;ui.dtab='boss';ui.mfo=ui.mfo||{};ui.mfo['mb:'+d.slug+':'+k]=true;rerender(true);requestAnimationFrame(()=>{const e=document.getElementById('mb-'+d.slug+'-'+k);if(e)e.scrollIntoView({block:'start'})});return}
+if(a==='rprole'){ui.rprole=k;rerender(true);return}
+if(a==='rpck'){const c=me();if(!c)return;const i=String(k).lastIndexOf(':');const rk=k.slice(0,i),id=k.slice(i+1);c.rprep=c.rprep||{};const M=c.rprep[rk]=c.rprep[rk]||{};if(M[id])delete M[id];else M[id]=1;save();rerender(true);return}
+if(a==='rpclr'){const c=me();if(!c)return;if(c.rprep)delete c.rprep[k];save();rerender(true);return}
 if(a==='mball'){const rr=String(k).startsWith('raid:')?k.slice(5):null;const G=MB&&(rr?MB.raid&&MB.raid[rr]:MB.dg&&MB.dg[k]);if(!G)return;ui.mfo=ui.mfo||{};const K=G.b.map((b,i)=>(rr?'mbr:'+rr:'mb:'+k)+':'+i);const on=!K.every(x=>ui.mfo[x]);K.forEach(x=>ui.mfo[x]=on);rerender(true);return}
 if(a==='mbretry'){mbLoad(true);rerender(true);return}
 if(a==='mbr'){ui.mbr=k;rerender(true);return}
