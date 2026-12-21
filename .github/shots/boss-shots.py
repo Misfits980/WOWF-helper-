@@ -1,7 +1,7 @@
 """임시 화면 사진(12/21 둘째): ⚔ 레이드 공략·템 칸 보강 + 레이드도 던전처럼 — 칩 줄의 레이드 칩, 레이드 머리·보스·템 칸 (폰 390·PC 1280, 60레벨 신성 사제), 올리기 전 이 브랜치 판"""
 import os
 from playwright.sync_api import sync_playwright
-URL = 'http://localhost:8765/'
+URL = 'https://misfits980.github.io/WOWF-helper-/'  # 12/21 올린 뒤 실제 사이트
 OUT = '.github/shots/out/'
 os.makedirs(OUT, exist_ok=True)
 log = []
@@ -24,6 +24,7 @@ def main(p):
         pg.goto(URL); pg.wait_for_timeout(1500)
         pg.evaluate("d=>localStorage.setItem('wowf2',JSON.stringify(d))", DB)
         pg.reload(); pg.wait_for_timeout(3000)
+        log.append('VER ' + str(pg.evaluate("()=>[...document.scripts].map(s=>s.src).filter(x=>/app-code/.test(x)).join(',')")))
         pg.click('[data-a=tab][data-k=dungeon]'); pg.wait_for_timeout(1500)
         at(pg, 'body', 0)
         pg.screenshot(path=OUT + nm + '-1-chips.png'); log.append('shot ' + nm + '-1')
