@@ -2141,3 +2141,62 @@ button.skn{width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer}
 small{font-size:max(12px*var(--fs,1),.8333em)}
 /* 좁은 휴대폰(380px까지): 숫자가 단추 밖으로 안 나가게 */
 @media(max-width:380px){.plsc.rty button .emi{display:none}.qwt.q6 button small{letter-spacing:-1px}}
+
+/* ===== 줄·칸 정리 (2026-12-22 사용자 「붕뜨기 시작」 「정리가 잘 안됨」) ===== */
+/* 맨 위: 아이폰은 상태 표시줄 바로 아래 몇 점을 흐리게 덮어서 「내 레벨」이 뿌옇게 보였음 → 그만큼 내림 */
+.top{padding-top:calc(8px + var(--sat) + min(8px,var(--sat)))}
+/* 던전 고르는 줄: 묶음 이름은 칩 위에 */
+.dchips{align-items:flex-end;gap:0;padding-top:8px;padding-bottom:10px}
+.dcg{flex:none;display:flex;flex-direction:column;gap:5px}
+.dcg+.dcg{margin-left:12px;padding-left:12px;border-left:1px solid #4a3920}
+.dcgr{display:flex;gap:8px}
+.dchips .dgl{writing-mode:horizontal-tb;position:sticky;left:0;align-self:flex-start;margin:0;padding:0;border:0;font-size:12px;line-height:1.3;letter-spacing:0;color:#d8bd84;font-weight:600;white-space:nowrap}
+/* 단추 여러 개는 한 줄로 높이 맞춤 */
+.btnr{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}.btnr .btn{margin:0!important;flex:none}
+/* 칩·단추 안에서 이름과 작은 글자가 붙던 것 */
+.chip small,.chip>b:not(:first-child){margin-left:.4em}
+/* 내 장비 칸 머리: 점수와 바꿀 칸을 두 줄로 나눠 오른쪽 맞춤 */
+.dollf>summary small{display:flex;flex-direction:column;align-items:flex-end;gap:1px;white-space:nowrap}
+.dollf>summary small span{color:var(--mute)}
+/* 가방 정리 */
+.bgs .bgh{margin-top:0}
+.bgs .bgt .t small{white-space:nowrap}
+.bgs .bgpv .bgl{padding:0 4px 4px;border-top:0}
+.bgs .bgi .m small{flex-wrap:nowrap}.bgs .bgi .m small i{flex:none}
+/* 능력치 순서: 줄 사이를 칸 사이와 같게 */.krp .krord li{margin:0}
+/* 접는 줄: 브라우저 세모 대신 오른쪽 꺾쇠 하나로 */
+details[class="fold"]>summary,details[class="mfold"]>summary,details[class="mfold "]>summary,details.mfold.rdfo>summary,details.card.fold.setf>summary,details.card.fold.setcmp>summary,details.card.fold.statf>summary{list-style:none;position:relative;padding-right:26px;min-height:34px;box-sizing:border-box;padding-top:7px;padding-bottom:7px}
+details[class="fold"]>summary::-webkit-details-marker,details[class="mfold"]>summary::-webkit-details-marker,details[class="mfold "]>summary::-webkit-details-marker,details.mfold.rdfo>summary::-webkit-details-marker,details.card.fold.setf>summary::-webkit-details-marker,details.card.fold.setcmp>summary::-webkit-details-marker,details.card.fold.statf>summary::-webkit-details-marker{display:none}
+details[class="fold"]>summary::after,details[class="mfold"]>summary::after,details[class="mfold "]>summary::after,details.mfold.rdfo>summary::after,details.card.fold.setf>summary::after,details.card.fold.setcmp>summary::after,details.card.fold.statf>summary::after{content:'';position:absolute;right:6px;top:50%;width:7px;height:7px;margin-top:-6px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg)}
+details[class="fold"][open]>summary::after,details[class="mfold"][open]>summary::after,details[class="mfold "][open]>summary::after,details.mfold.rdfo[open]>summary::after,details.card.fold.setf[open]>summary::after,details.card.fold.setcmp[open]>summary::after,details.card.fold.statf[open]>summary::after{margin-top:-2px;transform:rotate(225deg)}
+.card.fold{padding-top:5px;padding-bottom:5px}.card.fold[open]{padding-bottom:12px}
+/* 두 칸 줄에 하나만 남으면 줄 끝까지 (휴대폰) */
+@media(max-width:759px){.krp .krg>:last-child:nth-child(odd),.urg>:last-child:nth-child(odd),.dgg2>:last-child:nth-child(odd),.mr2dgs>:last-child:nth-child(odd),.gcard .gkts>:last-child:nth-child(odd){grid-column:1/-1}}
+.krp .krg>:only-child{grid-column:1/-1;display:flex;align-items:baseline;gap:8px}.krp .krg>:only-child small{margin-left:auto}
+.qwt.q6 button small{letter-spacing:-.6px}
+/* 장비 칸: 무기 세 칸을 가운데 아래로 */
+.dollf .armory{border-bottom:1px solid #4a3920;border-radius:11px}
+.dollf .amid{justify-content:flex-start!important}
+.dollf .amid .abot{margin-top:auto;padding:12px 0 0;border:0;border-radius:0;background:none;width:100%}
+.dollf .amid .abot::before{left:8%;right:8%;top:5px}
+/* 좁은 화면 요약 칸은 앞말만 (「새 템 5개 …」처럼 잘리지 않게) */
+@media(max-width:759px){.wd{display:none}}
+/* 여기서 노릴 템: 이름이 「아이언포지/의」로 꺾이지 않게 넓히고 옆으로 밀기 */
+@media(max-width:759px){.ltg{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-right:-6px}.ltg::-webkit-scrollbar{display:none}.ltg .lt{flex:0 0 74px}.ltg .lt span{word-break:keep-all;overflow-wrap:normal}}
+/* 단계 줄: 퀘스트 이름이 「건너뛰기」에 밀려 좁게 꺾이지 않게, 건너뛰기는 둘째 줄 오른쪽 (휴대폰) */
+@media(max-width:759px){.ob4.q2>.m{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:8px;align-items:center}.ob4.q2 .qhd{display:contents}.ob4.q2 .qnm{grid-area:1/1}.ob4.q2 .qlvn{grid-area:1/2}.ob4.q2 .stm{grid-area:1/3}.ob4.q2 .qnd{grid-row:2;grid-column:1/-1;min-width:0}.ob4.q2 .rsk{grid-row:2;grid-column:2/4;align-self:start;justify-self:end;margin:2px 20px 0 0;position:relative;z-index:1;white-space:nowrap}.ob4.q2 .qnd>summary>span{max-width:calc(100% - 74px)}.ob4.q2 .qnt{grid-column:1/-1}}
+.efft .q{white-space:nowrap;padding-left:4px!important;padding-right:4px!important;letter-spacing:-.3px}
+/* 특성 탭: 칸 셋을 줄 끝까지, 이중 특성 단추와 아래 칸 사이 */
+.ksec{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.gseg.dsp{margin-bottom:8px}
+/* 운영 순서: 기술 이름표와 글을 같은 높이로, 왼쪽 이름은 글자만 */
+.ab{vertical-align:middle}.rot2 .w i{display:none}
+.qnd>summary::after{margin-left:auto}
+/* 내 숙련도 줄: 이름이 같은 숙련 숫자 표(.pfsk)와 겹쳐 눌려 있던 것 */
+.pfskr{margin-bottom:8px}
+/* 재료 이름이 「환상/가루」로 꺾이지 않게 */
+.pmat{white-space:nowrap;max-width:100%}.pfskl{gap:5px 4px}
+/* 레이드 잡는 순서: 이름이 같은 다른 칸(.tg)의 줄이 칩 위를 지나가던 것 */
+.rdo .tg{border:0;background:none;padding:0;box-shadow:none}.rdo .tg::before,.rdo .tg::after{content:none}
+.bs2 details.rdfo{margin:0 12px}
+.por .emi{width:100%;height:100%;margin:0;border-radius:50%;box-shadow:none}

@@ -243,7 +243,7 @@ return '<div class="frmr"><span class="ic0">'+(A.cls?clsIcon(A.cls):'')+'</span>
 return h+'</details>'}
 function armBox(c){const A=c&&ARM[c.arm];
 let h='<h3 data-a="admtap">⚔️ 전투정보실 연결</h3>';
-if(A)h+='<p class="note">연결됨: <b>'+esc(A.name)+'</b> ('+esc(A.key)+') · 레벨 '+(A.level||'?')+' · 마지막 확인 '+armAgo(A.checked)+(A.upd?' · 게임에서 나온 때 '+armAgo(A.upd):'')+'<br>20분마다 전투정보실을 다시 읽어 레벨·장비·특성·평판을 맞춰요. 게임에서 <b>로그아웃해야</b> 전투정보실이 바뀌어요. 경험치·가방·은행·골드는 전투정보실에 없어서 게임 애드온으로 받아요.</p><button class="btn sm" data-a="armref">🔄 새로 고침</button> <button class="btn sm ghost" data-a="armnow">지금 자료로 다시 맞추기</button> <button class="btn sm ghost" data-a="armoff">연결 끊기</button>';
+if(A)h+='<p class="note">연결됨: <b>'+esc(A.name)+'</b> ('+esc(A.key)+') · 레벨 '+(A.level||'?')+' · 마지막 확인 '+armAgo(A.checked)+(A.upd?' · 게임에서 나온 때 '+armAgo(A.upd):'')+'<br>20분마다 전투정보실을 다시 읽어 레벨·장비·특성·평판을 맞춰요. 게임에서 <b>로그아웃해야</b> 전투정보실이 바뀌어요. 경험치·가방·은행·골드는 전투정보실에 없어서 게임 애드온으로 받아요.</p><div class="btnr"><button class="btn sm" data-a="armref">새로 고침</button><button class="btn sm ghost" data-a="armnow">지금 자료로 다시 맞추기</button><button class="btn sm ghost" data-a="armoff">연결 끊기</button></div>';
 else{h+='<p class="note">명단에 있는 캐릭터를 고르면 레벨과 착용 장비를 전투정보실에서 그대로 가져와요.</p>';
 h+=Object.keys(ARM).some(armOkK)?armPick('armlink'):'<p class="note">'+(ARM_OK?(ARM_ERR?'명단을 못 받았어요. 잠시 뒤 다시 받아요.':'아직 명단에 캐릭터가 없어요.'):'명단을 불러오는 중…')+'</p>'}
 h+='<details class="fold"'+(ui.armreqOpen?' open':'')+'><summary>명단에 내 캐릭터가 없어요 → 여기서 바로 넣기</summary><p class="note">게임 캐릭터 <b>이름-서버</b>를 넣고 보내면, 전투정보실에서 진짜 있는 캐릭터인지 확인한 뒤 <b>보통 10분 안에 자동으로</b> 명단(장비 → 친구 칸)에 들어가요.</p>'
@@ -362,7 +362,7 @@ function exLine(c,q){const P=exPeers(c,q);if(!P.length)return '';const nm=P.slic
 function mqRow(c,q,inCh,same,where){const d=mqDone(c,q),L=c.lv,lock=q.m>L;const ch=inCh?null:q._ch;
 const pf=d?null:preFirst(c,q.id);const tags=(pf?'<span class="tag pre">먼저 「'+esc(pf.n)+'」</span>':'')+(ch?'<span class="tag">🔗 연계 '+(ch.findIndex(r=>r[6]===q.id)+1)+'/'+ch.length+'</span>':'')+(lock?'<span class="tag">'+mTxt(q)+'</span>':'')+(q.rep?'<span class="tag">반복</span>':'')+(q.cls?'<span class="tag">직업 전용</span>':'')+(q.rc?'<span class="tag">종족 전용</span>':'')+(!d&&exPeers(c,q).length?'<span class="tag" title="'+esc(exLine(c,q))+'">택1</span>':'');
 const body=parch(c,q.id,{nm:q.n,obj:q.o,place:esc(q.z),tags,done:d,kind:'mq',ck:String(q.id),pre:q.pre||q.pre1});
-let sub=taskShort({id:q.id,obj:q.o});if(!sub)sub=(q.o||'').slice(0,40);if(lock)sub='🔒 '+mTxt(q)+' · '+sub;else if(pf)sub='🔒 먼저 「'+pf.n+'」 · '+sub;if(where)sub='📍 '+where+' · '+sub;
+let sub=taskShort({id:q.id,obj:q.o});if(!sub)sub=cutTx(q.o,40);if(lock)sub='🔒 '+mTxt(q)+' · '+sub;else if(pf)sub='🔒 먼저 「'+pf.n+'」 · '+sub;if(where)sub='📍 '+where+' · '+sub;
 return qFold({key:'m'+q.id,qd:q.id,lite:1,sub,done:d,lock:lock||(!!pf&&!!c.imported),lv:q.lv,nm:q.n,body,side:qAddTag(q.id)+(qStar(c,q.id)?'<span class="qstar" title="나한테 좋은 장비 보상">⭐</span>':'')+(q.id>=10000?qico('fnew'):'')+(q.cls?qico('cls'):'')+(same?'<span class="lk">같은 퀘 '+same+'개</span>':ch?qico('chain'):'')})}
 function questById(id){for(const k of [RACE_START[(me()||{}).race]||'dwarf-gnome',...Object.keys(ROUTE)])for(const S of ROUTE[k]||[])for(const q of S.q)if(q.id===id)return {q,z:q.gz||q.sz};
 for(const d of DGS)for(const q of d.q)if(q.id===id)return {q:Object.assign({},q,{dg:d}),z:d.ko,dg:d};return null}
@@ -581,8 +581,8 @@ let h=wishView(c)+'<div class="card cmpc"><h3>⚖️ 장비 비교</h3>'+cmpBasi
 const SL=SLOT_ORDER().filter(s=>!offLocked(c,s));const cc=cmpC(c);
 h+='<div class="cslh">칸을 누르면 <b>지금 장비와 추천 3개</b>를 바로 비교해요</div><div class="csl">'+SL.map(s=>{const it=eqIt(c,s);const b=bestFor(cc,s,L,ui.ifil)[0];const own=c.bag&&bagAll(c).some(x=>x.ok&&x.slot===s&&x.g>.5);
 return '<button class="'+(ui.cmpslot===s&&ids.length?'on':'')+'" data-a="cmpslot" data-k="'+s+'" title="'+SLOT_KO[s]+'">'+(it?'<span class="ic q-'+it.q+'" style="background-image:url('+(it.icUrl||ICO(it.ic))+')"></span>':'<span class="ic empty">'+SLOT_KO[s].replace(/ \d/,'').slice(0,2)+'</span>')+'<small>'+SLOT_KO[s]+'</small>'+(b?'<em>+'+(b.g>=10?Math.round(b.g):b.g.toFixed(1))+'</em>':'')+(own?'<i>🎒</i>':'')+'</button>'}).join('')+'</div>'
-+'<input class="inp csr" placeholder="🔍 이름으로 찾아서 담기" value="'+esc(ui.csrch||'')+'" data-c="csrch"><div id="csres">'+cmpSearch(c)+'</div>';
-if(!ids.length)return h+'<p class="note">숫자(+12) = 그 칸에서 가장 좋은 추천이 얼마나 좋아지는지 · 🎒 = 내 가방·은행에 더 좋은 템이 있어요</p></div>';
++'<input class="inp csr" placeholder="이름으로 찾아서 담기" value="'+esc(ui.csrch||'')+'" data-c="csrch"><div id="csres">'+cmpSearch(c)+'</div>';
+if(!ids.length)return h+'<p class="note">숫자(+12) = 그 칸에서 가장 좋은 추천이 얼마나 좋아지는지 · 가방 그림은 내 가방·은행에 더 좋은 템이 있다는 뜻이에요</p></div>';
 const its=ids.map(id=>IT.get(id)); const pref=ui.cmpslot&&its.every(it=>fits(it,ui.cmpslot,c))?ui.cmpslot:null;const slot=pref||cmpSlot(its[0],c);const same=!!pref||its.every(it=>cmpSlot(it,c)===slot);
 const cur=same&&slot?eqIt(c,slot):null;const cols=(cur&&!ids.includes(cur.id)?[{it:cur,eq:1,slot}]:[]).concat(its.map(it=>({it,slot:same?slot:null})));
 h+=cmpTable(c,cols,w,{del:1});
@@ -698,7 +698,7 @@ const head=inR?(frHid(c.arm)?'<span class="frrgh"><i>🙈</i><b>내 캐릭터를
 return '<details class="card frrg'+(inR?' in':'')+'"'+(open?' open':'')+' data-k="frrg"><summary data-a="frrgt">'+head+'<span class="cv">⌄</span></summary><div class="frrgb">'+frMine()+(frMineList().length?'<h4>📝 다른 캐릭터 올리기</h4>':'')+armRqForm()+armRqHtml()+'</div></details>'}
 function frBar(c,all){const mine=rlN(ahRealm(c));const SV={};all.forEach(k=>{const r=frRealm(k);if(r)SV[r]=(SV[r]||0)+1});
 const svs=Object.keys(SV).sort((a,b)=>(rlN(b)===mine)-(rlN(a)===mine)||SV[b]-SV[a]||a.localeCompare(b,'ko'));
-let h='<div class="frbar"><input class="inp frq" type="search" maxlength="24" autocomplete="off" placeholder="🔎 친구 이름 찾기" value="'+esc(ui.frq||'')+'" data-c="frq" aria-label="친구 이름 찾기">'
+let h='<div class="frbar"><input class="inp frq" type="search" maxlength="24" autocomplete="off" placeholder="친구 이름 찾기" value="'+esc(ui.frq||'')+'" data-c="frq" aria-label="친구 이름 찾기">'
 +'<select class="inp" data-c="frsv" aria-label="서버"><option value="">🏰 모든 서버</option>'+svs.map(r=>'<option value="'+esc(r)+'"'+(ui.frsv===r?' selected':'')+'>'+esc(r)+(rlN(r)===mine?' · 내 서버':'')+' ('+SV[r]+')</option>').join('')+'</select>'
 +'<select class="inp" data-c="frso" aria-label="정렬">'+[['rec','추천 순'],['upd','최근 접속'],['lv','레벨 높은'],['new','새로 온'],['nm','이름']].map(([v,t])=>'<option value="'+v+'"'+((ui.frso||'rec')===v?' selected':'')+'>↕ '+t+'</option>').join('')+'</select></div>';
 return h+'<div id="frchw">'+frChips(c,all)+'</div>'}
@@ -722,16 +722,16 @@ const ok=K.filter(x=>!x.lim);R.push({o,ps,K,kinds,best:(ok.length?ok:K).reduce((
 const seen=new Set();return R.sort((a,b)=>b.best.d-a.best.d).filter(x=>!seen.has(x.o.n)&&seen.add(x.o.n))}
 function setCmpCard(c){if(!ui.setcmp)return '<details class="card fold setcmp" data-tg="setcmp"><summary>🧩 세트로 맞추면 <small class="mute">눌러서 비교</small></summary></details>';
 const R=setCmpRows(c);const f=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(x>-10&&x<10?1:0);const ud=d=>d>.05?'up':d<-.05?'dn':'eq';
-const row=x=>{const o=x.o;const fx=o.bon.map(b=>{const st=b[2]&&Object.keys(b[2]).length;const es=!st&&setEst(b[1]);return '<span class="'+(st?'on':es?'es':'no')+'"><b>'+b[0]+'</b> '+esc(setTx(b[1]).replace(/합니다\.?$|됩니다\.?$/,'').slice(0,46))+(es?(es.haste?' <i title="공격·시전 속도는 치명타와 같은 값으로 바꿔 점수를 셌어요">⚖️ 환산</i>':' <i title="확률로 터지는 효과라 평균 값으로 점수를 셌어요">🎲 평균</i>'):'')+'</span>'}).join('');
+const row=x=>{const o=x.o;const fx=o.bon.map(b=>{const st=b[2]&&Object.keys(b[2]).length;const es=!st&&setEst(b[1]);return '<span class="'+(st?'on':es?'es':'no')+'"><b>'+b[0]+'</b> '+esc(setTx(b[1]).replace(/합니다\.?$|됩니다\.?$/,''))+(es?(es.haste?' <i title="공격·시전 속도는 치명타와 같은 값으로 바꿔 점수를 셌어요">환산</i>':' <i title="확률로 터지는 효과라 평균 값으로 점수를 셌어요">평균</i>'):'')+'</span>'}).join('');
 return '<div class="scr"><div class="scn"><b>'+esc(o.n)+'</b><small class="mute">'+x.ps.length+'조각 · '+esc(x.kinds.join('·'))+'</small><span class="scd '+ud(x.best.d)+'">'+x.best.k+'조각 '+f(x.best.d)+(x.best.lim?' <small>지금은 1개만</small>':x.best.out?' <small>필터 밖</small>':'')+'</span></div>'
-+'<div class="sck">'+x.K.map(k=>'<span class="'+ud(k.d)+(k.lim?' lim':'')+'" title="'+esc(k.r.map(y=>SLOT_KO[y.s]+' '+y.it.nm).join(' · '))+'">'+k.k+'조각 <b>'+f(k.d)+'</b>'+(k.lim?' <small>지금은 1개만</small>':k.out?' <small>필터 밖</small>':'')+'</span>').join('')+'</div>'
++'<div class="sck">'+x.K.map(k=>'<span class="'+ud(k.d)+(k.lim?' lim':'')+'" title="'+esc(k.r.map(y=>SLOT_KO[y.s]+' '+y.it.nm).join(' · '))+'">'+k.k+'조각 <b>'+f(k.d)+'</b>'+(k.lim?' <small>지금은 1개만</small>':'')+'</span>').join('')+'</div>'
 +'<div class="scp"><small class="mute">손해 적은 순: '+x.best.r.map(y=>SLOT_KO[y.s]).join('·')+'</small></div><div class="scf">'+fx+'</div></div>'};
 return '<details class="card fold setcmp" open data-tg="setcmp" data-full="1"><summary>🧩 세트로 맞추면 <small class="mute">'+(R.length?R.length+'세트 · 지금 장비와 비교':'비교할 세트 없음')+'</small></summary>'
-+'<p class="note">지금 장비(빈 칸은 추천으로 채운 것)에서 세트 조각을 손해 적은 순으로 끼웠을 때 <b>전체 점수 차이</b>예요. 세트 효과 점수 포함 · <i>🎲 평균</i> 확률 효과는 평균 값으로 · <i>⚖️ 환산</i> 속도는 치명타 값으로 · 흐린 효과는 점수 밖.</p>'
++'<p class="note">세트 조각을 끼웠을 때 전체 점수가 얼마나 달라지는지예요(빈 칸은 추천으로 채워서 셈). <i>평균</i>은 확률 효과, <i>환산</i>은 속도를 치명타 값으로 바꿔 센 거예요. 흐린 효과는 점수에 안 들어가요.</p>'
 +(R.length?R.slice(0,6).map(row).join('')+(R.length>6?'<details class="scmore"><summary>세트 '+(R.length-6)+'개 더</summary>'+R.slice(6).map(row).join('')+'</details>':''):'<p class="note">이 직업·레벨에 낄 수 있는 세트 조각이 2개 넘는 세트가 없어요.</p>')+'</details>'}
 function setHtml(c,o,full){const own=setOwnP(o,setAllIds(c)),wr=setOwnP(o,setEqIds(c));const have=own.size,wear=wr.size,N=o.N;
 const vi=new Map();for(const id of setAllIds(c)){const it=IT.get(+id);if(!it||setOfIt(it)!==o)continue;const i=setPi(o,it);if(i>=0&&!vi.has(i))vi.set(i,it)}
-let h='<div class="setc"><div class="seth"><b>🧩 '+esc(o.n)+(o.g?' <small class="setg">게임 기준</small>':'')+'</b><em>착용 '+wear+'/'+N+'</em>'+(have>wear?'<small class="mute">가진 것 '+have+'</small>':'')+'</div><div class="setp">'+o.parts.map((pn0,i)=>{const it=vi.get(i)||o.ps[i];const pn=it&&vi.has(i)?it.nm:pn0;const on=wr.has(i),bg=!on&&own.has(i);const tx=(on?'✓ ':bg?'🎒 ':'')+esc(pn);return it?'<button class="setpi'+(on?' own':bg?' bag':'')+'" data-a="info" data-k="'+it.id+'">'+tx+'</button>':'<span class="setpi'+(on?' own':bg?' bag':'')+'">'+tx+'</span>'}).join('')+(N>o.parts.length?'<span class="setpi" title="게임엔 '+N+'조각인데 나머지 이름은 아직 자료에 없어요">+'+(N-o.parts.length)+' 자료 없음</span>':'')+'</div>';
+let h='<div class="setc"><div class="seth"><b>🧩 '+esc(o.n)+(o.g?' <small class="setg">게임 기준</small>':'')+'</b><em>착용 '+wear+'/'+N+'</em>'+(have>wear?'<small class="mute">가진 것 '+have+'</small>':'')+'</div><div class="setp">'+o.parts.map((pn0,i)=>{const it=vi.get(i)||o.ps[i];const pn=it&&vi.has(i)?it.nm:pn0;const on=wr.has(i),bg=!on&&own.has(i);const tx=(on?'✓ ':bg?'가방 · ':'')+esc(pn);return it?'<button class="setpi'+(on?' own':bg?' bag':'')+'" data-a="info" data-k="'+it.id+'">'+tx+'</button>':'<span class="setpi'+(on?' own':bg?' bag':'')+'">'+tx+'</span>'}).join('')+(N>o.parts.length?'<span class="setpi" title="게임엔 '+N+'조각인데 나머지 이름은 아직 자료에 없어요">+'+(N-o.parts.length)+' 자료 없음</span>':'')+'</div>';
 if(full||have)h+='<div class="setb">'+o.bon.map(([n,t,st])=>'<p class="'+(wear>=n?'on':'')+'"><b>('+n+')</b> '+esc(setTx(t))+(st&&Object.keys(st).length?' <small>· '+(wear>=n?'능력치에 더함':'점수에 넣음')+'</small>':'')+'</p>').join('')+'</div>';
 return h+'</div>'}
 function setsMine(c){const ids=setAllIds(c);const M=new Set();for(const id of ids){const o=setOfIt(IT.get(+id));if(o)M.add(o)}const eq=setEqIds(c);return [...M].map(o=>({o,w:setOwnP(o,eq).size,h:setOwnP(o,ids).size})).sort((a,b)=>b.w-a.w||b.h-a.h)}
@@ -1064,9 +1064,9 @@ const SEC=[['q','inv_misc_note_06','퀘스트에 써요','누르면 어느 퀘�
 ['mat','inv_fabric_linen_01','내 전문기술 재료',(c.profs||[]).join('·'),G.mat,false],['bank','inv_box_01','은행·경매장으로',(c.profs||[]).length?'내 전문기술에 안 쓰는 재료':'전문기술을 앱에 넣으면 쓰는 재료는 따로 빼 줘요',G.bank,false],['keep','inv_misc_bag_10','가방에 두기','물약·음식·도안·열쇠·장비 등 — 장비는 아래 「내 가방·은행 장비」에서 비교',G.other,false]];
 const sec=([k,e,t,sub,L,open])=>{if(!L.length)return '';const R2=grp(L.slice().sort((a,b)=>a.I.nm.localeCompare(b.I.nm,'ko')));
 return '<details class="bgsg g-'+k+'"'+(open?' open':'')+'><summary>'+gic(e,'e')+'<b>'+t+'</b><span class="n">'+L.length+'</span>'+(sub?'<small>'+sub+'</small>':'')+'<i class="cv"></i></summary><div class="bgl">'+R2.map(x=>row(x,k)).join('')+'</div></details>'};
-let h='<div class="card bgs"><div class="bgh"><h3>🧹 가방 정리</h3>'+(c.imported?'<small>'+armAgo(c.imported.t)+' 가져온 가방·은행</small>':'')+'</div>';
+let h='<div class="card bgs"><div class="bgh"><h3>🧹 가방 정리</h3>'+(c.imported?'<small>'+armAgo(c.imported.t)+' 가져옴</small>':'')+'</div>';
 const tiles=SEC.filter(x=>x[4].length);
-const TL={q:'퀘스트',done:'필요 없음',sell:'팔 것',mat:'내 재료',bank:'은행·경매',keep:'가방에 두기'};
+const TL={q:'퀘스트',done:'필요 없음',sell:'팔 것',mat:'내 재료',bank:'은행·경매',keep:'챙길 것'};
 if(PV&&tiles.length){const on=tiles.find(x=>x[0]===ui.bagk)||tiles[0];const [k0,,t0,sub0,L0]=on;
 h+='<div class="bgt pv" role="tablist">'+tiles.map(([k,e,t,,L])=>'<button role="tab" class="t g-'+k+(k===k0?' on':'')+'" data-a="bagk" data-k="'+k+'" aria-selected="'+(k===k0)+'">'+gic(e,'lg')+'<b>'+L.length+'</b><small>'+TL[k]+'</small></button>').join('')+'</div>';
 h+='<div class="bgpv g-'+k0+'"><div class="bgph"><b>'+t0+'</b>'+(sub0?'<small>'+sub0+'</small>':'')+'</div><div class="bgl">'+grp(L0.slice().sort((a,b)=>a.I.nm.localeCompare(b.I.nm,'ko'))).map(x=>row(x,k0)).join('')+'</div></div>'}
@@ -1080,7 +1080,7 @@ const up=A.filter(x=>x.ok&&x.g>.5).sort((a,b)=>b.g-a.g),same=A.filter(x=>x.ok&&x
 const row=x=>'<div class="row tap bgr" data-a="cmpq" data-k="'+x.slot+':'+x.it.id+'">'+itIcon(x.it)+'<span class="m"><span class="sub">'+(x.where==='bank'?'🏦 은행':'🎒 가방')+(x.cur?' · 지금: '+esc(x.cur.nm):' · 지금 비어 있음')+'</span><span class="nm"><em class="slc">'+SLOT_KO[x.slot]+'</em>'+itName(x.it)+'</span>'+diffHtml(x.it,x.cur,c)+'</span>'
 +(x.ok?(x.g>.5?'<button class="btn sm" data-a="equip" data-k="'+x.slot+'" data-id="'+x.it.id+'">끼기 +'+(x.g>=10?Math.round(x.g):x.g.toFixed(1))+'</button>':'<span class="gain '+(x.g<-.5?'no" style="color:var(--bad)':'no')+'">'+(x.g<-.5?'−'+(x.g<=-10?Math.round(-x.g):(-x.g).toFixed(1))+'점':'비슷해요')+'</span>'):'<span class="gain no">'+(x.lvUp?x.it.lv+'레벨부터':'못 껴요')+'</span>')+'</div>';
 const at=c.imported?armAgo(c.imported.t)+' 가져온 가방·은행':'';
-let h='<div class="card"><h3>🎒 내 가방·은행 장비 <small class="mute">'+A.length+'개 · '+at+'</small></h3>'+(c.bank?'':'<p class="note">은행은 게임에서 한 번 열고 다시 가져오면 같이 보여요.</p>');
+let h='<div class="card"><h3>🎒 내 가방·은행 장비 <small class="mute">'+A.length+'개</small></h3>'+(c.bank?'':'<p class="note">은행은 게임에서 한 번 열고 다시 가져오면 같이 보여요.</p>');
 if(!A.length)h+='<p class="note">가방·은행에 낄 수 있는 장비가 없어요.</p>';
 if(up.length)h+=gSec('good','끼면 좋아져요',up.length,'')+up.map(row).join('');
 if(same.length)h+=gSec('same','비슷해요',same.length,'')+same.map(row).join('');
@@ -1366,13 +1366,12 @@ const cmpN=(c.cmp||[]).length;
 if(ui.gsub==='soon'||ui.gsub==='stat'||ui.gsub==='bag'&&!c.bag)ui.gsub='up';const gs=ui.gslot&&!offLocked(c,ui.gslot)?'me':(ui.gsub||'up');
 const gTabs=[['up','img/ui-shield.png','바꿀 것',RL.rows.length]].concat(PVE?[['rm','inv_misc_map_01','로드맵','']]:[]).concat(c.bag?[['bag','inv_misc_bag_08','내 가방',bagAll(c).filter(x=>x.ok&&x.g>.5).length||'']]:[]).concat([['cmp','img/ui-target.png','찜·비교',((c.wish||[]).length+cmpN)||''],['fr','spell_holy_prayeroffortitude','친구',frList(c).length||'']]).concat(PVE?[['raid','inv_misc_head_dragon_01','레이드','']]:[]).concat([['ench','trade_engraving','마부','']]);
 const gMenu='<div class="gsub'+(gTabs.length>6?' g7':gTabs.length>5?' g6':gTabs.length>4?' g5':'')+'">'+gTabs.map(x=>'<button class="'+(gs===x[0]?'on':'')+'" data-a="gsub" data-k="'+x[0]+'">'+gic(x[1],'lg')+'<span>'+x[2]+(x[3]!==''&&x[3]!==undefined?' <b>'+x[3]+'</b>':'')+'</span></button>').join('')+'</div>';
-const gDoll=gs==='up'||gs==='me';let h='<div class="wrap g2 gg"><div class="gT">'+gMenu+'</div><div class="gL"><details class="dollf"'+((isPC()||(gDoll?ui.dollf??PV:ui.dollf2))?' open':'')+' data-tg="'+(gDoll?'dollf':'dollf2')+'"><summary><span class="ic" style="background-image:url('+ICO('classicon_'+c.cls)+')"></span><b>내 장비 칸</b><small>착용 '+nEq+'/'+nAll+' · 점수 <b class="gscs">'+myS+'</b>'+(nUp?' · <em>▲ '+nUp+'칸 더 좋은 게 있어요</em>':'')+'</small><span class="chev">⌄</span></summary><div class="armory"><div class="acol">'+DOLL_L.map(s=>dollCell(c,s,ups,bb)).join('')+'</div>'
+const gDoll=gs==='up'||gs==='me';let h='<div class="wrap g2 gg"><div class="gT">'+gMenu+'</div><div class="gL"><details class="dollf"'+((isPC()||(gDoll?ui.dollf??PV:ui.dollf2))?' open':'')+' data-tg="'+(gDoll?'dollf':'dollf2')+'"><summary><span class="ic" style="background-image:url('+ICO('classicon_'+c.cls)+')"></span><b>내 장비 칸</b><small><span>착용 '+nEq+'/'+nAll+' · 점수 <b class="gscs">'+myS+'</b></span>'+(nUp?'<em>▲ 바꿀 칸 '+nUp+'</em>':'')+'</small><span class="chev">⌄</span></summary><div class="armory"><div class="acol">'+DOLL_L.map(s=>dollCell(c,s,ups,bb)).join('')+'</div>'
 +'<div class="amid"><span class="ic xl" style="background-image:url('+ICO('classicon_'+c.cls)+')"></span><b style="color:'+C[1]+'">'+esc(c.name||C[0])+'</b><small>레벨 '+L+' '+esc((sp?sp.name+' ':'')+C[0])+'</small>'
 +'<div class="gsc" title="착용 장비 능력치 × 내 전문화 점수표를 모두 더한 값"><b>'+myS+'</b><span>장비 점수</span>'+(upS>=1?'<em>추천대로 바꾸면 +'+upS+'</em>':'')+'</div>'
-+'<div class="ast">'+keys.map(k=>{ const hi=k==='hit'&&!isTank(c)?hitInfo(c):null;const v=hi&&!hi.cast?hi.hit:(/%$/.test(STAT_KO[k])?Math.round((tot[k]||0)*10)/10:Math.round(tot[k]||0));return '<div><span>'+STAT_KO[k].replace(' 주문력','')+'</span><b>'+v+'</b></div>'} ).join('')+'</div>'+hitCapHtml(c)
-+(PV&&!nFill?'':'<button class="btn sm ghost" data-a="autofill" style="margin-top:8px">추천으로 빈 칸 채우기'+(PV?' ('+nFill+'칸)':'')+'</button>')+'</div>'
-+'<div class="acol">'+DOLL_R.map(s=>dollCell(c,s,ups,bb)).join('')+'</div></div>'
-+'<div class="abot">'+DOLL_B.map(s=>dollCell(c,s,ups,bb)).join('')+'</div>';
++'<div class="ast">'+keys.map(k=>{ const hi=k==='hit'&&!isTank(c)?hitInfo(c):null;const v=hi&&!hi.cast?hi.hit:(/%$/.test(STAT_KO[k])?Math.round((tot[k]||0)*10)/10:Math.round(tot[k]||0));return '<div><span>'+STAT_KO[k].replace(' 주문력','').replace('신성 주문 극대화','신성 극대화').replace('회피·막기 당할 확률 감소','숙련').replace('천벌·별빛섬광','천벌·별빛')+'</span><b>'+v+'</b></div>'} ).join('')+'</div>'+hitCapHtml(c)
++(PV&&!nFill?'':'<button class="btn sm ghost" data-a="autofill" style="margin-top:8px">추천으로 빈 칸 채우기'+(PV?' ('+nFill+'칸)':'')+'</button>') +'<div class="abot">'+DOLL_B.map(s=>dollCell(c,s,ups,bb)).join('')+'</div></div>'
++'<div class="acol">'+DOLL_R.map(s=>dollCell(c,s,ups,bb)).join('')+'</div></div>';
 h+=PV?'<p class="note pvdn">칸을 누르면 그 칸 비교 · <b>+점수</b> 지금 바꾸면 오르는 점수 · <i>파랑</i> 레벨 오르면</p></details>':'<p class="note" style="text-align:center">칸을 누르면 그 칸 추천이 나와요 · <span style="color:var(--good)">▲</span> = 더 좋은 게 있어요</p></details>';
 h+='</div><div class="gR">';
 if(gs==='rm'&&PVE){ h+=rmView(c,'<div class="gopt">'+'<span class="gseg">'+IFIL.map(o=>'<button class="'+((ui.ifil||'ok')===o[0]?'on':'')+'" data-a="ifil" data-k="'+o[0]+'" title="'+esc(o[2]||'')+'"><span>'+o[1]+'</span></button>').join('')+'</span></div>');return h+'</div></div>'}
@@ -1786,7 +1785,7 @@ h+='<div class="ahsum"><div class="ahsumh"><span>지금 다 팔면 손에 남는
 +'<div class="ahtl"><div><b>'+L.length+'</b><span>팔 수 있는 것</span></div><div><b>'+nAh+'</b><span>경매장이 나아요</span></div><div><b>'+nSh+'</b><span>상점이 나아요</span></div></div>'
 +'<div class="ahbc">'+top.map(x=>'<button data-a="ahI" data-k="'+x.id+'">'+ahIco(x.id)+'<span class="m"><span>'+esc(ahNm(x.id))+(x.n>1?' ×'+x.n:'')+'</span><em><i style="width:'+Math.max(3,x.best/mx*100).toFixed(1)+'%"></i></em></span><b>'+goldShort(x.best)+'</b></button>').join('')+'</div></div>';
 const N=ui.ahN||20;
-h+='<div class="ahls">'+L.slice(0,N).map(x=>{const tg=[];if(x.o.b)tg.push('🎒 '+x.o.b);if(x.o.k)tg.push('🏦 '+x.o.k);
+h+='<div class="ahls">'+L.slice(0,N).map(x=>{const tg=[];if(x.o.b)tg.push('가방 '+x.o.b);if(x.o.k)tg.push('은행 '+x.o.k);
 const why=x.shop?'<i class="ahtag ok">상점이 나아요</i>':x.noCu?'<i class="ahtag ok">매물 없음 · 평소 값으로 셈</i>':x.r>=1.15?'<i class="ahtag good">지금 비싸요 · 팔 때예요</i>':x.r&&x.r<=.88?'<i class="ahtag warn">지금 싸요 · 기다려도 돼요</i>':'';
 return ahRow(c,k,S,x.id,'<b>'+goldShort(x.best)+'</b><small>'+(x.n>1?'개당 '+goldShort(x.unit):x.shop?'상점':'경매장')+'</small>',tg.join(' · ')+(x.mat?' · <i class="ahtag ok">내 재료</i>':'')+(why?'<br>'+why:''),'')}).join('')+'</div>';
 if(L.length>N)h+='<button class="hmore" data-a="ahmore">'+(L.length-N)+'개 더 보기 ⌄</button>';
@@ -2746,7 +2745,7 @@ const S0=routeOf(c).find(S=>c.lv>=S.a&&c.lv<=S.b);let nextGet=0,nextHub=''; cons
 let h='<div class="lgh2 lg3h"><span class="big">'+ids.length+'<small>/'+QLMAX+'</small></span><span class="m"><b>지금 퀘스트창 <i class="lgfree'+(free<=5?' low':'')+'">'+(free>0?free+'칸 남음':'꽉 찼어요')+'</i></b><span class="lgbar"><i style="width:'+Math.min(100,ids.length/QLMAX*100)+'%"></i></span><small>반납 가능 '+rdy+' · 하는 중 '+(ids.length-rdy)+(c.imported?' · '+new Date(c.imported.t).toLocaleDateString('ko-KR')+' 불러옴':'')+'</small></span><button class="btn sm ghost" data-a="imp">다시 불러오기</button></div>';
 if(nextGet)h+='<p class="lgwarn'+(nextGet>free?' bad':'')+'">'+(nextGet>free?'⚠ ':'📥 ')+'다음 갈 곳 <b>'+esc(nextHub)+'</b>에서 받을 퀘스트 '+nextGet+'개 · '+(nextGet>free?'자리가 '+(nextGet-free)+'칸 모자라요. 아래 「정리해도 되는 퀘스트」를 먼저 버려 보세요':'자리는 충분해요')+'</p>';
 h+='<button class="swrow" data-a="lgv"><span class="sw'+(v==='route'?' on':'')+'"></span><b>동선으로 보기</b><small>하는 순서대로 정리</small></button>';
-const qline=(q,type)=>{const st=ql[q.id];return '<button class="lgq" data-a="qopen" data-k="'+q.id+'"><span class="lvq2">'+(q.lv||'?')+'</span><span class="m"><b class="qnb"><span class="qn">'+esc(q.n)+'</span>'+chTag(q.id)+'</b>'+(type?'<small>'+(type==='turn'?'반납'+(st===2?'':' (할 일 끝난 뒤)'):'할 일: '+esc(((QD.get(q.id)||{}).t||[]).map(t=>t[1]).filter(Boolean).slice(0,2).join(' · ')||String(q.o||'').slice(0,40)))+'</small>':'')+'</span>'+(st===2?'<em class="rdy">반납 가능</em>':'')+'</button>'};
+const qline=(q,type)=>{const st=ql[q.id];return '<button class="lgq" data-a="qopen" data-k="'+q.id+'"><span class="lvq2">'+(q.lv||'?')+'</span><span class="m"><b class="qnb"><span class="qn">'+esc(q.n)+'</span>'+chTag(q.id)+'</b>'+(type?'<small>'+(type==='turn'?'반납'+(st===2?'':' (할 일 끝난 뒤)'):'할 일: '+esc(((QD.get(q.id)||{}).t||[]).map(t=>t[1]).filter(Boolean).slice(0,2).join(' · ')||cutTx(q.o,40)))+'</small>':'')+'</span>'+(st===2?'<em class="rdy">반납 가능</em>':'')+'</button>'};
 if(v==='route'){
 logStops(c,known).forEach(([z,L])=>{h+='<div class="lgz"><b>'+esc(z)+'</b><small>'+L.length+'곳</small></div><div class="lgr2">'+L.map((s,i)=>'<div class="lgs t-'+s.type+'"><span class="n">'+(i+1)+'</span><div class="b"><div class="h"><span class="k">'+(s.type==='turn'?'반납':s.type==='do'?'하기':'하기·반납')+'</span><b>'+esc(s.place)+'</b><small>'+(s.xy?s.xy[0].toFixed(0)+', '+s.xy[1].toFixed(0):'')+'</small>'+(s.items[0]?'<button class="mp" data-a="mmgo" data-k="'+s.items[0].q.id+'">지도</button>':'')+'</div>'+s.items.map(it=>qline(it.q,it.type)).join('')+'</div></div>').join('')+'</div>'})}
 else{const L=c.lv;const DQ={};DGS.forEach(d=>d.q.forEach(x=>{DQ[x.id]=d}));
@@ -2900,8 +2899,8 @@ function dqExOther(d,q,c){const X=QDB&&QDB.get(+q.id);if(!X||!X.ex||!X.ex.length
 function clsWa(c){const n=(CINFO[c.cls]||[''])[0];if(!n)return '내 직업은';const k=n.charCodeAt(n.length-1)-0xAC00;return n+(k>=0&&k<11172&&k%28?'은':'는')}
 function dqRetIn(q,d){const o=QDB&&QDB.get(+q.id);return !!(o&&o.r&&d&&o.r[1]&&(o.r[1]===d.ko||d.ko.startsWith(o.r[1]+' ')))}
 function dqFirstStep(c,id){const P=preChain(id,c);for(let i=0;i<P.length;i++){const X=QDB.get(P[i]);if(X&&!mqDone(c,X))return {x:X,n:i+1,of:P.length+1,lg:(c.ql||{})[P[i]]||0}}const f=preFirst(c,id);return f?{x:f,n:0,of:0,lg:(c.ql||{})[f.id]||0}:null}
-function dqFsTxt(fs){return '먼저 '+(fs.n?fs.n+'/'+fs.of+' ':'')+'「'+fs.x.n+'」'+(fs.lg===2?' 🔔':fs.lg?' 🎒':'')}
-function dqFsShort(fs){const g=dqNpc(fs.x.id,'g');return '먼저 「'+fs.x.n+'」'+(fs.lg===2?' 🔔':fs.lg?' 🎒':'')+(g&&g.z?' · '+g.z:'')}
+function dqFsTxt(fs){return '먼저 '+(fs.n?fs.n+'/'+fs.of+' ':'')+'「'+fs.x.n+'」'+(fs.lg===2?' · 반납 가능':fs.lg?' · 받음':'')}
+function dqFsShort(fs){const g=dqNpc(fs.x.id,'g');return '먼저 「'+fs.x.n+'」'+(fs.lg===2?' · 반납 가능':fs.lg?' · 받음':'')+(g&&g.z?' · '+g.z:'')}
 function gvShort(id){const g=dqNpc(id,'g');return g&&g.n?(g.it?'「'+g.n+'」 줍기':g.n)+(g.z?' · '+g.z:''):''}
 function dqNow(c,d,q){if(dqIsDone(c,q))return false;if((c.ql||{})[q.id])return true;const X=QDB&&QDB.get(+q.id);const m2=X&&!X.mEst?X.m||0:0;if(Math.max(q.min||0,m2)>c.lv)return false;
 if(dqFirstStep(c,+q.id))return false;if(X&&skOut(c,X)&&!exOut(c,Object.assign({},X,{sk:null})))return false;if(qGone(c,+q.id))return false;return !dqAft(c,d,q)}
@@ -2976,7 +2975,7 @@ const inner='<i title="'+DQ_SH[k][1]+'">'+DQ_SH[k][0]+'</i><span class="m"><b>'+
 return X?'<button class="dpp-r" data-a="qopen" data-k="'+q.id+'">'+inner+'</button>':'<div class="dpp-r">'+inner+'</div>'};
 const of=re=>Q.filter(q=>re.test(dqSh(q.id)));const hasP=Q.some(q=>dqSh(q.id)==='p');
 const G=[['n','🚫 각자 받아 와야 해요','공유가 안 돼요 · 파티원 모두 직접 받아요',of(/n/)],['u','❓ 공유되는지 몰라요','퀘스트 자료에 없어요 · 각자 받아 두면 확실해요',of(/u/)],
-['s','🤝 한 명만 받아도 돼요','받은 사람이 파티원에게 나눠 줘요'+(hasP?' · 👥는 한 명이 시작하면 같이 할지 물어봐요':''),of(/[sp]/)]].filter(x=>x[3].length);
+['s','🤝 한 명만 받아도 돼요','받은 사람이 파티원에게 나눠 줘요'+(hasP?' · 「파티 같이 받기」는 한 명이 시작하면 같이 할지 물어봐요':''),of(/[sp]/)]].filter(x=>x[3].length);
 const one=of(/[sp]/).length;
 const grp=x=>{const R=x[3].slice().sort((a,b)=>ord(a)-ord(b)||(a.lv||0)-(b.lv||0));const N=6;
 return '<div class="dpp-g dpp-g'+x[0]+'"><div class="dpp-gh"><b>'+x[1]+' <em>'+R.length+'</em></b><small>'+x[2]+'</small></div>'+R.slice(0,N).map(row).join('')
@@ -2985,7 +2984,7 @@ const nN=of(/n/).length,nU=of(/u/).length;
 return '<details class="card dpp" data-tg="dpp"'+(ui.dpp?' open':'')+'><summary class="dpp-h"><b>👥 파티 준비</b>'
 +'<span class="dpp-sum">'+(nN?'<span class="e">🚫 각자 받기 <b>'+nN+'</b></span>':'')+(nU?'<span class="u">❓ 모름 <b>'+nU+'</b></span>':'')+(one?'<span class="o">🤝 한 명만 <b>'+one+'</b></span>':'')+'</span><span class="dqoc">⌄</span></summary>'
 +'<button class="dpp-cp" data-a="dqcopy" data-k="'+d.slug+'"><b>📤 파티원에게 보낼 글 복사</b><small>디스코드·카톡에 붙여 넣기</small></button>'
-+G.map(grp).join('')+(one?'<p class="dpp-note">🤝 공유해도 선행이 남았거나 레벨이 모자란 파티원은 못 받아요. ❓는 각자 받아 두면 확실해요. 퀘스트를 누르면 자세히 봐요.</p>':'<p class="dpp-note">퀘스트를 누르면 자세히 봐요.</p>')+'</details>'}
++G.map(grp).join('')+(one?'<p class="dpp-note">🤝 공유해도 선행이 남았거나 레벨이 모자란 파티원은 못 받아요. 「자료 없음」은 각자 받아 두면 확실해요. 퀘스트를 누르면 자세히 봐요.</p>':'<p class="dpp-note">퀘스트를 누르면 자세히 봐요.</p>')+'</details>'}
 function dqFold(c,d){const pk=dgPickCard(c,d);if(!pk)return '';
 return '<details class="card dqfold" data-tg="dqpk"'+(ui.dqpk?' open':'')+'><summary><b>🧭 지도 보며 한 곳씩 가기</b><small>이동 시간 · 레벨업 계획에 넣기</small><span class="dqoc">⌄</span></summary>'+pk+'</details>'}
 function dqGuide(c,d){if(!QDB){qdbLoad();return ''}
@@ -3047,11 +3046,12 @@ if(U.length)h+='<h3>얻은 템 <small class="mute">고르면 바로 껴요 (칸�
 return h+'<button class="btn full" data-a="deok" data-k="'+slug+'">정리하기</button><button class="btn ghost full" style="margin-top:6px" data-a="rkclr">체크만 지우기</button>'}
 function dgChips(c,cur,rk){const L=c.lv;
 const near=DGS.filter(d=>L>=d.lo&&L<=d.hi).sort((a,b)=>b.fit-a.fit),up=DGS.filter(d=>d.lo>L).sort((a,b)=>a.fit-b.fit),past=DGS.filter(d=>d.hi<L).sort((a,b)=>b.fit-a.fit);
-const grp=(t,arr)=>arr.length?'<span class="dgl">'+t+'</span>'+arr.map(chip).join(''):'';
-const chip=d=>{const inr=L>=d.lo&&L<=d.hi;return '<button class="dchip'+(d.slug===cur?' on':'')+(inr?' near':'')+'" data-a="dgo" data-k="'+d.slug+'"><img src="'+DG_IMG(d.slug)+'" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'dno\',textContent:\'🏰\'}))"><span class="t"><b>'+esc(d.ko)+'</b><small>'+d.lo+'–'+d.hi+(d.soon?' · 🚧 개방 예정':inr?' · 지금':'')+(()=>{const S=dgState(c,d);return S.all?' · ✅ 퀘스트 다 함':S.inLog.length?' · 📜 '+S.inLog.length:''})()+'</small></span></button>'};
+const dcg=(t,h)=>'<div class="dcg"><span class="dgl">'+t+'</span><div class="dcgr">'+h+'</div></div>';
+const grp=(t,arr)=>arr.length?dcg(t,arr.map(chip).join('')):'';
+const chip=d=>{const inr=L>=d.lo&&L<=d.hi;return '<button class="dchip'+(d.slug===cur?' on':'')+(inr?' near':'')+'" data-a="dgo" data-k="'+d.slug+'"><img src="'+DG_IMG(d.slug)+'" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'dno\',textContent:\'🏰\'}))"><span class="t"><b>'+esc(d.ko)+'</b><small>'+d.lo+'–'+d.hi+(d.soon?' · 🚧 개방 예정':inr?' · 지금':'')+(()=>{const S=dgState(c,d);return S.all?' · ✅ 퀘스트 다 함':S.inLog.length?' · 퀘스트창 '+S.inLog.length:''})()+'</small></span></button>'};
 const RK=L>=55?rdKeys():[];
 const rchip=k=>'<button class="dchip rchip'+(k===rk?' on':'')+(L>=60?' near':'')+'" data-a="rgo" data-k="'+k+'">'+rdImg(k)+'<span class="t"><b>'+esc(rdName(k))+'</b><small>60 · 레이드 · 우두머리 '+rdNb(k)+'</small></span></button>';
-const rg=RK.length?'<span class="dgl">1페이즈 레이드</span>'+RK.map(rchip).join(''):'';
+const rg=RK.length?dcg('1페이즈 레이드',RK.map(rchip).join('')):'';
 return '<div class="dcw"><button class="dcb l" data-a="dcs" data-k="-1" aria-label="왼쪽">‹</button><div class="dchips">'+(L>=60?rg:'')+grp('지금 레벨',near)+(L>=60?'':rg)+grp('다음 던전',up)+grp('지나간 던전',past)+'</div><button class="dcb r" data-a="dcs" data-k="1" aria-label="오른쪽">›</button></div>'}
 function mFold(k,sum,body,cls){ui.mfo=ui.mfo||{};return '<details class="mfold '+(cls||'')+'" data-k="'+k+'"'+(ui.mfo[k]?' open':'')+'><summary>'+sum+'</summary>'+body+'</details>'}
 function mLink(u,t){return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t||'Method 원문')+'</a>':''}
@@ -3161,7 +3161,7 @@ if(g.df){if(mine){const d=(statTotals(c).def)||0;B1.push(bar('방어 숙련 (장
 if(g.av)L1('회피+막기 합',g.av+'%','이만큼이면 강타를 안 맞아요');
 if(g.ar)L1('방어도 피해 감소',g.ar+'%','여기가 끝');
 if(!g.m&&!g.s)L1('적중','필요 없어요','치유 특성');
-let P='<p class="note">레이드 우두머리(63레벨) 기준'+(mine?' · 내 지금 값은 장비'+(RACE_HIT[c.race]?'+종족':'')+'+특성으로 셈':'')+'</p>'+B1.join('')+(T.length?'<div class="krg">'+T.join('')+'</div>':'')
+let P='<p class="note">레이드 우두머리(63레벨) 기준'+(mine?' · 지금 값은 장비'+(RACE_HIT[c.race]?'+종족':'')+'+특성':'')+'</p>'+B1.join('')+(T.length?'<div class="krg">'+T.join('')+'</div>':'')
 +'<h4>능력치 순서</h4><ol class="krord">'+String(E.p||'').split(/\s*>\s*/).filter(Boolean).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>'+(E.n&&E.n.length?'<ul class="krnote">'+E.n.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'');
 if(mine&&(g.m||g.s)&&!isTank(c)){const boss=hitBoss(c);P+=boss?'<p class="kron">✓ 레이드 우두머리 기준이 켜져 있어요 — 「바꿀 것」 점수가 목표를 넘은 적중을 낮게 쳐요 <button class="lnk" data-a="hitt" data-k="mob">2레벨 위 몹 기준으로</button></p>'
 :'<button class="btn sm full" data-a="hitt" data-k="boss">레이드 우두머리 기준으로 켜기</button><p class="note">지금은 2레벨 위 몹 기준이에요. 켜면 「바꿀 것」 점수가 레이드 목표('+(g.m||g.s)+'%)에 맞춰져요.</p>'}
@@ -3675,7 +3675,7 @@ const row=cl=>{const mine=cl===c.cls,L=M[cl]||[];return '<div class="mbcr'+(mine
 const rest=ord.filter(cl=>cl!==c.cls&&!M[cl]);
 return '<div class="mbcl"><b>👥 직업별로</b>'+ord.filter(cl=>cl===c.cls||M[cl]).map(row).join('')+(rest.length?'<p class="mbcn">'+rest.map(cl=>esc(CINFO[cl][0])).join('·')+' — 직업 기술로 따로 할 일 없음, 역할 할 일대로</p>':'')+'</div>'}
 function mbCard(c,b,key,id,no,por,me,emo){const A=mbAb(b);const sub=(b.i&&b.i[0]||'').split(/\s*·\s*/)[0];const empty=!A.length&&!(b.r||[]).length;ui.mfo=ui.mfo||{};
-return '<details class="mfold mbx'+(empty?' mb0':'')+'" data-k="'+esc(key)+'" id="'+esc(id)+'"'+(ui.mfo[key]?' open':'')+'><summary><span class="mbpo"'+(por?' style="background-image:url('+por+'),url('+ICO('inv_misc_bone_humanskull_01')+')"':'')+'>'+(por?'':emo||'👹')+'<span class="no">'+no+'</span></span>'
+return '<details class="mfold mbx'+(empty?' mb0':'')+'" data-k="'+esc(key)+'" id="'+esc(id)+'"'+(ui.mfo[key]?' open':'')+'><summary><span class="mbpo"'+' style="background-image:'+(por?'url('+por+'),':'')+'url('+ICO('inv_misc_bone_humanskull_01')+')"'+'>'+'<span class="no">'+no+'</span></span>'
 +'<span class="t"><b>'+esc(b.ko||b.en)+'</b><small>'+esc(empty?'공략 아직 없음':sub||b.en)+'</small></span><span class="fl2">'+abChips(A)+'</span><span class="cv">⌄</span></summary>'+(ui.mfo[key]?mbBody(c,b,me):'')+'</details>'}
 function mbWait(){if(!MB)mbLoad();return DERR.mb&&!MB?mbErr():'<p class="note">우두머리 공략을 불러오는 중…</p>'}
 function dgBoss(c,d){if(!MB)return mbWait();const G=MB.dg&&MB.dg[d.slug];if(!G)return DERR.iv&&mbHas(d.slug)?mbErr():'<p class="empty-st">이 던전은 우두머리 공략이 아직 없어요.</p>';
@@ -3685,7 +3685,7 @@ const keys=G.b.map((b,i)=>'mb:'+d.slug+':'+i);const allOpen=keys.every(k=>ui.mfo
 let h='<div class="card ready2 mbtop"><div class="ready">'+mbRoles(me)+'<div class="mbhd"><b>📘 '+esc(G.s||'Method')+' 우두머리 공략</b><small>우두머리 '+G.b.length+'명 · '+RNM[me]+' 기준으로 내 일을 초록색으로 보여 줘요</small></div></div></div>';
 h+='<div class="tlh mbtl"><b>우두머리마다</b><small>눌러서 펼치기</small><button class="btn sm ghost" data-a="mball" data-k="'+d.slug+'">'+(allOpen?'모두 접기':'모두 펼치기')+'</button></div>';
 h+=G.b.map((b,i)=>mbCard(c,b,keys[i],'mb-'+d.slug+'-'+i,i+1,porOf(i),me)).join('');
-h+='<p class="mute src">'+esc(G.s||'Method')+' 던전 가이드'+(G.w?' ('+esc(G.w)+(G.d?' · '+mbDay(G.d):'')+')':'')+'를 우리 말로 짧게 옮겼어요 · 기술 이름은 한글로 옮긴 것이 있어요 · 패치로 달라질 수 있어요 · '+mLink(G.u)+'</p>';
+h+='<p class="mute src">'+esc(G.s||'Method')+' 던전 가이드'+(G.w?' ('+esc(G.w)+(G.d?' · '+mbDay(G.d):'')+')':'')+'를 우리 말로 짧게 옮겼어요 · 기술 이름은 한글로 옮긴 것이 있어요 · 패치로 달라질 수 있어요 · '+mLink(G.u,(G.s||'Method')+' 원문')+'</p>';
 return h}
 function mbRaid(c){if(typeof D_MBS==='undefined'||!D_MBS.raid)return '';const K=Object.keys(MBRN).filter(k=>(D_MBS.raid[k]||[]).length);if(!K.length)return '';
 const rk=K.includes(ui.mbr)?ui.mbr:K[0];const me=myRole(c);let body='<div class="chips wr rlsl">'+K.map(k=>'<button class="chip'+(k===rk?' on':'')+'" data-a="mbr" data-k="'+k+'" aria-pressed="'+(k===rk)+'">'+esc(MBRN[k][0])+' <small>'+D_MBS.raid[k].length+'</small></button>').join('')+'</div>';
@@ -4021,7 +4021,7 @@ function pfSites(P0){const S=typeof PROFS_S!=='undefined'?PROFS_S:null;const M=t
 return PF_SK.filter(k=>k==='m'?!!(M&&M.steps):k==='mb'?!!P0.steps:!!(S&&S.r[k]&&S.r[k][P0.id]))}
 function pfSiteInfo(P0,k){if(k==='m'){const M=(typeof PROFS_M!=='undefined'&&PROFS_M[P0.id])||{};return {ic:'📘',nm:'Method',u:M.u||''}}
 if(k==='mb')return {ic:'📗',nm:pfHost(P0.src),u:P0.src||''};const s=PROFS_S.src[k];return {ic:s.ic,nm:s.nm,u:s.u[P0.id]||''}}
-function pfRk(P0){const L=pfSites(P0);const m=(ui.pfrt||{})[P0.id];if(L.includes(m))return m;
+function pfRk(P0){const L=pfSites(P0);const m=((me()||{}).pfrt||{})[P0.id];if(L.includes(m))return m;
 if(PFRT){const c=me();for(const k of L){const R=pfChk(pfRoute0(P0,k),c);if(R.steps&&!R.bad)return k}}return L[0]}
 function pfRoute(P){const c=me();if(!P.steps){const B=pfRoute0(P);return B}
 const B=pfRoute0(P,pfRk(P));if(!PFRT){pfRtLoad();return B}return pfChk(B,c)}
@@ -4087,7 +4087,7 @@ const S=pfSk(c,P);const sk=S.v||0;const cap=pfCap(sk,S.mx);const ri=PF_CAP.index
 h+='<div class="qwin pfw"><div class="pfwl"><div class="pfh">'+pIco(P.id)+'<span class="m"><b>'+esc(P.ko)+'</b><small>'+(S.has?esc(RK[0])+' 등급 · '+(S.g&&S.g>=S.m?'게임에서 불러옴':'직접 넣음'):'숙련도를 넣으면 지금 할 단계를 골라 줘요')+'</small></span>'
 +'<button class="btn sm '+(myp?'':'ghost')+' mypb" data-a="myprof" data-k="'+esc(P.ko)+'">'+(myp?'★ 내 것':'☆ 내 것으로')+'</button></div>'
 +'<div class="pfbar"><i style="width:'+(sk/3).toFixed(1)+'%"></i>'+PF_CAP.slice(0,3).map(x=>'<u style="left:'+(x/3).toFixed(1)+'%"></u>').join('')+'</div><div class="pfbl">'+PROF_RANK.map((r,i)=>'<span class="'+(i===ri?'on':i<ri?'done':'')+'">'+r[0]+'<small>'+r[2]+'</small></span>').join('')+'</div>'
-+'<div class="pfsk"><span>내 숙련도</span><button data-a="pfsk" data-k="-5" aria-label="5 내리기">−5</button><input type="number" inputmode="numeric" min="0" max="300" value="'+(S.has?sk:'')+'" placeholder="0" data-c="pfsk" data-k="'+esc(P.ko)+'"><button data-a="pfsk" data-k="+5" aria-label="5 올리기">+5</button><small>/ '+cap+'</small></div>'
++'<div class="pfskr"><span>내 숙련도</span><button data-a="pfsk" data-k="-5" aria-label="5 내리기">−5</button><input type="number" inputmode="numeric" min="0" max="300" value="'+(S.has?sk:'')+'" placeholder="0" data-c="pfsk" data-k="'+esc(P.ko)+'"><button data-a="pfsk" data-k="+5" aria-label="5 올리기">+5</button><small>/ '+cap+'</small></div>'
 +(AHS.idx&&AHS.idx.h&&AHS.idx.h.length?'<button class="pfah" data-a="goah" data-k="'+(P0.k==='g'&&P0.ko!=='채광'?'hot:mat':esc(P0.ko))+'"><span class="ahi"></span>'+(P0.k==='g'&&P0.ko!=='채광'?'경매장에서 잘 팔리는 재료 보기':'이 전문기술로 팔면 이득 보기')+' ›</button>':'')
 +(P0.steps?pfRtCards(c,P0,P,sk,'ph'):HM?'<div class="flt2 pft pfrt"><span>루트</span>'+[['m','Method'],['mb',pfHost(P0.src)]].map(x=>'<button class="'+((ui.pfr==='mb'?'mb':'m')===x[0]?'on':'')+'" data-a="pfr" data-k="'+x[0]+'">'+esc(x[1])+'</button>').join('')+'</div>':'');
 h+=(P.k==='g'||P.gather?pfNowG(c,P,sk,cap):pfNowC(c,P,sk,cap))+'</div>'+(P0.steps?pfRtCards(c,P0,P,sk,'pc'):'');
@@ -4440,7 +4440,7 @@ if(c){h+='<h3>지금 캐릭터 고치기</h3><label class="flab">캐릭터 이�
 h+='<label class="flab">직업</label><div class="chips wr">'+CL.map(k=>'<button class="chip'+(c.cls===k?' on':'')+'" data-a="ccls" data-k="'+k+'">'+CINFO[k][0]+'</button>').join('')+'</div><p class="note">직업을 바꾸면 장비 칸이 비워져요.</p>';
 if(D_CLS[c.cls])h+='<label class="flab">전문화</label><div class="chips wr">'+D_CLS[c.cls].specs.map(s=>'<button class="chip'+(c.spec===s.id?' on':'')+'" data-a="spec" data-k="'+s.id+'">'+esc(s.name)+'</button>').join('')+'</div><p class="note">전문화에 따라 장비 추천·특성·운영 순서가 바뀌어요.</p>';
 h+='<div class="card">'+armBox(c)+'</div>';
-if(PVE){const m=hlpMode();const ns=Object.keys(hlpGet().seen||{}).length;h+='<div class="card"><h3>💡 기본 설명</h3><p class="note">몹 색깔·파티 구성 같은 설명 · 이 기기만</p><div class="chips wr">'+[['once','처음만'],['always','늘 보기'],['off','안 보기']].map(([v,t])=>'<button class="chip'+(m===v?' on':'')+'" data-a="hlpm" data-k="'+v+'">'+t+'</button>').join('')+'</div>'+(m==='once'&&ns?'<button class="btn sm ghost" style="margin-top:8px" data-a="hlprs">다시 처음처럼</button>':'')+'</div>'}
+if(PVE){const m=hlpMode();const ns=Object.keys(hlpGet().seen||{}).length;h+='<div class="card"><h3>💡 기본 설명</h3><p class="note">몹 색깔·파티 구성 같은 설명 · 이 기기만</p><div class="chips wr">'+[['once','처음만'],['always','늘 보기'],['off','안 보기']].map(([v,t])=>'<button class="chip'+(m===v?' on':'')+'" data-a="hlpm" data-k="'+v+'">'+t+'</button>').join('')+'</div>'+(m==='once'&&ns?'<div class="btnr"><button class="btn sm ghost" data-a="hlprs">다시 처음처럼</button></div>':'')+'</div>'}
 h+='<div class="card"><h3>🔠 글씨 크기</h3><p class="note">이 기기에서만 바뀌어요.</p><div class="chips wr">'+FS_OPT.map(o=>'<button class="chip'+(Math.abs(fsGet()-o[0])<.01?' on':'')+'" data-a="fs" data-k="'+o[0]+'" style="font-size:'+Math.round(13*o[0])+'px">'+o[1]+'</button>').join('')+'</div></div>';
 h+='<div class="card"><h3>🧩 게임에서 불러오기</h3><p class="note">애드온 코드를 붙여 넣으면 게임에서 끝낸 퀘스트가 한 번에 체크돼요.</p><div class="bkb"><button class="btn sm" data-a="imp">불러오기 열기</button>'+(FSA?'<button class="btn sm" data-a="fsload">📂 PC 파일에서 바로</button>':'')+'</div></div>';
 h+=syncBox();

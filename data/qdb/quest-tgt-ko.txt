@@ -6,3 +6,11 @@
 94324|1|Distilled Firewater|증류된 화주
 95378|2|Bones of Frezzlie Popwhiz|프레즐리 팝위즈의 유골
 98247|0|Shipping Label|화물 송장
+95998|0|Basic Campfire|작은 모닥불
+95998|1|Basic Campfire|작은 모닥불
+96101|0|Basic Campfire|작은 모닥불
+96101|1|Basic Campfire|작은 모닥불
+96606|0|Basic Campfire|작은 모닥불
+96606|1|Basic Campfire|작은 모닥불
+96608|0|Basic Campfire|작은 모닥불
+96608|1|Basic Campfire|작은 모닥불
