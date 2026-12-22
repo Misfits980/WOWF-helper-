@@ -10052,6 +10052,7 @@ i|279857|Kroog's Backscratcher
 i|279859|Indoctrinated Choker
 i|279860|Convert's Bindings
 i|279863|Black Horn Necklace
+i|279870|Tarnished Locket
 i|279878|Apprentice Sorcerer's Slacks
 i|279879|Rune-Etched Epaulets
 i|279880|Ancient Voodoo Pouch
