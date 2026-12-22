@@ -572,7 +572,7 @@ function talW(w,c){const A=TADJ[c.cls+'/'+c.spec];if(!A||w.def)return w;const T=
     r[X]=+Math.max(0,(w[X]/m60+d)*mN).toFixed(3)});
   (A.add||[]).forEach(([k,X,to,p])=>{const n=rk(k);if(n&&w[to])r[X]=+((r[X]||0)+p*w[to]*n).toFixed(3)});
   _wt.set(key,{b:w,r});return r}
-const _wcap={};function wOf_(c){const w=wRace(talW(wOf1(c),c),c);if(w.def)return w;const h=hitInfo(c);const fh=hitF(h,c),fe=h.phys?capF(h.exp,h.ecap):1,fo=w.dpsOff?offF(c):1;if(fh===1&&fe===1&&fo===1)return w;
+const _wcap={};function wOf_(c){const w=wRace(talW(wOf1(c),c),c);/* 탱커도 적중·숙련 상한을 봄 (2026-12-22) — 예전엔 탱커 표(w.def)면 건너뛰어 칸 비교에서 상한을 넘긴 적중도 1%당 제값(보호 성기사 18점)으로 셌음 */const h=hitInfo(c);const fh=hitF(h,c),fe=h.phys?capF(h.exp,h.ecap):1,fo=w.dpsOff?offF(c):1;if(fh===1&&fe===1&&fo===1)return w;
   const k=fh+'|'+fe+'|'+fo;if(_wcap.b===w&&_wcap.k===k)return _wcap.r;const r=Object.assign({},w);if(fh<1){if(r.hit)r.hit*=fh;if(r.shit)r.shit*=fh}if(fe<1&&r.exp)r.exp*=fe;if(fo<1)r.dpsOff=+(r.dpsOff*fo).toFixed(3);_wcap.b=w;_wcap.k=k;_wcap.r=r;return r}
 const _wl={};
 function wOf1(c){const w=wOf0(c);if((c.lv||60)>=58||w.def)return w;const L=c.lv||60;const k=c.cls+'/'+c.spec+'/'+gmEff(c)+'/'+L;if(_wl[k]&&_wl[k].b===w)return _wl[k].r;
@@ -1847,8 +1847,13 @@ function eqScore(c){const w=wOf(c);const eq={};SLOTS.forEach(([sl])=>{const it=e
 /* 적중 상한 구간 맞추기: wOf(c)는 지금 적중 합계 자리의 배수(상한 1% 앞 0.6 · 넘으면 0.15)를 모든 적중에 곱함 — 템 하나를 고를 땐 「다음 1%의 값」이라 맞지만,
    세트 전체 점수(eqScore)에선 상한 아래 적중까지 같이 깎여 적중을 더 끼면 점수가 떨어졌음 (BiS QA 2026-11-25: 분노 전사 손목 +1% 적중 → 전체 −46, 무기 전사 머리 렌드의 눈 −42 → 「채우기」가 적중 템을 피함).
    전체 점수에선 적중을 구간마다 그 구간 배수로 셈(0.05%씩 더함): 기본 적중(종족·특성) 위에 템 적중이 올라가는 자리 */
-function hitFix(c,w){const h=hitInfo(c);const fh=hitF(h,c);if(fh===1&&h.hit<h.cap-1)return 0;let I=0,Ia=0;SLOTS.forEach(([sl])=>{const it=eqIt(c,sl);const v=it?(it.st.hit||0)+(c.cls==='hunter'?it.st.rhit||0:0):0;Ia+=v;if(!offLocked(c,sl))I+=v});if(!(I>0)||!(fh>0))return 0;
-  const wh=((w.hit||0)+(w.shit||0))/fh;const B=h.hit-Ia;let E=0;const d=.05;for(let x=B;x<B+I-1e-9;x+=d){const st=Math.min(d,B+I-x);E+=st*hitF(Object.assign({},h,{hit:x+st/2}),c)}return wh*(E-fh*I)}
+/* 2026-12-22: ① 탱커 표는 wOf_가 적중 배수를 안 곱하는데(w.def면 그대로) 여기선 곱해진 줄 알고 나눠서, 적중 8%를 넘는 순간 방어 전사 총점이 +225, 보호 성기사 +360 부풀고 탱커에게 적중을 더 끼라고 했음 → 탱커도 wOf_에서 같이 곱하게 함
+   ② 숙련(회피·막기 감소)도 같은 절벽이 있어(상한 1% 앞에서 숙련 전체가 0.6배) 같은 방식으로 구간마다 셈 ③ 60레벨 전엔 템 수치 1이 rateF만큼의 %라 구간 자리도 그만큼 */
+function hitFix(c,w){const h=hitInfo(c),f=rateF(c.lv||60);
+  const seg=(val,cur,fac,unit,I,Ia)=>{if(!(I>0)||!(val>0)||!(unit>0))return 0;const B=cur-Ia*f;let E=0;const d=.05/f;for(let x=0;x<I-1e-9;x+=d){const st=Math.min(d,I-x);E+=st*fac(B+(x+st/2)*f)}return val/unit*E-val*I};
+  let I=0,Ia=0,X=0,Xa=0;SLOTS.forEach(([sl])=>{const it=eqIt(c,sl);if(!it)return;const on=!offLocked(c,sl),v=(it.st.hit||0)+(c.cls==='hunter'?it.st.rhit||0:0),e=it.st.exp||0;Ia+=v;Xa+=e;if(on){I+=v;X+=e}});
+  const fh=hitF(h,c),fe=h.phys?capF(h.exp,h.ecap):1;
+  return (fh===1&&h.hit<h.cap-1?0:seg((w.hit||0)+(w.shit||0),h.hit,p=>hitF(Object.assign({},h,{hit:p}),c),fh,I,Ia))+(!h.phys||h.exp<h.ecap-1?0:seg(w.exp||0,h.exp,p=>capF(p,h.ecap),fe,X,Xa))}
 /* 친구 점수도 내 점수(eqScore)와 같은 계산 — 예전엔 적중 구간·게임이 읽은 실제 능력치(eqv)·양손일 때 보조 손을 안 봐서 같은 장비인데 친구 칸 점수만 낮았음(28특성 중 9) (2026-12-22) */
 function frScore(fc){return eqScore(fc)}
 /* ===== ✨ 마부 (장비 탭 하위 칸 · 2026-12-12 사용자 「장비에서 마부 추천이랑 마부를 어디서 얻는지 어떻게 하는지 그 칸을 나눠서 정리해줘 · 글만 있으면 안 된다」)
