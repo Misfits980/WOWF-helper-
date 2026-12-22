@@ -9692,7 +9692,7 @@ function gsClick(a,k,b,c){
   if(a==='gsn'){ui.gsn=(ui.gsn||0)+60;gsPaint();return true}
   if(a==='gsall'){ui.gsq=String(k||'');gsOpen();return true}
   if(a==='gssk'){const p=String(k).split('|');ui.sheet=null;ui.gsFrom=null;ui.tab='class';if(p[0]==='t'){ui.csec='tal';ui.tsel=p.slice(1).join('|');const v=(D_CLS[c.cls].talents||{})[ui.tsel];if(v)ui.ttree=v[1]}else{ui.csec='learn';ui.skfa=1;const lv=+p[1],nm=p.slice(2).join('|');const l=D_CLS[c.cls].learns.filter(x=>x[0]===lv&&x[1]===nm).pop();if(l)ui.skd=skKey(lv,l);if(l&&!l[3]){ui.skx=ui.skx||{};ui.skx[lv]=true}}
-    render();window.scrollTo(0,0);setTimeout(()=>{const e=[...document.querySelectorAll('.skd,.tinfo')].find(x=>x.offsetParent);if(e)e.scrollIntoView({block:'center'})},60);return true}
+    render();window.scrollTo(0,0);/* 검색 창이 닫히며 브라우저가 스크롤을 되돌리는 일이 있어 한 번 더 */[60,320].forEach(ms=>setTimeout(()=>{const e=[...document.querySelectorAll('.skd,.tinfo')].find(x=>!x.closest('details:not([open])'));if(!e||ui.tab!=='class')return;const r=e.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-80)e.scrollIntoView({block:'center'})},ms));return true}
   if(a==='gspf'){const i=String(k).indexOf('|'),pf=String(k).slice(0,i),nm=String(k).slice(i+1),x=GSX&&GSX.R.find(r=>r.pf===pf&&r.nm===nm);ui.sheet=null;ui.gsFrom=null;ui.tab='prof';ui.pf=pf;ui.pfq=(x&&gsPfQ(x))||nm;ui.pfFrom=null;ui.ahFrom=null;render();window.scrollTo(0,0);return true}
   if(a==='gsah'){const i=String(k).indexOf('|'),id=+String(k).slice(0,i)||null,an=id?ahNm(id):'';bagDbLoad();ahKoLoad();ui.sheet=null;ui.gsFrom=null;ui.tab='ah';ui.ahv='find';ui.ahq=an&&!/^아이템 \d+$/.test(an)?an:String(k).slice(i+1);ui.ahI=id;ui.ahN=0;ui.ahFrom=null;ui.pfFrom=null;render();window.scrollTo(0,0);return true}
   return false}
