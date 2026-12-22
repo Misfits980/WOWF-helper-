@@ -7099,7 +7099,8 @@ function dungeon(c){const L=c.lv;
   return dgChips(c,rk?null:ui.dg,rk)+dgSplit(rk?rdDetail(c,rk):dgDetail(c,DG[ui.dg]))}
 /* PC(1160px부터): 던전·레이드 상세를 좌우로 — 왼쪽 = 이름·알림·칸 고르기(따라 내려옴), 오른쪽 = 내용, 지도와 보스 동선(dg2)은 아래 전체 폭 (2026-12-22 점검표). 휴대폰은 순서·모양 그대로 */
 function dgSplit(h){const W='<div class="wrap">',t=h.indexOf('<div class="tabs3');if(!h.startsWith(W)||t<0||!h.endsWith('</div>'))return h;const e=h.indexOf('</div>',t)+6;let R=h.slice(e,-6),F='';const g=R.indexOf('<div class="dg2');if(g>=0){F=R.slice(g);R=R.slice(0,g)}
-  return '<div class="wrap dgx2"><div class="dgsL">'+h.slice(W.length,e)+'</div><div class="dgsR">'+R+'</div>'+(F?'<div class="dgsF">'+F+'</div>':'')+'</div>'}
+  /* 두 줄(.dgsT)을 따로 감쌈: 붙어서 따라오는 왼쪽 줄은 감싼 칸 끝에서 멈춤. 감싸지 않으면 격자 전체가 한계라 아래 지도(.dgsF) 위까지 덮었음 (2026-12-22 사용자 PC 화면) */
+  return '<div class="wrap dgx2"><div class="dgsT"><div class="dgsL">'+h.slice(W.length,e)+'</div><div class="dgsR">'+R+'</div></div>'+(F?'<div class="dgsF">'+F+'</div>':'')+'</div>'}
 /* 보스 모습 (wythic.com → 와우헤드 모델 썸네일) */
 const BIMG={};{const nz=x=>String(x||'').replace(/[\s:·,'"!.\-]/g,'').replace(/의/g,'');D_BOSS.split('\n').filter(Boolean).forEach(l=>{const [dn,bn,u]=l.split('|');(BIMG[nz(dn)]=BIMG[nz(dn)]||[]).push({n:nz(bn),u})});
   window.bossImg=(d,boss,i)=>{const on=d.old||d.ko;const L=BIMG[nz(d.ko)]||BIMG[nz(on)]||BIMG[nz(on.split(':')[0])]||[];const f=L.find(x=>x.n&&(x.n===nz(boss)||x.n.includes(nz(boss))||nz(boss).includes(x.n)));return f?f.u:(L.length===d.bosses.length&&!on.includes(':')&&L[i]?L[i].u:'')}}
