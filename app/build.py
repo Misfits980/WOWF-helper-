@@ -2415,6 +2415,17 @@ def _wh_items(items):
     print('Wowhead 능력치로 고침', nf, '· 옛 사본이라 둠', ns, '· 등급', nq, '/', len(W_))
     return items
 items = _wh_items(items)
+# 조건이 붙은 효과를 늘 붙는 능력치로 센 것 · 빠뜨린 것 (2026-12-23, 게임 툴팁·게임이 돌려준 능력치·wowsims 셋을 견줘 다른 7개)
+#   「원혼 지역에서 5초당 마나」「숲과 초원 지역에서…」「임프의 마나」「기계 대상 전투력」「성전사의 문장으로 오르는 전투력」 → 뺌 · 고요한 수면의 성큼장화 치명타 1%(물에서는 2배) → 넣음
+_STX = {18472: {'mp5': 0}, 279892: {'mp5': 0}, 18354: {'mp5': 0}, 7506: {'ap': 0}, 275700: {'ap': 0}, 23203: {'ap': 0}, 278930: {'crit': 1}}
+_nx = 0
+for _i, _l in enumerate(items):
+    _f = _l.split('|')
+    _x = _STX.get(int(_f[0])) if _f[0].isdigit() else None
+    if _x and len(_f) > 5:
+        _q = [z for z in _f[5].split() if re.match(r'[a-z]+', z).group(0) not in {**_x, **({'mp': 0} if 'mp5' in _x else {})}]
+        _f[5] = ' '.join(_q + ['%s%g' % kv for kv in _x.items() if kv[1]]); items[_i] = '|'.join(_f); _nx += 1
+print('조건 효과 바로잡음', _nx)
 items, srcs = _raid_src(items, srcs)
 
 # 🛡 레이드 준비 「BiS」 표 한글로 (12/17 장비 탭 다시 점검 — 「Blackmaw Hold · Blackmaw Behemoth」, 퀘스트 「In Dreams」, 「Virtuous Robe」처럼 영어로 남아 있었음)

@@ -1930,7 +1930,8 @@ let ENCH=null,ENCH_LD=false;
    s[직업/특성]: n 사람 수 · t 특성{top 똑같은 빌드 위 셋, has 특성마다 [%, 점수]} · g 칸마다 장비 [번호,%] · e 칸마다 마부 [주문, 강화템, %] · c 싸움 시작 때 도핑 · u 레이드 한 번에 쓴 것 [번호들, %, 개수] */
 let WCL=null,WCL_LD=false;
 function wclLoad(force){if(WCL||WCL_LD||!D_VER.wcl||D_VER.wcl==='0'||!dTry('wcl',force))return;WCL_LD=true;dGet('data/wcl.json?v='+D_VER.wcl,'json').then(j=>{WCL=j&&j.s?j:{s:{}};WCL_LD=false;delete DERR.wcl;if(me())rerender(true)}).catch(()=>{WCL_LD=false;DERR.wcl=Date.now()})}
-const wclOf=(cls,sp)=>(WCL&&WCL.s[cls+'/'+(sp==='shadow-magic'?'shadow':sp)])||null;
+/* 앱 특성 이름 → 와우로그 자료 이름 (다른 것 둘) */
+const WCSP={'shadow-magic':'shadow','elemental-combat':'elemental'};const wclOf=(cls,sp)=>(WCL&&WCL.s[cls+'/'+(WCSP[sp]||sp)])||null;
 const wclAt=()=>{const m=String((WCL&&WCL.at)||'').split('-');return m[2]?(+m[1])+'/'+(+m[2]):''};
 const wclSrc=()=>'<a href="https://www.warcraftlogs.com" target="_blank" rel="noopener">Warcraft Logs</a> 공개 순위 · '+esc(((WCL&&WCL.boss)||[]).join('·'))+' · '+wclAt()+' 기준';
 /* 장비 칸 → 자료 칸 */
@@ -2890,6 +2891,12 @@ function home(c){const L=c.lv;const C=D_CLS[c.cls];let h='<div class="wrap">';
   h+=D.length?tile('img/eye.png','갈 던전',D.length+'<i>곳</i>',esc(D[0].ko)+(D[0]._v.g?'<span class="wd"> · ⭐ 좋은 템 '+D[0]._v.g+(D[0]._v.later?' ('+D[0]._v.later+'개는 레벨 오르면)':'')+'</span>':''),'dgo',D[0].slug):tile('img/eye.png','갈 던전','–',L<13?'13레벨쯤부터':'맞는 던전 없음','tab','dungeon','',1);
   if(PT)h+=tile('img/ui-prof.png','전문기술',PT.big,PT.sub,'mgo','prof'+(PT.k?':'+PT.k:''),'',PT.dim);
   h+='</div>';
+  /* 58레벨부터: 레이드 가기 전 세 가지 — 와우로그 상위권 자료로 (2026-12-23) */
+  if(PVE&&L>=58){wclLoad();const W=wclOf(c.cls,c.spec);const T0=c.tal&&c.tal.cls===c.cls&&Object.keys(c.tal.r||{}).length?c.tal.r:null;const B=W&&W.t.top[0]?W.t.top[0][1]:null;
+    const df=B&&T0?[...new Set([...Object.keys(B),...Object.keys(T0)])].filter(k=>(B[k]||0)!==(T0[k]||0)).length:-1;const dc=dopeCost(c);
+    h+='<div class="htiles three">'+tile('img/ui-coin.png','레이드 도핑',dc!=null?(dc>0?ahShortG(dc):'✓'):'›',dc!=null?(dc>0?'한 번 가는 데 살 것':'다 챙겼어요'):'상위권이 쓰는 것과 값','rprep','buy')
+      +tile('img/ui-book.png','상위권 특성',df<0?(W?W.t.top[0][0]+'<i>%</i>':'›'):df?df+'<i>칸</i>':'✓',df<0?(W?'제일 많이 찍은 빌드':'레이드에서 찍는 특성'):df?'내 특성과 달라요':'내 특성과 같아요','rprep','tal')
+      +tile('img/ui-shield.png','마부','›',W?'상위권이 거는 것':'칸마다 추천','rprep','ench')+'</div>'}
   {const ms=msRows(c);if(ms)h+='<div class="card todo"><div class="hd"><h3>📌 레벨별 할 일</h3></div>'+ms+'</div>'}
   if(!PV)try{h+=townCard(c)}catch(e){}
   const i3=h.length;const adC=(PV?pvTabs(c):chgCard(c)+playCard(c)+jlCard(c)+notesList(c)+repCard(c)+addonCard(c))+'<button class="syl'+(syOn()?' on':'')+'" data-a="chars">'+(SBX?'📱💻 시험용 칸 · 기기 연동 꺼짐':syOn()?'📱💻 기기 연동 켜짐'+(SY.bid?' · 코드 끝 '+esc(SY.bid.slice(-4).toUpperCase()):'')+(SY.err?' · ⚠ '+esc(SY.err):SY.at?' · '+armAgo(SY.at)+' 맞춤':''):'📱💻 휴대폰·컴퓨터 자동 연동 켜기')+' ›</button>';
@@ -2904,6 +2911,10 @@ function home(c){const L=c.lv;const C=D_CLS[c.cls];let h='<div class="wrap">';
     h+='<div class="hcols"><div>'+hq+qlC+dC+'</div><div>'+(wide?LT:'')+td+gC+adC+'</div></div>'}
   else h+=adC;
   return h+'</div>'}
+/* 홈 「레이드 도핑」 칸: 꼭 챙길 것을 가방·은행 것 빼고 사는 값 (경매장 자료를 이미 받아 둔 때만 — 홈에서 새로 받지 않음) */
+function dopeCost(c){try{if(!WCL||!AHS.idx)return null;const H=ahHouse(c);const B=H&&AHS.hs[H.k];if(!B||!B.s)return null;const M=ahMap(H.k),S=ahStats(H.k),Q=c.ahbuy&&typeof c.ahbuy==='object'?c.ahbuy:{};let t=0;
+  ahBuyList(c.cls,c.spec).core.forEach(([id,d])=>{const n=Q[id]!=null?Math.max(0,+Q[id]||0):d;const nd=Math.max(0,n-((c.bag||{})[id]||0)-((c.bank||{})[id]||0));if(!nd)return;const cu=M.get(id),st=S.get(id);if(cu){const C=ahCost(cu,nd);t+=C.cost+(C.short?C.short*cu.p[cu.p.length-1]:0)}else if(st)t+=(ahRef(st)||0)*nd});return t}catch(e){return null}}
+const ahShortG=cp=>cp>=1e4?Math.round(cp/1e4)+'<i>골드</i>':Math.max(1,Math.round(cp/100))+'<i>실버</i>';
 /* 🛠 홈 「전문기술」 칸(2026-12-17 「홈도 업데이트해 줘」 — 12/13에 전문기술이 아래 바 칸으로 따로 나감): 내 전문기술 중 덜 올린 것 하나의 숙련 · 지금 만들 것(전문기술 칸 「지금 만들 것」과 같은 셈) → 누르면 그 전문기술 */
 function pfHomeTile(c){if(typeof PROFS==='undefined'||c.lv<5)return null;
   const A=PROFS.filter(p=>(c.profs||[]).includes(p.ko)||pfSk(c,p).has).map(p=>{const S=pfSk(c,p);const sk=S.v||0;return {p,sk,cap:pfCap(sk,S.mx)}});
@@ -8918,10 +8929,13 @@ function pfRtSum(c,P,sk){const ctx=pfRtCtx(c);const C=PFRSC.get(P);if(C&&C.sk===
   const seen=new Set();sh.R.forEach(x=>{const o=x.s[7];if(o&&o.ah&&!seen.has(o.r)){seen.add(o.r);g+=o.ah}});/* 경매장에서 사는 도안 값 */
   const r={n:sh.n,g,miss,ah:!!ctx.k};PFRSC.set(P,{sk,t:ctx.t,k:ctx.k,r});return r}
 function pfRtCards(c,P0,P,sk,cls){const sel=pfRk(P0);const done=sk>=300;const K=pfSites(P0);
+  /* 어느 길이 나은지 한눈에: 제일 싼 길 · 제일 적게 만드는 길 */
+  let bg=null,bn=null;if(!done&&PFRT){const L=K.map(k=>{const R=pfChk(pfRoute0(P0,k),c);if(!R||!R.steps||!R.steps.length)return null;const S=pfRtSum(c,R,sk);return {k,g:S.ah&&S.g>0&&S.miss<3?S.g:1/0,n:S.n}}).filter(Boolean);
+    if(L.length>1){const G=L.slice().sort((a,b)=>a.g-b.g)[0],N=L.slice().sort((a,b)=>a.n-b.n)[0];if(G.g<1/0)bg=G.k;bn=N.k}}
   const card=k=>{const I=pfSiteInfo(P0,k);const B=pfRoute0(P0,k);const R=PFRT?pfChk(B,c):B;
     let sub='',sum='',bd='';if(R&&R.steps&&R.steps.length){const S=pfRtSum(c,R,sk);sub=done?'끝':'남은 '+S.n.toLocaleString()+'번';if(!done&&S.ah)sum='≈'+pfGc(S.g)}else sub=PFRT?'':'불러오는 중';
     if(PFRT&&R.steps){const nb=R.steps.filter(s=>+s[1]>sk&&s[8]&&s[8].w&&s[8].w.length).length;bd=nb?'<u class="bad">⚠'+nb+'</u>':'<u class="ok">✓</u>'}
-    return '<button class="pfrc'+(sel===k?' on':'')+'" data-a="pfrt" data-k="'+k+'" title="'+esc(I.nm)+'"><span class="pfrc1"><i>'+I.ic+'</i><b>'+esc(I.nm)+'</b></span>'+(sub||bd?'<span class="pfrc2"><small>'+sub+'</small>'+bd+'</span>':'')+(sum?'<em>'+sum+'</em>':'')+'</button>'};
+    return '<button class="pfrc'+(sel===k?' on':'')+'" data-a="pfrt" data-k="'+k+'" title="'+esc(I.nm)+'"><span class="pfrc1"><i>'+I.ic+'</i><b>'+esc(I.nm)+'</b></span>'+(sub||bd?'<span class="pfrc2"><small>'+sub+'</small>'+bd+'</span>':'')+(sum?'<em>'+sum+'</em>':'')+(k===bg?'<s class="g">제일 싸요</s>':'')+(k===bn?'<s>제일 적게 만들어요</s>':'')+'</button>'};
   const I=pfSiteInfo(P0,sel);const nb=PFRT&&P.steps?P.steps.filter(s=>+s[1]>sk&&s[8]&&s[8].w&&s[8].w.length).length:0;const tail=(P.steps||[]).find(s=>s[8]&&s[8].x);
   const note=(I.u?'<a href="'+esc(I.u)+'" target="_blank" rel="noopener">'+I.ic+' '+esc(I.nm)+' 가이드 ↗</a>':'')
     +(PFRT&&P.steps?(nb?'<span class="bad">⚠ 포에버 자료와 다른 단계 '+nb+'개 · 단계마다 대신 할 것을 붙였어요</span>':'<span class="ok">✓ 남은 단계가 포에버 제작법·색과 맞아요</span>'):'')
@@ -8935,9 +8949,15 @@ function pfCbH(S){const X=S&&S[8];if(!X||!X.co)return '';const a=+S[0],b=+S[1],w
 /* 지금 숙련에서 이 단계 색 */
 function pfChH(S,sk){const X=S&&S[8];if(!X||!X.co)return '';const k=Math.max(sk,+S[0]);const p=pfP(X.co,k),cl=pfCol(X.co,k);
   return '<span class="pfch '+cl+'">'+({o:'주황 · 만들 때마다 1점',y:'노랑 · 1점에 약 '+(1/p).toFixed(1)+'번',g:'초록 · 1점에 약 '+(1/p).toFixed(1)+'번',x:'회색 · 안 올라요'}[cl]||'')+'</span>'}
+/* 전문기술이 하나도 없는 캐릭터: 직업에 맞는 두 개 조합 (주 기술은 둘까지) — 입는 방어구 재질 기준 + 재료비 안 드는 채집 조합 */
+function pfFirst(c){if(!c||!c.cls)return '';const cl=['priest','mage','warlock'].includes(c.cls),pl=['warrior','paladin'].includes(c.cls);
+  const A=cl?['tail','ench','천 옷을 만들어 입고, 남는 옷은 마력 추출로 마부 재료가 돼요']:pl?['mine','bs','캔 광석으로 판금과 무기를 만들어요']:['skin','lw','잡은 짐승 가죽으로 내 옷을 만들어요'];
+  const B=['herb',pl||cl?'mine':'skin','캐서 경매장에 팔아요 · 재료비가 안 들어 첫 말값 모으기 좋아요'];
+  const nm=id=>PROFS.find(p=>p.id===id);const card=(t,X)=>{const a=nm(X[0]),b=nm(X[1]);if(!a||!b)return '';return '<div class="pff1"><small>'+t+'</small><div>'+[a,b].map(p=>'<button data-a="pf" data-k="'+p.id+'">'+pIco(p.id)+esc(p.ko)+'</button>').join('<i>+</i>')+'</div><p>'+X[2]+'</p></div>'};
+  return '<div class="card pff"><h3>처음이면 이 조합</h3><p class="note">주 전문기술은 두 개까지예요. 요리·응급치료·낚시는 따로 다 배울 수 있어요.</p><div class="pffg">'+card('내 장비 만들기',A)+card('돈 모으기',B)+'</div></div>'}
 function pfView(c){const P0=PROFS.find(p=>p.id===ui.pf)||PROFS.find(p=>(c.profs||[]).includes(p.ko))||PROFS[0];const P=pfRoute(P0);const HM=typeof PROFS_M!=='undefined'&&PROFS_M[P0.id];
   const mine=PROFS.filter(p=>(c.profs||[]).includes(p.ko)||pfSk(c,p).has);
-  let h='<div class="kprof">'+PGRP.map(([g,ids])=>'<div class="kpg"><span class="kpl">'+g+'</span><div class="kpb">'+ids.map(id=>PROFS.find(p=>p.id===id)).filter(Boolean).map(p=>{const S=pfSk(c,p);return '<button class="'+(P&&p.id===P.id?'on':'')+'" data-a="pf" data-k="'+p.id+'">'+pIco(p.id)+esc(p.ko)+(S.has?'<em class="pfn">'+S.v+'</em>':(c.profs||[]).includes(p.ko)?' ★':'')+'</button>'}).join('')+'</div></div>').join('')+'</div>';
+  let h=(mine.length?'':pfFirst(c))+'<div class="kprof">'+PGRP.map(([g,ids])=>'<div class="kpg"><span class="kpl">'+g+'</span><div class="kpb">'+ids.map(id=>PROFS.find(p=>p.id===id)).filter(Boolean).map(p=>{const S=pfSk(c,p);return '<button class="'+(P&&p.id===P.id?'on':'')+'" data-a="pf" data-k="'+p.id+'">'+pIco(p.id)+esc(p.ko)+(S.has?'<em class="pfn">'+S.v+'</em>':(c.profs||[]).includes(p.ko)?' ★':'')+'</button>'}).join('')+'</div></div>').join('')+'</div>';
   const S=pfSk(c,P);const sk=S.v||0;const cap=pfCap(sk,S.mx);const ri=PF_CAP.indexOf(cap);const RK=PROF_RANK[Math.max(0,ri)];const myp=(c.profs||[]).includes(P.ko);
   /* 창 머리: 이름 · 등급 · 숙련 막대(75·150·225 눈금) · 내 숙련 고치기 */
   /* 2026-12-13 PC: 이름·숙련·지금 만들 것을 .pfwl 하나로 묶음 → 넓은 화면에선 왼쪽에 붙어 따라옴(폰은 그대로) */
@@ -8945,11 +8965,12 @@ function pfView(c){const P0=PROFS.find(p=>p.id===ui.pf)||PROFS.find(p=>(c.profs|
    +'<button class="btn sm '+(myp?'':'ghost')+' mypb" data-a="myprof" data-k="'+esc(P.ko)+'">'+(myp?'★ 내 것':'☆ 내 것으로')+'</button></div>'
    +'<div class="pfbar"><i style="width:'+(sk/3).toFixed(1)+'%"></i>'+PF_CAP.slice(0,3).map(x=>'<u style="left:'+(x/3).toFixed(1)+'%"></u>').join('')+'</div><div class="pfbl">'+PROF_RANK.map((r,i)=>'<span class="'+(i===ri?'on':i<ri?'done':'')+'">'+r[0]+'<small>'+r[2]+'</small></span>').join('')+'</div>'
    +'<div class="pfskr"><span>내 숙련도</span><button data-a="pfsk" data-k="-5" aria-label="5 내리기">−5</button><input type="number" inputmode="numeric" min="0" max="300" value="'+(S.has?sk:'')+'" placeholder="0" data-c="pfsk" data-k="'+esc(P.ko)+'"><button data-a="pfsk" data-k="+5" aria-label="5 올리기">+5</button><small>/ '+cap+'</small></div>'
+   /* 지금 할 일(양피지)을 루트 카드보다 먼저 — 폰에서 한 화면 아래로 밀려 처음 쓰는 사람이 못 봤음 (2026-12-23) */
+   +(P.k==='g'||P.gather?pfNowG(c,P,sk,cap):pfNowC(c,P,sk,cap))
    /* 💰 경매장 시세가 있으면: 만드는 기술은 「팔면 이득」, 채집은 「잘 팔리는 재료」로 */
    +(AHS.idx&&AHS.idx.h&&AHS.idx.h.length?'<button class="pfah" data-a="goah" data-k="'+(P0.k==='g'&&P0.ko!=='채광'?'hot:mat':esc(P0.ko))+'"><span class="ahi"></span>'+(P0.k==='g'&&P0.ko!=='채광'?'경매장에서 잘 팔리는 재료 보기':'이 전문기술로 팔면 이득 보기')+' ›</button>':'')
    +(P0.steps?pfRtCards(c,P0,P,sk,'ph'):HM?'<div class="flt2 pft pfrt"><span>루트</span>'+[['m','Method'],['mb',pfHost(P0.src)]].map(x=>'<button class="'+((ui.pfr==='mb'?'mb':'m')===x[0]?'on':'')+'" data-a="pfr" data-k="'+x[0]+'">'+esc(x[1])+'</button>').join('')+'</div>':'');
-  /* 지금 할 일 (양피지) */
-  h+=(P.k==='g'||P.gather?pfNowG(c,P,sk,cap):pfNowC(c,P,sk,cap))+'</div>'+(P0.steps?pfRtCards(c,P0,P,sk,'pc'):'');
+  h+='</div>'+(P0.steps?pfRtCards(c,P0,P,sk,'pc'):'');
   /* 탭 */
   const sh=P.steps?pfShop(P,sk,pfTg(sk,cap)):null;const fv=pfFv(c,P);
   const T=[['fast','빨리',sk>=300?'끝':(300-sk)+' 남음'],['step','단계',(P.steps||P.gather||[]).length+'개'],P.steps?['shop','장보기',sh.need.size+'가지']:null,['learn','배우는 곳',''],pfRcOn(P0)?(P0.id==='ench'?['rcp','주문식',ENCH?((enPfList()||[]).length+(AHCR?(pfRcList(P0.ko)||[]).length:0))+'개':'']:['rcp','도안',AHCR?(pfRcList(P0.ko)||[]).length+'개':'']):null,['fv','포에버',fv.n?fv.n+'개':'']].filter(Boolean);
@@ -8979,7 +9000,7 @@ function pfNowG(c,P,sk,cap){const G=P.gather||[];let i=G.length-1;while(i>0&&+G[
   return h+'</div>'}
 /* 빨리 탭: 남은 것 타일 · 등급 막대 · 빨리 올리는 순서(재료 → 도안 → 등급 → 모으는 곳 → 짝 기술) · 팁 */
 function pfFastH(c,P0,P,sk,cap,sh){const M=(typeof PROFS_M!=='undefined'&&PROFS_M[P0.id])||{};const F=M.fast||{};const done=sk>=300;
-  const R=P.steps?pfRem(P,sk,300).filter(x=>x.n):[];const nAll=R.reduce((a,x)=>a+x.n,0);const IT=R.filter(x=>x.s[6]&&x.s[6][0]==='i');
+  const R=P.steps?pfRem(P,sk,300).filter(x=>x.n):[];const nAll=R.reduce((a,x)=>a+x.n,0);const ITs=new Set();const IT=R.filter(x=>x.s[6]&&x.s[6][0]==='i'&&!ITs.has(pfBare(x.s[2]))&&ITs.add(pfBare(x.s[2])));/* 같은 물건을 두 단계에 만들면 도안이 두 번 나오던 것 */
   const ranks=PF_CAP.filter(x=>x>cap).length;const G=P.gather||[];const gn=G.find(g=>+g[0]>sk);
   /* 남은 것 3칸 (등급 막대는 창 머리에 이미 있어 여기선 뺌) */
   const TL=[['300까지',done?'끝':300-sk,done?'':'숙련'],P.steps?['만들기',nAll.toLocaleString(),'번']:['다음 대상까지',gn?+gn[0]-sk:'—',gn?'숙련':''],['등급 배우기',ranks?ranks:'끝',ranks?'번 더':'']];
@@ -10054,6 +10075,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='spec'){/* 둘째 특성을 보고 있으면 둘째 특성을 바꿈. 다른 쪽과 같은 특성을 고르면 1·2를 맞바꿈(특성 페이지도 같이) */const two=ui.dsp==='2'&&dspOn(c);const mine=two?'spec2':'spec',oth=two?'spec':'spec2';const s1o=c.spec,s2o=c.spec2;
     if(c[oth]===k&&(c.lv||1)>=40&&c.spec2){const s1=c.spec,t1=c.tal,p1=c.setPick;c.spec=c.spec2;c.tal=c.tal2;c.spec2=s1;c.tal2=t1;/* 세트 고른 칸도 특성을 따라감(특성 1 = setPick · 특성 2 = setPick2) — 예전엔 칸만 남아 맞바꾼 뒤 무기 때 고른 칸이 방어 보기에 나왔음 */c.setPick=c.setPick2;c.setPick2=p1;if(c.setPick==null)delete c.setPick;if(c.setPick2==null)delete c.setPick2}else c[mine]=k;rmgSp(c,s1o,s2o);save();rerender(true);return}
   if(a==='csec'){if(k==='prof'){ui.tab='prof';render();window.scrollTo(0,0);return}ui.csec=k;rerender(true);return}
+  if(a==='rprep'){/* 홈 「레이드 준비」 세 칸 */if(k==='buy'){ui.tab='ah';ui.ahv='buy';ui.ahI=null;ui.ahN=0}else if(k==='tal'){ui.tab='class';ui.csec='tal';ui.tlv='top'}else{ui.tab='gear';ui.gsub='ench';ui.gslot=null}render();window.scrollTo(0,0);return}
   if(a==='tlv'){ui.tlv=k;rerender(true);return}
   if(a==='tlb'){ui.tlb=+k||0;rerender(true);return}
   if(a==='tlbc'){const TK=tpgK(c),cc=TK==='tal2'?dspView(c):c;const W=wclOf(c.cls,cc.spec);const B=W&&W.t.top[Math.min(+ui.tlb||0,W.t.top.length-1)];if(!B)return;const o=c[TK];c[TK]={cls:c.cls,r:Object.assign({},B[1])};ui.tlv='me';save();rerender(true);toastUndo('상위권 빌드로 바꿨어요',()=>{if(o)c[TK]=o;else delete c[TK];save();rerender(true)});return}

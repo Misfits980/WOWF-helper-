@@ -1,4 +1,4 @@
-/* v57132d @12/23 03:31 */
+/* vf6316e @12/23 04:08 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -11,7 +11,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/23 03:31';
+const BUILD='12/23 04:08';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -1119,7 +1119,7 @@ function frScore(fc){return eqScore(fc)}
 let ENCH=null,ENCH_LD=false;
 let WCL=null,WCL_LD=false;
 function wclLoad(force){if(WCL||WCL_LD||!D_VER.wcl||D_VER.wcl==='0'||!dTry('wcl',force))return;WCL_LD=true;dGet('data/wcl.json?v='+D_VER.wcl,'json').then(j=>{WCL=j&&j.s?j:{s:{}};WCL_LD=false;delete DERR.wcl;if(me())rerender(true)}).catch(()=>{WCL_LD=false;DERR.wcl=Date.now()})}
-const wclOf=(cls,sp)=>(WCL&&WCL.s[cls+'/'+(sp==='shadow-magic'?'shadow':sp)])||null;
+const WCSP={'shadow-magic':'shadow','elemental-combat':'elemental'};const wclOf=(cls,sp)=>(WCL&&WCL.s[cls+'/'+(WCSP[sp]||sp)])||null;
 const wclAt=()=>{const m=String((WCL&&WCL.at)||'').split('-');return m[2]?(+m[1])+'/'+(+m[2]):''};
 const wclSrc=()=>'<a href="https://www.warcraftlogs.com" target="_blank" rel="noopener">Warcraft Logs</a> 공개 순위 · '+esc(((WCL&&WCL.boss)||[]).join('·'))+' · '+wclAt()+' 기준';
 const wclSl=s=>/^ring/.test(s)?'ring':/^trink/.test(s)?'trink':s;
@@ -1587,6 +1587,11 @@ h+=U.length?tile('img/ui-shield.png','바꿀 장비',U.length+'<i>칸</i>',NEW.l
 h+=D.length?tile('img/eye.png','갈 던전',D.length+'<i>곳</i>',esc(D[0].ko)+(D[0]._v.g?'<span class="wd"> · ⭐ 좋은 템 '+D[0]._v.g+(D[0]._v.later?' ('+D[0]._v.later+'개는 레벨 오르면)':'')+'</span>':''),'dgo',D[0].slug):tile('img/eye.png','갈 던전','–',L<13?'13레벨쯤부터':'맞는 던전 없음','tab','dungeon','',1);
 if(PT)h+=tile('img/ui-prof.png','전문기술',PT.big,PT.sub,'mgo','prof'+(PT.k?':'+PT.k:''),'',PT.dim);
 h+='</div>';
+if(PVE&&L>=58){wclLoad();const W=wclOf(c.cls,c.spec);const T0=c.tal&&c.tal.cls===c.cls&&Object.keys(c.tal.r||{}).length?c.tal.r:null;const B=W&&W.t.top[0]?W.t.top[0][1]:null;
+const df=B&&T0?[...new Set([...Object.keys(B),...Object.keys(T0)])].filter(k=>(B[k]||0)!==(T0[k]||0)).length:-1;const dc=dopeCost(c);
+h+='<div class="htiles three">'+tile('img/ui-coin.png','레이드 도핑',dc!=null?(dc>0?ahShortG(dc):'✓'):'›',dc!=null?(dc>0?'한 번 가는 데 살 것':'다 챙겼어요'):'상위권이 쓰는 것과 값','rprep','buy')
++tile('img/ui-book.png','상위권 특성',df<0?(W?W.t.top[0][0]+'<i>%</i>':'›'):df?df+'<i>칸</i>':'✓',df<0?(W?'제일 많이 찍은 빌드':'레이드에서 찍는 특성'):df?'내 특성과 달라요':'내 특성과 같아요','rprep','tal')
++tile('img/ui-shield.png','마부','›',W?'상위권이 거는 것':'칸마다 추천','rprep','ench')+'</div>'}
 {const ms=msRows(c);if(ms)h+='<div class="card todo"><div class="hd"><h3>📌 레벨별 할 일</h3></div>'+ms+'</div>'}
 if(!PV)try{h+=townCard(c)}catch(e){}
 const i3=h.length;const adC=(PV?pvTabs(c):chgCard(c)+playCard(c)+jlCard(c)+notesList(c)+repCard(c)+addonCard(c))+'<button class="syl'+(syOn()?' on':'')+'" data-a="chars">'+(SBX?'📱💻 시험용 칸 · 기기 연동 꺼짐':syOn()?'📱💻 기기 연동 켜짐'+(SY.bid?' · 코드 끝 '+esc(SY.bid.slice(-4).toUpperCase()):'')+(SY.err?' · ⚠ '+esc(SY.err):SY.at?' · '+armAgo(SY.at)+' 맞춤':''):'📱💻 휴대폰·컴퓨터 자동 연동 켜기')+' ›</button>';
@@ -1600,6 +1605,9 @@ if(D.length)dC+='<div class="card hpc"><div class="hd"><h3>🏰 지금 갈 만�
 h+='<div class="hcols"><div>'+hq+qlC+dC+'</div><div>'+(wide?LT:'')+td+gC+adC+'</div></div>'}
 else h+=adC;
 return h+'</div>'}
+function dopeCost(c){try{if(!WCL||!AHS.idx)return null;const H=ahHouse(c);const B=H&&AHS.hs[H.k];if(!B||!B.s)return null;const M=ahMap(H.k),S=ahStats(H.k),Q=c.ahbuy&&typeof c.ahbuy==='object'?c.ahbuy:{};let t=0;
+ahBuyList(c.cls,c.spec).core.forEach(([id,d])=>{const n=Q[id]!=null?Math.max(0,+Q[id]||0):d;const nd=Math.max(0,n-((c.bag||{})[id]||0)-((c.bank||{})[id]||0));if(!nd)return;const cu=M.get(id),st=S.get(id);if(cu){const C=ahCost(cu,nd);t+=C.cost+(C.short?C.short*cu.p[cu.p.length-1]:0)}else if(st)t+=(ahRef(st)||0)*nd});return t}catch(e){return null}}
+const ahShortG=cp=>cp>=1e4?Math.round(cp/1e4)+'<i>골드</i>':Math.max(1,Math.round(cp/100))+'<i>실버</i>';
 function pfHomeTile(c){if(typeof PROFS==='undefined'||c.lv<5)return null;
 const A=PROFS.filter(p=>(c.profs||[]).includes(p.ko)||pfSk(c,p).has).map(p=>{const S=pfSk(c,p);const sk=S.v||0;return {p,sk,cap:pfCap(sk,S.mx)}});
 if(!A.length)return {k:'',big:'–',sub:'배울 전문기술 고르기',dim:1};
@@ -3949,6 +3957,11 @@ const PFRSC=new WeakMap();
 
 
 
+function pfFirst(c){if(!c||!c.cls)return '';const cl=['priest','mage','warlock'].includes(c.cls),pl=['warrior','paladin'].includes(c.cls);
+const A=cl?['tail','ench','천 옷을 만들어 입고, 남는 옷은 마력 추출로 마부 재료가 돼요']:pl?['mine','bs','캔 광석으로 판금과 무기를 만들어요']:['skin','lw','잡은 짐승 가죽으로 내 옷을 만들어요'];
+const B=['herb',pl||cl?'mine':'skin','캐서 경매장에 팔아요 · 재료비가 안 들어 첫 말값 모으기 좋아요'];
+const nm=id=>PROFS.find(p=>p.id===id);const card=(t,X)=>{const a=nm(X[0]),b=nm(X[1]);if(!a||!b)return '';return '<div class="pff1"><small>'+t+'</small><div>'+[a,b].map(p=>'<button data-a="pf" data-k="'+p.id+'">'+pIco(p.id)+esc(p.ko)+'</button>').join('<i>+</i>')+'</div><p>'+X[2]+'</p></div>'};
+return '<div class="card pff"><h3>처음이면 이 조합</h3><p class="note">주 전문기술은 두 개까지예요. 요리·응급치료·낚시는 따로 다 배울 수 있어요.</p><div class="pffg">'+card('내 장비 만들기',A)+card('돈 모으기',B)+'</div></div>'}
 
 
 
@@ -4472,6 +4485,7 @@ if(a==='ccls'){if(c.cls!==k&&rcNo(c.race,k))return;if(c.cls!==k){const s1o=c.spe
 if(a==='spec'){ const two=ui.dsp==='2'&&dspOn(c);const mine=two?'spec2':'spec',oth=two?'spec':'spec2';const s1o=c.spec,s2o=c.spec2;
 if(c[oth]===k&&(c.lv||1)>=40&&c.spec2){const s1=c.spec,t1=c.tal,p1=c.setPick;c.spec=c.spec2;c.tal=c.tal2;c.spec2=s1;c.tal2=t1; c.setPick=c.setPick2;c.setPick2=p1;if(c.setPick==null)delete c.setPick;if(c.setPick2==null)delete c.setPick2}else c[mine]=k;rmgSp(c,s1o,s2o);save();rerender(true);return}
 if(a==='csec'){if(k==='prof'){ui.tab='prof';render();window.scrollTo(0,0);return}ui.csec=k;rerender(true);return}
+if(a==='rprep'){ if(k==='buy'){ui.tab='ah';ui.ahv='buy';ui.ahI=null;ui.ahN=0}else if(k==='tal'){ui.tab='class';ui.csec='tal';ui.tlv='top'}else{ui.tab='gear';ui.gsub='ench';ui.gslot=null}render();window.scrollTo(0,0);return}
 if(a==='tlv'){ui.tlv=k;rerender(true);return}
 if(a==='tlb'){ui.tlb=+k||0;rerender(true);return}
 if(a==='tlbc'){const TK=tpgK(c),cc=TK==='tal2'?dspView(c):c;const W=wclOf(c.cls,cc.spec);const B=W&&W.t.top[Math.min(+ui.tlb||0,W.t.top.length-1)];if(!B)return;const o=c[TK];c[TK]={cls:c.cls,r:Object.assign({},B[1])};ui.tlv='me';save();rerender(true);toastUndo('상위권 빌드로 바꿨어요',()=>{if(o)c[TK]=o;else delete c[TK];save();rerender(true)});return}
