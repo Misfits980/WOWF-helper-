@@ -5569,10 +5569,18 @@ function secNodes(S){const by=new Map();let prev=S.z.split(' · ')[0];
   const G=keep.map(([z,qs])=>({z,a:S.a,b:S.b,S,sq:qs.slice()}));
   E.forEach(([z,qs],i)=>{if(qs.length>2)return;const before=E.slice(0,i).reverse().find(e=>e[1].length>2);const g=G.find(g=>g.z===(before||keep[0])[0]);g.sq.push(...qs)});
   return G}
+/* 구간 하나에 지역이 여럿이면 지금 있는 곳(없으면 앞 구간 마지막 지역)에서 가까운 순서로 — 예전엔 자료에 적힌 순서 그대로라, 인간이 12레벨에 바로 옆 서부 몰락지대를 두고 배를 타고 어둠의 해안부터 갔음 (2026-12-23) */
+const _so={};function segOrd(c,segs,R){const i0=R.indexOf(segs[0]);const last=S=>{const N=secNodes(S);return N[N.length-1].z};let prev=(c.lpos&&MAPZ[zn(c.lpos.z)]&&c.lpos.z)||(i0>0?last(R[i0-1]):segs[0].z.split(' · ')[0]);
+  const key=[c.race,c.cls,c.lv>=60?3:c.lv>=40?2:1,prev,i0,QDB?QDB.size:0].join('|');if(_so.k===key)return _so.v;let net=null;const out=[];
+  const dt=(a,b)=>{if(a===b)return 0;try{net=net||trvNet(c);const g=trvGo(net,trvPt(a),trvPt(b));return g?g.t:99}catch(e){return 99}};
+  for(const S of segs){const N=secNodes(S);if(N.length<2||N.length>4){out.push(...N);prev=N[N.length-1].z;continue}
+    let best=null;const go=(p,rest,t,ord)=>{if(best&&t>=best.t-.5)return;if(!rest.length){best={t,ord};return}for(const n of rest)go(n.z,rest.filter(x=>x!==n),t+dt(p,n.z),ord.concat(n))};go(prev,N,0,[]);
+    const O=best?best.ord:N;out.push(...O);prev=O[O.length-1].z}
+  _so.k=key;_so.v=out;return out}
 function recPlans(c){const L=c.lv;const R=routeOf(c);const out=[];
   const segs=R.filter(S=>S.b>=L).slice(0,3);
   /* 구간 하나에 지역이 여럿(어둠의 해안 → 서부 몰락지대 → 모단 호수)이면 지역마다 따로 — 예전엔 첫 지역 퀘스트만 단계에 나왔음 */
-  if(segs.length){const nodes=segs.flatMap(secNodes);const i0=Math.max(0,nodes.findIndex(n=>L>=n.a&&L<=n.b));
+  if(segs.length){const nodes=segOrd(c,segs,R);const i0=Math.max(0,nodes.findIndex(n=>L>=n.a&&L<=n.b));
     out.push({k:'app',name:'앱 추천 루트',nodes:nodes.slice(i0,i0+5),n:segs.reduce((n,S)=>n+S.q.length,0)})}
   if(QDB){const Z={};for(const q of QDB.values()){if(!q.z||q.c==='던전'||q.c==='기타'||!qdbOk(c,q)||mqDone(c,q)||exOut(c,q))continue;if(/스톰윈드|아이언포지|다르나서스|특별/.test(q.z))continue;if((q.lv||0)<L-2||(q.lv||0)>L+4||(q.m||0)>L)continue;(Z[q.z]=Z[q.z]||[]).push(q)}
     const top=Object.entries(Z).sort((a,b)=>b[1].length-a[1].length).slice(0,3).map(([z,qs])=>{const lv=qs.map(q=>q.lv).sort((a,b)=>a-b);return {z,a:lv[0],b:lv[lv.length-1],qs}}).sort((a,b)=>a.a-b.a);
@@ -6285,6 +6293,11 @@ function recView(c){const L=c.lv;if(!QDB){qdbLoad();return ldNote('qdb','퀘스�
   /* 이 구간 퀘스트를 다 했으면(던전 준비·던전·반납만 남아도) 다음 구간으로 — 섞은 던전 일은 그 구간으로 같이 옮김 */
   const zLeft=S=>S.some(s=>s.items.some(it=>!it.q.bl));
   if(!zLeft(ST)&&(!selN||selN===curN)){for(const n of pk.nodes.slice(pk.nodes.indexOf(curN)+1)){blendN=n;PF.delete(n);const st=stOf(n);if(zLeft(st)){moved=node;node=n;ST=st;break}}if(!moved){blendN=curN;if(!ST.length)for(const n of pk.nodes.slice(pk.nodes.indexOf(curN)+1)){PF.delete(n);const st=stOf(n);if(st.length){moved=node;node=n;ST=st;break}}}}
+  /* 퀘스트창이 지나간 지역 퀘스트로 꽉 차면(40/40) 새로 받을 수 없어 단계가 비고 「다 했어요 🎉」로 끝났음 — 반납할 게 12개 남았는데도 (1→60 눌러 보기에서 찾음, 2026-12-23)
+     → 단계가 비면 퀘스트창에 남은 것(반납할 것 + 내 레벨 7 아래까지)부터 끝내는 동선. 한 번 들어오면 24개로 줄 때까지 이어 감(한 칸 비자마자 먼 구간으로 돌아가지 않게) */
+  let lfN='';if(QDB&&(!selN||selN===curN)){const nl=qlN(c);if(!ST.length||c.rsLf&&nl>24){const old=[],L0=[];for(const id of Object.keys(c.ql||{})){const v=c.ql[id];if(!(v>=1))continue;const q=QDB.get(+id);if(!q||mqDone(c,q)||!qdbOk(c,q)||prof({nm:q.n}))continue;if(v===2||(q.lv||0)>=L-7&&q.c!=='던전')L0.push(q);else if((q.lv||0)<L-7)old.push(q)}
+      const st=L0.length&&(nl>=QL_MAX-2||c.rsLf)?lvRoute(c,L0.map(q=>recQ(q.id,q.z)).filter(Boolean),c.lpos):[];
+      if(st.length){ST=st;moved=null;c.rsLf=1;lfN='<p class="note mvn">퀘스트창 <b>'+nl+'/'+QL_MAX+'</b> — 새로 받을 자리가 없어서 남은 퀘스트부터 끝내요.'+(old.length?' 레벨이 지난 '+old.length+'개는 버려도 돼요.':'')+' <button class="lnk" data-a="qmode" data-k="log">퀘스트창 보기</button></p>'}else delete c.rsLf}else delete c.rsLf}
   const z=node.z;ui._st=ST;
   if(moved){const kk=esc(nKey(node));h=h.replace('class="jn2" data-a="pnode" data-k="'+kk+'"','class="jn2 sel" data-a="pnode" data-k="'+kk+'"')}
   /* 레벨이 모자라 아직 못 받는 퀘스트: 「다 했어요」 대신 몇 레벨부터인지 알려 줌 */
@@ -6295,7 +6308,7 @@ function recView(c){const L=c.lv;if(!QDB){qdbLoad();return ldNote('qdb','퀘스�
     return h+'<div class="card"><p class="note">'+esc(z)+' '+node.a+'–'+node.b+(lk.length||held?' 지금 받을 수 있는 퀘스트를 다 했어요'+lkMsg+'. ':' 퀘스트를 다 했어요 🎉 ')+(soon?nl+'레벨이 되면 여기서 이어서 해요.':pk.nodes.indexOf(node)<pk.nodes.length-1?'여정 줄에서 다음 구간을 눌러 보세요.':'이 루트 끝까지 왔어요.')+'</p>'
       +(soon?'<p class="note">⚔️ <b>'+nl+'레벨까지 근처에서 사냥</b>'+(M.length?' · '+M.map(m=>esc(m[0])+' Lv '+(m[1]===m[2]?m[1]:m[1]+'–'+m[2])+' ('+m[4]+', '+m[5]+')').join(' · '):'')+'</p>':'')+'</div>'+unkCard(node)+blkCard(node)}
   let mvN='';if(moved)mvN='<p class="note mvn">✓ '+esc(moved.z)+' '+moved.a+'–'+moved.b+(lk.length?' 지금 받을 수 있는 퀘스트를 다 했어요'+lkMsg:' 퀘스트를 다 했어요')+' · 다음 구간으로 넘어갔어요: <b>'+esc(node.z)+' '+node.a+'–'+node.b+'</b>'+(node.a>L+2?' · 몹 레벨이 조금 높으니 조심하세요':'')+'</p>';
-  if(!UI2)h+=mvN;
+  mvN+=lfN;if(!UI2)h+=mvN;
   /* 1단계(지금 할 일)를 여정 줄 바로 아래에 — 던전·평판·막힌 퀘스트 카드는 그 밑(after) (2026-11-29 용현: 첫 화면에 지금 할 일이 안 보였음) */let after='',afterB='';
   if(node===blendN&&BL.dgs.length)after+=bdgCard(c,BL,ST);
   /* 🏅 평판작 추천: 카드는 1단계 아래, 단계 줄에는 카드에 나온 세력·넣은 세력 평판만 */const RP=node===blendN?rpPlan(c,ST):[];ui._rpT=RP.length||c.repOn?new Set(RP.filter(r=>!r.F.pvp).slice(0,3).map(r=>r.fid).concat(Object.keys(c.repOn||{}).map(Number))):null;

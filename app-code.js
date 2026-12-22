@@ -1,4 +1,4 @@
-/* v3172c8 @12/23 02:29 */
+/* v7f48e8 @12/23 02:41 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -11,7 +11,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/23 02:29';
+const BUILD='12/23 02:41';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -2345,9 +2345,16 @@ const E=[...by.entries()];const keep=E.filter(([z,qs])=>qs.length>2);if(!keep.le
 const G=keep.map(([z,qs])=>({z,a:S.a,b:S.b,S,sq:qs.slice()}));
 E.forEach(([z,qs],i)=>{if(qs.length>2)return;const before=E.slice(0,i).reverse().find(e=>e[1].length>2);const g=G.find(g=>g.z===(before||keep[0])[0]);g.sq.push(...qs)});
 return G}
+const _so={};function segOrd(c,segs,R){const i0=R.indexOf(segs[0]);const last=S=>{const N=secNodes(S);return N[N.length-1].z};let prev=(c.lpos&&MAPZ[zn(c.lpos.z)]&&c.lpos.z)||(i0>0?last(R[i0-1]):segs[0].z.split(' · ')[0]);
+const key=[c.race,c.cls,c.lv>=60?3:c.lv>=40?2:1,prev,i0,QDB?QDB.size:0].join('|');if(_so.k===key)return _so.v;let net=null;const out=[];
+const dt=(a,b)=>{if(a===b)return 0;try{net=net||trvNet(c);const g=trvGo(net,trvPt(a),trvPt(b));return g?g.t:99}catch(e){return 99}};
+for(const S of segs){const N=secNodes(S);if(N.length<2||N.length>4){out.push(...N);prev=N[N.length-1].z;continue}
+let best=null;const go=(p,rest,t,ord)=>{if(best&&t>=best.t-.5)return;if(!rest.length){best={t,ord};return}for(const n of rest)go(n.z,rest.filter(x=>x!==n),t+dt(p,n.z),ord.concat(n))};go(prev,N,0,[]);
+const O=best?best.ord:N;out.push(...O);prev=O[O.length-1].z}
+_so.k=key;_so.v=out;return out}
 function recPlans(c){const L=c.lv;const R=routeOf(c);const out=[];
 const segs=R.filter(S=>S.b>=L).slice(0,3);
-if(segs.length){const nodes=segs.flatMap(secNodes);const i0=Math.max(0,nodes.findIndex(n=>L>=n.a&&L<=n.b));
+if(segs.length){const nodes=segOrd(c,segs,R);const i0=Math.max(0,nodes.findIndex(n=>L>=n.a&&L<=n.b));
 out.push({k:'app',name:'앱 추천 루트',nodes:nodes.slice(i0,i0+5),n:segs.reduce((n,S)=>n+S.q.length,0)})}
 if(QDB){const Z={};for(const q of QDB.values()){if(!q.z||q.c==='던전'||q.c==='기타'||!qdbOk(c,q)||mqDone(c,q)||exOut(c,q))continue;if(/스톰윈드|아이언포지|다르나서스|특별/.test(q.z))continue;if((q.lv||0)<L-2||(q.lv||0)>L+4||(q.m||0)>L)continue;(Z[q.z]=Z[q.z]||[]).push(q)}
 const top=Object.entries(Z).sort((a,b)=>b[1].length-a[1].length).slice(0,3).map(([z,qs])=>{const lv=qs.map(q=>q.lv).sort((a,b)=>a-b);return {z,a:lv[0],b:lv[lv.length-1],qs}}).sort((a,b)=>a.a-b.a);
@@ -2865,6 +2872,9 @@ const lockOf=n=>qsOf(n).filter(q=>q.lv<=Math.max(L,n.a)+3&&minLv(q)>L&&(c.ql||{}
 let node=selN||curN,ST=stOf(node),moved=null;
 const zLeft=S=>S.some(s=>s.items.some(it=>!it.q.bl));
 if(!zLeft(ST)&&(!selN||selN===curN)){for(const n of pk.nodes.slice(pk.nodes.indexOf(curN)+1)){blendN=n;PF.delete(n);const st=stOf(n);if(zLeft(st)){moved=node;node=n;ST=st;break}}if(!moved){blendN=curN;if(!ST.length)for(const n of pk.nodes.slice(pk.nodes.indexOf(curN)+1)){PF.delete(n);const st=stOf(n);if(st.length){moved=node;node=n;ST=st;break}}}}
+let lfN='';if(QDB&&(!selN||selN===curN)){const nl=qlN(c);if(!ST.length||c.rsLf&&nl>24){const old=[],L0=[];for(const id of Object.keys(c.ql||{})){const v=c.ql[id];if(!(v>=1))continue;const q=QDB.get(+id);if(!q||mqDone(c,q)||!qdbOk(c,q)||prof({nm:q.n}))continue;if(v===2||(q.lv||0)>=L-7&&q.c!=='던전')L0.push(q);else if((q.lv||0)<L-7)old.push(q)}
+const st=L0.length&&(nl>=QL_MAX-2||c.rsLf)?lvRoute(c,L0.map(q=>recQ(q.id,q.z)).filter(Boolean),c.lpos):[];
+if(st.length){ST=st;moved=null;c.rsLf=1;lfN='<p class="note mvn">퀘스트창 <b>'+nl+'/'+QL_MAX+'</b> — 새로 받을 자리가 없어서 남은 퀘스트부터 끝내요.'+(old.length?' 레벨이 지난 '+old.length+'개는 버려도 돼요.':'')+' <button class="lnk" data-a="qmode" data-k="log">퀘스트창 보기</button></p>'}else delete c.rsLf}else delete c.rsLf}
 const z=node.z;ui._st=ST;
 if(moved){const kk=esc(nKey(node));h=h.replace('class="jn2" data-a="pnode" data-k="'+kk+'"','class="jn2 sel" data-a="pnode" data-k="'+kk+'"')}
 const lk=lockOf(moved||node);const lkMsg=lk.length?' · 남은 '+lk.length+'개는 '+Math.min(...lk.map(minLv))+'레벨부터 받을 수 있어요':'';
@@ -2874,7 +2884,7 @@ const held=blkOf(node).length+unkOf(node).length;
 return h+'<div class="card"><p class="note">'+esc(z)+' '+node.a+'–'+node.b+(lk.length||held?' 지금 받을 수 있는 퀘스트를 다 했어요'+lkMsg+'. ':' 퀘스트를 다 했어요 🎉 ')+(soon?nl+'레벨이 되면 여기서 이어서 해요.':pk.nodes.indexOf(node)<pk.nodes.length-1?'여정 줄에서 다음 구간을 눌러 보세요.':'이 루트 끝까지 왔어요.')+'</p>'
 +(soon?'<p class="note">⚔️ <b>'+nl+'레벨까지 근처에서 사냥</b>'+(M.length?' · '+M.map(m=>esc(m[0])+' Lv '+(m[1]===m[2]?m[1]:m[1]+'–'+m[2])+' ('+m[4]+', '+m[5]+')').join(' · '):'')+'</p>':'')+'</div>'+unkCard(node)+blkCard(node)}
 let mvN='';if(moved)mvN='<p class="note mvn">✓ '+esc(moved.z)+' '+moved.a+'–'+moved.b+(lk.length?' 지금 받을 수 있는 퀘스트를 다 했어요'+lkMsg:' 퀘스트를 다 했어요')+' · 다음 구간으로 넘어갔어요: <b>'+esc(node.z)+' '+node.a+'–'+node.b+'</b>'+(node.a>L+2?' · 몹 레벨이 조금 높으니 조심하세요':'')+'</p>';
-if(!UI2)h+=mvN;
+mvN+=lfN;if(!UI2)h+=mvN;
 let after='',afterB='';
 if(node===blendN&&BL.dgs.length)after+=bdgCard(c,BL,ST);
 const RP=node===blendN?rpPlan(c,ST):[];ui._rpT=RP.length||c.repOn?new Set(RP.filter(r=>!r.F.pvp).slice(0,3).map(r=>r.fid).concat(Object.keys(c.repOn||{}).map(Number))):null;
