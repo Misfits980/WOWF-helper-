@@ -6,17 +6,19 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="와포 도우미"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>와포 도우미</title>
 <meta name="description" content="와우 포에버 얼라이언스 레벨업·장비·퀘스트·던전 도우미">
-<link rel="preload" href="app-data.js?v=1ce03c40" as="script"><link rel="preload" href="app-code.js?v=5ed4bbe7" as="script">
+<meta property="og:type" content="website"><meta property="og:site_name" content="와포 도우미"><meta property="og:title" content="와포 도우미"><meta property="og:description" content="와우 포에버 얼라이언스 레벨업·장비·퀘스트·던전·레이드 도우미"><meta property="og:url" content="https://misfits980.github.io/WOWF-helper-/"><meta property="og:image" content="https://misfits980.github.io/WOWF-helper-/img/icon-512.png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary">
+<link rel="preload" href="app-data.js?v=3364de46" as="script"><link rel="preload" href="app-code.js?v=f0603c14" as="script">
 <style>html,body{margin:0;background:#15130f;color:#ece6d8}.boot{padding:40px;text-align:center;color:#a59d8c}</style>
-<link rel="stylesheet" href="app-style.css?v=79681465">
+<link rel="stylesheet" href="app-style.css?v=458dfc53">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap" media="print" onload="this.media='all'">
 </head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
-<script src="app-data.js?v=1ce03c40" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
-<script src="app-code.js?v=5ed4bbe7" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
+<script src="app-data.js?v=3364de46" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
+<script src="app-code.js?v=f0603c14" onerror="document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"></script>
 <script>/* 앱 파일을 폰에 저장(sw.js) — 처음 연 날에도 저장해 두어 다음엔 바뀐 것만 받음 */
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});
  navigator.serviceWorker.ready.then(()=>caches.open('wfh-app-v1')).then(async c=>{const ks=await c.keys();
-  for(const u of ['app-data.js?v=1ce03c40','app-code.js?v=5ed4bbe7','app-style.css?v=79681465'].map(x=>new URL(x,location.href))){if(await c.match(u.href))continue;
+  /* 첫 화면 글(index.html)도 — 처음 열 때는 sw.js가 아직 없어서 저장이 안 됐고, 한 번만 열어 본 사람은 인터넷이 끊기면 앱이 안 열렸음 */if(!(await c.match('./')))try{const r=await fetch('./');if(r.ok)await c.put('./',r)}catch(_){}
+  for(const u of ['app-data.js?v=3364de46','app-code.js?v=f0603c14','app-style.css?v=458dfc53'].map(x=>new URL(x,location.href))){if(await c.match(u.href))continue;
    try{const r=await fetch(u.href);if(!r.ok)continue;for(const k of ks){const ku=new URL(k.url);if(ku.pathname===u.pathname&&ku.search!==u.search)await c.delete(k)}await c.put(u.href,r)}catch(_){}}}).catch(()=>{})})</script>
 </body></html>

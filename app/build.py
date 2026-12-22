@@ -135,6 +135,27 @@ def _enko(t):
     return t
 
 
+# 기술 설명 다듬기: 게임 색 표시(|cff…) 지우기 · 영어로만 온 넷은 우리말로 · 자료가 160자에서 잘려 온 것은 마지막 문장까지만(문장 중간에서 끊기지 않게)
+def _ldclean(t, cut=160):
+    t = re.sub(r'\|c[0-9a-f]{8}|\|r', '', t or '', flags=re.I).strip()
+    m = re.match(r'Targets in a cone in front of the caster take (\d+) to (\d+) Frost damage and are slowed by (\d+)% for (\d+) sec', t)
+    if m:
+        return '앞쪽 부채꼴 안의 적에게 %s~%s의 냉기 피해를 주고 %s초 동안 이동 속도를 %s%% 늦춥니다.' % (m[1], m[2], m[4], m[3])
+    if t.startswith('Finishing move that causes damage per combo point'):
+        P = re.findall(r'(\d) points?\s*: (\d+)-(\d+) damage', t)
+        return '연계 점수를 써서 피해를 주는 마무리 기술입니다. 전투력이 높을수록 세집니다. ' + ' · '.join('%s점 %s~%s' % x for x in P)
+    m = re.match(r"Imbue the Shaman's weapon with fire\. Each hit causes (\d+) to (\d+) additional Fire damage", t)
+    if m:
+        return '무기에 불꽃을 깃들여 때릴 때마다 %s~%s의 화염 피해를 더 줍니다. 느린 무기일수록 한 번에 더 많이 줍니다.' % (m[1], m[2])
+    m = re.match(r'Summons a Flametongue Totem with (\d+) health', t)
+    if m:
+        return '발밑에 토템을 세워 30미터 안에 있는 파티원·공격대원의 근접 공격에 화염 피해를 더해 줍니다.'
+    if len(t) >= cut - 10 and not re.search(r'[.!?)]$', t):
+        k = max(t.rfind('다. '), t.rfind('요. '))
+        t = t[:k + 2] if k > 30 else t + '…'
+    return t
+
+
 def _ldesc_any(c, name):
     return next((x[7] for x in c['learns'] if x[1] == name and (x[7] or '').strip()), '')
 
@@ -198,10 +219,10 @@ for cid, c in cls.items():
     slim[cid] = {
         'name': c['name'], 'trees': c['trees'], 'tic': c.get('tic', []),
         # 8번째 칸 = 종족 전용 기술의 종족(사제 종족 기술: 노움은 교란의 섬광·비상 대책만), 빈칸이면 모두
-        'learns': [[l[0], l[1], l[2], l[3], l[4], l[6], (_LDESC.get(l[1]) or l[7] or _ldesc_any(c, l[1]))[:90], _LRACE.get(l[5] or '', '')] for l in c['learns']
+        'learns': [[l[0], l[1], l[2], l[3], l[4], l[6], _ldclean(_LDESC.get(l[1]) or l[7] or _ldesc_any(c, l[1])), _LRACE.get(l[5] or '', '')] for l in c['learns']
                    if l[4] in ('', 'alliance', None) and (cid, l[1]) not in _LDROP],
         # 특성 칸(게임처럼 줄·칸·선행 화살표)을 그리려고 모든 특성을 넣음: [이름, 트리, 최대, 아이콘, 설명, 줄, 칸, 선행]
-        'talents': {k: [_TKN.get(cid + '/' + k) or v['n'], v['t'], v['max'], v.get('icon', ''), _enko(_TKO.get(cid + '/' + k) or (v.get('d') or '')[:110]), v.get('tier', 0), v.get('col', 0), v.get('req') or 0] for k, v in c['talents'].items()},
+        'talents': {k: [_TKN.get(cid + '/' + k) or v['n'], v['t'], v['max'], v.get('icon', ''), re.sub(r'\s*\n\s*', '\n', _enko(_TKO.get(cid + '/' + k) or v.get('d') or '')), v.get('tier', 0), v.get('col', 0), v.get('req') or 0] for k, v in c['talents'].items()},
         'specs': [{'id': s['id'], 'name': s['name'], 'icon': s['icon'], 'steps': s['steps'],
                    'rot': _lvg(cid, c, s, 'rot'), 'early': _lvg(cid, c, s, 'early'), 'lvg': _lvsrc(cid, s),
                    'late': _late(cid, c, s), 'open': _opener(cid, c, s), 'tips': _STIP.get(cid + '/' + s['id']), 'bsrc': s.get('bsrc', '')} for s in c['specs']],
@@ -235,6 +256,38 @@ def _nmfix():
     if not p_.exists():
         return {}
     return dict(l.split('|', 1) for l in p_.read_text(encoding='utf-8').splitlines() if '|' in l and not l.startswith('#'))
+
+
+def _nkt():
+    """한글 이름을 게임 자료(npc-en-ko)에서 못 찾은 몹·우두머리: 우리가 옮긴 이름(npc-ko-temp) < 새 던전 우두머리(dungeons-wowf) < 우두머리 공략(method-boss) < 레이드(raid-ko) < 게임에서 확인한 것(npc-ko-fix)
+    예전엔 「보스」 탭은 한글인데 장비 출처·「템」 탭은 같은 우두머리가 영어로 나왔음 (2026-12-22)"""
+    K = {}
+    t_ = ROOT / 'data/qdb/npc-ko-temp.txt'
+    if t_.exists():
+        K.update(l.split('|', 1) for l in t_.read_text(encoding='utf-8').splitlines() if '|' in l and not l.startswith('#'))
+    w_ = ROOT / 'data/qdb/dungeons-wowf.txt'
+    if w_.exists():
+        for l in w_.read_text(encoding='utf-8').splitlines():
+            f = l.split('|')
+            if f[0] == 'B' and len(f) > 4 and re.search('[가-힣]', f[3]):
+                K[f[4]] = f[3]
+    def walk(o):
+        if isinstance(o, dict):
+            if isinstance(o.get('en'), str) and re.search('[가-힣]', str(o.get('ko') or '')):
+                K[o['en']] = o['ko']
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    b_ = ROOT / 'data/guides/method-boss.json'
+    if b_.exists():
+        walk(json.loads(b_.read_text(encoding='utf-8')))
+    r_ = ROOT / 'data/guides/raid-ko.json'
+    if r_.exists():
+        K.update(json.loads(r_.read_text(encoding='utf-8')).get('boss') or {})
+    K.update(_nmfix())
+    return K
 
 
 def _dgl():
@@ -332,6 +385,8 @@ def _rcp():
             iid = cr.get('id')
             if not iid or iid not in have or iid in rcp:
                 continue
+            if any(x.get('id') == iid for x in sp.get('reagents') or []):
+                continue  # 그 템을 재료로 다시 쓰는 제작법(「박격포 재장전」)은 처음 만드는 법이 아님 — 예전엔 고블린 박격포가 「고블린 박격포 1개로 만들기」로 나왔음
             o = {'p': PK.get(slug, slug), 's': sp.get('learnedat') or 0, 'r': [[x['id'], x.get('qty') or 1] for x in sp.get('reagents') or [] if x.get('id')]}
             if sp.get('focus'):
                 o['f'] = sp['focus']
@@ -2070,6 +2125,11 @@ _METH = json.loads(rd(ROOT / 'data/guides/method.json')) if (ROOT / 'data/guides
 #  data/guides/raid-ko.json(wowf.io 한글 도감 우두머리 페이지) 으로 Method 영어 이름 위에 덮어씀. method.json 은 매주 확인 때 다시 받아도 그대로 둠.
 #  raid.r[].n 한글 레이드 이름(+p 인원·loc 위치) · b.n 한글 우두머리(b.en 영어 그대로) · raid.ko {번호: [한글 이름, 아이콘]} (도감 템 목록에 없는 증표·새 템)
 #  t1.tok/q 우두머리 한글 · t1.sets[k] = [한글 무리 이름, 직업들, 영어]
+def _nkt_used():
+    """던전 공략 자료의 드랍 칩에 영어로 남은 몹만 (앱 nkt)"""
+    p_ = ROOT / 'data/forg/dungeon-guide.json'
+    t = rd(p_) if p_.exists() else ''
+    return {k: v for k, v in _nkt().items() if '"' + k.replace('"', '\\"') + '"' in t}
 def _mbs():
     p_ = ROOT / 'data/guides/method-boss.json'
     if not p_.exists():
@@ -2658,10 +2718,13 @@ def _srcko(l):
                 f[1] = m.group(1) + _npcko[m.group(2).strip()]
     return '~'.join(f)
 srcs = '\n'.join(_srcko(l) for l in srcs.split('\n'))
-# 던전 드랍 「던전 · 몹 이름」의 영어 몹 이름 → 한글 (npc-ko-fix)
-_fx = _nmfix()
-if _fx:
-    srcs = re.sub(r'(?m)^(0~[^~·]+ · )([^~]+)', lambda m: m.group(1) + _fx.get(m.group(2).strip(), m.group(2)), srcs)
+# 드랍·상인 출처의 영어 몹 이름 → 한글 (_nkt): 「던전 · 몹」 「드랍 · 몹 외 N종 (곳)」 「드랍 · 우두머리, 칭호」 「상인 · 이름 · 곳」
+_fx = _nkt()
+def _srcnk(m):
+    n = m.group(2)
+    k = re.match(r'(.+?)(, [A-Z][^(~]*?)?( 외 \d+종.*| \(.*| · .*)?$', n)
+    return m.group(1) + (_fx[n] if n in _fx else _fx[k.group(1)] + (k.group(3) or '') if k and k.group(1) in _fx else n)
+srcs = re.sub(r'(?m)^((?:0~[^~·]+|3~드랍|5~상인) · )([^~]+)', _srcnk, srcs)
 srcs = srcs.replace("(Temple of Ahn'Qiraj)", '(안퀴라즈 사원)').replace("Temple of Ahn'Qiraj", '안퀴라즈 사원')
 # 던전 이름을 게임 「파티 찾기」 이름으로 바꾼 것(dungeon-levels.txt 6번째 칸) → 아이템 출처 글에도
 for _l in _dgl().split('\n'):
@@ -3323,6 +3386,11 @@ def _dg_extra():
             if e.get('prep'):
                 src.append('입구·준비는 출시 첫 주 공략 기록 정리')
             t['x'] = sorted(mine); t['src'] = ' · '.join(src) + ' · 패치로 바뀔 수 있어요'; n += 1
+    NK = _nkt()  # 단계 이름이 영어로만 온 우두머리도 한글로 (en 칸은 그대로 둬서 기술표 찾기는 그대로)
+    for t in g.values():
+        for st in t.get('steps') or []:
+            if st.get('nm') in NK:
+                st['nm'] = NK[st['nm']]
     out = json.dumps(g, ensure_ascii=False, separators=(',', ':'))
     if out != raw:
         p.write_text(out, encoding='utf-8')
@@ -3755,6 +3823,7 @@ data = '\n'.join([
     'const D_WSEP=' + (json.dumps({k: v for k, v in json.loads(rd(ROOT / 'data' / 'wowsims' / 'ep.json')).items() if k != 'raw'}, ensure_ascii=False, separators=(',', ':')) if (ROOT / 'data' / 'wowsims' / 'ep.json').exists() else '{}') + ';',
     'const D_DGL=' + js_str(_dgl()) + ';',
     'const D_DQ=' + js_str(_dq()) + ';',
+    'const D_NKT=' + json.dumps(_nkt_used(), ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_NPCKO=' + json.dumps(_npcko_q(), ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_RWNM=' + json.dumps(_rwnm(), ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_LVL=' + _lvl_pack(_lvl_forever(rd(F / 'leveling.txt'))) + ';',
@@ -3762,7 +3831,7 @@ data = '\n'.join([
     'const D_AB=' + js_str('\n'.join(l for l in rd(ROOT / 'data/guides/abilities.txt').split('\n') if l and not l.startswith('# '))) + ';',
     'const D_CLS=' + json.dumps(slim, ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_CAMP=' + (json.dumps(json.loads(rd(ROOT / 'data/guides/camp.json')), ensure_ascii=False, separators=(',', ':')) if (ROOT / 'data/guides/camp.json').exists() else '{}') + ';',
-    'const D_METH=' + json.dumps({k: v for k, v in _METH.items() if k not in ('src', 'pages')}, ensure_ascii=False, separators=(',', ':')) + ';',
+    'const D_METH=' + json.dumps({k: v for k, v in _METH.items() if k not in ('src', 'pages')}, ensure_ascii=False, separators=(',', ':')).replace('Brooch of the Wardens', '감시자의 브로치').replace('Secret of the Barrow Deeps', '지하굴의 비밀').replace('Thera Duskwhisper', '테라 더스크위스퍼').replace("Vord'anaar Prison", '보르다나르 감옥') + ';',
     # 📘 Method 우두머리 공략(data/guides/method-boss.json, 만드는 곳 /mnt/project-files/wowf-method/tools/method_boss.py) — 자료는 던전 탭에서 따로 받고, 여기엔 어느 던전·레이드에 공략이 있는지(우두머리 수)만 (2026-12-19)
     'const D_MBS=' + json.dumps(_mbs(), ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_DLV=' + (json.dumps(json.loads(rd(ROOT / 'data/guides/deliver.json')), ensure_ascii=False, separators=(',', ':')) if (ROOT / 'data/guides/deliver.json').exists() else '{}') + ';',
@@ -3850,6 +3919,7 @@ html = f'''<!DOCTYPE html>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="와포 도우미"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>와포 도우미</title>
 <meta name="description" content="와우 포에버 얼라이언스 레벨업·장비·퀘스트·던전 도우미">
+<meta property="og:type" content="website"><meta property="og:site_name" content="와포 도우미"><meta property="og:title" content="와포 도우미"><meta property="og:description" content="와우 포에버 얼라이언스 레벨업·장비·퀘스트·던전·레이드 도우미"><meta property="og:url" content="https://misfits980.github.io/WOWF-helper-/"><meta property="og:image" content="https://misfits980.github.io/WOWF-helper-/img/icon-512.png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary">
 <link rel="preload" href="app-data.js?v={ver}" as="script"><link rel="preload" href="app-code.js?v={cver}" as="script">
 <style>html,body{{margin:0;background:#15130f;color:#ece6d8}}.boot{{padding:40px;text-align:center;color:#a59d8c}}</style>
 <link rel="stylesheet" href="app-style.css?v={sver}">
@@ -3861,6 +3931,7 @@ html = f'''<!DOCTYPE html>
 <script>/* 앱 파일을 폰에 저장(sw.js) — 처음 연 날에도 저장해 두어 다음엔 바뀐 것만 받음 */
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>{{navigator.serviceWorker.register('sw.js').catch(()=>{{}});
  navigator.serviceWorker.ready.then(()=>caches.open('wfh-app-v1')).then(async c=>{{const ks=await c.keys();
+  /* 첫 화면 글(index.html)도 — 처음 열 때는 sw.js가 아직 없어서 저장이 안 됐고, 한 번만 열어 본 사람은 인터넷이 끊기면 앱이 안 열렸음 */if(!(await c.match('./')))try{{const r=await fetch('./');if(r.ok)await c.put('./',r)}}catch(_){{}}
   for(const u of ['app-data.js?v={ver}','app-code.js?v={cver}','app-style.css?v={sver}'].map(x=>new URL(x,location.href))){{if(await c.match(u.href))continue;
    try{{const r=await fetch(u.href);if(!r.ok)continue;for(const k of ks){{const ku=new URL(k.url);if(ku.pathname===u.pathname&&ku.search!==u.search)await c.delete(k)}}await c.put(u.href,r)}}catch(_){{}}}}}}).catch(()=>{{}})}})</script>
 </body></html>'''
