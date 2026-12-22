@@ -1,4 +1,4 @@
-/* vfa9811 @12/22 12:51 */
+/* v23f19c @12/22 13:26 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -7,7 +7,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/22 12:51';
+const BUILD='12/22 13:26';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -7026,10 +7026,11 @@ h+='<div class="kspec">'+C.specs.map(s=>{const r=ROLE[c.cls+'/'+s.id]||'';return
 h+='<div class="ksec">'+CSEC.map(x=>'<button class="'+(sec===x[0]?'on':'')+'" data-a="csec" data-k="'+x[0]+'">'+gic(x[0]==='tal'?((sp&&sp.icon)||'ability_marksmanship'):x[1],'lg')+'<span>'+x[2]+'</span></button>').join('')+'</div>';
 if(sec==='tal')h+=talView(c,C,sp,L);
 if(sec==='rot'){const blk=(t,arr,sub)=>arr.length?'<div class="card krot"><h3>'+t+'</h3>'+(sub?'<p class="note">'+sub+'</p>':'')+arr.map(r=>'<div class="rot2"><div class="w"><i>'+rotEmo(r[0])+'</i>'+esc(r[0])+'</div><div class="v">'+rotHtml(C,r[1],L)+'</div></div>').join('')+'</div>':'';
-const op=sp.open;const opH=op&&op.open&&op.open.length?'<div class="card krot kopen"><h3>'+(role==='치유'?'💚 보스전 치유 순서':role==='탱커'?'🛡️ 보스전 탱킹 여는 법':'⚔️ 딜 사이클 여는 법')+' <small>보스 · 60레벨 기준'+(L<60&&/\[[^\]@]+@(\d+)/.test(op.open.join(' ')+(op.pre||'')+(op.cd||''))&&[op.pre||'',op.cd||''].concat(op.open).some(t=>[...t.matchAll(/@(\d+)/g)].some(m=>+m[1]>L))?' · 흐린 기술은 '+L+'레벨엔 아직 없어요':'')+'</small></h3>'+(op.pre?'<p class="kpre"><b>시작 전</b> '+rotHtml(C,op.pre,L)+'</p>':'')+'<ol class="kop">'+op.open.map(t=>'<li>'+rotHtml(C,t,L)+'</li>').join('')+'</ol>'+(op.cd?'<p class="kcd"><b>큰 기술</b> '+rotHtml(C,op.cd,L)+'</p>':'')+(op.src?'<p class="mute src">'+esc(op.src)+'</p>':'')+'</div>':'';
+const op=sp.open;const opH=op&&op.open&&op.open.length?'<div class="card krot kopen"><h3>'+(role==='치유'?'💚 보스전 치유 순서':role==='탱커'?'🛡️ 보스전 탱킹 여는 법':'⚔️ 딜 사이클 여는 법')+' <small>보스 · 60레벨 기준'+(L<60&&/\[[^\]@]+@(\d+)/.test(op.open.join(' ')+(op.pre||'')+(op.cd||''))&&[op.pre||'',op.cd||''].concat(op.open).some(t=>[...t.matchAll(/@(\d+)/g)].some(m=>+m[1]>L))?' · 흐린 기술은 '+L+'레벨엔 아직 없어요':'')+'</small></h3>'+(op.pre?'<p class="kpre"><b>시작 전</b> '+rotHtml(C,op.pre,L)+'</p>':'')+'<ol class="kop">'+op.open.map(t=>'<li>'+rotHtml(C,t,L)+'</li>').join('')+'</ol>'+(op.cd?'<p class="kcd"><b>큰 기술</b> '+rotHtml(C,op.cd,L)+'</p>':'')+(op.src?'<p class="mute src">'+esc(op.src)+(op.chk?' · '+(+op.chk.slice(5,7))+'/'+(+op.chk.slice(8))+' 다시 확인':'')+'</p>':'')+'</div>':'';
+const tuH=op&&op.chk?'<div class="card ktune"><h3>🔧 12월 직업 조정</h3>'+((op.tune||[]).length?'<div class="ktl">'+op.tune.map(t=>'<div class="kt1 '+t[1]+'">'+(t[4]?'<img src="'+TICO(t[4])+'" alt="" loading="lazy" onerror="this.remove()">':'')+'<span class="m"><b>'+esc(t[2])+'</b><small>'+esc(t[3])+'</small></span><em>'+(t[1]==='up'?'강해짐':t[1]==='dn'?'약해짐':'바뀜')+'</em></div>').join('')+'</div>':'<p class="note">이 전문화는 12월 조정에서 직접 바뀐 기술이 없어요.</p>')+'<p class="mute src">12/4·12/7·12/15 블리자드 조정 (Warcraft Tavern 정리)</p></div>':'';
 const tp=PV&&sp.tips;const tpH=tp?'<div class="card ktip"><h3>포에버에서 달라진 점</h3><ul>'+(tp.ch||[]).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'+((tp.tip||[]).length?'<h4>'+(L>=60?'알아 두면 좋은 것':'레벨업 팁')+'</h4><ul>'+tp.tip.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+'<p class="mute src">와우헤드 포에버 직업 가이드(10월~11월 갱신) 정리 · 패치로 바뀔 수 있어요</p></div>':'';
 const lg=sp.lvg;const esub=lg?(lg.esub||'혼자 사냥하며 올릴 때')+' · 레벨업 가이드':'혼자 사냥하며 올릴 때',rsub=lg?(lg.rsub||'던전·만렙까지 쓰는 기본 순서')+' · 레벨업 가이드':'던전·만렙까지 쓰는 기본 순서';
-h+='<p class="note kn">흐린 기술은 아직 못 배운 거예요 · 작은 숫자는 배우는 레벨</p>'+tpH+(L>=40?opH:'')+(L<30?blk('🌱 초반 (레벨업)',sp.early,esub)+blk('🔁 기본 운영',sp.rot,rsub):blk('🔁 기본 운영',sp.rot,rsub)+blk('🌱 초반 (레벨업)',sp.early,esub))+blk('🏰 후반',sp.late,'60레벨·레이드')+(L<40?opH:'')+(L<60?methLv(c,C,L):'')}
+h+='<p class="note kn">흐린 기술은 아직 못 배운 거예요 · 작은 숫자는 배우는 레벨</p>'+(L>=40?opH+tuH+tpH:tpH+tuH)+(L<30?blk('🌱 초반 (레벨업)',sp.early,esub)+blk('🔁 기본 운영',sp.rot,rsub):blk('🔁 기본 운영',sp.rot,rsub)+blk('🌱 초반 (레벨업)',sp.early,esub))+blk('🏰 후반',sp.late,'60레벨·레이드')+(L<40?opH:'')+(L<60?methLv(c,C,L):'')}
 if(sec==='learn')h+=learnView(c,C,L);
 const osrc=sp&&sp.open&&sp.open.src;
 if(!(sec==='prof'&&PVE))h+='<p class="note kn">출처: '+(sec==='rot'&&osrc?'보스전 순서·후반 = '+esc(osrc)+' · 기본 운영·초반 = '+(sp.lvg?esc(sp.lvg.src):'forg.gg 직업 가이드'):sec==='tal'&&sp&&sp.bsrc?'60 완성 빌드 = 위 안내에 적힌 가이드 · 그 밖은 forg.gg 직업 가이드':'forg.gg 직업 가이드 (Wowhead·Mobalytics 빌드 정리)')+' · 게임 업데이트로 바뀔 수 있어요</p>';

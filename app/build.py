@@ -194,7 +194,14 @@ def _opener(cid, c, s):
     if not o:
         return None
     R = _resolver(cid, c, s)
-    return {'pre': R(o.get('pre')), 'open': [R(x) for x in o.get('open') or []], 'cd': R(o.get('cd')), 'src': o.get('src') or ''}
+    r = {'pre': R(o.get('pre')), 'open': [R(x) for x in o.get('open') or []], 'cd': R(o.get('cd')), 'src': o.get('src') or ''}
+    if o.get('chk'):   # 가이드를 마지막으로 다시 확인한 날
+        r['chk'] = o['chk']
+    # 12월 직업 조정에서 바뀐 것 [날짜, up|dn|ch, 기술 이름, 무엇이, 아이콘] — 기술 여러 개면 첫 이름의 아이콘
+    ic = {v['n']: v.get('icon', '') for v in c['talents'].values()}
+    ic.update({l[1]: l[6] for l in c['learns']})
+    r['tune'] = [t + [ic.get(re.split('·', t[2])[0].strip(), '')] for t in o.get('tune') or []]
+    return r
 def _resolver(cid, c, s):
     lv = {}
     for l in c['learns']:
