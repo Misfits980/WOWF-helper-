@@ -3346,6 +3346,32 @@ def _hyjal(txt, qp):
 def js_str(s):
     return json.dumps(s, ensure_ascii=False)
 
+def _items_js(t):
+    """⚡ 장비 표(1만 줄)를 줄마다가 아니라 칸마다 모아 실음 — 비슷한 글이 붙어 있어 받는 양이 약 60KB 줄어듦(2026-12-22). 번호는 앞 줄과의 차이로.
+    앱이 열릴 때 원래 글로 되살리고, 빌드가 똑같은지 확인함(다르면 예전 방식)"""
+    L = t.rstrip('\n').split('\n'); R = [l.split('|') for l in L]; w = max(map(len, R))
+    try:
+        assert all(len(x) == w for x in R) and all(x[0].isdigit() for x in R) and '\x01' not in t
+        ids = [int(x[0]) for x in R]; C = [[str(a - b) for a, b in zip(ids, [0] + ids)]] + [[x[c] for x in R] for c in range(1, w)]
+        pk = '\x01'.join('\n'.join(c) for c in C)
+        q = [c.split('\n') for c in pk.split('\x01')]; a = 0; out = []
+        for k in range(len(q[0])):
+            a += int(q[0][k]); out.append('|'.join([str(a)] + [c[k] for c in q[1:]]))
+        assert '\n'.join(out) + '\n' == t
+    except (AssertionError, ValueError, IndexError) as e:
+        print('⚠ 장비 표 칸 묶기 건너뜀:', e); return 'const D_ITEMS=' + js_str(t) + ';'
+    return ('const D_ITEMS=(t=>{const C=t.split("\\u0001").map(x=>x.split("\\n")),n=C[0].length,w=C.length,o=new Array(n);let a=0;'
+            'for(let i=0;i<n;i++){a+=+C[0][i];let r=""+a;for(let c=1;c<w;c++)r+="|"+C[c][i];o[i]=r}return o.join("\\n")+"\\n"})(' + js_str(pk) + ');')
+
+_CLSX = {}
+def _cls_lite(S):
+    """직업 자료에서 기술·특성 설명 글만 빼서(약 40KB) 첫 화면 뒤에 받는 파일로 — 앱이 받으면 제자리에 채움"""
+    out = {}
+    for k, c in S.items():
+        x = _CLSX[k] = {'l': [l[6] for l in c['learns']], 't': {t: v[4] for t, v in c['talents'].items() if v[4]}}
+        out[k] = {**c, 'learns': [l[:6] + [''] + l[7:] for l in c['learns']], 'talents': {t: v[:4] + [''] + v[5:] for t, v in c['talents'].items()}}
+    return out
+
 def _lvl_pack(t):
     """⚡ 첫 화면 가볍게 (2026-12-18): 레벨업 동선(D_LVL)은 종족 동선 4개가 같은 퀘스트 줄을 되풀이해 785KB였음
     → 겹치는 퀘스트 줄은 한 번만 싣고 자리엔 「~번호」만 둠. 앱이 열릴 때 원래 글과 한 글자도 다르지 않게 되살림(빌드가 확인)"""
@@ -3606,6 +3632,8 @@ def _exact_fix(txt):
 ITEMS_TXT = _armor_est(_exact_fix(ITEMS_TXT))
 # 제작 장비 만드는 법은 따로 파일(data/rcp.json) — 제작 칸을 열 때만 받음(앱 rcpLoad) · 게임 툴팁 줄은 data/tip.json(앱 tipLoad, 템 자세히 보기를 열 때)
 _RC3 = _rcp()
+for _v in _RC3[2].values():   # 도안·재료 상인 이름 중 영어로 남은 것 → 게임 한글 (2026-12-22)
+    if re.match('[A-Za-z]', str(_v[0])): _v[0] = _npcko.get(_v[0]) or {'Marcy Baker': '마시 베이커', 'Namdo Bizzfizzle': '남도 비즈피즐', 'Maximillian "The Greaser"': '기름쟁이 막시밀리안'}.get(_v[0], _v[0])
 (ROOT / 'data' / 'rcp.json').write_text(json.dumps({'r': _RC3[0], 'm': _RC3[1], 'n': _RC3[2]}, ensure_ascii=False, separators=(',', ':'), sort_keys=True), encoding='utf-8')
 (ROOT / 'data' / 'tip.json').write_text(json.dumps(_tips(), ensure_ascii=False, separators=(',', ':'), sort_keys=True), encoding='utf-8')
 DVER = {k: fp(v) for k, v in {'rcp': 'data/rcp.json', 'tip': 'data/tip.json', 'fq': 'data/forg/quests.jsonl', 'rw': 'data/forg/rewards.jsonl', 'qdb': 'data/qdb/quests.jsonl', 'dgg': 'data/forg/dungeon-guide.json', 'm3': 'data/guides/dungeon-maps3d.json', 'rp': 'data/guides/dungeon-replays.json', 'fdt': 'data/guides/fdt-map.json', 'world': 'data/qdb/world.json', 'wy': 'data/wythic/dungeons.json', 'bag': 'data/qdb/item-bag.txt', 'mb': 'data/guides/method-boss.json'}.items()}
@@ -3838,7 +3866,7 @@ data = '\n'.join([
     'const D_UNIQ=' + json.dumps(ITEM_UNIQ, ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_REPI=' + json.dumps(REP_ITEMS, separators=(',', ':')) + ';',
     '/* 와포 도우미 자료 — forg.gg 공개 페이지에서 GitHub Actions로 모은 것 (tools/forg-*.mjs) */',
-    'const D_ITEMS=' + js_str(ITEMS_TXT) + ';',
+    _items_js(ITEMS_TXT),
     'const D_WDMG=' + js_str(WDMG_TXT) + ';',
     'const D_SRC=' + js_str(SRC_TXT) + ';',
     'const D_VNZ=' + json.dumps(_vnz(), ensure_ascii=False, separators=(',', ':'), sort_keys=True) + ';',
@@ -3863,7 +3891,7 @@ data = '\n'.join([
     'const D_LVL=' + _lvl_pack(_lvl_forever(rd(F / 'leveling.txt'))) + ';',
     'const D_BOSS=' + js_str(rd(F / 'bosses.txt') if (F / 'bosses.txt').exists() else '') + ';',
     'const D_AB=' + js_str('\n'.join(l for l in rd(ROOT / 'data/guides/abilities.txt').split('\n') if l and not l.startswith('# '))) + ';',
-    'const D_CLS=' + json.dumps(slim, ensure_ascii=False, separators=(',', ':')) + ';',
+    'const D_CLS=' + json.dumps(_cls_lite(slim), ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_CAMP=' + (json.dumps(json.loads(rd(ROOT / 'data/guides/camp.json')), ensure_ascii=False, separators=(',', ':')) if (ROOT / 'data/guides/camp.json').exists() else '{}') + ';',
     'const D_METH=' + json.dumps({k: v for k, v in _METH.items() if k not in ('src', 'pages')}, ensure_ascii=False, separators=(',', ':')).replace('Brooch of the Wardens', '감시자의 브로치').replace('Secret of the Barrow Deeps', '지하굴의 비밀').replace('Thera Duskwhisper', '테라 더스크위스퍼').replace("Vord'anaar Prison", '보르다나르 감옥') + ';',
     # 📘 Method 우두머리 공략(data/guides/method-boss.json, 만드는 곳 /mnt/project-files/wowf-method/tools/method_boss.py) — 자료는 던전 탭에서 따로 받고, 여기엔 어느 던전·레이드에 공략이 있는지(우두머리 수)만 (2026-12-19)
@@ -3884,6 +3912,15 @@ data = '\n'.join([
     'const D_BIND=' + json.dumps(_bind(), ensure_ascii=False, separators=(',', ':')) + ';',
     rd(A / 'hubs.js'),
 ])
+# ⚡ 홈 첫 그리기에 안 쓰는 자료는 app-more.js 로 (2026-12-22) — 앱 맨 바깥 문장이 바로 쓰는 것은 넣으면 안 됨(앱이 안 열림)
+_LATER_D = {'D_METH', 'PROFS', 'PROFS_S', 'PROFS_M', 'PROF_TIPS', 'D_LEG', 'D_DLV', 'D_PTR'}
+def _data_split(t):
+    ms = list(re.finditer(r'(?m)^(?:const|let) ([A-Za-z_0-9]+)=', t)); keep = [t[:ms[0].start()]]; more = []
+    for a, b in zip(ms, ms[1:] + [None]):
+        (more if a.group(1) in _LATER_D else keep).append(t[a.start():b.start() if b else len(t)])
+    return ''.join(keep), ''.join(more)
+data, more_data = _data_split(data)
+more_data += '\nconst D_CLSX=' + json.dumps(_CLSX, ensure_ascii=False, separators=(',', ':')) + ';\nfor(const k in D_CLSX){const C=D_CLS[k],X=D_CLSX[k];X.l.forEach((d,i)=>{if(C.learns[i])C.learns[i][6]=d});for(const t in X.t)if(C.talents[t])C.talents[t][4]=X.t[t]}\n'
 (ROOT / 'app-data.js').write_text(data, encoding='utf-8')
 ver = hashlib.md5(data.encode()).hexdigest()[:8]
 app = rd(A / 'app.js') + '\n' + rd(A / 'gearcalc.js') + ('\n' + rd(A / 'report.js') if (A / 'report.js').exists() else ''); css = rd(A / 'style.css') + ('\n' + rd(A / 'theme.css') if (A / 'theme.css').exists() else '')
@@ -3938,7 +3975,23 @@ def _slim_css(src):
     except Exception as e:
         print('⚠ 꾸밈 줄이기 건너뜀(원래 것 씀):', e)
         return src
-code = '/* v' + aver + ' @' + stamp + ' */\n' + _slim_js(app)
+code = _slim_js(app); more_code = ''
+try:   # 나중에 받을 함수 떼기(app/later.txt). 이상하면 예전처럼 한 파일로
+    _ln = {x.strip() for x in rd(A / 'later.txt').splitlines() if x.strip() and not x.startswith('#')}
+    _k, _m, _mv, _al = slim.split(code, _ln)
+    for _t in (_k, _m):
+        _tmp = ROOT / '.split-check.js'; _tmp.write_text(_t, encoding='utf-8')
+        try: _r = subprocess.run(['node', '--check', str(_tmp)], capture_output=True, text=True, timeout=120)
+        finally: _tmp.unlink()
+        if _r.returncode: raise ValueError(_r.stderr[:200])
+    code, more_code = _k, _m
+    print('나중에 받는 함수', len(_mv), '/', len(_al), '· 목록에 있는데 없는 이름', len(_ln - set(_mv)))
+except Exception as e:
+    print('⚠ 코드 나누기 건너뜀(한 파일로):', e)
+code = '/* v' + aver + ' @' + stamp + ' */\n' + code
+more = more_data + more_code + 'MORE_OK();\n'
+mver = hashlib.md5(more.encode()).hexdigest()[:8]
+(ROOT / 'app-more.js').write_text(more, encoding='utf-8')
 style = _slim_css(css)
 cver = hashlib.md5(code.encode()).hexdigest()[:8]
 sver = hashlib.md5(style.encode()).hexdigest()[:8]
@@ -3961,16 +4014,17 @@ html = f'''<!DOCTYPE html>
 </head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v={ver}" onerror="{_boot_err}"></script>
+<script>window.WFH_MORE='app-more.js?v={mver}'</script>
 <script src="app-code.js?v={cver}" onerror="{_boot_err}"></script>
 <script>/* 앱 파일을 폰에 저장(sw.js) — 처음 연 날에도 저장해 두어 다음엔 바뀐 것만 받음 */
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>{{navigator.serviceWorker.register('sw.js').catch(()=>{{}});
  navigator.serviceWorker.ready.then(()=>caches.open('wfh-app-v1')).then(async c=>{{const ks=await c.keys();
   /* 첫 화면 글(index.html)도 — 처음 열 때는 sw.js가 아직 없어서 저장이 안 됐고, 한 번만 열어 본 사람은 인터넷이 끊기면 앱이 안 열렸음 */if(!(await c.match('./')))try{{const r=await fetch('./');if(r.ok)await c.put('./',r)}}catch(_){{}}
-  for(const u of ['app-data.js?v={ver}','app-code.js?v={cver}','app-style.css?v={sver}'].map(x=>new URL(x,location.href))){{if(await c.match(u.href))continue;
+  for(const u of ['app-data.js?v={ver}','app-code.js?v={cver}','app-more.js?v={mver}','app-style.css?v={sver}'].map(x=>new URL(x,location.href))){{if(await c.match(u.href))continue;
    try{{const r=await fetch(u.href);if(!r.ok)continue;for(const k of ks){{const ku=new URL(k.url);if(ku.pathname===u.pathname&&ku.search!==u.search)await c.delete(k)}}await c.put(u.href,r)}}catch(_){{}}}}}}).catch(()=>{{}})}})</script>
 </body></html>'''
 (ROOT / 'index.html').write_text(html, encoding='utf-8')
-print('index.html', len(html), 'app-code.js', len(code), 'app-style.css', len(style), 'app-data.js', len(data))
+print('index.html', len(html), 'app-code.js', len(code), 'app-more.js', len(more), 'app-style.css', len(style), 'app-data.js', len(data))
 
 # 🧪 미리보기 주소(preview/): 2026-12-01 새 화면을 실제 앱에 다 넣어서 없앰 — 예전 주소로 오면 실제 앱으로 보냄(?qa·#링크 그대로)
 #    (미리보기는 기록이 따로라 실제로 써 볼 수가 없었음 — 사용자 「미리보기인데 써보는게 똑바로될까?」) · 예전 미리보기 기록(wowf2_pv)은 안 건드림

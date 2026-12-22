@@ -6,6 +6,12 @@ const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 /* 미리보기 주소에도 ?qa를 붙이면 시험용 칸(wowf2_qa) — 사용자 브라우저에서 새 화면을 샘플로 볼 때 미리보기 기록(wowf2_pv)을 안 건드리게 */
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
 const SBX=PVP||QA;
+/* ⚡ 첫 화면 먼저 (2026-12-22 점검표 「처음 여는 용량」): 홈을 그리는 데 안 쓰는 함수·자료는 app-more.js 로 떼어 첫 그리기 뒤에 이어서 받음(app/build.py · app/later.txt).
+   그 사이(보통 1초 안): 받은 자료 처리·연동은 기다렸다가(MOREP·onMore), 누른 단추는 기억했다가 도착하면 대신 눌러 줌, 홈이 아닌 화면은 「불러오는 중…」 */
+let MORE=0,MOREW=0,MOREC=null;const MOREQ=[];const onMore=f=>{if(MORE)f();else MOREQ.push(f)};const MOREP=new Promise(r=>onMore(r));
+function MORE_OK(){if(MORE)return;MORE=1;MOREQ.splice(0).forEach(f=>{try{f()}catch(e){setTimeout(()=>{throw e})}})}
+function moreLoad(n){const s=document.createElement('script');s.src=window.WFH_MORE;s.onerror=()=>{s.remove();if((n||0)<4)setTimeout(()=>moreLoad((n||0)+1),1500);else{const d=document.createElement('div');d.className='note';d.innerHTML='나머지 화면을 못 받았어요 · 인터넷을 확인한 뒤 <button class="btn sm" onclick="location.reload()">다시 열기</button>';document.getElementById('app').prepend(d)}};document.head.appendChild(s)}
+window.addEventListener('click',e=>{if(MORE)return;const b=e.target.closest&&e.target.closest('[data-a],[data-qd]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();const f=!MOREC;MOREC=b;if(f)onMore(()=>{const x=MOREC;MOREC=null;const t=x.isConnected?x:[...document.querySelectorAll('[data-a]')].find(y=>y.dataset.a===x.dataset.a&&y.dataset.k===x.dataset.k);if(t)t.click()})},true);
 /* 🧪 퀘스트 탭 새 배치 시안(주소에 ?v2) — 지금 할 일을 맨 위로 · 「다 했어요」 아래 고정 · 다음 단계를 카드 바로 아래로. 기록은 실제 것 그대로(?qa와 같이 쓰면 시험용 칸) */
 const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);if(UI2&&typeof document!=='undefined')document.documentElement.classList.add('ui2');
 /* 시험용 칸은 화면 설정(글씨 크기 등)도 따로 — 실제 앱 설정이 바뀌지 않게 */const LSK=k=>QA?'qa_'+k:k;
@@ -765,15 +771,15 @@ function armFetch(manual,fine){ARM_AT=Date.now();const t=manual?Date.now():Math.
       const ch=armAuto();
       DB.list.forEach(c=>{const A=ARM[c.arm];if(A&&A.gear)Object.values(A.gear).forEach(armItem)});
       armRqFetch(manual||fine);
-      /* 게임 세트 자료가 바뀌면 세트 목록 다시 (setGame) */{const sg=armSG();if(sg!==ARM_SG){const had=ARM_SG!=='';ARM_SG=sg;_SETS=null;SETV++;if(had||sg.length>40)return render(),ch}}
+      /* 게임 세트 자료가 바뀌면 세트 목록 다시 (setGame) */{const sg=armSG();if(sg!==ARM_SG){const had=ARM_SG!=='';ARM_SG=sg;_SETS=null;SETV++;if(had||sg.length>40)return rrSoon(),ch}}
       if(manual||ch)render();return ch})})
   .catch(()=>{/* 서버 오류면 받아 둔 명단은 그대로(예전엔 빈 명단으로 바뀌어 「아직 명단에 캐릭터가 없어요」) */ARM_OK=true;ARM_ERR=1;return -1})}
 let ARM_ERR=0;let ARM_SG='';
-armFetch().then(()=>render());
+onMore(()=>armFetch().then(()=>rrSoon()));
 /* 🧩 게임 세트 정보 전체 (블리자드 API · .github/workflows/sets.yml 이 일주일에 한 번 받아 둠 · data/game-sets.json): 조각 번호·효과 글이 게임 그대로.
    전투정보실(연결한 5캐릭터)은 그 캐릭터가 낀 세트만 알려 줘서, 나머지 세트는 어림이었음 (사용자 2026-12-12 「이제 슬슬 나온 거 아니야? 어림이 아니라」) */
 let GSETS=null;
-function gsFetch(){return fetch('data/game-sets.json?t='+Math.floor(Date.now()/36e5)).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{if(!j||!j.s||(GSETS&&GSETS.t===j.t))return;GSETS=j;_SETS=null;SETV++;render()}).catch(()=>{})}
+function gsFetch(){return MOREP.then(()=>fetch('data/game-sets.json?t='+Math.floor(Date.now()/36e5))).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{if(!j||!j.s||(GSETS&&GSETS.t===j.t))return;GSETS=j;_SETS=null;SETV++;rrSoon()}).catch(()=>{})}
 setTimeout(gsFetch,300);
 setInterval(()=>{if(!document.hidden)armFetch()},10*60e3);
 /* 친구 칸에 보낸 요청이 있으면 2분마다 결과·명단 확인 (들어가면 바로 보이게) */setInterval(()=>{if(!document.hidden&&((ARMRQ.length&&armRqLive())||armDqLive()))armFetch(false,true)},120e3);
@@ -915,7 +921,8 @@ function qdFill(q){const d=QD.get(q.id);if(!d){QD.set(q.id,qdbToQD(q));return}if
    실패하면 자료를 비워 두지 않고(null) DERR[이름]=시각만 남김 → 그 화면을 다시 열면(15초에 한 번까지)·인터넷이 다시 되면·「다시 받기」로 다시 받음.
    예전엔 오류를 「빈 자료를 받음」으로 굳혀 새로고침 전까지 다시 안 받았음(퀘스트 자료가 비면 앞 연계 없는 틀린 동선이 보이고 그대로 저장까지 됐음) */
 const DERR={};
-function dGet(u,t){const o=typeof AbortSignal!=='undefined'&&AbortSignal.timeout?{signal:AbortSignal.timeout(150e3)}:{};return fetch(u,o).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return t==='json'?r.json():r.text()})}
+function dGet(u,t){const o=typeof AbortSignal!=='undefined'&&AbortSignal.timeout?{signal:AbortSignal.timeout(150e3)}:{};return fetch(u,o).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return t==='json'?r.json():r.text()}).then(x=>MOREP.then(()=>{/* 받은 자료 때문에 다시 그리는 것을 모으려고 표시 (rerender) */DGT=1;setTimeout(()=>{DGT=0},0);return x}))}
+let DGT=0,RRT=0;/* 뒤늦게 온 자료로 다시 그리기: 잠깐 모아 한 번만 */const rrSoon=()=>{if(!RRT)RRT=setTimeout(()=>{RRT=0;rerender(true)},performance.now()<8000?320:60)};
 const dTry=(k,force)=>force||!DERR[k]||Date.now()-DERR[k]>15e3;
 const DKO={qdb:'퀘스트',qd:'퀘스트 설명',rw:'경험치·보상',wld:'교관·비행 경로',wy:'던전 보스',bag:'아이템',fdt:'FDT 번호표'};
 /* 「불러오는 중…」 자리: 못 받았으면 알림 + 다시 받기 */
@@ -1668,8 +1675,8 @@ const QN='pcurel';
 /* 배우는 곳 → [[구분, 이름, 설명]] (얼라이언스 상인 먼저 · 호드 상인만 있으면 알림) */
 function rcpWhere(R){const out=[],seen=new Set();const add=(k,a,b)=>{const key=k+a+b;if(seen.has(key))return;seen.add(key);out.push([k,a,b||''])};const NP=RCP.n||{};
   for(const n of R.n||[]){const cd=n[3]||[],zs=n[4]||[],V=(n[5]||[]).map(v=>NP[v]).filter(Boolean);
-    if(cd.includes(5)){const VA=V.filter(r=>!r[2]||/A/.test(r[2]));if(VA.length)VA.slice(0,3).forEach(r=>add('상인',r[0],[r[1],r[3]+(r[4]?' '+(+r[4]).toFixed(1)+', '+(+r[5]).toFixed(1):'')].filter(Boolean).join(' · ')));
-      else if(V.length)add('상인','호드 상인만 팔아요',V.slice(0,2).map(r=>r[0]+' ('+r[3]+')').join(', ')+' — 경매장에서 도안을 찾아보세요');else add('상인','상인 판매','파는 상인 정보가 없어요')}
+    if(cd.includes(5)){const VA=V.filter(r=>!r[2]||/A/.test(r[2]));if(VA.length)VA.slice(0,3).forEach(r=>add('상인',r[0],[r[1],(r[3]||'')+(r[4]?' '+(+r[4]).toFixed(1)+', '+(+r[5]).toFixed(1):'')].filter(Boolean).join(' · ')));
+      else if(V.length)add('상인','호드 상인만 팔아요',V.slice(0,2).map(r=>r[0]+(r[3]?' ('+r[3]+')':'')).join(', ')+' — 경매장에서 도안을 찾아보세요');else add('상인','상인 판매','파는 상인 정보가 없어요')}
     if(cd.includes(2)){const D=zs.filter(z=>z[0]&&z[0]!=='월드 드랍');if(D.length)D.slice(0,3).forEach(z=>add('몹 드랍',z[1]||z[0],z[1]?z[0]:''));else add('월드 드랍','아무 몹에게서 낮은 확률','경매장에서 사는 게 빨라요')}
     if(cd.includes(4))add('퀘스트','퀘스트 보상','');
     if(cd.includes(16))add('낚시','낚시로 건짐','');
@@ -3826,7 +3833,7 @@ function ahHouse(c){const I=AHS.idx;if(!I||!Array.isArray(I.h)||!I.h.length)retu
   if(rl){const x=A.find(h=>(h.rl||[]).some(n=>nkey(n)===rl));if(x)return x}
   return A.length===1?A[0]:null}
 /* 시세 받기: 앱 열 때 · 30분마다 · 다시 볼 때(10분 넘었으면) · 경매장을 고를 때 */
-async function ahFetch(force){if(AH_BUSY||(!force&&Date.now()-AH_AT<10*60e3))return;AH_BUSY=true;AH_AT=Date.now();let ch=false;
+async function ahFetch(force){if(AH_BUSY||(!force&&Date.now()-AH_AT<10*60e3))return;AH_BUSY=true;AH_AT=Date.now();let ch=false;await MOREP;
   try{const r=await fetch(AH_URL+'index.json?t='+Math.floor(Date.now()/6e5),{cache:'no-store'});if(!r.ok){AH_NONE=r.status===404?1:0;throw new Error('HTTP '+r.status)}const I=await r.json();if(!I||!Array.isArray(I.h))throw new Error('index');AH_NONE=0;
     if(!AHS.idx||AHS.idx.t!==I.t)ch=true;AHS.idx=I;
     const want=new Set();DB.list.forEach(x=>{const H=ahHouse(x);if(H)want.add(H.k)});
@@ -3834,7 +3841,7 @@ async function ahFetch(force){if(AH_BUSY||(!force&&Date.now()-AH_AT<10*60e3))ret
       const r2=await fetch(AH_URL+'h-'+k+'.txt?t='+H.t);if(!r2.ok)continue;const s=(await r2.text()).trim();if(!s)continue;AHS.hs[k]={t:H.t,s};ch=true}
     Object.keys(AHS.hs).forEach(k=>{if(!want.has(k))delete AHS.hs[k]});AH_ERR=0;ahSave()}
   catch(e){/* 처음 실패로 바뀔 때 한 번 다시 그림 — 예전엔 「받는 중…」에 멈춰 있었음 */if(!AH_ERR)ch=true;AH_ERR=Date.now()}finally{AH_BUSY=false}
-  if(ch)rerender(true);return ch}
+  if(ch)(force?rerender(true):rrSoon());return ch}
 const ahRo=w=>{const ch=(w||'').charCodeAt(w.length-1)-0xAC00;if(ch<0||ch>11171)return '(으)로';const j=ch%28;return j===0||j===8?'로':'으로'};
 const p36=v=>v?parseInt(v,36)||0:0;
 const AHC=new Map();/* 경매장 → {t, M: Map(아이템 번호 → {q 매물 개수, p 값들})} */
@@ -7916,7 +7923,7 @@ function planPanel(c,f,fi){const P=DGX.P;const my=c.lv||1;const k=P.k;const tot=
   h+='</div>';
   return h}
 /* 자료가 늦게 와서 화면 전체를 다시 그릴 때: 풀 짜기·재생 중이면 지도 밀어 둔 자리를 지킴 — 예전엔 폰에서 지도가 왼쪽 위로 튀었음 */
-function dRedraw(){if(!me()||ui.onb)return;if(ui.tab==='dungeon'&&document.querySelector('.mapv')){if(mapBusy()){setTimeout(dRedraw,150);return}rrMap(false,true)}else rerender(true)}
+let DRT=0;function dRedraw(){if(!me()||ui.onb)return;if(DGT){/* 자료 도착: 지도 자리를 지키며 그려야 해서 통째로 미룸 */if(!DRT)DRT=setTimeout(()=>{DRT=0;dRedraw()},performance.now()<8000?320:60);return}if(ui.tab==='dungeon'&&document.querySelector('.mapv')){if(mapBusy()){setTimeout(dRedraw,150);return}rrMap(false,true)}else rerender(true)}
 function rrMap(center,full){if(ui._rpLate){ui._rpLate=0;full=true}const v=document.querySelector('.mapv');const sx=v?v.scrollLeft:0,sy=v?v.scrollTop:0;const ml=document.querySelector('.mdt .mdl');const mt=ml?ml.scrollTop:null;if(full||!dgMapOnly())rerender(true);mdtKeep(mt);requestAnimationFrame(dnFit);const v2=document.querySelector('.mapv');if(!v2)return;v2.scrollLeft=sx;v2.scrollTop=sy;
   if(center&&v2.classList.contains('zm')){const cen=()=>{const t=v2.querySelector('.mpn.on');if(t){const r=t.getBoundingClientRect(),rv=v2.getBoundingClientRect();v2.scrollLeft+=r.left+r.width/2-(rv.left+rv.width/2);v2.scrollTop+=r.top+r.height/2-(rv.top+rv.height/2)}};cen();
     /* 처음 보는 층은 그림이 아직 안 받아져 자리가 틀림 → 받으면 다시 가운데로 */const im=v2.querySelector('.mapw>img');if(im&&!im.complete)im.addEventListener('load',cen,{once:true})}}
@@ -9481,7 +9488,7 @@ async function bkImport(code,mode){try{const o=await bkDecode(code);if(!o||!Arra
     save();ui.bkcode='';ui.onb=null;toast('기록을 불러왔어요 ('+o.list.length+'명)');render();return true}catch(e){toast('불러오지 못했어요. 코드를 처음부터 끝까지 다 복사했는지 확인해 주세요');return false}}
 /* 백업 링크(#bk=): 처음 열 때 + 앱이 이미 열린 탭에 링크를 붙여 넣었을 때(주소 끝 #만 바뀌어 새로 안 읽음 — 예전엔 아무 일도 안 일어나 「옮겼는데 기록이 없다」) */
 const bkHash=()=>{if(!location.hash.startsWith('#bk='))return;const code=location.hash.slice(1);history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{ui.bkpend=code;ui.sheet='bkask';render()},300)};
-bkHash();addEventListener('hashchange',bkHash);
+onMore(bkHash);addEventListener('hashchange',bkHash);
 function bkAskSheet(){return '<div class="sh"><h2>기록 불러오기</h2><button class="x" data-a="close">✕</button></div><p class="note">링크에 다른 기기의 캐릭터 기록이 들어 있어요. 이 기기에 불러올까요?</p><div class="bkb"><button class="btn" data-a="bkpend" data-k="merge">합치기 (지금 기록 유지)</button><button class="btn ghost" data-a="bkpend" data-k="replace">전부 바꾸기</button></div>'}
 /* ===================== 그리기 ===================== */
 /* 🧾 화면 이동 기록: 탭이 저절로 바뀌는 일이 생기면 원인을 볼 수 있게 (이 탭에만, 최근 30개) */
@@ -9508,7 +9515,8 @@ window.addEventListener('popstate',()=>{const st=history.state||{};BKX=0;
     /* 검색에서 연 창이면 검색 결과로 */if(ui.gsFrom&&ui.gsFrom===ui.sheet){ui.sheet='srch';ui.gsFrom=null;rerender(true);const sh=document.querySelector('.sheet');if(sh)sh.scrollTop=ui.gsY||0;return}
     noteClean(c);ui.sheet=null;ui.gsFrom=null;ui.delAsk=0;try{history.scrollRestoration='auto'}catch(e){}rerender(true)}
   else setTimeout(bkSync,0)});
-function render(){{const c1=me();/* 던전 탭을 탭 단추 말고 다른 길(레벨업 계획에 넣기·동선 지도·단축키)로 떠나도 탭 단추와 같게: 이 창에서 도는 던전으로(없으면 비움) */if(ui._ptab==='dungeon'&&ui.tab!=='dungeon'&&c1)ui.dg=dgRunOf(c1);ui._ptab=ui.tab}if(ui.sheet!=='chars')ui.delAsk=0;if(ui.tab!=='quest')ui.amForce=0;/* 지우기 「한 번 더」는 캐릭터 창이 열려 있는 동안만 */{const c0=me();if(c0&&ui._ifc!==c0.id){/* 다른 캐릭터로 바뀌면(첫 그리기는 빼고) 앞 캐릭터가 보던 화면 상태를 비움 — 예전엔 둘째 특성 보기·특성 보기 칩·고른 특성 칸·비교 점수 기준·열린 장비 칸·얻는 곳 칩·여정에서 고른 지역·퀘스트 지도 위치/고른 퀘스트가 다른 캐릭터로 넘어갔음 */if(ui._ifc!=null){ui.dsp=null;ui.tlv=null;ui.tsel=null;ui.cmpsp=null;ui.gslot=null;ui.upf=null;ui.pz=null;ui.am=null;ui.amq=null;ui.amstep=0;ui.amseq=null;ui.amsel=null;ui.amzone=null;ui.amhub=null;/* 메모 줄로 연 「이번만 우리 지도」(amForce)도 앞 캐릭터 것 — 예전엔 게임 지도 모양 캐릭터로 바꿔도 우리 지도가 남았음 */ui.amForce=0;/* 마을별 지역 칩·펼침, 던전 풀 짜기(지금 풀·여러 풀 고르기·풀 메뉴 — dmD를 비워 던전 초기화를 다시 돌림), 앞 캐릭터에 묶인 되돌리기 알림도 */ui.rz=null;ui.hall=false;ui.hopen={};ui.hfocus=null;ui.dmD=null;ui.mdSel=null;ui.dpMenu=null;{let n=0;document.querySelectorAll('.toast.undo[data-cid]').forEach(e=>{e.remove();n=1});if(n)syHold=0}}ui._ifc=c0.id;ui.ifil=c0.ifil||'ok'}/* 캐릭터나 레벨이 바뀌면 지도·옆 화면이 쓰는 동선(ui._st)도 새로 — 예전엔 다른 캐릭터로 바꿔도 지도에 예전 캐릭터 동선이 남았음 */if(c0){const k=c0.id+':'+c0.lv+':'+c0.race+':'+c0.cls;if(ui._stk!==k){ui._stk=k;ui._st=null}}}/* 퀘스트 탭 칩 줄(옆으로 밀기): 다시 그리기 전 밀어 둔 위치 기억 */ui._qcs=document.querySelector('#app.t-quest')?[...document.querySelectorAll('#app.t-quest .chips')].map(e=>e.scrollLeft):null;const app=$('#app');{const t=document.querySelector('.ttip');if(t)t.style.display='none'}const c=me();app.className='t-'+(c&&!ui.onb?ui.tab:'onb')+(ui.tab==='quest'?' q-'+(ui.qmode||'route'):'');if(ui._tin){app.className+=' tin-'+ui._tin;ui._tin=null}
+function render(){if(MORE)return render_();/* 나머지 코드가 오기 전: 아직 없는 함수를 만나면 기다렸다가 다시 */try{render_()}catch(e){if(!(e instanceof ReferenceError))throw e;app.innerHTML='<p class="boot">불러오는 중…</p>';if(!MOREW){MOREW=1;onMore(()=>{MOREW=0;render()})}}}
+function render_(){{const c1=me();/* 던전 탭을 탭 단추 말고 다른 길(레벨업 계획에 넣기·동선 지도·단축키)로 떠나도 탭 단추와 같게: 이 창에서 도는 던전으로(없으면 비움) */if(ui._ptab==='dungeon'&&ui.tab!=='dungeon'&&c1)ui.dg=dgRunOf(c1);ui._ptab=ui.tab}if(ui.sheet!=='chars')ui.delAsk=0;if(ui.tab!=='quest')ui.amForce=0;/* 지우기 「한 번 더」는 캐릭터 창이 열려 있는 동안만 */{const c0=me();if(c0&&ui._ifc!==c0.id){/* 다른 캐릭터로 바뀌면(첫 그리기는 빼고) 앞 캐릭터가 보던 화면 상태를 비움 — 예전엔 둘째 특성 보기·특성 보기 칩·고른 특성 칸·비교 점수 기준·열린 장비 칸·얻는 곳 칩·여정에서 고른 지역·퀘스트 지도 위치/고른 퀘스트가 다른 캐릭터로 넘어갔음 */if(ui._ifc!=null){ui.dsp=null;ui.tlv=null;ui.tsel=null;ui.cmpsp=null;ui.gslot=null;ui.upf=null;ui.pz=null;ui.am=null;ui.amq=null;ui.amstep=0;ui.amseq=null;ui.amsel=null;ui.amzone=null;ui.amhub=null;/* 메모 줄로 연 「이번만 우리 지도」(amForce)도 앞 캐릭터 것 — 예전엔 게임 지도 모양 캐릭터로 바꿔도 우리 지도가 남았음 */ui.amForce=0;/* 마을별 지역 칩·펼침, 던전 풀 짜기(지금 풀·여러 풀 고르기·풀 메뉴 — dmD를 비워 던전 초기화를 다시 돌림), 앞 캐릭터에 묶인 되돌리기 알림도 */ui.rz=null;ui.hall=false;ui.hopen={};ui.hfocus=null;ui.dmD=null;ui.mdSel=null;ui.dpMenu=null;{let n=0;document.querySelectorAll('.toast.undo[data-cid]').forEach(e=>{e.remove();n=1});if(n)syHold=0}}ui._ifc=c0.id;ui.ifil=c0.ifil||'ok'}/* 캐릭터나 레벨이 바뀌면 지도·옆 화면이 쓰는 동선(ui._st)도 새로 — 예전엔 다른 캐릭터로 바꿔도 지도에 예전 캐릭터 동선이 남았음 */if(c0){const k=c0.id+':'+c0.lv+':'+c0.race+':'+c0.cls;if(ui._stk!==k){ui._stk=k;ui._st=null}}}/* 퀘스트 탭 칩 줄(옆으로 밀기): 다시 그리기 전 밀어 둔 위치 기억 */ui._qcs=document.querySelector('#app.t-quest')?[...document.querySelectorAll('#app.t-quest .chips')].map(e=>e.scrollLeft):null;const app=$('#app');{const t=document.querySelector('.ttip');if(t)t.style.display='none'}const c=me();app.className='t-'+(c&&!ui.onb?ui.tab:'onb')+(ui.tab==='quest'?' q-'+(ui.qmode||'route'):'');if(ui._tin){app.className+=' tin-'+ui._tin;ui._tin=null}
   if(ui.onb||!c){if(!ui.onb)ui.onb={name:'',race:'',cls:'',spec:'',lv:1};setTabs(false);app.innerHTML=(QA?QABAR:'')+onboard()+(ui.sheet==='bkask'?'<div class="sheet-bg" data-a="bg"><div class="sheet"><div class="grab"></div>'+bkAskSheet()+'</div></div>':'');bkSync();return}
   dRetry();let v='';if(ui.tab==='home')v=home(c);else if(ui.tab==='gear')v=gear(dspView(c));else if(ui.tab==='quest')v=quest(c);else if(ui.tab==='dungeon')v=dungeon(c);else if(ui.tab==='ah')v=ahPage(c);else if(ui.tab==='prof')v=profPage(c);else v=klass(c);
   app.innerHTML=hIco(topBar(c)+(PVP&&!QA?'<div class="pvbar"><b>🧪 새 화면 미리보기</b><span>여기서 바꾼 건 실제 앱에 안 들어가요</span><button class="lnk" data-a="pvreset">실제 기록 다시 가져오기</button><a href="./">실제 앱 ›</a></div>':QA&&!LOOK?QABAR:'')+(LOOK?LOOKBAR:'')+fsNeedBar()+v+fBtns()+'<p class="foot">자료: <a href="https://forg.gg/forever" target="_blank" rel="noopener">forg.gg</a> (와우헤드 포에버·Questie 정리) · '+(LOOK?'둘러보는 중이라 저장되지 않아요':syOn()?'입력한 내용은 연동한 내 기기끼리 맞춰져요':'입력한 내용은 이 기기에만 저장돼요')+'<br><span class="bld">사이트 업데이트 '+BUILD+'</span></p>'
@@ -9568,7 +9576,8 @@ function topH(){const t=document.querySelector('.top');if(!t)return;const h=Math
 window.addEventListener('resize',()=>{topH.h=0;topH()});
 /* 탭을 바꿨을 때 이미 탭 줄 아래로 내려와 있으면 탭 줄 자리로 올림(새 칸 중간이 보이지 않게) · force면 늘 */
 function dtabTop(force){const t=document.querySelector('.tabs3');if(!t)return;const p=t.previousElementSibling;const y0=(p?p.getBoundingClientRect().bottom:t.getBoundingClientRect().top-10)+window.scrollY+10-(topH.h||0);if(force||window.scrollY>y0+1)window.scrollTo(0,Math.max(0,y0))}
-function rerender(keepScroll){/* 🔎 검색 창이 열려 있으면 결과만 (찾기 칸·폰 자판 그대로) */if(ui.sheet==='srch'&&document.getElementById('gsres')){gsPaint();return}const y=window.scrollY;const sh=document.querySelector('.sheet');const sy=sh?sh.scrollTop:0;const ae=document.activeElement;const fk=fKey(ae);const fi=fk?[...document.querySelectorAll('#app '+fk)].indexOf(ae):0;const kb=fk&&fVis(ae);
+/* 처음 열면 자료 파일 7개가 따로 도착해 그때마다 화면을 통째로 다시 그렸음(느린 폰에서 1.5초 넘게 버벅임) → 자료 때문에 다시 그리는 것은 잠깐 모아 한 번만 (2026-12-22). 누르거나 쓰는 것은 바로 그림 */
+function rerender(keepScroll){if(DGT&&keepScroll){rrSoon();return}if(RRT){clearTimeout(RRT);RRT=0}/* 🔎 검색 창이 열려 있으면 결과만 (찾기 칸·폰 자판 그대로) */if(ui.sheet==='srch'&&document.getElementById('gsres')){gsPaint();return}const y=window.scrollY;const sh=document.querySelector('.sheet');const sy=sh?sh.scrollTop:0;const ae=document.activeElement;const fk=fKey(ae);const fi=fk?[...document.querySelectorAll('#app '+fk)].indexOf(ae):0;const kb=fk&&fVis(ae);
   render();if(keepScroll){window.scrollTo(0,y);vpFix()}const s2=document.querySelector('.sheet');if(s2&&keepScroll)s2.scrollTop=sy;
   if(s2&&!sh){if(kb){ui._fOpen=[fk,fi];const x=s2.querySelector('.x,button');if(x)try{x.focus({preventScroll:true})}catch(e){}}}else if(!s2&&sh&&ui._fOpen){const o=ui._fOpen;ui._fOpen=null;if(!fk||!fGo(fk,fi))fGo(o[0],o[1])}else if(fk&&document.activeElement===document.body)fGo(fk,Math.max(0,fi))}
 let lvT=0;/* 레벨 단추: 미뤄 둔 다시 그리기 */
@@ -10356,8 +10365,10 @@ try{const v=JSON.parse(sessionStorage.getItem(LSK('wfh_view'))||'null');if(v&&['
     if(go==='side')setTimeout(()=>{if(!QDB)qdbLoad();sideOn(true)},400)}}}
 charFix();/* 다른 직업 캐릭터 기록이 섞인 캐릭터 바로잡기(사용자 2026-12-18) */charDedupNow();/* 예전에 두 줄로 생긴 같은 게임 캐릭터를 켤 때 합침(사용자 2026-12-13 「사제」·「개추」) */
 render();
+/* 첫 화면이 그려진 다음 나머지 코드를 받음 (숨은 탭에선 rAF가 안 불려 300ms 뒤에라도) */
+{let go=0;const f=()=>{if(!go){go=1;moreLoad()}};requestAnimationFrame(()=>setTimeout(f,0));setTimeout(f,300)}
 /* 기기 연동: 열 때 · 다시 돌아올 때 · 켜 둔 동안 2분마다 다른 기기 기록 가져오기 */
-{/* 받은 연동 링크(#sync=코드)로 열면 바로 연결 */
+onMore(()=>{/* 받은 연동 링크(#sync=코드)로 열면 바로 연결 */
   /* 앱이 이미 열려 있는 탭으로 링크가 들어오면 새로 읽지 않고 주소 끝(#)만 바뀜 → hashchange도 봄 */
   const syHash=()=>{const hm=decodeURIComponent(location.hash||'').match(/#sync=([A-Za-z0-9]+-[2-9A-Z]{10})/);if(!hm)return;history.replaceState(null,'',location.pathname+location.search);if(SBX){toast(SBX_SY);return}
     if(SY.bid&&SY.key&&syCode()===hm[1]){toast('이미 연결된 코드예요 · 기록을 맞추는 중…');syPull(true).then(()=>{toast(SY.err||'맞췄어요');render()});return}
@@ -10370,7 +10381,7 @@ render();
   else syCookie();
   setTimeout(()=>syPull(),1500);let syLast=Date.now();
   document.addEventListener('visibilitychange',()=>{if(!syOn())return;if(!document.hidden&&Date.now()-syLast>20e3){syLast=Date.now();syPull()}else if(document.hidden&&syT){clearTimeout(syT);syPush()}});
-  setInterval(()=>{if(syOn()&&!document.hidden&&!document.querySelector('input:focus,textarea:focus')){syLast=Date.now();syPull(true)}},120e3)}
+  setInterval(()=>{if(syOn()&&!document.hidden&&!document.querySelector('input:focus,textarea:focus')){syLast=Date.now();syPull(true)}},120e3)})
 
 /* 옆으로 넘기는 줄(던전·바꿀 것·지역 칩 등, 스크롤바 숨김): PC 마우스 휠·끌기로도 넘기기.
    스크롤바를 숨긴 줄은 마우스로 옆으로 갈 방법이 없어서(터치만 됨) 모든 가로 줄에 같이 적용 */

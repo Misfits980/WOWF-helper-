@@ -182,6 +182,78 @@ def js(src):
     return ''.join(out).strip() + '\n'
 
 
+def split(src, names):
+    """맨 바깥 함수 선언(function 이름(){…}) 중 names 에 있는 것만 떼어 (남는 코드, 떼어 낸 코드, 떼어 낸 이름들)로.
+    src 는 js() 를 거친 코드. 같은 이름이 두 번 선언된 것은 순서가 중요해서 안 옮김. 글자·정규식·템플릿 안의 괄호는 세지 않음"""
+    n = len(src); i = 0; depth = 0; tpl = []; last = ''; lastword = ''; fs = []; cur = None; stmt = True
+    def rx():
+        return not last or (lastword in _KW if _ID.match(last) else last not in ')]')
+    def tmpl(j):   # ` 다음(또는 ${…} 다음)부터 글 끝까지 — (다음 자리, ${ 로 들어갔나)
+        while j < n:
+            d = src[j]
+            if d == '\\': j += 2; continue
+            if d == '`': return j + 1, False
+            if d == '$' and src[j + 1:j + 2] == '{': return j + 2, True
+            j += 1
+        raise ValueError('템플릿 글이 안 닫힘')
+    while i < n:
+        c = src[i]
+        if c == '`' or (c == '}' and tpl and tpl[-1] == depth):
+            if c == '}': tpl.pop(); depth -= 1
+            i, into = tmpl(i + 1)
+            if into: depth += 1; tpl.append(depth); last, lastword = '{', ''
+            else: last, lastword = '`', ''
+            continue
+        if c in '\'"':
+            j = i + 1
+            while src[j] != c: j += 2 if src[j] == '\\' else 1
+            i = j + 1; last, lastword = c, ''; stmt = False; continue
+        if c == '/' and rx():
+            j = i + 1; cls = False
+            while True:
+                d = src[j]
+                if d == '\\': j += 2; continue
+                if d == '\n': raise ValueError('정규식이 줄을 넘음')
+                if cls: cls = d != ']'
+                elif d == '[': cls = True
+                elif d == '/': break
+                j += 1
+            i = j + 1
+            while i < n and _ID.match(src[i]): i += 1
+            last, lastword = '/', 'x'; last = ')'; stmt = False; continue
+        if _ID.match(c):
+            j = i
+            while j < n and _ID.match(src[j]): j += 1
+            w = src[i:j]
+            if depth == 0 and cur is None and stmt:
+                m = re.compile(r'(?:async )?function (\w[\w$]*|\$[\w$]*)\(').match(src, i)
+                if m: cur = [i, m.group(1), False]
+            stmt = False; last, lastword = w[-1], w; i = j; continue
+        if c in '([{':
+            if c == '{' and depth == 0 and cur: cur[2] = True
+            depth += 1
+        elif c in ')]}':
+            depth -= 1
+            if depth < 0: raise ValueError('괄호가 안 맞음')
+            if c == '}' and depth == 0:
+                if cur and cur[2]: fs.append((cur[0], i + 1, cur[1])); cur = None; stmt = True; i += 1; last, lastword = '', ''; continue
+                stmt = True; last, lastword = c, ''; i += 1; continue
+        if c == ';' and depth == 0: stmt = True
+        elif c not in ' \t\r\n': stmt = False
+        elif c == '\n' and depth == 0 and last in (';', '}', ')', ''): stmt = True
+        if c not in ' \t\r\n': last, lastword = c, ''
+        i += 1
+    if depth or tpl or cur: raise ValueError('괄호가 안 닫힘')
+    cnt = {}
+    for a, b, k in fs: cnt[k] = cnt.get(k, 0) + 1
+    keep, more, mv, p = [], [], [], 0
+    for a, b, k in fs:
+        if k in names and cnt[k] == 1:
+            keep.append(src[p:a]); more.append(src[a:b]); mv.append(k); p = b
+    keep.append(src[p:])
+    return ''.join(keep), '\n'.join(more) + '\n', mv, [f[2] for f in fs]
+
+
 def css(src):
     """주석 빼고 줄 앞뒤 빈칸·빈 줄 버림(따옴표 안은 그대로)"""
     out = []
