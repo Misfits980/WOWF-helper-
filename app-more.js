@@ -2446,7 +2446,7 @@ if(ui.amq)amPanel({kind:'focus'});else if(ui.amzone)amPanel({kind:'zone',zone:ui
 function amStepP(R){const i=Math.max(0,Math.min(ui.amstep||0,R.length-1));return Object.assign({},R[i],{grp:null,step:{i,n:R.length}})}
 function amRow(c,q,id){return '<div class="amrow"><button class="lhq" data-a="qopen" data-k="'+(id||q.id)+'"><span class="qlv '+lvCls(q.lv,c.lv)+'">'+q.lv+'</span><span class="t"><b>'+esc(q.n||q.nm)+'</b><span>'+esc(((q.o||'').length>60?(q.o||'').slice(0,58)+'…':(q.o||'')))+'</span></span></button>'+(QDB&&QDB.get(id||q.id)?'<button class="amgo" data-a="amq" data-k="'+(id||q.id)+'" title="지도에 할 일 위치 보기">📍</button>':'')+'</div>'}
 function amPx(box){const cd=box.querySelector('.card');if(cd&&!cd.querySelector('.ampx'))cd.insertAdjacentHTML('afterbegin','<button class="ampx" data-a="ampx" aria-label="닫기">✕</button>')}
-function amPanel(p){const box=document.getElementById('ampanel');if(!box)return;const c=me();if(p!==ui._amp){ui.amdg=null;ui._amp=p}if(!p){box.innerHTML='';const am=document.querySelector('.am');if(am)am.classList.remove('amfoc');return}setTimeout(()=>amPx(box),0);
+function amPanel(p){const box=emBox(document.getElementById('ampanel'));if(!box)return;const c=me();if(p!==ui._amp){ui.amdg=null;ui._amp=p}if(!p){box.innerHTML='';const am=document.querySelector('.am');if(am)am.classList.remove('amfoc');return}setTimeout(()=>amPx(box),0);
 {const am=document.querySelector('.am');if(am)am.classList.toggle('amfoc',p.kind==='focus')}
 if(p.kind==='focus'){const FO=amFocus(ui.amq);if(!FO){box.innerHTML='';return}const q=FO.q;
 const refit=()=>{if(!ui.amfit)return;ui.amfit=0;const v=amFitV(FO);if(v&&AM&&AM.draw){ui.am=v;AM.draw()}};
@@ -3691,7 +3691,7 @@ function mbRaid(c){if(typeof D_MBS==='undefined'||!D_MBS.raid)return '';const K=
 const rk=K.includes(ui.mbr)?ui.mbr:K[0];const me=myRole(c);let body='<div class="chips wr rlsl">'+K.map(k=>'<button class="chip'+(k===rk?' on':'')+'" data-a="mbr" data-k="'+k+'" aria-pressed="'+(k===rk)+'">'+esc(MBRN[k][0])+' <small>'+D_MBS.raid[k].length+'</small></button>').join('')+'</div>';
 if(ui.mfo&&ui.mfo.mbraid){if(!MB)body+=mbWait();else{const G=(MB.raid||{})[rk];
 if(G){body+='<div class="ready mbrr">'+mbRoles(me)+'<small class="mute">'+RNM[me]+' 기준 · 내 일 초록색</small></div>'
-+G.b.map((b,i)=>mbCard(c,b,'mbr:'+rk+':'+i,'mbr-'+rk+'-'+i,i+1,'',me,'🐉')).join('')
++G.b.map((b,i)=>mbCard(c,b,'mbr:'+rk+':'+i,'mbr-'+rk+'-'+i,i+1,rbPor(b),me,'🐉')).join('')
 +'<p class="mute src">Method 레이드 우두머리 글을 우리 말로 짧게 옮겼어요 · 우두머리 한글 이름은 와포 한글 도감 · 패치로 달라질 수 있어요 · '+mLink(G.u)+'</p>'}}}
 return '<div class="card ktip kmeth krl mbrd">'+mFold('mbraid','<b>⚔️ 1페이즈 레이드 우두머리 공략</b> <small class="mute">Method · '+K.map(k=>esc(MBRN[k][0])+' '+D_MBS.raid[k].length).join(' · ')+'</small>',body)+'</div>'}
 function rdRi(rk){const R=typeof D_METH!=='undefined'&&D_METH.raid;const m=MBRN[rk];if(!R||!R.r||!m)return -1;return R.r.findIndex(r=>r.en===m[1]||r.n===m[0])}
@@ -3791,7 +3791,7 @@ function rdBoss(c,rk){if(!MB)return mbWait();const G=(MB.raid||{})[rk];if(!G)ret
 const keys=G.b.map((b,i)=>'mbr:'+rk+':'+i);const allOpen=keys.every(k=>ui.mfo&&ui.mfo[k]);
 let h='<div class="card ready2 mbtop"><div class="ready">'+mbRoles(me)+'<div class="mbhd"><b>📘 Method 우두머리 공략</b><small>우두머리 '+G.b.length+'명 · '+RNM[me]+' 기준으로 내 일을 초록색으로 보여 줘요</small></div></div></div>';
 h+='<div class="tlh mbtl"><b>우두머리마다</b><small>눌러서 펼치기</small><button class="btn sm ghost" data-a="mball" data-k="raid:'+rk+'">'+(allOpen?'모두 접기':'모두 펼치기')+'</button></div>';
-h+=rdOrd(G).map((i,n)=>mbCard(c,G.b[i],keys[i],'mbr-'+rk+'-'+i,n+1,'',me,'🐉')).join('');
+h+=rdOrd(G).map((i,n)=>mbCard(c,G.b[i],keys[i],'mbr-'+rk+'-'+i,n+1,rbPor(G.b[i]),me,'🐉')).join('');
 return h+'<p class="mute src">Method 레이드 우두머리 글을 우리 말로 짧게 옮겼어요 · 우두머리 한글 이름은 와포 한글 도감 · 패치로 달라질 수 있어요 · '+mLink(G.u)+'</p>'}
 function mbRaidIdx(r,b){const rk=Object.keys(MBRN).find(k=>MBRN[k][1]===r.en||MBRN[k][0]===r.n);const L=rk&&typeof D_MBS!=='undefined'&&D_MBS.raid&&D_MBS.raid[rk];if(!L)return null;const i=L.findIndex(x=>mbNz(x)===mbNz(b.en||b.n));return i>=0?[rk,i]:null}
 function bossTacOnly(g){return '<ol class="route">'+Object.entries(g.boss).map(([nm,b],i)=>'<li class="rs boss"><span class="no">'+(i+1)+'</span><div class="rb2"><div class="rt3"><b>'+esc(nm)+'</b></div>'+(b.tac?'<ul class="roles">'+roleLines(b.tac)+'</ul>':'')+'</div></li>').join('')+'</ol>'}
@@ -4547,7 +4547,7 @@ function gsSheet(c){gsLoad();const q=ui.gsq||'';
 return '<div class="gsh"><div class="sh gssh"><h2>🔎 전체 검색</h2><button class="x" data-a="close">✕</button>'
 +'<label class="ahsrch gsbar'+(q?' has':'')+'"><span class="ahic s" style="background-image:url('+ICO('inv_misc_spyglass_02')+')"></span><input id="gsin" type="search" enterkeyhint="search" placeholder="템·퀘스트·던전·도안·재료·화면" value="'+esc(q)+'" data-c="gsq" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="앱 전체 검색"><button type="button" class="pfsx" data-a="gsx" aria-label="검색 지우기">✕</button></label></div>'
 +'<div id="gsres">'+gsRes(c)+'</div></div>'}
-function gsPaint(){const box=document.getElementById('gsres'),c=me();if(!box||!c||ui.sheet!=='srch')return;box.innerHTML=gsRes(c);const b=document.querySelector('.gsbar');if(b)b.classList.toggle('has',!!(ui.gsq||''))}
+function gsPaint(){const box=emBox(document.getElementById('gsres')),c=me();if(!box||!c||ui.sheet!=='srch')return;box.innerHTML=gsRes(c);const b=document.querySelector('.gsbar');if(b)b.classList.toggle('has',!!(ui.gsq||''))}
 function gsRecent(){try{const a=JSON.parse(localStorage.getItem(LSK('wfh_gsr'))||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string'&&x).slice(0,8):[]}catch(e){return []}}
 function gsMemo(){const q=(ui.gsq||'').trim();if(!q)return;try{localStorage.setItem(LSK('wfh_gsr'),JSON.stringify([q].concat(gsRecent().filter(x=>x!==q)).slice(0,8)))}catch(e){}}
 function gsOpen(){const c=me();if(!c||ui.onb)return;ui.gsFrom=null;ui.sheet='srch';ui.gsf='all';ui.gsn=0;rerender(true);const sh=document.querySelector('.sheet');if(sh)sh.scrollTop=0;
@@ -4571,7 +4571,7 @@ if(a==='gspf'){const i=String(k).indexOf('|'),pf=String(k).slice(0,i),nm=String(
 if(a==='gsah'){const i=String(k).indexOf('|'),id=+String(k).slice(0,i)||null,an=id?ahNm(id):'';bagDbLoad();ahKoLoad();ui.sheet=null;ui.gsFrom=null;ui.tab='ah';ui.ahv='find';ui.ahq=an&&!/^아이템 \d+$/.test(an)?an:String(k).slice(i+1);ui.ahI=id;ui.ahN=0;ui.ahFrom=null;ui.pfFrom=null;render();window.scrollTo(0,0);return true}
 return false}
 function isrchUpd(){const box=document.getElementById('isres');const c=me();if(!box||!c||!ui.sheet||!ui.sheet.startsWith('slot:')){return}
-const tmp=document.createElement('div');tmp.innerHTML=slotSheet(ui.tab==='gear'?dspView(c):c,ui.sheet.slice(5));const nb=tmp.querySelector('#isres');if(nb)box.innerHTML=nb.innerHTML}
+const tmp=document.createElement('div');tmp.innerHTML=slotSheet(ui.tab==='gear'?dspView(c):c,ui.sheet.slice(5));const nb=tmp.querySelector('#isres');if(nb)box.innerHTML=emI(nb.innerHTML)}
 function amBack(fromBtn){const b=ui.amback;if(!b)return;const bk=fromBtn&&history.state&&history.state.amback;if(bk)BKW=1; ui.amback=null;ui.amq=null;ui.amseq=null;ui.amfull=false;document.body.classList.remove('amfull');
 if(b.dgr||ui.amdgr){ui.amdgr=null;ui.am=null;ui.amstep=0}
 ui.tab=b.tab;ui.qmode=b.qmode;ui.dg=b.dg;ui.dtab=b.dtab;ui.sheet=b.side||b.dgr||b.seq?null:(b.sheet||('q:'+b.id));ui._sideRet=0;render();window.scrollTo(0,b.y||0);if(b.side)setTimeout(()=>sideOn(true),0);

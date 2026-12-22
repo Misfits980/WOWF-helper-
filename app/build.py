@@ -3925,6 +3925,45 @@ more_data += '\nconst D_CLSX=' + json.dumps(_CLSX, ensure_ascii=False, separator
 ver = hashlib.md5(data.encode()).hexdigest()[:8]
 app = rd(A / 'app.js') + '\n' + rd(A / 'gearcalc.js') + ('\n' + rd(A / 'report.js') if (A / 'report.js').exists() else ''); css = rd(A / 'style.css') + ('\n' + rd(A / 'theme.css') if (A / 'theme.css').exists() else '')
 css += ('\n' + rd(A / 'report.css') if (A / 'report.css').exists() else '')
+# 🎨 글씨 크기·모서리를 몇 단계로 맞춤 (2026-12-22 그래픽 정리): 글씨 31가지 → 12·13·14·16·20·24(30px부터는 그림 글자라 그대로), 모서리 39가지 → 4·8·12px·알약·동그라미.
+#   원래 파일(style.css 등)에는 예전 숫자가 남아 있어도 빌드가 맞춤 → 새 화면을 만들 때 아무 숫자나 써도 이 단계로 들어감. 꼭 그 크기여야 하면 /*=*/ 를 숫자 뒤에
+def _fstep(v):
+    v = float(v)
+    return next((b for a, b in ((12.4, 12), (13.4, 13), (14.9, 14), (17.9, 16), (21.9, 20), (29.9, 24)) if v <= a), None)
+def _rstep(v):
+    v = float(v)
+    return 0 if v == 0 else 2 if v < 3 else 4 if v <= 5 else 8 if v <= 10 else 12 if v <= 16 else 999
+_PAL = [l.strip().lstrip('#') for l in rd(A / 'palette.txt').splitlines() if re.match(r'#[0-9a-f]{6}$', l.strip())] if (A / 'palette.txt').exists() else []
+def _oklab(c):
+    f = lambda v: v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4
+    r, g, b = (f(x / 255) for x in c)
+    l, m, s_ = (.4122214708 * r + .5363325363 * g + .0514459929 * b) ** (1 / 3), (.2119034982 * r + .6806995451 * g + .1073969566 * b) ** (1 / 3), (.0883024619 * r + .2817188376 * g + .6299787005 * b) ** (1 / 3)
+    return .2104542553 * l + .7936177850 * m - .0040720468 * s_, 1.9779984951 * l - 2.4285922050 * m + .4505937099 * s_, .0259040371 * l + .7827717662 * m - .8086757660 * s_
+_PALC = [tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) for h in _PAL]; _PALL = [_oklab(c) for c in _PALC]; _PALM = {}
+def _pal(c):
+    """가장 가까운 앱 색 — 눈에 띄게 다르면(새로 정한 색) 그대로"""
+    if c not in _PALM:
+        q = _oklab(c); ds = [((q[0] - l[0]) ** 2 + 4 * (q[1] - l[1]) ** 2 + 4 * (q[2] - l[2]) ** 2) ** .5 for l in _PALL]
+        k = min(range(len(ds)), key=ds.__getitem__) if ds else -1
+        _PALM[c] = _PALC[k] if k >= 0 and ds[k] < .075 else c
+    return _PALM[c]
+def _norm_col(t):
+    def hx(m):
+        h = m.group(1)
+        if len(h) not in (3, 4, 6, 8): return m.group(0)
+        w = ''.join(x * 2 for x in h) if len(h) < 6 else h
+        return '#%02x%02x%02x' % _pal(tuple(int(w[i:i + 2], 16) for i in (0, 2, 4))) + w[6:8].lower()
+    def body(b):   # { … } 안만 — 고르개(#app 등)는 건드리지 않음
+        b = re.sub(r'(?<![\w&/])#([0-9a-fA-F]{3,8})\b', hx, b.group(0))
+        return re.sub(r'(rgba?\()\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)', lambda m: m.group(1) + '%d,%d,%d' % _pal(tuple(int(m.group(i)) for i in (2, 3, 4))), b)
+    return re.sub(r'\{[^{}]*\}', body, t)
+def _norm_css(t):
+    t = _norm_col(t)
+    f = lambda m: m.group(0) if _fstep(m.group(2)) is None else m.group(1) + str(_fstep(m.group(2))) + 'px'
+    t = re.sub(r'(font-size:\s*)([\d.]+)px(?!/\*=)', f, t)
+    t = re.sub(r'(font:\s*(?:(?:italic|normal|bold|[1-9]00)\s+)*)([\d.]+)px(?!/\*=)', f, t)
+    return re.sub(r'(border(?:-(?:top|bottom)-(?:left|right))?-radius:)([^;}]+)', lambda m: m.group(1) + re.sub(r'([\d.]+)px(?!/\*=)', lambda k: (str(_rstep(k.group(1))) + 'px') if _rstep(k.group(1)) else '0', m.group(2)), t)
+css = _norm_css(css)
 # 글씨 크기 설정(--fs 배율): 모든 font-size px를 배율과 곱함
 css = re.sub(r'font-size:\s*([\d.]+)px', r'font-size:calc(\1px*var(--fs,1))', css)
 css = re.sub(r'(font:\s*(?:(?:italic|normal|bold|[1-9]00)\s+)*)([\d.]+)px', r'\1calc(\2px*var(--fs,1))', css)
@@ -3932,6 +3971,7 @@ css = re.sub(r'(font:\s*(?:(?:italic|normal|bold|[1-9]00)\s+)*)([\d.]+)px', r'\1
 pcss = ''
 if (A / 'preview.css').exists():
     pcss = rd(A / 'preview.css') + ('\n' + rd(A / 'search.css') if (A / 'search.css').exists() else '')  # search.css = 🔎 앱 전체 검색 (2026-12-18)
+    pcss = _norm_css(pcss)
     pcss = re.sub(r'font-size:\s*([\d.]+)px', r'font-size:calc(\1px*var(--fs,1))', pcss)
     pcss = re.sub(r'(font:\s*(?:(?:italic|normal|bold|[1-9]00)\s+)*)([\d.]+)px', r'\1calc(\2px*var(--fs,1))', pcss)
 aver = hashlib.md5((app + css + ver).encode()).hexdigest()[:6]

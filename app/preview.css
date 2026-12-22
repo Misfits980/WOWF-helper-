@@ -2124,3 +2124,16 @@ button.skn{width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer}
   .dgsL .tabs3{display:grid;grid-template-columns:1fr;gap:4px}.dgsL .tabs3 button{justify-content:flex-start;padding:0 14px;min-height:44px;width:100%}.dgsL .tabs3 button em{margin-left:auto}
   .dgsL .dqb .btn{width:100%}
 }
+
+/* 이모지 대신 게임 아이콘·글자 기호 (2026-12-22) */
+.emi{display:inline-block;flex:none;width:1.3em;height:1.3em;vertical-align:-.3em;margin:0 .12em 0 0;border-radius:.22em;background:#000 center/cover no-repeat;box-shadow:0 0 0 1px #000,0 0 0 1.5px rgba(150,112,48,.5)}
+.emg{display:inline-block;font-style:normal;font-weight:800;line-height:1;margin-right:.1em}
+.emg.ok{color:#7fd98e}.emg.no{color:#ee9384}.emg.st{color:#ffd24a}.emg.up{color:#7fd98e}
+.emg.wn{width:1.25em;height:1.25em;line-height:1.25em;text-align:center;border-radius:50%;background:#c9782a;color:#1a1206;font-size:.86em;vertical-align:.02em}
+.emg.nw,.emg.sn{padding:.1em .4em;border-radius:.35em;background:#5a3d12;color:#ffd98a;font-size:.8em}
+/* 그래픽 정리 뒤 다듬기 (2026-12-22) */
+.ulist .upf{margin-top:8px}
+.emg.st{vertical-align:-.06em}
+.parch .qnm,.qhd .qnm{font-size:14px}
+.ahrw .ahrh .m small,.ahrw .ahrh .v small{letter-spacing:-.4px}
+.s.nxl,.kpb button small,.kprof button small{letter-spacing:-.4px}
