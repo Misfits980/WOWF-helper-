@@ -1,4 +1,4 @@
-/* v7f48e8 @12/23 02:41 */
+/* v57132d @12/23 03:31 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -11,7 +11,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/23 02:41';
+const BUILD='12/23 03:31';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -761,6 +761,7 @@ function qRw(id){let R=RWD.get(id)||{};
 if(its.length){R=Object.assign({},R);if(pick){ const ids=new Set(dq.rw);const mv=(R.fx||[]).filter(x=>ids.has(x[0]));R.fx=(R.fx||[]).filter(x=>!ids.has(x[0]));R.ch=(R.ch||[]).concat(mv,its)}else R.fx=(R.fx||[]).concat(its)}}}
 {const have=new Set([...(R.ch||[]),...(R.fx||[])].map(x=>x[0]));const its=qRwItems(id).filter(i=>!have.has(i)).map(i=>IT.get(i)).filter(Boolean).map(it=>[it.id,it.nm,it.ic,it.q,1]);
 if(its.length){R=Object.assign({},R);if(R.ch&&R.ch.length)R.ch=R.ch.concat(its);else if(R.fx&&R.fx.length||its.length<2)R.fx=(R.fx||[]).concat(its);else R.ch=its}}
+{const xx=x=>{const i=IT.get(x[0]);return !!i&&i.ph==='x'};const A=[...(R.fx||[]),...(R.ch||[])];if(A.some(xx)&&A.some(x=>IT.has(x[0])&&!xx(x))){R=Object.assign({},R);if(R.fx)R.fx=R.fx.filter(x=>!xx(x));if(R.ch)R.ch=R.ch.filter(x=>!xx(x))}}
 return R}
 
 
@@ -831,7 +832,7 @@ const repNm=st=>(REP_ST.find(x=>x[0]===st)||[0,''])[1];
 function repGate(it,c){if(!it)return null;let g=null; const ir=typeof D_IREP!=='undefined'&&D_IREP[it.id];if(ir)g={fac:ir[0],st:ir[1]};else{if(!it.src||!it.src.length)return null;for(const i of it.src){const s=SRC[i];if(!s)continue;if(!s.rp)return null;if(!g||s.rp[1]<g.st)g={fac:s.rp[0],st:s.rp[1]}}}
 if(!g)return null;const r=((c&&c.rep)||[]).find(x=>x.nm===g.fac);return Object.assign(g,{cur:r?r.st:null,ok:!!r&&r.st>=g.st})}
 const repTag=(it,c)=>{const g=repGate(it,c);return g&&!g.ok?'<span class="lkt rep">🏅 '+(g.st>=7?'장기 목표 · ':'')+esc(g.fac)+' '+repNm(g.st)+' 필요'+(g.cur?' (지금 '+repNm(g.cur)+')':' · 내 평판 확인 필요')+'</span>':''};
-const goldShort=cp=>{cp=Math.max(0,Math.round(cp||0));return cp>=10000?(cp>=1e5?Math.round(cp/1e4).toLocaleString('en-US'):Math.round(cp/1e3)/10)+'골드':cp>=100?Math.round(cp/100)+'실버':cp+'코퍼'};
+const goldShort=cp=>{cp=Math.max(0,Math.round(cp||0));return cp>=9950 ?(cp>=1e5?Math.round(cp/1e4).toLocaleString('en-US'):Math.round(cp/1e3)/10)+'골드':cp>=99.5?Math.round(cp/100)+'실버':cp+'코퍼'};
 const luckAh=()=>'';
 const luckTag=(it,c)=>{if(c&&ownedOf(c,it.id))return '';if(c&&inLogQ(it,c))return '<span class="lkt log">📜 퀘스트창에 있어요</span>';const k=srcKind(it,c);return repTag(it,c)+(k==='sure'?'':'<span class="lkt '+k+'">'+({raid:'⚔️ 레이드',pvp:'🏳️ 명예·전장 평판 상인',ev:'🎪 행사 때만 (다크문 축제·투기장)',soon:'🚧 개방 예정 던전',ah:bindOf(it)==='p'?'🔨 직접 제작':'💰 경매장·제작',world:'🎲 아무 몹에서 (운)',unknown:'❓ 나오는 곳 몰라요',none:'❓ 얻는 곳 정보 없음'})[k]+luckAh(it,c,k)+'</span>')+ahTagIt(it,c)};
 let DQSET=null;const dqSet=()=>DQSET||(DQSET=new Set(DGS.flatMap(d=>d.q.map(q=>+q.id))));
@@ -855,7 +856,13 @@ const wskNeed=(it,c)=>{const [a,b]=(it.cs||'').split('.').map(Number);if(a!==2||
 if(c.wsk&&Object.keys(c.wsk).length){const k=c.wsk[b];if(k)return k[1]&&k[0]<k[1]*.7?{ko:CS_KO[it.cs]||'무기',at:WTR[b],low:k}:null;return {ko:CS_KO[it.cs]||'무기',at:WTR[b]}}
 if(!WSK0[c.cls]||WSK0[c.cls].includes(b))return null;return {ko:CS_KO[it.cs]||'무기',at:WTR[b],guess:1}};
 const skTag=(it,c)=>{const n=wskNeed(it,c);if(!n)return '';if(n.low)return ' <span class="lkt sk" title="숙련도 '+n.low[0]+'/'+n.low[1]+'">🎓 '+esc(n.ko)+' 숙련 '+n.low[0]+'/'+n.low[1]+'</span>';return ' <span class="lkt sk" title="'+esc(n.ko)+' 숙련은 '+esc(n.at)+'에게 배워요">🎓 '+esc(n.ko)+' 숙련 필요</span>'};
-const guideTag=(it,c)=>guideHas(c,it.id)?' <span class="lkt gd" title="Wowhead WoW Forever 직업 가이드 추천">📘 공략 추천</span>':'';
+const guideTag=(it,c)=>wclTag(it,c)+(guideHas(c,it.id)?' <span class="lkt gd" title="Wowhead WoW Forever 직업 가이드 추천">📘 공략 추천</span>':'');
+const WSL={he:'head',ne:'neck',sh:'shoulder',ba:'back',ch:'chest',wr:'wrist',ha:'hands',wa:'waist',le:'legs',fe:'feet',fi:'ring',tr:'trink',ra:'ranged',mh:'main','2h':'main','1h':'main',oh:'off',ho:'off'};
+function wclPc(it,c){if(!it||(c.lv||1)<55)return 0;wclLoad();const W=wclOf(c.cls,c.spec);if(!W)return 0;let v=0;for(const k of it.sl==='1h'?['main','off']:[WSL[it.sl]]){const x=(W.g[k]||[]).find(y=>y[0]===it.id);if(x&&x[1]>v)v=x[1]}return v}
+const wclTag=(it,c)=>{const v=wclPc(it,c);return v>=5?' <i class="enwhy enwwc" title="와우로그 레이드 상위권 중 낀 사람">상위권 '+v+'%</i>':''};
+function wclSlotBox(c,slot){if((c.lv||1)<55)return '';wclLoad();const W=wclOf(c.cls,c.spec);const L=W&&W.g[wclSl(slot)];if(!L||offLocked(c,slot))return '';const w=wOf(c),cur=eqIt(c,slot);const b0=it=>slot==='main'&&it.sl==='2h'?sc(cur,'main',w,c)+sc(eqIt(c,'off'),'off',w,c):sc(cur,slot,w,c);
+const R=L.map(([id,pc])=>({it:IT.get(id),pc})).filter(x=>x.it&&usable(x.it,c)&&(SLOTS.find(z=>z[0]===slot)||[0,0,[]])[2].includes(x.it.sl)).slice(0,5);if(!R.length)return '';
+return '<div class="card wsb"><h3>레이드 상위권이 낀 것 <small>상위 '+W.n+'명 · '+wclAt()+'</small></h3>'+R.map(({it,pc})=>{const on=cur&&cur.id===it.id;const g=on?0:sc(it,slot,w,c)-b0(it);return '<button class="wsr" data-a="cmpq" data-k="'+slot+':'+it.id+'">'+itIcon(it)+'<span class="m"><b>'+itName(it)+'</b><small><u style="width:'+Math.max(4,pc)+'%"></u></small></span><span class="p">'+pc+'%</span><span class="g '+(on?'':g>.05?'up':'dn')+'">'+(on?'착용 중':(g>=0?'+':'−')+gNum(Math.abs(g)))+'</span></button>'}).join('')+'</div>'}
 const clothNo=(c,it)=>it.cs==='4.1'&&it.sl!=='ba'&&(['warrior','rogue','hunter'].includes(c.cls)||/근접 딜|탱커/.test(ROLE[c.cls+'/'+c.spec]||''))&&!['priest','mage','warlock'].includes(c.cls);
 function obOf(it,m){if(!it._sv||m==='all')return it.ob;if(!it.obm){const M={};for(const [s,v] of it._sv)for(const k of ['q','dg','ok','rd','cr']){const hit=k==='ok'?srcSure(s)&&!s.raid&&!s.pvp&&!s.ev:k==='rd'?srcSure(s)&&!s.pvp&&!s.ev:k==='cr'?(srcSure(s)&&!s.raid&&!s.pvp&&!s.ev)||s.k===4:srcCat(s)===k;if(hit)M[k]=Math.min(M[k]??99,k!=='q'&&it._rw!=null?Math.min(v,it._rw):v)}
 it.obm={};for(const k in M)it.obm[k]=Math.max(it.ob,M[k])}return it.obm[m]||it.ob}
@@ -1021,6 +1028,7 @@ return '<div class="gkh">'+(o.ic&&(it.ic||it.icUrl)?'<span class="ic gkic q-'+it
 +SET.map(t=>'<div class="tt-set">🧩 '+esc(t)+'</div>').join('')
 +(FT.length?'<div class="gkft">'+FT.join('<em>·</em>')+'</div>':'')
 +Q.map(t=>'<div class="tt-q">'+esc(t)+'</div>').join('')}
+let _P2=null;const isP2=id=>(_P2||(_P2=new Set(typeof D_P2!=='undefined'?D_P2:[]))).has(id);
 
 const craftProf=s=>(s&&s.label||'').split(' · ')[1]||'';
 const MAT_KO={craft:'제작',drop:'몹 드랍',vendor:'상인',skin:'무두질',de:'마력 추출',quest:'퀘스트',mine:'채광',herb:'약초채집',object:'채집',pickpocket:'소매치기',fish:'낚시'};
@@ -1109,6 +1117,13 @@ const seg=(val,cur,fac,br,unit,I,Ia)=>{if(!(I>0)||!(val>0)||!(unit>0))return 0;c
 return (fh===1&&h.hit<h.cap-1?0:seg((w.hit||0)+(w.shit||0),h.hit,p=>hitF(Object.assign({},h,{hit:p}),c),hitBr(h,c),fh,I,Ia))+(!h.phys||h.exp<h.ecap-1?0:seg(w.exp||0,h.exp,p=>capF(p,h.ecap),[h.ecap-1,h.ecap],fe,X,Xa))}
 function frScore(fc){return eqScore(fc)}
 let ENCH=null,ENCH_LD=false;
+let WCL=null,WCL_LD=false;
+function wclLoad(force){if(WCL||WCL_LD||!D_VER.wcl||D_VER.wcl==='0'||!dTry('wcl',force))return;WCL_LD=true;dGet('data/wcl.json?v='+D_VER.wcl,'json').then(j=>{WCL=j&&j.s?j:{s:{}};WCL_LD=false;delete DERR.wcl;if(me())rerender(true)}).catch(()=>{WCL_LD=false;DERR.wcl=Date.now()})}
+const wclOf=(cls,sp)=>(WCL&&WCL.s[cls+'/'+(sp==='shadow-magic'?'shadow':sp)])||null;
+const wclAt=()=>{const m=String((WCL&&WCL.at)||'').split('-');return m[2]?(+m[1])+'/'+(+m[2]):''};
+const wclSrc=()=>'<a href="https://www.warcraftlogs.com" target="_blank" rel="noopener">Warcraft Logs</a> 공개 순위 · '+esc(((WCL&&WCL.boss)||[]).join('·'))+' · '+wclAt()+' 기준';
+const wclSl=s=>/^ring/.test(s)?'ring':/^trink/.test(s)?'trink':s;
+const wclIt=(c,slot,id)=>{const W=wclOf(c.cls,c.spec);const L=W&&W.g[wclSl(slot)];const x=L&&L.find(y=>y[0]===id);return x?x[1]:0};
 
 
 const EN_TAB=[['rec','⭐','추천'],['src','📍','얻는 곳'],['how','🛠️','하는 법']];
@@ -1124,8 +1139,12 @@ const enKit=k=>(ENCH.mk||[])[+String(k).slice(1)]||['','',''];
 
 const enMSl=S=>S.k==='main'?'w':S.k==='off'?(S.g[0]==='sd'?'sd':S.g[0]==='oh'?'oh':'ow'):S.g[0];
 
+function enWcl(c,S){wclLoad();const W=wclOf(c.cls,c.spec);const L=W&&W.e[S.k];if(!L)return [];const ok=L.filter(x=>{const e=enBy(x[0]);return e&&S.g.includes(e.s)});const all=L.reduce((n,x)=>n+x[2],0),mine=ok.reduce((n,x)=>n+x[2],0);const f=S.wp&&mine>0&&all>mine?Math.min(all,100)/mine:1;return ok.map(x=>[x[0],Math.min(100,Math.round(x[2]*f))])}
 
 
+const enWkit=(c,k,min)=>{const W=wclOf(c.cls,c.spec);const D=WCL&&WCL.k||{};return ((W&&W.e[k])||[]).filter(x=>x[1]&&x[2]>=(min||10)&&D[x[1]]).sort((a,b)=>b[2]-a[2]).map(x=>({id:x[1],pc:x[2],n:D[x[1]][0],ic:D[x[1]][1],st:D[x[1]][2],tx:D[x[1]][3]}))};
+const enKRow=(c,S,x,top)=>{const e={st:Object.keys(x.st||{}).length?x.st:null};const v=e.st?enSc(c,e,wOf(c),S):0;const fx=[x.tx,e.st?enFx(e):''].filter(Boolean).join(' · ');
+return '<button class="enrow enkw'+(top?' on':'')+'" data-a="pfah" data-k="'+x.id+'"><span class="pic sm" style="background-image:url('+ICO(x.ic)+')"></span><span class="m"><b>'+esc(x.n)+'</b><small><i class="enwhy enwwc">상위권 '+x.pc+'%</i>'+esc(fx)+'</small></span><span class="r">'+(v>.05?'<b class="gp">+'+gNum(v)+'</b><small>점</small>':'<b class="enp">시세 ›</b>')+'</span>'+(top?'<i class="enbd">⭐ 추천</i>':'')+'</button>'};
 const enIc=e=>'<span class="enic'+(e.x&&e.x[0]==='p'?' p':'')+'"></span>';
 const enTag=e=>(e.w===1?'<i class="entg new">포에버 새 마부</i>':'');
 const enHorde=c=>HORDE_RC.test(c.race||'');
@@ -1134,7 +1153,7 @@ const enHorde=c=>HORDE_RC.test(c.race||'');
 
 
 
-const enWhy=x=>x.m===1?'<i class="enwhy enwmt">📘 메소드 추천</i>':x.m===2?'<i class="enwhy enwmt">📘 메소드 대안</i>':x.m===3?'<i class="enwhy enwmt">📘 '+esc(x.lb)+'</i>':x.m===0?'<i class="enwhy">📊 점수 기준</i>':x.p?'<i class="enwhy">⚔️ 근접 무기 기본</i>':'';
+const enWhy=x=>x.m===4?'<i class="enwhy enwwc">상위권 '+x.pc+'%</i>'+(x.mt?'<i class="enwhy enwmt">📘 메소드도 추천</i>':''):x.m===1?'<i class="enwhy enwmt">📘 메소드 추천</i>':x.m===2?'<i class="enwhy enwmt">📘 메소드 대안</i>':x.m===3?'<i class="enwhy enwmt">📘 '+esc(x.lb)+'</i>':x.m===0?'<i class="enwhy">📊 점수 기준</i>':x.p?'<i class="enwhy">⚔️ 근접 무기 기본</i>':'';
 
 const enEun=w=>{const k=String(w||'').trim().slice(-1).charCodeAt(0)-0xAC00;return k<0||k>=11172?'은(는)':k%28?'은':'는'};
 const enOldWhere=e=>[...new Set((e.rc||[]).flatMap(r=>(r.d||[]).map(d=>d[0])).filter(Boolean))].join('·')||'포에버에 없는 레이드';
@@ -1197,8 +1216,15 @@ const ofn={};(typeof D_SETS!=='undefined'?D_SETS:[]).forEach(([n,parts,bon,tot,a
 if(al)(al.r||[]).forEach((id,i)=>{ps[i]=IT.get(id)||null});
 if(!ps.some(Boolean))return;const o={n,parts,ps,bon,tot,N:Math.max(tot||0,parts.length) ,pk:new Map()};S.push(o);ps.forEach(it=>{if(it)of[it.id]=o});parts.forEach(pn=>{ofn[pn]=o});
 if(al){o.t1=1;ps.forEach((it,i)=>{if(it)o.pk.set(it.id,i)});for(const k in al.c||{})if(IT.has(+k)){of[k]=o;o.pk.set(+k,al.c[k])}}});
-setBlk(S,of,ofn);setGame(S,of,ofn,byNm);setHid(S);
+setBlk(S,of,ofn);setGame(S,of,ofn,byNm);setHid(S);setLive(S);
 _SETS={S,of,ofn,byNm};return _SETS}
+function setLive(S){const dead=o=>{const p=o.ps.filter(Boolean);return p.length>0&&p.every(x=>x.ph==='x')};
+for(const o of S){if(!o.ps.some(x=>x&&x.ph==='x'))continue;const va=o.ps.map(()=>[]);for(const [id,i] of o.pk){const it=IT.get(+id);if(it&&it.ph!=='x'&&va[i])va[i].push(it)}
+if(!va.some(a=>a.length))continue;o.va=va;va.forEach((A,i)=>{if(A.length){o.ps[i]=A[0];o.parts[i]=A[0].nm}})}
+for(let j=S.length-1;j>=0;j--)if(dead(S[j])&&S.some(o=>o!==S[j]&&o.n===S[j].n&&!dead(o)))S.splice(j,1)}
+function setsFor(c){const X=setsIdx();if(!c||!c.cls)return X;const k=[c.cls,c.spec,c.gmode,c.tmode,SETV].join('/');if(X.vk===k)return X;X.vk=k;const w=wOf(c);
+for(const o of X.S)if(o.va)o.va.forEach((A,i)=>{if(A.length<2||!usable(A[0],Object.assign({},c,{lv:60})))return;let b=null,bv=-1e9;for(const it of A){const v=sc(it,slOf2(it),w,c);if(v>bv){bv=v;b=it}}if(b){o.ps[i]=b;o.parts[i]=b.nm}});
+return X}
 const SET_HID={2098:'sp',2099:'ap',2100:'sp',2101:'ap',2102:'ap',2105:'sp',2106:'ap',2110:'ap',2111:'sp',2114:'sp',2115:'ap'};
 const SET_HID_NM={'마나섬광 예복':2098,'섬뜩하게 꿰맨 방어구':2099,'악마심장 의복':2100,'야생추적자 방어구':2101,'영광의 전투장비':2102,'신념의 의복':2105,'정의의 전투장비':2106,'영혼소환사의 분노':2110,'영혼소환사의 폭풍':2111,'숲지기의 일식':2114,'숲지기의 야성':2115};
 function setHid(S){for(const o of S){const id=o.gid&&SET_HID[o.gid]?o.gid:o.t1?SET_HID_NM[o.n]:0;const k=id&&SET_HID[id];if(!k)continue;
@@ -1295,7 +1321,7 @@ function onboard(){const d=ui.onb;const C=d.cls?D_CLS[d.cls]:null;const first=!D
 let h='<div class="hero"><div class="logo">⚔️</div><h1>와포 도우미</h1><p>와우 포에버 얼라이언스 레벨업·장비·퀘스트·던전 도우미</p></div>';
 if(!first)h='<header class="top"><button class="x" data-a="onb-x" aria-label="닫기">✕</button><b style="flex:1">새 캐릭터 만들기</b></header>';
 if(first)h+='<div class="step card onblk"><b>👀 먼저 둘러볼래요?</b><span>캐릭터를 안 만들어도 돼요</span><div class="lkb">'+Object.keys(LOOKC).map(k=>'<button class="chip" data-a="look" data-k="'+k+'">'+clsIcon(LOOKC[k][1])+'<span>'+LOOKC[k][0]+'<small>레벨 '+LOOKC[k][4]+'</small></span></button>').join('')+'</div></div>';if(first)h+='<details class="step card onbsy" data-tg="onbsy"'+(ui.onbsy?' open':'')+'><summary class="q">📱💻 다른 기기에서 쓰던 기록 가져오기<i class="cv"></i></summary><p class="note">다른 기기의 「내 캐릭터 → 휴대폰·컴퓨터 자동 연동」에서 <b>🔗 링크 복사</b>를 누른 뒤(카톡 「나와의 채팅」으로 받아 복사해도 돼요) 아래 버튼을 누르면 캐릭터·장비·끝낸 퀘스트를 그대로 가져와요.</p><button class="btn full" data-a="sypaste">📋 복사한 코드로 연결</button><input style="margin-top:6px" class="inp" autocomplete="off" autocapitalize="characters" placeholder="또는 연동 코드 직접 넣기 (예: t1234…-7K3Q…)" data-c="syjoin"><button class="btn ghost full" style="margin-top:6px" data-a="syjn">코드로 연결</button></details>';
-if(Object.keys(ARM).some(armOkK))h+='<div class="step card"><div class="q">⚔️ 전투정보실에서 불러오기</div><p class="note">명단에 있으면 누르기만 하면 종족·직업·레벨·장비가 채워져요. 전문화만 골라 주세요.</p>'+armPick('onb-arm',d.arm)+'</div>';
+if(Object.keys(ARM).some(armOkK)) h+='<details class="step card onbsy" data-tg="onbar"'+(ui.onbar||d.arm?' open':'')+'><summary class="q">⚔️ 내 캐릭터 불러오기<i class="cv"></i></summary><p class="note">친구 칸에 올린 적이 있는 캐릭터면 누르기만 하면 종족·직업·레벨·장비가 채워져요. 전문화만 골라 주세요.</p>'+armPick('onb-arm',d.arm)+'</details>';
 h+='<div class="step"><div class="q"><span>1</span>캐릭터 이름 <small class="mute">(안 써도 돼요)</small></div><input class="inp" maxlength="12" placeholder="예: 용현사제" value="'+esc(d.name)+'" data-c="onb-name"></div>';
 h+='<div class="step"><div class="q"><span>2</span>종족</div><div class="grid2">'+RACES.map(r=>'<button class="pick'+(d.race===r[0]?' on':'')+'" data-a="onb-race" data-k="'+r[0]+'"><span class="ic sm" style="background-image:url('+ICO(r[2])+')"></span>'+r[1]+'</button>').join('')+'</div><p class="note">종족에 따라 1~11레벨 시작 지역(엘윈 숲 · 던 모로 · 텔드랏실 · 제프라스 섬) 퀘스트가 달라지고, 고를 수 있는 직업도 달라요.</p></div>';
 const okc=d.race?RACE_CLS[d.race]:CL;h+='<div class="step"><div class="q"><span>3</span>직업</div><div class="grid3">'+CL.map(k=>{const ok=okc.includes(k);return '<button class="pick'+(d.cls===k?' on':'')+'"'+(ok?' data-a="onb-cls" data-k="'+k+'"':' disabled style="opacity:.3"')+'>'+clsIcon(k)+'<span style="color:'+CINFO[k][1]+'">'+CINFO[k][0]+'</span>'+(ok?'':'<small>이 종족 불가</small>')+'</button>'}).join('')+'</div></div>';
@@ -1747,7 +1773,7 @@ const SLC=Object.fromEntries(SLOTS.flatMap(s=>s[2].map(k=>[k,s[1].replace(/ \d$/
 function rmBands(L){const B=[];let a=Math.max(1,Math.min(60,L||1));for(const b of RM_B){if(b>a){B.push([a,b-1]);a=b}}B.push([60,60]);return B}
 let _RMQ=null;
 function rmUpQ(){if(_RMQ)return _RMQ;const M=new Map();if(!QDB)return M;const gear=new Set(ITEMS.filter(i=>i.sl).map(i=>i.nm));
-for(const it of ITEMS){if(!it.sl||!it.src||!it.src.length)continue;const S=it.src.map(i=>SRC[i]).filter(Boolean);if(!S.length||S.some(s=>s.k!==1))continue;
+for(const it of ITEMS){if(!it.sl||it.ph==='x'||!it.src||!it.src.length)continue;const S=it.src.map(i=>SRC[i]).filter(Boolean);if(!S.length||S.some(s=>s.k!==1))continue;
 for(const s of S){const m=/quest[=\/](\d+)/.exec(s.href||'');const q=m&&QDB.get(+m[1]);if(!q||!q.t)continue;const need=q.t.filter(t=>t[0]==='수집'&&gear.has(t[1])).map(t=>t[1]);
 if(need.length){const R0=q.r||q.g; M.set(it.id,{need,lv:Math.max(q.m||0,q.lv?q.lv-2:0),who:R0?R0[0]+(R0[1]?' · '+R0[1]:''):'',q:q.id,cls:q.cls||0});break}}}
 {const G=new Set([...M.values()].map(u=>(u.who||'').split(' · ')[0]).filter(Boolean));const dl=[...M.values()].find(u=>/^델리아나/.test(u.who||''));if(dl)['Deliana','모크바르','Mokvar'].forEach(n=>G.add(n));
@@ -1769,7 +1795,7 @@ for(let i=0;i<4;i++){const U=upgrades(t,e,mode,null,ex).filter(x=>x.g>=.5);if(!U
 for(const x of U){if(x.slot==='main'&&x.it.sl==='2h'){delete t.eq.off;picks.delete('off')}t.eq[x.slot]=x.it.id;picks.set(x.slot,x.it)}}
 const P=SLOTS.map(([sl])=>sl).filter(sl=>picks.has(sl)).map(sl=>({slot:sl,it:picks.get(sl)}));
 bands.push({a,e,picks:P,pre})}
-const SO=new Map();{t.lv=60;const w=wOf(t);const {S}=setsIdx();const slOf=it=>{const x=SLOTS.find(s=>s[2].includes(it.sl));return x?x[0]:null};const ARM=new Set(['head','shoulder','back','chest','wrist','hands','waist','legs','feet','neck']);
+const SO=new Map();{t.lv=60;const w=wOf(t);const {S}=setsFor(t);const slOf=it=>{const x=SLOTS.find(s=>s[2].includes(it.sl));return x?x[0]:null};const ARM=new Set(['head','shoulder','back','chest','wrist','hands','waist','legs','feet','neck']);
 const nmIt=new Map();ITEMS.forEach(i=>{if(i.sl)(nmIt.get(i.nm)||nmIt.set(i.nm,[]).get(i.nm)).push(i)});
 const inNm=new Set(Object.values(t.eq).map(id=>IT.get(id)&&IT.get(id).nm).concat(bands.flatMap(b=>b.picks.map(p=>p.it.nm))));
 const run=(t,UPK,SO)=>{const okIt=i=>usable(i,t,60)&&rmCls(UQ.get(i.id),c)&&(srcOk(i,mode,t)||eff.has(i.id)||ownedOf(t,i.id))&&(eff.get(i.id)||obOf(i,mode)||0)<=60&&i.ph!=='x';
@@ -2075,7 +2101,7 @@ const ahWide=()=>ui.tab==='ah'&&window.innerWidth>=1000;
 
 
 
-const AH_GRP=[['see','시세 보기',['find','move','hot','when']],['earn','돈 벌기',['flip','craft','writ','fake']],['make','만들기',['prof','skill','buy']],['mine','내 것',['watch','bag','gold']]];
+const AH_GRP=[['see','시세',['find','move','hot','when']],['raid','레이드 도핑',['buy']],['earn','돈 벌기',['flip','craft','writ','fake']],['make','만들기',['prof','skill']],['mine','내 것',['watch','bag','gold']]];
 const ahGrpOf=v=>AH_GRP.find(g=>g[2].includes(v))||AH_GRP[0];
 const AH_SEG=[['find','시세'],['move','가격 변화'],['when','언제 팔까'],['hot','잘 팔림'],['flip','되팔기'],['fake','허위매물'],['writ','계약서'],['watch','관심'],['bag','내 가방'],['gold','골드 기록'],['buy','장보기'],['prof','전문기술'],['craft','팔면 이득'],['skill','숙련 비용']];
 const AH_DUR=[[2,.05,'2시간'],[8,.2,'8시간'],[24,.6,'24시간']];
@@ -2108,8 +2134,21 @@ const AHBK={p:[13446,13444,13443,18253,13442,13455,5634,9030,13457,13456,13458,1
 const AHBC=[['e','비약·영약','#c9a24a'],['p','물약','#d9574a'],['f','음식·술','#5fd16b'],['w','무기 강화','#7fb2ff']];
 const ahBkOf=id=>AHBK.p.includes(id)?'p':AHBK.f.includes(id)?'f':AHBK.w.includes(id)?'w':'e';
 
+function wclBuy(cls,sp){const W=wclOf(cls,sp);if(!W||!(W.c.n>=8||W.u.n>=8))return null;const H=Math.max(1,(WCL.hours||2.5));const me0=me();const A=me0&&ahPick(me0);const M=A?ahMap(A.k):null;const S=A?ahStats(A.k):null;
+const cheap=L=>{let b=null;for(const id of L){if((BIND.get(id)||'')==='p')continue;const cu=M&&M.get(id),st=S&&S.get(id);const v=cu?ahWV(cu):st?ahRef(st)*1.0001:0;if(!b||(v&&(!b.v||v<b.v)))b={id,v}}return b?b.id:L[0]};
+const T=id=>((WCL.i||{})[id]||[0])[0];const R=new Map();const add=(L,pc,n,kd)=>{if(!L||!L.length)return;const key=L.slice().sort().join();const o=R.get(key);if(o){o.pc=Math.max(o.pc,pc);if(n)o.n=Math.max(o.n||0,n);return}R.set(key,{L,pc,n,kd})};
+W.c.b.forEach(([L,pc])=>add(L,pc,0,'b'));W.c.w.forEach(([L,pc])=>add(L,pc,0,'w'));W.u.l.forEach(([L,pc,av])=>add(L,pc,Math.max(1,Math.round(av)),'u'));
+const out=[...R.values()].filter(x=>x.pc>=10).map(x=>{const id=cheap(x.L),t=x.kd==='w'?6:T(x.L[0]);const d=t===2?Math.ceil(H/2):t===6?Math.ceil(H*2):t===1?2:Math.ceil(H);return {id,n:Math.max(x.n||0,t===1&&x.n?0:d),pc:x.pc,L:x.L}}).sort((a,b)=>b.pc-a.pc);
+const seen=new Set();const U=out.filter(x=>!seen.has(x.id)&&seen.add(x.id));return {n:Math.max(W.c.n,W.u.n),core:U.filter(x=>x.pc>=40).map(x=>[x.id,x.n,x.pc]),ext:U.filter(x=>x.pc<40).slice(0,10).map(x=>[x.id,x.n,x.pc])}}
+function consSc(id,w){const x=((WCL&&WCL.i)||{})[id];if(!x)return 0;let s=0;for(const k in x[1]){const v=x[1][k];s+=k==='hp'?v/10*(w.sta||0):k==='mana'?v/120*(w.mp5||0):k==='crit'?v*Math.max(w.crit||0,w.scrit||0):k==='hit'?v*Math.max(w.hit||0,w.shit||0):v*(w[k]||0)}return s}
+function consAlt(c,k,S,id,w){const I=(WCL&&WCL.i)||{},M=ahMap(k);const pv=i=>{const cu=M.get(i),st=S.get(i);return cu?ahWV(cu):st?ahRef(st):0};const g=t=>t===2||t===11?'e':t===3?'f':t===6?'w':'';const me1=I[id];if(!me1||!g(me1[0]))return null;const s0=consSc(id,w),p0=pv(id);if(!(s0>0)||!(p0>0))return null;
+const top=o=>{let b='',bv=0;for(const x in o){const v=consSc1(x,o[x],w);if(v>bv){bv=v;b=x}}return b};const t0=top(me1[1]);let best=null;
+for(const i in I){if(+i===+id||g(I[i][0])!==g(me1[0])||top(I[i][1])!==t0||(BIND.get(+i)||'')==='p')continue;const p=pv(+i),s=consSc(i,w);if(!(p>0)||s<s0*.5||p>p0*.6||s/p<=s0/p0)continue;if(!best||s/p>best.s/best.p)best={id:+i,s,p}}
+return best?Object.assign(best,{s0,p0}):null}
+const consSc1=(k,v,w)=>k==='hp'?v/10*(w.sta||0):k==='mana'?v/120*(w.mp5||0):k==='crit'?v*Math.max(w.crit||0,w.scrit||0):k==='hit'?v*Math.max(w.hit||0,w.shit||0):v*(w[k]||0);
 
 
+const ahBkOf2=id=>{const t=(((WCL&&WCL.i)||{})[id]||[0])[0];return t===1?'p':t===3?'f':t===6?'w':t===2||t===11||t===4?'e':ahBkOf(id)};
 const AH_WD=['일','월','화','수','목','금','토'],AH_WO=[1,2,3,4,5,6,0],AH_HB=['0~4시','4~8시','8~12시','12~16시','16~20시','20~24시'];
 const ahCell=t=>{const d=new Date(t+9*36e5);return d.getUTCDay()*6+Math.floor(d.getUTCHours()/4)};
 const ahCellNm=i=>AH_WD[Math.floor(i/6)]+'요일 '+AH_HB[i%6];
@@ -3839,6 +3878,11 @@ const rotEmo=t=>{for(const [re,e] of ROTEMO)if(re.test(t))return e;return '•'}
 const TICO=n=>/^\d+$/.test(String(n))?'https://forg.gg/wow/forever/icons/'+n+'.jpg':ICO(n);
 
 
+function wclTalHead(c,C,sp,W,bi,M,used){const spl=b=>C.trees.map(t=>Object.keys(b).reduce((n,k)=>n+(C.talents[k]&&C.talents[k][1]===t?b[k]:0),0)).join('/');const B=W.t.top[bi][1];
+const df=used?[...new Set([...Object.keys(B),...Object.keys(M)])].filter(k=>C.talents[k]&&(B[k]||0)!==(M[k]||0)).length:0;
+return '<p class="note">레이드 상위 <b>'+W.t.n+'명</b>이 실제로 찍은 특성이에요.'+(used?df?' 내 특성과 다른 칸 <b>'+df+'개</b>':' <b>내 특성과 똑같아요 ✓</b>':'')+'<br><small class="mute">'+wclSrc()+'</small></p>'
++'<div class="wtb">'+W.t.top.map((x,i)=>'<button class="'+(i===bi?'on':'')+'" data-a="tlb" data-k="'+i+'"><small>'+(i?(i+1)+'위 빌드':'가장 많이')+'</small><b>'+spl(x[1])+'</b><span>'+x[0]+'%</span>'+(i?'<em>1위와 '+[...new Set([...Object.keys(x[1]),...Object.keys(W.t.top[0][1])])].filter(k=>(x[1][k]||0)!==(W.t.top[0][1][k]||0)).length+'칸 달라요</em>':'<em>기준</em>')+'</button>').join('')+'</div>'
++'<div class="tcbtn"><button class="btn sm ghost" data-a="tlbc">이 빌드를 직접 찍기로 옮기기</button></div>'}
 
 
 
@@ -4367,8 +4411,11 @@ if(a==='ahbw'){ui.ahbw=k;ui.ahN=0;rerender(true);return}
 if(a==='ahbm'){ui.ahbm=!ui.ahbm;ui.ahN=0;rerender(true);return}
 if(a==='ahbs'){ui.ahbs=k;rerender(true);return}
 if(a==='ahbq'&&c){const [id,d]=String(k).split(':');const CL=typeof D_CLS!=='undefined'&&D_CLS[c.cls]||{specs:[]};const sp=ui.ahbs&&CL.specs.some(s=>s.id===ui.ahbs)?ui.ahbs:c.spec||'';const L=ahBuyList(c.cls,sp);
-const it=L.core.find(x=>x[0]===+id);const ex=L.ext.find(x=>x[0]===+id);const Q=c.ahbuy=c.ahbuy&&typeof c.ahbuy==='object'?c.ahbuy:{};const cur=Q[id]!=null?+Q[id]||0:it?it[1]:0;
-const n=Math.max(0,Math.min(99,cur+(+d||0)+(!it&&ex&&cur===0&&+d>0?ex[1]-1:0)));const def=it?it[1]:0;if(n===def)delete Q[id];else Q[id]=n;save();rerender(true);return}
+const it=L.core.find(x=>x[0]===+id);const ex=L.ext.find(x=>x[0]===+id);const Q=c.ahbuy=c.ahbuy&&typeof c.ahbuy==='object'?c.ahbuy:{};const FU=ui.ahbf==='1';const def=it?it[1]:ex&&FU?ex[1]:0;const cur=Q[id]!=null?+Q[id]||0:def;
+const n=Math.max(0,Math.min(99,cur+(+d||0)+(!it&&ex&&cur===0&&+d>0?ex[1]-1:0)));if(n===def||(!it&&!ex&&n===0))delete Q[id];else Q[id]=n;save();rerender(true);return}
+if(a==='ahbf'){ui.ahbf=k;rerender(true);return}
+if(a==='ahbsw'&&c){const [x,y,n]=String(k).split(':').map(Number);const o=Object.assign({},c.ahbuy||{});c.ahbuy=Object.assign({},o,{[x]:0,[y]:n});save();rerender(true);toastUndo('싼 것으로 바꿨어요',()=>{c.ahbuy=o;save();rerender(true)});return}
+if(a==='ahbadd'&&c){const o=Object.assign({},c.ahbuy||{});c.ahbuy=Object.assign({},o,{[k]:Math.max(1,(+o[k]||0)+1)});save();rerender(true);toastUndo('장보기에 넣었어요',()=>{c.ahbuy=o;save();rerender(true)});return}
 if(a==='ahbr'&&c){const o=c.ahbuy;c.ahbuy={};save();rerender(true);if(o&&Object.keys(o).length)toastUndo('개수를 처음대로 돌렸어요',()=>{c.ahbuy=o;save();rerender(true)});return}
 if(a==='ahlr'){ui.ahlr=k;ui.ahI=null;ui.ahN=0;rerender(true);return}
 if(a==='ahsk'){ui.ahsk=k;ui.ahI=null;ui.ahN=0;rerender(true);return}
@@ -4426,6 +4473,8 @@ if(a==='spec'){ const two=ui.dsp==='2'&&dspOn(c);const mine=two?'spec2':'spec',o
 if(c[oth]===k&&(c.lv||1)>=40&&c.spec2){const s1=c.spec,t1=c.tal,p1=c.setPick;c.spec=c.spec2;c.tal=c.tal2;c.spec2=s1;c.tal2=t1; c.setPick=c.setPick2;c.setPick2=p1;if(c.setPick==null)delete c.setPick;if(c.setPick2==null)delete c.setPick2}else c[mine]=k;rmgSp(c,s1o,s2o);save();rerender(true);return}
 if(a==='csec'){if(k==='prof'){ui.tab='prof';render();window.scrollTo(0,0);return}ui.csec=k;rerender(true);return}
 if(a==='tlv'){ui.tlv=k;rerender(true);return}
+if(a==='tlb'){ui.tlb=+k||0;rerender(true);return}
+if(a==='tlbc'){const TK=tpgK(c),cc=TK==='tal2'?dspView(c):c;const W=wclOf(c.cls,cc.spec);const B=W&&W.t.top[Math.min(+ui.tlb||0,W.t.top.length-1)];if(!B)return;const o=c[TK];c[TK]={cls:c.cls,r:Object.assign({},B[1])};ui.tlv='me';save();rerender(true);toastUndo('상위권 빌드로 바꿨어요',()=>{if(o)c[TK]=o;else delete c[TK];save();rerender(true)});return}
 if(a==='ttree'){ui.ttree=k;ui.tsel=null;rerender(true);return}
 if(a==='tsel'){ui.tsel=ui.tsel===k?null:k;rerender(true);return}
 if(a==='tadd'||a==='tsub'){const C=D_CLS[c.cls];const TK=tpgK(c);if(!c[TK]||c[TK].cls!==c.cls)c[TK]={cls:c.cls,r:{}};if(c[TK].src==='game'||c[TK].src==='armory')c[TK].src=c[TK].src+'-edit';ui.tlv='me';const M=c[TK].r;const v=C.talents[k];ui.tsel=k;

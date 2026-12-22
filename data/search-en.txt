@@ -8447,6 +8447,7 @@ i|217314|Moonsight Rifle
 i|217315|Precision Bow
 i|217497|Narpas Sword
 i|220606|Idol of the Dream
+i|221344|Personal Spellbook
 i|226772|Feralheart Sash
 i|226773|Feralheart Cowl
 i|226774|Feralheart Galoshes
@@ -8527,6 +8528,7 @@ i|226880|Chest of Heroism
 i|226881|Beastmaster's Treads
 i|226882|Beastmaster's Pants
 i|226883|Beastmaster's Gauntlets
+i|226884|Beastmaster's Mantle
 i|226885|Beastmaster's Bindings
 i|226886|Beastmaster's Tunic
 i|226887|Beastmaster's Cap
@@ -8586,6 +8588,7 @@ i|226968|Virtuous Chest
 i|226969|Soulforge Spaulders
 i|226970|Soulforge Bracers
 i|226971|Soulforge Belt
+i|226972|Soulforge Legplates
 i|226973|Soulforge Breastplate
 i|226974|Soulforge Warboots
 i|226975|Soulforge Gauntlets
@@ -8628,6 +8631,7 @@ i|227015|Greaves of The Five Thunders
 i|227016|Tunic of The Five Thunders
 i|227017|Bands of The Five Thunders
 i|227018|Girdle of The Five Thunders
+i|227019|Spaulders of The Five Thunders
 i|227020|Legplates of The Five Thunders
 i|227021|Face of The Five Thunders
 i|227022|Fists of The Five Thunders
