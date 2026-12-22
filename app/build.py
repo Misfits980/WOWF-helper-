@@ -2142,6 +2142,9 @@ def _mbs():
     if not p_.exists():
         return {}
     M = json.loads(rd(p_))
+    iv = ROOT / 'data/guides/icy-boss.json'   # Method 던전 글이 없는 던전 (2026-12-22)
+    if iv.exists():
+        M['dg'] = {**(json.loads(rd(iv)).get('dg') or {}), **(M.get('dg') or {})}
     return {'dg': {k: len(v.get('b') or []) for k, v in (M.get('dg') or {}).items()}, 'raid': {k: [b.get('en') for b in v.get('b') or []] for k, v in (M.get('raid') or {}).items()}}
 def _raid_ko():
     p_ = ROOT / 'data/guides/raid-ko.json'
@@ -3583,6 +3586,7 @@ _RC3 = _rcp()
 (ROOT / 'data' / 'rcp.json').write_text(json.dumps({'r': _RC3[0], 'm': _RC3[1], 'n': _RC3[2]}, ensure_ascii=False, separators=(',', ':'), sort_keys=True), encoding='utf-8')
 (ROOT / 'data' / 'tip.json').write_text(json.dumps(_tips(), ensure_ascii=False, separators=(',', ':'), sort_keys=True), encoding='utf-8')
 DVER = {k: fp(v) for k, v in {'rcp': 'data/rcp.json', 'tip': 'data/tip.json', 'fq': 'data/forg/quests.jsonl', 'rw': 'data/forg/rewards.jsonl', 'qdb': 'data/qdb/quests.jsonl', 'dgg': 'data/forg/dungeon-guide.json', 'm3': 'data/guides/dungeon-maps3d.json', 'rp': 'data/guides/dungeon-replays.json', 'fdt': 'data/guides/fdt-map.json', 'world': 'data/qdb/world.json', 'wy': 'data/wythic/dungeons.json', 'bag': 'data/qdb/item-bag.txt', 'mb': 'data/guides/method-boss.json'}.items()}
+DVER['mb'] += fp('data/guides/icy-boss.json')   # 우두머리 공략 파일 둘 중 하나만 바뀌어도 새로 받게
 # 장비 탭 「✨ 마부」 (data/ench.json, 앱 enchLoad — 마부 칸을 열 때만 받음)
 (ROOT / 'data' / 'ench.json').write_text(json.dumps(_ench(), ensure_ascii=False, separators=(',', ':'), sort_keys=True), encoding='utf-8')
 DVER['ench'] = fp('data/ench.json')

@@ -1,4 +1,4 @@
-/* v23f19c @12/22 13:26 */
+/* v62a6e2 @12/22 13:35 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -7,7 +7,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/22 13:26';
+const BUILD='12/22 13:35';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -6724,7 +6724,7 @@ r+='<div class="rrb">'+(RS.loc.length?'<p class="rloc">📍 '+esc(RS.loc.join(' 
 +(!(x.AB&&x.AB.length)&&fb&&fb.sp&&fb.sp.length?'<div class="spl">'+fb.sp.map(y=>'<span class="sp" title="'+esc(y[1])+'">'+esc(y[0])+(y[2]?y[2].split(',').map(t=>'<em class="t-'+t+'">'+(TAGKO[t]||t)+'</em>').join(''):'')+'</span>').join('')+'</div>':'')
 +(st.q||[]).map(q=>'<button class="rq" data-a="qopen" data-k="'+q[0]+'">'+qico('dg')+' '+esc(q[1])+'</button>').join('')
 +(good?'<button class="rgood" data-a="dtab" data-k="loot">'+qico('gear')+' 이 보스 내 템 '+good+'개 보기 ›</button>':'')
-+(x.kind!=='obj'&&mbHas(d.slug)?(()=>{if(!MB){mbLoad();return ''}const i=mbIdx(d.slug,st);return i>=0?'<button class="rgood rmb" data-a="mbgo" data-k="'+i+'">📘 Method 공략 보기 ›</button>':''})():'')+'</div>'}
++(x.kind!=='obj'&&mbHas(d.slug)?(()=>{if(!MB){mbLoad();return ''}const i=mbIdx(d.slug,st);return i>=0?'<button class="rgood rmb" data-a="mbgo" data-k="'+i+'">📘 자세한 공략 보기 ›</button>':''})():'')+'</div>'}
 return r+'</div>'}).join('')+'</div>';
 h+='<p class="mute src">초록 「내 일」 = 내 역할·직업이 할 일 · 보스 기술: method.gg·warcrafttavern·wow.gg·wythic 모음(오리지널 던전은 클래식 자료로 보충) · 공략: wowf.io 진행 순서 · forg.gg 보스 기술 (패치로 달라졌을 수 있어요)</p>';
 h+='</div></div>';
@@ -6754,12 +6754,12 @@ return '<div class="card dpick"><div class="dpkh"><b>🧭 이 던전 퀘스트 �
 +(St.length>6?'<button class="btn ghost sm full" data-a="dgrall">'+(ui.dgrall?'접기':'모두 보기 ('+St.length+'곳)')+'</button>':'')+(St._in?'<p class="mute">던전 안에서 받는 퀘스트 '+St._in+'개는 들어가서 받아요</p>':'')
 +(()=>{const inR=(c.pdg||[]).includes(d.slug)&&!(c.prepOff||{})[dgKo(d)];return '<div class="dprb">'+(inR?'<button class="btn sm ghost" data-a="pdgt" data-k="'+d.slug+'">✓ 계획에 있음 · 빼기</button><button class="btn sm ghost" data-a="dpkgo" data-k="'+d.slug+'">레벨업 동선에서 보기 ›</button>':'<button class="btn sm" data-a="dpkgo" data-k="'+d.slug+'">레벨업 계획에 넣기 ›</button>')+'</div>'})()+'</div>'}
 let MB=null,MB_LOAD=false;
-function mbLoad(force){if(MB||MB_LOAD||!D_VER.mb||!dTry('mb',force))return;MB_LOAD=true;dGet('data/guides/method-boss.json?v='+D_VER.mb,'json').then(j=>{MB=j||{};MB_LOAD=false;delete DERR.mb;if(ui.tab==='dungeon')rerender(true)}).catch(()=>{MB_LOAD=false;DERR.mb=Date.now();if(ui.tab==='dungeon')rerender(true)})}
+function mbLoad(force){if(MB||MB_LOAD||!D_VER.mb||!dTry('mb',force))return;MB_LOAD=true;Promise.all([dGet('data/guides/method-boss.json?v='+D_VER.mb,'json'), dGet('data/guides/icy-boss.json?v='+D_VER.mb,'json').catch(()=>null)]).then(([j,iv])=>{MB=j||{};DERR.iv=iv?0:Date.now();if(iv&&iv.dg)MB.dg=Object.assign({},iv.dg,MB.dg||{});MB_LOAD=false;delete DERR.mb;if(ui.tab==='dungeon')rerender(true)}).catch(()=>{MB_LOAD=false;DERR.mb=Date.now();if(ui.tab==='dungeon')rerender(true)})}
 const mbHas=slug=>typeof D_MBS!=='undefined'&&!!D_MBS.dg&&D_MBS.dg[slug]>0;
 const mbNz=x=>String(x||'').toLowerCase().replace(/의/g,'').replace(/[^a-z0-9가-힣]/g,'');
 const mbDay=s=>{const m=String(s||'').match(/^\d{4}-(\d\d)-(\d\d)$/);return m?(+m[1])+'/'+(+m[2]):''};
 function mbIdx(slug,st){const G=MB&&MB.dg&&MB.dg[slug];if(!G||!st)return -1;const B=G.b,e=mbNz(st.en),k=mbNz(st.nm);
-const i=B.findIndex(b=>(e&&mbNz(b.en)===e)||(k&&mbNz(b.ko)===k));if(i>=0)return i;
+const i=B.findIndex(b=>(e&&(mbNz(b.en)===e||(b.x||[]).some(y=>mbNz(y)===e)))||(k&&mbNz(b.ko)===k));if(i>=0)return i;
 return B.findIndex(b=>{const be=mbNz(b.en),bk=mbNz(b.ko);return (e.length>3&&(be.includes(e)||e.includes(be)))||(k.length>1&&!/희귀/.test(st.nm)&&(bk.includes(k)||k.includes(bk)))})}
 function mbAb(b){return (b.a||[]).map(([t,k,n,e,x])=>({t,k,n,e,x,w:t==='tk'?['tk']:t==='hl'||t==='dis'?['hl']:t==='int'||t==='add'?['dp']:[]}))}
 function mbBody(c,b,me){const A=mbAb(b);const info=b.i||[];let h='';
@@ -6773,7 +6773,7 @@ if(ord.length)h+='<div class="rtk mbrl">'+ord.map(r=>{const mine=r===me;return '
 h+=mbCls(c,b,A);
 if(b.p&&b.p.length)h+='<div class="mbp"><b>📍 단계별로</b><ol>'+b.p.map(([n,t])=>'<li><b>'+esc(n)+'</b><span>'+esc(t)+'</span></li>').join('')+'</ol></div>';
 if(b.n&&b.n.length)h+=b.n.map(t=>'<p class="mbn">ℹ️ '+esc(t)+'</p>').join('');
-if(!A.length&&!(b.r||[]).length&&!(b.p||[]).length&&!info.length&&!(b.n||[]).length)h+='<p class="mbn">Method 글에 이 우두머리 공략이 아직 없어요.</p>';
+if(!A.length&&!(b.r||[]).length&&!(b.p||[]).length&&!info.length&&!(b.n||[]).length)h+='<p class="mbn">이 우두머리 공략은 아직 없어요.</p>';
 if(b.u)h+='<p class="mute src">Method '+(b.d?mbDay(b.d)+' 글':'글')+' · '+mLink(b.u)+'</p>';
 return '<div class="mbb">'+h+'</div>'}
 const MBK={magic:'마법 해제',curse:'저주 해제',poison:'독 해제',disease:'질병 해제',purge:'정화',int:'끊기',fear:'공포 막기',root:'묶임 풀기',tranq:'광폭 풀기'};
@@ -6791,15 +6791,16 @@ function mbCard(c,b,key,id,no,por,me,emo){const A=mbAb(b);const sub=(b.i&&b.i[0]
 return '<details class="mfold mbx'+(empty?' mb0':'')+'" data-k="'+esc(key)+'" id="'+esc(id)+'"'+(ui.mfo[key]?' open':'')+'><summary><span class="mbpo"'+(por?' style="background-image:url('+por+'),url('+ICO('inv_misc_bone_humanskull_01')+')"':'')+'>'+(por?'':emo||'👹')+'<span class="no">'+no+'</span></span>'
 +'<span class="t"><b>'+esc(b.ko||b.en)+'</b><small>'+esc(empty?'공략 아직 없음':sub||b.en)+'</small></span><span class="fl2">'+abChips(A)+'</span><span class="cv">⌄</span></summary>'+(ui.mfo[key]?mbBody(c,b,me):'')+'</details>'}
 const mbRoles=me=>'<div class="roles">'+['tk','dp','hl'].map(r=>'<button class="'+(r===me?'on':'')+'" data-a="drole" data-k="'+r+'" aria-label="'+RNM[r]+'">'+ricon(r)+'</button>').join('')+'</div>';
-function mbWait(){if(!MB)mbLoad();return DERR.mb&&!MB?'<div class="note dgerr"><p>Method 공략 자료를 못 받았어요. 인터넷이 다시 되면 받아요.</p><button class="btn sm" data-a="mbretry">다시 받기</button></div>':'<p class="note">Method 공략을 불러오는 중…</p>'}
-function dgBoss(c,d){if(!MB)return mbWait();const G=MB.dg&&MB.dg[d.slug];if(!G)return '<p class="empty-st">이 던전은 Method 공략이 아직 없어요.</p>';
+const mbErr=()=>'<div class="note dgerr"><p>우두머리 공략 자료를 못 받았어요. 인터넷이 다시 되면 받아요.</p><button class="btn sm" data-a="mbretry">다시 받기</button></div>';
+function mbWait(){if(!MB)mbLoad();return DERR.mb&&!MB?mbErr():'<p class="note">우두머리 공략을 불러오는 중…</p>'}
+function dgBoss(c,d){if(!MB)return mbWait();const G=MB.dg&&MB.dg[d.slug];if(!G)return DERR.iv&&mbHas(d.slug)?mbErr():'<p class="empty-st">이 던전은 우두머리 공략이 아직 없어요.</p>';
 if(!DGG)dggLoad();const me=myRole(c);const g=DGG&&DGG[d.slug];const st=g&&g.steps?g.steps.filter(s=>s.type!=='해야 할 일'):[];
 const porOf=i=>{const s=st.find(x=>mbIdx(d.slug,x)===i);const nm=s?s.nm:G.b[i].ko;const bi=d.bosses.findIndex(x=>x.nm===nm);return bossImg(d,nm,bi)||npcThumb((wyBoss(d,nm)||{}).id)||''};
 const keys=G.b.map((b,i)=>'mb:'+d.slug+':'+i);const allOpen=keys.every(k=>ui.mfo&&ui.mfo[k]);
-let h='<div class="card ready2 mbtop"><div class="ready">'+mbRoles(me)+'<div class="mbhd"><b>📘 Method 우두머리 공략</b><small>우두머리 '+G.b.length+'명 · '+RNM[me]+' 기준으로 내 일을 초록색으로 보여 줘요</small></div></div></div>';
+let h='<div class="card ready2 mbtop"><div class="ready">'+mbRoles(me)+'<div class="mbhd"><b>📘 '+esc(G.s||'Method')+' 우두머리 공략</b><small>우두머리 '+G.b.length+'명 · '+RNM[me]+' 기준으로 내 일을 초록색으로 보여 줘요</small></div></div></div>';
 h+='<div class="tlh mbtl"><b>우두머리마다</b><small>눌러서 펼치기</small><button class="btn sm ghost" data-a="mball" data-k="'+d.slug+'">'+(allOpen?'모두 접기':'모두 펼치기')+'</button></div>';
 h+=G.b.map((b,i)=>mbCard(c,b,keys[i],'mb-'+d.slug+'-'+i,i+1,porOf(i),me)).join('');
-h+='<p class="mute src">Method 던전 가이드'+(G.w?' ('+esc(G.w)+(G.d?' · '+mbDay(G.d):'')+')':'')+'를 우리 말로 짧게 옮겼어요 · 기술 이름은 한글로 옮긴 것이 있어요 · 패치로 달라질 수 있어요 · '+mLink(G.u)+'</p>';
+h+='<p class="mute src">'+esc(G.s||'Method')+' 던전 가이드'+(G.w?' ('+esc(G.w)+(G.d?' · '+mbDay(G.d):'')+')':'')+'를 우리 말로 짧게 옮겼어요 · 기술 이름은 한글로 옮긴 것이 있어요 · 패치로 달라질 수 있어요 · '+mLink(G.u)+'</p>';
 return h}
 const MBRN={'hyjal-summit':['하이잘 정상','Hyjal Summit'],'barrow-deeps':['지하굴','Barrow Deeps'],'onyxias-lair':['오닉시아의 둥지',"Onyxia's Lair"]};
 function mbRaid(c){if(typeof D_MBS==='undefined'||!D_MBS.raid)return '';const K=Object.keys(MBRN).filter(k=>(D_MBS.raid[k]||[]).length);if(!K.length)return '';
@@ -8297,7 +8298,7 @@ if(a==='rprole'){ui.rprole=k;rerender(true);return}
 if(a==='rpck'){const c=me();if(!c)return;const i=String(k).lastIndexOf(':');const rk=k.slice(0,i),id=k.slice(i+1);c.rprep=c.rprep||{};const M=c.rprep[rk]=c.rprep[rk]||{};if(M[id])delete M[id];else M[id]=1;save();rerender(true);return}
 if(a==='rpclr'){const c=me();if(!c)return;if(c.rprep)delete c.rprep[k];save();rerender(true);return}
 if(a==='mball'){const rr=String(k).startsWith('raid:')?k.slice(5):null;const G=MB&&(rr?MB.raid&&MB.raid[rr]:MB.dg&&MB.dg[k]);if(!G)return;ui.mfo=ui.mfo||{};const K=G.b.map((b,i)=>(rr?'mbr:'+rr:'mb:'+k)+':'+i);const on=!K.every(x=>ui.mfo[x]);K.forEach(x=>ui.mfo[x]=on);rerender(true);return}
-if(a==='mbretry'){mbLoad(true);rerender(true);return}
+if(a==='mbretry'){if(DERR.iv){MB=null;delete DERR.iv}mbLoad(true);rerender(true);return}
 if(a==='mbr'){ui.mbr=k;rerender(true);return}
 if(a==='mbrgo'){const [rk,i]=k.split(':');ui.mbr=rk;ui.mfo=ui.mfo||{};ui.mfo.mbraid=true;ui.mfo['mbr:'+rk+':'+i]=true; ui.tab='dungeon';ui.rsel=rk;ui.rtab='boss';ui.sheet=null;render();requestAnimationFrame(()=>{const e=document.getElementById('mbr-'+rk+'-'+i);if(e)e.scrollIntoView({block:'start'})});return}
 if(a==='bo'){ui.bopen=ui.bopen||{};const cur=b.closest('.st').classList.contains('open');ui.bopen[k]=!cur;rerender(true);return}
