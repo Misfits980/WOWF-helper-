@@ -1,4 +1,4 @@
-/* v07f1f5 @12/22 15:50 */
+/* vbef6c1 @12/22 15:58 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -11,7 +11,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/22 15:50';
+const BUILD='12/22 15:58';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -122,7 +122,7 @@ function emHead(h,off,end){let p=off;while(h[p-1]===' ')p--;if(h[p-1]!=='>')retu
 const alone=h[end]==='<'&&h[end+1]==='/'||end>=h.length;
 let sp=0;for(let n=0;n<4&&h[p-1]==='>';n++){const b=h.lastIndexOf('<',p-1);const t=h.slice(b+1,p-1);if(t[0]==='/'||/^(br|img)\b/.test(t))return false;if(alone)return !/^(p|small)\b/.test(t);if(/^button\b/.test(t)&&/class="[^"]*\bbtn\b/.test(t))return false;if(/^summary\b/.test(t)&&sp)return false;if(/^(h[1-6]|button|summary)\b/.test(t))return true;if(/^span\b/.test(t))sp=1;if(!/^(b|span|i)\b/.test(t))return false;p=b;while(h[p-1]===' ')p--}
 return false}
-function emI(h){return h.replace(EMI_RE,(m,off)=>{const k=m==='📱💻'?'📱':m.replace(/\ufe0f/g,'');const g=EMG[k],n=EMI[k];if(!g&&!n)return m;const b=h.lastIndexOf('<',off);if(b>=0&&/^<(?:option|textarea|text|title|tspan)\b/.test(h.substr(b,10)))return m;
+function emI(h){return h.replace(EMI_RE,(m,off)=>{const k=m==='📱💻'?'📱':m.replace(/\ufe0f/g,'');const g=EMG[k],n=EMI[k];if(!g&&!n)return m;if(g&&!g[1])return '\u0001';const b=h.lastIndexOf('<',off);if(b>=0&&/^<(?:option|textarea|text|title|tspan)\b/.test(h.substr(b,10)))return m;
 if(!g&&!EM_TR.test(m)&&!emHead(h,off,off+m.length)){if(window.__EML)window.__EML(h,off,m);return '\u0001'}
 return EMI_H[k]||(EMI_H[k]=g?'<x-i class="emg'+(g[0]?' '+g[0]:'')+'">'+g[1]+'</x-i>':'<x-i class="emi" style="background-image:url('+(/^img\//.test(n)?n:ICO(n))+')"></x-i>' )}).replace(/(^|[(>「])\u0001 ?/g,'$1').replace(/ \u0001(?=[ )<]|$)/g,'').replace(/\u0001 ?/g,'')}
 const emBox=el=>{if(el&&!el._em){el._em=1;const d=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');Object.defineProperty(el,'innerHTML',{configurable:true,get(){return d.get.call(this)},set(v){d.set.call(this,emI(String(v)))}})}return el};

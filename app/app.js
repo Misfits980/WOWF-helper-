@@ -181,7 +181,7 @@ function emHead(h,off,end){let p=off;while(h[p-1]===' ')p--;if(h[p-1]!=='>')retu
   const alone=h[end]==='<'&&h[end+1]==='/'||end>=h.length;
   let sp=0;for(let n=0;n<4&&h[p-1]==='>';n++){const b=h.lastIndexOf('<',p-1);const t=h.slice(b+1,p-1);if(t[0]==='/'||/^(br|img)\b/.test(t))return false;if(alone)return !/^(p|small)\b/.test(t);if(/^button\b/.test(t)&&/class="[^"]*\bbtn\b/.test(t))return false;if(/^summary\b/.test(t)&&sp)return false;if(/^(h[1-6]|button|summary)\b/.test(t))return true;if(/^span\b/.test(t))sp=1;if(!/^(b|span|i)\b/.test(t))return false;p=b;while(h[p-1]===' ')p--}
   return false}
-function emI(h){return h.replace(EMI_RE,(m,off)=>{const k=m==='📱💻'?'📱':m.replace(/\ufe0f/g,'');const g=EMG[k],n=EMI[k];if(!g&&!n)return m;const b=h.lastIndexOf('<',off);if(b>=0&&/^<(?:option|textarea|text|title|tspan)\b/.test(h.substr(b,10)))return m;
+function emI(h){return h.replace(EMI_RE,(m,off)=>{const k=m==='📱💻'?'📱':m.replace(/\ufe0f/g,'');const g=EMG[k],n=EMI[k];if(!g&&!n)return m;if(g&&!g[1])return '\u0001';const b=h.lastIndexOf('<',off);if(b>=0&&/^<(?:option|textarea|text|title|tspan)\b/.test(h.substr(b,10)))return m;
   if(!g&&!EM_TR.test(m)&&!emHead(h,off,off+m.length)){if(window.__EML)window.__EML(h,off,m);return '\u0001'}
   return EMI_H[k]||(EMI_H[k]=g?'<x-i class="emg'+(g[0]?' '+g[0]:'')+'">'+g[1]+'</x-i>':'<x-i class="emi" style="background-image:url('+(/^img\//.test(n)?n:ICO(n))+')"></x-i>'/* i 대신 따로 이름: 칩 안의 i에 거는 테두리가 겹쳐 「(↑) 바꿀 템」처럼 칩 속에 칩이 생겼음 */)}).replace(/(^|[(>「])\u0001 ?/g,'$1').replace(/ \u0001(?=[ )<]|$)/g,'').replace(/\u0001 ?/g,'')}
 /* 나중에 따로 채우는 칸(지도 카드·검색 결과·툴팁)도 같은 모양으로 */
