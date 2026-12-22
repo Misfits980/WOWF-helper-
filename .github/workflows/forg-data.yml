@@ -5,7 +5,8 @@ on:
   schedule:
     - cron: '23 19 * * *'
   push:
-    paths: ['tools/**', '.github/workflows/forg-data.yml']
+    branches: [main]
+    paths: ['tools/**', '!tools/wcl/**', '.github/workflows/forg-data.yml']
 concurrency:
   group: forg-data
   cancel-in-progress: false

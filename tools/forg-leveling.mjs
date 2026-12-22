@@ -1,5 +1,6 @@
 // forg.gg 레벨링 경로(얼라이언스 출발 3곳)에서 구간·퀘스트(레벨, 받는 곳, 할 일, 연속/앞 단계) 수집 → data/forg/leveling.txt
 import fs from 'node:fs';
+import {lvlBad} from './keep-old.mjs';
 const BASE='https://forg.gg';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function get(u){for(let k=0;k<3;k++){try{const r=await fetch(BASE+u,{headers:{'user-agent':'WOWF-helper data sync (github.com/Misfits980/WOWF-helper-)','accept-language':'ko'}});if(r.ok){await sleep(700);return await r.text()}}catch(e){}await sleep(2000)}throw new Error('fetch fail '+u)}
@@ -25,5 +26,6 @@ for(const start of ['dwarf-gnome','human','nightelf','skyborne-alliance']){
   }
 }
 fs.mkdirSync('data/forg',{recursive:true});
-fs.writeFileSync('data/forg/leveling.txt',out.join('\n')+'\n');
-console.log('lines',out.length);
+const txt=out.join('\n')+'\n';const bad=lvlBad(txt);
+if(bad)console.log('⚠️ 레벨업 동선 모양이 이상해서 전 자료를 그대로 둠:',bad);
+else{fs.writeFileSync('data/forg/leveling.txt',txt);console.log('lines',out.length)}

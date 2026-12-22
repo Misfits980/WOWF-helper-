@@ -3232,6 +3232,18 @@ def _npcko_q():
 # 포에버 새 지역을 레벨업 동선에 넣기 (블리자드 공식: 강물터 35~40 · 셴드랄라스 40~45)
 # forg 동선(오리지널 가이드)의 35~39·40~43 가시덤불 골짜기 구간을 강물터·셴드랄라스로 바꾸고 44~50 구간은 46부터로.
 # 퀘스트는 data/qdb/quests.jsonl 의 그 지역 퀘스트(던전·직업·기타 빼고), 퀘스트 레벨 순. 가시덤불 골짜기는 앱의 「퀘스트 많은 곳」 동선에 그대로 남음.
+def _lvl_ok(txt):
+    """레벨업 동선이 빈 채로 나가지 않게: 종족마다 퀘스트 3개 넘는 구간이 8개는 되어야 빌드가 됨 (2026-12-11 자료가 깨져 1~55레벨 동선이 통째로 비었음)"""
+    C, k = {}, None
+    for l in txt.split('\n'):
+        if l.startswith('@'): k = l; C[k] = []
+        elif l.startswith('#'): C[k].append(0)
+        elif l.strip() and k and C[k]: C[k][-1] += 1
+    bad = {k: v for k, v in C.items() if sum(n > 3 for n in v) < 8}
+    if len(C) < 4 or bad:
+        raise SystemExit('레벨업 동선 자료(data/forg/leveling.txt)가 비었음: %s' % (bad or len(C)))
+    return txt
+
 def _lvl_forever(txt):
     qp = ROOT / 'data/qdb/quests.jsonl'
     if not qp.exists():
@@ -3888,7 +3900,7 @@ data = '\n'.join([
     'const D_NKT=' + json.dumps(_nkt_used(), ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_NPCKO=' + json.dumps(_npcko_q(), ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_RWNM=' + json.dumps(_rwnm(), ensure_ascii=False, separators=(',', ':')) + ';',
-    'const D_LVL=' + _lvl_pack(_lvl_forever(rd(F / 'leveling.txt'))) + ';',
+    'const D_LVL=' + _lvl_pack(_lvl_ok(_lvl_forever(rd(F / 'leveling.txt')))) + ';',
     'const D_BOSS=' + js_str(rd(F / 'bosses.txt') if (F / 'bosses.txt').exists() else '') + ';',
     'const D_AB=' + js_str('\n'.join(l for l in rd(ROOT / 'data/guides/abilities.txt').split('\n') if l and not l.startswith('# '))) + ';',
     'const D_CLS=' + json.dumps(_cls_lite(slim), ensure_ascii=False, separators=(',', ':')) + ';',

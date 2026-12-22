@@ -1,5 +1,6 @@
 // forg.gg 공개 페이지에서 와우 포에버 장비·던전·던전 퀘스트 자료를 모아 data/forg/ 에 저장
 import fs from 'node:fs';
+import {dqKeep,readOld} from './keep-old.mjs';
 const BASE='https://forg.gg';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function get(u){for(let k=0;k<3;k++){try{const r=await fetch(BASE+u,{headers:{'user-agent':'WOWF-helper data sync (github.com/Misfits980/WOWF-helper-)','accept-language':'ko'}});if(r.ok){await sleep(700);return await r.text()}}catch(e){}await sleep(2000)}throw new Error('fetch fail '+u)}
@@ -101,7 +102,7 @@ const IT=Object.values(U).filter(u=>u.it.faction!=='horde'&&!u.it.pvp).sort((a,b
 
 fs.mkdirSync('data/forg',{recursive:true});
 fs.writeFileSync('data/forg/dungeons.txt',dgl.map(r=>r.join('|')).join('\n')+'\n');
-fs.writeFileSync('data/forg/dungeon-quests.txt',DQ.join('\n')+'\n');
+{const k=dqKeep(DQ.join('\n')+'\n',readOld('data/forg/dungeon-quests.txt'));if(k.n)console.log('던전 퀘스트 빈 칸을 전 값으로 지킴',k.n);fs.writeFileSync('data/forg/dungeon-quests.txt',k.txt)}
 // 예전 자료와 견주기 (칸마다 몇 개가 바뀌었는지 → 페이지 모양이 또 바뀌면 바로 보이게)
 if(gearOk&&fs.existsSync('data/forg/items.txt')){
   console.log('장비 칸 이름별 수',JSON.stringify(exKeys));
