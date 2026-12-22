@@ -135,8 +135,8 @@ def _enko(t):
     return t
 
 
-# 기술 설명 다듬기: 게임 색 표시(|cff…) 지우기 · 영어로만 온 넷은 우리말로 · 자료가 160자에서 잘려 온 것은 마지막 문장까지만(문장 중간에서 끊기지 않게)
-def _ldclean(t, cut=160):
+# 기술 설명 다듬기: 게임 색 표시(|cff…) 지우기 · 영어로만 온 넷은 우리말로 · 자료가 잘려 온 것(600자)은 마지막 문장까지만(문장 중간에서 끊기지 않게)
+def _ldclean(t, cut=600):  # cut = tools/forg-classes.mjs가 자르는 글자 수
     t = re.sub(r'\|c[0-9a-f]{8}|\|r', '', t or '', flags=re.I).strip()
     m = re.match(r'Targets in a cone in front of the caster take (\d+) to (\d+) Frost damage and are slowed by (\d+)% for (\d+) sec', t)
     if m:
