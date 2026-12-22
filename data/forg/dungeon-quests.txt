@@ -359,7 +359,7 @@ Q|stratholme-live|5251|both|||기록관|||0||||kill
 Q|stratholme-live|5262|both|||밝혀지는 진실|||0||||starts
 Q|stratholme-live|8968|both|||군주 발타라크의 아뮬렛 왼쪽 조각|||0||||kill
 Q|stratholme-live|8991|both|||군주 발타라크의 아뮬렛 오른쪽 조각|||0||||kill
-Q|stratholme-live|5122|both|60|55|신념의 메달||시작 · 던전 안|0||||
+Q|stratholme-live|5122|both|60|55|신념의 메달||시작 아우리우스 · 던전 안|0||||
 Q|stratholme-live|5212|both|60|55|거짓말하지 않는 육체||베티나 비글징크 · 동부 역병지대 71.7, 49.9|0||||
 Q|stratholme-live|5243|both|60|55|성스러운 집||존경받는 리어니드 바돌로매 · 동부 역병지대 71.9, 48.3|0|13216,13217,3928,6149|||
 Q|stratholme-live|5282|both|60|55|잠 못드는 영혼||에간 · 동부 역병지대 11.4, 26.6|1|13315|||
@@ -373,7 +373,7 @@ Q|upper-blackrock-spire|8995|both|||군주 발타라크여, 내 탓이오.|||0||
 Q|upper-blackrock-spire|4907|both|60|57|팅키 스팀보일||펠노크 스틸스프링 · 여명의 설원 61.6, 38.6|1||||
 Q|upper-blackrock-spire|4734|both|60|57|알껍질 냉동||팅키 스팀보일 · 불타는 평원 65.2, 24.0|1|12144|||
 Q|upper-blackrock-spire|4735|both|60|57|알 수집||팅키 스팀보일 · 불타는 평원 65.2, 24.0|1||||
-Q|upper-blackrock-spire|5047|both|60|57|핍 퀵윗, 명을 받듭니다!||시작 · 던전 안|0||||
+Q|upper-blackrock-spire|5047|both|60|57|핍 퀵윗, 명을 받듭니다!||시작 핍 퀵윗 · 던전 안|0||||
 Q|upper-blackrock-spire|5127|both|60|55|악마의 룬||로락스 · 여명의 설원 63.8, 73.8|1|9224,12696,12849|||
 Q|upper-blackrock-spire|5160|both|60|57|대섭정||아우비 · 던전 안|0||||
 Q|upper-blackrock-spire|6569|horde|60|55|눈동자의 환영||노파 미란다 · 서부 역병지대 50.8, 77.9|1||||

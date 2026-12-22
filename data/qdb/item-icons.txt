@@ -874,3 +874,4 @@
 280998|inv_helm_leather_raiddruidhyjalc60_d_01|
 281000|inv_robe_leather_raiddruidhyjalc60_d_01|
 284066|inv_shield_24|
+279870|inv_jewelry_necklace_08|

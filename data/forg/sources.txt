@@ -6,7 +6,6 @@
 1~크롤도크 보루 · 퀘스트 보상~dg:kroldok-stronghold
 1~달라란 · 퀘스트 보상~dg:city-of-dalaran
 1~로데론의 폐허 · 퀘스트 보상~dg:ruins-of-lordaeron
-1~퀘스트 · 내가 사랑한다는 걸 기억해~/forever/quest/95161
 1~가라앉은 도시 · 퀘스트 보상~dg:drowned-city
 1~검은아귀 요새 · 퀘스트 보상~dg:blackmaw-hold
 1~영주의 전당 · 퀘스트 보상~dg:hall-of-thanes

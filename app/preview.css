@@ -2050,3 +2050,16 @@ span.rpp{border-color:var(--line);background:none;font-size:11px;color:var(--mut
 .rpsm span b{font-size:14px}.rpclr{margin:6px 0 2px}
 @media (min-width:900px){.rprep .rprl button{flex:0 1 auto}}
 @media (min-width:900px){.rpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:0 8px}}
+/* 장비 탭: 작은 메뉴를 첫 화면 맨 위로 (2026-12-22) — 폰은 메뉴 → 인형 → 목록, PC(1240px~)는 왼쪽 인형 · 오른쪽 위 메뉴 그대로 */
+@media (max-width:1239px){.gg>.gT{max-width:640px;margin:0 auto}.gg>.gT>.gsub{margin:2px 0 8px}.gg .dollf .amid{justify-content:flex-start}}
+@media (min-width:1240px){.g2.gg{row-gap:0;grid-template-rows:auto 1fr}.gg>.gL{grid-column:1;grid-row:1/span 2}.gg>.gT,.gg>.gR{grid-column:2}.gg>.gT{grid-row:1}.gg>.gR{grid-row:2}}
+/* 메뉴 7개(가방 자료가 있을 때)도 한 줄 — 두 줄이면 인형이 그만큼 밀려 「빈 칸 채우기」가 첫 화면 밖으로 나감. 개수는 아이콘 귀퉁이 배지로 */
+.gsub.g7{grid-auto-flow:column;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.gsub.g7 button{position:relative;padding:5px 0}
+.gsub.g7 button span{font-size:11px;letter-spacing:-.4px}
+.gsub.g7 button b{position:absolute;top:1px;left:calc(50% + 6px);min-width:15px;padding:0 3px;border-radius:8px;background:#2a1f12;box-shadow:0 0 0 1px #6b5126;font-size:10.5px;line-height:14px;text-align:center;letter-spacing:0}
+/* 장인의 계약서 등급 칸: 평판·레벨·보상 (2026-12-22) */
+.ahwgr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:6px}
+.ahwgr>div{min-width:0;padding:6px 7px;border-radius:8px;background:rgba(0,0,0,.25);border-top:2px solid #5fd16b;word-break:keep-all}
+.ahwgr>.w2{border-top-color:#7fb2ff}.ahwgr>.w3{border-top-color:#b478ff}
+.ahwgr b{display:block;font-size:14px;color:#f1e6cf}.ahwgr span,.ahwgr small{display:block;font-size:12px;line-height:1.4;color:var(--mute)}
