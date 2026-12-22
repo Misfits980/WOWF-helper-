@@ -4445,7 +4445,7 @@
 20699|58|le|4.4|r|sta13 def13||698|3||||세나리온 보충병 다리갑옷|inv_pants_plate_18
 20700|58|le|4.4|r|sta13 int13||699|3||||세나리온 보충병 다리갑옷|inv_pants_plate_18
 20698|58|mh|2.7|e|dps41.9 int6 sp32 heal32 mp54|||207||||원소 조화의 검|inv_sword_22
-20701|58?|le|4.3|r|sta13 int13||700|39||||세나리온 보충병 다리보호대|inv_pants_mail_08
+20701|58|le|4.3|r|sta13 int13||700|39||||세나리온 보충병 다리보호대|inv_pants_mail_08
 20702|58|le|4.3|r|agi13 sta13||701|39||||세나리온 보충병 다리보호대|inv_pants_mail_08
 20703|58|le|4.2|r|sta13 ap26||702|303||||세나리온 보충병 다리보호구|inv_pants_leather_01
 20704|58|le|4.2|r|sta13 sp15 heal15||703|303||||세나리온 보충병 다리보호구|inv_pants_leather_01
@@ -4453,7 +4453,7 @@
 20706|58?|le|4.1|r|sta13 sp15 heal15|||511||||세나리온 보충병 바지|inv_pants_cloth_06
 20707|58|le|4.1|r|sta13 sp15 heal15||705|511||||세나리온 보충병 바지|inv_pants_cloth_06
 20710|58|fe|4.4|r|sta21 def7||698|3||||수정 장식 발덮개|inv_boots_plate_02
-20712|58?|ha|4.3|r|str10 agi10 sta10 int10 spi10||700|39||||모래폭풍 건틀릿|inv_gauntlets_11
+20712|58|ha|4.3|r|str10 agi10 sta10 int10 spi10||700|39||||모래폭풍 건틀릿|inv_gauntlets_11
 20714|58|fe|4.2|r|sta12 int12 sp14 heal14 mp55||703|303||||모래폭풍 장화|inv_boots_08
 20720|60|mh|2.15|r|dps41.79 sta6 sp19 heal19|||509||||암흑의 속삭임|inv_weapon_shortblade_16
 20724|58|2h|2.10|u|dps48.24 sta11 sp26 heal26||706|501||||오염된 검은나무 지팡이|inv_staff_07
