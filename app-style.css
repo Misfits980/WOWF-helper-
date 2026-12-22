@@ -5422,12 +5422,14 @@ button.skn{width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer}
 .emg{display:inline-block;font-style:normal;font-weight:800;line-height:1;margin-right:.1em}
 .emg.ok{color:#8fd18f}.emg.no{color:#e59b8e}.emg.st{color:#ffd65a}.emg.up{color:#8fd18f}
 .emg.wn{width:1.25em;height:1.25em;line-height:1.25em;text-align:center;border-radius:50%;background:#c46a2a;color:#1a140a;font-size:.86em;vertical-align:.02em}
-.emg.nw,.emg.sn{padding:.1em .4em;border-radius:.35em;background:#5a3c14;color:#ffe08a;font-size:.8em}
+.emg.nw,.emg.sn{padding:.1em .4em;border-radius:.35em;background:#5a3c14;color:#ffe08a;font-size:max(12px*var(--fs,1),.8em)}
 .ulist .upf{margin-top:8px}
 .emg.st{vertical-align:-.06em}
 .parch .qnm,.qhd .qnm{font-size:calc(14px*var(--fs,1))}
 .ahrw .ahrh .m small,.ahrw .ahrh .v small{letter-spacing:-.4px}
 .s.nxl,.kpb button small,.kprof button small{letter-spacing:-.4px}
+small{font-size:max(12px*var(--fs,1),.8333em)}
+@media(max-width:380px){.plsc.rty button .emi{display:none}.qwt.q6 button small{letter-spacing:-.7px;margin:0 -2px}}
 .gsbtn{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;width:42px;height:42px;padding:0;border-radius:50%;
 background:radial-gradient(circle at 50% 35%,#3a2c16,#120d08 75%);border:2px solid #8a6a2c;box-shadow:0 0 0 1px #000000,0 2px 6px rgba(0,0,0,.5);color:var(--mute)}
 .gsbtn:active{transform:scale(.95)}

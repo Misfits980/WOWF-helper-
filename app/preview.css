@@ -2130,10 +2130,14 @@ button.skn{width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer}
 .emg{display:inline-block;font-style:normal;font-weight:800;line-height:1;margin-right:.1em}
 .emg.ok{color:#7fd98e}.emg.no{color:#ee9384}.emg.st{color:#ffd24a}.emg.up{color:#7fd98e}
 .emg.wn{width:1.25em;height:1.25em;line-height:1.25em;text-align:center;border-radius:50%;background:#c9782a;color:#1a1206;font-size:.86em;vertical-align:.02em}
-.emg.nw,.emg.sn{padding:.1em .4em;border-radius:.35em;background:#5a3d12;color:#ffd98a;font-size:.8em}
+.emg.nw,.emg.sn{padding:.1em .4em;border-radius:.35em;background:#5a3d12;color:#ffd98a;font-size:max(12px*var(--fs,1),.8em)}
 /* 그래픽 정리 뒤 다듬기 (2026-12-22) */
 .ulist .upf{margin-top:8px}
 .emg.st{vertical-align:-.06em}
 .parch .qnm,.qhd .qnm{font-size:14px}
 .ahrw .ahrh .m small,.ahrw .ahrh .v small{letter-spacing:-.4px}
 .s.nxl,.kpb button small,.kprof button small{letter-spacing:-.4px}
+/* 크기를 안 적은 small은 브라우저가 0.83배로 줄여서 10px이 되기도 함 → 12px 아래로는 안 내려가게 */
+small{font-size:max(12px*var(--fs,1),.8333em)}
+/* 좁은 휴대폰(380px까지): 숫자가 단추 밖으로 안 나가게 */
+@media(max-width:380px){.plsc.rty button .emi{display:none}.qwt.q6 button small{letter-spacing:-.7px;margin:0 -2px}}
