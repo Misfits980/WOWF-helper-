@@ -2140,4 +2140,4 @@ button.skn{width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer}
 /* 크기를 안 적은 small은 브라우저가 0.83배로 줄여서 10px이 되기도 함 → 12px 아래로는 안 내려가게 */
 small{font-size:max(12px*var(--fs,1),.8333em)}
 /* 좁은 휴대폰(380px까지): 숫자가 단추 밖으로 안 나가게 */
-@media(max-width:380px){.plsc.rty button .emi{display:none}.qwt.q6 button small{letter-spacing:-.7px;margin:0 -2px}}
+@media(max-width:380px){.plsc.rty button .emi{display:none}.qwt.q6 button small{letter-spacing:-1px}}

@@ -5429,7 +5429,7 @@ button.skn{width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer}
 .ahrw .ahrh .m small,.ahrw .ahrh .v small{letter-spacing:-.4px}
 .s.nxl,.kpb button small,.kprof button small{letter-spacing:-.4px}
 small{font-size:max(12px*var(--fs,1),.8333em)}
-@media(max-width:380px){.plsc.rty button .emi{display:none}.qwt.q6 button small{letter-spacing:-.7px;margin:0 -2px}}
+@media(max-width:380px){.plsc.rty button .emi{display:none}.qwt.q6 button small{letter-spacing:-1px}}
 .gsbtn{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;width:42px;height:42px;padding:0;border-radius:50%;
 background:radial-gradient(circle at 50% 35%,#3a2c16,#120d08 75%);border:2px solid #8a6a2c;box-shadow:0 0 0 1px #000000,0 2px 6px rgba(0,0,0,.5);color:var(--mute)}
 .gsbtn:active{transform:scale(.95)}
