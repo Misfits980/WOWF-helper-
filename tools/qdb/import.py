@@ -767,6 +767,11 @@ if os.path.exists(_okf):
 for r in out:
     if r.get('id') in _OK and r.get('o') and not re.search('[가-힣]', r['o']):
         r['o'] = _OK[r['id']]
+# 장인의 계약서 평판: 12월 8일 핫픽스로 75·125·200 → 175·225·300 (https://worldofwarcraft.blizzard.com/en-us/news/24315281). QuestieDB가 새 값을 주면 저절로 건너뜀
+WRIT_REP = {75: 175, 125: 225, 200: 300}
+for r in out:
+    if re.match(r"(장인의 계약서|Craftsman's Writ):", r.get('n') or '') and any(a in (2586, 2587) for a, _ in r.get('rw') or []):
+        r['rw'] = [[a, WRIT_REP.get(b, b) if a in (2586, 2587) else b] for a, b in r['rw']]
 with open(os.path.join(OUT, 'quests.jsonl'), 'w', encoding='utf-8') as f:
     for r in out:
         f.write(json.dumps(r, ensure_ascii=False, separators=(',', ':')) + '\n')

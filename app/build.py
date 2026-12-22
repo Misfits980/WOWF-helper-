@@ -880,6 +880,10 @@ def _pfroute():
     print('전문기술 루트 자료', len(seen), '제작법 · 아이템', len(IT), '· 도안', len(RC))
     return '\n'.join(out) + '\n'
 
+# 12월 8일 핫픽스: 장인의 계약서 평판 (https://worldofwarcraft.blizzard.com/en-us/news/24315281) — 퀘스트 자료(QuestieDB)가 아직 옛 값이라 여기서도 바꿈
+WRIT_REP = {75: 175, 125: 225, 200: 300}
+
+
 def _ahwrit():
     """2026-12-12 사용자 「경매장에 장인의계약서랑 전문기술마다 정리해서」: 장인의 계약서 퀘스트(data/qdb/quests.jsonl) → 경매장 계약서 칸
     한 줄 = W|퀘스트|계약서 아이템|납품 물건|개수|평판|세력(a 아제로스 상업 관리국 · d 은빛 여명회)|반납 NPC|지역|좌표|물건 이름|개수 근거(q 퀘스트 글 · g 안내 글)
@@ -904,7 +908,7 @@ def _ahwrit():
         ti = q.get('ti') or []
         if not n.startswith('장인의 계약서:') or not ti:
             continue
-        rw = dict((a, b) for a, b in q.get('rw') or [])
+        rw = dict((a, WRIT_REP.get(b, b)) for a, b in q.get('rw') or [])
         fac = 'a' if rw.get(2586) else 'd' if rw.get(529) else ''
         if not fac:
             continue
@@ -1078,7 +1082,47 @@ def _sets():
             elif nm not in out or (not out[nm][4:] and len(bon) > len(out[nm][2])):
                 out[nm] = [nm, parts, bon, n]  # n = 게임 툴팁 (0/N)
             break
+    # wowf.io 에도 블리자드 세트 목록에도 없는 세트 7개(독사의 은총·우체국장·죽음의 뼈갑옷·시체 수의 등) → 애드온이 게임에서 읽은 툴팁으로 채움 (2026-12-22)
+    gs = ROOT / 'data' / 'game-sets.json'
+    known = {v[0] for v in json.loads(rd(gs)).get('s', {}).values()} if gs.exists() else set()
+    ad = ROOT / 'data' / 'qdb' / 'items-addon.jsonl'
+    for l in rd(ad).splitlines() if ad.exists() else []:
+        if '/' not in l:
+            continue
+        L = json.loads(l).get('lines') or []
+        for i, x in enumerate(L):
+            m = re.match(r'^(.+?) \((\d+)/(\d+)\)$', x)
+            if not m:
+                continue
+            nm, n = m.group(1), int(m.group(3))
+            if nm in known or nm in out:
+                break
+            parts = []
+            for y in L[i + 1:i + 1 + n]:
+                if not y.strip() or re.match(r'^\(\d+\) 세트', y):
+                    break
+                parts.append(y.strip())
+            bon = []
+            for y in L[i + 1 + len(parts):]:
+                mb = re.match(r'^\((\d+)\) 세트(?: 효과)?: (.+)$', y)
+                if mb:
+                    _t = _qfix(mb.group(2))
+                    bon.append([int(mb.group(1)), _t, _setst(_t)])
+            if len(parts) == n and bon:
+                out[nm] = [nm, parts, bon, n]
+            break
     return list(out.values())
+
+
+def _setx():
+    """템 번호 → 게임 세트 번호 (data/guides/set-ids.txt, tools/set-ids.py) — 블리자드 세트 목록에 없는 같은 세트 다른 번호(0.5티어 등) → {세트 번호: [템 번호…]}"""
+    f = ROOT / 'data' / 'guides' / 'set-ids.txt'
+    out = {}
+    for l in rd(f).splitlines() if f.exists() else []:
+        if l and not l.startswith('#'):
+            a = l.split('|')
+            out[a[0]] = [int(x) for x in a[2].split(',')]
+    return out
 
 
 def _dq():
@@ -1681,6 +1725,16 @@ if (Q / 'items-game.txt').exists():
         if l_ and not l_.startswith('#'):
             g_ = l_.split('|')
             _GRAW[int(g_[0])] = {k: float(v) for k, v in re.findall(r'(?:^|\s)(mp5|[a-z]+)(-?[\d.]+)(?=\s|$)', g_[4])}
+# 게임 툴팁(애드온)이 없는 템의 능력치: wowsims 포에버 자료로 (data/guides/item-stats-ws.txt, tools/item-stats-ws.py · 2026-12-22)
+#  예전엔 wowf.io·옛 고전 값이 남아 T1 레이드 조각이 1~2씩 낮고, 붉은 학자의 모자 체력 17(게임 21)·치명타 없음이었음. 게임 툴팁이 있는 템은 아래 애드온 값이 그대로 이김
+if (ROOT / 'data' / 'guides' / 'item-stats-ws.txt').exists():
+    _WS = {int(l_.split('|')[0]): l_.split('|')[1] for l_ in rd(ROOT / 'data' / 'guides' / 'item-stats-ws.txt').splitlines() if l_ and l_[0] != '#'}
+    _wn = 0
+    for ix, line in enumerate(items):
+        f = line.split('|')
+        if len(f) > 6 and f[0].isdigit() and int(f[0]) in _WS and f[5] != _WS[int(f[0])]:
+            f[5] = _WS[int(f[0])]; items[ix] = '|'.join(f); _wn += 1
+    print('게임 툴팁 없는 템 능력치 맞춤', _wn, '/', len(_WS))
 if (Q / 'items-addon.jsonl').exists():
     from items_wowf import parse_stats as _ps, merge_stats as _ms, weapon_dps as _wd, has_special as _hs
     _AD = {}
@@ -3721,6 +3775,7 @@ data = '\n'.join([
     'const D_MATID=' + json.dumps(MATID, ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_PTR=' + json.dumps(PTR, ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_SETS=' + json.dumps(_sets(), ensure_ascii=False, separators=(',', ':')) + ';',
+    'const D_SETX=' + json.dumps(_setx(), ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_T1=' + json.dumps(D_T1, ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_EFFT=' + json.dumps(_efft(), ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_BIND=' + json.dumps(_bind(), ensure_ascii=False, separators=(',', ':')) + ';',

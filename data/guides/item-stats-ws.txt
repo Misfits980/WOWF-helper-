@@ -1,0 +1,938 @@
+# 번호|능력치|이름 — tools/item-stats-ws.py · wowsims/forever(MIT) · 게임 툴팁이 없는 템만
+944|dps42.66 int26 fire100 frost100 spen8|정령 마법사 지팡이
+1728|dps47.24|티부의 불타는 롱소드
+2245|agi18 sta32 ap22 bar309|나브의 투구
+2801|dps60.25|하나검
+3475|hit1 bar50|화염 망토
+5426|dps14|불뱀의 입맞춤
+9375|agi7 sta8 exp1.1 bar99|발굴단장의 안전모
+9481|dps42.66 str8 sta24 armor50|미노타우로스
+9484|sta9 int10 heal23 sp23 bar63|마법충격 다리보호구
+10418|armor100|빛나는 미스릴 배지
+11603|dps33.93|사악한 갈퀴
+12531|dps33.89|이글거리는 쐐기
+12551|sta6 armor150 bar40|돌방패 망토
+12606|sta6 int19 heal13 sp13 spi6 bar97|결정화 벨트
+12609|sta14 bar87|오색매듭 덮개
+12752|sta21 int20 crit2 bar78|붉은 학자의 모자
+12756|int20 heal27 sp27 spi26 bar166|아카나의 다리보호구
+12757|str17 agi29 sta20 hit1 bar190|핏빛갈증의 흉갑
+13075|str15 agi15 sta16 spi16 bar575|공포의날개 다리보호대
+13173|dps35.6 str9 spi6|비상의 투척용 도끼
+13260|agi12 spi16 dodge1 bar247|산들바람 장화
+13353|sta8 int15 shadow16 spi10|사자의 책
+14553|sta14 heal53 sp18 spi12 bar105|자비의 장식띠
+14554|str20 agi20 sta20 bar617|구름지기 다리갑옷
+14555|dps45.38|알코르의 태양비수
+14557|def8|스톰윈드의 사자 뿔피리
+14558|sta10 int19 heal11 sp11|마예 부인의 펜던트
+14577|sta20 int15 crit1 bar76|연기해골 바지
+14812|sta3 spi15 block37 armor1946|대전투 버클러
+17064|mp58|비늘의 파편
+17067|sta8 int14 spi7 sp21 heal21|고대의 흑마법서
+17068|dps51.55|죽음의 인도자
+17075|dps51.54|혈문도 비스카그
+17078|bar52 sta9 int11 crit0.5 sp18 heal18|사피론 망토
+18202|dps51.67 str7 agi9|에스칸다르의 왼발톱
+18203|dps51.67|에스칸다르의 오른발톱
+18204|bar50 sta10 hit1 crit1 ap16|에스칸다르의 모피
+18205|sta12 crit1 ap22|에스칸다르의 목줄
+18303|agi9 blockp2 block32 armor1776|신속의 버클러
+18304|int17 heal26 sp9 spi9 bar313|푸른뿌리 흉갑
+18316|int9 heal15 sp15 crit0.5|흑요석 구슬
+18320|str9 agi14 sta14 bar258|악마질주 어깨덮개
+18340||허깨비 부적
+18343|sta9|석화 고리
+18344|agi14 sta10 bar105|돌껍질 건틀릿
+18348|dps52.5 sta13|쿠엘세라
+18387|sta9 int16 crit1 bar53|섬광의 장갑
+18465|hit1|엘드레탈라스 옥새
+18498|dps39.47 str5 sta11|울타리 절단기
+18671|dps38.85 str5|남작 차르의 홀
+18672|sta11 fire14|정령의 불씨
+18673|sta16 block50 armor2057|아발란치온의 돌가죽 방패
+18674|str9 sta9 def3|단단한 돌고리
+18676|sta6 int7 nature30 spi7 bar205|칼날바람의 장식띠
+18677|bar40|서풍 망토
+18678|sta8 int5|템페스트리아의 얼음 목걸이
+18679|int10 frost14|극한의 반지
+18692|str11 sta11 int11 heal11 sp11 bar424|죽음의 기사 발덮개
+18698|agi10 sta25 hit1 bar130|너덜너덜한 가죽 두건
+18700|agi6 sta16 def2 bar72|사악의 팔보호구
+18701|agi15 sta9 hpr6|자각의 고리
+18702|sta11 int14 heal33 sp11 bar353|운명의 허리띠
+18736|agi30 sta9 hit1 bar152|역병사냥개 다리보호구
+18754|str12 sta12 def3 bar283|지옥에서 벼려낸 팔보호구
+18755|dps31.73 agi4 sta4|소로시안 불막대
+18756|str18 sta5 block39 armor2121|공포의 수호방패
+18757|sta16 fire17 mp55 bar66|악마의 어깨보호대
+18758|dps40.83 ap24|유령의 칼날
+18759|dps52.9 sta30 ap28|악의의 도끼
+18813|bar40 armor40 def6 exp0.5|결속의 반지
+22314|dps52.22 agi30|수렵꾼의 작살
+22315|dps26.67 sta5 heal131 sp43 mp55|활력의 망치
+22317|dps40 str8 agi12|레프티의 청동너클
+22318|dps31.21 sta4 ap18|말겐의 장궁
+22319|sta6 int6 heal26 sp9 mp54|신권의 고서
+22322|dps40.31 ap6 crit1|턱뼈 파쇄기
+22325|agi22 sta9 bar97|책략가의 허리띠
+22326|sta5 int6 crit1 mp53|결정체 고리
+22327|sta9 int10 heal15 sp5 spi8|구원의 아뮬렛
+22328|sta22 hit1 def15 bar575|경계의 다리갑옷
+22329|int8 spi8 hit0.5 crit1|무한한 집중의 홀
+22330|sta10 int10 spen4 bar43|비전 숙련의 외투
+22331|str7 sta12 def7|흔들리지 않는 영웅의 고리
+22332|dps27 heal72 sp72|강령술의 검
+22333|dps39.29 sta21 int26 heal135 sp45|성스러운 힘의 망치
+22334|sta7 int7 heal31 sp10 spi6|치유의 고리
+22335|dps40 sta21 int21 heal72 sp72 hit1|군주 발타라크의 지휘봉
+22336|sta7 heal18 sp18 block40 armor2153|군단 용기병 아이기스
+22337|str17 sta8 bar45|지배의 장막
+22339|sta7 heal13 sp13 hit1|마법의 룬문자 고리
+22340|agi10 hit1|기민함 펜던트
+22342|sta16 int16 shadow34 bar78|고통의 다리보호구
+22343|sta13 int10 ap36 bar231|만행의 장갑
+22345||환생의 토템
+22398||회복의 우상
+22401||희망의 성서
+22472|str12 agi9 sta13 def6 bar118|야성의 장화
+22632|dps64.37 sta28 int28 heal300 spi27 fap420 mp511|아티쉬
+217497|dps28.72 heal48 sp48 hit1|나르파스 검
+226772|sta10 int14 heal11 sp11 crit1 bar102|야생의정수 장식띠
+226773|sta15 int18 heal26 sp26 spi12 crit1 bar150|야생의정수 두건
+226774|sta11 int16 heal22 sp22 spi10 bar127|야생의정수 덧장화
+226775|sta8 int11 heal8 sp8 spi10 bar79|야생의정수 손목싸개
+226776|sta17 int18 heal26 sp26 spen6 bar185|야생의정수 조끼
+226777|sta11 int13 heal19 sp19 spi12 bar108|야생의정수 손보호구
+226778|sta11 int12 heal19 sp19 hit1 bar136|야생의정수 어깨갑옷
+226779|sta13 int16 heal25 sp25 spi11 bar160|야생의정수 킬트
+226780|sta12 int13 heal20 sp7 spi12 mp52 bar102|야생의정수 장식끈
+226781|sta11 int13 heal20 sp7 spi20 mp52 bar127|야생의정수 덧신
+226782|sta8 int9 heal18 sp6 spi11 bar79|야생의정수 손목띠
+226783|sta16 int16 heal37 sp12 spi15 armor140 bar185|야생의정수 포옹
+226784|sta10 int11 heal24 sp8 spi18 bar108|야생의정수 건틀릿
+226785|sta12 int13 heal22 sp7 spi12 bar136|야생의정수 어깨덧옷
+226786|sta16 int17 heal33 sp11 spi16 crit1 bar150|야생의정수 머리장식
+226787|sta15 int16 heal31 sp10 spi18 bar160|야생의정수 바지
+226788|str10 agi8 sta9 int9 bar79|야생의정수 손목매듭
+226789|str10 agi10 sta11 int11 hit0.7 bar102|야생의정수 요대
+226790|str10 agi10 sta11 int11 crit0.5 bar136|야생의정수 견장
+226791|str16 agi10 sta17 int12 spi9 bar160|야생의정수 긴바지
+226792|str17 agi16 sta17 int14 crit1 bar150|야생의정수 모자
+226793|str12 agi12 sta10 int10 spi8 bar108|야생의정수 철권
+226794|str12 agi11 sta13 int12 spi10 bar127|야생의정수 보행화
+226795|str16 agi15 sta17 int12 spi11 crit1 bar185|야생의정수 튜닉
+226796|str8 agi5 sta16 def3 bar79|야생의정수 손목보호구
+226797|str11 agi9 sta18 def7 bar102|야생의정수 허리보호대
+226798|str12 agi8 sta18 def5 armor50 bar136|야생의정수 견갑
+226799|str16 agi9 sta31 def9 bar160|야생의정수 다리보호대
+226801|str18 agi11 sta30 def4 armor70 bar150|야생의정수 얼굴보호대
+226802|str11 agi7 sta15 def7 dodge1 bar108|야생의정수 손장갑
+226803|str12 agi7 sta26 def3 bar127|야생의정수 발보호대
+226804|str18 agi12 sta29 def5 armor120 bar185|야생의정수 방어구
+226825|agi31 sta15 spi10 hit1.5 bar185|검은장막의 튜닉
+226826|agi23 sta10 hit0.6 bar136|검은장막의 어깨갑옷
+226827|agi26 sta14 spi15 hit0.5 bar160|검은장막의 바지
+226828|str9 agi22 sta9 spi8 bar108|검은장막의 손장갑
+226829|agi25 sta21 spi10 crit1 bar150|검은장막의 모자
+226830|agi15 sta10 spi4 bar79|검은장막의 팔보호구
+226831|agi24 sta15 hit0.7 bar127|검은장막의 발보호구
+226832|str10 agi17 sta13 spi7 bar102|검은장막의 허리띠
+226857|str20 sta20 hit1 bar470|무용의 전투장화
+226858|str12 agi12 sta19 bar507|무용의 어깨갑옷
+226859|str27 agi12 sta15 bar601|무용의 다리갑옷
+226860|str19 sta30 crit1 bar556|무용의 관
+226861|str18 sta14 crit1 bar393|무용의 건틀릿
+226862|str21 agi13 sta26 hit1 bar684|무용의 흉갑
+226863|str11 agi5 sta14 hpr6 bar296|무용의 팔보호구
+226864|str15 agi10 sta14 hpr14 bar380|무용의 허리띠
+226865|str8 agi3 sta16 def3 bar296|무용의 손목보호구
+226866|str13 agi5 sta18 def7 bar380|무용의 허리보호대
+226867|str12 agi10 sta18 def5 bar507|무용의 견갑
+226868|str16 sta24 spi10 def7 block21 bar601|무용의 다리보호대
+226869|str18 sta33 def9 bar556|무용의 얼굴보호대
+226870|str11 sta20 def5 dodge1 bar393|무용의 손보호대
+226871|str12 sta26 hit0.7 def3 bar470|무용의 발덮개
+226872|str18 agi12 sta29 def9 bar684|무용의 가슴보호대
+226881|agi24 sta13 int7 bar266|야수왕의 발보호대
+226882|agi28 sta14 int11 bar339|야수왕의 바지
+226883|agi14 sta12 int10 bar223|야수왕의 건틀릿
+226885|agi16 sta6 int7 spi5 bar167|야수왕의 손목띠
+226886|agi25 sta16 int13 crit1 bar387|야수왕의 튜닉
+226887|agi23 sta23 int14 hit1 bar314|야수왕의 모자
+226888|agi16 sta16 int10 bar214|야수왕의 허리띠
+226905|sta13 int13 heal12 sp12 spen2 spi8 bar52|죽음의 안개 허리띠
+226906|sta23 int22 heal11 sp11 spen4 spi14 bar93|죽음의 안개 로브
+226907|sta12 int12 heal7 sp7 spen1 bar40|죽음의 안개 팔보호구
+226908|sta22 int14 heal12 sp12 spi10 bar64|죽음의 안개 신발
+226909|sta24 int24 heal18 sp18 hit1 bar75|죽음의 안개 복면
+226910|sta21 int18 heal15 sp15 hit1 bar81|죽음의 안개 다리보호구
+226911|sta16 int13 heal13 sp13 hit1 bar54|죽음의 안개 장갑
+226929|sta7 int10 heal7 sp7 spen4 bar40|마술사의 손목띠
+226930|sta12 int14 heal12 sp12 spi9 hit1 bar54|마술사의 건틀릿
+226931|sta12 int16 heal21 sp21 spi11 bar64|마술사의 덧신
+226932|sta14 int25 heal16 sp16 spen5 spi11 bar93|마술사의 로브
+226933|sta13 int16 heal19 sp19 spi11 hit1 bar81|마술사의 다리보호구
+226934|sta14 int14 heal11 sp11 spen3 bar52|마술사의 허리띠
+226935|sta12 int25 heal21 sp21 spen3 crit1 bar75|마술사의 관
+226936|sta11 int16 heal7 sp7 crit1 bar69|마술사의 어깨보호대
+226945|sta16 int16 heal37 sp12 spi15 crit1 bar93|고결의 로브
+226946|sta15 int16 heal31 sp10 spi18 bar81|고결의 스커트
+226947|sta16 int17 heal33 sp11 spi16 crit1 bar75|고결의 관
+226948|sta12 int13 heal20 sp7 spi12 mp52 bar52|고결의 허리띠
+226949|sta8 int9 heal18 sp6 spi11 bar40|고결의 팔보호구
+226950|sta10 int11 heal24 sp8 spi18 bar54|고결의 반장갑
+226951|sta12 int13 heal22 sp7 spi12 bar69|고결의 어깨보호대
+226952|sta11 int13 heal20 sp7 spi20 mp52 bar64|고결의 덧신
+226953|sta8 int11 heal8 sp8 spi10 bar40|고결의 손목싸개
+226954|sta10 int14 heal11 sp11 spi14 bar52|고결의 장식끈
+226955|sta11 int12 heal19 sp19 hit1 bar69|고결의 견장
+226956|sta13 int16 heal25 sp25 spi11 bar81|고결의 다리보호구
+226957|sta15 int18 heal26 sp26 spi12 crit1 bar75|고결의 수도두건
+226958|sta11 int13 heal19 sp19 spi12 bar54|고결의 손보호구
+226959|sta11 int16 heal22 sp22 spi10 bar64|고결의 끌신
+226960|sta17 int18 heal26 sp26 spi18 bar93|고결의 화장복
+226969|str10 sta11 int11 heal8 sp8 exp1 bar507|성령의 어깨갑옷
+226970|str9 sta10 int9 heal9 sp9 bar296|성령의 팔보호구
+226971|str10 sta11 int11 heal8 sp8 hit1 bar380|성령의 허리띠
+226973|str16 sta17 int17 heal18 sp18 crit1 bar684|성령의 흉갑
+226974|str12 sta13 int12 heal13 sp13 mp54 bar470|성령의 전쟁장화
+226975|str9 sta10 int10 heal9 sp9 crit1 bar393|성령의 건틀릿
+226976|str16 sta17 int17 heal14 sp14 crit1 mp52 bar556|성령의 벼려낸 철갑투구
+226977|sta8 int9 heal18 sp6 spi11 bar296|성령의 손목띠
+226978|sta12 int13 heal18 sp6 spi12 crit0.5 bar380|성령의 장식끈
+226979|sta12 int13 heal22 sp7 spi12 bar507|성령의 견장
+226980|sta15 int16 heal31 sp10 spi18 bar601|성령의 다리보호구
+226981|sta16 int17 heal33 sp11 spi16 crit1 bar556|성령의 관
+226982|sta10 int11 heal24 sp8 spi18 bar393|성령의 철권
+226983|sta11 int13 heal20 sp7 spi20 mp52 bar470|성령의 발보호대
+226984|sta23 int16 heal37 sp12 spi15 bar684|성령의 포옹
+226985|sta16 int8 heal6 sp6 def3 bar296|성령의 손목보호구
+226986|sta18 int13 heal12 sp12 def3 bar380|성령의 허리보호대
+226987|sta18 int12 heal9 sp9 def5 blockp1 bar507|성령의 견갑
+226988|sta24 int16 heal16 sp16 def9 block14 bar601|성령의 다리보호대
+226989|sta33 int18 heal13 sp13 def4 bar556|성령의 얼굴보호대
+226990|sta15 int11 heal12 sp12 def5 parry0.8 bar393|성령의 손보호대
+226991|sta26 int12 heal8 sp8 def3 bar470|성령의 발덮개
+226992|sta29 int18 heal14 sp14 exp1.2 def5 bar684|성령의 가슴보호대
+227001|sta8 int11 heal8 sp8 spen3 bar167|우레의 손목띠
+227002|sta12 int25 heal21 sp21 spen3 crit1 bar314|우레의 코이프
+227003|sta11 int12 heal19 sp19 hit1 bar286|우레의 어깨갑옷
+227004|sta14 int25 heal16 sp16 spen5 spi11 bar387|우레의 조끼
+227005|sta13 int16 heal19 sp19 spi11 hit1 bar339|우레의 킬트
+227006|sta12 int14 heal12 sp12 spi9 hit1 bar223|우레의 건틀릿
+227007|sta12 int16 heal21 sp21 spi11 bar266|우레의 끌신
+227008|sta10 int14 heal11 sp11 crit1 bar214|우레의 장식끈
+227009|sta8 int9 heal18 sp6 spi11 bar167|우레의 팔보호구
+227010|sta12 int13 heal18 sp6 spi12 crit0.5 bar214|우레의 장식띠
+227011|sta12 int13 heal22 sp7 spi12 bar286|우레의 어깨덧옷
+227012|sta15 int16 heal31 sp10 spi18 bar339|우레의 다리보호구
+227013|sta16 int17 heal33 sp11 spi16 crit1 bar314|우레의 관
+227014|sta10 int11 heal24 sp8 spi18 bar223|우레의 손아귀
+227015|sta11 int13 heal20 sp7 spi20 mp52 bar266|우레의 경갑
+227016|sta16 int16 heal37 sp12 spi15 crit1 bar387|우레의 튜닉
+227017|str9 sta10 int9 heal9 sp9 bar167|우레의 손목매듭
+227018|str10 sta11 int11 heal8 sp8 hit1 bar214|우레의 요대
+227020|str17 sta17 int19 heal11 sp11 bar339|우레의 다리갑옷
+227021|str16 sta17 int17 heal14 sp14 crit1 mp52 bar314|우레의 안면
+227022|str9 sta10 int10 heal9 sp9 crit1 bar223|우레의 철권
+227023|str12 sta13 int12 heal13 sp13 mp54 bar266|우레의 발보호대
+227024|str16 sta17 int17 heal18 sp18 crit1 bar387|우레의 사슬
+227935|dps38.93 sta5 int10 heal68 sp68 mp52|몰락한 산왕의 망치
+228162|dps51.25 sta9 dodge1|속임수
+228165|dps46.35 sta4 crit0.5 ap12|용사냥꾼의 투창
+228166|dps49.85 sta22 int23 spi18 crit1 sp98 heal98 spen5|왕국의 열쇠
+260166|dps40.3 str15 spi15|레이지로어의 최고급 곤봉
+260168|str7 sta9 bar34|애도자의 수의
+260172|dps31.11 str6 agi6|암살자의 단검
+260180|dps31.11 str6 agi6|정찰병의 단검
+260186|dps42.58|암흑칼날
+260201|heal19 sp6 spi9|명가의 기억 수정
+260207|dps31.6 sta16 int16 heal48 sp48|대마법사 셀윈의 지팡이
+260208|spi13|정무관의 보주
+260216|str7 sta13 armor100|우로보로스 반지
+260217|agi14 int8 spi7|독수리의 머리 인장
+260218|sta6 int14 mp54|악인의 종말
+260219|str14 spi10 crit0.5|의장 고리
+260308||하이잘 우편 걸쇠
+266151|dps45.67 sta10 int38 spi15 heal176 sp58|뒤틀린 세계수의 가지
+270092|dps26.58 str5 agi5|검은바다 해적단 시미터
+270108|dps38.7 sta21|피 묻은 긴철퇴
+270112|int7 heal12 sp12|그리핀 기수의 채찍
+270119|sta5 ap14 crit0.5|검은무쇠 인장
+270120|agi14 int12 spi11 bar225|응보의 장화
+270121|str10 sta9 spi8 bar252|병사 락노트의 예비 팔보호구
+270123|sta11 heal20 sp20 hit0.5 bar117|라그나르의 아끼는 모자
+270124|str10 agi10 hpr9 bar71|굽은나무 팔보호구
+270125|agi14 int9 bar148|사티로스가죽 완장
+270126|sta7 int7 heal13 sp13 spi5|정복자의 펜던트
+270127|int13 heal14 sp14 mp55 bar65|주문술사의 통바지
+271720|str5 agi4 sta5 bar24|악어가죽 각반
+271805|sta2 int4 spi7|세 번 저주받은 입상
+271810|str4 agi4 sta11 bar31|시체먹보의 허물
+271907|sta8 int16 spi6 bar45|원정대원의 단망토
+271921|sta7 int14 spi5 bar38|원정대원의 단망토
+271922|sta6 int11 spi4 bar31|원정대원의 단망토
+271932|sta17 int7 heal8 sp8|반역자의 성명서
+271933|sta14 int6 heal5 sp5|반역자의 성명서
+271934|sta12 int5 heal4 sp4|반역자의 성명서
+272179|dps32.5 str14 int9|위대한 과거의 대검
+272180|dps24.76 str5 int4|유령 마법학자의 의뢰품
+272415|sta14 hit1 armor80 bar46|굳건한 망토
+272451|sta14 armor60 bar36|수호병의 망토
+272578|str8 agi8 sta8 int8 spi8 bar43|최고급 수호병의 망토
+272589|sta16 armor67 bar43|최고급 근위병의 단망토
+272685|sta19 int12 heal15 sp15|최고급 대장군의 파괴의 고서
+272686|sta12 int12 heal18 sp6 spi12|최고급 대장군의 치유의 고서
+272698|str8 agi8 sta8 int8 spi8 bar43|최고급 수호병의 망토
+272699|sta16 armor67 bar43|최고급 근위병의 단망토
+273084|bar20|은둔의 행복 망토
+273884|sta20 int19 heal21 sp21 spi13 bar162|숲지기 긴바지
+273885|sta15 int14 heal20 sp20 bar115|숲지기 손장갑
+273886|sta14 int16 heal13 sp13 spen5 bar138|숲지기 어깨덧대
+273887|sta14 int12 heal13 sp13 spi11 hit0.9 bar127|숲지기 디딤장화
+273888|str18 agi14 sta21 int16 bar162|숲지기 킬트
+273889|str12 agi14 sta15 int11 bar115|숲지기 반장갑
+273890|str15 agi8 sta18 int12 bar138|숲지기 어깨덧옷
+273891|str11 agi18 sta14 int7 bar127|숲지기 덧신
+273892|sta20 int19 heal33 sp11 spi16 bar162|숲지기 다리보호대
+273893|sta15 int13 heal14 sp5 spi7 crit1 bar115|숲지기 손보호대
+273894|sta14 int12 heal24 sp8 spi11 mp54 bar138|숲지기 견갑
+273895|sta14 int21 heal24 sp8 bar127|숲지기 장화
+273896|str19 agi15 sta22 def7 bar162|숲지기 다리보호구
+273897|str15 sta18 exp0.9 def7 bar115|숲지기 건틀릿
+273898|str13 agi8 sta22 def7 bar138|숲지기 어깨덮개
+273899|str15 sta18 hit0.7 def7 bar127|숲지기 발보호대
+273900|agi20 sta18 int18 crit1 bar338|야생추적자 다리보호대
+273901|agi13 sta11 int12 spi7 crit1 bar242|야생추적자 건틀릿
+273902|agi22 sta10 int6 crit1 bar290|야생추적자 어깨덮개
+273903|agi15 sta11 int10 spi12 hit0.9 bar266|야생추적자 경갑
+273904|sta16 int19 heal20 sp20 spen5 spi9 bar81|마나섬광 바지
+273905|sta12 int14 heal13 sp13 spi10 hit0.9 bar58|마나섬광 장갑
+273906|sta14 int12 heal13 sp13 spen4 hit0.9 bar70|마나섬광 어깨덧옷
+273907|sta14 int11 heal25 sp25 bar64|마나섬광 장화
+273908|str18 sta19 int17 heal8 sp8 crit1 bar598|정의의 다리보호구
+273909|str12 sta14 int11 heal13 sp13 hit0.9 bar427|정의의 건틀릿
+273910|str15 sta11 int11 heal10 sp10 hit0.9 bar513|정의의 어깨덮개
+273911|str14 sta10 int9 heal11 sp11 crit1 bar470|정의의 경갑
+273912|sta19 int16 heal31 sp10 spi13 crit1 bar598|정의의 다리갑옷
+273913|sta14 int21 heal24 sp8 bar427|정의의 장갑
+273914|sta14 int10 heal20 sp6 spi9 crit1 bar513|정의의 견장
+273915|sta13 int11 heal18 sp6 crit1 mp55 bar470|정의의 발보호대
+273916|sta23 int21 heal11 sp11 hit1.2 def7 bar598|정의의 다리보호대
+273917|sta18 int13 heal18 sp18 def5 bar427|정의의 손보호대
+273918|sta19 int13 heal11 sp11 def5 block11 bar513|정의의 견갑
+273919|sta19 int13 heal11 sp11 exp0.7 def5 bar470|정의의 발덮개
+273920|sta20 int18 heal15 sp15 spi10 crit1 bar81|신념의 바지
+273921|sta15 int11 heal11 sp11 spen5 bar58|신념의 장갑
+273922|sta14 int17 heal13 sp13 hit0.9 bar70|신념의 어깨덧옷
+273923|sta14 int12 heal13 sp13 spi11 hit0.9 bar64|신념의 발보호대
+273924|sta19 int16 heal33 sp11 spi20 bar81|신념의 다리보호구
+273925|sta14 int12 heal20 sp6 spi11 mp55 bar58|신념의 손보호대
+273926|sta15 int11 heal32 sp11 spi13 bar70|신념의 견갑
+273927|sta14 int21 heal24 sp8 bar64|신념의 장화
+273928|str16 agi19 sta19 hit1.5 bar162|섬뜩하게 꿰맨 바지
+273929|str10 agi13 sta15 crit1 bar115|섬뜩하게 꿰맨 장갑
+273930|str9 agi16 sta16 crit1 bar138|섬뜩하게 꿰맨 어깨덮개
+273931|agi21 sta14 hit1.1 bar127|섬뜩하게 꿰맨 장화
+273932|str18 sta19 int12 heal11 sp11 crit1 bar338|영혼소환사의 다리보호구
+273933|str14 sta13 int10 heal12 sp12 hit0.9 bar242|영혼소환사의 손장갑
+273934|str14 sta15 int10 heal12 sp12 exp1 bar290|영혼소환사의 어깨덮개
+273935|str13 sta10 int9 heal13 sp13 crit1 bar266|영혼소환사의 발보호대
+273936|sta20 int19 heal22 sp7 spi12 crit1 bar338|영혼소환사의 바지
+273937|sta14 int21 heal24 sp8 bar242|영혼소환사의 건틀릿
+273938|sta15 int14 heal24 sp8 spi12 bar290|영혼소환사의 견장
+273939|sta14 int12 heal34 sp11 spi11 bar266|영혼소환사의 경갑
+273940|sta16 int19 heal20 sp20 spi10 hit1.1 bar81|악마심장 다리보호구
+273941|sta15 int13 heal13 sp13 crit1 bar58|악마심장 장갑
+273942|sta13 int11 heal13 sp13 hit0.9 crit1 bar70|악마심장 어깨갑옷
+273943|sta19 int15 heal17 sp17 bar64|악마심장 장화
+273944|str22 agi15 sta23 hit0.9 bar598|영광의 다리갑옷
+273945|str15 agi12 sta14 exp1.1 bar427|영광의 건틀릿
+273946|str17 agi11 sta17 exp0.9 bar513|영광의 어깨보호구
+273947|str21 sta13 crit1 bar470|영광의 경갑
+273948|str19 sta20 def10 parry1 bar598|영광의 다리보호대
+273949|str14 agi6 sta20 def8 bar427|영광의 손보호대
+273950|str13 sta21 exp0.9 def7 bar513|영광의 견갑
+273951|str13 sta20 exp0.7 def8 bar470|영광의 발덮개
+274035|agi7 sta7 spi8 bar37|수사슴가죽 망토
+274265|dps34.07 sta5|덤불 절단기
+274270|dps44.29 str12|잡초 제거기
+274271|dps34.07 agi5|절삭의 칼날
+274383|dps34.71 agi9 ap10|카나이의 비수
+274484|dps37.17|피할 수 없는 파멸의 도끼
+274612|sta7 ap12 crit0.5 bar29|물에 젖은 장례 수의
+274613|int9 heal11 sp4 mp54 bar29|여사제 망토
+274645|sta9 bar34|사막 지구라트 외투
+274646|dps24.72 agi5|성약의 곡궁
+274659|sta7 heal18 sp6 mp56 bar281|핏빛모래 허리띠
+274660|str6 sta12 spi12 bar213|샌다르의 어깨보호구
+274752|heal4 sp4 spi8 bar30|모래폭풍 덮개
+274920|dps22.4 sta4 ap10|황혼의 조각칼
+274940|dps28.83 str13 sta8|균형이 무너진 전투봉
+274944|dps28.91 sta11 ap18|핏빛주둥이 격퇴창
+274963|dps31.2|썩어 문드러진 작살
+275040|dps20.85 agi3 ap6|머리명중 석궁
+275041|heal13 sp5 spi11 bar33|피로 물든 장식띠
+275046|sta9 heal11 sp4 bar30|황혼의 대군주 외투
+275050|sta9 heal11 sp4 bar30|이교도의 망토
+275291|dps33.48 sta13 int12 heal94 sp31 spi14|깊은포효의 지팡이
+275630|heal12 sp12|소진된 영향력의 눈
+275645|dps45.74 str14 sta13|재련된 창
+275648|dps34.03 heal52 sp52 spi19 crit1|정화된 옹이껍질 지팡이
+275668|str8 int10 bar38|정상의 외투
+275671|spi4|현장 요원 음료
+275701|dps45 agi20 int12|구리 도금 파이프
+275711|sta10 heal22 sp8 bar43|키메라 날개 단망토
+275729|dps44.17 str21 spi5|녹슨 프로펠러 칼날
+275742|dps45.74 ap38|악마파멸자 장창
+275824|dps41.86 spen27|수호물 분쇄기
+275833|sta10 bar37|뾰족솔방울 망토
+276069|dps37.58 sta16 int21 heal127 sp42 spi13|장송의 망치
+276071|str13 sta25 def8 bar501|검은 투구
+276072|sta8 heal20 sp7 spi12 bar43|영혼매듭 외투
+276073|int11 heal15 sp15 spi6|저주받은 자의 고리
+276102|dps31.33 str10 sta4|칼날바람
+276273||텅 빈 생선 바구니
+276335|dps46.47 sta5 ap44|윤이 나는 파멸수호병 칼날
+276336|heal15 sp5 spi12|야시로의 영혼 구슬
+276338|dps34 ap10|샬라칼의 발톱
+276394|int18 heal17 sp17 bar84|호화로운 스모킹 재킷
+276395|sta20 hit1 bar52|그림의 포장 장갑
+276396|str9 sta12 def3 dodge0.5|에즈라의 정품 인장
+276397|dps38.24 sta22 int16 heal68 sp68 crit1|광신도의 손
+276398|dps39.35 sta10 ap16|붉은십자군의 악의
+276399|sta18 heal35 sp12 mp57 bar627|붉은십자군 성채의 판금갑옷
+276404|dps26.25 sta10 heal127 sp42 spi10|걸작 진홍빛 망치
+276419|dps39.55|빛문장 망치
+276434|sta19 heal31 sp10 spi18 bar288|검은호위대 해골모자
+276455|int8 spen3 bar106|검 제작자의 반장갑
+276456|sta8 heal13 sp13 block38 armor2057|역병에 오염된 버클러
+276538|sta20 int19 heal27 sp27 bar338|영혼소환사의 킬트
+276539|sta14 int12 heal13 sp13 spi11 hit0.9 bar242|영혼소환사의 장갑
+276540|sta15 int13 heal12 sp12 crit1 bar290|영혼소환사의 어깨덧옷
+276541|sta14 int11 heal25 sp25 bar266|영혼소환사의 장화
+276632|dps28.25 int4 heal74 sp74 spen5|기지의 칼날
+276877|sta12 int8 shadow29 bar64|양조술사의 취침모자
+276879|sta12 heal18 sp6 spi8 block35 armor1930|밀실 보루 방패
+276884|heal20 sp7 spi14 bar35|베레크의 충직한 손목싸개
+276897|sta8 heal6 sp6 spi6|파괴의 교훈
+276901|str10 spi6 bar35|삼촌의 영웅심
+276904|int6 spi9|반짝포도주 증류주
+277117|str11 sta16 hit1 bar254|잔인한 검투사의 어깨보호구
+277207|sta6 hpr8 bar26|오랜 풍파를 겪은 망토
+277243|dps30.4 str9 spi4|은빛파멸 절단기
+277244|dps30.42 agi9 spi4|수호자의 분쇄장갑
+277245|dps30.38 agi4 sta9|늪가시 분쇄기
+277250|dps39.55 spi22 ap18|해골파쇄기
+277253|dps32.42 int6 spi15|잔혹한 간계의 지팡이
+277259|sta12 spi5|발효된 회복 물약
+277260|sta12 fire7|연구자의 야간등
+277556||라자의 심장
+277557||스카르의 부서진 건틀릿
+277558||머쉬고그의 가시관
+277559|sta9|셴드랄라 성물
+277979|dps25.83 sta5 spi6|싸움꾼의 양고기
+277980|sta8 int4|오우거 뼈
+278157|sta12 int12 heal18 sp6 spi12|최고급 최고사령관의 회복의 고서
+278158|sta19 int12 heal15 sp15|최고급 최고사령관의 마력의 고서
+278202|dps67.03 str22 sta19 spi15|꿈관통창
+278203|bar88 sta22 int15 mp512 heal22 sp7|달빛직조 다리보호구
+278204|bar111 sta13 int11 mp55 hit1.5 sp16 heal16|야생지기의 장식끈
+278205|bar260 agi27 int13 crit1|오랜 경계의 손보호대
+278206|bar338 sta27 int13 mp58 heal40 sp13|꿈소환사의 안면
+278207|bar738 str10 sta37 def11|무쇠참나무 가슴보호갑
+278208|sta10 def10|영원의 씨앗
+278209|dps34.23 sta6 hit1.1 sp98 heal98|반달라의 손아귀
+278210|bar44 sta10 spi12 hit1 sp15 heal15|달의 자취 손목매듭
+278211|bar136 str10 agi20 hit1|숲방랑자 발보호대
+278212|bar148 str11 agi11 sta24 def11|큰사슴의 어깨덧옷
+278213|bar182 sta10 int7 spi6 sp21 heal21|폭풍뿌리 손목띠
+278214|bar507 str18 agi14 sta14|뿌리파괴자 장화
+278215|bar50 sta14 crit1 ap28|검은 가시의 외투
+278216|bar2645 block48 sta13 def8|잃어버린 계절의 보루
+278217|dps67.03 str29 sta24|위르라엔도르 - 부패의 분쇄기
+278218|dps51.6 ap24|묵상
+278219|dps40.17|깃털폭풍 장궁
+278220|dps51.43 agi6 sta11 crit0.5 exp1.1|폭풍망령의 갈퀴발톱
+278221|dps34.32 crit1 sp98 heal98|어스름 칼날
+278222|dps51.58 sta7 ap18|야수파괴자
+278224|dps51.54 agi7 sta6 hit1.1|이진라스마 - 고요한 바람의 검
+278226|dps85.5 sta5 int7 sp14 heal14|잊힌 통곡의 마법봉
+278227|dps51.48 str12 sta7|공포수렁 손도끼
+278228|dps66.88 str17 agi10 sta31 def11|후회의 미늘창
+278229|dps49.84 sta28 int19 crit2 sp98 heal98|영혼 해체의 지팡이
+278236|bar100 sta11 int12 hit2 sp30 heal30|시든 가지의 로브
+278237|bar160 agi27 sta17 hit1.2 ap22|곪아가는 광기의 복면
+278238|bar286 sta8 int18 heal18 sp6|부패가시 발보호대
+278239|bar461 str26 sta-20 hpr9 crit1.5|사그라드는 생명의 손장갑
+278240|bar415 sta21 def6 hit1 sp21 heal21|뿌리결속 요대
+278247|bar81 int22 spi16 crit2 heal29 sp10|뒤틀린 재생의 두건
+278248|bar173 str24 sta24 def14 exp0.5|잊힌 책무의 다리보호구
+278250|bar86 sta10 int7 heal26 sp9|포자꽃 팔보호구
+278251|bar416 sta16 int14 spi14 hit1.6 sp27 heal27|역병껍질 갑옷
+278253|bar507 sta16 int12 spi13 heal29 sp10|몰락한 숲의 발덮개
+278254|bar72 sta14 int14 spi12 sp19 heal19|전사한 경계자의 발등싸개
+278255|bar205 sta18 int27 spi20 heal37 sp12|메아리서약 사슬리벳 갑옷
+278256|bar244 agi27 sta8 int15 spi8|끝없는 행군의 허리띠
+278257|bar190 sta10 int9 spi15 heal29 sp10|영혼결속 손목보호구
+278258|bar626 str33 sta23 hit1|거신의 철갑투구
+278259|bar52 agi23 ap10|유령 사령관의 망토
+278260|dps46.39 sta7 hit1.1 ap10|망령송곳니 단검
+278263|bar78 sta11 int26 crit1 heal31 sp10|요마날개 어깨덧옷
+278264|bar128 str10 agi17 sta11|바엘로리안의 손아귀
+278266|bar298 sta11 int12 ap50|군단 디딤장화
+278267|bar674 sta32 int12 def10 blockp1 sp25 heal25|최후의 저항 다리보호대
+278268|bar433 int15 heal40 sp13|살아 있는 화강암의 요대
+278269|str9 sta15 block23 def6|바살투스의 인장
+278270|bar50 sta8 hit1 sp16 heal16 spen5|부패자의 외투
+278271|int9 crit1 ap36|부조리의 씨앗
+278272|bar60 int15 spi15 heal59 sp20|회복의 돌풍 허리띠
+278273|bar171 str22 sta32 def11 exp0.9|횃대지기의 안면
+278274|bar144 sta18 int15 spi11 hit1.9 sp14 heal14|정상기수 발보호구
+278275|bar446 agi27 sta21 int18 crit1.5|깨어진 서약의 흉갑
+278277|bar495 str23 sta16 int12 exp1.1 sp13 heal13|사냥지배자의 건틀릿
+278278||야생 하늘의 성서
+278280|bar87 sta15 int28 spi9 crit1.5 sp20 heal20|폭풍날개 머리장식
+278294|bar184 agi27 sta21 crit1 exp1.1|황혼노래 작업복
+278295|bar251 sta16 int21 crit1 heal37 sp12|위안의 바람 요대
+278296|bar792 sta18 int32 spi10 heal51 sp17|둥지수호자 가슴보호갑
+278297|bar594 str25 agi11 sta17 def8 exp1.1|천둥벼슬 견갑
+278298|agi13 sta6 hit1 crit0.5|하늘감시관 펜던트
+278299|bar100 sta21 int13 heal37 sp12|장막에 가려진 별의 로브
+278300|bar86 str10 sta18 def6 exp0.9|천공의 손목띠
+278301|bar286 int17 sp28 heal28 spen5|위상걸음화
+278302|bar338 agi32 sta20 int14 hit1.3|초승달 사냥의 왕관
+278303|bar415 str16 sta24 hit0.5 crit1|부서지는 별의 요대
+278304|hit1.2|이중성의 분광경
+278305|dps85.29 sta11 heal24 sp8|창백한 빛의 마법봉
+278306|bar69 sta17 int14 mp57 heal31 sp10|달걸음 끌신
+278307|bar197 sta15 int21 crit1 sp36 heal36|별을 빚는 자의 예복
+278308|bar111 agi24 int13 hit1 crit1|달을 가르는 장식끈
+278309|bar364 sta15 int12 spi22 heal40 sp13|별똥별 다리보호구
+278310|bar461 sta16 int11 spi15 heal35 sp12|달의 의지 건틀릿
+278311|str12 sta10 hit0.8 crit1|마지막 빛의 반지
+278312|bar78 sta17 int23 frost27|얼어붙은 어깨덧대
+278313|bar167 sta23 int21 crit1 heal35 sp12|겨울의 은총 수도두건
+278314|bar434 str28 agi19 int17 sp19 heal19|암흑 장로의 사슬
+278315|bar626 str18 sta29 def8 exp1.5|불굴의 투구
+278316|bar530 sta15 int22 heal29 sp10|서리걸음 발덮개
+278317|bar52 sta8 int7 spi15 heal37 sp12|활력의 외투
+278318|bar85 sta15 int22 spi30 heal31 sp10|굳건한 신념의 머리장식
+278319|bar179 str22 sta28 hit1.3 crit1|하얀 정상의 다리보호구
+278320|bar244 sta19 int14 hit1 sp20 heal20|알라로의 허리보호띠
+278321|bar190 sta12 int19 crit0.5 heal18 sp6|눈더미 손목띠
+278322|bar337 str14 sta15 crit1|곰발톱 팔보호구
+278323|str12 sta16 def5 exp1|위대한 곰의 징표
+278389|bar94 sta19 int21 hit1.6 sp27 heal27|야생매듭 바지
+278390|bar131 str18 agi19 sta15 hit0.5|신 사냥꾼의 손장갑
+278394|bar610 str19 agi16 sta16|비룡뿌리 견갑
+278395|sta8 hit1.3 sp15 heal15|결속된 고룡의 고리
+278405|sta15 int13 heal33 sp11|절망의 끝
+278407|bar67 sta24 int14 crit1 heal31 sp10|번성하는 은총의 장갑
+278408|bar188 int27 mp58 heal66 sp22|희미해진 몽상의 정강이 덧대
+278409|bar144 str16 sta26 def8 hit1.2|잿빛잎 발보호대
+278410|bar335 agi19 sta15 int15 hit1.1|왕의 사냥 어깨덮개
+278411|bar693 str24 sta22 int16 hit1.5 sp13 heal13|포식 본능의 다리갑옷
+278412|bar54 str16 agi7 sta12 hit1|백발백중의 망토
+278413|bar63 sta12 int12 spi12 hit1.2 shadow26|수렁매듭 반장갑
+278414|bar173 int12 crit2 sp36 heal36|안개추적자 다리보호구
+278416|bar234 str18 sta14 int14 crit1|희미해진 발자취의 허리띠
+278417|bar338 sta23 int17 spi10 hit1.2 sp23 heal23|진창감시 투구
+278418|bar461 str16 sta24 def7 blockp2|숨 막히는 건틀릿
+278419||늙은 암울잠복자 눈
+278420|bar100 sta18 int18 spi19 heal51 sp17|보이지 않는 속삭임의 로브
+278421|bar148 agi18 sta16 hit1|잃어버린 길의 어깨덮개
+278422|bar416 int21 spi15 crit1 heal68 sp23|암울가죽 가슴보호대
+278424|bar415 str16 sta14 int13 hit1 sp14 heal14|익사자의 요대
+278425|bar553 sta19 int16 crit1 heal24 sp8|인내하는 공포의 견갑
+278426|agi13 sta13 hit1.5|암울질주자의 반지
+278427|dps67 str22 sta32 crit1 sp20 heal20|세계가시 마울
+278428|bar59 sta6 int16 sp15 heal15 spen5|빙의의 덧띠
+278429|bar215 str33 agi13 sta21 def12|꿈결속 껍질
+278430|bar128 sta19 int14 heal37 sp12|썩은가죽 손보호대
+278431|bar326 sta10 int22 hit1.5 sp18 heal18|텅 빈 신의 견갑
+278432|bar626 str20 sta22 int18 exp1.2 sp14 heal14|빈 그릇의 투구
+278433|int9 crit1 ap38|맴도는 메아리의 실반지
+278434|bar46 sta10 int10 spi6 heal26 sp9|망령가죽 팔보호구
+278435|bar90 agi17 sta8 ap16|심연의 손목매듭
+278436|bar380 agi32 int21 rap24 crit1|빌린 살점의 다리보호구
+278438|bar271 sta19 int9 spi14 crit1 heal24 sp8|영혼의 자취 건틀릿
+278439|bar530 str17 sta15 def10 hit1|비석 발덮개
+278440||아랫숲의 토템
+278441|bar83 sta11 int19 hit1.4 sp21 heal21|꿈 없는 하늘의 견장
+278442|bar154 sta15 int22 crit1 heal24 sp8|가라앉은 어깨덮개
+278443|bar390 sta19 int15 crit1.5 sp30 heal30|고대 의회의 다리보호구
+278445|bar346 str9 sta19 def4 parry0.8|결속된 영혼의 완갑
+278447|dps51.59 str10 agi9 sta5|신성한 숲 탈와르
+278448|bar97 sta17 int18 spi19 heal64 sp21|자각몽의 다리보호구
+278449|bar210 agi31 sta20 hit1.3|잠들지 못하는 자의 튜닉
+278450|bar362 sta19 int24 spi15 crit1 heal35 sp12|망령교감자의 가면
+278451|bar643 sta20 int30 crit1 heal40 sp13|경계의 왕관
+278453|sta13 crit1 heal24 sp8|속삭이는 사슬 아뮬렛
+278454|dps34.12 sta6 sp98 heal98 spen3|천공가시 단검
+278455|bar74 sta18 int11 spi18 crit1 heal29 sp10|평온의 발등싸개
+278456|bar144 sta21 int11 heal24 sp8|뿌리결속자의 장화
+278457|bar171 sta21 int13 hit1.8 sp29 heal29 spen5|Starsong Circlet
+278458|bar195 str16 sta12 int11 sp9 heal9|자연의 섭리 팔보호구
+278461|dps51.25 sta8 hit1.3|세카레알라스 - 하늘을 부수는 칼날
+278463|bar74 int19 hit1.3 shadow36|비명걸음 끌신
+278464|bar134 str19 sta15 def10 hit1.1 exp0.8|고된 복무의 장갑
+278473|bar201 agi15 sta5 int13|갈라진 하늘의 팔보호구
+278474|bar693 sta15 int26 mp58 heal40 sp13|애도의 다리갑옷
+278475|str17 sta14 spi-5 hit0.5 exp1.1|회한의 목가리개
+278477|dps67.22 str17 agi25 sta19 int16|소를란드리스 - 천 가지 형상의 가지
+278480|bar141 agi21 sta19 crit1|숲추적자 발보호대
+278481|bar344 int20 mp54 heal55 sp18|마지막 개화의 어깨덮개
+278486|bar712 str26 agi16 sta19 crit1 exp1.3|필멸자 왕의 다리보호대
+278487||야생 신의 총애
+278488|bar180 str28 agi20 sta15 crit1.5 exp1|Thaloruun, Crown of the Wild King
+278496|bar298 str23 sta10 int15 crit1 nature19|별파괴자 건틀릿
+278497|bar125 str7 agi26 sta15 def12|고대의 번뇌 장식끈
+278498|sta10 int11 spi14 heal40 sp13|아스트라이아의 약속
+278499|bar208 agi19 sta12 int11 hit1|혈족 손목매듭
+278500|bar846 str26 sta23 int16 exp1.2 holy24|합일의 판금 갑옷
+278501|bar79 sta12 int12 spi11 heal37 sp12|Blackthorne Boots
+278502|bar97 agi15 sta11 hit1|Stillwind's Bindings
+278503|bar153 agi30 sta12|감춰진 자취의 장화
+278504||가랄리스의 악몽
+278505|bar50 sta15 spi13 heal42 sp14|잃어버린 자매들의 족쇄
+278506|str7 sta15 def4 exp1.1|뿌리와 별의 반지
+278507|bar370 sta17 def5 hit0.9 sp20 heal20|꿈감옥 족쇄
+278508|bar63 sta15 int21 spi10 heal33 sp11|마지막 선견자의 손등싸개
+278509|bar197 str23 agi18 sta15 hit1 crit1.5|빛 없는 하늘의 조끼
+278510|bar260 sta18 int10 hit1.4 sp20 heal20|천둥의 자취 손보호대
+278511|bar364 str23 agi10 sta22 int16|칼도레이 저항군 다리보호구
+278513|bar415 str14 sta21 def7 parry1|몰락한 왕국의 허리띠
+278514|bar50 str11 agi11 sta12 int11|지나간 왕좌들의 외투
+278519|sta10 int10 spi11 heal33 sp11|봉헌의 반지
+278520|bar92 sta17 int32 hit1 sp26 heal26|달빛 서기의 긴바지
+278524|bar338 sta20 crit0.5 ap58|달빛 수호자 전쟁투구
+278526|bar578 str17 sta13 int13 exp1 sp18 heal18|진아즈샤리의 견갑
+278537|bar495 str22 sta15 hit1.1 crit1|거대뿔 건틀릿
+278538|str8 sta18 def5 dodge1|엘룬의 서약
+278539|bar52 sta10 int10 hit1.1 sp19 heal19|천공의 장막
+278541|bar105 sta13 int23 sp30 heal30 spen5|속박 풀린 야수들의 조끼
+278542|bar90 sta7 int10 spi11 hit1 sp12 heal12|꿈수액 손목보호구
+278544|bar434 agi23 sta16 int22 hit1|야생송곳니 쇠사슬갑옷
+278545|bar337 sta12 int17 heal18 sp6|새벽꽃 팔보호구
+278546|sta13 crit1 sp15 heal15 spen3|전격씨앗 아뮬렛
+278547|str9 agi9 sta10 int8 sp14 heal14|밤의 사냥 인장
+278548|bar59 sta16 int10 spi10 heal44 sp15|무리어미의 장식띠
+278549|bar337 str23 sta10 hit0.5|왕권의 팔보호구
+278550|bar52 str7 sta21 def4 hit1|섭정의 장막
+278551|dps34.35 sta9 int5 spi11 heal184 sp61|어미의 부름
+278552|bar128 sta8 int14 sp18 heal18 spen8|영향력의 손장갑
+278553|bar380 agi26 sta20 int15 hit1|프레스톨의 발걸음
+278555|dps51.48 sta5 crit0.5 ap18|깊은흉터 손마디분쇄기
+278607|bar148 int10 hit2.1 sp26 heal26|서광의 견장
+278611|bar364 str26 sta18 int17|지독한 한기의 다리보호대
+278614|dps67.08 agi25 sta14 int24 crit1|지층쐐기
+278615|bar81 sta19 int18 hit1 sp29 heal29 spen3|공허한 여왕의 왕관
+278616|bar111 str13 sta14 int13 crit1 exp0.9|겨울가죽 허리끈
+278656|bar286 sta16 int13|설원질주자
+278657|bar323 sta13 int10 heal26 sp9|깊은우물 손목보호대
+278658|bar2645 block48 sta11 int11 hit1 sp19 heal19|수정 방벽 방패
+278659|bar59 sta16 int16 hit1 sp13 heal13|그물엮음 장식띠
+278660|bar154 str19 agi14 sta16 int11 hit0.5|쌍송곳니 어깨덧옷
+278661|dps67.06 str28 sta20 int16 holy13|헥스칼리버
+278662|bar100 sta26 int12 crit1 heal29 sp10|끝없는 광채의 의복
+278663|bar173 sta23 int13 crit1 sp28 heal28|둥근 보석을 박은 다리보호구
+278664|dps49.85 sta24 int32 crit1.5 heal184 sp61|교수대 가지
+278666|dps40.19 sta6 hit1.1 ap14|수정시위 뿔활
+278667|dps85.56 sta4 crit0.5 heal24 sp8|슬픔의 반영
+278668|dps34.17 sta8 int8 sp98 heal98 spen3|덩굴발톱
+278669|dps67.12 agi32 sta23 int15 hit1.5|검은아귀 절단도끼
+278913|sta12 int10 spi11 heal40 sp13|Umbrinoth's Heart
+278914|bar338 int24 spi23 heal55 sp18|수정심장 해골모자
+278916|bar445 sta7 int9 crit2 heal29 sp10|숨겨진 광휘의 허리보호대
+278918|bar260 str21 sta12 crit1|보석세공인의 손장갑
+278919|bar286 agi24 sta12 crit1|파동방랑자 장화
+278920|bar646 str25 sta20 block30 def9|산비탈 경계 다리갑옷
+278921|str11 int10 exp1 sp19 heal19|보랏빛 다이아몬드 반지
+278927|sta13 int8 def6 holy23|정화된 실반지
+278928|bar46 sta8 int9 mp54 frost21|마나흐름 팔보호구
+278929|bar167 sta14 int28 spi19 heal29 sp10|달안개 복면
+278930|bar141 agi26 sta16|고요한 수면의 성큼장화
+278931|bar434 sta12 int23 crit1.5 sp27 heal27|물에 잠긴 달의 가슴보호갑
+278932|bar674 str28 int12 crit1.5 holy26|역류의 다리갑옷
+278933|str17 sta10 crit1|성난 해일 펜던트
+278934|bar92 sta20 int10 hit1.5 crit1 sp21 heal21|공포로 자아낸 다리싸개
+278935|bar205 agi38 hit2 exp1.1|진홍빛 송곳니 조끼
+278936|bar167 str19 agi14 sta28 def10|공포어미의 복면
+278937|bar307 str22 sta14 int18|점멸걸음 발보호대
+278938|bar482 sta19 crit1 heal33 sp11|맹독죔쇠 건틀릿
+278939|sta10 ap30|매달린 실
+278942|bar326 sta21 int15 mp54 heal33 sp11|무덤비단 어깨덧옷
+278946|bar83 sta11 hit1.5 crit1 sp26 heal26|Deepburn Mantle
+278947|bar123 int16 spi16 heal53 sp18|선조의 손
+278958|bar173 str19 agi14 sta27 def10 exp1|큰곰 다리보호대
+278959|bar312 int11 hit1 sp28 heal28 spen5|하늘울음 어깨덮개
+278960|bar599 str21 sta23 crit1|검은아귀의 왕관
+278961|bar507 str18 sta19 exp1.3|대지진의 발덮개
+278962|bar50 agi18 sta10 hit1.3|불길털 모피
+278963||장로의 토템
+278964|bar107 sta19 sp30 heal30 spen6|달리사의 포옹
+278969||원초적 이끌림의 우상
+278975||역행하는 초시계
+278977|bar94 agi19 sta10 hit1.5|밤의 감시관 손목띠
+278988|bar286 sta12 hit1.2 crit1 sp23 heal23 spen4|Legionmaster's Handgrips
+278992|bar2468 block44 sta15 def6 dodge1|고분의 보루 방패
+279047|bar50 sta10 hit1 fire33|검은 궁정 손목띠
+279273|dps36.8 sta8 spi6 rap21|초호화 저격소총 마크 XVII
+279392|dps18.75|발광검
+279393|dps18.97|서리내림
+279448|sta17 crit1 bar117|피투성이 복면
+279473|int12 heal6 sp6 spi10 bar40|급조한 허리띠
+279482|bar161 sta12 int16 crit1 sp27 heal27|사악한 승천의 어깨덧옷
+279484|bar81 sta26 spi15 hit1 shadow37|일곱 번째 환영의 어깨망토
+279485|bar123 sta13 int20 crit1 sp18 heal18|속박 풀린 사념의 장갑
+279486|bar738 str24 sta21 hit1.3 crit1.5|왕조의 가슴보호갑
+279487|bar75 sta11 int10 spi24 heal35 sp12|초대 여사제의 어깨보호구
+279488|bar184 agi28 sta29 hit1|흑호 다리보호구
+279489|bar244 sta17 int15 sp25 heal25 spen3|별소환사 장식끈
+279490|bar643 sta33 int10 def7 sp30 heal30|선봉대 철갑투구
+279491|bar59 sta15 int12 spi22 heal29 sp10|수사슴교감자의 장식띠
+279492|bar298 sta15 int16 mp56 heal33 sp11|보슬비 장화
+279493|bar529 str24 sta12 def6|혹한울음의 지배
+279494|bar208 sta8 int7 crit1 sp23 heal23|메아리치는 돌의 완갑
+279495|bar100 sta10 int18 hit1 shadow54|압도적인 힘의 다리보호구
+279496|bar581 sta15 int14 heal66 sp22|혈족재봉사의 발덮개
+279497|bar268 str26 sta18 int12 hit0.8 sp9 heal9|야생군주의 전쟁허리띠
+279511|bar154 sta13 int12 armor110 heal22 sp7|뿌리비단 소매장식
+279512|str13 sta12 int10 sp13 heal13|야성의 허기 반지
+279513|dps29.72 sta11 int7 hit1 sp90 heal90|꿈의 경계
+279514|bar111 sta16 int24 mp54 heal24 sp8|봄의 물결 장식띠
+279515|bar338 agi27 sta19 int21|울부짖는 봉우리의 투구
+279516|bar364 sta24 int21 hit1 sp27 heal27|과성장 다리보호구
+279517|bar415 str24 sta11 crit1|서리 거인의 허리띠
+279518|str8 sta18 bar80 armor80 def8|놀드랏실의 수호물
+279824|str6 sta9 int8 crit0.5 bar328|코르크론 전투 건틀릿
+279857|dps29.31 spi7 ap14|크루그의 효자손
+279893|sta9 ap12|나마의 소중한 목걸이
+279901|str18 sta22 def8 bar566|원정대원의 다리갑옷
+279902|str18 sta22 def8 bar566|보강된 진창 다리보호대
+279904|sta19 heal15 sp15 crit0.5 bar274|수정 견갑
+279906|str9 sta14 int11 def7 bar120|강력한 발보호대
+279931|sta16 int19 heal29 sp10 bar71|실종된 연구원의 두건
+279932|sta16 int19 heal29 sp10 bar71|점액 차단 두건
+280027|heal40 sp13 spi21 crit1 bar657|왕의 포효 가슴갑옷
+280028|int14 holy18 crit1 bar410|심장불꽃 건틀릿
+280029|dps41.25 sta10 ap14 crit0.5|잉걸불날 초승달 도끼
+280045|sta11 heal12 sp12 ap18 bar45|위엄 있는 공포뿔 외투
+280061|sta10 ap20 hit0.9 bar274|가시벼슬 팔보호구
+280062|str6 agi6 sta6 int6 spi6 bar43|살점뚫이의 망토
+280067|agi17 sta12 dodge1 bar202|검은아귀 사슬 허리띠
+280081|sta13 crit0.5 bar56|풀죽은 덧신
+280082|dps49.02 int15 heal66 sp66 spi21 hit1.5|슬픔의 지팡이
+280083|dps29.29 sta4 ap8 crit0.5|진실의 눈 소총
+280084|agi20 sta15 hit1.5 bar338|펄볼그 갈비뼈 보호대
+280086|sta16 hit0.8 dodge1 bar373|여덟손가락 건틀릿
+280205|bar55 sta11 int11 spi6 heal33 sp11|야생의 위엄 망토
+280206|dps67.08 str27 sta25|심연방랑자 거대망치
+280207|dps51.5 agi14 sta9|Amalgamation Splitter
+280209|bar134 str13 agi22 sta12 crit1|빼앗긴 신성의 장갑
+280210|bar458 str21 sta21 int15 hit1 sp23 heal23|의식으로 벼린 가슴보호갑
+280211|bar356 str16 agi9 sta12 int9 holy13|빌린 힘의 팔보호구
+280213|sta10 int9 heal40 sp13|어둠에 물든 절정의 인장
+280450|sta23 int16 heal21 sp21 hit1.2 crit1.07 bar110|마나섬광 로브
+280451|sta14 int16 heal15 sp15 spi12 hit1.1 bar67|마나섬광 장갑
+280452|sta16 int13 heal28 sp28 bar74|마나섬광 장화
+280453|sta18 int22 heal23 sp23 spen5 spi11 bar97|마나섬광 바지
+280454|sta16 int14 heal16 sp16 spen4 hit1 bar80|마나섬광 어깨덧옷
+280455|sta19 int22 heal28 sp28 crit1.07 bar87|마나섬광 왕관
+280872|str19 agi22 sta23 hit1.7 bar188|섬뜩하게 꿰맨 바지
+280875|str14 agi16 sta17 crit1 bar131|섬뜩하게 꿰맨 장갑
+280876|str13 agi19 sta18 crit1 bar157|섬뜩하게 꿰맨 어깨덮개
+280877|str18 agi21 sta22 hit1.7 bar171|섬뜩하게 꿰맨 복면
+280878|agi24 sta16 hit1.3 bar144|섬뜩하게 꿰맨 장화
+280879|agi29 sta22 hit1.6 crit1 bar215|섬뜩하게 꿰맨 가슴보호구
+280882|sta15 int14 heal16 sp16 hit1 crit1 bar80|악마심장 어깨갑옷
+280883|sta23 int17 heal21 sp21 hit2.1 bar110|악마심장 로브
+280886|sta18 int21 heal22 sp22 spi12 hit1.3 bar97|악마심장 다리보호구
+280887|sta21 int18 heal22 sp22 spen4 hit1.1 bar87|악마심장 해골모자
+280888|sta17 int16 heal16 sp16 crit1 bar67|악마심장 장갑
+280889|sta22 int17 heal19 sp19 bar74|악마심장 장화
+280893|agi16 sta12 int15 spi8 crit1 bar279|야생추적자 건틀릿
+280894|agi17 sta13 int12 hit1.1 crit1 bar307|야생추적자 경갑
+280895|agi23 sta21 int22 crit1 bar401|야생추적자 다리보호대
+280896|agi29 sta21 int17 crit1 bar458|야생추적자 가슴보호갑
+280897|agi25 sta12 int11 crit1 bar335|야생추적자 어깨덮개
+280898|agi22 sta21 int20 crit1.07 bar362|야생추적자 투구
+280899|str17 agi14 sta16 exp1.2 bar495|영광의 건틀릿
+280900|str24 sta17 crit1 bar544|영광의 경갑
+280901|str26 agi17 sta27 hit1.1 bar712|영광의 다리갑옷
+280902|str22 sta23 hit1.9 exp1.7 bar814|영광의 가슴보호갑
+280903|str19 agi13 sta19 exp1 bar594|영광의 어깨보호구
+280904|str30 sta21 crit1.07 bar643|영광의 투구
+280905|str16 agi7 sta23 def10 bar495|영광의 손보호대
+280906|str15 sta23 exp0.8 def10 bar544|영광의 발덮개
+280907|str23 sta24 def12 parry1.07 bar712|영광의 다리보호대
+280908|str20 agi7 sta31 hit1.1 def10 bar814|영광의 가슴보호대
+280909|str15 sta24 exp1.2 def8 bar594|영광의 견갑
+280910|str17 sta32 exp1.3 def11 bar643|영광의 철갑투구
+280912|sta22 int16 heal39 sp13 spi16 crit1.07 bar110|신념의 로브
+280913|sta16 int14 heal26 sp9 spi13 mp55 bar67|신념의 손보호대
+280914|sta16 int24 heal29 sp10 bar74|신념의 장화
+280915|sta21 int18 heal37 sp12 spi22 bar97|신념의 다리보호구
+280917|sta17 int13 heal37 sp12 spi15 bar80|신념의 견갑
+280918|sta22 int21 heal41 sp14 spi15 bar87|신념의 후광
+280919|sta23 int17 heal24 sp24 hit1.9 bar110|신념의 의복
+280920|sta17 int13 heal15 sp15 spen6 bar67|신념의 장갑
+280921|sta16 int14 heal15 sp15 spi13 hit1 bar74|신념의 발보호대
+280922|sta23 int22 heal19 sp19 spi12 crit1 bar97|신념의 바지
+280923|sta16 int19 heal15 sp15 hit1.1 bar80|신념의 어깨덧옷
+280924|sta21 int18 heal28 sp28 hit1.3 bar87|신념의 왕관
+280925|str14 sta16 int13 heal15 sp15 hit1.1 bar495|정의의 건틀릿
+280926|str16 sta12 int11 heal16 sp16 crit1 bar544|정의의 경갑
+280927|str20 sta21 int20 heal13 sp13 crit1 bar712|정의의 다리보호구
+280928|str19 sta22 int17 heal15 sp15 exp1.6 bar814|정의의 가슴보호갑
+280929|str17 sta13 int13 heal12 sp12 hit1.1 bar594|정의의 어깨덮개
+280930|str22 sta18 int21 heal20 sp20 bar643|정의의 왕관
+280931|sta16 int24 heal29 sp10 bar495|정의의 장갑
+280932|sta16 int13 heal29 sp10 crit1 mp55 bar544|정의의 발보호대
+280933|sta22 int19 heal37 sp12 spi16 crit1 bar712|정의의 다리갑옷
+280934|sta21 int22 heal37 sp12 crit1.07 bar814|정의의 튜닉
+280935|sta17 int12 heal29 sp10 spi11 crit1 bar594|정의의 견장
+280936|sta22 int21 heal41 sp14 spi15 bar643|정의의 머리장식
+280937|sta28 int21 heal21 sp21 def7 blockp2 bar643|정의의 철갑투구
+280938|sta20 int15 heal21 sp21 def6 bar495|정의의 손보호대
+280939|sta22 int15 heal12 sp12 exp0.8 def5 bar544|정의의 발덮개
+280940|sta27 int23 heal13 sp13 hit1.4 def8 bar712|정의의 다리보호대
+280941|sta29 int20 heal16 sp16 def8 blockp2.2 bar814|정의의 가슴보호대
+280942|sta22 int15 heal12 sp12 def6 block12 bar594|정의의 견갑
+280944|sta17 int16 heal29 sp10 spi14 bar335|영혼소환사의 견장
+280945|sta16 int14 heal40 sp13 spi13 bar307|영혼소환사의 경갑
+280947|sta23 int22 heal29 sp10 spi15 crit1 bar401|영혼소환사의 바지
+280949|sta16 int24 heal29 sp10 bar279|영혼소환사의 건틀릿
+280950|sta23 int22 heal37 sp12 spi19 bar458|영혼소환사의 가슴보호갑
+280951|sta21 int18 heal34 sp11 spi17 mp55 bar362|영혼소환사의 보호모
+280952|str16 sta15 int12 heal14 sp14 hit1 bar279|영혼소환사의 손장갑
+280953|str17 sta11 int10 heal15 sp15 crit1 bar307|영혼소환사의 발보호대
+280954|str20 sta21 int17 heal13 sp13 crit1 bar401|영혼소환사의 다리보호구
+280955|str22 sta21 int20 heal13 sp13 crit1 bar458|영혼소환사의 갑옷
+280956|str16 sta17 int12 heal14 sp14 exp1.1 bar335|영혼소환사의 어깨덮개
+280957|str21 sta22 int13 heal21 sp21 exp0.8 bar362|영혼소환사의 왕관
+280958|sta16 int14 heal15 sp15 spi13 hit1 bar279|영혼소환사의 장갑
+280959|sta16 int13 heal28 sp28 bar307|영혼소환사의 장화
+280960|sta23 int22 heal32 sp32 bar401|영혼소환사의 킬트
+280961|sta22 int19 heal23 sp23 spi10 crit1 bar458|영혼소환사의 포옹
+280962|sta17 int16 heal16 sp16 crit1 bar335|영혼소환사의 어깨덧옷
+280963|sta22 int13 heal24 sp24 spen5 hit1 bar362|영혼소환사의 머리장식
+280965|sta17 int16 heal20 sp7 spi8 crit1 bar131|숲지기 손보호대
+280967|sta16 int24 heal29 sp10 bar144|숲지기 장화
+280971|sta23 int22 heal37 sp13 spi19 bar188|숲지기 다리보호대
+280974|sta23 int22 heal37 sp12 spi19 bar215|숲지기 가슴보호대
+280976|sta16 int14 heal29 sp10 spi13 mp54 bar157|숲지기 견갑
+280977|sta21 int18 heal34 sp11 spi17 mp55 bar171|숲지기 머리덮개
+280986|str19 sta25 def11 dodge1.08 bar171|숲지기 머리장식
+280987|str15 agi11 sta25 def8 bar157|숲지기 어깨덮개
+280988|str18 agi13 sta29 def8 bar215|숲지기 갑옷
+280989|str22 agi18 sta26 def8 bar188|숲지기 다리보호구
+280990|str17 sta21 hit0.8 def8 bar144|숲지기 발보호대
+280991|str17 sta21 exp1.1 def9 bar131|숲지기 건틀릿
+280992|str22 agi15 sta21 int20 bar171|숲지기 뿔투구
+280993|str17 agi10 sta21 int14 bar157|숲지기 어깨덧옷
+280994|str20 agi22 sta23 int15 bar215|숲지기 가죽옷
+280995|str21 agi16 sta23 int18 bar188|숲지기 킬트
+280996|str13 agi21 sta16 int8 bar144|숲지기 덧신
+280997|str14 agi16 sta17 int13 bar131|숲지기 반장갑
+280998|sta24 int21 heal19 sp19 spi14 hit1 bar171|숲지기 수도두건
+280999|sta16 int18 heal16 sp16 spen5 bar157|숲지기 어깨덧대
+281000|sta22 int19 heal19 sp19 spi17 hit1.3 bar215|숲지기 조끼
+281001|sta23 int22 heal23 sp23 spi15 bar188|숲지기 긴바지
+281002|sta16 int14 heal15 sp15 spi13 hit1 bar144|숲지기 디딤장화
+281003|sta17 int16 heal23 sp23 bar131|숲지기 손장갑
+281292|sta3 spi5|오누의 인내
+281308|dps31.21 str11 spi11|제임슨의 예비용 검
+281587|dps39.35 str5 sta11 def3|거대측면 약탈검
+281588|dps51.36 sta26 ap23 armor115|자연의 도태
+281598|sta12|녹슨울음의 낡은 목줄
+281599|spi5 ap25 bar39|해진 군기
+281628|dps34.5 str5 sta11|반다리온의 칼날
+281746|str7 def4 bar28|쿠르모크의 모피
+282005|int7 spi7 bar30|바닷물 어깨망토
+282009|agi17 sta12 bar122|훼손된 가죽 다리보호구
+282020|dps42.32 sta6 heal7|돌의 주시 마법봉
+282021|str7 sta13 bar421|드레드스콘의 어깨덮개
+282049|agi16 sta6 crit1 bar117|송장아귀의 복면
+282071|agi7 sta5 crit1 bar367|정강이 절단기
+282088|sta8 heal16 sp5|스몰더의 심장
+282094|spi-5 str16 agi15 bar137|블랙하트의 조끼
+282550|dps25.05 str5 agi5|전투 조정 스패너
+282568|fire15 spi11 bar41|불꽃섬광 손등싸개
+282631|sta5 int8 bar44|소로시안 발등싸개
+282632|dps39.66 str14|끓어오르는 지팡이
+282633|sta12 int12 shadow11 spi17 bar76|마스트로곤드의 사악한 화장복
+282706|sta12 sp8|썩어가는 고기
+284046|dps28.13 agi7 spi2|매마른심장의 찌르개
+284050|dps23.79 agi3|하이 엘프의 곡궁
+284061|str16 agi5 sta8 bar132|광전사의 가슴싸개
+284066|heal18 sp6 spi12 block37 armor1946|허스크의 껍질
+284070|dps53.37 sta11|드레드위스퍼의 손길
+284079|sta11 heal16 sp5 spi14|고위 성직자의 인장
+284086|str24 spi17 hit1.5 bar141|붉은십자군 사형집행인의 가면
+284091|agi11 sta11 bar292|붉은십자군 제련장인의 손목띠
+284097|sta13 spi6 hit1|늘 응시하는 누더기골렘의 눈
+284100|sta13 ap27 bar44|기수의 불굴 수의
+284104|heal12 sp12 spi8 bar33|이교도의 소매장식
+284105|str13 agi11 bar111|와일드해머 병사의 어깨덮개
+284157|dps37.1 agi9 sta5|순찰대 군주의 장검
+284158|str14 agi9 heal6 sp6 bar181|이끼껍질부족 장군의 요대
+284161|sta7 int14 bar52|썩어가는 살점의 발보호대
+284162|int8 mp55 hpr29 bar79|이끼껍질부족 의술사의 로브
+284197|sta8 def5 bar34|몽그레스의 가죽
+284199|agi16 bar109|검은울음의 복면
+284215|int16 heal20 sp20 spi18 bar165|고대 이끼 예복
+284228|sta-10 int13 crit0.5|더러운 액체가 든 병
+284262|str12 bar37|울부짖는 가죽
+284282|str11 agi8 sta6|여왕 근위병의 왕실 인장
+284283|dps31.1 sta5 int6 heal44 sp44|안틸로스의 뿔
+284667|dps17.69|화염에 그슬린 검
+284708|agi6 ap8|악마강타 문장
+284716|str18 sta10 exp1.2|반려자의 고리
+284843|sta15 exp0.5 bar106|튼튼한 곰가죽 다리보호대
+284850|dps37.34 sta15 int10 heal40 sp40|나가 시전자의 지팡이
+284866|agi10 hit0.5 bar33|천둥매 비늘 망토
+285063|str9 sta13 def6 bar343|검은혈족 전투장화
+285088|sta9 int12 bar58|수액 떨어지는 로브
+286408|dps49.81 str22 heal18 sp18 crit1|애도의 검
+286552|sp9 spi14 bar52|모래시전자의 어깨덧옷
+286570|str8 sta8 bar60|실리시드 살점 손목띠
+286571|agi16 int12 bar283|실리시드 갑옷
+286572|str10 heal5 sp5 bar33|오우거 시전용 망토
+286590|sta23 ap24 crit1 bar637|실리시드 여왕의 껍질
+286597|heal19 sp6 spi11|고요한 공기 고리
+286612|sta16 bar43|모래투성이 비단 장식띠
+286613|dps40.63 agi11 ap13|폭군 모쉬의 이빨
+286616|agi11 bar94|우두머리의 배회자
+286618|sta13 hit1 bar334|여왕의 보호대
+286640|sta23 int17 spen5 bar73|대여사제의 킬트
+286994|int8 hit0.5 bar25|너덜너덜한 키린 토 망토
+287009|sta12 ap33 bar115|황혼의 집행자의 다리보호구
+287011|agi17 sta12 int10 bar222|전투의 위장
+287015|dps41.2 str18 sta6 exp1.5|파격의 파쇄기
+287016|sta9 shadow13|어둠의 선견자 수정구
+287017|sta22 heal26 spi10 bar62|전도사의 주교모
+287018|sta15 heal11 sp11 hit1 bar47|복합 장갑
+287019|sta20 ap30 exp1 bar124|데피아즈단 집행자의 복면
+287020|str14 agi22 sta11 bar156|데피아즈단 집행자의 흉갑
+287022|str10 sta15 exp1 bar233|격리의 어깨덮개
+287023|sta8 spi7 def8 bar244|두드려 만든 소매장식
+287024|sta11 ap15 def5|수감의 징표
+287025|dps46.66 sta21 int21 heal62 sp62|여마력사의 첨탑
+287026|dps27.99 agi11|탈출 계획
+287029|int22 nature24 mp57 bar142|자연 수호자의 다리보호대
+287030|agi14 heal10 sp10 spi6 bar153|검은아귀 손목띠
+287031|agi17 int19 dodge0.83 bar301|창낚시꾼의 방수장화
+287033|str18 spi9 exp1 bar417|펄볼그 광전사의 장화
+287035|int13 heal11 sp11|악마 숭배자의 목걸이
+287037|int15 heal18 sp18 spi15 bar85|Shaper's Robe
+287038|heal22 sp7 spi17 hpr18 bar58|자연요법 발보호구
+287040|agi12 sta18 armor100 bar97|공룡 가죽 허리띠
+287044|agi9 sta14 ap11 bar43|포식자의 장막
+287045|dps40.19 sta8 spi8|고대 곡괭이
+287046|dps52.25 str25 spi16 hit1|수정탑 꼬챙이
+287076|dps31.21 str2 agi7|노글의 서슬칼
+287077|dps31.75 spi4 ap6|악마 파멸 나이프
+291869||야생 신의 축복
