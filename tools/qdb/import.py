@@ -550,6 +550,9 @@ try:
                 FN[(o['id'], k)] = ko
 except FileNotFoundError:
     pass
+WHO_KO = {}  # 주는·받는 사람 이름 중 게임 한글을 못 찾은 것 (우리가 옮김)
+if os.path.exists(os.path.join(OUT, 'quest-who-ko.txt')):
+    WHO_KO = dict(l.rstrip('\n').split('|', 1) for l in open(os.path.join(OUT, 'quest-who-ko.txt'), encoding='utf-8') if '|' in l and l[0] != '#')
 KX = {}
 try:
     for line in open(os.path.join(OUT, 'ko-extra.jsonl'), encoding='utf-8'):
@@ -611,6 +614,10 @@ for qid, q in sorted(QUEST.items()):
     r, _ = who(G('finishedBy'))
     obj_ko = text_list(kq[1]) if isinstance(kq, list) and len(kq) > 1 else ''
     obj = obj_ko or text_list(G('objectivesText'))
+    if 'no longer available within the game' in (obj or ''):  # 게임에서 없어진 퀘스트(내륙지·페랄라스 임무 36개, 2026-12-22)
+        skip['gone'] = skip.get('gone', 0) + 1
+        OTHER_Q.append(qid)
+        continue
     zone, cont = zone_name(G('zoneOrSort') or gz)
     if not zone and gz:
         zone, cont = zone_name(gz)
@@ -651,6 +658,9 @@ for qid, q in sorted(QUEST.items()):
         g[0] = FN[(qid, 'g')]
     if r and lat(r[0]) and (qid, 'r') in FN:
         r[0] = FN[(qid, 'r')]
+    for _w in (g, r):
+        if _w and _w[0] in WHO_KO:
+            _w[0] = WHO_KO[_w[0]]
     tasks = []
     tids = []  # 모으는 아이템 번호 (평판 반복 반납: 앱이 가방 개수와 맞춰 봄)
     ob = arr(G('objectives')) or []

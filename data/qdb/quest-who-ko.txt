@@ -1,0 +1,27 @@
+# 퀘스트를 주는·받는 사람/물건 이름 중 게임 한글을 아직 못 찾은 것 (우리가 옮김, 게임에서 확인하면 고치기) — tools/qdb/import.py 가 영어로 남은 칸에만 씀
+Alonso|알론소
+Jereman|제레만
+Aeonas|아이오나스
+Essene Villard|에센 빌라드
+Crystalline Tear|수정 눈물
+The Scarab Gong|스카라베 징
+Rugged Traveler|거친 여행자
+Red Bag|빨간 가방
+Flesh-Eating Lasher|살을 먹는 덩굴손
+Perfumed Note|향기 나는 쪽지
+Daewyn Songblade|데윈 송블레이드
+Mason Connery|메이슨 코너리
+Wanted: ORCS!|현상수배: 오크!
+Mysterious Deadmines Chest|수상한 죽음의 폐광 상자
+Mysterious Wailing Caverns Chest|수상한 통곡의 동굴 상자
+Battered Tackle Box|낡은 낚시 상자
+Ancient Hilt|고대의 칼자루
+Forlorn Necklace|쓸쓸한 목걸이
+Craftsman's Writ: Elixir of Wisdom|장인의 계약서: 지혜의 비약
+Craftsman's Writ: Lesser Mana Potion|장인의 계약서: 하급 마나 물약
+Craftsman's Writ: Elixir of Lesser Agility|장인의 계약서: 하급 민첩의 비약
+Craftsman's Writ: Dark Leather Tunic|장인의 계약서: 암색 가죽 튜닉
+Craftsman's Writ: Phoenix Pants|장인의 계약서: 불사조 바지
+Scorched Dwarf|그을린 드워프
+An Old Tombstone|오래된 묘비
+Ardin Grassman|아딘 그래스맨

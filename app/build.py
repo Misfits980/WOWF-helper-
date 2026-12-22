@@ -3104,6 +3104,26 @@ for _ix, _l in enumerate(items):
         _f[7] = str(_si1[_lab]); items[_ix] = '|'.join(_f); _nt1 += 1
 srcs = '\n'.join(_sl1)
 print('레이드 T1 세트', sum(len(v) for v in D_T1.values()), '가지 · 조각 번호', sum(1 for V in D_T1.values() for v in V for r in v[2] for x in r if x), '· 얻는 곳 붙임', _nt1)
+# 출처가 비어 있던 템·지금 포에버에서 못 얻는 템 (data/qdb/item-src-fix.txt)
+if (Q / 'item-src-fix.txt').exists():
+    _sl = srcs.split('\n'); _fx = {}
+    for _l in rd(Q / 'item-src-fix.txt').splitlines():
+        if not _l.strip() or _l.startswith('#'): continue
+        _c = _l.split('|'); _x = len(_c) > 2 and _c[1] == 'x'; _t = _c[2] if _x else _c[1]
+        _a, _, _b = _c[0].partition('-')
+        for _n in range(int(_a), int(_b or _a) + 1): _fx[_n] = (_x, _t)
+    _nf = 0
+    for _i, _l in enumerate(items):
+        _f = _l.split('|')
+        _r = _fx.get(int(_f[0])) if _f[0].isdigit() else None
+        if not _r or len(_f) < 10: continue
+        if _r[1] and not _f[7]:
+            if _r[1] not in _sl: _sl.append(_r[1])
+            _f[7] = str(_sl.index(_r[1])); _nf += 1
+        if _r[0]: _f[9] = 'x'
+        items[_i] = '|'.join(_f)
+    srcs = '\n'.join(_sl)
+    print('출처 채운 템', _nf)
 SRC_TXT = srcs + '\n'
 # 템의 다른 출처가 있으면 얼라이언스가 못 하는 퀘스트 출처는 뺌 (호드 퀘스트 · 포에버 퀘스트 자료에 없는 영어 이름 퀘스트)
 #   예: 블랙핸드의 팔찌 = 「For The Horde!」(호드) + 「사령관 드라키사스 처치」 → 얻는 곳 글에 호드 퀘스트가 먼저 보이던 것
@@ -3198,6 +3218,9 @@ def _npcko_q():
         for _ln in rd(qq).splitlines():
             try: _o = json.loads(_ln)
             except Exception: continue
+            for _k in ('g', 'r'):   # 주는 사람·받는 사람 (12/22)
+                _n = (_o.get(_k) or [None])[0]
+                if isinstance(_n, str) and re.match('[A-Za-z]', _n) and _npcko.get(_n.strip()): out[_n.strip()] = _npcko[_n.strip()]
             for _t in _o.get('t') or []:
                 for _x in (_t[2] if len(_t) > 2 and isinstance(_t[2], list) else []):
                     _n = (_x[0] if isinstance(_x, list) and _x else '')
