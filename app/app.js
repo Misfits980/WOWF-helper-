@@ -2280,7 +2280,7 @@ function onboard(){const d=ui.onb;const C=d.cls?D_CLS[d.cls]:null;const first=!D
   let h='<div class="hero"><div class="logo">⚔️</div><h1>와포 도우미</h1><p>와우 포에버 얼라이언스 레벨업·장비·퀘스트·던전 도우미</p></div>';
   if(!first)h='<header class="top"><button class="x" data-a="onb-x" aria-label="닫기">✕</button><b style="flex:1">새 캐릭터 만들기</b></header>';
   /* 처음 여는 기기(특히 홈 화면에 깐 앱): 다른 기기 기록을 한 번에 가져오기 */
-  if(first)h+='<div class="step card"><div class="q">📱💻 다른 기기에서 쓰던 기록이 있나요?</div><p class="note">다른 기기의 「내 캐릭터 → 휴대폰·컴퓨터 자동 연동」에서 <b>🔗 링크 복사</b>를 누른 뒤(카톡 「나와의 채팅」으로 받아 복사해도 돼요) 아래 버튼을 누르면 캐릭터·장비·끝낸 퀘스트를 그대로 가져와요.</p><button class="btn full" data-a="sypaste">📋 복사한 코드로 연결</button><input style="margin-top:6px" class="inp" autocomplete="off" autocapitalize="characters" placeholder="또는 연동 코드 직접 넣기 (예: t1234…-7K3Q…)" data-c="syjoin"><button class="btn ghost full" style="margin-top:6px" data-a="syjn">코드로 연결</button></div>';
+  /* 처음 오는 사람이 더 많아 한 줄로 접어 둠 — 예전엔 연동 코드 칸이 첫 화면 절반을 차지해 종족·직업 고르기가 화면 밖에 있었음 (2026-12-22) */if(first)h+='<details class="step card onbsy" data-tg="onbsy"'+(ui.onbsy?' open':'')+'><summary class="q">📱💻 다른 기기에서 쓰던 기록 가져오기<i class="cv"></i></summary><p class="note">다른 기기의 「내 캐릭터 → 휴대폰·컴퓨터 자동 연동」에서 <b>🔗 링크 복사</b>를 누른 뒤(카톡 「나와의 채팅」으로 받아 복사해도 돼요) 아래 버튼을 누르면 캐릭터·장비·끝낸 퀘스트를 그대로 가져와요.</p><button class="btn full" data-a="sypaste">📋 복사한 코드로 연결</button><input style="margin-top:6px" class="inp" autocomplete="off" autocapitalize="characters" placeholder="또는 연동 코드 직접 넣기 (예: t1234…-7K3Q…)" data-c="syjoin"><button class="btn ghost full" style="margin-top:6px" data-a="syjn">코드로 연결</button></details>';
   /* 공개용: 명단이 길면 이름 찾기 + 맞는 것만 (armPick) */
   if(Object.keys(ARM).some(armOkK))h+='<div class="step card"><div class="q">⚔️ 전투정보실에서 불러오기</div><p class="note">명단에 있으면 누르기만 하면 종족·직업·레벨·장비가 채워져요. 전문화만 골라 주세요.</p>'+armPick('onb-arm',d.arm)+'</div>';
   h+='<div class="step"><div class="q"><span>1</span>캐릭터 이름 <small class="mute">(안 써도 돼요)</small></div><input class="inp" maxlength="12" placeholder="예: 용현사제" value="'+esc(d.name)+'" data-c="onb-name"></div>';
@@ -4717,7 +4717,7 @@ function nowCard(c,S){let P=nowPlan(c,S);const PS=planStats(c,P);const all=PS.al
 /* ===== 퀘스트 검색 ===== */
 function qSearchHtml(c,q){const nq=q.replace(/\s+/g,'');if(nq.length<1)return '';
   if(!QDB){qdbLoad();return ldNote('qdb','퀘스트 자료를 불러오는 중…')}
-  const L=c.lv;const hit=s=>(s||'').replace(/\s+/g,'').includes(nq);const R=[];
+  const L=c.lv;/* 줄임말도 전체 검색과 같게(줄팔·스솔·가덤) */const AL=[nq,...gsAlt(gsK(q))];const hit=s=>{const t=(s||'').replace(/\s+/g,'');return !!t&&(t.includes(nq)||AL.some(a=>a&&gsK(t).includes(a)))};const R=[];
   for(const x of QDB.values()){if(!qdbOk(c,x))continue;const a=hit(x.n)||(x.na||[]).some(hit),b=x.g&&hit(x.g[0]),z=hit(x.z);if(!(a||b||z))continue;
     R.push({x,sc:(x.n.replace(/\s+/g,'').startsWith(nq)?0:a?1:b?2:3)*100+Math.abs((x.lv||L)-L)})}
   /* 퀘스트 번호(예: 947)로도 찾기 — 그 번호 퀘스트를 맨 앞에 (내 캐릭터가 받을 수 있는 것만, 이름 찾기와 같은 기준) */
@@ -4727,12 +4727,16 @@ function qSearchHtml(c,q){const nq=q.replace(/\s+/g,'');if(nq.length<1)return ''
   const DH=DGS.filter(d=>hit(d.ko)||(d.en||'').toLowerCase().replace(/\s+/g,'').includes(nq.toLowerCase())).slice(0,5);
   const IH=nq.length<2?[]:ITEMS.filter(it=>hit(it.nm)).map(it=>({it,u:usable(it,c),b:usable(it,c)?bestSlot(it,c):null})).map(x=>Object.assign(x,{now:x.u&&(x.it.ob||x.it.lv)<=L+3})).sort((x,y)=>(y.now-x.now)||(y.u-x.u)||(((y.b||{}).g||0)-((x.b||{}).g||0))||(Math.abs(x.it.lv-L)-Math.abs(y.it.lv-L))).slice(0,8);
   let ex='';
+  /* 레이드·우두머리·내 기술은 전체 검색과 같은 줄을 그대로 — 예전엔 퀘스트 탭에서 「야생왕」·「오닉시아」를 치면 아무것도 안 나왔음 (2026-12-22) */
+  const GF=gsFind(c,q),GX=GF.dg.filter(x=>x.t).slice(0,6).concat(GF.sk.slice(0,4)),GN=Object.values(GF).reduce((n,a)=>n+a.length,0);
+  const all='<button class="gsmore qsall" data-a="gsall" data-k="'+esc(q)+'">🔎 「'+esc(q)+'」 전체 검색으로 보기'+(GN?' · '+GN+'개':'')+' ›</button>';
   if(DH.length)ex+='<p class="mute sr">던전 '+DH.length+'개</p><div class="srl">'+DH.map(d=>{const S=dgState(c,d);return '<button class="srow" data-a="dgo" data-k="'+d.slug+'"><span class="qlv '+lvCls(d.fit||d.lo,L)+'">'+d.lo+'</span><span class="t"><b>🏰 '+esc(d.ko)+'</b><span>'+d.lo+'–'+d.hi+'레벨 · '+esc(d.loc||'')+(S.Q.length?' · 퀘스트 '+S.done.length+'/'+S.Q.length:'')+'</span></span></button>'}).join('')+'</div>';
   if(IH.length)ex+='<p class="mute sr">장비 '+IH.length+'개'+(IH.length>=8?' (나한테 맞는 순 8개)':'')+'</p><div class="srl">'+IH.map(({it,u,b})=>'<button class="srow" data-a="'+(b&&b.g>.01?'cmpq':'info')+'" data-k="'+(b&&b.g>.01?b.s+':'+it.id:it.id)+'"><span class="sric">'+itIcon(it)+'</span><span class="t"><b class="q'+it.q+'">'+esc(it.nm)+'</b><span>'+esc((SL_KO[it.sl]||'')+(it.lv<=1&&it.ob>1?' · '+it.ob+'레벨쯤 얻음':it.lv>0?' · Lv '+it.lv:'')+(u?'':' · 못 씀')+' · '+srcTxt(it,1))+'</span></span>'+(PVE?(v=>v?'<em class="gvt '+v.k+'">'+esc(v.t)+(v.k==='wear'&&b?' +'+Math.round(b.g):'')+'</em>':'')(gearVerdict(c,it)):b&&b.g>.01?'<em class="g">+'+Math.round(b.g)+'</em>':'')+'</button>').join('')+'</div>';
+  const exG=GX.length?'<p class="mute sr">레이드·우두머리·기술 '+GX.length+'개</p><div class="srl gsl">'+GX.map(x=>x.h).join('')+'</div>':'';
   const exD=DH.length?ex.slice(0,ex.indexOf('<p class="mute sr">장비')>=0?ex.indexOf('<p class="mute sr">장비'):ex.length):'';const exI=ex.slice(exD.length);const QN=IH.length?15:40;
-  if(!n)return ex+(ex?'':'<p class="empty-st">"'+esc(q)+'"(으)로 찾은 퀘스트·던전·장비가 없어요.</p>');
+  if(!n)return ex+exG+(ex||exG?'':'<p class="empty-st">"'+esc(q)+'"(으)로 찾은 퀘스트·던전·장비가 없어요.'+(GN?' 아래 단추를 누르면 다른 곳에서 찾은 '+GN+'개가 나와요.':'')+'</p>')+(GN?all:'');
   return exD+'<p class="mute sr">퀘스트 '+n+'개 찾음'+(n>QN?' · 가까운 레벨 '+QN+'개만':'')+'</p><div class="srl">'+R.slice(0,QN).map(({x})=>{const d=mqDone(c,x);
-    return '<button class="srow'+(d?' done':'')+'" data-a="qopen" data-k="'+x.id+'"><span class="qlv '+lvCls(x.lv,L)+'">'+(x.lv||'?')+'</span><span class="t"><b>'+esc(x.n)+'</b><span>'+esc(x.z||'')+(x.g&&x.g[0]?' · '+esc(x.g[0]):'')+(x.m>L?' · 🔒'+mTxt(x):'')+'</span></span>'+(d?'<span class="ok">✓</span>':'')+'</button>'}).join('')+'</div>'+exI}
+    return '<button class="srow'+(d?' done':'')+'" data-a="qopen" data-k="'+x.id+'"><span class="qlv '+lvCls(x.lv,L)+'">'+(x.lv||'?')+'</span><span class="t"><b>'+esc(x.n)+'</b><span>'+esc(x.z||'')+(x.g&&x.g[0]?' · '+esc(x.g[0]):'')+(x.m>L?' · 🔒'+mTxt(x):'')+'</span></span>'+(d?'<span class="ok">✓</span>':'')+'</button>'}).join('')+'</div>'+exG+exI+all}
 /* ===================== 📍 지도로 퀘스트 보기 (대륙 지도: wowf.io 지도 그림) ===================== */
 /* 지역 좌표(%) → 대륙 지도 좌표: [a,b,c,d] → x=a+b·X, y=c+d·Y (wowf.io 지점으로 맞춘 값, 오차 1픽셀 안) */
 const MAPZ={'그늘숲':[9543.8,12.96,7040.3,8.635],'타나리스':[2080.5,33.131,8515.3,22.092],'엘윈 숲':[9206.6,16.666,6186.9,11.112],'서부 몰락지대':[8495.7,16.808,6888,11.199],'붉은마루 산맥':[10750.7,10.426,6492.2,6.946],'모단 호수':[10900.9,13.242,4530,8.829],'황야의 땅':[10941.6,11.946,5203.3,7.952],'썬더 블러프':[1727.7,5.015,6104,3.34],'달의 숲':[2637.9,11.103,1620.1,7.383],'스톰윈드':[9117,8.338,6214.2,5.559],'가시덤불 골짜기':[8878.1,30.622,7736.9,20.421],'저습지':[10130.7,19.857,3407.1,13.229],'다르나서스':[565.3,5.089,781.4,3.39],'던 모로':[9078.9,23.643,4236.8,15.763],'서부 역병지대':[9743.5,20.65,760.3,13.757],'잊혀진 땅':[-55.9,21.58,5479.2,14.386],'아이언포지':[10286.4,3.8,4569.2,2.535],'텔드랏실':[144.8,24.444,16.9,16.289],'동부 내륙지':[10699.8,18.49,1672.2,12.313],'아라시 고원':[10359.9,17.28,2440,11.518],'힐스브래드 구릉지':[9432.3,15.352,2183.6,10.243],'알터랙 산맥':[9567.9,13.443,1656.5,8.951],'먼지진흙 습지대':[2444.4,25.196,6672,16.797],'어둠의 해안':[564.6,31.425,1696.1,20.958],'불모의 땅':[715.8,48.659,4921.8,32.438],'잿빛 골짜기':[1160.1,27.675,3452.8,18.454],'악령의 숲':[1187.9,27.602,2272,18.403],'여명의 설원':[2128.4,34.075,1600.1,22.719],'운고로 분화구':[1719.8,17.765,8560.3,11.836],'돌발톱 산맥':[418.8,23.426,4296.1,15.629],'페랄라스':[-636.2,33.36,6831.9,22.243],'버섯구름 봉우리':[2185.3,21.101,7599.4,14.089],'실리더스':[758,16.72,8556.2,11.146],'슬픔의 늪':[11011.1,11.008,6994.2,7.336],'저주받은 땅':[10538.7,16.104,7448.3,10.712],'멀고어':[786.9,29.517,5567.5,19.699],'오그리마':[3742.5,6.733,4604.4,4.492],'언더시티':[9523.9,4.622,1474.7,3.07],'아즈샤라':[3548.6,24.349,3132.2,16.226],'이글거리는 협곡':[10099.1,10.707,5304.2,7.137],'불타는 평원':[10072.6,14.051,5750.8,9.375],'티리스팔 숲':[8486.6,21.72,535.7,14.433],'동부 역병지대':[11026.6,20.657,604,13.763],'듀로타':[2921.6,25.31,4828.3,16.905],'은빛소나무 숲':[8287.4,20.169,1573.2,13.5],'셴드랄라스':[1004.4,9.84,6607.6,6.569],'강물터':[10852.1,23.271,5478.4,15.542],'죽음의 고개':[10343.8,12,7111.8,8]};
@@ -5933,12 +5937,16 @@ function prepOrd(c,St,done0,start,ends,fast,X){const net=trvNet(c);X=X||{};
     if(bj<0)bj=fj;/* 꽉 차서 갈 곳이 받기뿐이면 그대로(recStages가 그 받기를 빼고 몇 개 뺐는지 알려 줌) */if(bj<0)break;used[bj]=true;o.push(bj);cur=bj;lg+=dl[bj]}return o};
   /* 1~5곳 묶음 옮기기: 바뀌는 길(앞뒤 이음 3개)만 셈해 줄어드는 것만 끝까지 확인 — 예전엔 옮길 때마다 전체를 다시 세서 단계 150곳(하이잘 산)이면 1초 가까이 걸렸음 */
   const cc=(u,v)=>u<0?(v<0?0:T0[v]):v<0?TE[u]:T[u*n+v];
-  const polish=o=>{for(let pass=0;pass<(fast?4:8);pass++){let imp=false;
-    for(let a=0;a<o.length;a++)for(let len=1;len<=5&&a+len<=o.length;len++){const s0=o[a],s1=o[a+len-1],pv=a?o[a-1]:-1,nx=a+len<o.length?o[a+len]:-1;const save=cc(pv,s0)+cc(s1,nx)-cc(pv,nx);
-      const rest=o.slice(0,a).concat(o.slice(a+len));let done=false;
-      for(let b=0;b<=rest.length&&!done;b++){if(b===a)continue;const u=b?rest[b-1]:-1,v=b<rest.length?rest[b]:-1;const d=cc(u,s0)+cc(s1,v)-cc(u,v)-save;if(d>=-1e-6)continue;
-        const t=rest.slice(0,b).concat(o.slice(a,a+len),rest.slice(b));if(valid(t)){o=t;imp=true;done=true}}
-      if(done)break}if(!imp)break}return [o,cost(o)]};
+  /* 묶음을 옮길 수 있는 자리(앞 단계 뒤 ~ 뒤 단계 앞)를 먼저 구해 그 안에서만 찾음 — 결과는 같고, 예전엔 줄어드는 자리마다 새 줄을 통째로 만들어 처음부터 검사해서 레벨 단추가 느렸음 (2026-12-22) */
+  const sucL=P.map(()=>[]);preL.forEach((l,j)=>l.forEach(x=>sucL[x].push(j)));
+  const polish=o=>{const pos=new Int32Array(n),mark=()=>{for(let k=0;k<o.length;k++)pos[o[k]]=k};mark();
+    for(let pass=0;pass<(fast?4:8);pass++){let imp=false;
+    for(let a=0;a<o.length;a++){let lo,hi;for(let len=1;len<=5&&a+len<=o.length;len++){const s0=o[a],s1=o[a+len-1],pv=a?o[a-1]:-1,nx=a+len<o.length?o[a+len]:-1;const save=cc(pv,s0)+cc(s1,nx)-cc(pv,nx);
+      /* lo~hi: 묶음을 뺀 줄(rest)에서의 자리 */lo=0;hi=o.length-len;for(let k=a;k<a+len;k++){for(const x of preL[o[k]]){const q=pos[x];if(q<a&&q+1>lo)lo=q+1}for(const x of sucL[o[k]]){const q=pos[x];if(q>=a+len&&q-len<hi)hi=q-len}}
+      const rs=b=>b<a?o[b]:o[b+len],rl=o.length-len;let done=false;
+      for(let b=lo;b<=hi&&!done;b++){if(b===a)continue;const u=b?rs(b-1):-1,v=b<rl?rs(b):-1;const d=cc(u,s0)+cc(s1,v)-cc(u,v)-save;if(d>=-1e-6)continue;
+        const rest=o.slice(0,a).concat(o.slice(a+len));const t=rest.slice(0,b).concat(o.slice(a,a+len),rest.slice(b));if(capOk(t)){o=t;mark();imp=true;done=true}}
+      if(done)break}}if(!imp)break}return [o,cost(o)]};
   let ord=null;
   if(n<=15){const F=1<<n;const dp=new Float64Array(F*n).fill(Infinity),par=new Int8Array(F*n).fill(-1);const pm=preL.map(l=>l.reduce((m,j)=>m|(1<<j),0));
     for(let j=0;j<n;j++)if(!pm[j])dp[(1<<j)*n+j]=T0[j];
@@ -8586,8 +8594,9 @@ function learnView(c,C,L){if(!WLD)wldLoad();const R=rotSet(specOf(c));const ls=C
 /* 기술 한 레벨 줄: 새 기술은 크게(아이콘+이름), 랭크 올리기는 「랭크↑ N개」+아이콘만 — 누르면 이름 펼침. 내 운영에 쓰는 기술은 금테 */
 function rotSet(sp){if(!sp)return new Set();const t=[].concat(sp.rot||[],sp.early||[],sp.late||[]).map(r=>r[1]).join(' ');return new Set([...t.matchAll(/\[([^\]@*]+)/g)].map(m=>m[1].trim()))}
 /* 기술 줄을 누르면 설명이 펼쳐짐(ui.skd = 레벨|이름) — 예전엔 눌러도 아무 일도 없었음 */
-function skDesc(lv,l){return ui.skd===lv+'|'+l[1]?'<p class="skd">'+esc(l[6]||'설명 자료가 아직 없어요. 게임 기술책에서 확인해 주세요.')+'</p>':''}
-function skRow(lv,arr,L,R,cls){const at=l=>' data-a="skd" data-k="'+esc(lv+'|'+l[1])+'" aria-expanded="'+(ui.skd===lv+'|'+l[1])+'"';const nw=arr.filter(l=>l[3]),rk=arr.filter(l=>!l[3]);const dim=lv>L;ui.skx=ui.skx||{};const op=!!ui.skx[lv];
+const skKey=(lv,l)=>lv+'|'+l[1]+'|'+l[2];
+function skDesc(lv,l){return ui.skd===skKey(lv,l)?'<p class="skd">'+esc(l[6]||'설명 자료가 아직 없어요. 게임 기술책에서 확인해 주세요.')+'</p>':''}
+function skRow(lv,arr,L,R,cls){const at=l=>' data-a="skd" data-k="'+esc(skKey(lv,l))+'" aria-expanded="'+(ui.skd===skKey(lv,l))+'"';const nw=arr.filter(l=>l[3]),rk=arr.filter(l=>!l[3]);const dim=lv>L;ui.skx=ui.skx||{};const op=!!ui.skx[lv];
   rk.sort((a,b)=>(R.has(b[1])?1:0)-(R.has(a[1])?1:0));const mine=rk.filter(l=>R.has(l[1])).length;
   return '<div class="sk2 '+(cls||'')+(dim?' later':'')+'"><span class="lvb '+lvCls(lv,L)+'">'+lv+'</span><div class="m">'
    +nw.map(l=>'<button class="skn'+(R.has(l[1])?' my':'')+'"'+at(l)+'>'+(l[5]?'<span class="ic" style="background-image:url('+ICO(l[5])+')"></span>':'')+'<b>'+esc(l[1])+'</b><small>새 기술</small><i class="cv"></i></button>'+skDesc(lv,l)).join('')
@@ -9541,6 +9550,7 @@ function dtabTop(force){const t=document.querySelector('.tabs3');if(!t)return;co
 function rerender(keepScroll){/* 🔎 검색 창이 열려 있으면 결과만 (찾기 칸·폰 자판 그대로) */if(ui.sheet==='srch'&&document.getElementById('gsres')){gsPaint();return}const y=window.scrollY;const sh=document.querySelector('.sheet');const sy=sh?sh.scrollTop:0;const ae=document.activeElement;const fk=fKey(ae);const fi=fk?[...document.querySelectorAll('#app '+fk)].indexOf(ae):0;const kb=fk&&fVis(ae);
   render();if(keepScroll){window.scrollTo(0,y);vpFix()}const s2=document.querySelector('.sheet');if(s2&&keepScroll)s2.scrollTop=sy;
   if(s2&&!sh){if(kb){ui._fOpen=[fk,fi];const x=s2.querySelector('.x,button');if(x)try{x.focus({preventScroll:true})}catch(e){}}}else if(!s2&&sh&&ui._fOpen){const o=ui._fOpen;ui._fOpen=null;if(!fk||!fGo(fk,fi))fGo(o[0],o[1])}else if(fk&&document.activeElement===document.body)fGo(fk,Math.max(0,fi))}
+let lvT=0;/* 레벨 단추: 미뤄 둔 다시 그리기 */
 function setLv(c,v){v=Math.max(1,Math.min(60,parseInt(v,10)||c.lv));if(v!==c.lv){c.lv=v;save()}}
 
 /* ===================== 🔎 앱 전체 검색 (2026-12-18 사용자 「1번부터 5번 하고」 → ① 한 칸에서 템·퀘스트·던전·레이드·도안·재료·화면 찾기) =====================
@@ -9561,7 +9571,10 @@ function gsEnLoad(){if(GSE||GSEL||!dTry('gse'))return;GSEL=true;dGet('data/searc
 const gsSc=(k,q)=>!k||!q?-1:k===q?0:k.startsWith(q)?1:k.includes(q)?2:-1;
 const gsBest=(...a)=>{let b=-1;for(const v of a)if(v>=0&&(b<0||v<b))b=v;return b};
 /* 줄임말도 (마부 → 마법부여 · 기공 → 기계공학 …) · 띄어 쓴 말은 다 들어 있으면 맞음 (예: 「마부 손목」, 「손목 힘」) */
-const GS_AL=[['마부','마법부여'],['인챈트','마법부여'],['기공','기계공학'],['가세','가죽세공'],['재봉','재봉술'],['대장','대장기술'],['응치','응급치료'],['약초','약초채집']];
+const GS_AL=[['마부','마법부여'],['인챈트','마법부여'],['기공','기계공학'],['가세','가죽세공'],['재봉','재봉술'],['대장','대장기술'],['응치','응급치료'],['약초','약초채집'],
+  /* 던전·지역 줄임말 (2026-12-22) — 이름 앞 글자로 찾히는 것(놈리·스칼로·마라우 …)은 안 넣어도 됨 */
+  ['줄팔','줄파락'],['스솔','스트라솔름'],['혈장','혈투의전장'],['검나','검은바위나락'],['검탑','검은바위첨탑'],['붉십','붉은십자군'],['통동','통곡의동굴'],['가우','가시덩굴우리'],['가구','가시덩굴구릉'],['아탈','가라앉은사원'],['하정','하이잘정상'],
+  ['가덤','가시덤불골짜기'],['서역','서부역병지대'],['동역','동부역병지대'],['서몰','서부몰락지대'],['여설','여명의설원'],['악숲','악령의숲'],['불평','불타는평원'],['잿골','잿빛골짜기'],['붉마','붉은마루산맥']];
 const gsAlt=k=>{const a=[k];GS_AL.forEach(([f,t])=>{if(k.includes(f)&&!k.includes(t))a.push(k.split(f).join(t))});return a};
 function gsQ(q){const k=gsK(q);const t=String(q||'').trim().split(/\s+/).map(gsK).filter(Boolean);return {k,a:gsAlt(k),t:t.length>1?t.map(gsAlt):[]}}
 const gsM=(key,Q)=>{if(!key||!Q.k)return -1;let b=-1;for(const a of Q.a){const s=gsSc(key,a);if(s>=0&&(b<0||s<b))b=s}if(b>=0)return b;return Q.t.length&&Q.t.every(al=>al.some(x=>key.includes(x)))?2.5:-1};
@@ -9584,9 +9597,11 @@ function gsBuild(){if(GSI)return GSI;const RR=(typeof D_METH!=='undefined'&&D_ME
 function gsHl(nm,q){const s=String(nm||''),t=String(q||'').trim();const i=t?s.toLowerCase().indexOf(t.toLowerCase()):-1;return i<0?esc(s):esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+t.length))+'</mark>'+esc(s.slice(i+t.length))}
 const gsIc=u=>'<span class="gsi" style="background-image:url('+u+')"></span>';
 const gsEm=e=>'<span class="gsi e">'+e+'</span>';
-const GS_GR=[['go','🧭','화면'],['it','🗡️','장비'],['q','📜','퀘스트'],['dg','🏰','던전·레이드'],['rc','📘','도안·마부'],['mt','🧪','재료']];
+const GS_GR=[['go','🧭','화면'],['zo','🗺️','지역'],['it','🗡️','장비'],['q','📜','퀘스트'],['dg','🏰','던전·레이드'],['sk','✨','기술·특성'],['rc','📘','도안·마부'],['mt','🧪','재료']];
+/* 내 캐릭터가 받을 수 있는 퀘스트가 있는 지역 → 개수 (던전·직업·전문기술 묶음 이름은 뺌) */
+let _GSZ=null;function gsZones(c){const k=c.cls+'|'+c.race;if(_GSZ&&_GSZ.k===k&&_GSZ.q===QDB)return _GSZ.m;const m=new Map();for(const x of QDB.values())if(x.z&&MAPZ[zn(x.z)]&&qdbOk(c,x))m.set(zn(x.z),(m.get(zn(x.z))||0)+1);_GSZ={k,q:QDB,m};return m}
 /* 찾기: 그룹마다 [{s 맞은 정도, o 정렬 덤, h 줄 HTML}] */
-function gsFind(c,q){const Q=gsQ(q),k=Q.k;const out={go:[],it:[],q:[],dg:[],rc:[],mt:[]};if(!k)return out;const L=c.lv,lat=gsLat(q),I=gsBuild();if(lat)gsEnLoad();
+function gsFind(c,q){const Q=gsQ(q),k=Q.k;const out={go:[],zo:[],it:[],q:[],dg:[],sk:[],rc:[],mt:[]};if(!k)return out;const L=c.lv,lat=gsLat(q),I=gsBuild();if(lat)gsEnLoad();
   const row=(at,ic,nm,sub,rt,cls)=>'<button class="srow gsr'+(cls?' '+cls:'')+'" '+at+'>'+ic+'<span class="t"><b>'+nm+'</b><span>'+sub+'</span></span>'+(rt||'')+'</button>';
   /* 🧭 화면 */
   for(const g of gsGo(c)){const s=gsBest(...g.ks.map(x=>gsM(x,Q)));if(s<0)continue;
@@ -9601,18 +9616,24 @@ function gsFind(c,q){const Q=gsQ(q),k=Q.k;const out={go:[],it:[],q:[],dg:[],rc:[
     out.it.push({s,o:500,h:row('data-a="rlb" data-k="'+x.ri+':'+x.bi+'"',x.ic?gsIc(ICO(x.ic)):gsEm('🐉'),'<span class="qe">'+gsHl(x.nm,q)+'</span>',esc('레이드 템 · '+x.r.n+' · '+x.b.n+(x.sl?' · '+x.sl:'')),'<span class="gsgo">›</span>')})}
   /* 📜 퀘스트 (퀘스트 자료는 처음 찾을 때 받음) */
   if(QDB){const num=/^\d+$/.test(k)?+k:0;
-    for(const x of QDB.values()){if(!qdbOk(c,x))continue;let s=gsBest(gsM(gsK(x.n),Q),...(x.na||[]).map(a=>gsM(gsK(a),Q)));if(s<0&&x.g&&x.g[0]&&gsM(gsK(x.g[0]),Q)>=0)s=3;if(s<0&&num&&x.id===num)s=0;if(s<0)continue;const d=mqDone(c,x);
+    for(const x of QDB.values()){if(!qdbOk(c,x))continue;let s=gsBest(gsM(gsK(x.n),Q),...(x.na||[]).map(a=>gsM(gsK(a),Q)));if(s<0&&x.g&&x.g[0]&&gsM(gsK(x.g[0]),Q)>=0)s=3;if(s<0&&num&&x.id===num)s=0;/* 지역 이름으로도(「그늘숲」·「가덤」) — 예전엔 퀘스트 탭 검색만 지역을 봐서 전체 검색은 1개, 퀘스트 탭은 80개였음 */if(s<0&&gsM(gsK(x.z),Q)>=0)s=4;if(s<0)continue;const d=mqDone(c,x);
       out.q.push({s,o:(d?500:0)+Math.abs((x.lv||L)-L),h:row('data-a="qopen" data-k="'+x.id+'"','<span class="qlv gsi '+lvCls(x.lv,L)+'">'+(x.lv||'?')+'</span>',gsHl(x.n,q),esc((x.z||'')+(x.g&&x.g[0]?' · '+x.g[0]:'')+(x.m>L?' · 🔒'+mTxt(x):'')),d?'<span class="ok">✓</span>':'',d?'done':'')})}}
   else qdbLoad();
+  /* 🗺️ 지역: 누르면 그 지역 퀘스트 목록 */
+  if(QDB)for(const [z,n] of gsZones(c)){const s=gsM(gsK(z),Q);if(s<0)continue;out.zo.push({s,o:-n,h:row('data-a="goz" data-k="'+esc(z)+'"',gsEm('🗺️'),gsHl(z,q),'지역 퀘스트 '+n+'개 보기','<span class="gsgo">›</span>')})}
+  /* ✨ 내 직업 기술·특성: 누르면 특성 탭에서 설명까지 펼침 */
+  {const C=D_CLS[c.cls];if(C){const S=new Map();C.learns.forEach(l=>{if(l[4]&&l[4]!=='alliance'||l[7]&&l[7]!==c.race)return;const o=S.get(l[1]);if(!o)S.set(l[1],{l,f:l[0],n:1});else{o.n++;if(l[0]<=L||!o.l)o.l=l}});
+    S.forEach((o,nm)=>{const s=gsM(gsK(nm),Q);if(s<0)return;out.sk.push({s,o:o.f,h:row('data-a="gssk" data-k="l|'+o.l[0]+'|'+esc(nm)+'"',gsIc(ICO(o.l[5]||'inv_misc_questionmark')),gsHl(nm,q),esc('기술 · '+o.f+'레벨부터'+(o.n>1?' · '+o.n+'단계':'')),'<span class="gsgo">›</span>')})});
+    Object.entries(C.talents).forEach(([id,v])=>{const s=gsM(gsK(v[0]),Q);if(s<0)return;out.sk.push({s,o:100,h:row('data-a="gssk" data-k="t|'+esc(id)+'"',gsIc(TICO(v[3])),gsHl(v[0],q),esc('특성 · '+v[1]+' '+v[5]+'줄'),'<span class="gsgo">›</span>')})})}}
   /* 🏰 던전 · 🐉 레이드 · 우두머리 */
   for(const x of I.D){const d=x.d;const s=gsBest(gsM(x.k,Q),gsM(x.e,Q),x.l&&gsM(x.l,Q)>=0?3:-1);if(s<0)continue;
     out.dg.push({s,o:Math.abs((d.fit||d.lo)-L),h:row('data-a="dgo" data-k="'+d.slug+'"','<span class="qlv gsi '+lvCls(d.fit||d.lo,L)+'">'+d.lo+'</span>','🏰 '+gsHl(d.ko,q),esc(d.lo+'–'+d.hi+'레벨'+(d.loc?' · '+d.loc:'')+(d.en?' · '+d.en:'')),'<span class="gsgo">›</span>')})}
   for(const x of I.RA){const s=gsBest(gsM(x.k,Q),gsM(x.e,Q));if(s<0)continue;
-    out.dg.push({s,o:-1,h:row('data-a="rlb" data-k="'+x.ri+':-1"',gsEm('🐉'),'🐉 '+gsHl(x.r.n,q),esc('레이드 · 우두머리 '+(x.r.b||[]).filter(b=>b.n!=='일반 몹').length+(x.r.en?' · '+x.r.en:'')),'<span class="gsgo">›</span>')})}
+    out.dg.push({s,o:-1,t:'r',h:row('data-a="rlb" data-k="'+x.ri+':-1"',gsEm('🐉'),'🐉 '+gsHl(x.r.n,q),esc('레이드 · 우두머리 '+(x.r.b||[]).filter(b=>b.n!=='일반 몹').length+(x.r.en?' · '+x.r.en:'')),'<span class="gsgo">›</span>')})}
   for(const x of I.RB){const s=gsBest(gsM(x.k,Q),lat?gsM(x.e,Q):-1);if(s<0)continue;
-    out.dg.push({s:s+.5,o:0,h:row('data-a="rlb" data-k="'+x.ri+':'+x.bi+'"',gsEm('💀'),gsHl(x.b.n,q),esc(x.r.n+' 우두머리 · 떨구는 템 '+(x.b.i||[]).length+'개'),'<span class="gsgo">›</span>')})}
+    out.dg.push({s:s+.5,o:0,t:'b',h:row('data-a="rlb" data-k="'+x.ri+':'+x.bi+'"',gsEm('💀'),gsHl(x.b.n,q),esc(x.r.n+' 우두머리 · 떨구는 템 '+(x.b.i||[]).length+'개'),'<span class="gsgo">›</span>')})}
   for(const x of I.DB){const s=gsM(x.k,Q);if(s<0)continue;
-    out.dg.push({s:s+.5,o:Math.abs((x.d.fit||x.d.lo)-L),h:row('data-a="dgo" data-k="'+x.d.slug+'"',x.img?gsIc(x.img):gsEm('💀'),gsHl(x.n,q),esc(x.d.ko+' 우두머리 · '+x.d.lo+'–'+x.d.hi+'레벨'),'<span class="gsgo">›</span>')})}
+    out.dg.push({s:s+.5,o:Math.abs((x.d.fit||x.d.lo)-L),t:'b',h:row('data-a="dgo" data-k="'+x.d.slug+'"',x.img?gsIc(x.img):gsEm('💀'),gsHl(x.n,q),esc(x.d.ko+' 우두머리 · '+x.d.lo+'–'+x.d.hi+'레벨'),'<span class="gsgo">›</span>')})}
   /* 📘 도안·마부 · 🧪 재료 (목록은 검색 창을 처음 열 때 받음) */
   if(GSX){const ER=lat&&GSE?GSE.r:null,EM=lat&&GSE?GSE.m:null;const PK=id=>typeof PROFS!=='undefined'&&PROFS.find(p=>p.id===id);const my=new Set(c.profs||[]);
     for(const x of GSX.R){const s=gsBest(gsM(x.k,Q),ER?gsM(ER.get(x.pf+'|'+x.nm),Q):-1);if(s<0)continue;if(!AHCR)ahCraftLoad();if(!ENCH)enchLoad();if(gsPfQ(x)===null)continue;const P=PK(x.pf);
@@ -9641,7 +9662,7 @@ function gsRes(c){const q=(ui.gsq||'').trim();
   /* 그룹 순서: 이름이 딱 맞거나 이걸로 시작하는 게 있는 그룹 먼저 */
   const G=GS_GR.filter(g=>F[g[0]].length).map((g,i)=>({g,i,b:Math.min(F[g[0]][0].s,2)})).sort((a,b)=>a.b-b.b||a.i-b.i).map(x=>x.g);
   let h='<div class="chips gsfc"><button class="chip'+(f==='all'?' on':'')+'" data-a="gsf" data-k="all">전체 <em>'+tot+'</em></button>'+G.map(g=>'<button class="chip'+(f===g[0]?' on':'')+'" data-a="gsf" data-k="'+g[0]+'">'+g[1]+' '+g[2]+' <em>'+F[g[0]].length+'</em></button>').join('')+'</div>'+wait;
-  const N={go:3,it:4,q:4,dg:4,rc:4,mt:3};
+  const N={go:3,zo:3,it:4,q:4,dg:4,sk:4,rc:4,mt:3};
   (f==='all'?G:G.filter(g=>g[0]===f)).forEach(g=>{const A=F[g[0]];const n=f==='all'?N[g[0]]:Math.min(A.length,40+(ui.gsn||0));
     h+='<section class="gsg"><div class="gsgh"><span>'+g[1]+' '+g[2]+'</span><em>'+A.length+'</em></div><div class="srl gsl">'+A.slice(0,n).map(x=>x.h).join('')+'</div>'
       +(A.length>n?(f==='all'?'<button class="gsmore" data-a="gsf" data-k="'+g[0]+'">'+g[2]+' '+A.length+'개 모두 보기 ›</button>':'<button class="gsmore" data-a="gsn">'+(A.length-n)+'개 더 보기</button>'):'')+'</section>'});
@@ -9659,7 +9680,7 @@ function gsOpen(){const c=me();if(!c||ui.onb)return;ui.gsFrom=null;ui.sheet='src
 /* 누름: true면 여기서 끝, false면 원래 처리로 */
 function gsClick(a,k,b,c){
   if(a==='close'||a==='bg'){ui.gsFrom=null;return false}
-  if(ui.sheet==='srch'&&b.closest('.gsh')&&/^(info|qopen|mgo|dgo|rlb|chars|gspf|gsah)$/.test(a)){gsMemo();const sh=document.querySelector('.sheet');ui.gsY=sh?sh.scrollTop:0;
+  if(ui.sheet==='srch'&&b.closest('.gsh')&&/^(info|qopen|mgo|dgo|rlb|chars|gspf|gsah|goz|gssk)$/.test(a)){gsMemo();const sh=document.querySelector('.sheet');ui.gsY=sh?sh.scrollTop:0;
     if(a==='info'||a==='qopen')ui.gsFrom=(a==='info'?'info:':'q:')+k;else{ui.gsFrom=null;if(a==='mgo')ui.sheet=null}}
   if(!/^gs/.test(a))return false;
   if(a==='gsopen'){gsOpen();return true}
@@ -9669,6 +9690,9 @@ function gsClick(a,k,b,c){
   if(a==='gsrx'){try{localStorage.removeItem(LSK('wfh_gsr'))}catch(e){}gsPaint();return true}
   if(a==='gsf'){ui.gsf=k;ui.gsn=0;gsPaint();const sh=document.querySelector('.sheet');if(sh)sh.scrollTop=0;return true}
   if(a==='gsn'){ui.gsn=(ui.gsn||0)+60;gsPaint();return true}
+  if(a==='gsall'){ui.gsq=String(k||'');gsOpen();return true}
+  if(a==='gssk'){const p=String(k).split('|');ui.sheet=null;ui.gsFrom=null;ui.tab='class';if(p[0]==='t'){ui.csec='tal';ui.tsel=p.slice(1).join('|');const v=(D_CLS[c.cls].talents||{})[ui.tsel];if(v)ui.ttree=v[1]}else{ui.csec='learn';ui.skfa=1;const lv=+p[1],nm=p.slice(2).join('|');const l=D_CLS[c.cls].learns.filter(x=>x[0]===lv&&x[1]===nm).pop();if(l)ui.skd=skKey(lv,l);if(l&&!l[3]){ui.skx=ui.skx||{};ui.skx[lv]=true}}
+    render();window.scrollTo(0,0);setTimeout(()=>{const e=[...document.querySelectorAll('.skd,.tinfo')].find(x=>x.offsetParent);if(e)e.scrollIntoView({block:'center'})},60);return true}
   if(a==='gspf'){const i=String(k).indexOf('|'),pf=String(k).slice(0,i),nm=String(k).slice(i+1),x=GSX&&GSX.R.find(r=>r.pf===pf&&r.nm===nm);ui.sheet=null;ui.gsFrom=null;ui.tab='prof';ui.pf=pf;ui.pfq=(x&&gsPfQ(x))||nm;ui.pfFrom=null;ui.ahFrom=null;render();window.scrollTo(0,0);return true}
   if(a==='gsah'){const i=String(k).indexOf('|'),id=+String(k).slice(0,i)||null,an=id?ahNm(id):'';bagDbLoad();ahKoLoad();ui.sheet=null;ui.gsFrom=null;ui.tab='ah';ui.ahv='find';ui.ahq=an&&!/^아이템 \d+$/.test(an)?an:String(k).slice(i+1);ui.ahI=id;ui.ahN=0;ui.ahFrom=null;ui.pfFrom=null;render();window.scrollTo(0,0);return true}
   return false}
@@ -9709,7 +9733,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='cmpopen'){ui.cmpopen=ui.cmpopen===+k?null:+k;rerender(true);return}
   /* 막혔어요 창의 바로 가기 단추: 창을 닫고 그 화면으로 */if(ui.sheet==='stuck'&&/^(tab|goc|dgo|htab)$/.test(a)&&b.closest('.sheet')){ui.sheet=null;if(a==='htab'){ui.tab='home';ui.htab=k;render();setTimeout(()=>{const e=document.querySelector('.pvtab');if(e)e.scrollIntoView({block:'start'})},50);return}}
   if(a==='tab'){ui.ahFrom=null;ui.pfFrom=null;{const o=TABS.findIndex(t=>t[0]===ui.tab),n=TABS.findIndex(t=>t[0]===k);if(o>=0&&n>=0&&o!==n)ui._tin=n>o?'l':'r'}ui.tab=k;ui.amback=null;if(ui.amdgr){ui.amdgr=null;ui.am=null;ui.amstep=0}if(k==='quest'||k==='dungeon')qdbLoad();if(k==='dungeon')dggLoad();if(k!=='dungeon')ui.dg=dgRunOf(c)/* 떠나면 이 창에서 도는 던전(시작·보스 체크한 것)으로, 없으면 다시 추천 — 다른 칩(오래된 _s 칩 포함)을 잠깐 봤어도 */;render();window.scrollTo(0,0);const dc=document.querySelector('.dchips');if(dc){const on=dc.querySelector('.on');if(on)dc.scrollLeft=on.offsetLeft-20}return}
-  if(a==='lv-'||a==='lv+'){setLv(c,c.lv+(a==='lv+'?1:-1));rerender(true);return}
+  /* 숫자는 누르자마자, 나머지 화면은 손을 떼고 0.1초 뒤 한 번만 — 예전엔 누를 때마다 화면 전체를 다시 그려서 느린 폰에서는 숫자도 1초 넘게 늦게 바뀌었음 (2026-12-22) */
+  if(a==='lv-'||a==='lv+'){setLv(c,c.lv+(a==='lv+'?1:-1));const i=document.querySelector('.lvbox input');if(i)i.value=c.lv;clearTimeout(lvT);lvT=setTimeout(()=>{lvT=0;rerender(true)},100);return}
   if(a==='chars'){ui.sheet='chars';rerender(true);return}
   if(a==='imp'){ui.sheet='imp';rerender(true);if(!QDB)qdbLoad();return}
   if(a==='plan'){c.plan=k;ui.pz=null;save();rerender(true);return}
