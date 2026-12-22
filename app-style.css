@@ -5361,8 +5361,8 @@ details.mbx[open]>summary .cv{transform:rotate(180deg)}
 .rpr.alt{background:transparent;border-style:dashed}
 .rpck{width:28px;height:28px;border-radius:8px;border:2px solid var(--line);background:var(--panel2);color:var(--good);font-size:calc(16px*var(--fs,1));font-weight:800;line-height:1;padding:0}
 .rpr.on{border-color:rgba(95,209,107,.5)}.rpr.on .rpck{border-color:var(--good);background:rgba(95,209,107,.15)}.rpr.on .m b{color:var(--mute);text-decoration:line-through}
-.rpp{display:flex;flex-direction:column;align-items:flex-end;gap:1px;padding:4px 8px;border-radius:8px;border:1px solid rgba(232,192,106,.35);background:rgba(232,192,106,.08);color:var(--txt);font:inherit;white-space:nowrap}
-.rpp b{font-size:calc(13px*var(--fs,1));font-weight:600}.rpp small{font-size:calc(12px*var(--fs,1));color:var(--mute)}
+button.rpp,span.rpp{display:flex;flex-direction:column;align-items:flex-end;gap:1px;padding:4px 8px;border-radius:8px;border:1px solid rgba(232,192,106,.35);background:rgba(232,192,106,.08);color:var(--txt);font:inherit;white-space:nowrap}
+button.rpp b,span.rpp b{font-size:calc(13px*var(--fs,1));font-weight:600}button.rpp small,span.rpp small{font-size:calc(12px*var(--fs,1));color:var(--mute)}
 span.rpp{border-color:var(--line);background:none;font-size:calc(12px*var(--fs,1));color:var(--mute);padding:4px 6px}
 .rpsm span b{font-size:calc(14px*var(--fs,1))}.rpclr{margin:6px 0 2px}
 @media (min-width:900px){.rprep .rprl button{flex:0 1 auto}}
@@ -5450,7 +5450,7 @@ details[class="fold"]>summary::-webkit-details-marker,details[class="mfold"]>sum
 details[class="fold"]>summary::after,details[class="mfold"]>summary::after,details[class="mfold "]>summary::after,details.mfold.rdfo>summary::after,details.card.fold.setf>summary::after,details.card.fold.setcmp>summary::after,details.card.fold.statf>summary::after{content:'';position:absolute;right:6px;top:50%;width:7px;height:7px;margin-top:-6px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg)}
 details[class="fold"][open]>summary::after,details[class="mfold"][open]>summary::after,details[class="mfold "][open]>summary::after,details.mfold.rdfo[open]>summary::after,details.card.fold.setf[open]>summary::after,details.card.fold.setcmp[open]>summary::after,details.card.fold.statf[open]>summary::after{margin-top:-2px;transform:rotate(225deg)}
 .card.fold{padding-top:5px;padding-bottom:5px}.card.fold[open]{padding-bottom:12px}
-@media(max-width:759px){.krp .krg>:last-child:nth-child(odd),.urg>:last-child:nth-child(odd),.dgg2>:last-child:nth-child(odd),.mr2dgs>:last-child:nth-child(odd),.gcard .gkts>:last-child:nth-child(odd){grid-column:1/-1}}
+.dgg2>:only-child{grid-column:1/-1}@media(max-width:759px){.krp .krg>:last-child:nth-child(odd),.urg>:last-child:nth-child(odd),.dgg2>:last-child:nth-child(odd),.mr2dgs>:last-child:nth-child(odd),.gcard .gkts>:last-child:nth-child(odd){grid-column:1/-1}}
 .krp .krg>:only-child{grid-column:1/-1;display:flex;align-items:baseline;gap:8px}.krp .krg>:only-child small{margin-left:auto}
 .qwt.q6 button small{letter-spacing:-.6px}
 .dollf .armory{border-bottom:1px solid #4a3a22;border-radius:12px}
@@ -5470,6 +5470,7 @@ details[class="fold"][open]>summary::after,details[class="mfold"][open]>summary:
 .rdo .tg{border:0;background:none;padding:0;box-shadow:none}.rdo .tg::before,.rdo .tg::after{content:none}
 .bs2 details.rdfo{margin:0 12px}
 .por .emi{width:100%;height:100%;margin:0;border-radius:50%;box-shadow:none}
+.chip .n{margin-left:.35em}.sheet .chips>.chip{column-gap:5px}
 .gsbtn{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;width:42px;height:42px;padding:0;border-radius:50%;
 background:radial-gradient(circle at 50% 35%,#3a2c16,#120d08 75%);border:2px solid #8a6a2c;box-shadow:0 0 0 1px #000000,0 2px 6px rgba(0,0,0,.5);color:var(--mute)}
 .gsbtn:active{transform:scale(.95)}
