@@ -1,0 +1,142 @@
+/* ===================================================================
+   새 겉모습(2026-12-22 「한번 다 고쳐봐」) — 밤하늘 파랑 + 금
+   맨 마지막에 붙는 층. app/build.py 의 LOOK=False 로 통째로 뺄 수 있음(예전 모습: git 태그 look-before).
+   원칙: 그림은 화면 맨 위 하나 · 금테는 「지금 할 일」과 창에만 · 나머지 칸은 테 없이 면으로만 · 빨간 단추는 할 일에만
+   =================================================================== */
+:root{--bg:#0b111d;--panel:#131c2e;--panel2:#1b2740;--line:#24324f;--txt:#f3eddd;--mute:#a9b6cf;--gold:#ffd35a;--gold2:#c79a3a;
+  --night:11,17,29;--trim:linear-gradient(180deg,#f6dc94,#b98a34 48%,#7c5a1e);--r:12px;--r2:8px}
+html,body{background:#0b111d}
+body{background:radial-gradient(120% 60% at 50% 110%,rgba(38,62,112,.35),transparent 70%),#0b111d;background-attachment:fixed}
+
+/* ---------- 1. 맨 위 그림 ---------- */
+#app{position:relative}
+.scn{position:absolute;left:0;right:0;top:0;height:calc(252px + var(--sat,0px));z-index:0;pointer-events:none;background:#0b111d center 30%/cover no-repeat;
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 52%,transparent);mask-image:linear-gradient(180deg,#000 0,#000 52%,transparent)}
+.scn::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--night),.62),rgba(var(--night),.12) 42%,rgba(var(--night),.5))}
+#app.t-home .scn{height:calc(430px + var(--sat,0px));background-image:url(img/sc-home.webp);background-position:center 0}
+#app.t-gear .scn{background-image:url(img/sc-gear.webp)}
+#app.t-quest .scn{background-image:url(img/sc-quest.webp)}
+#app.t-dungeon .scn{background-image:url(img/sc-dungeon.webp)}
+#app.t-class .scn{background-image:url(img/sc-class.webp)}
+#app.t-prof .scn{background-image:url(img/sc-prof.webp)}
+#app.t-ah .scn{background-image:url(img/sc-ah.webp)}
+#app>.wrap{position:relative;z-index:1}
+.scnt{position:relative;z-index:1;margin:0;padding:14px 16px 12px;font:700 30px/1.1 var(--title);color:#fff3cf;text-shadow:0 2px 0 #060a13,0 0 22px rgba(6,10,19,.95),0 0 5px rgba(6,10,19,.9)}
+
+/* ---------- 2. 머리: 유닛 프레임 ---------- */
+.top{background:transparent;border-bottom:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;transition:background-color .18s,box-shadow .18s}
+.scd .top{background:rgba(var(--night),.97);box-shadow:0 1px 0 #6f5526,0 8px 18px rgba(0,0,0,.45)}
+.top .who{position:relative;padding:0}
+.top .who .ic{width:52px;height:52px;border:0;box-shadow:0 0 0 2px #0a0f1a,0 0 0 4px #d9b25a,0 0 0 5px #0a0f1a,0 6px 14px rgba(0,0,0,.55);z-index:1}
+.top .who .t{margin-left:-14px;padding:5px 14px 6px 22px;border-radius:0 8px 8px 0;background:linear-gradient(90deg,rgba(var(--night),.92),rgba(24,38,68,.86));box-shadow:inset 0 0 0 1px rgba(217,178,90,.38)}
+.top .who small{color:#c3cee4}
+.lvlab{color:#e6d3a0;text-shadow:0 1px 3px #000}
+.lvbox input{background:radial-gradient(circle at 50% 32%,#27406f,#0c1424 72%);border:2px solid #d9b25a;box-shadow:0 0 0 2px #0a0f1a,inset 0 2px 6px rgba(0,0,0,.7)}
+.lvbox button{border-radius:50%;background:rgba(var(--night),.82);border:1px solid #6c7fa6;color:#e9eefb;box-shadow:none}
+.gsbtn{background:rgba(var(--night),.82)!important;border:1px solid #6c7fa6!important;box-shadow:none!important}
+
+/* ---------- 3. 홈: 지금 할 일 ---------- */
+.hhero{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:78px 4px 4px;margin:0 0 14px}
+.hhero .hk{margin:0;font-size:13px;font-weight:700;color:#ffe49a;text-shadow:0 1px 4px #000}
+.hhero h2{margin:2px 0 4px;font:700 34px/1.14 var(--title);color:#fff6dc;text-shadow:0 2px 0 #060a13,0 0 26px rgba(6,10,19,.95),0 0 6px rgba(6,10,19,.8);text-wrap:balance}
+.hhero .hs{margin:0;font-size:14px;line-height:1.45;color:#e3e9f6;text-shadow:0 1px 4px #000,0 0 12px rgba(6,10,19,.9)}
+.hhero .hp{position:relative;width:100%;height:10px;margin:12px 0 0;border-radius:99px;background:rgba(6,10,19,.8);box-shadow:0 0 0 1px rgba(217,178,90,.55);overflow:hidden}
+.hhero .hp i{display:block;height:100%;border-radius:99px;background:linear-gradient(180deg,#fff0b8,#e9b63e 50%,#a87418)}
+.hhero .hgo{width:100%;min-height:52px;margin-top:14px;font:700 18px/1 var(--title);letter-spacing:.2px;border-radius:10px}
+.hhero .pvst,.hhero .hxl{width:100%;margin:14px 0 0}
+.hxl{position:relative;height:20px;border-radius:99px;background:rgba(6,10,19,.85);box-shadow:0 0 0 1px #33476f;overflow:hidden}
+.hxl i{position:absolute;inset:0 auto 0 0;background:linear-gradient(180deg,#b58bff,#6f3fc8 55%,#4a2596)}
+.hxl span{position:relative;display:block;text-align:center;font-size:12px;line-height:20px;font-weight:700;color:#fff;text-shadow:0 1px 2px #000}
+
+.hhero .pvst>b{display:none}
+/* 세 휘장: 둥근 메달 + 숫자 */
+.t-home .htiles{gap:0;margin:0 0 14px;padding:14px 0 12px;border-radius:14px;background:rgba(19,28,46,.86)}
+.t-home .htile{align-items:center;text-align:center;gap:0;padding:0 6px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0}
+.t-home .htile+.htile{box-shadow:-1px 0 0 #2c3d5f!important}
+.t-home .htile .hth{flex-direction:column;gap:7px}
+.t-home .htile .hth img{width:54px;height:54px;padding:10px;box-sizing:border-box;border-radius:50%;background:radial-gradient(circle at 50% 28%,#35548f,#14203a 70%);box-shadow:0 0 0 2px #0a0f1a,0 0 0 4px #c79a3a,0 0 0 5px #0a0f1a,0 5px 12px rgba(0,0,0,.45)}
+.t-home .htile .hth b{font-size:13px;font-weight:600;color:#c3cee4}
+.t-home .htile .hbig{font-size:26px;line-height:1.2;text-shadow:none}
+.t-home .htile .hbig i{color:#c3cee4;font-size:14px}
+.t-home .htile small{font-size:12px;color:var(--mute);width:100%}
+.t-home .htile.dim .hth img{filter:grayscale(.75) brightness(.85)}
+
+/* 만렙 여정: 길로 이어진 네 휘장, 둘레 = 진행 */
+.jny{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:14px 0 10px;position:relative}
+.jn3{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;border:0;background:none;color:var(--txt);font-family:inherit;cursor:pointer}
+.jn3+.jn3::before{content:'';position:absolute;top:29px;right:calc(50% + 34px);width:calc(100% - 68px);height:0;border-top:3px dotted #46597f}
+.jn3.dn+.jn3::before{border-top-style:solid;border-color:#c79a3a}
+.jn3 .rg{width:60px;height:60px;padding:4px;box-sizing:border-box;border-radius:50%;background:conic-gradient(#ffd35a calc(var(--p)*1%),#2b3b5c 0);margin-bottom:5px;transition:transform .12s}
+.jn3 .rg .ic{display:block;width:100%;height:100%;border-radius:50%;border:3px solid #0b111d;box-sizing:border-box;background-size:112%;background-position:center}
+.jn3:active .rg{transform:scale(.94)}
+.jn3 b{font-size:13px;line-height:1.25}
+.jn3 small{font-size:12px;color:var(--mute)}
+.jn3.nx .rg{box-shadow:0 0 0 3px rgba(255,211,90,.22),0 0 18px rgba(255,196,60,.5)}
+.jn3.nx b{color:var(--gold)}
+.jn3.dn .rg .ic{filter:saturate(.7) brightness(.8)}
+.jn3.dn small{color:#7fd58a}
+
+/* ---------- 4. 칸(카드): 테 대신 면 ---------- */
+.card{background:rgba(19,28,46,.94);border:0;border-radius:var(--r);box-shadow:inset 0 1px 0 rgba(160,190,255,.07)}
+.card>.hd{border-image:none;border-bottom:0;padding-bottom:0;margin-bottom:8px}
+.card>.hd h3,h3{font-size:18px;color:#ffe9b0;text-shadow:none}
+.more{color:#9fc1ff}.more b{color:var(--gold)}
+.card .card{background:none;box-shadow:none;padding:0}
+
+/* ---------- 5. 단추 ---------- */
+.btn{border-radius:8px;background:linear-gradient(180deg,#d0402b,#9a2414 46%,#651007);border:1px solid #e6c26a;color:#ffe9a8;box-shadow:inset 0 1px 0 rgba(255,214,170,.45),inset 0 -2px 0 rgba(0,0,0,.28),0 3px 8px rgba(0,0,0,.4)}
+.btn.ghost,.btn.sm.ghost{background:#1e2c49;border:1px solid #47608f;color:#dfe8fb;box-shadow:none;text-shadow:none}
+.chip{background:#1a2640;border:1px solid transparent;color:#d5deef;border-radius:99px;box-shadow:none}
+.chip.on{background:#ffd35a;border-color:#ffd35a;color:#1c1503;box-shadow:none;text-shadow:none}
+
+/* ---------- 6. 아래 메뉴: 휘장 줄 ---------- */
+@media (max-width:899.98px){
+.tabs{background:linear-gradient(180deg,rgba(20,31,54,.98),rgba(9,14,25,.99));border-top:0;box-shadow:0 -1px 0 #0a0f1a,0 -2px 0 #a37a2e,0 -10px 22px rgba(0,0,0,.45);overflow:visible}
+.tabs .in{padding:0 4px;box-sizing:border-box}
+.tabs button{color:#b4c0d8;padding:6px 0 7px;gap:3px}
+.tabs button .e,.tabs button.on .e{width:40px;height:40px;border-radius:50%;border:0;background:radial-gradient(circle at 50% 28%,#2a4272,#111b30 70%);box-shadow:0 0 0 1px #0a0f1a,0 0 0 2px #465a82;transition:transform .16s cubic-bezier(.3,1.5,.5,1)}
+.tabs button .e img{width:24px;height:24px}
+.tabs button.on{color:var(--gold)}
+.tabs button.on .e{transform:translateY(-9px) scale(1.16);background:radial-gradient(circle at 50% 28%,#4a72bd,#16264a 72%);box-shadow:0 0 0 2px #0a0f1a,0 0 0 4px #e0b550,0 0 16px rgba(255,205,90,.5)}
+.tabs button.on .e img{transform:none}
+}
+@media (min-width:900px){
+.tabs{background:linear-gradient(180deg,#121c31,#0a101c);border-right:0;box-shadow:1px 0 0 #a37a2e,10px 0 26px rgba(0,0,0,.35)}
+.tabs button .e{border-radius:50%;border:0;background:radial-gradient(circle at 50% 28%,#2a4272,#111b30 70%);box-shadow:0 0 0 1px #0a0f1a,0 0 0 2px #465a82}
+.tabs button{gap:16px;padding-left:12px}
+.tabs button.on{background:linear-gradient(90deg,rgba(74,114,189,.34),transparent);border-color:transparent}
+.tabs button.on .e{box-shadow:0 0 0 1px #0a0f1a,0 0 0 3px #e0b550}
+.scn{left:210px;height:320px;background-position:center 38%}
+#app.t-home .scn{height:470px;background-position:center 30%}
+.scnt{padding:18px 24px 14px;font-size:36px}
+#app.t-home .hhero{grid-column:1/-1;padding:96px 0 6px;max-width:640px}
+.hhero h2{font-size:46px}
+.hhero .hgo{width:auto;min-width:260px}
+}
+
+/* ---------- 상자 안의 상자 걷어내기 ---------- */
+.dollf,.dollf .armory,.amid .gsc{border:0;box-shadow:none}
+.dollf{background:rgba(19,28,46,.94)}
+.dollf .armory{background:radial-gradient(90% 60% at 50% 18%,rgba(62,98,170,.34),transparent 72%)}
+.amid .gsc{background:none}
+.qwin{border:1px solid #a37a2e;box-shadow:none;background:rgba(14,21,37,.96);border-radius:14px}
+.dql{border:0;background:none;padding:0;margin-bottom:14px}
+details.qf{border:0;box-shadow:inset 0 1px 0 rgba(160,190,255,.09);background:#1a2742;border-radius:10px}
+.bs2 .drr{border:0;border-radius:8px}
+.rall .zr,.rall .mv{border:0}
+.pfup,.pfnp,.pfq,.pftip{border-color:transparent}
+.inp,.ahsrch,textarea,input[type=text],input[type=search]{border-color:#3d5381}
+
+/* ---------- 고른 칸·양피지 위 글자 ---------- */
+.chip.on :is(b,small,em,i,span,u):not(.ic){color:inherit}
+.scroll2 .lnk,.parch .lnk,.qhd .rsk{color:#6d4a12}
+.scroll2 .efsrc,.scroll2.efsc .efsrc,.efsrc a,.scroll2 .stck,.stck{color:#5b431b}
+.qln.none,.qln .none{color:var(--mute)}
+.pr2.done .pl,.pr2.done .pl i{color:#2a1c04}
+.pflr.done,.tr2.done,.sk2.done{opacity:.75}
+.ahhm .d{color:#fff}
+.lvb,.lvt .lvb,.stupb{border-radius:8px!important}
+
+/* ---------- 7. 창(시트): 금테 ---------- */
+.sheet{background:linear-gradient(180deg,#17233c,#0d1423 34%);border:2px solid #b98a34;box-shadow:0 0 0 1px #060a13,0 -14px 44px rgba(0,0,0,.65)}
+@media (prefers-reduced-motion:reduce){.tabs button .e,.jn3 .rg{transition:none}}

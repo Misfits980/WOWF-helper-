@@ -3957,8 +3957,8 @@ def _norm_col(t):
         b = re.sub(r'(?<![\w&/])#([0-9a-fA-F]{3,8})\b', hx, b.group(0))
         return re.sub(r'(rgba?\()\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)', lambda m: m.group(1) + '%d,%d,%d' % _pal(tuple(int(m.group(i)) for i in (2, 3, 4))), b)
     return re.sub(r'\{[^{}]*\}', body, t)
-def _norm_css(t):
-    t = _norm_col(t)
+def _norm_css(t, col=True):
+    if col: t = _norm_col(t)
     f = lambda m: m.group(0) if _fstep(m.group(2)) is None else m.group(1) + str(_fstep(m.group(2))) + 'px'
     t = re.sub(r'(font-size:\s*)([\d.]+)px(?!/\*=)', f, t)
     t = re.sub(r'(font:\s*(?:(?:italic|normal|bold|[1-9]00)\s+)*)([\d.]+)px(?!/\*=)', f, t)
@@ -3977,6 +3977,15 @@ if (A / 'preview.css').exists():
 aver = hashlib.md5((app + css + ver).encode()).hexdigest()[:6]
 if pcss:
     css = css + '\n' + pcss
+# 새 겉모습 (2026-12-22 「한번 다 고쳐봐」): 색 옮기기(app/look.py) + 마지막 꾸밈(app/look.css). 되돌리려면 False
+LOOK = True
+if LOOK and (A / 'look.css').exists():
+    import sys as _sys; _sys.path.insert(0, str(A))
+    import look as _look
+    lcss = _norm_css(rd(A / 'look.css'), col=False)  # 새 남색은 팔레트에 맞추지 않음
+    lcss = re.sub(r'font-size:\s*([\d.]+)px', r'font-size:calc(\1px*var(--fs,1))', lcss)
+    lcss = re.sub(r'(font:\s*(?:(?:italic|normal|bold|[1-9]00)\s+)*)([\d.]+)px', r'\1calc(\2px*var(--fs,1))', lcss)
+    css = _look.retone(css, KEEP_PARCH := ('parch', 'scroll2', 'pfnow', 'sidev', 'amfp', 'sdc', 'mr2b', 'mr2st')) + '\n' + lcss
 # 화면 아래에 「사이트 업데이트 날짜」를 보여 줌. 내용이 그대로면 예전 날짜를 그대로 둠(자동 갱신 때 괜히 바뀌지 않게)
 #   (12/18부터 이 표시는 app-code.js 맨 위 주석에 있음 — 그 전 빌드는 index.html 안이라 둘 다 찾음)
 import datetime
@@ -4041,14 +4050,14 @@ _boot_err = "document.getElementById('app').innerHTML='<p class=boot>자료를 �
 html = f'''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#15130f">
+<meta name="theme-color" content="#0b111d">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="icon" href="img/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="와포 도우미"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>와포 도우미</title>
 <meta name="description" content="와우 포에버 얼라이언스 레벨업·장비·퀘스트·던전 도우미">
 <meta property="og:type" content="website"><meta property="og:site_name" content="와포 도우미"><meta property="og:title" content="와포 도우미"><meta property="og:description" content="와우 포에버 얼라이언스 레벨업·장비·퀘스트·던전·레이드 도우미"><meta property="og:url" content="https://misfits980.github.io/WOWF-helper-/"><meta property="og:image" content="https://misfits980.github.io/WOWF-helper-/img/icon-512.png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary">
 <link rel="preload" href="app-data.js?v={ver}" as="script"><link rel="preload" href="app-code.js?v={cver}" as="script">
-<style>html,body{{margin:0;background:#15130f;color:#ece6d8}}.boot{{padding:40px;text-align:center;color:#a59d8c}}</style>
+<style>html,body{{margin:0;background:#0b111d;color:#f3eddd}}.boot{{padding:40px;text-align:center;color:#a9b6cf}}</style>
 <link rel="stylesheet" href="app-style.css?v={sver}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap" media="print" onload="this.media='all'">
 </head>
@@ -4074,7 +4083,7 @@ print('index.html', len(html), 'app-code.js', len(code), 'app-more.js', len(more
 <meta http-equiv="refresh" content="0;url=../">
 <title>와포 도우미</title>
 <script>location.replace('../'+location.search+location.hash)</script>
-</head><body style="background:#15130f;color:#ece6d8;font-family:sans-serif;padding:30px">
+</head><body style="background:#0b111d;color:#f3eddd;font-family:sans-serif;padding:30px">
 <p>새 화면은 이제 실제 앱에 다 들어갔어요. <a href="../" style="color:#e8c06a">와포 도우미로 가기</a></p>
 </body></html>
 ''', encoding='utf-8')
