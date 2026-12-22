@@ -1008,6 +1008,9 @@ if(!quick)for(let r=0;r<60;r++){const U=upgrades(cv,L,M).filter(o=>!o.empty&&o.g
 const s0=eqScore(cv);let done=false;
 for(const o of U){const sv=Object.assign({},t.eq);t.eq[o.slot]=o.it.id;if(o.slot==='main'&&o.it.sl==='2h')delete t.eq.off;const g=eqScore(cv)-s0;Object.keys(t.eq).forEach(k=>delete t.eq[k]);Object.assign(t.eq,sv);
 if(g>.5){take(o);done=true;break}}
+if(!done){const ng=new Set(cv.nogo||[]),p1=p1Out(cv);const by=new Map();for(const [sl] of SLOTS){if(lock.has(sl)||!t.eq[sl]||offLocked(cv,sl))continue;for(const x of cands(cv,sl,L,M)){const o=setOfIt(x.it);if(!o||x.it.id===t.eq[sl]||x.it.sl==='2h'||ng.has(x.it.id)||p1(x.it)||!o.bon.some(b=>setBonSt(b)))continue;if(sl==='off'&&(IT.get(t.eq.main)||{}).sl==='2h')continue;if(!by.has(o))by.set(o,[]);by.get(o).push([sl,x.it])}}
+let best=null;for(const A of by.values())for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){if(A[i][0]===A[j][0]||A[i][1].id===A[j][1].id)continue;const sv=Object.assign({},t.eq);t.eq[A[i][0]]=A[i][1].id;let g=-1;if(!uqClash(t,A[j][1].id,A[j][0])){t.eq[A[j][0]]=A[j][1].id;if(!uqClash(t,A[i][1].id,A[i][0]))g=eqScore(cv)-s0}Object.keys(t.eq).forEach(k=>delete t.eq[k]);Object.assign(t.eq,sv);if(g>.5&&(!best||g>best.g))best={g,a:A[i],b:A[j]}}
+if(best){put(best.a[0],best.a[1].id);put(best.b[0],best.b[1].id);done=true}}
 if(!done)break}
 return P}
 function recGain(c){const k=JSON.stringify([c.eq,c.eqv,c.lv,c.cls,c.spec,c.race,c.tal,c.spec2,c.tal2,ui.dsp,ui.ifil,c.nogo,c.rwPick,c.mq,c.dq,c.fq,c.profs,c.profLv,c.gmode,c.hitT,c.bag,c.bank,!!QDB,RWD.size,ITEMS.length,SETV]);if(_RGN&&_RGN[0]===k)return _RGN[1];
@@ -1125,7 +1128,7 @@ function upAll(c,nowU,soonU,RL){
 const {rows,later}=RL||upRowsOf(c,nowU,soonU);
 const G=upPlaces(c,rows.filter(x=>!x.bag));const f=ui.upf&&G.find(g=>g.nm===ui.upf)?ui.upf:null;const fG=f?G.find(g=>g.nm===f):null;const inF=x=>!fG||fG.its.some(y=>y.it.id===x.it.id);
 let h='<div class="card ulist"><div class="ulh"><h3>⬆️ 바꿀 것 <small class="mute">'+rows.length+'칸'+(later.length?' · 곧 '+later.length+'칸':'')+'</small></h3><span class="mute">큰 순서 · 눌러서 자세히</span></div>';
-if(G.length>1)h+='<div class="upf"><button class="'+(f?'':'on')+'" data-a="upf" data-k="">전체</button>'+G.slice(0,6).map(g=>'<button class="'+(f===g.nm?'on':'')+(g.on?' rt':'')+'" data-a="upf" data-k="'+esc(g.nm)+'">'+g.ic+' '+esc(g.nm.replace(/ · \d+–\d+$/,'').replace(/^퀘스트 「(.+)」.*$/,'「$1」').replace(/^붉은십자군 수도원: /,'붉은십자군 '))+' <b>'+g.its.length+'</b></button>').join('')+'</div>'
+if(G.length>1)h+='<div class="upf"><button class="'+(f?'':'on')+'" data-a="upf" data-k="">전체</button>'+G.slice(0,6).map(g=>'<button class="'+(f===g.nm?'on':'')+(g.on?' rt':'')+'" data-a="upf" data-k="'+esc(g.nm)+'">'+g.ic+' <span class="upn">'+esc(g.nm.replace(/ · \d+–\d+$/,'').replace(/^퀘스트 「(.+)」.*$/,'「$1」').replace(/^붉은십자군 수도원: /,'붉은십자군 '))+'</span> <b>'+g.its.length+'</b></button>').join('')+'</div>'
 +(fG&&fG.a?'<button class="upgo" data-a="'+fG.a+'" data-k="'+esc(String(fG.k))+'">'+fG.ic+' '+esc(fG.nm)+' 보러 가기 ›</button>':'');
 const R=rows.filter(inF);
 const gw=x=>PV?'<div class="urg">'+x+'</div>':x;
@@ -1902,7 +1905,7 @@ const A=[...all.values()];return {P,sk,seg,all:A,tot:seg.reduce((s,x)=>s+x.cost,
 function ahSkillV(c,k,S){if(typeof PROFS==='undefined'||typeof pfShop!=='function')return '<p class="note">전문기술 자료를 불러오는 중…</p>';
 const L=PROFS.filter(p=>p.steps&&p.steps.length);const mine=L.filter(p=>(c.profs||[]).includes(p.ko)||pfSk(c,p).has);
 const P0=L.find(p=>p.id===ui.ahsk)||mine[0]||L[0];if(!P0)return '';
-let h='<div class="flt2 ahpf">'+mine.concat(L.filter(p=>!mine.includes(p))).map(p=>{const v=pfSk(c,p).v;return '<button class="'+(p===P0?'on':'')+'" data-a="ahsk" data-k="'+p.id+'">'+esc(p.ko)+(mine.includes(p)?' ★':'')+(v?' <small>'+v+'</small>':'')+'</button>'}).join('')+'</div>';
+let h='<div class="flt2 ahpf">'+mine.concat(L.filter(p=>!mine.includes(p))).map(p=>{const v=pfSk(c,p).v;return '<button class="'+(P0&&p.id===P0.id?'on':'')+'" data-a="ahsk" data-k="'+p.id+'">'+esc(p.ko)+(mine.includes(p)?' ★':'')+(v?' <small>'+v+'</small>':'')+'</button>'}).join('')+'</div>';
 const X=ahSkillCalc(c,k,S,P0);
 if(X.sk>=300)return h+'<div class="ahemp">'+pIco(P0.id)+'<b>'+esc(P0.ko)+' 300 다 올렸어요</b><small>이제 「팔면 이득」에서 남는 제작을 찾아보세요</small><button class="btn sm" data-a="ahv" data-k="craft">팔면 이득 보기</button></div>';
 const tot=X.tot;const nx=X.seg[0];
@@ -3975,7 +3978,7 @@ return '<div class="sk2 '+(cls||'')+(dim?' later':'')+'"><span class="lvb '+lvCl
 +(op?'<div class="skrl">'+rk.map(l=>'<button'+(R.has(l[1])?' class="my"':'')+at(l)+'>'+esc(l[1])+' <small>'+l[2]+'</small></button>').join('')+'</div>'+rk.map(l=>skDesc(lv,l)).join(''):''):'')
 +'</div></div>'}
 function profView(c){const sel=PROFS.find(p=>p.id===ui.pf)||PROFS[0];
-let h='<div class="kprof">'+PGRP.map(([g,ids])=>'<div class="kpg"><span class="kpl">'+g+'</span><div class="kpb">'+ids.map(id=>PROFS.find(p=>p.id===id)).filter(Boolean).map(p=>'<button class="'+(p===sel?'on':'')+'" data-a="pf" data-k="'+p.id+'">'+pIco(p.id)+esc(p.ko)+((c.profs||[]).includes(p.ko)?' ★':'')+'</button>').join('')+'</div></div>').join('')+'</div>';
+let h='<div class="kprof">'+PGRP.map(([g,ids])=>'<div class="kpg"><span class="kpl">'+g+'</span><div class="kpb">'+ids.map(id=>PROFS.find(p=>p.id===id)).filter(Boolean).map(p=>'<button class="'+(sel&&p.id===sel.id?'on':'')+'" data-a="pf" data-k="'+p.id+'">'+pIco(p.id)+esc(p.ko)+((c.profs||[]).includes(p.ko)?' ★':'')+'</button>').join('')+'</div></div>').join('')+'</div>';
 const myp=(c.profs||[]).includes(sel.ko);h+='<div class="card"><h3 class="pht">'+pIco(sel.id)+esc(sel.ko)+'<button class="btn sm '+(myp?'':'ghost')+' mypb" data-a="myprof" data-k="'+esc(sel.ko)+'">'+(myp?'★ 내 전문기술':'☆ 내 전문기술로')+'</button></h3>'+(sel.pair?'<p class="note">🤝 같이 하면 좋은 기술: <b>'+esc(sel.pair)+'</b></p>':'');
 h+='<div class="kranks">'+PROF_RANK.map(r=>'<span><b>'+r[0]+'</b>'+r[1]+'–'+r[2]+'<small>'+esc(r[3])+'</small></span>').join('')+'</div>';
 const myR=((c.profLv||{})[sel.ko]||[])[0];if(myR!=null)h+='<p class="pmy">내 숙련도 <b>'+myR+'</b> / '+(((c.profLv||{})[sel.ko]||[])[1]||'?')+' <small>게임에서 불러옴 · 지금 할 단계에 표시</small></p>';
@@ -4082,7 +4085,7 @@ function pfChH(S,sk){const X=S&&S[8];if(!X||!X.co)return '';const k=Math.max(sk,
 return '<span class="pfch '+cl+'">'+({o:'주황 · 만들 때마다 1점',y:'노랑 · 1점에 약 '+(1/p).toFixed(1)+'번',g:'초록 · 1점에 약 '+(1/p).toFixed(1)+'번',x:'회색 · 안 올라요'}[cl]||'')+'</span>'}
 function pfView(c){const P0=PROFS.find(p=>p.id===ui.pf)||PROFS.find(p=>(c.profs||[]).includes(p.ko))||PROFS[0];const P=pfRoute(P0);const HM=typeof PROFS_M!=='undefined'&&PROFS_M[P0.id];
 const mine=PROFS.filter(p=>(c.profs||[]).includes(p.ko)||pfSk(c,p).has);
-let h='<div class="kprof">'+PGRP.map(([g,ids])=>'<div class="kpg"><span class="kpl">'+g+'</span><div class="kpb">'+ids.map(id=>PROFS.find(p=>p.id===id)).filter(Boolean).map(p=>{const S=pfSk(c,p);return '<button class="'+(p===P?'on':'')+'" data-a="pf" data-k="'+p.id+'">'+pIco(p.id)+esc(p.ko)+(S.has?'<em class="pfn">'+S.v+'</em>':(c.profs||[]).includes(p.ko)?' ★':'')+'</button>'}).join('')+'</div></div>').join('')+'</div>';
+let h='<div class="kprof">'+PGRP.map(([g,ids])=>'<div class="kpg"><span class="kpl">'+g+'</span><div class="kpb">'+ids.map(id=>PROFS.find(p=>p.id===id)).filter(Boolean).map(p=>{const S=pfSk(c,p);return '<button class="'+(P&&p.id===P.id?'on':'')+'" data-a="pf" data-k="'+p.id+'">'+pIco(p.id)+esc(p.ko)+(S.has?'<em class="pfn">'+S.v+'</em>':(c.profs||[]).includes(p.ko)?' ★':'')+'</button>'}).join('')+'</div></div>').join('')+'</div>';
 const S=pfSk(c,P);const sk=S.v||0;const cap=pfCap(sk,S.mx);const ri=PF_CAP.indexOf(cap);const RK=PROF_RANK[Math.max(0,ri)];const myp=(c.profs||[]).includes(P.ko);
 h+='<div class="qwin pfw"><div class="pfwl"><div class="pfh">'+pIco(P.id)+'<span class="m"><b>'+esc(P.ko)+'</b><small>'+(S.has?esc(RK[0])+' 등급 · '+(S.g&&S.g>=S.m?'게임에서 불러옴':'직접 넣음'):'숙련도를 넣으면 지금 할 단계를 골라 줘요')+'</small></span>'
 +'<button class="btn sm '+(myp?'':'ghost')+' mypb" data-a="myprof" data-k="'+esc(P.ko)+'">'+(myp?'★ 내 것':'☆ 내 것으로')+'</button></div>'

@@ -358,6 +358,17 @@ def _setst(t):
     m = re.search(r'방패로 적의 공격을 방어할 확률이 ([\d.]+)%', t)
     if m:
         st['blockp'] = float(m.group(1))
+    # 기술 하나의 적중(「도발 및 도전의 외침의 적중률」·「별빛섬광의 적중률」)은 전체 적중이 아님 · 치명타가 근접/주문 한쪽만이면 한쪽만 (0을 같이 적어 앱이 양쪽으로 안 늘림) (2026-12-23)
+    if ('hit' in st or 'shit' in st) and not re.match(r'^(?:모든 공격의 |공격의 )?적중률', t):
+        st.pop('hit', None); st.pop('shit', None)
+    if 'crit' in st or 'scrit' in st:
+        v = st.get('crit') or st.get('scrit')
+        if re.match(r'^주문(?:이 |의 )', t):
+            st['crit'] = 0; st['scrit'] = v
+        elif re.match(r'^(?:근접 공격|근접 및 원거리 공격)의 ', t):
+            st['crit'] = v; st['scrit'] = 0
+        elif not re.match(r'^(?:모든 공격의 )?치명타', t):
+            st.pop('crit', None); st.pop('scrit', None)
     m = re.search(r'치유량이 최대 (\d+)만큼,\s*(?:주문 및 효과의 )?공격력(?:은|이)? 최대 (\d+)', t)
     if m:
         st['heal'] = int(m.group(1)); st['sp'] = int(m.group(2))

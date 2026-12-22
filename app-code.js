@@ -1,4 +1,4 @@
-/* vc38105 @12/23 01:45 */
+/* v3172c8 @12/23 02:29 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -11,7 +11,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/23 01:45';
+const BUILD='12/23 02:29';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -105,7 +105,7 @@ if(o.k===0){o.dg=(href||'').replace('dg:','').split('#')[0];const p=label.split(
 if(o.k===1)o.qn=label.replace(/^퀘스트 · /,'');
 return o});
 function normST(st){const h=Math.max(st.hit||0,st.shit||0),c=Math.max(st.crit||0,st.scrit||0);if(h){st.hit=st.shit=h}if(c){st.crit=st.scrit=c}return st}
-const ITEMS=D_ITEMS.split('\n').filter(Boolean).map(l=>{const f=l.split('|');const st={};for(const tok of (f[5]||'').split(' ')){const m=tok.match(/^(mp5|[a-z]+)(-?[\d.]+)$/);if(m)st[m[1]]=+m[2]}normST(st);
+const ITEMS=D_ITEMS.split('\n').filter(Boolean).map(l=>{const f=l.split('|');const st={};for(const tok of (f[5]||'').split(' ')){const m=tok.match(/^(mp5|[a-z]+)(-?[\d.]+)$/);if(m)st[m[1]]=+m[2]}normST(st);{ const o={13965:'scrit',13968:'crit'}[+f[0]];if(o)delete st[o]}
 return {id:+f[0],lv:parseInt(f[1])||1,est:/\?/.test(f[1]),nr:/!/.test(f[1]) ,sl:f[2],cs:f[3],q:f[4]||'c',st,eff:f[6]==='1',src:f[7]?f[7].split(';').map(Number):[],mask:+f[8],ph:f[9]||'',allow:f[10]?f[10].split(','):null,prof:f[11]||'',nm:f[12],ic:f[13]||''}}).filter(i=>i.lv<=60);
 const IT=new Map(ITEMS.map(i=>[i.id,i]));
 const WDM=new Map();if(typeof D_WDMG==='string')D_WDMG.split(';').forEach(x=>{if(!x)return;const f=x.split(',');WDM.set(+f[0],{lo:+f[1],hi:+f[2],spd:+f[3],src:f[4]})});
@@ -790,9 +790,20 @@ if(c&&c.cls==='rogue'&&(slot==='main'&&(c.spec==='assassination'||c.spec==='subt
 if(slot==='off'){if(it.sl==='1h'||(it.sl==='oh'&&it.cs!=='4.6'))return DW.has(c.cls)&&DWLV[c.cls]<=Math.max(lv||0,c.lv||1);return true}
 return true}
 function slotsFor(it,c){return SLOTS.filter(s=>fits(it,s[0],c)).map(s=>s[0])}
-function sc(it,slot,w,c){if(!it)return 0;let s=c?setGain(c,it,slot,w):0;for(const k in it.st){const v=it.st[k]; if(k==='bar'||k==='bare'){s+=v*(w.armor||0);continue}if(k==='armor'&&(it.st.bar!=null||it.st.bare!=null))continue; if(k==='ap'&&it.sl==='ra'&&!(w.dpsRanged>0)&&/^2\.(2|3|18|16)$/.test(it.cs||''))continue; if(k==='dps'){s+=v*dpsW(it,slot,w)+wpnK(it,slot,w);continue}s+=v*(w[k]||0)}return s}
+function capInt(fac,br,a,b){if(a===b)return 0;const lo=Math.min(a,b),hi=Math.max(a,b);const P=[lo,...br.filter(x=>x>lo&&x<hi).sort((x,y)=>x-y),hi];let v=0;for(let i=1;i<P.length;i++)v+=(P[i]-P[i-1])*fac((P[i]+P[i-1])/2);return b<a?-v:v}
+const hitBr=(h,c)=>h.phys&&isDW(c)?[h.cap-1,h.cap,dwCap(c)-1,dwCap(c)]:[h.cap-1,h.cap];
+const setHx=o=>!!o&&(o.hx!=null?o.hx:(o.hx=o.bon.some(b=>b[2]&&(b[2].hit||b[2].shit||b[2].exp))));
+const setHE=eq=>{const t=setActSt({eq});return [Math.max(t.hit||0,t.shit||0),t.exp||0]};
+function capAdj(c,it,slot,w){if(!c.eq||c.eq[slot]===it.id)return 0;const V0=(w.hit||0)+(w.shit||0),X0=w.exp||0;if(!V0&&!X0)return 0;const hun=c.cls==='hunter';const hv=x=>x?(x.st.hit||0)+(hun?x.st.rhit||0:0):0,ev=x=>x&&x.st.exp||0;
+const cur=eqIt(c,slot),off=slot==='main'&&it.sl==='2h'?eqIt(c,'off'):null;let dh=hv(it)-hv(cur)-hv(off),de=ev(it)-ev(cur)-ev(off);
+if(setHx(setOfIt(it))||setHx(setOfIt(cur))||off&&setHx(setOfIt(off))){const e=Object.assign({},c.eq,{[slot]:it.id});if(off)delete e.off;const A=setHE(c.eq),B=setHE(e);dh+=B[0]-A[0];de+=B[1]-A[1]}
+if(!dh&&!de)return 0;const f=rateF(c.lv||60),h=hitInfo(c);let r=0;
+if(dh&&V0){const B=h.b||(h.b={br:hitBr(h,c),f0:hitF(h,c)});const x0=h.hit,x1=h.hit+dh*f,lo=Math.min(x0,x1),hi=Math.max(x0,x1); if(B.br.some(x=>x>=lo-1e-9&&x<=hi+1e-9))r+=V0/B.f0*(capInt(p=>hitF(Object.assign({},h,{hit:p}),c),B.br,x0,x1)/f-B.f0*dh)}
+if(de&&X0&&h.phys){const e0=capF(h.exp,h.ecap);r+=X0/e0*(capInt(p=>capF(p,h.ecap),[h.ecap-1,h.ecap],h.exp,h.exp+de*f)/f-e0*de)}
+return Math.abs(r)<.005?0:r}
+function sc(it,slot,w,c){if(!it)return 0;let s=c?setGain(c,it,slot,w)+capAdj(c,it,slot,w):0;for(const k in it.st){const v=it.st[k]; if(k==='bar'||k==='bare'){s+=v*(w.armor||0);continue}if(k==='armor'&&(it.st.bar!=null||it.st.bare!=null))continue; if(k==='ap'&&it.sl==='ra'&&!(w.dpsRanged>0)&&/^2\.(2|3|18|16)$/.test(it.cs||''))continue; if(k==='dps'){s+=v*dpsW(it,slot,w)+wpnK(it,slot,w);continue}s+=v*(w[k]||0)}return s}
 const GPRI=['str','agi','sta','int','spi'];
-function mergeGameSt(db,g){const r=Object.assign({},db||{});GPRI.forEach(k=>{if(g[k])r[k]=g[k];else delete r[k]});for(const k in g)if(!GPRI.includes(k))r[k]=g[k];return normST(r)}
+function mergeGameSt(db,g){const r=Object.assign({},db||{});GPRI.forEach(k=>{if(g[k])r[k]=g[k];else delete r[k]});for(const k in g)if(!GPRI.includes(k))r[k]=g[k];const D=db||{},one=!g.crit&&!g.scrit&&(D.crit>0)!==(D.scrit>0)?(D.crit>0?'scrit':'crit'):'';normST(r);if(one)delete r[one];return r}
 function varDiff(it,nm,g){if(!it)return false;if(nm&&nm!==it.nm)return true;const m=mergeGameSt(it.st,g);return [...new Set([...Object.keys(m),...Object.keys(it.st||{})])].some(k=>Math.abs((m[k]||0)-((it.st||{})[k]||0))>.5)}
 const VARC=new WeakMap();
 function eqIt(c,slot){const id=c.eq&&c.eq[slot];if(!id)return null;const it=IT.get(id);const v=c.eqv&&c.eqv[slot];if(!it||!v||v.id!==id)return it||null;
@@ -1091,10 +1102,11 @@ function frChar(k){ const A=ARMF[k]&&ARMF[k].gear?ARMF[k]:ARM[k];const spec=frSp
 return {cls:A.cls,spec,lv:A.level||1,race:(A.race||A.raceName)?armRace(A.race||A.raceName):A.race,eq,eqv,gmode:'heal',name:A.name,key:k}}
 function eqScore(c){const w=wOf(c);const eq={};SLOTS.forEach(([sl])=>{const it=eqIt(c,sl);if(it&&!offLocked(c,sl))eq[sl]=it.id});return SLOTS.reduce((a,[sl])=>a+(offLocked(c,sl)?0:sc(eqIt(c,sl),sl,w)),0)+setScoreEq(eq,w)+hitFix(c,w)}
 function hitFix(c,w){const h=hitInfo(c),f=rateF(c.lv||60);
-const seg=(val,cur,fac,unit,I,Ia)=>{if(!(I>0)||!(val>0)||!(unit>0))return 0;const B=cur-Ia*f;let E=0;const d=.05/f;for(let x=0;x<I-1e-9;x+=d){const st=Math.min(d,I-x);E+=st*fac(B+(x+st/2)*f)}return val/unit*E-val*I};
 let I=0,Ia=0,X=0,Xa=0;SLOTS.forEach(([sl])=>{const it=eqIt(c,sl);if(!it)return;const on=!offLocked(c,sl),v=(it.st.hit||0)+(c.cls==='hunter'?it.st.rhit||0:0),e=it.st.exp||0;Ia+=v;Xa+=e;if(on){I+=v;X+=e}});
+{const [sh,se]=setHE(c.eq||{});I+=sh;Ia+=sh;X+=se;Xa+=se}
 const fh=hitF(h,c),fe=h.phys?capF(h.exp,h.ecap):1;
-return (fh===1&&h.hit<h.cap-1?0:seg((w.hit||0)+(w.shit||0),h.hit,p=>hitF(Object.assign({},h,{hit:p}),c),fh,I,Ia))+(!h.phys||h.exp<h.ecap-1?0:seg(w.exp||0,h.exp,p=>capF(p,h.ecap),fe,X,Xa))}
+const seg=(val,cur,fac,br,unit,I,Ia)=>{if(!(I>0)||!(val>0)||!(unit>0))return 0;const B=cur-Ia*f;return val/unit*capInt(fac,br,B,B+I*f)/f-val*I};
+return (fh===1&&h.hit<h.cap-1?0:seg((w.hit||0)+(w.shit||0),h.hit,p=>hitF(Object.assign({},h,{hit:p}),c),hitBr(h,c),fh,I,Ia))+(!h.phys||h.exp<h.ecap-1?0:seg(w.exp||0,h.exp,p=>capF(p,h.ecap),[h.ecap-1,h.ecap],fe,X,Xa))}
 function frScore(fc){return eqScore(fc)}
 let ENCH=null,ENCH_LD=false;
 
@@ -1206,6 +1218,7 @@ if(typeof ARM!=='undefined'&&ARM){ const L=armSetsAll();
 for(const [k,gs] of Object.entries(L)){let b=G[k];if(!b){const g=gs[0];b=G[k]={n:g.n,it:g.it.map(x=>[+x[0],x[1]||'']).filter(x=>x[0]),fx:g.fx||[],xt:[]}}
 for(const g of gs)for(const x of g.it){const id=+x[0];if(id&&!b.it.some(y=>y[0]===id)&&!b.xt.some(y=>y[0]===id))b.xt.push([id,x[1]||''])}}}
 if(typeof D_SETX!=='undefined')for(const k in D_SETX){const b=G[k];if(b)for(const id of D_SETX[k])if(IT.has(id)&&!b.it.some(y=>y[0]===id)&&!b.xt.some(y=>y[0]===id))b.xt.push([id,''])}
+if(G[1667]&&!G[1667].fx.some(f=>+f[0]===6&&/전투력/.test(f[1])))G[1667].fx=G[1667].fx.concat([[6,'세트 효과: 전투력 +40']]);
 if(!Object.keys(G).length)return;const T=new Map();S.forEach(o=>o.bon.forEach(b=>{if(b[2]&&Object.keys(b[2]).length)T.set(setTx(b[1]),b[2])}));
 const lw=n=>String(n||'').trim().split(/\s+/).pop();
 const slotIx=(o,it)=>{let i=o.ps.findIndex(p=>p&&p.sl&&p.sl===it.sl);if(i<0)i=o.parts.findIndex((pn,j)=>!o.ps[j]&&lw(pn)===lw(it.nm));return i};
@@ -1240,7 +1253,7 @@ else if((m=t.match(/치유량이 최대 (\d+)/)))st.heal=+m[1];
 else if((m=t.match(/(?:주문|마법).*공격력이 최대 (\d+)/)))st.sp=+m[1];
 if((m=t.match(/^(?:원거리 )?전투력(?:이|가)? (\d+)만큼 증가/)||t.match(/^전투력 \+(\d+)$/)||t.match(/^\+(\d+) 전투력$/)))st.ap=+m[1];
 if((m=t.match(/5초마다 (\d+)의 마나/)))st.mp5=+m[1];
-if((m=t.match(/([\d.]+)%만큼 증가/))){const v=+m[1],sp=/주문/.test(t)&&!/공격/.test(t);if(/치명타|극대화/.test(t))st[sp?'scrit':'crit']=v;else if(/적중/.test(t))st[sp?'shit':'hit']=v}
+if((m=t.match(/([\d.]+)%만큼 증가/))){const v=+m[1]; if(/^(?:모든 공격의 )?치명타/.test(t))st.crit=v;else if(/^주문(?:이 |의 ).*(?:치명타|극대화)/.test(t)){st.crit=0;st.scrit=v}else if(/^근접 (?:및 원거리 )?공격의 치명타/.test(t)){st.crit=v;st.scrit=0}else if(/^(?:모든 공격의 |공격의 )?적중률/.test(t))st.hit=v}
 return st}
 const setOfIt=it=>{if(!it)return null;const X=setsIdx(),o=X.of[it.id];return o!==undefined?o:(X.ofn[it.nm]||null)} ;
 const setPi=(o,it)=>{if(!it)return -1;const i=o.pk&&o.pk.get(it.id);return i!=null?i:o.parts.indexOf(it.nm)};
@@ -1252,7 +1265,7 @@ for(const id of ids){const o=setOfIt(IT.get(+id));if(!o||seen.has(o))continue;se
 function setEst(t){let m=String(t||'').match(/공격 속도와 시전 속도가 ([\d.]+)%/);if(m)return {haste:+m[1]};m=String(t||'').match(/주문 시전 시 ([\d.]+)%의 확률로 (\d+)의 마나를 회복/);if(m)return {mp5:Math.round(+m[1]*+m[2]*2/10)/10};return null}
 const hasteW=w=>w.crit?w.crit:w.heal&&!w.sp?(w.scrit||0):2*(w.scrit||0);
 const setBonSt=b=>b[2]&&Object.keys(b[2]).length?b[2]:setEst(b[1]);
-function setBonV(b,w){const st=setBonSt(b);if(!st)return 0;const o=Object.assign({},st);let v=0;if(o.haste){v+=o.haste*hasteW(w);delete o.haste}return v+(Object.keys(o).length?sc({st:normST(o),sl:'',cs:''},'',w):0)}
+function setBonV(b,w){const st=setBonSt(b);if(!st)return 0;const o=Object.assign({},st);let v=0;if(o.haste){v+=o.haste*hasteW(w);delete o.haste}return v+(Object.keys(o).length?sc({st:'crit' in o&&'scrit' in o?o:normST(o) ,sl:'',cs:''},'',w):0)}
 function setScoreEq(eq,w){const cnt=new Map();for(const id of Object.values(eq||{})){const it=IT.get(+id);const o=setOfIt(it);if(!o)continue;if(!cnt.has(o))cnt.set(o,new Set());const i=setPi(o,it);cnt.get(o).add(i>=0?i:it.nm)}
 let s=0;cnt.forEach((nms,o)=>{for(const b of o.bon)if(nms.size>=b[0])s+=setBonV(b,w)});return s}
 let _scm={k:'',v:null};

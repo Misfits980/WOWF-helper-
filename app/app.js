@@ -159,7 +159,7 @@ const SRC=D_SRC.split('\n').filter(Boolean).map((l,i)=>{const [k,label,href,fl]=
   return o});
 /* 포에버: 적중·치명타는 근접·원거리·주문이 하나 → 두 칸에 같은 값 (직업마다 보는 칸이 달라서) */
 function normST(st){const h=Math.max(st.hit||0,st.shit||0),c=Math.max(st.crit||0,st.scrit||0);if(h){st.hit=st.shit=h}if(c){st.crit=st.scrit=c}return st}
-const ITEMS=D_ITEMS.split('\n').filter(Boolean).map(l=>{const f=l.split('|');const st={};for(const tok of (f[5]||'').split(' ')){const m=tok.match(/^(mp5|[a-z]+)(-?[\d.]+)$/);if(m)st[m[1]]=+m[2]}normST(st);
+const ITEMS=D_ITEMS.split('\n').filter(Boolean).map(l=>{const f=l.split('|');const st={};for(const tok of (f[5]||'').split(' ')){const m=tok.match(/^(mp5|[a-z]+)(-?[\d.]+)$/);if(m)st[m[1]]=+m[2]}normST(st);{/* 치명타가 한쪽만 붙는 템(게임 글 「근접 및 원거리 공격의」·「주문의」) — 예전엔 양쪽 다 세서 다른 역할에게도 치명타로 점수를 줬음 (2026-12-23) */const o={13965:'scrit',13968:'crit'}[+f[0]];if(o)delete st[o]}
   return {id:+f[0],lv:parseInt(f[1])||1,est:/\?/.test(f[1]),nr:/!/.test(f[1])/* 게임에 착용 레벨 제한 없음(build.py 「!」) — 숫자는 얻는 레벨 어림 */,sl:f[2],cs:f[3],q:f[4]||'c',st,eff:f[6]==='1',src:f[7]?f[7].split(';').map(Number):[],mask:+f[8],ph:f[9]||'',allow:f[10]?f[10].split(','):null,prof:f[11]||'',nm:f[12],ic:f[13]||''}}).filter(i=>i.lv<=60);/* 착용 레벨 60 넘는 템(다른 확장팩 자료)은 뺌 */
 const IT=new Map(ITEMS.map(i=>[i.id,i]));
 /* 무기 공격력 최소·최대·속도 (build.py _wdmg · a 게임 툴팁 · w wowf.io · h Wowhead) — 점수(mhSpdF)와 실제 수치(gearcalc GC_WD)가 같이 씀 */
@@ -1413,11 +1413,27 @@ function fits(it,slot,c,lv){const S=SLOTS.find(s=>s[0]===slot);if(!S||!S[2].incl
   if(slot==='off'){if(it.sl==='1h'||(it.sl==='oh'&&it.cs!=='4.6'))return DW.has(c.cls)&&DWLV[c.cls]<=Math.max(lv||0,c.lv||1);return true}
   return true}
 function slotsFor(it,c){return SLOTS.filter(s=>fits(it,s[0],c)).map(s=>s[0])}
-function sc(it,slot,w,c){if(!it)return 0;let s=c?setGain(c,it,slot,w):0;for(const k in it.st){const v=it.st[k];/* bar = 게임 툴팁 방어도 전체(방어구) → 탱커 방어도 가중치. 있으면 armor(추가 방어도)는 그 안에 들어 있어 따로 안 셈 */if(k==='bar'||k==='bare'){s+=v*(w.armor||0);continue}if(k==='armor'&&(it.st.bar!=null||it.st.bare!=null))continue;/* bare = 방어도 자료 없는 방어구의 어림값(build.py _armor_est) */if(k==='ap'&&it.sl==='ra'&&!(w.dpsRanged>0)&&/^2\.(2|3|18|16)$/.test(it.cs||''))continue;/* 활·총·석궁·투척의 전투력은 원거리 전투력 → 사냥꾼만 */if(k==='dps'){s+=v*dpsW(it,slot,w)+wpnK(it,slot,w);continue}s+=v*(w[k]||0)}return s}
+/* 적중·숙련 상한에 걸친 칸: 「+N」이 실제로 바꿨을 때 총점 차이와 같게 (2026-12-23)
+   칸 점수는 지금 적중 자리의 값 하나로 곱하는데, 바꾸면 상한을 넘거나 아래로 내려가는 템은 구간이 달라져서 어긋났음 — 냉기 마법사 장신구가 +11.8이라더니 실제로는 −2.7.
+   그런 템만 총점(eqScore)을 바꾼 뒤·앞으로 직접 재서 그 차이를 더함. 지금 낀 템은 0이라 (새 템 − 지금 템) 계산은 그대로 */
+/* 구간마다 값이 다른 함수(상한 1% 앞 0.6 · 넘으면 0.15 …)를 a부터 b까지 더한 값 (b<a면 뺌) */
+function capInt(fac,br,a,b){if(a===b)return 0;const lo=Math.min(a,b),hi=Math.max(a,b);const P=[lo,...br.filter(x=>x>lo&&x<hi).sort((x,y)=>x-y),hi];let v=0;for(let i=1;i<P.length;i++)v+=(P[i]-P[i-1])*fac((P[i]+P[i-1])/2);return b<a?-v:v}
+const hitBr=(h,c)=>h.phys&&isDW(c)?[h.cap-1,h.cap,dwCap(c)-1,dwCap(c)]:[h.cap-1,h.cap];
+/* 켜진 세트 효과의 적중·숙련 (적중을 주는 세트일 때만 셈) */
+const setHx=o=>!!o&&(o.hx!=null?o.hx:(o.hx=o.bon.some(b=>b[2]&&(b[2].hit||b[2].shit||b[2].exp))));
+const setHE=eq=>{const t=setActSt({eq});return [Math.max(t.hit||0,t.shit||0),t.exp||0]};
+function capAdj(c,it,slot,w){if(!c.eq||c.eq[slot]===it.id)return 0;const V0=(w.hit||0)+(w.shit||0),X0=w.exp||0;if(!V0&&!X0)return 0;const hun=c.cls==='hunter';const hv=x=>x?(x.st.hit||0)+(hun?x.st.rhit||0:0):0,ev=x=>x&&x.st.exp||0;
+  const cur=eqIt(c,slot),off=slot==='main'&&it.sl==='2h'?eqIt(c,'off'):null;let dh=hv(it)-hv(cur)-hv(off),de=ev(it)-ev(cur)-ev(off);
+  if(setHx(setOfIt(it))||setHx(setOfIt(cur))||off&&setHx(setOfIt(off))){const e=Object.assign({},c.eq,{[slot]:it.id});if(off)delete e.off;const A=setHE(c.eq),B=setHE(e);dh+=B[0]-A[0];de+=B[1]-A[1]}
+  if(!dh&&!de)return 0;const f=rateF(c.lv||60),h=hitInfo(c);let r=0;
+  if(dh&&V0){const B=h.b||(h.b={br:hitBr(h,c),f0:hitF(h,c)});const x0=h.hit,x1=h.hit+dh*f,lo=Math.min(x0,x1),hi=Math.max(x0,x1);/* 구간이 안 바뀌면 0 */if(B.br.some(x=>x>=lo-1e-9&&x<=hi+1e-9))r+=V0/B.f0*(capInt(p=>hitF(Object.assign({},h,{hit:p}),c),B.br,x0,x1)/f-B.f0*dh)}
+  if(de&&X0&&h.phys){const e0=capF(h.exp,h.ecap);r+=X0/e0*(capInt(p=>capF(p,h.ecap),[h.ecap-1,h.ecap],h.exp,h.exp+de*f)/f-e0*de)}
+  return Math.abs(r)<.005?0:r}
+function sc(it,slot,w,c){if(!it)return 0;let s=c?setGain(c,it,slot,w)+capAdj(c,it,slot,w):0;for(const k in it.st){const v=it.st[k];/* bar = 게임 툴팁 방어도 전체(방어구) → 탱커 방어도 가중치. 있으면 armor(추가 방어도)는 그 안에 들어 있어 따로 안 셈 */if(k==='bar'||k==='bare'){s+=v*(w.armor||0);continue}if(k==='armor'&&(it.st.bar!=null||it.st.bare!=null))continue;/* bare = 방어도 자료 없는 방어구의 어림값(build.py _armor_est) */if(k==='ap'&&it.sl==='ra'&&!(w.dpsRanged>0)&&/^2\.(2|3|18|16)$/.test(it.cs||''))continue;/* 활·총·석궁·투척의 전투력은 원거리 전투력 → 사냥꾼만 */if(k==='dps'){s+=v*dpsW(it,slot,w)+wpnK(it,slot,w);continue}s+=v*(w[k]||0)}return s}
 /* 착용 장비: 앱 자료 + 게임(애드온·전투정보실)이 읽은 실제 능력치. 무작위 옵션(「산적의 궁수 장화」)·포에버에서 바뀐 템을 맞추려고.
    주 능력치(힘·민첩·체력·지능·정신)는 게임 값을 그대로, 나머지는 게임이 알려 준 것만 덮고 적중·치명타 같은 건 앱 자료 유지 */
 const GPRI=['str','agi','sta','int','spi'];
-function mergeGameSt(db,g){const r=Object.assign({},db||{});GPRI.forEach(k=>{if(g[k])r[k]=g[k];else delete r[k]});for(const k in g)if(!GPRI.includes(k))r[k]=g[k];return normST(r)}
+function mergeGameSt(db,g){const r=Object.assign({},db||{});GPRI.forEach(k=>{if(g[k])r[k]=g[k];else delete r[k]});for(const k in g)if(!GPRI.includes(k))r[k]=g[k];const D=db||{},one=!g.crit&&!g.scrit&&(D.crit>0)!==(D.scrit>0)?(D.crit>0?'scrit':'crit'):'';normST(r);if(one)delete r[one];return r}
 function varDiff(it,nm,g){if(!it)return false;if(nm&&nm!==it.nm)return true;const m=mergeGameSt(it.st,g);return [...new Set([...Object.keys(m),...Object.keys(it.st||{})])].some(k=>Math.abs((m[k]||0)-((it.st||{})[k]||0))>.5)}
 const VARC=new WeakMap();
 function eqIt(c,slot){const id=c.eq&&c.eq[slot];if(!id)return null;const it=IT.get(id);const v=c.eqv&&c.eqv[slot];if(!it||!v||v.id!==id)return it||null;
@@ -1882,10 +1898,11 @@ function eqScore(c){const w=wOf(c);const eq={};SLOTS.forEach(([sl])=>{const it=e
 /* 2026-12-22: ① 탱커 표는 wOf_가 적중 배수를 안 곱하는데(w.def면 그대로) 여기선 곱해진 줄 알고 나눠서, 적중 8%를 넘는 순간 방어 전사 총점이 +225, 보호 성기사 +360 부풀고 탱커에게 적중을 더 끼라고 했음 → 탱커도 wOf_에서 같이 곱하게 함
    ② 숙련(회피·막기 감소)도 같은 절벽이 있어(상한 1% 앞에서 숙련 전체가 0.6배) 같은 방식으로 구간마다 셈 ③ 60레벨 전엔 템 수치 1이 rateF만큼의 %라 구간 자리도 그만큼 */
 function hitFix(c,w){const h=hitInfo(c),f=rateF(c.lv||60);
-  const seg=(val,cur,fac,unit,I,Ia)=>{if(!(I>0)||!(val>0)||!(unit>0))return 0;const B=cur-Ia*f;let E=0;const d=.05/f;for(let x=0;x<I-1e-9;x+=d){const st=Math.min(d,I-x);E+=st*fac(B+(x+st/2)*f)}return val/unit*E-val*I};
   let I=0,Ia=0,X=0,Xa=0;SLOTS.forEach(([sl])=>{const it=eqIt(c,sl);if(!it)return;const on=!offLocked(c,sl),v=(it.st.hit||0)+(c.cls==='hunter'?it.st.rhit||0:0),e=it.st.exp||0;Ia+=v;Xa+=e;if(on){I+=v;X+=e}});
+  /* 세트 효과로 받는 적중·숙련도 같은 자리에서 셈 — 예전엔 빠져서 데빌사우루스·T1 2조각을 낄 때 상한 근처 점수가 어긋났음 (2026-12-23) */{const [sh,se]=setHE(c.eq||{});I+=sh;Ia+=sh;X+=se;Xa+=se}
   const fh=hitF(h,c),fe=h.phys?capF(h.exp,h.ecap):1;
-  return (fh===1&&h.hit<h.cap-1?0:seg((w.hit||0)+(w.shit||0),h.hit,p=>hitF(Object.assign({},h,{hit:p}),c),fh,I,Ia))+(!h.phys||h.exp<h.ecap-1?0:seg(w.exp||0,h.exp,p=>capF(p,h.ecap),fe,X,Xa))}
+  const seg=(val,cur,fac,br,unit,I,Ia)=>{if(!(I>0)||!(val>0)||!(unit>0))return 0;const B=cur-Ia*f;return val/unit*capInt(fac,br,B,B+I*f)/f-val*I};
+  return (fh===1&&h.hit<h.cap-1?0:seg((w.hit||0)+(w.shit||0),h.hit,p=>hitF(Object.assign({},h,{hit:p}),c),hitBr(h,c),fh,I,Ia))+(!h.phys||h.exp<h.ecap-1?0:seg(w.exp||0,h.exp,p=>capF(p,h.ecap),[h.ecap-1,h.ecap],fe,X,Xa))}
 /* 친구 점수도 내 점수(eqScore)와 같은 계산 — 예전엔 적중 구간·게임이 읽은 실제 능력치(eqv)·양손일 때 보조 손을 안 봐서 같은 장비인데 친구 칸 점수만 낮았음(28특성 중 9) (2026-12-22) */
 function frScore(fc){return eqScore(fc)}
 /* ===== ✨ 마부 (장비 탭 하위 칸 · 2026-12-12 사용자 「장비에서 마부 추천이랑 마부를 어디서 얻는지 어떻게 하는지 그 칸을 나눠서 정리해줘 · 글만 있으면 안 된다」)
@@ -2124,6 +2141,8 @@ function setGame(S,of,ofn,byNm){const G={};
       for(const g of gs)for(const x of g.it){const id=+x[0];if(id&&!b.it.some(y=>y[0]===id)&&!b.xt.some(y=>y[0]===id))b.xt.push([id,x[1]||''])}}}
   /* 세트 목록에 없는 같은 세트 다른 번호(0.5티어 등) — 번호표 D_SETX. 예전엔 전투정보실 명단에서 지금 누가 낀 번호만 알아봐서 명단이 바뀌면 세트 효과가 켜졌다 꺼졌다 했음 (2026-12-22) */
   if(typeof D_SETX!=='undefined')for(const k in D_SETX){const b=G[k];if(b)for(const id of D_SETX[k])if(IT.has(id)&&!b.it.some(y=>y[0]===id)&&!b.xt.some(y=>y[0]===id))b.xt.push([id,''])}
+  /* 블리자드 세트 자료는 같은 부위 수에 효과가 둘이면 하나만 줌 — 0.5티어 드루이드 6세트 「전투력 +40」이 빠져 야성 점수가 낮았음(전투정보실·wowsims엔 둘 다 있음, 2026-12-23) */
+  if(G[1667]&&!G[1667].fx.some(f=>+f[0]===6&&/전투력/.test(f[1])))G[1667].fx=G[1667].fx.concat([[6,'세트 효과: 전투력 +40']]);
   if(!Object.keys(G).length)return;const T=new Map();S.forEach(o=>o.bon.forEach(b=>{if(b[2]&&Object.keys(b[2]).length)T.set(setTx(b[1]),b[2])}));
   const lw=n=>String(n||'').trim().split(/\s+/).pop();
   /* 이 세트의 몇 번째 칸인지: 부위(sl)가 같은 칸 → 없으면 이름 끝말(「다리보호구」)이 같은 칸 */
@@ -2164,7 +2183,7 @@ function setStJs(t){t=String(t||'');const st={};if(/확률로|초 동안|적중 
   else if((m=t.match(/(?:주문|마법).*공격력이 최대 (\d+)/)))st.sp=+m[1];
   if((m=t.match(/^(?:원거리 )?전투력(?:이|가)? (\d+)만큼 증가/)||t.match(/^전투력 \+(\d+)$/)||t.match(/^\+(\d+) 전투력$/)))st.ap=+m[1];
   if((m=t.match(/5초마다 (\d+)의 마나/)))st.mp5=+m[1];
-  if((m=t.match(/([\d.]+)%만큼 증가/))){const v=+m[1],sp=/주문/.test(t)&&!/공격/.test(t);if(/치명타|극대화/.test(t))st[sp?'scrit':'crit']=v;else if(/적중/.test(t))st[sp?'shit':'hit']=v}
+  if((m=t.match(/([\d.]+)%만큼 증가/))){const v=+m[1];/* 기술 하나의 적중·치명타(「도발의 적중률」)는 뺌 · 근접/주문 한쪽만이면 한쪽만 */if(/^(?:모든 공격의 )?치명타/.test(t))st.crit=v;else if(/^주문(?:이 |의 ).*(?:치명타|극대화)/.test(t)){st.crit=0;st.scrit=v}else if(/^근접 (?:및 원거리 )?공격의 치명타/.test(t)){st.crit=v;st.scrit=0}else if(/^(?:모든 공격의 |공격의 )?적중률/.test(t))st.hit=v}
   return st}
 /* 세트 효과 점수: 낀 부위 수(부위 이름 기준, 같은 이름은 하나)만큼 켜진 효과의 능력치(build.py _setst가 효과 글에서 읽음)에 가중치를 곱해 더함.
    기술 강화·발동·몹 종류·저항 효과는 능력치가 없어 점수 밖. 칸 하나를 바꿀 때는 「그 칸에 이 템」과 「그 칸 비움」의 세트 점수 차를 그 템 점수에 더함 */
@@ -2186,7 +2205,7 @@ function setActSt(c){const ids=SLOTS.map(([s])=>(c.eq||{})[s]).filter(Boolean);c
 function setEst(t){let m=String(t||'').match(/공격 속도와 시전 속도가 ([\d.]+)%/);if(m)return {haste:+m[1]};m=String(t||'').match(/주문 시전 시 ([\d.]+)%의 확률로 (\d+)의 마나를 회복/);if(m)return {mp5:Math.round(+m[1]*+m[2]*2/10)/10};return null}
 const hasteW=w=>w.crit?w.crit:w.heal&&!w.sp?(w.scrit||0):2*(w.scrit||0);
 const setBonSt=b=>b[2]&&Object.keys(b[2]).length?b[2]:setEst(b[1]);
-function setBonV(b,w){const st=setBonSt(b);if(!st)return 0;const o=Object.assign({},st);let v=0;if(o.haste){v+=o.haste*hasteW(w);delete o.haste}return v+(Object.keys(o).length?sc({st:normST(o),sl:'',cs:''},'',w):0)}
+function setBonV(b,w){const st=setBonSt(b);if(!st)return 0;const o=Object.assign({},st);let v=0;if(o.haste){v+=o.haste*hasteW(w);delete o.haste}return v+(Object.keys(o).length?sc({st:'crit' in o&&'scrit' in o?o:normST(o)/* 근접만·주문만 오르는 치명타는 한쪽만 */,sl:'',cs:''},'',w):0)}
 function setScoreEq(eq,w){const cnt=new Map();for(const id of Object.values(eq||{})){const it=IT.get(+id);const o=setOfIt(it);if(!o)continue;if(!cnt.has(o))cnt.set(o,new Set());const i=setPi(o,it);cnt.get(o).add(i>=0?i:it.nm)}
   let s=0;cnt.forEach((nms,o)=>{for(const b of o.bon)if(nms.size>=b[0])s+=setBonV(b,w)});return s}
 /* 🧩 세트로 맞추면 (사용자 요청 2026-11-27 「기원셋·야성셋은 왜 없지」): 지금 장비(빈 칸은 「추천으로 빈 칸 채우기」 결과) 기준으로
@@ -2957,6 +2976,10 @@ function fillPlan(c,quick,all){const t=Object.assign({},c,{eq:Object.assign({},c
     const s0=eqScore(cv);let done=false;
     for(const o of U){const sv=Object.assign({},t.eq);t.eq[o.slot]=o.it.id;if(o.slot==='main'&&o.it.sl==='2h')delete t.eq.off;const g=eqScore(cv)-s0;Object.keys(t.eq).forEach(k=>delete t.eq[k]);Object.assign(t.eq,sv);
       if(g>.5){take(o);done=true;break}}
+    /* 한 칸씩은 손해라 못 넘는 세트: 같은 세트 조각 둘을 함께 끼워 보고 총점이 오르면 바꿈 (2026-12-23 — 28특성에서 최선보다 최대 2.2% 낮던 까닭이 전부 이것) */
+    if(!done){const ng=new Set(cv.nogo||[]),p1=p1Out(cv);const by=new Map();for(const [sl] of SLOTS){if(lock.has(sl)||!t.eq[sl]||offLocked(cv,sl))continue;for(const x of cands(cv,sl,L,M)){const o=setOfIt(x.it);if(!o||x.it.id===t.eq[sl]||x.it.sl==='2h'||ng.has(x.it.id)||p1(x.it)||!o.bon.some(b=>setBonSt(b)))continue;if(sl==='off'&&(IT.get(t.eq.main)||{}).sl==='2h')continue;if(!by.has(o))by.set(o,[]);by.get(o).push([sl,x.it])}}
+      let best=null;for(const A of by.values())for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){if(A[i][0]===A[j][0]||A[i][1].id===A[j][1].id)continue;const sv=Object.assign({},t.eq);t.eq[A[i][0]]=A[i][1].id;let g=-1;if(!uqClash(t,A[j][1].id,A[j][0])){t.eq[A[j][0]]=A[j][1].id;if(!uqClash(t,A[i][1].id,A[i][0]))g=eqScore(cv)-s0}Object.keys(t.eq).forEach(k=>delete t.eq[k]);Object.assign(t.eq,sv);if(g>.5&&(!best||g>best.g))best={g,a:A[i],b:A[j]}}
+      if(best){put(best.a[0],best.a[1].id);put(best.b[0],best.b[1].id);done=true}}
     if(!done)break}
   return P}
 /* 추천을 끝까지 따라 하면 오르는 점수. 예전엔 칸마다 오르는 점수를 그냥 더해, 적중 상한·세트가 겹치면 실제와 크게 달랐음(고양 주술사 예상 1,269 → 실제 1,150) (2026-12-22) */
@@ -3138,7 +3161,7 @@ function upAll(c,nowU,soonU,RL){
   /* 얻는 곳 칩 */
   const G=upPlaces(c,rows.filter(x=>!x.bag));const f=ui.upf&&G.find(g=>g.nm===ui.upf)?ui.upf:null;const fG=f?G.find(g=>g.nm===f):null;const inF=x=>!fG||fG.its.some(y=>y.it.id===x.it.id);
   let h='<div class="card ulist"><div class="ulh"><h3>⬆️ 바꿀 것 <small class="mute">'+rows.length+'칸'+(later.length?' · 곧 '+later.length+'칸':'')+'</small></h3><span class="mute">큰 순서 · 눌러서 자세히</span></div>';
-  if(G.length>1)h+='<div class="upf"><button class="'+(f?'':'on')+'" data-a="upf" data-k="">전체</button>'+G.slice(0,6).map(g=>'<button class="'+(f===g.nm?'on':'')+(g.on?' rt':'')+'" data-a="upf" data-k="'+esc(g.nm)+'">'+g.ic+' '+esc(g.nm.replace(/ · \d+–\d+$/,'').replace(/^퀘스트 「(.+)」.*$/,'「$1」').replace(/^붉은십자군 수도원: /,'붉은십자군 '))+' <b>'+g.its.length+'</b></button>').join('')+'</div>'
+  if(G.length>1)h+='<div class="upf"><button class="'+(f?'':'on')+'" data-a="upf" data-k="">전체</button>'+G.slice(0,6).map(g=>'<button class="'+(f===g.nm?'on':'')+(g.on?' rt':'')+'" data-a="upf" data-k="'+esc(g.nm)+'">'+g.ic+' <span class="upn">'+esc(g.nm.replace(/ · \d+–\d+$/,'').replace(/^퀘스트 「(.+)」.*$/,'「$1」').replace(/^붉은십자군 수도원: /,'붉은십자군 '))+'</span> <b>'+g.its.length+'</b></button>').join('')+'</div>'
     +(fG&&fG.a?'<button class="upgo" data-a="'+fG.a+'" data-k="'+esc(String(fG.k))+'">'+fG.ic+' '+esc(fG.nm)+' 보러 가기 ›</button>':'');
   const R=rows.filter(inF);
   const gw=x=>PV?'<div class="urg">'+x+'</div>':x;
@@ -4498,7 +4521,7 @@ function ahSkillCalc(c,k,S,P0){const P=pfRoute(P0);const sk=pfSk(c,P0).v||0;cons
 function ahSkillV(c,k,S){if(typeof PROFS==='undefined'||typeof pfShop!=='function')return '<p class="note">전문기술 자료를 불러오는 중…</p>';
   const L=PROFS.filter(p=>p.steps&&p.steps.length);const mine=L.filter(p=>(c.profs||[]).includes(p.ko)||pfSk(c,p).has);
   const P0=L.find(p=>p.id===ui.ahsk)||mine[0]||L[0];if(!P0)return '';
-  let h='<div class="flt2 ahpf">'+mine.concat(L.filter(p=>!mine.includes(p))).map(p=>{const v=pfSk(c,p).v;return '<button class="'+(p===P0?'on':'')+'" data-a="ahsk" data-k="'+p.id+'">'+esc(p.ko)+(mine.includes(p)?' ★':'')+(v?' <small>'+v+'</small>':'')+'</button>'}).join('')+'</div>';
+  let h='<div class="flt2 ahpf">'+mine.concat(L.filter(p=>!mine.includes(p))).map(p=>{const v=pfSk(c,p).v;return '<button class="'+(P0&&p.id===P0.id?'on':'')+'" data-a="ahsk" data-k="'+p.id+'">'+esc(p.ko)+(mine.includes(p)?' ★':'')+(v?' <small>'+v+'</small>':'')+'</button>'}).join('')+'</div>';
   const X=ahSkillCalc(c,k,S,P0);
   if(X.sk>=300)return h+'<div class="ahemp">'+pIco(P0.id)+'<b>'+esc(P0.ko)+' 300 다 올렸어요</b><small>이제 「팔면 이득」에서 남는 제작을 찾아보세요</small><button class="btn sm" data-a="ahv" data-k="craft">팔면 이득 보기</button></div>';
   const tot=X.tot;const nx=X.seg[0];
@@ -8653,7 +8676,7 @@ function skRow(lv,arr,L,R,cls){const at=l=>' data-a="skd" data-k="'+esc(skKey(lv
      +(op?'<div class="skrl">'+rk.map(l=>'<button'+(R.has(l[1])?' class="my"':'')+at(l)+'>'+esc(l[1])+' <small>'+l[2]+'</small></button>').join('')+'</div>'+rk.map(l=>skDesc(lv,l)).join(''):''):'')
    +'</div></div>'}
 function profView(c){const sel=PROFS.find(p=>p.id===ui.pf)||PROFS[0];
-  let h='<div class="kprof">'+PGRP.map(([g,ids])=>'<div class="kpg"><span class="kpl">'+g+'</span><div class="kpb">'+ids.map(id=>PROFS.find(p=>p.id===id)).filter(Boolean).map(p=>'<button class="'+(p===sel?'on':'')+'" data-a="pf" data-k="'+p.id+'">'+pIco(p.id)+esc(p.ko)+((c.profs||[]).includes(p.ko)?' ★':'')+'</button>').join('')+'</div></div>').join('')+'</div>';
+  let h='<div class="kprof">'+PGRP.map(([g,ids])=>'<div class="kpg"><span class="kpl">'+g+'</span><div class="kpb">'+ids.map(id=>PROFS.find(p=>p.id===id)).filter(Boolean).map(p=>'<button class="'+(sel&&p.id===sel.id?'on':'')+'" data-a="pf" data-k="'+p.id+'">'+pIco(p.id)+esc(p.ko)+((c.profs||[]).includes(p.ko)?' ★':'')+'</button>').join('')+'</div></div>').join('')+'</div>';
   const myp=(c.profs||[]).includes(sel.ko);h+='<div class="card"><h3 class="pht">'+pIco(sel.id)+esc(sel.ko)+'<button class="btn sm '+(myp?'':'ghost')+' mypb" data-a="myprof" data-k="'+esc(sel.ko)+'">'+(myp?'★ 내 전문기술':'☆ 내 전문기술로')+'</button></h3>'+(sel.pair?'<p class="note">🤝 같이 하면 좋은 기술: <b>'+esc(sel.pair)+'</b></p>':'');
   h+='<div class="kranks">'+PROF_RANK.map(r=>'<span><b>'+r[0]+'</b>'+r[1]+'–'+r[2]+'<small>'+esc(r[3])+'</small></span>').join('')+'</div>';
   const myR=((c.profLv||{})[sel.ko]||[])[0];if(myR!=null)h+='<p class="pmy">내 숙련도 <b>'+myR+'</b> / '+(((c.profLv||{})[sel.ko]||[])[1]||'?')+' <small>게임에서 불러옴 · 지금 할 단계에 표시</small></p>';
@@ -8819,7 +8842,7 @@ function pfChH(S,sk){const X=S&&S[8];if(!X||!X.co)return '';const k=Math.max(sk,
   return '<span class="pfch '+cl+'">'+({o:'주황 · 만들 때마다 1점',y:'노랑 · 1점에 약 '+(1/p).toFixed(1)+'번',g:'초록 · 1점에 약 '+(1/p).toFixed(1)+'번',x:'회색 · 안 올라요'}[cl]||'')+'</span>'}
 function pfView(c){const P0=PROFS.find(p=>p.id===ui.pf)||PROFS.find(p=>(c.profs||[]).includes(p.ko))||PROFS[0];const P=pfRoute(P0);const HM=typeof PROFS_M!=='undefined'&&PROFS_M[P0.id];
   const mine=PROFS.filter(p=>(c.profs||[]).includes(p.ko)||pfSk(c,p).has);
-  let h='<div class="kprof">'+PGRP.map(([g,ids])=>'<div class="kpg"><span class="kpl">'+g+'</span><div class="kpb">'+ids.map(id=>PROFS.find(p=>p.id===id)).filter(Boolean).map(p=>{const S=pfSk(c,p);return '<button class="'+(p===P?'on':'')+'" data-a="pf" data-k="'+p.id+'">'+pIco(p.id)+esc(p.ko)+(S.has?'<em class="pfn">'+S.v+'</em>':(c.profs||[]).includes(p.ko)?' ★':'')+'</button>'}).join('')+'</div></div>').join('')+'</div>';
+  let h='<div class="kprof">'+PGRP.map(([g,ids])=>'<div class="kpg"><span class="kpl">'+g+'</span><div class="kpb">'+ids.map(id=>PROFS.find(p=>p.id===id)).filter(Boolean).map(p=>{const S=pfSk(c,p);return '<button class="'+(P&&p.id===P.id?'on':'')+'" data-a="pf" data-k="'+p.id+'">'+pIco(p.id)+esc(p.ko)+(S.has?'<em class="pfn">'+S.v+'</em>':(c.profs||[]).includes(p.ko)?' ★':'')+'</button>'}).join('')+'</div></div>').join('')+'</div>';
   const S=pfSk(c,P);const sk=S.v||0;const cap=pfCap(sk,S.mx);const ri=PF_CAP.indexOf(cap);const RK=PROF_RANK[Math.max(0,ri)];const myp=(c.profs||[]).includes(P.ko);
   /* 창 머리: 이름 · 등급 · 숙련 막대(75·150·225 눈금) · 내 숙련 고치기 */
   /* 2026-12-13 PC: 이름·숙련·지금 만들 것을 .pfwl 하나로 묶음 → 넓은 화면에선 왼쪽에 붙어 따라옴(폰은 그대로) */
