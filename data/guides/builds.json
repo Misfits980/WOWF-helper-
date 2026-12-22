@@ -1,7 +1,7 @@
 {
  "_": "Method(method.gg) 포에버 특성 빌드 — order = Method 「Talent Point Order」(10레벨부터 1점씩, 특성 id), final = 계산기 60 최종 점수. build.py _build_fix가 레벨마다 줄·선행 검사하며 순서대로 찍고(순서가 줄 규칙에 어긋나면 그다음 찍을 수 있는 것 먼저), 점이 모자라면(조화 44점) forg 빌드로 채움. 2026-12-01 크롬으로 읽음",
  "druid/balance": {
-  "src": "Method 조화 드루이드 「Balance」 — 60 빌드가 44점까지라 남은 7점은 forg (method.gg, 2026-12-01)",
+  "src": "Method 조화 드루이드 「Balance」 — 60 빌드가 44점까지라 남은 7점은 forg (method.gg, 2026-12-22 확인)",
   "order": [
    "restoration-natures-focus",
    "restoration-natures-focus",
@@ -67,34 +67,47 @@
   }
  },
  "druid/feral-bear": {
-  "src": "Method 야성 탱 드루이드 「Hybrid Bear/Cat」 (method.gg, 2026-12-01)",
+  "src": "Method 야성 탱 드루이드 「Main Bear Spec」 (method.gg, 2026-12-11 갱신)",
   "order": [
+   "restoration-heart-of-the-wild",
+   "restoration-heart-of-the-wild",
+   "restoration-heart-of-the-wild",
+   "restoration-heart-of-the-wild",
+   "restoration-heart-of-the-wild",
+   "restoration-naturalist",
+   "restoration-naturalist",
+   "restoration-naturalist",
+   "restoration-naturalist",
+   "restoration-naturalist",
    "feral-combat-ferocity",
    "feral-combat-ferocity",
    "feral-combat-ferocity",
    "feral-combat-ferocity",
    "feral-combat-ferocity",
-   "feral-combat-feral-instinct",
-   "feral-combat-feral-instinct",
-   "feral-combat-feral-instinct",
-   "feral-combat-thick-hide",
-   "feral-combat-thick-hide",
-   "feral-combat-thick-hide",
    "feral-combat-feral-swiftness",
    "feral-combat-feral-swiftness",
-   "feral-combat-savage-fury",
-   "feral-combat-savage-fury",
+   "feral-combat-feral-instinct",
+   "feral-combat-feral-instinct",
+   "feral-combat-feral-instinct",
+   "feral-combat-thick-hide",
+   "feral-combat-thick-hide",
+   "feral-combat-thick-hide",
+   "feral-combat-sharpened-claws",
+   "feral-combat-sharpened-claws",
    "feral-combat-feral-charge",
-   "feral-combat-sharpened-claws",
-   "feral-combat-sharpened-claws",
+   "feral-combat-savage-fury",
+   "feral-combat-savage-fury",
+   "feral-combat-shredding-attacks",
+   "feral-combat-shredding-attacks",
+   "feral-combat-shredding-attacks",
+   "feral-combat-predatory-strikes",
+   "feral-combat-predatory-strikes",
+   "feral-combat-predatory-strikes",
    "feral-combat-lacerate",
    "feral-combat-predatory-discipline",
-   "feral-combat-predatory-strikes",
-   "feral-combat-predatory-strikes",
-   "feral-combat-predatory-strikes",
+   "feral-combat-predatory-instincts",
+   "feral-combat-predatory-instincts",
    "feral-combat-leader-of-the-pack",
-   "feral-combat-predatory-instincts",
-   "feral-combat-predatory-instincts",
    "feral-combat-rend-and-tear",
    "feral-combat-rend-and-tear",
    "feral-combat-rend-and-tear",
@@ -102,50 +115,36 @@
    "feral-combat-rend-and-tear",
    "feral-combat-mangle",
    "feral-combat-shifting-power",
-   "restoration-heart-of-the-wild",
-   "restoration-heart-of-the-wild",
-   "restoration-heart-of-the-wild",
-   "restoration-heart-of-the-wild",
-   "restoration-heart-of-the-wild",
-   "restoration-naturalist",
-   "restoration-naturalist",
-   "restoration-naturalist",
-   "restoration-naturalist",
-   "restoration-naturalist",
-   "balance-genesis",
-   "balance-genesis",
-   "balance-genesis",
-   "balance-genesis",
-   "balance-genesis",
-   "balance-natures-reach",
-   "balance-natures-reach",
-   "balance-natures-majesty"
+   "feral-combat-natural-reaction",
+   "feral-combat-natural-reaction",
+   "feral-combat-natural-reaction",
+   "feral-combat-natural-reaction",
+   "feral-combat-natural-reaction"
   ],
   "final": {
+   "restoration-heart-of-the-wild": 5,
+   "restoration-naturalist": 5,
    "feral-combat-ferocity": 5,
+   "feral-combat-feral-swiftness": 2,
    "feral-combat-feral-instinct": 3,
    "feral-combat-thick-hide": 3,
-   "feral-combat-feral-swiftness": 2,
-   "feral-combat-savage-fury": 2,
-   "feral-combat-feral-charge": 1,
    "feral-combat-sharpened-claws": 2,
+   "feral-combat-feral-charge": 1,
+   "feral-combat-savage-fury": 2,
+   "feral-combat-shredding-attacks": 3,
+   "feral-combat-predatory-strikes": 3,
    "feral-combat-lacerate": 1,
    "feral-combat-predatory-discipline": 1,
-   "feral-combat-predatory-strikes": 3,
-   "feral-combat-leader-of-the-pack": 1,
    "feral-combat-predatory-instincts": 2,
+   "feral-combat-leader-of-the-pack": 1,
    "feral-combat-rend-and-tear": 5,
    "feral-combat-mangle": 1,
    "feral-combat-shifting-power": 1,
-   "restoration-heart-of-the-wild": 5,
-   "restoration-naturalist": 5,
-   "balance-genesis": 5,
-   "balance-natures-reach": 2,
-   "balance-natures-majesty": 1
+   "feral-combat-natural-reaction": 5
   }
  },
  "druid/feral-cat": {
-  "src": "Method 야성 딜 드루이드 「Mono Cat / Pure Dps」 (method.gg, 2026-12-01)",
+  "src": "Method 야성 딜 드루이드 「Mono Cat / Pure Dps」 (method.gg, 2026-12-22 확인)",
   "order": [
    "feral-combat-ferocity",
    "feral-combat-ferocity",
@@ -222,7 +221,7 @@
   }
  },
  "druid/restoration": {
-  "src": "Method 회복 드루이드 「기본 빌드」 (method.gg, 2026-12-01)",
+  "src": "Method 회복 드루이드 「기본 빌드」 (method.gg, 2026-12-22 확인)",
   "order": [
    "balance-genesis",
    "balance-genesis",
@@ -297,7 +296,7 @@
   }
  },
  "hunter/beast-mastery": {
-  "src": "Method 야수 사냥꾼 「기본 빌드」 (method.gg, 2026-12-01)",
+  "src": "Method 야수 사냥꾼 「기본 빌드」 (method.gg, 2026-12-22 확인)",
   "order": [
    "beast-mastery-deadly-aspects",
    "beast-mastery-deadly-aspects",
@@ -373,7 +372,7 @@
   }
  },
  "hunter/marksmanship": {
-  "src": "Method 사격 사냥꾼 「Lone Wolf Marksmanship」 (method.gg, 2026-12-01)",
+  "src": "Method 사격 사냥꾼 「Lone Wolf Marksmanship」 (method.gg, 2026-12-22 확인)",
   "order": [
    "marksmanship-lethal-attacks",
    "marksmanship-lethal-attacks",
@@ -446,7 +445,7 @@
   }
  },
  "hunter/survival": {
-  "src": "Method 생존 사냥꾼 「Ranged / Melee Weaving」 (method.gg, 2026-12-01)",
+  "src": "Method 생존 사냥꾼 「Ranged / Melee Weaving」 (method.gg, 2026-12-22 확인)",
   "order": [
    "survival-improved-tracking",
    "survival-improved-tracking",
@@ -521,7 +520,7 @@
   }
  },
  "mage/arcane": {
-  "src": "Method 비전 마법사 「Arcane / Pyroblast」 (method.gg, 2026-12-01)",
+  "src": "Method 비전 마법사 「Arcane / Pyroblast」 (method.gg, 2026-12-22 확인)",
   "order": [
    "arcane-improved-channeling",
    "arcane-improved-channeling",
@@ -598,7 +597,7 @@
   }
  },
  "mage/fire": {
-  "src": "Method 화염 마법사 「Fireball / Arcane」 (method.gg, 2026-12-01)",
+  "src": "Method 화염 마법사 「Fireball / Arcane」 (method.gg, 2026-12-22 확인)",
   "order": [
    "frost-elemental-precision",
    "frost-elemental-precision",
@@ -674,7 +673,7 @@
   }
  },
  "mage/frost": {
-  "src": "Method 냉기 마법사 「CoC + Meditation (Raid)」 (method.gg, 2026-12-01)",
+  "src": "Method 냉기 마법사 「CoC + Meditation (Raid)」 (method.gg, 2026-12-22 확인)",
   "order": [
    "frost-improved-frostbolt",
    "frost-improved-frostbolt",
@@ -752,7 +751,7 @@
   }
  },
  "paladin/holy": {
-  "src": "Method 신성 성기사 「PvE Raid / General Build」 (method.gg, 2026-12-01)",
+  "src": "Method 신성 성기사 「PvE Raid / General Build」 (method.gg, 2026-12-22 확인)",
   "order": [
    "holy-spiritual-focus",
    "holy-spiritual-focus",
@@ -829,7 +828,7 @@
   }
  },
  "paladin/protection": {
-  "src": "Method 보호 성기사 「Standard Prot: Sacred Arbiter」 (method.gg, 2026-12-01)",
+  "src": "Method 보호 성기사 「Standard Prot: Sacred Arbiter」 (method.gg, 2026-12-22 확인)",
   "order": [
    "protection-redoubt",
    "protection-redoubt",
@@ -906,7 +905,7 @@
   }
  },
  "paladin/retribution": {
-  "src": "Method 징벌 성기사 「Deep Retribution DPS」 (method.gg, 2026-12-01)",
+  "src": "Method 징벌 성기사 「Deep Retribution DPS」 (method.gg, 2026-12-22 확인)",
   "order": [
    "holy-divine-strength",
    "holy-divine-strength",
@@ -982,7 +981,7 @@
   }
  },
  "priest/discipline": {
-  "src": "Icy Veins 수양 사제 「The Mitigation Machine」 31/20/0 (icy-veins.com, 2026-12-01) — 레벨 순서는 forg를 두고 바꿔 찍음",
+  "src": "Icy Veins 수양 사제 「The Mitigation Machine」 31/20/0 (icy-veins.com, 2026-12-22 확인) — 레벨 순서는 forg를 두고 바꿔 찍음",
   "final": {
    "discipline-twin-disciplines": 5,
    "discipline-mental-strength": 5,
@@ -1005,7 +1004,7 @@
   }
  },
  "priest/holy": {
-  "src": "Method 신성 사제 「Deep Holy Raid Spec」 (method.gg, 2026-12-01)",
+  "src": "Method 신성 사제 「Deep Holy Raid Spec」 (method.gg, 2026-12-22 확인)",
   "order": [
    "holy-improved-renew",
    "holy-improved-renew",
@@ -1081,7 +1080,7 @@
   }
  },
  "priest/shadow-magic": {
-  "src": "Method 암흑 마법 사제 「기본 빌드」 (method.gg, 2026-12-01)",
+  "src": "Method 암흑 마법 사제 「기본 빌드」 (method.gg, 2026-12-22 확인)",
   "order": [
    "shadow-magic-shadow-focus",
    "shadow-magic-shadow-focus",
@@ -1157,7 +1156,7 @@
   }
  },
  "rogue/assassination": {
-  "src": "Method 암살 도적 「Combat Mutilate」 (method.gg, 2026-12-01)",
+  "src": "Method 암살 도적 「Mutilate」 (method.gg, 2026-12-10 갱신)",
   "order": [
    "assassination-malice",
    "assassination-malice",
@@ -1173,9 +1172,8 @@
    "assassination-lethality",
    "assassination-blood-splatter",
    "assassination-vigor",
-   "assassination-vigor",
+   "assassination-ruthlessness",
    "assassination-cold-blood",
-   "assassination-vile-poisons",
    "assassination-vile-poisons",
    "assassination-vile-poisons",
    "assassination-vile-poisons",
@@ -1189,51 +1187,53 @@
    "assassination-seal-fate",
    "assassination-seal-fate",
    "assassination-seal-fate",
+   "assassination-improved-poisons",
    "assassination-mutilate",
    "combat-coup-de-grace",
    "combat-coup-de-grace",
    "combat-coup-de-grace",
    "combat-lightning-reflexes",
    "combat-lightning-reflexes",
-   "combat-precision",
-   "combat-precision",
-   "combat-precision",
    "combat-puncturing-wounds",
    "combat-puncturing-wounds",
    "combat-puncturing-wounds",
+   "combat-precision",
+   "combat-precision",
+   "combat-precision",
+   "combat-endurance",
+   "combat-endurance",
    "subtlety-opportunity",
    "subtlety-opportunity",
    "subtlety-opportunity",
    "subtlety-opportunity",
    "subtlety-opportunity",
-   "assassination-improved-poisons",
-   "assassination-improved-poisons",
    "assassination-improved-poisons",
    "assassination-improved-poisons"
   ],
   "final": {
    "assassination-malice": 5,
    "assassination-improved-slice-and-dice": 3,
-   "assassination-ruthlessness": 2,
+   "assassination-ruthlessness": 3,
    "assassination-lethality": 2,
    "assassination-blood-splatter": 1,
-   "assassination-vigor": 2,
+   "assassination-vigor": 1,
    "assassination-cold-blood": 1,
-   "assassination-vile-poisons": 5,
+   "assassination-vile-poisons": 4,
    "assassination-venom": 1,
    "assassination-relentless-strikes": 5,
    "assassination-seal-fate": 3,
+   "assassination-improved-poisons": 3,
    "assassination-mutilate": 1,
    "combat-coup-de-grace": 3,
    "combat-lightning-reflexes": 2,
-   "combat-precision": 3,
    "combat-puncturing-wounds": 3,
-   "subtlety-opportunity": 5,
-   "assassination-improved-poisons": 4
+   "combat-precision": 3,
+   "combat-endurance": 2,
+   "subtlety-opportunity": 5
   }
  },
  "rogue/combat": {
-  "src": "Method 전투 도적 「Sinister Strike Focused」 (method.gg, 2026-12-01)",
+  "src": "Method 전투 도적 「Sinister Strike Focused」 (method.gg, 2026-12-22 확인)",
   "order": [
    "combat-efficient-strikes",
    "combat-efficient-strikes",
@@ -1313,7 +1313,7 @@
   }
  },
  "rogue/subtlety": {
-  "src": "Method 잠행 도적 「Deathmark」 (method.gg, 2026-12-01)",
+  "src": "Method 잠행 도적 「Deathmark」 (method.gg, 2026-12-22 확인)",
   "order": [
    "subtlety-opportunity",
    "subtlety-opportunity",
@@ -1393,7 +1393,7 @@
   }
  },
  "shaman/elemental-combat": {
-  "src": "Method 정령 전투 주술사 「Standard (Single Target)」 (method.gg, 2026-12-01)",
+  "src": "Method 정령 전투 주술사 「Standard (Single Target)」 (method.gg, 2026-12-08 갱신)",
   "order": [
    "elemental-combat-concussion",
    "elemental-combat-concussion",
@@ -1419,24 +1419,13 @@
    "elemental-combat-lightning-overload",
    "elemental-combat-lightning-overload",
    "elemental-combat-call-of-thunder",
-   "elemental-combat-earthbound",
+   "elemental-combat-elemental-reach",
    "elemental-combat-elemental-fury",
    "elemental-combat-elemental-fury",
    "elemental-combat-elemental-fury",
    "elemental-combat-elemental-fury",
    "elemental-combat-elemental-fury",
    "elemental-combat-lightning-mastery",
-   "restoration-tidal-focus",
-   "restoration-tidal-focus",
-   "restoration-tidal-focus",
-   "restoration-tidal-focus",
-   "restoration-tidal-focus",
-   "restoration-mindfulness",
-   "restoration-mindfulness",
-   "restoration-mindfulness",
-   "restoration-totemic-focus",
-   "restoration-totemic-focus",
-   "restoration-water-shield",
    "enhancement-thundering-strikes",
    "enhancement-thundering-strikes",
    "enhancement-thundering-strikes",
@@ -1445,7 +1434,18 @@
    "enhancement-ancestral-knowledge",
    "enhancement-ancestral-knowledge",
    "enhancement-ancestral-knowledge",
-   "enhancement-ancestral-knowledge"
+   "enhancement-ancestral-knowledge",
+   "enhancement-ancestral-knowledge",
+   "enhancement-shamanistic-focus",
+   "restoration-tidal-focus",
+   "restoration-tidal-focus",
+   "restoration-tidal-focus",
+   "restoration-tidal-focus",
+   "restoration-tidal-focus",
+   "restoration-mindfulness",
+   "restoration-mindfulness",
+   "restoration-mindfulness",
+   "elemental-combat-elemental-reach"
   ],
   "final": {
    "elemental-combat-concussion": 5,
@@ -1456,19 +1456,18 @@
    "elemental-combat-eye-of-the-storm": 3,
    "elemental-combat-lightning-overload": 3,
    "elemental-combat-call-of-thunder": 1,
-   "elemental-combat-earthbound": 1,
+   "elemental-combat-elemental-reach": 2,
    "elemental-combat-elemental-fury": 5,
    "elemental-combat-lightning-mastery": 1,
-   "restoration-tidal-focus": 5,
-   "restoration-mindfulness": 3,
-   "restoration-totemic-focus": 2,
-   "restoration-water-shield": 1,
    "enhancement-thundering-strikes": 5,
-   "enhancement-ancestral-knowledge": 4
+   "enhancement-ancestral-knowledge": 5,
+   "enhancement-shamanistic-focus": 1,
+   "restoration-tidal-focus": 5,
+   "restoration-mindfulness": 3
   }
  },
  "shaman/enhancement": {
-  "src": "Method 고양 주술사 「Recommended Build」 (method.gg, 2026-12-01)",
+  "src": "Method 고양 주술사 「Recommended Build」 (method.gg, 2026-12-22 확인)",
   "order": [
    "enhancement-thundering-strikes",
    "enhancement-thundering-strikes",
@@ -1544,7 +1543,7 @@
   }
  },
  "shaman/restoration": {
-  "src": "Method 복원 주술사 「기본 빌드」 (method.gg, 2026-12-01)",
+  "src": "Method 복원 주술사 「기본 빌드」 (method.gg, 2026-12-22 확인)",
   "order": [
    "restoration-tidal-focus",
    "restoration-tidal-focus",
@@ -1617,7 +1616,7 @@
   }
  },
  "warlock/affliction": {
-  "src": "Method 고통 흑마법사 「Wrack」 (method.gg, 2026-12-01)",
+  "src": "Method 고통 흑마법사 「Wrack」 (method.gg, 2026-12-22 확인)",
   "order": [
    "affliction-improved-corruption",
    "affliction-improved-corruption",
@@ -1692,7 +1691,7 @@
   }
  },
  "warlock/demonology": {
-  "src": "Method 악마 흑마법사 「Fire Brand」 (method.gg, 2026-12-01)",
+  "src": "Method 악마 흑마법사 「Fire Brand」 (method.gg, 2026-12-22 확인)",
   "order": [
    "demonology-improved-imp",
    "demonology-improved-imp",
@@ -1768,7 +1767,7 @@
   }
  },
  "warlock/destruction": {
-  "src": "Method 파괴 흑마법사 「기본 빌드」 (method.gg, 2026-12-01)",
+  "src": "Method 파괴 흑마법사 「기본 빌드」 (method.gg, 2026-12-22 확인)",
   "order": [
    "destruction-bane",
    "destruction-bane",
@@ -1843,7 +1842,7 @@
   }
  },
  "warrior/arms": {
-  "src": "Method 무기 전사 「기본 빌드」 (method.gg, 2026-12-01)",
+  "src": "Method 무기 전사 「기본 빌드」 (method.gg, 2026-12-22 확인)",
   "order": [
    "arms-improved-rend",
    "arms-improved-rend",
@@ -1921,7 +1920,7 @@
   }
  },
  "warrior/fury": {
-  "src": "Method 분노 전사 「기본 빌드」 (method.gg, 2026-12-01)",
+  "src": "Method 분노 전사 「기본 빌드」 (method.gg, 2026-12-22 확인)",
   "order": [
    "fury-cruelty",
    "fury-cruelty",
@@ -1998,7 +1997,7 @@
   }
  },
  "warrior/protection": {
-  "src": "Method 방어 전사 「Standard Raid Build」 (method.gg, 2026-12-01)",
+  "src": "Method 방어 전사 「Standard Raid Build」 (method.gg, 2026-12-22 확인)",
   "order": [
    "protection-shield-specialization",
    "protection-shield-specialization",

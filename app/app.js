@@ -231,9 +231,16 @@ DB.list.forEach(c=>{if(c&&typeof c.lv!=='number')c.lv=Math.max(1,Math.min(60,par
 /* 장비 칸(eq)이 없는 캐릭터 기록 → 빈 장비 칸으로 (없으면 첫 화면이 「불러오는 중…」에서 멈췄음) */function eqFix(L){(L||[]).forEach(c=>{if(c&&(!c.eq||typeof c.eq!=='object'))c.eq={}})}eqFix(DB.list);
 /* 애드온 v3.8.0 이하가 남긴 1970년부터 센 접속 시간(그때 같이 들어온 돈 0도) 정리 */
 DB.list.forEach(c=>{if(!c)return;if(c.sess&&!(c.sess.secs<=259200)){delete c.sess;if(c.gold===0)delete c.gold}(c.jl||[]).forEach(e=>{if(e.ss>259200){e.ss=0;e.sx=0}})});
-let SAVE_ERR=0;const saveRaw=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){/* 저장 공간이 모자라면 조용히 실패해 새로고침하면 사라졌음 */SAVE_ERR=Date.now();try{toast('저장 공간이 모자라 저장하지 못했어요')}catch(_){}}};
+/* 👀 둘러보기(2026-12-22 점검표): 캐릭터를 안 만들고 앱을 써 보기 — 보기 캐릭터 하나를 메모리에만 두고 아무것도 저장·연동하지 않음. 새로고침하거나 「내 캐릭터 만들기」면 처음 화면으로 */
+let LOOK=0;const LOOKC={low:['사냥꾼','hunter','beast-mastery','nightelf',14],mid:['전사','warrior','protection','human',35],max:['사제','priest','holy','dwarf',60]};
+const LOOKBAR='<div class="pvbar look"><b>👀 둘러보는 중</b><span>바꾼 것은 저장되지 않아요</span><button class="btn sm" data-a="lookend">내 캐릭터 만들기</button></div>';
+function lookGo(k){const x=LOOKC[k]||LOOKC.mid;LOOK=1;DB.list=[{id:'look',name:'둘러보기',race:x[3],cls:x[1],spec:x[2],lv:x[4],eq:{},fq:{},dq:{}}];DB.cur='look';ui.onb=null;ui.tab='home';ui.sheet=null;ui.dg=null}
+function lookOff(){if(!LOOK)return;LOOK=0;DB.list=[];DB.cur=null;ui.sheet=null;ui.dg=null}
+/* 저장·연동·불러오기는 둘러보기에서 막음 (안 저장되는데 된 척하지 않게) */
+const LOOKX=/^(imp|impgo|bkin|bkout|bklink|bkpend|sy[a-z]+|fsload|fspick|armlink|armrq)$/;
+let SAVE_ERR=0;const saveRaw=()=>{if(LOOK)return;try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){/* 저장 공간이 모자라면 조용히 실패해 새로고침하면 사라졌음 */SAVE_ERR=Date.now();try{toast('저장 공간이 모자라 저장하지 못했어요')}catch(_){}}};
 /* 다른 탭·창에서 저장하면 이 탭 기록도 그걸로 바꿈 — 예전엔 먼저 열려 있던 탭이 저장하면서 다른 탭에서 바꾼 레벨·찜을 덮고 지운 캐릭터를 되살림 · 보고 있던 캐릭터는 그대로 */
-addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{const o=JSON.parse(e.newValue);if(!o||!Array.isArray(o.list))return;eqFix(o.list);const cur=DB.cur;DB=o;
+addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{const o=JSON.parse(e.newValue);if(!o||!Array.isArray(o.list))return;if(LOOK){if(!o.list.length)return;LOOK=0;ui.sheet=null}eqFix(o.list);const cur=DB.cur;DB=o;
   if(cur&&DB.list.some(x=>x.id===cur))DB.cur=cur;else if(!DB.list.some(x=>x.id===DB.cur))DB.cur=DB.list[0]?DB.list[0].id:null;stRe()}catch(_){}});
 /* 입력 중(이름·백업 코드·메모 등)이면 칸에서 나온 뒤에 다시 그림 — 쓰던 글이 지워지지 않게 */
 function stRe(){if(document.querySelector('input:focus,textarea:focus')){if(!stRe.w){stRe.w=1;document.addEventListener('focusout',()=>setTimeout(()=>{stRe.w=0;stRe()},0),{once:true})}return}rerender(true)}
@@ -251,7 +258,7 @@ function syCookie(){if(SBX)return;try{const v=SY.bid&&SY.key?SY.bid+'-'+SY.key:'
 const syCookieGet=()=>{try{const m=document.cookie.match(new RegExp('(?:^|; )'+SYC_K+'=([^;]+)'));return m?decodeURIComponent(m[1]):''}catch(e){return ''}};
 const sySave=()=>{if(SBX)return;try{localStorage.setItem(SYNC_K,JSON.stringify(SY))}catch(e){}syCookie()};
 let syT=null,syBusy=false,syHold=0;
-const syOn=()=>!SBX&&(!!(SY.bid&&SY.key)||!!(SY.tok&&SY.gid));const SBX_SY='시험용 칸에서는 기기 연동이 꺼져 있어요';
+const syOn=()=>!SBX&&!LOOK&&(!!(SY.bid&&SY.key)||!!(SY.tok&&SY.gid));const SBX_SY='시험용 칸에서는 기기 연동이 꺼져 있어요';
 /* 「되돌리기」 알림이 떠 있는 동안(6초)은 올리지 않고 기다림: 되돌릴 수 있는 바뀜이 다른 기기로 먼저 퍼지지 않게 */
 function syQueue(){if(!syOn())return;clearTimeout(syT);syT=setTimeout(()=>syPush(),Math.max(4000,syHold-Date.now()+300))}
 async function syGh(path,opt){const r=await fetch('https://api.github.com'+path,Object.assign({cache:'no-store'},opt||{},{headers:{'Authorization':'Bearer '+SY.tok,'Accept':'application/vnd.github+json','Content-Type':'application/json'}}));
@@ -572,7 +579,7 @@ function talW(w,c){const A=TADJ[c.cls+'/'+c.spec];if(!A||w.def)return w;const T=
     r[X]=+Math.max(0,(w[X]/m60+d)*mN).toFixed(3)});
   (A.add||[]).forEach(([k,X,to,p])=>{const n=rk(k);if(n&&w[to])r[X]=+((r[X]||0)+p*w[to]*n).toFixed(3)});
   _wt.set(key,{b:w,r});return r}
-const _wcap={};function wOf_(c){const w=wRace(talW(wOf1(c),c),c);if(w.def)return w;const h=hitInfo(c);const fh=hitF(h,c),fe=h.phys?capF(h.exp,h.ecap):1,fo=w.dpsOff?offF(c):1;if(fh===1&&fe===1&&fo===1)return w;
+const _wcap={};function wOf_(c){const w=wRace(talW(wOf1(c),c),c);/* 탱커도 적중·숙련 상한을 봄 (2026-12-22) — 예전엔 탱커 표(w.def)면 건너뛰어 칸 비교에서 상한을 넘긴 적중도 1%당 제값(보호 성기사 18점)으로 셌음 */const h=hitInfo(c);const fh=hitF(h,c),fe=h.phys?capF(h.exp,h.ecap):1,fo=w.dpsOff?offF(c):1;if(fh===1&&fe===1&&fo===1)return w;
   const k=fh+'|'+fe+'|'+fo;if(_wcap.b===w&&_wcap.k===k)return _wcap.r;const r=Object.assign({},w);if(fh<1){if(r.hit)r.hit*=fh;if(r.shit)r.shit*=fh}if(fe<1&&r.exp)r.exp*=fe;if(fo<1)r.dpsOff=+(r.dpsOff*fo).toFixed(3);_wcap.b=w;_wcap.k=k;_wcap.r=r;return r}
 const _wl={};
 function wOf1(c){const w=wOf0(c);if((c.lv||60)>=58||w.def)return w;const L=c.lv||60;const k=c.cls+'/'+c.spec+'/'+gmEff(c)+'/'+L;if(_wl[k]&&_wl[k].b===w)return _wl[k].r;
@@ -941,7 +948,7 @@ function exOut(c,q){if(!q)return false;const gone=id=>{if((c.ql||{})[id])return 
 /* 퀘스트 자료에 없는 갈래(정리 때 빠진 호드 퀘스트 등 — 예: 스컬지석 ← 은빛 여명회 위임봉 5401·5503·5405 중 호드 5405)는 묶음에서 뺌.
    예전엔 없는 갈래를 「끝낸 것」으로 쳐서 묶음이 늘 끝난 것처럼 보였음 — 그 번호를 실제로 끝낸 기록(mq·dq)이 있을 때만 끝냄으로 셈 */
 function preGrp(c,g){return g.length>1?g.filter(p=>{const P=QDB.get(p);return P&&qdbOk(c,P)}):g}
-function preGrpOk(c,g){if(g.some(p=>(c.mq||{})[p]||(c.dq||{})[p]))return true;const g2=preGrp(c,g);return !g2.length||g2.some(p=>{const P=QDB.get(p);return !P||!qdbOk(c,P)||mqDone(c,P)})}
+function preGrpOk(c,g){if(g.some(p=>{const P=QDB.get(p);return ((c.mq||{})[p]||(c.dq||{})[p])&&(!P||qdbOk(c,P))/* 다른 직업 갈래의 기록은 내 앞 퀘스트가 아님(발타라크 8962 ↔ 8963~8965) */}))return true;const g2=preGrp(c,g);return !g2.length||g2.some(p=>{const P=QDB.get(p);return !P||!qdbOk(c,P)||mqDone(c,P)})}
 function qdbOk(c,q){if(q.cls&&!(q.cls&(CLS_BIT[c.cls]||0)))return false;if(q.rc){const b=RACE_BIT[c.race]||0;if(b&&Math.floor(q.rc/b)%2===0)return false}return true}
 function qdbLoad(force){if(QDB||QDB_LOAD||!dTry('qdb',force))return;QDB_LOAD=true;
   dGet('data/qdb/quests.jsonl?v='+D_VER.qdb).then(t=>{const M=new Map();
@@ -952,7 +959,7 @@ function qdbLoad(force){if(QDB||QDB_LOAD||!dTry('qdb',force))return;QDB_LOAD=tru
     const lat=t=>/[A-Za-z]{3}/.test(t||'')&&!/[가-힣]/.test(t||'');
     for(const [id,o] of M){if(lat(o.n)&&lat(o.o)){M.delete(id);continue}
       for(const k of ['g','r'])if(o[k]&&o[k][2]&&/-/.test(String(o[k][2])))o[k][2]='';
-      for(const k of ['pre','pre1'])if(Array.isArray(o[k])){o[k]=o[k].filter(x=>M.has(x));if(!o[k].length)delete o[k]}
+      for(const k of ['pre','pre1'])if(Array.isArray(o[k])){const n0=o[k].length;o[k]=o[k].filter(x=>M.has(x));if(!o[k].length){delete o[k];if(n0)o.plost=1/* 앞 퀘스트가 있는데 자료에 없는 것 — 예전엔 앞 퀘스트가 없는 것처럼 보였음 */}}
       if(o.nx&&!M.has(o.nx))delete o.nx;if(o.m>o.lv&&o.lv>0)o.lv=o.m;
       /* 최소 레벨 자료가 없는 퀘스트(포에버 새 퀘스트 188개 등): 0이면 아무 레벨에나 받는 것처럼 보이므로 퀘스트 레벨-5로 어림하고 「추정」 표시 */
       if(!o.m&&o.lv>1){o.m=Math.max(1,o.lv-5);o.mEst=1}}
@@ -1192,7 +1199,7 @@ function preBlock(id,flag){const X=QDB&&QDB.get(id);const c0=me();const ok=o=>!c
   if(P.length){return '<div class="pre"><b>🔒 먼저 끝내야 하는 퀘스트</b>'+(!PG.length&&P1.length>1?'<div class="mute">아래 중 <b>하나만</b> 끝내면 돼요.</div>':'')+P.map(o=>'<div>['+(o.lv||'?')+'] <b>'+esc(o.n)+'</b>'+(o.g?' · '+esc(o.g[0])+(o.g[1]?' ('+esc(o.g[1])+(o.g[2]?' '+esc(o.g[2].replace(',',', ')):'')+')':''):'')+' <button class="pbtn sm" data-a="qopen" data-k="'+o.id+'">보기</button></div>').join('')+(PG.length>1?'<div class="mute">위 퀘스트를 <b>모두</b> 끝내야 해요.</div>':'')+'</div>'}
   const ch=chainOf(id);if(ch){const cur=ch.find(r=>r[6]===id);const pv=cur&&ch.find(r=>r[0]===cur[0]-1);if(pv){const o=QD.get(pv[6])||{};const g=npcKo(o,'g');
     return '<div class="pre"><b>🔒 먼저 끝내야 하는 퀘스트</b><div>['+(pv[2]||'?')+'] <b>'+esc(pv[1])+'</b>'+(g?' · '+esc(g)+(o.g&&o.g[1]?' ('+esc(o.g[1])+(o.g[2]?' '+esc(o.g[2].replace(',',', ')):'')+')':''):'')+'</div>'+(pv[6]?'<button class="pbtn sm" data-a="qopen" data-k="'+pv[6]+'">앞 퀘스트 보기</button>':'')+'</div>'}}
-  if(!flag)return '';
+  if(!flag&&!(X&&X.plost))return '';
   return '<div class="pre"><b>🔒 앞 퀘스트가 있어요</b><div>이 퀘스트는 다른 퀘스트를 먼저 끝내야 받을 수 있어요. 어떤 퀘스트인지는 자료에 없어서, 받는 NPC 머리 위에 <b>!</b>가 안 보이면 같은 지역의 다른 퀘스트를 먼저 해 보세요.</div></div>'}
 /* forg 연계 표는 퀘스트 번호가 밀린 줄이 있어 이름으로 맞춤 */
 let QNAME=null,QNAME_N=0;const nkey=n=>String(n||'').replace(/\s/g,'');
@@ -1283,7 +1290,7 @@ let chx=chainOf(id);
   if(CH&&ci0){/* 선행 퀘스트 1/4 · 2/4 … 한 상자에 */
     const dnOf=r=>{const x=r[6]&&QDB&&QDB.get(r[6]);if(x)return mqDone(c,x);const f=r[6]&&questById(r[6]);return f?(f.dg?!!((c.dq||{})[String(r[6])]||(c.mq||{})[r[6]]):fqHit(c,f.z,r[1],r[6])):false};
     const prior=CH.filter(r=>r[0]<ci0),left=prior.filter(r=>!dnOf(r)).length,n=CH.length;
-    h+='<div class="prech'+(left?'':' ok')+'"><b>'+(prior.length?(left?'⚠️ 선행 퀘스트 '+left+'개를 먼저 끝내야 받을 수 있어요':'✓ 선행 퀘스트를 다 끝냈어요'):'🔗 연계 퀘스트의 첫 단계예요')+'</b>'
+    h+='<div class="prech'+(left?'':' ok')+'"><b>'+(prior.length?(left?'⚠️ 선행 퀘스트 '+left+'개를 먼저 끝내야 받을 수 있어요':'✓ 선행 퀘스트를 다 끝냈어요'):((QDB&&QDB.get(id))||{}).plost?'🔒 이 앞에 퀘스트가 더 있어요 (이름은 아직 자료에 없어요)':'🔗 연계 퀘스트의 첫 단계예요')+'</b>'
      +(()=>{const chIds=CH.every(r=>r[6])?CH.map(r=>r[6]).join('.'):'';const row=r=>{const me_=r[0]===ci0,dn=dnOf(r),past=r[0]<ci0;return '<'+(me_||!r[6]?'div':'button data-a="qopen" data-k="'+r[6]+'"'+(chIds?' data-ch="'+chIds+'"':''))+' class="pcs'+(me_?' me':'')+(dn?' dn':'')+(past?'':' nx')+'"><span class="f">'+r[0]+'/'+n+'</span><span class="t"><b>'+(r[2]?'['+r[2]+'] ':'')+esc(r[1])+'</b>'+(me_?'<i>지금 이 퀘스트</i>':past?(dn?'<i>끝냄 ✓</i>':'<i>선행 퀘스트</i>'):'<i>다음</i>')+'</span>'+(me_?'':'<span class="cv">›</span>')+'</'+(me_||!r[6]?'div':'button')+'>'};
        if(n<=7)return CH.map(row).join('');/* 길면 지금 단계 주변만, 나머지는 접기 */
        const win=r=>r[0]===1||r[0]===n||(r[0]>=ci0-2&&r[0]<=ci0+2);let out='',buf=[];const flush=()=>{if(buf.length){out+='<details class="pcfold"><summary>… '+buf[0][0]+(buf.length>1?'–'+buf[buf.length-1][0]:'')+'단계 '+buf.length+'개 더 보기</summary>'+buf.map(row).join('')+'</details>';buf=[]}};
@@ -1521,7 +1528,7 @@ const rbTxt=B=>B.r.n+' '+(B.r.p?B.r.p+'인 ':'')+'레이드 · '+B.b;
 const t1SrcTxt=qn=>{const m=(qn||'').match(/증표: (.*?)(?: · ([^·]+))?$/)||[];const b=m[1]&&m[1]!=='-'?m[1]:'',sl=(m[2]||'').trim();return 'T1 '+(sl?sl+' ':'')+'증표 교환 · '+(b||'증표가 아직 안 나와요')};
 function srcTxt(it,n){if(!it.src.length)return '출처 정보 없음';return it.src.slice(0,n||2).map(i=>{const s=SRC[i];if(!s)return '';
   if(s.k===0)return (DG[s.dg]?DG[s.dg].ko:s.dn)+(s.boss?' · '+s.boss:'');if(s.k===1&&/^T1 증표 교환/.test(s.qn||''))return t1SrcTxt(s.qn);if(s.k===1)return / · 퀘스트 보상$/.test(s.qn)?s.qn:'퀘스트 「'+s.qn+'」'+(hordeQ(srcQid(s))?' (호드)':'');if(s.k===2)return '월드 드랍 (경매장)';if(s.pvp)return (s.k===1?'퀘스트 「'+s.qn+'」':s.label.replace(/^PvP · /,'').replace(/^상인 · /,'상인 '))+' (PvP)';if(s.k===3&&rbOf(s))return rbTxt(rbOf(s));if(s.k===3)return /미공개/.test(s.label)?'몹 드랍 (어디서 나오는지 아직 몰라요)':/^드랍 · 숨은 물건: /.test(s.label)?s.label.replace('드랍 · 숨은 물건: ','숨은 물건 「')+'」에서 얻기':s.label.replace('드랍 · ','')+' 처치';if(s.k===4){/* 획득 시 귀속(게임 툴팁) 제작템은 경매장에 안 나옴 — 예전엔 모두 「(경매장)」 */const pf=craftProf(s),bd=bindOf(it);return bd==='p'?pf+' 직접 제작':pf+' 제작 · '+(bd==='e'?'경매장에도 있어요':'경매장')}if(s.k===5)return s.label.replace('상인 · ','상인 ');return s.label}).filter((x,j,A)=>x&&A.indexOf(x)===j).join(' / ')}
-function srcList(it,c){if(!it.src.length)return '<p class="note">어디서 나오는지 아직 몰라요.</p>';
+function srcList(it,c){if(!it.src.length)return '<p class="note">'+(Object.keys(it.st||{}).length?'':'능력치가 없는 겉모습용 장비예요. ')+'어디서 나오는지 아직 알려지지 않았어요.</p>';
   return '<div class="srcl">'+it.src.slice(0,6).map(i=>{const s=SRC[i];if(!s)return '';const d=s.k===0&&DG[s.dg];
     const ico={0:'🏰',1:'📜',2:'🌍',3:'⚔️',4:'🧪',5:'🛒'}[s.k]||'•';const bn=d&&d.bosses?bossNo(d,s.boss):null;
     if(s.k===4){/* 제작: 숙련도·재료 수·배우는 곳 한 줄 + 펼치면 만드는 법 */const R=RCP&&RCP.r[it.id];if(!RCP)rcpLoad();return '<div class="srci"><span class="si">'+ico+'</span><span class="sx">'+esc(srcTxt({src:[i],id:it.id},1))+'<small>'+(R?esc(R.p+' '+R.s+' · 재료 '+R.r.length+'가지 · '+rcpBrief(R)):RCP?'만드는 법 정보가 아직 없어요':DERR.rcp?'만드는 법을 못 받았어요 (인터넷 확인)':'만드는 법 불러오는 중…')+'</small></span></div>'+(R?'<details class="rcpd"><summary>만드는 법 · 재료 · 배우는 곳 ▾</summary>'+craftBox(c,it,s)+'</details>':'')}
@@ -1847,8 +1854,13 @@ function eqScore(c){const w=wOf(c);const eq={};SLOTS.forEach(([sl])=>{const it=e
 /* 적중 상한 구간 맞추기: wOf(c)는 지금 적중 합계 자리의 배수(상한 1% 앞 0.6 · 넘으면 0.15)를 모든 적중에 곱함 — 템 하나를 고를 땐 「다음 1%의 값」이라 맞지만,
    세트 전체 점수(eqScore)에선 상한 아래 적중까지 같이 깎여 적중을 더 끼면 점수가 떨어졌음 (BiS QA 2026-11-25: 분노 전사 손목 +1% 적중 → 전체 −46, 무기 전사 머리 렌드의 눈 −42 → 「채우기」가 적중 템을 피함).
    전체 점수에선 적중을 구간마다 그 구간 배수로 셈(0.05%씩 더함): 기본 적중(종족·특성) 위에 템 적중이 올라가는 자리 */
-function hitFix(c,w){const h=hitInfo(c);const fh=hitF(h,c);if(fh===1&&h.hit<h.cap-1)return 0;let I=0,Ia=0;SLOTS.forEach(([sl])=>{const it=eqIt(c,sl);const v=it?(it.st.hit||0)+(c.cls==='hunter'?it.st.rhit||0:0):0;Ia+=v;if(!offLocked(c,sl))I+=v});if(!(I>0)||!(fh>0))return 0;
-  const wh=((w.hit||0)+(w.shit||0))/fh;const B=h.hit-Ia;let E=0;const d=.05;for(let x=B;x<B+I-1e-9;x+=d){const st=Math.min(d,B+I-x);E+=st*hitF(Object.assign({},h,{hit:x+st/2}),c)}return wh*(E-fh*I)}
+/* 2026-12-22: ① 탱커 표는 wOf_가 적중 배수를 안 곱하는데(w.def면 그대로) 여기선 곱해진 줄 알고 나눠서, 적중 8%를 넘는 순간 방어 전사 총점이 +225, 보호 성기사 +360 부풀고 탱커에게 적중을 더 끼라고 했음 → 탱커도 wOf_에서 같이 곱하게 함
+   ② 숙련(회피·막기 감소)도 같은 절벽이 있어(상한 1% 앞에서 숙련 전체가 0.6배) 같은 방식으로 구간마다 셈 ③ 60레벨 전엔 템 수치 1이 rateF만큼의 %라 구간 자리도 그만큼 */
+function hitFix(c,w){const h=hitInfo(c),f=rateF(c.lv||60);
+  const seg=(val,cur,fac,unit,I,Ia)=>{if(!(I>0)||!(val>0)||!(unit>0))return 0;const B=cur-Ia*f;let E=0;const d=.05/f;for(let x=0;x<I-1e-9;x+=d){const st=Math.min(d,I-x);E+=st*fac(B+(x+st/2)*f)}return val/unit*E-val*I};
+  let I=0,Ia=0,X=0,Xa=0;SLOTS.forEach(([sl])=>{const it=eqIt(c,sl);if(!it)return;const on=!offLocked(c,sl),v=(it.st.hit||0)+(c.cls==='hunter'?it.st.rhit||0:0),e=it.st.exp||0;Ia+=v;Xa+=e;if(on){I+=v;X+=e}});
+  const fh=hitF(h,c),fe=h.phys?capF(h.exp,h.ecap):1;
+  return (fh===1&&h.hit<h.cap-1?0:seg((w.hit||0)+(w.shit||0),h.hit,p=>hitF(Object.assign({},h,{hit:p}),c),fh,I,Ia))+(!h.phys||h.exp<h.ecap-1?0:seg(w.exp||0,h.exp,p=>capF(p,h.ecap),fe,X,Xa))}
 /* 친구 점수도 내 점수(eqScore)와 같은 계산 — 예전엔 적중 구간·게임이 읽은 실제 능력치(eqv)·양손일 때 보조 손을 안 봐서 같은 장비인데 친구 칸 점수만 낮았음(28특성 중 9) (2026-12-22) */
 function frScore(fc){return eqScore(fc)}
 /* ===== ✨ 마부 (장비 탭 하위 칸 · 2026-12-12 사용자 「장비에서 마부 추천이랑 마부를 어디서 얻는지 어떻게 하는지 그 칸을 나눠서 정리해줘 · 글만 있으면 안 된다」)
@@ -2275,7 +2287,7 @@ function onboard(){const d=ui.onb;const C=d.cls?D_CLS[d.cls]:null;const first=!D
   let h='<div class="hero"><div class="logo">⚔️</div><h1>와포 도우미</h1><p>와우 포에버 얼라이언스 레벨업·장비·퀘스트·던전 도우미</p></div>';
   if(!first)h='<header class="top"><button class="x" data-a="onb-x" aria-label="닫기">✕</button><b style="flex:1">새 캐릭터 만들기</b></header>';
   /* 처음 여는 기기(특히 홈 화면에 깐 앱): 다른 기기 기록을 한 번에 가져오기 */
-  if(first)h+='<div class="step card"><div class="q">📱💻 다른 기기에서 쓰던 기록이 있나요?</div><p class="note">다른 기기의 「내 캐릭터 → 휴대폰·컴퓨터 자동 연동」에서 <b>🔗 링크 복사</b>를 누른 뒤(카톡 「나와의 채팅」으로 받아 복사해도 돼요) 아래 버튼을 누르면 캐릭터·장비·끝낸 퀘스트를 그대로 가져와요.</p><button class="btn full" data-a="sypaste">📋 복사한 코드로 연결</button><input style="margin-top:6px" class="inp" autocomplete="off" autocapitalize="characters" placeholder="또는 연동 코드 직접 넣기 (예: t1234…-7K3Q…)" data-c="syjoin"><button class="btn ghost full" style="margin-top:6px" data-a="syjn">코드로 연결</button></div>';
+  /* 처음 오는 사람이 더 많아 한 줄로 접어 둠 — 예전엔 연동 코드 칸이 첫 화면 절반을 차지해 종족·직업 고르기가 화면 밖에 있었음 (2026-12-22) */if(first)h+='<div class="step card onblk"><b>👀 먼저 둘러볼래요?</b><span>캐릭터를 안 만들어도 돼요</span><div class="lkb">'+Object.keys(LOOKC).map(k=>'<button class="chip" data-a="look" data-k="'+k+'">'+clsIcon(LOOKC[k][1])+'<span>'+LOOKC[k][0]+'<small>레벨 '+LOOKC[k][4]+'</small></span></button>').join('')+'</div></div>';if(first)h+='<details class="step card onbsy" data-tg="onbsy"'+(ui.onbsy?' open':'')+'><summary class="q">📱💻 다른 기기에서 쓰던 기록 가져오기<i class="cv"></i></summary><p class="note">다른 기기의 「내 캐릭터 → 휴대폰·컴퓨터 자동 연동」에서 <b>🔗 링크 복사</b>를 누른 뒤(카톡 「나와의 채팅」으로 받아 복사해도 돼요) 아래 버튼을 누르면 캐릭터·장비·끝낸 퀘스트를 그대로 가져와요.</p><button class="btn full" data-a="sypaste">📋 복사한 코드로 연결</button><input style="margin-top:6px" class="inp" autocomplete="off" autocapitalize="characters" placeholder="또는 연동 코드 직접 넣기 (예: t1234…-7K3Q…)" data-c="syjoin"><button class="btn ghost full" style="margin-top:6px" data-a="syjn">코드로 연결</button></details>';
   /* 공개용: 명단이 길면 이름 찾기 + 맞는 것만 (armPick) */
   if(Object.keys(ARM).some(armOkK))h+='<div class="step card"><div class="q">⚔️ 전투정보실에서 불러오기</div><p class="note">명단에 있으면 누르기만 하면 종족·직업·레벨·장비가 채워져요. 전문화만 골라 주세요.</p>'+armPick('onb-arm',d.arm)+'</div>';
   h+='<div class="step"><div class="q"><span>1</span>캐릭터 이름 <small class="mute">(안 써도 돼요)</small></div><input class="inp" maxlength="12" placeholder="예: 용현사제" value="'+esc(d.name)+'" data-c="onb-name"></div>';
@@ -2347,7 +2359,7 @@ function jlCard(c){const W=jlDays(c);if(!W.length)return '';const hm=s=>s<3600?M
   const r=c.lv<60&&jlRate(c);
   return '<div class="card jlc"><div class="hd"><h3>📒 플레이 일지 <small>최근 '+R.length+'일</small></h3></div>'+R.map(row).join('')
     +(O.length?'<button class="jlold" data-a="jlall" aria-expanded="'+!!ui.jlAll+'">🗂 예전 기록 '+(ui.jlAll?'접기':'보기')+' <small>'+O.length+'일</small><i>⌄</i></button>'+(ui.jlAll?'<div class="jlop">'+O.slice(0,30).map(row).join('')+(O.length>30?'<p class="mute mp">더 예전 '+(O.length-30)+'일은 줄였어요</p>':'')+'</div>':''):'')
-    +(r?'<p class="note">최근 7일 시간당 약 <b>'+Math.round(r).toLocaleString()+'</b> 경험치 · 레벨업 탭 시간 계획에 써요</p>':'')+'</div>'}
+    +(r?'<p class="note">최근 7일 시간당 약 <b>'+Math.round(r).toLocaleString()+'</b> 경험치 · 퀘스트 탭 「시간 계획」에 써요</p>':'')+'</div>'}
 /* 🏳️ 평판 (애드온): 다음 등급에 가까운 순 */
 function repCard(c){const R=(c.rep||[]).map(repFix).filter(r=>r.st<8&&r.st>=3);if(!R.length)return '';
   const L=R.map(r=>{const T=REP_ST.find(x=>x[0]===r.st)||REP_ST[3];const nx=REP_ST.find(x=>x[0]===r.st+1);const span=T[3]-T[2];const p=Math.max(0,Math.min(1,(r.val-T[2])/span));return {r,T,nx,p,left:T[3]-r.val}}).filter(x=>x.p>0||x.r.st>4).sort((a,b)=>b.p-a.p);/* 「전체 N개」는 보여 줄 수 있는 줄(A) 수로 — 예전엔 진행 0인 중립 등 빠지는 것까지 세어 펼쳐도 줄이 같았음 */const A=L;
@@ -2394,7 +2406,7 @@ const MS=[[5,'prof5','전문기술 2개 고르기','채집 둘이나 채집+제�
  [40,'mail40','사슬 갑옷 배우기','직업 교관에게서 배워요. 이제 사슬 템도 추천에 나와요',['hunter','shaman']],
  [40,'plate40','판금 갑옷 배우기','직업 교관에게서 배워요. 이제 판금 템도 추천에 나와요',['warrior','paladin']],
  [60,'mount60','빠른 탈것 (1,000골드)','종족 탈것 교관 · 평판 우호면 10% 할인'],
- [60,'raid60','레이드 준비','12월 9일 레이드 열림 · 던전 장비 모으기·적중 상한(근접 8%·주문 17%) 맞추기']];
+ [60,'raid60','레이드 준비','레이드 3곳 열려 있어요 · 던전 장비 모으기·적중 상한(근접 8%·주문 17%) 맞추기']];
 MS.sort((a,b)=>a[0]-b[0]);
 function msRows(c){const L=c.lv||1,ms=c.ms||{};const mine=MS.filter(m=>!m[4]||m[4].includes(c.cls));
   /* 5레벨 넘게 지난 할 일은 「지난 할 일」로 접음 — 30레벨에 20레벨 할 일 3개가 맨 위를 차지했음 (사용자 2026-12-12 「홈화면도 예전기록들이 엄청많아」) */
@@ -2477,10 +2489,10 @@ const pvHm=m=>m<60?m+'분':Math.floor(m/60)+'시간'+(m%60?' '+m%60+'분':'');
 const FV_SUB=[['raid','일정'],['road','레이드까지'],['zone','새 지역'],['lib','도서관 책'],['camp','캠핑'],['dlv','납품·호의'],['leg','유산']];
 function dDay(ds){const t=new Date();const a=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate());const [y,m,d]=ds.split('-').map(Number);return Math.round((Date.UTC(y,m-1,d)-a)/864e5)}
 function fvCard(c){const k=FV_SUB.some(x=>x[0]===ui.fvs)?ui.fvs:'raid';const F={road:methRoad,raid:schedCard,zone:zoneCard,lib:libCard,camp:campCard,dlv:dlvCard,leg:legCard}[k];
-  const ev=(typeof D_SCHED!=='undefined'&&D_SCHED.ev||[]).find(e=>dDay(e.d)>=0);
+  const ev=(typeof D_SCHED!=='undefined'&&D_SCHED.ev||[]).filter(e=>e.d&&dDay(e.d)>=0).sort((a,b)=>a.d.localeCompare(b.d))[0];
   return '<div class="flt2 fvs" role="tablist">'+FV_SUB.map(([x,t])=>'<button role="tab" aria-selected="'+(x===k)+'" class="'+(x===k?'on':'')+'" data-a="fvs" data-k="'+x+'">'+t+(x==='raid'&&ev?' <small>D-'+dDay(ev.d)+'</small>':'')+'</button>').join('')+'</div>'+(F?F(c):'')}
-function schedCard(c){const D=typeof D_SCHED!=='undefined'?D_SCHED:null;if(!D||!D.ev)return '';const E=D.ev.filter(e=>dDay(e.d)>=-7);if(!E.length)return '<div class="card schc"><p class="note">다가오는 일정이 아직 없어요.</p></div>';
-  return '<div class="card schc">'+E.map(e=>{const n=dDay(e.d);const [y,m,d]=e.d.split('-').map(Number);return '<div class="sche"><div class="schd"><b>'+(n>0?'D-'+n:n===0?'오늘':'열림')+'</b><small>'+m+'월 '+d+'일</small></div><div class="m"><h3>'+esc(e.t)+'</h3>'+(e.items||[]).map(x=>'<p><b>'+esc(x[0])+'</b> <span class="mute">'+esc(x[1])+'</span></p>').join('')+(e.note?'<p class="mute">'+esc(e.note)+(c.lv<60?' · 지금 '+c.lv+'레벨이에요':'')+'</p>':'')+'</div></div>'}).join('')+'<p class="mute src">'+esc(D.src)+'</p></div>'}
+function schedCard(c){const D=typeof D_SCHED!=='undefined'?D_SCHED:null;if(!D||!D.ev)return '';/* 끝나는 날(e)이 있으면 그날까지, 없으면 시작하고 7일까지 — 진행 중인 것 먼저 */const E=D.ev.filter(e=>e.soon||(e.e?dDay(e.e)>=0:dDay(e.d)>=-7)).sort((a,b)=>(a.soon?1:0)-(b.soon?1:0)||(a.d||'').localeCompare(b.d||''));if(!E.length)return '<div class="card schc"><p class="note">다가오는 일정이 아직 없어요.</p></div>';
+  return '<div class="card schc">'+E.map(e=>{const md=x=>{const [,m,d]=x.split('-').map(Number);return m+'월 '+d+'일'};const n=e.soon?1:dDay(e.d);return '<div class="sche'+(e.soon?' sn':n<=0?' on':'')+'"><div class="schd"><b>'+(e.soon?'예정':n>0?'D-'+n:e.e?'진행 중':n===0?'오늘':'열림')+'</b><small>'+(e.soon?esc(e.soon):n<=0&&e.e?md(e.e)+'까지':md(e.d))+'</small></div><div class="m"><h3>'+esc(e.t)+'</h3>'+(e.items||[]).map(x=>'<p><b>'+esc(x[0])+'</b> <span class="mute">'+esc(x[1])+'</span></p>').join('')+(e.note?'<p class="mute">'+esc(e.note)+'</p>':'')+'</div></div>'}).join('')+'<p class="mute src">'+esc(D.src)+'</p></div>'}
 function zoneCard(c){const D=typeof D_ZONEN!=='undefined'?D_ZONEN:null;if(!D||!D.zones)return '';const DGN=s=>{const d=DG&&DG[s];return d?d.ko:s};
   return '<div class="card znc">'+D.zones.map(z=>{const L=(z.lv||'').split('~').map(Number);const fit=L.length===2?c.lv>=L[0]-2&&c.lv<=L[1]:z.lv==='60'&&c.lv>=58;
     return '<section class="zn'+(fit?' fit':'')+'"><div class="znh"><h3>'+esc(z.nm)+'</h3><span>'+(z.lv?esc(z.lv)+'레벨 · ':'')+esc(z.tag)+(fit?' · 지금 레벨에 맞아요':'')+'</span></div><p>'+esc(z.one)+'</p>'
@@ -2743,7 +2755,7 @@ function stuckSheet(c){const L=c.lv;const k=ui.stk||'q';const li=a=>{a=a.filter(
       +(sell?'<div class="stbt">'+btn('팔 것 보기','htab','town')+'</div>':'')}
   else if(k==='gold')h+=li([c.gold!=null?'가진 돈 '+goldTxt(c.gold):'',L<40&&c.cls!=='paladin'&&c.cls!=='warlock'?'40레벨 탈것 <b>100골드</b> 모으기':''])
       +hlpBox('gold',['회색 템 · 안 쓰는 장비 팔기','천·가죽·약초·광석 → 경매장','채집 전문기술 하나 배우기','훈련비는 남겨 두기'],c.gold==null&&L>=40);
-  else if(k==='dg'){const D=dgNow(L).slice(0,3);const me2=ROLE[c.cls+'/'+c.spec]||'';
+  else if(k==='dg'){const D=dgRank(c).slice(0,3);const me2=ROLE[c.cls+'/'+c.spec]||'';
     h+=(D.length?'<div class="stdg">'+D.map(d=>'<button class="trow" data-a="dgo" data-k="'+esc(d.slug)+'"><span class="m"><b>'+esc(d.ko)+'</b><span>'+d.lo+'–'+d.hi+' · '+esc(d.loc||'')+'</span></span><span class="r">›</span></button>').join('')+'</div>':'<p class="note">'+(L<13?'첫 던전은 13레벨쯤':'맞는 던전 없음')+'</p>')
       +li([me2?'내 역할: <b>'+esc(me2)+'</b>':''])
       +hlpBox('dg',['던전 찾기 없음 → 채팅 · 길드로 모으기','5명: <b>탱커</b> 1 · <b>힐러</b> 1 · <b>딜러</b> 3','던전 퀘스트 먼저 받기'])}
@@ -2775,7 +2787,7 @@ function home(c){const L=c.lv;const C=D_CLS[c.cls];let h='<div class="wrap">';
   /* 홈 「바꿀 장비」도 장비 탭에서 고른 출처(퀘스트만·던전만…)를 따름: 예전엔 늘 퀘스트+던전으로 세서 「퀘스트만」인데 던전 템이 나왔음 */
   /* 장비 탭 「바꿀 것」과 같은 줄(upRowsOf: 추천 + 가방·은행 템) — 예전엔 추천만 세어 가방 템이 있으면 숫자가 달랐음 */const U=upRowsOf(c,upgrades(c,L,ui.ifil||'ok'),[]).rows;
   /* 지금 갈 던전: 내게 좋은 템(보스 드랍+퀘스트 보상)·남은 퀘스트가 많은 순 */
-  const D=dgNow(L).map(d=>{const S=dgState(c,d);const qg=S.left.reduce((n,q)=>n+q.rw.map(id=>IT.get(id)).filter(it=>it&&usable(it,c)&&!ownedOf(c,it.id)&&((bestSlot(it,c)||{}).g||0)>.01).length,0);const nNow=S.ups.filter(x=>(x.it.lv||0)<=L).length;d._v={g:S.ups.length+qg,now:nNow,later:S.ups.length-nNow,qg,q:S.left.length,all:S.all};return d}).sort((a,b)=>(a._v.all-b._v.all)||(b._v.g*2+b._v.q)-(a._v.g*2+a._v.q)||(a.fit-b.fit));
+  const D=dgRank(c);
   const tip=[[5,'전문기술(수습)을 배울 수 있어요'],[10,'전문기술 숙련 등급과 특성이 열려요'],[20,'전문기술 전문 등급을 배울 수 있어요'],[35,'전문기술 장인 등급을 배울 수 있어요'],[40,(c.cls==='paladin'||c.cls==='warlock')?'직업 탈것 퀘스트와 이중 특성이 열려요':'탈것(훈련 100골드, 말 함께 받음)과 이중 특성이 열려요'],[60,'만렙! 빠른 탈것 훈련은 1,000골드 · 던전 장비와 레이드 준비']].find(t=>t[0]>=L&&t[0]<=L+3);
   const row=(ic,t,sub,a,k,right,dim)=>'<div class="trow'+(dim?' dim':'')+'" data-a="'+a+'" data-k="'+k+'"><img class="ti" src="'+ic+'" alt=""><span class="m"><b>'+t+'</b><span>'+sub+'</span></span>'+(right||'')+'<span class="r">›</span></div>';
   /* 챙길 것: 기술·장비·던전을 한눈에 보는 세 칸(숫자 크게) + 레벨별 할 일 */
@@ -2816,7 +2828,7 @@ function pfHomeTile(c){if(typeof PROFS==='undefined'||c.lv<5)return null;
 /* 🏁 60 홈 카드: 퀘스트 탭 「만렙 할 일」(efEnd)과 같은 단계를 한 줄씩 — 끝낸 단계는 ✓로 접고, 지금 할 단계에 「지금」 */
 function endHome(c){const R=typeof D_METH!=='undefined'&&D_METH.road;if(!QDB)qdbLoad();const S=[];
   if(R&&QDB){const ub=mQp(c,R.ubrs.q),on=mQp(c,R.ony.q),X=mT1(c),P=c.t1q||{};const ok=p=>!!p&&p[0]===p[1];
-    const qs=(p,lv)=>!p?lv+'레벨부터':ok(p)?'끝냈어요':p[0]+'/'+p[1]+' 끝냄'+(p[2]?' · 다음 「'+esc(p[2].n)+'」':'');
+    const qs=(p,lv)=>!p?lv+'레벨부터':ok(p)?'끝냈어요':p[0]+'/'+p[1]+' 끝냄'+(p[2]?' · 다음 「'+esc(p[3])+'」':'');
     S.push([ok(ub),'inv_misc_key_08','상층 열쇠 「승천의 인장」',qs(ub,R.ubrs.lv)]);
     S.push([ok(on),'inv_misc_head_dragon_01','오닉시아 입장 「비룡불꽃 아뮬렛」',qs(on,R.ony.lv)]);
     S.push([false,'inv_chest_cloth_03','0.5티어 연계','0티어 세트를 내고 바꾸는 4부 연계']);
@@ -2860,7 +2872,9 @@ function townCard(c){if(!QDB){qdbLoad();return ''}if(!WLD)wldLoad();const L=c.lv
   const W={turn:3,get:2,learn:3,prof:2,bank:1,sell:0};
   let L2=[...T.values()].map(t=>{let sc=0;for(const k in t.e)sc+=W[k]*(k==='learn'||k==='bank'?1:t.e[k].length);if(t.e.learn)t.e.learn=[t.e.learn[0]];const zn=t.town.split(' · ').pop();return Object.assign(t,{sc,near:here.has(zn)})}).filter(t=>t.sc>0);
   /* 지금 지역 마을 2곳(점수 순) + 할 일이 가장 많은 수도 1곳 · 더 보기면 전부 */
-  L2.sort((a,b)=>(b.near-a.near)||(b.sc-a.sc));
+  const own=CAPITAL[c.race]||'스톰윈드';L2.sort((a,b)=>(b.near-a.near)||(b.sc-a.sc)||((b.town===own)-(a.town===own)));
+  /* 교관·은행·승급은 어느 대도시에서 해도 되는 같은 일 → 맨 위 마을에만(지금 지역 → 할 일 많은 곳 → 내 종족 도시) — 예전엔 같은 기술 14개가 도시마다 되풀이됐음 (2026-12-22) */
+  ['learn','prof','bank'].forEach(k=>{let on=0;L2.forEach(t=>{if(t.e[k]){if(on)delete t.e[k];on=1}})});L2=L2.filter(t=>Object.keys(t.e).length);const nT=L2.length;
   if(!ui.townAll){const nr=L2.filter(t=>t.near&&!t.cap).slice(0,2);const cp=L2.filter(t=>t.cap).sort((a,b)=>b.sc-a.sc)[0];const rest=L2.filter(t=>!nr.includes(t)&&t!==cp);L2=nr.concat(cp?[cp]:[]);while(L2.length<3&&rest.length)L2.push(rest.shift())}else L2=L2.slice(0,8);
   if(!L2.length&&!ui._townSell)return '';
   /* 팔 것은 어느 마을 상인이든 되니 맨 위 마을에만 */if(ui._townSell&&L2[0])L2[0].e.sell=[ui._townSell];
@@ -2868,7 +2882,7 @@ function townCard(c){if(!QDB){qdbLoad();return ''}if(!WLD)wldLoad();const L=c.lv
   const qa=L=>L.slice(0,3).map(x=>'<button class="lnk" data-a="qopen" data-k="'+x.id+'">'+esc(x.nm)+'</button>').join(PV?'<i class="sep">·</i>':', ')+(L.length>3?' 외 '+(L.length-3)+'개':'');
   const line=(ic,txt)=>'<li><span class="ti">'+ic+'</span><span>'+txt+'</span></li>';
   const lk=(k,lab,n,txt)=>'<li class="tk"><span class="k k-'+k+'">'+lab+'</span><b class="c">'+n+'</b><span class="v">'+txt+'</span></li>';
-  let h='<div class="card town"><div class="hd"><h3>🏘️ 마을 들를 때 할 일</h3>'+(T.size>3?'<button class="more" data-a="townall">'+(ui.townAll?'접기':'더 보기')+'</button>':'')+'</div>';
+  let h='<div class="card town"><div class="hd"><h3>🏘️ 마을 들를 때 할 일</h3>'+(nT>3?'<button class="more" data-a="townall">'+(ui.townAll?'접기':'더 보기')+'</button>':'')+'</div>';
   /* 미리보기: 마을마다 카드 한 장 — 할 일은 아이콘·개수 칸(누르면 아래에 목록), 글은 눌렀을 때만 */
   if(PV)h+=L2.map((t,i)=>{const e=t.e;const [tn,tz]=t.town.split(' · ');const A=[];
     if(e.get)A.push(['get','img/qget.png','받기',e.get.length]);
@@ -2880,7 +2894,7 @@ function townCard(c){if(!QDB){qdbLoad();return ''}if(!WLD)wldLoad();const L=c.lv
     const op=ui.townk&&ui.townk.startsWith(i+'|')?ui.townk.split('|')[1]:null;
     let x='';
     if(op==='get'||op==='turn'){const L=e[op];x=L.map(q=>'<button class="tq" data-a="qopen" data-k="'+q.id+'"><img src="img/'+(op==='get'?'qget':'qturn')+'.png" alt=""><span>'+esc(q.nm)+'</span><i>›</i></button>').join('')}
-    else if(op==='learn'){const l=e.learn[0];x='<p class="tkx"><b>'+esc(l.who)+'</b>에게 배울 기술</p><div class="tkc">'+l.names.map(n=>'<span>'+esc(n)+'</span>').join('')+'</div><button class="tkb" data-a="tab" data-k="class">직업 탭에서 보기 ›</button>'}
+    else if(op==='learn'){const l=e.learn[0];x='<p class="tkx"><b>'+esc(l.who)+'</b>에게 배울 기술'+(t.cap?' <small class="mute">다른 대도시 교관도 똑같이 가르쳐요</small>':'')+'</p><div class="tkc">'+l.names.map(n=>'<span>'+esc(n)+'</span>').join('')+'</div><button class="tkb" data-a="goc" data-k="learn">특성 탭 「기술 습득」에서 보기 ›</button>'}
     else if(op==='prof')x=e.prof.map(p=>'<p class="tkx"><b>'+esc(p.nm)+'</b> 숙련도 '+p.cur+'/'+p.max+' · 다음 등급 교관에게 배워요</p>').join('');
     else if(op==='sell')x='<p class="tkx">상인에게 팔아도 되는 것 <b>'+e.sell[0].n+'개</b>'+(e.sell[0].sum?' · 약 '+goldTxt(e.sell[0].sum):'')+'</p><button class="tkb" data-a="gobag">가방 정리에서 보기 ›</button>';
     else if(op==='bank')x='<p class="tkx">은행에 넣어 둘 재료 <b>'+e.bank[0].n+'개</b></p><button class="tkb" data-a="gobag">가방 정리에서 보기 ›</button>';
@@ -3629,8 +3643,12 @@ function gear(c){/* 퀘스트 자료가 있어야 다른 직업·호드·이미 
   if(gs==='fr'){h+=frView(c);return h+'</div></div>'}
   if(gs==='ench'){h+=enView(c);return h+'</div></div>'}
   if(gs==='up'||gs==='me'){const seg=(a,cur,opts)=>'<span class="gseg">'+opts.map(o=>'<button class="'+(cur===o[0]?'on':'')+'" data-a="'+a+'" data-k="'+o[0]+'" title="'+esc(o[2]||'')+'">'+gic(o[3])+'<span>'+o[1]+'</span></button>').join('')+'</span>';
-    h+=specMis(c)+'<div class="gopt">'+dspSeg(c)+seg('ifil',ui.ifil||'ok',IFIL)
-      +(isTank(c)?seg('tmode',c.tmode||'bal',TMODE):gmOther(c)?'<span class="gmnote" title="이 특성은 힐 기준으로 추천해요">'+gic('img/role-dp.png')+'사냥은 '+(c._dsp===2?'첫째':'둘째')+' 특성('+esc(((D_CLS[c.cls].specs.find(x=>x.id===gmOther(c)))||{}).name||'')+')</span>':(W[c.cls]||{})[c.spec]&&W[c.cls][c.spec].heal&&SOLO[c.cls]?seg('gmode',c.gmode||'heal',[['heal','힐','파티·던전','img/role-hl.png'],['solo','사냥','혼자 레벨업','img/role-dp.png']]):c.cls==='warrior'&&c.spec==='fury'?seg('wset',c.wset==='2h'?'2h':'dw',WSET):'')+'</div>'}
+    const fh=dspSeg(c)+seg('ifil',ui.ifil||'ok',IFIL)
+      +(isTank(c)?seg('tmode',c.tmode||'bal',TMODE):gmOther(c)?'<span class="gmnote" title="이 특성은 힐 기준으로 추천해요">'+gic('img/role-dp.png')+'사냥은 '+(c._dsp===2?'첫째':'둘째')+' 특성('+esc(((D_CLS[c.cls].specs.find(x=>x.id===gmOther(c)))||{}).name||'')+')</span>':(W[c.cls]||{})[c.spec]&&W[c.cls][c.spec].heal&&SOLO[c.cls]?seg('gmode',c.gmode||'heal',[['heal','힐','파티·던전','img/role-hl.png'],['solo','사냥','혼자 레벨업','img/role-dp.png']]):c.cls==='warrior'&&c.spec==='fury'?seg('wset',c.wset==='2h'?'2h':'dw',WSET):'');
+    /* 고르는 칸은 한 줄로 접어 지금 고른 것만 보임 (2026-12-22 점검표) — PC·한 번 편 뒤에는 펴진 채로 */
+    const nw=(L,k)=>(L.find(x=>x[0]===k)||L[0])[1];const now=[(c.lv||1)>=40&&sp?sp.name:'',nw(IFIL,ui.ifil||'ok'),isTank(c)?nw(TMODE,c.tmode||'bal'):gmOther(c)?'':(W[c.cls]||{})[c.spec]&&W[c.cls][c.spec].heal&&SOLO[c.cls]?((c.gmode||'heal')==='solo'?'사냥':'힐'):c.cls==='warrior'&&c.spec==='fury'?nw(WSET,c.wset==='2h'?'2h':'dw'):''].filter(Boolean);
+    const op=ui.gopf==null?innerWidth>=900:ui.gopf;
+    h+=specMis(c)+'<details class="gopf" data-tg="gopf"'+(op?' open':'')+'><summary><span class="gs1">추천 기준</span>'+now.map(x=>'<b>'+esc(x)+'</b>').join('')+'<i class="gs2"></i></summary><div class="gopt">'+fh+'</div></details>'}
   if(gs==='up'&&ui.dsp==='2'&&!dspOn(me())&&(c.lv||1)>=40){h+=dspPick(c);return h+'</div></div>'}
   if(gs==='me')h+=slotPanel(c,ui.gslot);
   const prioCard=(()=>{const P=prioLine(c);return '<div class="card prio"><div class="ph2"><b>📊 '+esc((CINFO[c.cls]||[])[0]||'')+' '+esc(sp?sp.name:'')+' 능력치 우선순위</b></div><div class="pl">'+P.map((x,i)=>'<span><i>'+(i+1)+'</i>'+esc(x)+'</span>').join('<em>›</em>')+'</div>'+(whyOf(c)?'<p class="note">'+esc(whyOf(c))+'</p>':'')+(gmEff(c)!=='solo'&&prioGap(c)?'<p class="note pgap">앱 점수로 보면 '+esc(prioGap(c))+' 순이라 가이드 순서와 달라요. 장비 추천은 이 점수(아래 기준)로 골라요.</p>':'')+'<p class="mute src">기준: '+esc(gmEff(c)==='solo'?'사냥용 표(forg 기본표 바탕)':(WSRC[c.cls+'/'+c.spec]||'forg 기본표'))+' · forg.gg와 같은 공식</p></div>'})();
@@ -4184,7 +4202,9 @@ function ahCard(c){const I=AHS.idx;/* 다른 칸 값 칩에서 왔는데 그때 
   if(!BAGDB)bagDbLoad();ahKoLoad();const S=ahStats(H.k);const V=ui.ahv||'find';
   let h='<div class="ahw">'+ahHead(c,H,P);
   const WH=ahWHits(c),TR=ahTmReady(c);const sb=([x,t])=>'<button role="tab" aria-selected="'+(x===V)+'" class="'+(x===V?'on':'')+'" data-a="ahv" data-k="'+x+'">'+ahSvgI(x)+'<span>'+t+'</span>'+(x==='watch'&&WH.length+TR.length?'<em class="ahsbd">'+(WH.length+TR.length)+'</em>':'')+'</button>';
-  h+='<div class="ahsg2" role="tablist"><div class="ahseg r6 r7">'+AH_SEG.slice(0,7).map(sb).join('')+'</div><div class="ahseg r6 r7 r6b">'+AH_SEG.slice(7).map(sb).join('')+'</div></div>';
+  /* 메뉴 14개를 뜻이 같은 것끼리 4묶음으로 (2026-12-22 점검표 「겹치는 메뉴」) — 빠진 칸은 없음. 묶음을 누르면 그 묶음에서 마지막에 보던 칸 */
+  const G0=ahGrpOf(V),gl=ui.ahgl=ui.ahgl||{};gl[G0[0]]=V;const nm=x=>AH_SEG.find(y=>y[0]===x);
+  h+='<div class="ahsg3"><div class="ahgrp" role="tablist">'+AH_GRP.map(g=>'<button role="tab" aria-selected="'+(g===G0)+'" class="'+(g===G0?'on':'')+'" data-a="ahv" data-k="'+(g===G0?V:gl[g[0]]||g[2][0])+'">'+g[1]+(g[0]==='mine'&&WH.length+TR.length?'<em class="ahsbd">'+(WH.length+TR.length)+'</em>':'')+'</button>').join('')+'</div><div class="ahseg n'+G0[2].length+'" role="tablist">'+G0[2].map(x=>sb(nm(x))).join('')+'</div></div>';
   if(WH.length&&V!=='watch')h+='<button class="ahwbn" data-a="ahv" data-k="watch"><span class="ahwbi">🎯</span><span class="m"><b>목표 값에 닿은 것 '+WH.length+'가지</b><small>'+WH.slice(0,3).map(id=>esc(ahNm(id))).join(' · ')+(WH.length>3?' 외':'')+'</small></span><span class="ahwbc">'+WH.slice(0,4).map(ahIco).join('')+'</span></button>';
   if(TR.length&&V!=='watch')h+='<button class="ahwbn tm" data-a="ahv" data-k="watch"><span class="ahwbi">⏱️</span><span class="m"><b>다 된 도안 타이머 '+TR.length+'개</b><small>'+TR.slice(0,3).map(([,e])=>esc(e.n||ahNm(e.r))).join(' · ')+(TR.length>3?' 외':'')+'</small></span><span class="ahwbc">'+TR.slice(0,4).map(([,e])=>ahIco(e.r)).join('')+'</span></button>';
   if(!BAGDB)return h+'<p class="note">아이템 이름을 불러오는 중…</p></div>';
@@ -4206,6 +4226,8 @@ function ahSide(c,k,S,id){if(id==null)return '<aside class="ahside" id="ahside">
 function ahPage(c){let x='';try{x=ahCard(c)}catch(e){x='<p class="note">경매장 화면을 그리다 문제가 생겼어요 · 새로고침해 주세요</p>'}const o=ui.ahFrom;let bk='';if(o){const P=o.tab==='prof'&&typeof PROFS!=='undefined'&&PROFS.find(p=>p.id===o.pf);const T=TABS.find(t=>t[0]===o.tab);bk=xBack('ahbackpf',P?pIco(P.id):'',(P?P.ko:T?T[2]:'')+' 칸으로 돌아가기')}
   return '<div class="wrap">'+bk+'<div class="card ahpg">'+x+'</div></div>'}
 /* ── 2026-12-12 사용자 「다만들자」: 수수료·보증금 · ⭐ 관심 목록 · 🎒 내 가방 시세 · 🧪 레이드 장보기 · 🕒 언제 팔까 ── */
+const AH_GRP=[['see','시세 보기',['find','move','hot','when']],['earn','돈 벌기',['flip','craft','writ','fake']],['make','만들기',['prof','skill','buy']],['mine','내 것',['watch','bag','gold']]];
+const ahGrpOf=v=>AH_GRP.find(g=>g[2].includes(v))||AH_GRP[0];
 const AH_SEG=[['find','시세'],['move','가격 변화'],['when','언제 팔까'],['hot','잘 팔림'],['flip','되팔기'],['fake','허위매물'],['writ','계약서'],['watch','관심'],['bag','내 가방'],['gold','골드 기록'],['buy','장보기'],['prof','전문기술'],['craft','팔면 이득'],['skill','숙련 비용']];
 /* 수수료·보증금(클래식 규칙): 팔리면 판 값의 5%(검은바다 중립 경매장 15%) · 올릴 때 보증금 = 상점 되팔이 값 × 개수 × (2시간 5% · 8시간 20% · 24시간 60%, 중립은 5배)
    · 팔리면 보증금을 돌려받고, 기한이 지나 안 팔리면 잃음 */
@@ -4710,7 +4732,7 @@ function nowCard(c,S){let P=nowPlan(c,S);const PS=planStats(c,P);const all=PS.al
 /* ===== 퀘스트 검색 ===== */
 function qSearchHtml(c,q){const nq=q.replace(/\s+/g,'');if(nq.length<1)return '';
   if(!QDB){qdbLoad();return ldNote('qdb','퀘스트 자료를 불러오는 중…')}
-  const L=c.lv;const hit=s=>(s||'').replace(/\s+/g,'').includes(nq);const R=[];
+  const L=c.lv;/* 줄임말도 전체 검색과 같게(줄팔·스솔·가덤) */const AL=[nq,...gsAlt(gsK(q))];const hit=s=>{const t=(s||'').replace(/\s+/g,'');return !!t&&(t.includes(nq)||AL.some(a=>a&&gsK(t).includes(a)))};const R=[];
   for(const x of QDB.values()){if(!qdbOk(c,x))continue;const a=hit(x.n)||(x.na||[]).some(hit),b=x.g&&hit(x.g[0]),z=hit(x.z);if(!(a||b||z))continue;
     R.push({x,sc:(x.n.replace(/\s+/g,'').startsWith(nq)?0:a?1:b?2:3)*100+Math.abs((x.lv||L)-L)})}
   /* 퀘스트 번호(예: 947)로도 찾기 — 그 번호 퀘스트를 맨 앞에 (내 캐릭터가 받을 수 있는 것만, 이름 찾기와 같은 기준) */
@@ -4720,12 +4742,16 @@ function qSearchHtml(c,q){const nq=q.replace(/\s+/g,'');if(nq.length<1)return ''
   const DH=DGS.filter(d=>hit(d.ko)||(d.en||'').toLowerCase().replace(/\s+/g,'').includes(nq.toLowerCase())).slice(0,5);
   const IH=nq.length<2?[]:ITEMS.filter(it=>hit(it.nm)).map(it=>({it,u:usable(it,c),b:usable(it,c)?bestSlot(it,c):null})).map(x=>Object.assign(x,{now:x.u&&(x.it.ob||x.it.lv)<=L+3})).sort((x,y)=>(y.now-x.now)||(y.u-x.u)||(((y.b||{}).g||0)-((x.b||{}).g||0))||(Math.abs(x.it.lv-L)-Math.abs(y.it.lv-L))).slice(0,8);
   let ex='';
+  /* 레이드·우두머리·내 기술은 전체 검색과 같은 줄을 그대로 — 예전엔 퀘스트 탭에서 「야생왕」·「오닉시아」를 치면 아무것도 안 나왔음 (2026-12-22) */
+  const GF=gsFind(c,q),GX=GF.dg.filter(x=>x.t).slice(0,6).concat(GF.sk.slice(0,4)),GN=Object.values(GF).reduce((n,a)=>n+a.length,0);
+  const all='<button class="gsmore qsall" data-a="gsall" data-k="'+esc(q)+'">🔎 「'+esc(q)+'」 전체 검색으로 보기'+(GN?' · '+GN+'개':'')+' ›</button>';
   if(DH.length)ex+='<p class="mute sr">던전 '+DH.length+'개</p><div class="srl">'+DH.map(d=>{const S=dgState(c,d);return '<button class="srow" data-a="dgo" data-k="'+d.slug+'"><span class="qlv '+lvCls(d.fit||d.lo,L)+'">'+d.lo+'</span><span class="t"><b>🏰 '+esc(d.ko)+'</b><span>'+d.lo+'–'+d.hi+'레벨 · '+esc(d.loc||'')+(S.Q.length?' · 퀘스트 '+S.done.length+'/'+S.Q.length:'')+'</span></span></button>'}).join('')+'</div>';
   if(IH.length)ex+='<p class="mute sr">장비 '+IH.length+'개'+(IH.length>=8?' (나한테 맞는 순 8개)':'')+'</p><div class="srl">'+IH.map(({it,u,b})=>'<button class="srow" data-a="'+(b&&b.g>.01?'cmpq':'info')+'" data-k="'+(b&&b.g>.01?b.s+':'+it.id:it.id)+'"><span class="sric">'+itIcon(it)+'</span><span class="t"><b class="q'+it.q+'">'+esc(it.nm)+'</b><span>'+esc((SL_KO[it.sl]||'')+(it.lv<=1&&it.ob>1?' · '+it.ob+'레벨쯤 얻음':it.lv>0?' · Lv '+it.lv:'')+(u?'':' · 못 씀')+' · '+srcTxt(it,1))+'</span></span>'+(PVE?(v=>v?'<em class="gvt '+v.k+'">'+esc(v.t)+(v.k==='wear'&&b?' +'+Math.round(b.g):'')+'</em>':'')(gearVerdict(c,it)):b&&b.g>.01?'<em class="g">+'+Math.round(b.g)+'</em>':'')+'</button>').join('')+'</div>';
+  const exG=GX.length?'<p class="mute sr">레이드·우두머리·기술 '+GX.length+'개</p><div class="srl gsl">'+GX.map(x=>x.h).join('')+'</div>':'';
   const exD=DH.length?ex.slice(0,ex.indexOf('<p class="mute sr">장비')>=0?ex.indexOf('<p class="mute sr">장비'):ex.length):'';const exI=ex.slice(exD.length);const QN=IH.length?15:40;
-  if(!n)return ex+(ex?'':'<p class="empty-st">"'+esc(q)+'"(으)로 찾은 퀘스트·던전·장비가 없어요.</p>');
+  if(!n)return ex+exG+(ex||exG?'':'<p class="empty-st">"'+esc(q)+'"(으)로 찾은 퀘스트·던전·장비가 없어요.'+(GN?' 아래 단추를 누르면 다른 곳에서 찾은 '+GN+'개가 나와요.':'')+'</p>')+(GN?all:'');
   return exD+'<p class="mute sr">퀘스트 '+n+'개 찾음'+(n>QN?' · 가까운 레벨 '+QN+'개만':'')+'</p><div class="srl">'+R.slice(0,QN).map(({x})=>{const d=mqDone(c,x);
-    return '<button class="srow'+(d?' done':'')+'" data-a="qopen" data-k="'+x.id+'"><span class="qlv '+lvCls(x.lv,L)+'">'+(x.lv||'?')+'</span><span class="t"><b>'+esc(x.n)+'</b><span>'+esc(x.z||'')+(x.g&&x.g[0]?' · '+esc(x.g[0]):'')+(x.m>L?' · 🔒'+mTxt(x):'')+'</span></span>'+(d?'<span class="ok">✓</span>':'')+'</button>'}).join('')+'</div>'+exI}
+    return '<button class="srow'+(d?' done':'')+'" data-a="qopen" data-k="'+x.id+'"><span class="qlv '+lvCls(x.lv,L)+'">'+(x.lv||'?')+'</span><span class="t"><b>'+esc(x.n)+'</b><span>'+esc(x.z||'')+(x.g&&x.g[0]?' · '+esc(x.g[0]):'')+(x.m>L?' · 🔒'+mTxt(x):'')+'</span></span>'+(d?'<span class="ok">✓</span>':'')+'</button>'}).join('')+'</div>'+exG+exI+all}
 /* ===================== 📍 지도로 퀘스트 보기 (대륙 지도: wowf.io 지도 그림) ===================== */
 /* 지역 좌표(%) → 대륙 지도 좌표: [a,b,c,d] → x=a+b·X, y=c+d·Y (wowf.io 지점으로 맞춘 값, 오차 1픽셀 안) */
 const MAPZ={'그늘숲':[9543.8,12.96,7040.3,8.635],'타나리스':[2080.5,33.131,8515.3,22.092],'엘윈 숲':[9206.6,16.666,6186.9,11.112],'서부 몰락지대':[8495.7,16.808,6888,11.199],'붉은마루 산맥':[10750.7,10.426,6492.2,6.946],'모단 호수':[10900.9,13.242,4530,8.829],'황야의 땅':[10941.6,11.946,5203.3,7.952],'썬더 블러프':[1727.7,5.015,6104,3.34],'달의 숲':[2637.9,11.103,1620.1,7.383],'스톰윈드':[9117,8.338,6214.2,5.559],'가시덤불 골짜기':[8878.1,30.622,7736.9,20.421],'저습지':[10130.7,19.857,3407.1,13.229],'다르나서스':[565.3,5.089,781.4,3.39],'던 모로':[9078.9,23.643,4236.8,15.763],'서부 역병지대':[9743.5,20.65,760.3,13.757],'잊혀진 땅':[-55.9,21.58,5479.2,14.386],'아이언포지':[10286.4,3.8,4569.2,2.535],'텔드랏실':[144.8,24.444,16.9,16.289],'동부 내륙지':[10699.8,18.49,1672.2,12.313],'아라시 고원':[10359.9,17.28,2440,11.518],'힐스브래드 구릉지':[9432.3,15.352,2183.6,10.243],'알터랙 산맥':[9567.9,13.443,1656.5,8.951],'먼지진흙 습지대':[2444.4,25.196,6672,16.797],'어둠의 해안':[564.6,31.425,1696.1,20.958],'불모의 땅':[715.8,48.659,4921.8,32.438],'잿빛 골짜기':[1160.1,27.675,3452.8,18.454],'악령의 숲':[1187.9,27.602,2272,18.403],'여명의 설원':[2128.4,34.075,1600.1,22.719],'운고로 분화구':[1719.8,17.765,8560.3,11.836],'돌발톱 산맥':[418.8,23.426,4296.1,15.629],'페랄라스':[-636.2,33.36,6831.9,22.243],'버섯구름 봉우리':[2185.3,21.101,7599.4,14.089],'실리더스':[758,16.72,8556.2,11.146],'슬픔의 늪':[11011.1,11.008,6994.2,7.336],'저주받은 땅':[10538.7,16.104,7448.3,10.712],'멀고어':[786.9,29.517,5567.5,19.699],'오그리마':[3742.5,6.733,4604.4,4.492],'언더시티':[9523.9,4.622,1474.7,3.07],'아즈샤라':[3548.6,24.349,3132.2,16.226],'이글거리는 협곡':[10099.1,10.707,5304.2,7.137],'불타는 평원':[10072.6,14.051,5750.8,9.375],'티리스팔 숲':[8486.6,21.72,535.7,14.433],'동부 역병지대':[11026.6,20.657,604,13.763],'듀로타':[2921.6,25.31,4828.3,16.905],'은빛소나무 숲':[8287.4,20.169,1573.2,13.5],'셴드랄라스':[1004.4,9.84,6607.6,6.569],'강물터':[10852.1,23.271,5478.4,15.542],'죽음의 고개':[10343.8,12,7111.8,8]};
@@ -5274,7 +5300,7 @@ function lvHelp(c,S,NX){if(!WLD)wldLoad();if(!QDB)qdbLoad();const L=c.lv;const C
     else if(nxL)rows.push(['trn','<img class="hic" src="img/ui-book.png" alt="">','교관','<p class="mute">다음 기술은 <b>'+nxL+'레벨</b>에 배워요 ('+nx.filter(l=>l[0]===nxL).map(l=>esc(l[1])).join(' · ')+')</p>'])}
   /* 3) 던전 */
   const dq=c.dq||{};/* 던전 탭(처음 고르는 던전)과 같은 기준: 지금 레벨 던전 중 알맞은 레벨이 높은 순 — 예전엔 시작 레벨이 낮은 순이라 곧 회색이 될 던전부터 보였음 · 개방 예정 던전은 뺌 */
-  const D=dgNow(L).filter(d=>d.lo>=10).sort((a,b)=>b.fit-a.fit).slice(0,3);
+  const D=dgRank(c).filter(d=>d.lo>=10).slice(0,3);
   if(D.length)rows.push(['dg','<img class="hic" src="img/eye.png" alt="">','지금 갈 만한 던전',D.map(d=>{const S=dgState(c,d);const n=S.left.filter(q=>{const X=QDB&&QDB.get(+q.id);/* 던전 탭과 같은 기준: 앱 자료·퀘스트 자료 최소 레벨 중 높은 쪽 (예: 마라우돈 「생명의 씨앗」 39 → 45) */return Math.max(q.min||0,X&&!X.mEst?X.m||0:0)<=L&&!dqIsDone(c,q)});
     /* 「들어가기 전에 받아 두세요」는 던전 위 띠·퀘스트 탭과 같은 기준(dqPick) */const nP=n.filter(q=>dqPick(c,d,q)).length;const n2=n.filter(q=>!(c.ql||{})[q.id]);
     return '<button class="lhq" data-a="dgo" data-k="'+d.slug+'"><span class="qlv">'+d.lo+'–'+d.hi+'</span><span class="t"><b>'+esc(d.ko)+'</b><span>'+(nP?'던전 퀘스트 '+nP+'개 · 들어가기 전에 받아 두세요':n2.length?'던전 퀘스트 '+n2.length+'개 · 던전 안에서·끝나고 받아요':n.length?'던전 퀘스트 '+n.length+'개 · 퀘스트창에 있어요':!S.Q.length?'던전 퀘스트 없음':S.all?'✅ 던전 퀘스트 다 했어요':'던전 퀘스트는 레벨을 더 올리면 받아요')+'</span></span></button>'}).join('')]);
@@ -5926,12 +5952,16 @@ function prepOrd(c,St,done0,start,ends,fast,X){const net=trvNet(c);X=X||{};
     if(bj<0)bj=fj;/* 꽉 차서 갈 곳이 받기뿐이면 그대로(recStages가 그 받기를 빼고 몇 개 뺐는지 알려 줌) */if(bj<0)break;used[bj]=true;o.push(bj);cur=bj;lg+=dl[bj]}return o};
   /* 1~5곳 묶음 옮기기: 바뀌는 길(앞뒤 이음 3개)만 셈해 줄어드는 것만 끝까지 확인 — 예전엔 옮길 때마다 전체를 다시 세서 단계 150곳(하이잘 산)이면 1초 가까이 걸렸음 */
   const cc=(u,v)=>u<0?(v<0?0:T0[v]):v<0?TE[u]:T[u*n+v];
-  const polish=o=>{for(let pass=0;pass<(fast?4:8);pass++){let imp=false;
-    for(let a=0;a<o.length;a++)for(let len=1;len<=5&&a+len<=o.length;len++){const s0=o[a],s1=o[a+len-1],pv=a?o[a-1]:-1,nx=a+len<o.length?o[a+len]:-1;const save=cc(pv,s0)+cc(s1,nx)-cc(pv,nx);
-      const rest=o.slice(0,a).concat(o.slice(a+len));let done=false;
-      for(let b=0;b<=rest.length&&!done;b++){if(b===a)continue;const u=b?rest[b-1]:-1,v=b<rest.length?rest[b]:-1;const d=cc(u,s0)+cc(s1,v)-cc(u,v)-save;if(d>=-1e-6)continue;
-        const t=rest.slice(0,b).concat(o.slice(a,a+len),rest.slice(b));if(valid(t)){o=t;imp=true;done=true}}
-      if(done)break}if(!imp)break}return [o,cost(o)]};
+  /* 묶음을 옮길 수 있는 자리(앞 단계 뒤 ~ 뒤 단계 앞)를 먼저 구해 그 안에서만 찾음 — 결과는 같고, 예전엔 줄어드는 자리마다 새 줄을 통째로 만들어 처음부터 검사해서 레벨 단추가 느렸음 (2026-12-22) */
+  const sucL=P.map(()=>[]);preL.forEach((l,j)=>l.forEach(x=>sucL[x].push(j)));
+  const polish=o=>{const pos=new Int32Array(n),mark=()=>{for(let k=0;k<o.length;k++)pos[o[k]]=k};mark();
+    for(let pass=0;pass<(fast?4:8);pass++){let imp=false;
+    for(let a=0;a<o.length;a++){let lo,hi;for(let len=1;len<=5&&a+len<=o.length;len++){const s0=o[a],s1=o[a+len-1],pv=a?o[a-1]:-1,nx=a+len<o.length?o[a+len]:-1;const save=cc(pv,s0)+cc(s1,nx)-cc(pv,nx);
+      /* lo~hi: 묶음을 뺀 줄(rest)에서의 자리 */lo=0;hi=o.length-len;for(let k=a;k<a+len;k++){for(const x of preL[o[k]]){const q=pos[x];if(q<a&&q+1>lo)lo=q+1}for(const x of sucL[o[k]]){const q=pos[x];if(q>=a+len&&q-len<hi)hi=q-len}}
+      const rs=b=>b<a?o[b]:o[b+len],rl=o.length-len;let done=false;
+      for(let b=lo;b<=hi&&!done;b++){if(b===a)continue;const u=b?rs(b-1):-1,v=b<rl?rs(b):-1;const d=cc(u,s0)+cc(s1,v)-cc(u,v)-save;if(d>=-1e-6)continue;
+        const rest=o.slice(0,a).concat(o.slice(a+len));const t=rest.slice(0,b).concat(o.slice(a,a+len),rest.slice(b));if(capOk(t)){o=t;mark();imp=true;done=true}}
+      if(done)break}}if(!imp)break}return [o,cost(o)]};
   let ord=null;
   if(n<=15){const F=1<<n;const dp=new Float64Array(F*n).fill(Infinity),par=new Int8Array(F*n).fill(-1);const pm=preL.map(l=>l.reduce((m,j)=>m|(1<<j),0));
     for(let j=0;j<n;j++)if(!pm[j])dp[(1<<j)*n+j]=T0[j];
@@ -6085,7 +6115,7 @@ function sideView(c){if(!QDB){qdbLoad();return '<div class="sdh"><b>📱 옆 화
   const wl=sideWL?'<span class="ok">화면 켜 둠</span>':'wakeLock' in navigator?'<span class="warn">화면 켜 두기 안 됨 · 화면을 한 번 눌러 주세요</span>':'<span class="warn">이 브라우저는 화면 켜 두기를 못 해요</span>';
   const sy=syOn()?'PC와 맞춤 '+(SY.at?armAgo(SY.at):'준비 중'):'PC와 연동 안 됨';
   let h='<div class="sdh"><b>📱 옆 화면</b><span>'+wl+' · '+sy+'</span><button class="x" data-a="side" data-k="0">✕</button></div>';
-  if(!s0)return h+'<div class="sdc"><h1>이 구간 단계를 다 했어요 🎉</h1><p>레벨업 탭에서 다음 구간을 골라 주세요.</p></div>';
+  if(!s0)return h+'<div class="sdc"><h1>이 구간 단계를 다 했어요 🎉</h1><p>퀘스트 탭에서 다음 구간을 골라 주세요.</p></div>';
   const key=s0.type+'|'+s0.place+'|'+s0.items.map(i=>i.q.id).join(',');const flash=sideKey&&sideKey!==key;if(flash){try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}sideKey=key;
   const qp=c.qp||{},qc=c.qc||{};
   const li=s0.items.map(it=>{const q=it.q;let o='';
@@ -6453,8 +6483,8 @@ function efJourney(c,R){const P=c.t1q||{},X=mT1(c),T05=R.t05||{};const ub=mQp(c,
   let h='<div class="card efc efjw"><h3>🏁 만렙 뒤 할 퀘스트 <small class="mute">왼쪽부터 차례로</small></h3><div class="jy2 efjy">'+S.map((x,i)=>'<button class="jn2'+(i===cur&&!all?' now':'')+(i===si&&(i!==cur||all)?' sel':'')+(x.dn?' dn':'')+'" data-a="efst" data-k="'+i+'" aria-pressed="'+(i===si)+'"><span class="c" style="background-image:url('+ICO(x.ic)+')"></span>'+(x.dn?'<span class="nb ok">✓</span>':i===cur?'<span class="nb">지금</span>':'')+'<b>'+esc(x.nm)+'</b><small>'+pr(x)+'</small></button>').join('')+'</div>';
   h+='<div class="scroll2 efsc"><span class="efm" style="background-image:url('+ICO(s.ic)+')"></span><div class="k">'+(si+1)+'단계'+(s.dn?' · ✓ 끝냈어요':si===cur?' · 지금 할 일':'')+'</div><h3>'+esc(s.full)+'</h3><div class="wh">'+esc(s.sub)+' · '+(s.t1?s.n+'/'+s.N+' 받음':s.p?(s.dn?'✓ 끝냈어요':s.lv+'레벨부터 · '+s.p[0]+'/'+s.p[1]+' 끝냄'):s.lv+'레벨부터')+'</div><div class="efwhy"><b>왜?</b> '+esc(s.why)+'</div>';
   if(s.ids&&QDB){const Q=s.ids.map((id,i)=>[QDB.get(id),i]).filter(x=>x[0]);const dn=Q.filter(x=>mqDone(c,x[0])),nd=Q.filter(x=>!mqDone(c,x[0]));const SH=6;
-    if(dn.length)h+='<div class="ob4 q2 efdn"><span class="stn on">✓</span><span class="m"><b class="qnm">'+dn.length+'개 끝냈어요</b><small>'+esc(dn.slice(-2).map(x=>x[0].n).join(' · '))+(dn.length>2?' 외':'')+'</small></span></div>';
-    h+=nd.slice(0,SH).map((x,k)=>{const q=x[0],g=q.g||[];return '<button class="ob4 q2 efjq'+(k===0?' nx':'')+'" data-a="qopen" data-k="'+q.id+'"><span class="stn '+(k===0?'t-do':'t-get')+'">'+(x[1]+1)+'</span><span class="m"><b class="qnm">'+esc(q.n)+'</b><small>'+(q.m?q.m+'레벨부터 · ':'')+esc([g[0],g[1]||q.z||''].filter(Boolean).join(' · '))+(k===0?' · <b class="efnx">다음</b>':'')+'</small></span><span class="efgo">›</span></button>'}).join('');
+    if(dn.length)h+='<div class="ob4 q2 efdn"><span class="stn on">✓</span><span class="m"><b class="qnm">'+dn.length+'개 끝냈어요</b><small>'+esc(dn.slice(-2).map(x=>qNo(x[0],Q.map(y=>y[0]))).join(' · '))+(dn.length>2?' 외':'')+'</small></span></div>';
+    h+=nd.slice(0,SH).map((x,k)=>{const q=x[0],g=q.g||[];return '<button class="ob4 q2 efjq'+(k===0?' nx':'')+'" data-a="qopen" data-k="'+q.id+'"><span class="stn '+(k===0?'t-do':'t-get')+'">'+(x[1]+1)+'</span><span class="m"><b class="qnm">'+esc(qNo(q,Q.map(y=>y[0])))+'</b><small>'+(q.m?q.m+'레벨부터 · ':'')+esc([g[0],g[1]||q.z||''].filter(Boolean).join(' · '))+(k===0?' · <b class="efnx">다음</b>':'')+'</small></span><span class="efgo">›</span></button>'}).join('');
     if(nd.length>SH)h+='<p class="efmore">뒤에 '+(nd.length-SH)+'개 더 · 티어 칸에서 다 볼 수 있어요</p>'}
   else if(s.t1){h+=X.T.q.map((r,i)=>{const [sl,,,,qn,dg]=r;const st=P[sl]|0;return '<div class="ob4 q2'+(st===3?' ck':'')+'"><button class="stn '+(st===3?'on':st?'t-do':'t-get')+'" data-a="t1q" data-k="'+esc(sl)+'" aria-label="'+esc(sl)+' 진행 바꾸기">'+(st===3?'✓':i+1)+'</button><span class="m"><b class="qnm">'+esc(sl)+'</b><small>'+esc(T1S[st])+' · 「'+esc(qn)+'」'+(dg?' · '+esc(dg):'')+'</small></span></div>'}).join('')+'<p class="efmore">번호를 누르면 아직 → 증표 → 퀘스트 중 → 받았어요로 바뀌어요</p>'}
   if(s.pts&&s.pts.length){const ol=s.pts.map((t,i)=>'<div class="ob4 q2 efpt"><span class="stn sm">'+(i+1)+'</span><span class="m">'+esc(t)+'</span></div>').join('');h+=s.ids?'<details class="efhow"><summary>📜 하는 법 '+s.pts.length+'가지</summary>'+ol+'</details>':ol}
@@ -6696,7 +6726,7 @@ function startTxt(s,kind){if(!s)return '아이템을 주워서 시작';/* 「X �
 let _DGI=null;function dgItems(c,d){if(!_DGI||_DGI.n!==ITEMS.length)_DGI={n:ITEMS.length,M:{}};return (_DGI.M[d.slug]||(_DGI.M[d.slug]=ITEMS.filter(it=>it.src.some(i=>SRC[i]&&SRC[i].k===0&&SRC[i].dg===d.slug)))).slice()}
 /* 🎯 이 던전에서 노릴 템: 내 착용 장비보다 좋은 것 + 찜한 것, 점수순 5개 */
 function dgTargets(c,d,dt){if(dt==='quest')return '';
-  const U=dgUps(c,d).sort((a,b)=>b.b.g-a.b.g);const W=dgItems(c,d).filter(it=>isWish(c,it.id)&&!U.some(x=>x.it.id===it.id)).map(it=>({it,b:usable(it,c)?bestSlot(it,c):null}));
+  const U=dgGood(c,d).sort((a,b)=>b.b.g-a.b.g);const W=dgItems(c,d).filter(it=>isWish(c,it.id)&&!U.some(x=>x.it.id===it.id)).map(it=>({it,b:usable(it,c)?bestSlot(it,c):null}));
   const L=W.concat(U).slice(0,5);if(!L.length)return '';
   return '<div class="card dgt2"><button class="hd" data-a="dtab" data-k="loot"><span class="ic" style="background-image:url('+ICO('ability_hunter_snipershot')+')"></span><b>여기서 노릴 템</b><small>내 장비보다 좋은 순 '+U.length+'개 ›</small></button><div class="ltg">'
    +L.map(x=>'<button class="lt" data-a="'+(x.b?'cmpq':'info')+'" data-k="'+(x.b?x.b.s+':'+x.it.id:x.it.id)+'">'+itIcon(x.it)+(x.b&&x.b.g>.01?'<em class="g">+'+Math.round(x.b.g)+'</em>':isWish(c,x.it.id)?'<em class="g w">⭐</em>':'')+'<span class="q'+x.it.q+'">'+esc(x.it.nm)+'</span></button>').join('')+'</div></div>'}
@@ -6716,6 +6746,11 @@ function dgEndSheet(c,slug){const d=DG[slug];if(!d||!ui.de)return '';const L=c.l
   const U=dgEndItems(c,d).slice(0,12);
   if(U.length)h+='<h3>얻은 템 <small class="mute">고르면 바로 껴요 (칸마다 하나)</small></h3><div class="dechk">'+U.map(({it,b})=>'<button class="'+(ui.de.i.has(it.id)?'on':'')+'" data-a="dei" data-k="'+it.id+'"><i>'+(ui.de.i.has(it.id)?'✓':'')+'</i>'+itIcon(it)+'<span><b class="q'+it.q+'">'+esc(it.nm)+'</b> <small>'+esc(SL_KO[it.sl]||'')+' · +'+Math.round(b.g)+'</small></span></button>').join('')+'</div>';
   return h+'<button class="btn full" data-a="deok" data-k="'+slug+'">정리하기</button><button class="btn ghost full" style="margin-top:6px" data-a="rkclr">체크만 지우기</button>'}
+/* 이 던전에서 얻는 내게 좋은 템: 보스 드랍 + 던전 퀘스트 보상, 이중 특성이면 둘째 특성 것도. 홈·「여기서 노릴 템」·「템」 탭이 모두 이 목록을 셈 — 예전엔 셋이 따로 세서 한 화면에 59개·52개로 다르게 나왔음 (2026-12-22) */
+function dgGood(c,d){const C2=dgC2(c),M=new Map(),L=c.lv;const put=(it,q)=>{if(!it||M.has(it.id))return;let b=null;[c,C2].forEach(cc=>{if(!cc||!usable(it,cc))return;const x=bestSlot(it,cc);if(x&&x.g>.01&&(!b||x.g>b.g))b=x});if(b)M.set(it.id,{it,b,q})};
+  dgItems(c,d).forEach(it=>put(it));dqOf(c,d).forEach(q=>(q.rw||[]).forEach(id=>put(IT.get(id),q)));return [...M.values()]}
+/* 지금 갈 던전: 덜 끝낸 곳 먼저 · 내게 좋은 템과 남은 퀘스트가 많은 순. 홈 「갈 던전」과 던전 탭이 처음 고르는 던전이 같은 순서를 씀 — 예전엔 던전 탭만 레벨이 높은 순이라 서로 다른 곳을 추천했음 (2026-12-22) */
+function dgRank(c){const L=c.lv;return dgNow(L).map(d=>{const S=dgState(c,d);const G=dgGood(c,d).filter(x=>!ownedOf(c,x.it.id)&&!(x.q&&dqIsDone(c,x.q)));const qg=G.filter(x=>x.q).length,B=G.filter(x=>!x.q),nNow=B.filter(x=>(x.it.lv||0)<=L).length;d._v={g:G.length,now:nNow,later:B.length-nNow,qg,q:S.left.length,all:S.all};return d}).sort((a,b)=>(a._v.all-b._v.all)||(b._v.g*2+b._v.q)-(a._v.g*2+a._v.q)||(a.fit-b.fit))}
 function dgUps(c,d){const L=c.lv;return dgItems(c,d).filter(it=>usable(it,c)&&it.lv<=Math.max(L,d.hi)).map(it=>({it,b:bestSlot(it,c)})).filter(x=>x.b&&x.b.g>.01)}
 const DG_NOFORG={'alcaz-prison':16620,'blackmaw-hold':16554,'shapers-terrace':16667};/* forg 로딩 그림이 없는 신규 던전(404 확인) → wythic 그림 */
 const DG_IMG=slug=>(typeof DG!=='undefined'&&DG[slug]&&(DG[slug].wy||DG_NOFORG[slug])?'https://wythic.com/dungeons/'+(DG[slug].wy||DG_NOFORG[slug])+'.jpg?v=2':'https://forg.gg/images/wow-forever/dungeons/'+slug+'-loading.webp')/* 신규 던전은 forg 그림이 없어 wythic.com 그림 */;
@@ -6909,11 +6944,13 @@ function mT1(c){const T=typeof D_METH!=='undefined'&&D_METH.t1;if(!T||!T.sets)re
 const T1S=['○ 아직','🎟 증표 있음','📜 퀘스트 중','✓ 받았어요'];
 const CL_ARMOR={mage:'천',priest:'천',warlock:'천',rogue:'가죽',druid:'가죽',hunter:'사슬',shaman:'사슬',warrior:'판금',paladin:'판금'};
 /* 퀘스트 연계 진행 [끝낸 수, 전체, 다음 퀘스트] — 퀘스트 자료가 아직 없으면 null */
-function mQp(c,ids){if(!QDB)return null;const Q=(ids||[]).map(i=>QDB.get(i)).filter(Boolean);if(!Q.length)return null;const nd=Q.filter(q=>!mqDone(c,q));return [Q.length-nd.length,Q.length,nd[0]||null]}
+/* 한 연계 안에 같은 이름이 둘이면 (1/2)·(2/2)를 붙임 — 「승천의 인장」이 두 줄 똑같이 보였음 */
+function qNo(q,Q){const S=(Q||[]).filter(x=>x&&x.n===q.n);return q.n+(S.length>1?' ('+(S.indexOf(q)+1)+'/'+S.length+')':'')}
+function mQp(c,ids){if(!QDB)return null;const Q=(ids||[]).map(i=>QDB.get(i)).filter(Boolean);if(!Q.length)return null;const nd=Q.filter(q=>!mqDone(c,q));return [Q.length-nd.length,Q.length,nd[0]||null,nd[0]?qNo(nd[0],Q):'']}
 function mFoldD(k,sum,body,def,cls){ui.mfo=ui.mfo||{};const o=k in ui.mfo?ui.mfo[k]:def;return '<details class="mfold '+(cls||'')+'" data-k="'+k+'"'+(o?' open':'')+'><summary>'+sum+'</summary>'+body+'</details>'}
 function mDgLi(d,L){const D=DG[d[0]];if(!D)return '';const inr=L>=d[1]&&L<=d[2];return '<li'+(d[1]>L+3?' class="far"':'')+'><b class="mlv">'+d[1]+(d[2]!==d[1]?'–'+d[2]:'')+'</b><button class="mit" data-a="dgo" data-k="'+d[0]+'">'+esc(D.ko)+' ›</button>'+(inr?' <small class="mtag">지금</small>':'')+(d[3]?' <small class="mute">'+esc(d[3])+'</small>':'')+'</li>'}
 function mItLi(g,L){const it=IT.get(+g[1]);return '<li'+(g[0]>L+5?' class="far"':'')+'><b class="mlv">'+g[0]+'</b>'+(it?'<button class="mit" data-a="info" data-k="'+it.id+'" aria-label="어디서 얻는지 보기">'+itIcon(it)+itName(it)+'</button>':'<span class="men">'+esc(g[3]||'#'+g[1])+'</span>')+' <small class="mute">'+esc(g[2]||'')+'</small></li>'}
-function mQpHtml(c,P,lv){if(!P)return '<small class="mute">'+lv+'레벨부터</small>';const [n,N,q]=P;return '<small class="'+(n===N?'mtag':'mute')+'">'+(n===N?'✓ 끝냈어요':lv+'레벨부터 · '+n+'/'+N+' 끝냄')+'</small>'+(q?' <button class="lnk" data-a="qopen" data-k="'+q.id+'">다음: 「'+esc(q.n)+'」 ›</button>':'')}
+function mQpHtml(c,P,lv){if(!P)return '<small class="mute">'+lv+'레벨부터</small>';const [n,N,q,qn]=P;return '<small class="'+(n===N?'mtag':'mute')+'">'+(n===N?'✓ 끝냈어요':lv+'레벨부터 · '+n+'/'+N+' 끝냄')+'</small>'+(q?' <button class="lnk" data-a="qopen" data-k="'+q.id+'">다음: 「'+esc(qn)+'」 ›</button>':'')}
 /* 🧭 레이드까지 로드맵 (2026-12-12 사용자 「로드맵도 이참에 이쁘게 정돈해줘」) — 퀘스트 탭 만렙 할 일(efJourney)과 같은 모양:
    위엔 단계 길(동그란 아이콘 3개 · 지금 단계 금테), 아래엔 고른 단계의 양피지 카드. 글 목록 대신 칸(던전 타일·할 일 줄·T1 부위 점) · 하는 법은 접기.
    고른 단계 ui.rdst(0~2, 없으면 지금 단계). 할 일 줄 접힘은 mFoldD(ui.mfo) */
@@ -6949,8 +6986,8 @@ function methRoad(c){const R=typeof D_METH!=='undefined'&&D_METH.road;if(!R)retu
     const d60=DL.filter(d=>d[1]>=52),nNow=d60.filter(d=>L>=d[1]&&L<=d[2]).length;
     b+=mrRow('rdg','achievement_dungeon_gloryofthehero','60 던전 돌며 0티어 모으기','던전 '+d60.length+'곳'+(nNow?' · 지금 갈 수 있는 곳 '+nNow:''),'0티어',null,
       '<div class="mr2dgs">'+d60.map(d=>mrDg(d,L)).join('')+'</div>'+mrSteps((T05.pts||[]).slice(0,1))+'<div class="efft">'+go('gear:rm','장비 로드맵 0티어')+'</div>',L>=58&&!ub,false);
-    const ch=(k,ic,t,O,P,u)=>{const dn=okP(P);const nx=P&&P[2];return mrRow(k,ic,t,esc(O.lv+'레벨부터')+(nx&&!dn?' · 다음 「'+esc(nx.n)+'」':''),P?(dn?'✓':P[0]+'/'+P[1]):O.lv+'~',P,
-      (nx?'<button class="mr2nx" data-a="qopen" data-k="'+nx.id+'"><span>다음 퀘스트</span><b>「'+esc(nx.n)+'」</b><i>›</i></button>':'')+mrSteps(O.pts)+src(O.u,u,O.d),!dn&&L>=O.lv&&k==='rub',dn)};
+    const ch=(k,ic,t,O,P,u)=>{const dn=okP(P);const nx=P&&P[2];return mrRow(k,ic,t,esc(O.lv+'레벨부터')+(nx&&!dn?' · 다음 「'+esc(P[3])+'」':''),P?(dn?'✓':P[0]+'/'+P[1]):O.lv+'~',P,
+      (nx?'<button class="mr2nx" data-a="qopen" data-k="'+nx.id+'"><span>다음 퀘스트</span><b>「'+esc(P[3])+'」</b><i>›</i></button>':'')+mrSteps(O.pts)+src(O.u,u,O.d),!dn&&L>=O.lv&&k==='rub',dn)};
     b+=ch('rub','inv_jewelry_ring_01','상층 열쇠 「승천의 인장」',R.ubrs,ub,'Method 상층 열쇠');
     b+=ch('rony','inv_jewelry_talisman_11','오닉시아 입장 「비룡불꽃 아뮬렛」',R.ony,on,'Method 오닉시아 입장');
     b+=mrRow('rt05','inv_chest_plate03','0.5티어 연계',(T05.lv||58)+'레벨부터 · 0티어를 내고 바꾸는 4부 연계',(T05.lv||58)+'~',null,mrSteps((T05.pts||[]).slice(1))+'<div class="efft">'+go('quest:tier','티어 퀘스트 칸')+'</div>'+src(T05.u,'Method 0티어·0.5티어',T05.d),false,false);
@@ -7026,7 +7063,7 @@ function dungeon(c){const L=c.lv;
   /* 저절로 고른 던전(ui.dga = [던전, 고를 때 레벨])은 레벨이 바뀌면 새 추천으로 다시 고름 — 직접 고른 던전(dgo)은 그대로. 예전엔 20레벨에 고른 던전이 45레벨에도 남았음 */
   const was=ui.dg;if(ui.dg&&ui.dga&&ui.dga[0]===ui.dg&&ui.dga[1]!==L&&!((c.dk||{})[ui.dg]||{})._s/* 「던전 시작」으로 도는 중인 던전은 그대로 */)ui.dg=null;
   if((!ui.dg||!DG[ui.dg])&&dgRunOf(c))ui.dg=dgRunOf(c);/* 이 창에서 도는 던전(다른 화면에서 새로고침해도) — 예전엔 추천 던전이 나와 진행 막대가 사라졌음 */
-  if(!ui.dg||!DG[ui.dg]){const n=dgNow(L).sort((a,b)=>b.fit-a.fit);ui.dg=(n[0]||DGS.slice().sort((a,b)=>Math.abs(a.fit-L)-Math.abs(b.fit-L))[0]).slug;ui.dga=[ui.dg,L];if(was&&was!==ui.dg){ui.stopen={};ui.dfloor=0}}
+  if(!ui.dg||!DG[ui.dg]){const n=dgRank(c);ui.dg=(n[0]||DGS.slice().sort((a,b)=>Math.abs(a.fit-L)-Math.abs(b.fit-L))[0]).slug;ui.dga=[ui.dg,L];if(was&&was!==ui.dg){ui.stopen={};ui.dfloor=0}}
   /* 이 창의 「도는 던전」은 「던전 시작」(rkgo)·보스 체크(rk) 때만 기록 — 보기만 해서는 안 바뀜(사용자 결정 2026-12-03 「시작·보스 체크한 던전만」: 예전엔 30일 전 시작한 칩을 보기만 해도 방금 시작한 던전을 덮었음) */
   /* 다른 칩을 보다가 도는 던전으로 돌아오면(탭을 떠났다 오기·칩·다른 길) 공략 칸 — 진행 막대(보스 n/N · 끝내고 정리)가 보이게. 같은 던전에서 보던 칸(퀘스트·템)은 그대로 (사용자 결정 2026-12-04 「다른 칩에서 돌아올 때만 공략 칸」: 예전엔 퀘스트 칸에 머물러 막대가 안 보였음) */
   /* 직전에 그린 던전은 캐릭터마다(다른 캐릭터가 보던 칩이 같은 던전이어도 다른 것) — 바뀌었으면 층·펼친 단계도 처음부터(칩 dgo와 같게: 예전엔 탭을 떠났다 오거나 캐릭터를 바꾸면 앞 던전의 2층·펼친 단계가 남았음) */
@@ -7034,7 +7071,10 @@ function dungeon(c){const L=c.lv;
   /* ⚔ 1페이즈 레이드도 던전처럼(용현 2026-12-21 「지금 던전카테고리에있는 방식처럼 정리해줘」): 칩 줄의 레이드 칩을 고르면 레이드 상세(보스·템 칸).
      예전 맨 위 「⚔️ 레이드 우두머리 공략」(12/21 옮김)·맨 아래 「🐉 1페이즈 레이드 전리품」 카드는 레이드 상세 안으로 합침 */
   const rk=L>=55&&ui.rsel&&rdRi(ui.rsel)>=0?ui.rsel:null;
-  return dgChips(c,rk?null:ui.dg,rk)+(rk?rdDetail(c,rk):dgDetail(c,DG[ui.dg]))}
+  return dgChips(c,rk?null:ui.dg,rk)+dgSplit(rk?rdDetail(c,rk):dgDetail(c,DG[ui.dg]))}
+/* PC(1160px부터): 던전·레이드 상세를 좌우로 — 왼쪽 = 이름·알림·칸 고르기(따라 내려옴), 오른쪽 = 내용, 지도와 보스 동선(dg2)은 아래 전체 폭 (2026-12-22 점검표). 휴대폰은 순서·모양 그대로 */
+function dgSplit(h){const W='<div class="wrap">',t=h.indexOf('<div class="tabs3');if(!h.startsWith(W)||t<0||!h.endsWith('</div>'))return h;const e=h.indexOf('</div>',t)+6;let R=h.slice(e,-6),F='';const g=R.indexOf('<div class="dg2');if(g>=0){F=R.slice(g);R=R.slice(0,g)}
+  return '<div class="wrap dgx2"><div class="dgsL">'+h.slice(W.length,e)+'</div><div class="dgsR">'+R+'</div>'+(F?'<div class="dgsF">'+F+'</div>':'')+'</div>'}
 /* 보스 모습 (wythic.com → 와우헤드 모델 썸네일) */
 const BIMG={};{const nz=x=>String(x||'').replace(/[\s:·,'"!.\-]/g,'').replace(/의/g,'');D_BOSS.split('\n').filter(Boolean).forEach(l=>{const [dn,bn,u]=l.split('|');(BIMG[nz(dn)]=BIMG[nz(dn)]||[]).push({n:nz(bn),u})});
   window.bossImg=(d,boss,i)=>{const on=d.old||d.ko;const L=BIMG[nz(d.ko)]||BIMG[nz(on)]||BIMG[nz(on.split(':')[0])]||[];const f=L.find(x=>x.n&&(x.n===nz(boss)||x.n.includes(nz(boss))||nz(boss).includes(x.n)));return f?f.u:(L.length===d.bosses.length&&!on.includes(':')&&L[i]?L[i].u:'')}}
@@ -7243,9 +7283,11 @@ function dgRcp(g){if(g&&g.drp)return ddJump(g);const R=g&&g.rcp;if(!R||!PV)retur
    종류 b 보스 · r 희귀 몹 · n 몹 · o 물건(상자·책) · a 던전 아무 몹 */
 const DDQ='pcurel',DDP={'연금술':'alch','대장기술':'bs','마법부여':'ench','기계공학':'eng','가죽세공':'lw','재봉술':'tail','요리':'cook','응급치료':'fa','채광':'mine','약초채집':'herb','무두질':'skin','낚시':'fish'};
 const DDK={b:'👹',r:'⭐',n:'🗡️',o:'📦',a:'🗡️'};
+/* 게임 한글 이름이 아직 없는 몹 → 같은 낱말의 게임 번역을 따라 옮긴 이름(build.py _nkt) */
+const nkt=n=>typeof D_NKT!=='undefined'&&D_NKT[n]||n;
 function ddMobs(M,key,max,nm){max=max||2;const all=ui.ddx&&ui.ddx[key];const S=M.slice().sort((a,b)=>b[3]-a[3]);const L=all?S:S.slice(0,max);/* 12/17 정리: 날개 확실한 것 먼저 · 「?」 글자 대신 점선만 · 템과 같은 이름 물건은 「던전 안 물건」 */
   return L.map(m=>{const same=m[0]==='o'&&nm&&m[1]===nm;const tip=same?'같은 이름의 물건을 열거나 주워서 얻어요':m[3]?'':'같은 건물 다른 날개 몹일 수도 있어요';
-    return '<span class="ddm k'+m[0]+(m[3]?'':' unk')+'"'+(tip?' title="'+tip+'"':'')+'>'+DDK[m[0]]+' '+esc(same?'던전 안 물건':m[1])+'</span>'}).join('')
+    return '<span class="ddm k'+m[0]+(m[3]?'':' unk')+'"'+(tip?' title="'+tip+'"':'')+'>'+DDK[m[0]]+' '+esc(same?'던전 안 물건':nkt(m[1]))+'</span>'}).join('')
    +(S.length>max?'<button class="ddm more" data-a="ddx" data-k="'+key+'">'+(all?'접기':'+'+(S.length-max)+'곳')+'</button>':'')}
 /* 카드 안 한 줄: 왼쪽 작은 이름표(숙련·퀘스트·얻는 곳) + 칩 — 칩이 넘치면 이름표 오른쪽 칸 안에서만 줄바꿈 */
 const ddLn=(lb,h)=>h?'<span class="ddln"><i>'+lb+'</i><span class="dds">'+h+'</span></span>':'';
@@ -8121,7 +8163,7 @@ function dgRoute0(c,d,tg){if(!DGG){dggLoad();return '<p class="note">동선 자�
       +(!(x.AB&&x.AB.length)&&fb&&fb.sp&&fb.sp.length?'<div class="spl">'+fb.sp.map(y=>'<span class="sp" title="'+esc(y[1])+'">'+esc(y[0])+(y[2]?y[2].split(',').map(t=>'<em class="t-'+t+'">'+(TAGKO[t]||t)+'</em>').join(''):'')+'</span>').join('')+'</div>':'')
       +(st.q||[]).map(q=>'<button class="rq" data-a="qopen" data-k="'+q[0]+'">'+qico('dg')+' '+esc(q[1])+'</button>').join('')
       +(good?'<button class="rgood" data-a="dtab" data-k="loot">'+qico('gear')+' 이 보스 내 템 '+good+'개 보기 ›</button>':'')
-      +(x.kind!=='obj'&&mbHas(d.slug)?(()=>{if(!MB){mbLoad();return ''}const i=mbIdx(d.slug,st);return i>=0?'<button class="rgood rmb" data-a="mbgo" data-k="'+i+'">📘 Method 공략 보기 ›</button>':''})():'')+'</div>'}
+      +(x.kind!=='obj'&&mbHas(d.slug)?(()=>{if(!MB){mbLoad();return ''}const i=mbIdx(d.slug,st);return i>=0?'<button class="rgood rmb" data-a="mbgo" data-k="'+i+'">📘 자세한 공략 보기 ›</button>':''})():'')+'</div>'}
     return r+'</div>'}).join('')+'</div>';
   h+='<p class="mute src">초록 「내 일」 = 내 역할·직업이 할 일 · 보스 기술: method.gg·warcrafttavern·wow.gg·wythic 모음(오리지널 던전은 클래식 자료로 보충) · 공략: wowf.io 진행 순서 · forg.gg 보스 기술 (패치로 달라졌을 수 있어요)</p>';
   h+='</div></div>';
@@ -8163,13 +8205,13 @@ function dgPickCard(c,d){if(!WLD){wldLoad();return ''}const St=dgOwnRoute(c,d);i
          ② 「공략」 칸 보스 동선에서 펼친 보스 → 「📘 Method 공략 보기」 ③ 던전 탭 아래 「⚔️ 1페이즈 레이드 우두머리 공략」(55레벨부터, 전리품 카드 아래) · 전리품 「우두머리별」 칸 → 「⚔️ 공략 보기」
    예전 화면(보스 동선·기술 목록·레이드 전리품)은 그대로 두고 덧붙임(사용자 「다운그레이드된거같아」 뒤 갈아엎지 않기). */
 let MB=null,MB_LOAD=false;
-function mbLoad(force){if(MB||MB_LOAD||!D_VER.mb||!dTry('mb',force))return;MB_LOAD=true;dGet('data/guides/method-boss.json?v='+D_VER.mb,'json').then(j=>{MB=j||{};MB_LOAD=false;delete DERR.mb;if(ui.tab==='dungeon')rerender(true)}).catch(()=>{MB_LOAD=false;DERR.mb=Date.now();if(ui.tab==='dungeon')rerender(true)})}
+function mbLoad(force){if(MB||MB_LOAD||!D_VER.mb||!dTry('mb',force))return;MB_LOAD=true;Promise.all([dGet('data/guides/method-boss.json?v='+D_VER.mb,'json'),/* Method 던전 글이 없는 던전만 Icy Veins (12/22) — 못 받아도 Method 는 보여 줌 */dGet('data/guides/icy-boss.json?v='+D_VER.mb,'json').catch(()=>null)]).then(([j,iv])=>{MB=j||{};DERR.iv=iv?0:Date.now();if(iv&&iv.dg)MB.dg=Object.assign({},iv.dg,MB.dg||{});MB_LOAD=false;delete DERR.mb;if(ui.tab==='dungeon')rerender(true)}).catch(()=>{MB_LOAD=false;DERR.mb=Date.now();if(ui.tab==='dungeon')rerender(true)})}
 const mbHas=slug=>typeof D_MBS!=='undefined'&&!!D_MBS.dg&&D_MBS.dg[slug]>0;
 const mbNz=x=>String(x||'').toLowerCase().replace(/의/g,'').replace(/[^a-z0-9가-힣]/g,'');
 const mbDay=s=>{const m=String(s||'').match(/^\d{4}-(\d\d)-(\d\d)$/);return m?(+m[1])+'/'+(+m[2]):''};
 /* Method 우두머리 ↔ 보스 동선 단계: 영어 이름 → 한글 이름 → 이름 일부(「스니드와 스니드의 벌목기」↔「스니드」) */
 function mbIdx(slug,st){const G=MB&&MB.dg&&MB.dg[slug];if(!G||!st)return -1;const B=G.b,e=mbNz(st.en),k=mbNz(st.nm);
-  const i=B.findIndex(b=>(e&&mbNz(b.en)===e)||(k&&mbNz(b.ko)===k));if(i>=0)return i;
+  const i=B.findIndex(b=>(e&&(mbNz(b.en)===e||(b.x||[]).some(y=>mbNz(y)===e)))||(k&&mbNz(b.ko)===k));if(i>=0)return i;
   return B.findIndex(b=>{const be=mbNz(b.en),bk=mbNz(b.ko);return (e.length>3&&(be.includes(e)||e.includes(be)))||(k.length>1&&!/희귀/.test(st.nm)&&(bk.includes(k)||k.includes(bk)))})}
 /* 기술 줄을 보스 동선 기술 목록(abList)과 같은 모양으로 — 누가 할 일인지는 종류로 */
 function mbAb(b){return (b.a||[]).map(([t,k,n,e,x])=>({t,k,n,e,x,w:t==='tk'?['tk']:t==='hl'||t==='dis'?['hl']:t==='int'||t==='add'?['dp']:[]}))}
@@ -8185,7 +8227,7 @@ function mbBody(c,b,me){const A=mbAb(b);const info=b.i||[];let h='';
   h+=mbCls(c,b,A);
   if(b.p&&b.p.length)h+='<div class="mbp"><b>📍 단계별로</b><ol>'+b.p.map(([n,t])=>'<li><b>'+esc(n)+'</b><span>'+esc(t)+'</span></li>').join('')+'</ol></div>';
   if(b.n&&b.n.length)h+=b.n.map(t=>'<p class="mbn">ℹ️ '+esc(t)+'</p>').join('');
-  if(!A.length&&!(b.r||[]).length&&!(b.p||[]).length&&!info.length&&!(b.n||[]).length)h+='<p class="mbn">Method 글에 이 우두머리 공략이 아직 없어요.</p>';
+  if(!A.length&&!(b.r||[]).length&&!(b.p||[]).length&&!info.length&&!(b.n||[]).length)h+='<p class="mbn">이 우두머리 공략은 아직 없어요.</p>';
   if(b.u)h+='<p class="mute src">Method '+(b.d?mbDay(b.d)+' 글':'글')+' · '+mLink(b.u)+'</p>';
   return '<div class="mbb">'+h+'</div>'}
 /* 👥 직업별로 (12/20 용현 「힐러마다(클래스) 딜러마다 다 다르게 나왔어?」→「조금 더 자세하게」):
@@ -8206,16 +8248,17 @@ function mbCard(c,b,key,id,no,por,me,emo){const A=mbAb(b);const sub=(b.i&&b.i[0]
   return '<details class="mfold mbx'+(empty?' mb0':'')+'" data-k="'+esc(key)+'" id="'+esc(id)+'"'+(ui.mfo[key]?' open':'')+'><summary><span class="mbpo"'+(por?' style="background-image:url('+por+'),url('+ICO('inv_misc_bone_humanskull_01')+')"':'')+'>'+(por?'':emo||'👹')+'<span class="no">'+no+'</span></span>'
     +'<span class="t"><b>'+esc(b.ko||b.en)+'</b><small>'+esc(empty?'공략 아직 없음':sub||b.en)+'</small></span><span class="fl2">'+abChips(A)+'</span><span class="cv">⌄</span></summary>'+(ui.mfo[key]?mbBody(c,b,me):'')+'</details>'}
 const mbRoles=me=>'<div class="roles">'+['tk','dp','hl'].map(r=>'<button class="'+(r===me?'on':'')+'" data-a="drole" data-k="'+r+'" aria-label="'+RNM[r]+'">'+ricon(r)+'</button>').join('')+'</div>';
-function mbWait(){if(!MB)mbLoad();return DERR.mb&&!MB?'<div class="note dgerr"><p>Method 공략 자료를 못 받았어요. 인터넷이 다시 되면 받아요.</p><button class="btn sm" data-a="mbretry">다시 받기</button></div>':'<p class="note">Method 공략을 불러오는 중…</p>'}
+const mbErr=()=>'<div class="note dgerr"><p>우두머리 공략 자료를 못 받았어요. 인터넷이 다시 되면 받아요.</p><button class="btn sm" data-a="mbretry">다시 받기</button></div>';
+function mbWait(){if(!MB)mbLoad();return DERR.mb&&!MB?mbErr():'<p class="note">우두머리 공략을 불러오는 중…</p>'}
 /* ① 던전 상세 「보스」 칸 */
-function dgBoss(c,d){if(!MB)return mbWait();const G=MB.dg&&MB.dg[d.slug];if(!G)return '<p class="empty-st">이 던전은 Method 공략이 아직 없어요.</p>';
+function dgBoss(c,d){if(!MB)return mbWait();const G=MB.dg&&MB.dg[d.slug];if(!G)return DERR.iv&&mbHas(d.slug)?mbErr():'<p class="empty-st">이 던전은 우두머리 공략이 아직 없어요.</p>';
   if(!DGG)dggLoad();const me=myRole(c);const g=DGG&&DGG[d.slug];const st=g&&g.steps?g.steps.filter(s=>s.type!=='해야 할 일'):[];
   const porOf=i=>{const s=st.find(x=>mbIdx(d.slug,x)===i);const nm=s?s.nm:G.b[i].ko;const bi=d.bosses.findIndex(x=>x.nm===nm);return bossImg(d,nm,bi)||npcThumb((wyBoss(d,nm)||{}).id)||''};
   const keys=G.b.map((b,i)=>'mb:'+d.slug+':'+i);const allOpen=keys.every(k=>ui.mfo&&ui.mfo[k]);
-  let h='<div class="card ready2 mbtop"><div class="ready">'+mbRoles(me)+'<div class="mbhd"><b>📘 Method 우두머리 공략</b><small>우두머리 '+G.b.length+'명 · '+RNM[me]+' 기준으로 내 일을 초록색으로 보여 줘요</small></div></div></div>';
+  let h='<div class="card ready2 mbtop"><div class="ready">'+mbRoles(me)+'<div class="mbhd"><b>📘 '+esc(G.s||'Method')+' 우두머리 공략</b><small>우두머리 '+G.b.length+'명 · '+RNM[me]+' 기준으로 내 일을 초록색으로 보여 줘요</small></div></div></div>';
   h+='<div class="tlh mbtl"><b>우두머리마다</b><small>눌러서 펼치기</small><button class="btn sm ghost" data-a="mball" data-k="'+d.slug+'">'+(allOpen?'모두 접기':'모두 펼치기')+'</button></div>';
   h+=G.b.map((b,i)=>mbCard(c,b,keys[i],'mb-'+d.slug+'-'+i,i+1,porOf(i),me)).join('');
-  h+='<p class="mute src">Method 던전 가이드'+(G.w?' ('+esc(G.w)+(G.d?' · '+mbDay(G.d):'')+')':'')+'를 우리 말로 짧게 옮겼어요 · 기술 이름은 한글로 옮긴 것이 있어요 · 패치로 달라질 수 있어요 · '+mLink(G.u)+'</p>';
+  h+='<p class="mute src">'+esc(G.s||'Method')+' 던전 가이드'+(G.w?' ('+esc(G.w)+(G.d?' · '+mbDay(G.d):'')+')':'')+'를 우리 말로 짧게 옮겼어요 · 기술 이름은 한글로 옮긴 것이 있어요 · 패치로 달라질 수 있어요 · '+mLink(G.u)+'</p>';
   return h}
 /* ③ 레이드 우두머리 공략 (던전 탭 아래, 55레벨부터) */
 const MBRN={'hyjal-summit':['하이잘 정상','Hyjal Summit'],'barrow-deeps':['지하굴','Barrow Deeps'],'onyxias-lair':['오닉시아의 둥지',"Onyxia's Lair"]};
@@ -8358,9 +8401,9 @@ function dgQBanner(c,d){const S=dgState(c,d);if(!S.Q.length)return '';const notT
   if(S.all)return '<div class="dqb done"><b>✅ 던전 퀘스트 '+S.Q.length+'개를 다 했어요</b><small>11월 9일 핫픽스로 던전 몹 경험치가 50% 올라서 다시 돌아도 경험치를 꽤 받아요. 다만 파티원 한 명에게라도 회색인 몹은 경험치가 0이에요(11/13).</small></div>';
   return '<div class="dqb"><b>'+(notTaken>0?'📜 퀘스트 먼저 받고 가세요':'📜 던전 퀘스트')+'</b><span>던전 퀘스트 '+S.done.length+'/'+S.Q.length+' 했어요'+(S.inLog.length?' · 퀘스트창에 '+S.inLog.length+'개':'')+(notTaken>0?' · <em>미리 받아 갈 퀘스트 '+notTaken+'개 남음</em>':'')+'</span><small>던전 퀘스트 경험치가 커서 받고 가는 게 좋아요 · 11월 9일부터 던전 몹 경험치 +50% · 파티원 한 명에게라도 회색인 몹은 모두 경험치 0(11/13).</small>'+(notTaken>0&&ui.dtab!=='quest'?'<button class="btn sm" data-a="dtab" data-k="quest">받아 갈 퀘스트 보기 ›</button>':'')+'</div>'}
 /* 유산(Legacy) 던전 도전: 목록의 던전마다 마지막 보스를 잡으면 인정, 도전마다 1점 (allthings.how 던전별 정리, 게임 문구 「Complete the following dungeons」) */
-const SPELUNK=[['Novice Spelunker','초급',['hall-of-thanes','ruins-of-lordaeron','deadmines','wailing-caverns','shadowfang-keep','whelgar-excavation']],
- ['Experienced Spelunker','중급',['blackfathom-deeps','razorfen-kraul','gnomeregan','city-of-dalaran','sm-graveyard','sm-library','sm-armory','sm-cathedral','drowned-city','kroldok-stronghold']],
- ['Master Spelunker','고급',['razorfen-downs','uldaman','zul-farrak','maraudon','temple-of-atal-hakkar','alcaz-prison','blackrock-depths','lower-blackrock-spire','upper-blackrock-spire','dire-maul-east','dire-maul-north','dire-maul-west','scholomance','stratholme-live','stratholme-dead','blackmaw-hold','shapers-terrace']]];
+const SPELUNK=[['초급 던전 탐험','초급',['hall-of-thanes','ruins-of-lordaeron','deadmines','wailing-caverns','shadowfang-keep','whelgar-excavation']],
+ ['중급 던전 탐험','중급',['blackfathom-deeps','razorfen-kraul','gnomeregan','city-of-dalaran','sm-graveyard','sm-library','sm-armory','sm-cathedral','drowned-city','kroldok-stronghold']],
+ ['고급 던전 탐험','고급',['razorfen-downs','uldaman','zul-farrak','maraudon','temple-of-atal-hakkar','alcaz-prison','blackrock-depths','lower-blackrock-spire','upper-blackrock-spire','dire-maul-east','dire-maul-north','dire-maul-west','scholomance','stratholme-live','stratholme-dead','blackmaw-hold','shapers-terrace']]];
 function spDone(c,slug){return !!((c.legDg&&c.legDg[slug])||(c.dgRuns||[]).some(r=>r.d===slug&&r.k>0))}
 function spOf(slug){return SPELUNK.find(x=>x[2].includes(slug))}
 function spCard(c,d){const S=spOf(d.slug);if(!S)return '';const n=S[2].filter(x=>spDone(c,x)).length,me=spDone(c,d.slug);
@@ -8377,7 +8420,7 @@ function dgDetail(c,d){const L=c.lv;const items=dgItems(c,d);
   /* 템마다 특성별 점수(좋으면 bestSlot, 아니면 null) — 보스 드랍뿐 아니라 던전 퀘스트 보상 템도 같은 기준 */const gc=new Map();const gs=(it,k)=>{const key=k+':'+it.id;if(!gc.has(key)){const cc=k===1?c:C2;let b=null;if(cc&&usable(it,cc)){b=bestSlot(it,cc);if(!(b&&b.g>.01))b=null}gc.set(key,b)}return gc.get(key)};
   /* 「⭐ 내게 좋은 것 N」·탭 「템 ⭐N」은 보스 드랍 + 던전 퀘스트 보상 칸의 좋은 템(같은 거르기에서 보이는 것) — 예전엔 보스 드랍만 세서 보이는 수보다 적었음 */
   const qrUps=[];{const S=new Set();dqOf(c,d).forEach(q=>(q.rw||[]).forEach(id=>{const it=IT.get(id);if(!it||S.has(id))return;S.add(id);if(gs(it,1)||(C2&&gs(it,2)))qrUps.push({it})}))}
-  const nU=new Set([...myUps,...myUps2,...qrUps].map(x=>x.it.id)).size;
+  const nU=dgGood(c,d).length;
   /* ⚠ 앞 연계 수 = 줄마다 ⚠️가 붙는 것과 같은 기준(끝냄·퀘스트창에 있음·더는 못 받음 빼고) */const DS=dgState(c,d);const pcN=DS.left.filter(q=>!(c.ql||{})[q.id]&&preChain(q.id,c).some(i=>!mqDone(c,QDB.get(i)))).length;
   let h='<div class="wrap"><div class="dhero2"><img src="'+DG_IMG(d.slug)+'" alt="" onerror="this.remove()"><div class="dt"><h2>'+esc(d.ko)+'</h2><small>'+esc(d.en)+'</small><div class="meta"><span class="pill lvp">Lv '+d.lo+'–'+d.hi+'</span>'+(d.soon?'<span class="pill soonp">🚧 개방 예정</span>':'')+(d.loc?'<span class="pill"><span class="ic" style="background-image:url('+ICO('inv_misc_map_01')+')"></span>'+esc(d.loc)+'</span>':'')+'<span class="pill"><span class="ic" style="background-image:url('+ICO('inv_misc_bone_humanskull_01')+')"></span>보스 '+/* 보스 목록(공략 탭) 수 — 드랍 칸(보스 외 드랍·희귀 드랍·선택 보스)까지 세서 예전엔 목록보다 많았음 */(d.bosses.length||order.filter(x=>x!=='기타').length)+'</span></div></div></div>';
   const dt=ui.dtab==='boss'&&!mbHas(d.slug)?'route':ui.dtab||'route';/* 「보스」 칸(Method 우두머리 공략)은 공략이 있는 던전만 — 없는 던전으로 옮기면 공략 칸 */if(dt==='boss'&&!MB)mbLoad();/* 퀘스트 칸에선 위 요약 카드(📜 퀘스트 먼저 받고 가세요)를 뺌 — 아래 qtop과 같은 숫자가 되풀이되고 퀘스트까지 멀었음(사용자 2026-12-12 「6개 다 고치기」 1·2번) */h+=(dt==='quest'?'':dgQBanner(c,d))+spCard(c,d);
@@ -8482,12 +8525,14 @@ function klass(c0){if((c0.lv||1)>=40&&ui.dsp==='2'&&!dspOn(c0)){const r=c0;retur
   if(sec==='tal')h+=talView(c,C,sp,L);
   if(sec==='rot'){const blk=(t,arr,sub)=>arr.length?'<div class="card krot"><h3>'+t+'</h3>'+(sub?'<p class="note">'+sub+'</p>':'')+arr.map(r=>'<div class="rot2"><div class="w"><i>'+rotEmo(r[0])+'</i>'+esc(r[0])+'</div><div class="v">'+rotHtml(C,r[1],L)+'</div></div>').join('')+'</div>':'';
     /* 딜 사이클 여는 법: 보스 앞 준비 → 순서대로 → 큰 기술 겹치기 (data/guides/openers.json) */
-    const op=sp.open;const opH=op&&op.open&&op.open.length?'<div class="card krot kopen"><h3>'+(role==='치유'?'💚 보스전 치유 순서':role==='탱커'?'🛡️ 보스전 탱킹 여는 법':'⚔️ 딜 사이클 여는 법')+' <small>보스 · 60레벨 기준'+(L<60&&/\[[^\]@]+@(\d+)/.test(op.open.join(' ')+(op.pre||'')+(op.cd||''))&&[op.pre||'',op.cd||''].concat(op.open).some(t=>[...t.matchAll(/@(\d+)/g)].some(m=>+m[1]>L))?' · 흐린 기술은 '+L+'레벨엔 아직 없어요':'')+'</small></h3>'+(op.pre?'<p class="kpre"><b>시작 전</b> '+rotHtml(C,op.pre,L)+'</p>':'')+'<ol class="kop">'+op.open.map(t=>'<li>'+rotHtml(C,t,L)+'</li>').join('')+'</ol>'+(op.cd?'<p class="kcd"><b>큰 기술</b> '+rotHtml(C,op.cd,L)+'</p>':'')+(op.src?'<p class="mute src">'+esc(op.src)+'</p>':'')+'</div>':'';
+    const op=sp.open;const opH=op&&op.open&&op.open.length?'<div class="card krot kopen"><h3>'+(role==='치유'?'💚 보스전 치유 순서':role==='탱커'?'🛡️ 보스전 탱킹 여는 법':'⚔️ 딜 사이클 여는 법')+' <small>보스 · 60레벨 기준'+(L<60&&/\[[^\]@]+@(\d+)/.test(op.open.join(' ')+(op.pre||'')+(op.cd||''))&&[op.pre||'',op.cd||''].concat(op.open).some(t=>[...t.matchAll(/@(\d+)/g)].some(m=>+m[1]>L))?' · 흐린 기술은 '+L+'레벨엔 아직 없어요':'')+'</small></h3>'+(op.pre?'<p class="kpre"><b>시작 전</b> '+rotHtml(C,op.pre,L)+'</p>':'')+'<ol class="kop">'+op.open.map(t=>'<li>'+rotHtml(C,t,L)+'</li>').join('')+'</ol>'+(op.cd?'<p class="kcd"><b>큰 기술</b> '+rotHtml(C,op.cd,L)+'</p>':'')+(op.src?'<p class="mute src">'+esc(op.src)+(op.chk?' · '+(+op.chk.slice(5,7))+'/'+(+op.chk.slice(8))+' 다시 확인':'')+'</p>':'')+'</div>':'';
+    /* 12월 직업 조정에서 바뀐 것 (openers.json tune) — 가이드 순서와 별개로 게임 숫자가 달라진 것만 */
+    const tuH=op&&op.chk?'<div class="card ktune"><h3>🔧 12월 직업 조정</h3>'+((op.tune||[]).length?'<div class="ktl">'+op.tune.map(t=>'<div class="kt1 '+t[1]+'">'+(t[4]?'<img src="'+TICO(t[4])+'" alt="" loading="lazy" onerror="this.remove()">':'')+'<span class="m"><b>'+esc(t[2])+'</b><small>'+esc(t[3])+'</small></span><em>'+(t[1]==='up'?'강해짐':t[1]==='dn'?'약해짐':'바뀜')+'</em></div>').join('')+'</div>':'<p class="note">이 전문화는 12월 조정에서 직접 바뀐 기술이 없어요.</p>')+'<p class="mute src">12/4·12/7·12/15 블리자드 조정 (Warcraft Tavern 정리)</p></div>':'';
     /* 포에버에서 달라진 점·레벨업 팁 (data/guides/spec-tips.json) — 미리보기 */
     const tp=PV&&sp.tips;const tpH=tp?'<div class="card ktip"><h3>포에버에서 달라진 점</h3><ul>'+(tp.ch||[]).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'+((tp.tip||[]).length?'<h4>'+(L>=60?'알아 두면 좋은 것':'레벨업 팁')+'</h4><ul>'+tp.tip.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+'<p class="mute src">와우헤드 포에버 직업 가이드(10월~11월 갱신) 정리 · 패치로 바뀔 수 있어요</p></div>':'';
     /* 레벨업 카드 2개: 가이드(sp.lvg, leveling.json)가 있으면 그 가이드의 레벨 구간을 부제로 */
     const lg=sp.lvg;const esub=lg?(lg.esub||'혼자 사냥하며 올릴 때')+' · 레벨업 가이드':'혼자 사냥하며 올릴 때',rsub=lg?(lg.rsub||'던전·만렙까지 쓰는 기본 순서')+' · 레벨업 가이드':'던전·만렙까지 쓰는 기본 순서';
-    h+='<p class="note kn">흐린 기술은 아직 못 배운 거예요 · 작은 숫자는 배우는 레벨</p>'+tpH+(L>=40?opH:'')+(L<30?blk('🌱 초반 (레벨업)',sp.early,esub)+blk('🔁 기본 운영',sp.rot,rsub):blk('🔁 기본 운영',sp.rot,rsub)+blk('🌱 초반 (레벨업)',sp.early,esub))+blk('🏰 후반',sp.late,'60레벨·레이드')+(L<40?opH:'')+(L<60?methLv(c,C,L):'')}
+    h+='<p class="note kn">흐린 기술은 아직 못 배운 거예요 · 작은 숫자는 배우는 레벨</p>'+(L>=40?opH+tuH+tpH:tpH+tuH)+(L<30?blk('🌱 초반 (레벨업)',sp.early,esub)+blk('🔁 기본 운영',sp.rot,rsub):blk('🔁 기본 운영',sp.rot,rsub)+blk('🌱 초반 (레벨업)',sp.early,esub))+blk('🏰 후반',sp.late,'60레벨·레이드')+(L<40?opH:'')+(L<60?methLv(c,C,L):'')}
   if(sec==='learn')h+=learnView(c,C,L);
   /* 60 빌드(sp.bsrc)·보스전 순서와 후반(sp.open.src, openers.json)은 Method·Icy Veins — 나머지만 forg */
   const osrc=sp&&sp.open&&sp.open.src;
@@ -8564,17 +8609,20 @@ function learnView(c,C,L){if(!WLD)wldLoad();const R=rotSet(specOf(c));const ls=C
    +(nextNew?'<p class="sknext">✨ 다음 새 기술: <b>'+nextNew[0]+'레벨</b> '+esc(nextNew[1].filter(l=>l[3]).map(l=>l[1]).join(', '))+'</p>':'')
    +(nextG.length?nextG.map(([lv,arr])=>skRow(lv,arr,L,R)).join(''):'<p class="note">더 배울 기술이 없어요.</p>')
    +'<p class="note">랭크 올리기는 교관에서 전부 배우면 돼요 · <span class="myk">금테</span> = 내 운영에 쓰는 기술</p>'
-   +(doneG.length?'<details class="fold"><summary>✓ 지난 레벨에 배운 기술</summary>'+doneG.slice().reverse().map(([lv,arr])=>skRow(lv,arr,L,R,'done')).join('')+'</details>':'')
-   +'<details class="fold"><summary>1~60 전체 보기</summary>'+G.map(([lv,arr])=>skRow(lv,arr,L,R)).join('')+'</details></div>';
+   +(doneG.length?/* data-tg로 펼침을 기억 — 안에서 기술을 누르면 다시 그리면서 칸이 닫혔음 */'<details class="fold" data-tg="skfd"'+(ui.skfd?' open':'')+'><summary>✓ 지난 레벨에 배운 기술</summary>'+doneG.slice().reverse().map(([lv,arr])=>skRow(lv,arr,L,R,'done')).join('')+'</details>':'')
+   +'<details class="fold" data-tg="skfa"'+(ui.skfa?' open':'')+'><summary>1~60 전체 보기</summary>'+G.map(([lv,arr])=>skRow(lv,arr,L,R)).join('')+'</details></div>';
   return h}
 /* 기술 한 레벨 줄: 새 기술은 크게(아이콘+이름), 랭크 올리기는 「랭크↑ N개」+아이콘만 — 누르면 이름 펼침. 내 운영에 쓰는 기술은 금테 */
 function rotSet(sp){if(!sp)return new Set();const t=[].concat(sp.rot||[],sp.early||[],sp.late||[]).map(r=>r[1]).join(' ');return new Set([...t.matchAll(/\[([^\]@*]+)/g)].map(m=>m[1].trim()))}
-function skRow(lv,arr,L,R,cls){const nw=arr.filter(l=>l[3]),rk=arr.filter(l=>!l[3]);const dim=lv>L;ui.skx=ui.skx||{};const op=!!ui.skx[lv];
+/* 기술 줄을 누르면 설명이 펼쳐짐(ui.skd = 레벨|이름) — 예전엔 눌러도 아무 일도 없었음 */
+const skKey=(lv,l)=>lv+'|'+l[1]+'|'+l[2];
+function skDesc(lv,l){return ui.skd===skKey(lv,l)?'<p class="skd">'+esc(l[6]||'설명 자료가 아직 없어요. 게임 기술책에서 확인해 주세요.')+'</p>':''}
+function skRow(lv,arr,L,R,cls){const at=l=>' data-a="skd" data-k="'+esc(skKey(lv,l))+'" aria-expanded="'+(ui.skd===skKey(lv,l))+'"';const nw=arr.filter(l=>l[3]),rk=arr.filter(l=>!l[3]);const dim=lv>L;ui.skx=ui.skx||{};const op=!!ui.skx[lv];
   rk.sort((a,b)=>(R.has(b[1])?1:0)-(R.has(a[1])?1:0));const mine=rk.filter(l=>R.has(l[1])).length;
   return '<div class="sk2 '+(cls||'')+(dim?' later':'')+'"><span class="lvb '+lvCls(lv,L)+'">'+lv+'</span><div class="m">'
-   +nw.map(l=>'<span class="skn'+(R.has(l[1])?' my':'')+'">'+(l[5]?'<span class="ic" style="background-image:url('+ICO(l[5])+')"></span>':'')+'<b>'+esc(l[1])+'</b><small>새 기술</small></span>').join('')
+   +nw.map(l=>'<button class="skn'+(R.has(l[1])?' my':'')+'"'+at(l)+'>'+(l[5]?'<span class="ic" style="background-image:url('+ICO(l[5])+')"></span>':'')+'<b>'+esc(l[1])+'</b><small>새 기술</small><i class="cv"></i></button>'+skDesc(lv,l)).join('')
    +(rk.length?'<button class="skr'+(op?' on':'')+'" data-a="skx" data-k="'+lv+'"><span class="skl">랭크↑ '+rk.length+'개'+(mine?' · 내 기술 '+mine:'')+'</span><span class="ics">'+rk.slice(0,window.innerWidth<400?3:5).map(l=>'<span class="ic'+(R.has(l[1])?' my':'')+'" style="background-image:url('+ICO(l[5]||'inv_misc_questionmark')+')"></span>').join('')+(rk.length>(window.innerWidth<400?3:5)?'<em>+'+(rk.length-(window.innerWidth<400?3:5))+'</em>':'')+'</span><span class="cv">'+(op?'⌃':'⌄')+'</span></button>'
-     +(op?'<div class="skrl">'+rk.map(l=>'<span'+(R.has(l[1])?' class="my"':'')+'>'+esc(l[1])+' <small>'+l[2]+'</small></span>').join('')+'</div>':''):'')
+     +(op?'<div class="skrl">'+rk.map(l=>'<button'+(R.has(l[1])?' class="my"':'')+at(l)+'>'+esc(l[1])+' <small>'+l[2]+'</small></button>').join('')+'</div>'+rk.map(l=>skDesc(lv,l)).join(''):''):'')
    +'</div></div>'}
 function profView(c){const sel=PROFS.find(p=>p.id===ui.pf)||PROFS[0];
   let h='<div class="kprof">'+PGRP.map(([g,ids])=>'<div class="kpg"><span class="kpl">'+g+'</span><div class="kpb">'+ids.map(id=>PROFS.find(p=>p.id===id)).filter(Boolean).map(p=>'<button class="'+(p===sel?'on':'')+'" data-a="pf" data-k="'+p.id+'">'+pIco(p.id)+esc(p.ko)+((c.profs||[]).includes(p.ko)?' ★':'')+'</button>').join('')+'</div></div>').join('')+'</div>';
@@ -9463,7 +9511,7 @@ window.addEventListener('popstate',()=>{const st=history.state||{};BKX=0;
 function render(){{const c1=me();/* 던전 탭을 탭 단추 말고 다른 길(레벨업 계획에 넣기·동선 지도·단축키)로 떠나도 탭 단추와 같게: 이 창에서 도는 던전으로(없으면 비움) */if(ui._ptab==='dungeon'&&ui.tab!=='dungeon'&&c1)ui.dg=dgRunOf(c1);ui._ptab=ui.tab}if(ui.sheet!=='chars')ui.delAsk=0;if(ui.tab!=='quest')ui.amForce=0;/* 지우기 「한 번 더」는 캐릭터 창이 열려 있는 동안만 */{const c0=me();if(c0&&ui._ifc!==c0.id){/* 다른 캐릭터로 바뀌면(첫 그리기는 빼고) 앞 캐릭터가 보던 화면 상태를 비움 — 예전엔 둘째 특성 보기·특성 보기 칩·고른 특성 칸·비교 점수 기준·열린 장비 칸·얻는 곳 칩·여정에서 고른 지역·퀘스트 지도 위치/고른 퀘스트가 다른 캐릭터로 넘어갔음 */if(ui._ifc!=null){ui.dsp=null;ui.tlv=null;ui.tsel=null;ui.cmpsp=null;ui.gslot=null;ui.upf=null;ui.pz=null;ui.am=null;ui.amq=null;ui.amstep=0;ui.amseq=null;ui.amsel=null;ui.amzone=null;ui.amhub=null;/* 메모 줄로 연 「이번만 우리 지도」(amForce)도 앞 캐릭터 것 — 예전엔 게임 지도 모양 캐릭터로 바꿔도 우리 지도가 남았음 */ui.amForce=0;/* 마을별 지역 칩·펼침, 던전 풀 짜기(지금 풀·여러 풀 고르기·풀 메뉴 — dmD를 비워 던전 초기화를 다시 돌림), 앞 캐릭터에 묶인 되돌리기 알림도 */ui.rz=null;ui.hall=false;ui.hopen={};ui.hfocus=null;ui.dmD=null;ui.mdSel=null;ui.dpMenu=null;{let n=0;document.querySelectorAll('.toast.undo[data-cid]').forEach(e=>{e.remove();n=1});if(n)syHold=0}}ui._ifc=c0.id;ui.ifil=c0.ifil||'ok'}/* 캐릭터나 레벨이 바뀌면 지도·옆 화면이 쓰는 동선(ui._st)도 새로 — 예전엔 다른 캐릭터로 바꿔도 지도에 예전 캐릭터 동선이 남았음 */if(c0){const k=c0.id+':'+c0.lv+':'+c0.race+':'+c0.cls;if(ui._stk!==k){ui._stk=k;ui._st=null}}}/* 퀘스트 탭 칩 줄(옆으로 밀기): 다시 그리기 전 밀어 둔 위치 기억 */ui._qcs=document.querySelector('#app.t-quest')?[...document.querySelectorAll('#app.t-quest .chips')].map(e=>e.scrollLeft):null;const app=$('#app');{const t=document.querySelector('.ttip');if(t)t.style.display='none'}const c=me();app.className='t-'+(c&&!ui.onb?ui.tab:'onb')+(ui.tab==='quest'?' q-'+(ui.qmode||'route'):'');if(ui._tin){app.className+=' tin-'+ui._tin;ui._tin=null}
   if(ui.onb||!c){if(!ui.onb)ui.onb={name:'',race:'',cls:'',spec:'',lv:1};setTabs(false);app.innerHTML=(QA?QABAR:'')+onboard()+(ui.sheet==='bkask'?'<div class="sheet-bg" data-a="bg"><div class="sheet"><div class="grab"></div>'+bkAskSheet()+'</div></div>':'');bkSync();return}
   dRetry();let v='';if(ui.tab==='home')v=home(c);else if(ui.tab==='gear')v=gear(dspView(c));else if(ui.tab==='quest')v=quest(c);else if(ui.tab==='dungeon')v=dungeon(c);else if(ui.tab==='ah')v=ahPage(c);else if(ui.tab==='prof')v=profPage(c);else v=klass(c);
-  app.innerHTML=hIco(topBar(c)+(PVP&&!QA?'<div class="pvbar"><b>🧪 새 화면 미리보기</b><span>여기서 바꾼 건 실제 앱에 안 들어가요</span><button class="lnk" data-a="pvreset">실제 기록 다시 가져오기</button><a href="./">실제 앱 ›</a></div>':QA?QABAR:'')+fsNeedBar()+v+fBtns()+'<p class="foot">자료: <a href="https://forg.gg/forever" target="_blank" rel="noopener">forg.gg</a> (와우헤드 포에버·Questie 정리) · 입력한 내용은 이 기기에만 저장돼요<br><span class="bld">사이트 업데이트 '+BUILD+'</span></p>'
+  app.innerHTML=hIco(topBar(c)+(PVP&&!QA?'<div class="pvbar"><b>🧪 새 화면 미리보기</b><span>여기서 바꾼 건 실제 앱에 안 들어가요</span><button class="lnk" data-a="pvreset">실제 기록 다시 가져오기</button><a href="./">실제 앱 ›</a></div>':QA&&!LOOK?QABAR:'')+(LOOK?LOOKBAR:'')+fsNeedBar()+v+fBtns()+'<p class="foot">자료: <a href="https://forg.gg/forever" target="_blank" rel="noopener">forg.gg</a> (와우헤드 포에버·Questie 정리) · '+(LOOK?'둘러보는 중이라 저장되지 않아요':syOn()?'입력한 내용은 연동한 내 기기끼리 맞춰져요':'입력한 내용은 이 기기에만 저장돼요')+'<br><span class="bld">사이트 업데이트 '+BUILD+'</span></p>'
     +(ui.sheet?'<div class="sheet-bg" data-a="bg"><div class="sheet'+(ui.sheet==='srch'?' gsheet':'')+'"><div class="grab"></div>'+gsBackBtn()+(ui.sheet==='srch'?gsSheet(c):ui.sheet==='jb'?jbSheet(c):ui.sheet==='jbbox'?jbBoxSheet(c):ui.sheet==='chars'?charsSheet():ui.sheet==='stuck'?stuckSheet(c):ui.sheet==='imp'?impSheet(c):ui.sheet==='wfr'?wfrSheet(c):ui.sheet.startsWith('note:')?noteSheet(c,ui.sheet.slice(5)):ui.sheet==='bkask'?bkAskSheet():ui.sheet.startsWith('info:')?infoSheet(c,ui.sheet.slice(5)):ui.sheet.startsWith('q:')?questSheet(c,ui.sheet.slice(2)):ui.sheet.startsWith('dgend:')?dgEndSheet(c,ui.sheet.slice(6)):ui.sheet.startsWith('cmp:')?cmpSheet(c,ui.sheet.split(':')[1],ui.sheet.split(':')[2]):slotSheet(ui.tab==='gear'?dspView(c):c,ui.sheet.slice(5)))+jbTail(c,ui.sheet)+'</div></div>':''))
   setTabs(true);
   if(ui.side&&c)app.insertAdjacentHTML('beforeend','<div class="sidev">'+sideView(c)+'</div>');
@@ -9523,6 +9571,7 @@ function dtabTop(force){const t=document.querySelector('.tabs3');if(!t)return;co
 function rerender(keepScroll){/* 🔎 검색 창이 열려 있으면 결과만 (찾기 칸·폰 자판 그대로) */if(ui.sheet==='srch'&&document.getElementById('gsres')){gsPaint();return}const y=window.scrollY;const sh=document.querySelector('.sheet');const sy=sh?sh.scrollTop:0;const ae=document.activeElement;const fk=fKey(ae);const fi=fk?[...document.querySelectorAll('#app '+fk)].indexOf(ae):0;const kb=fk&&fVis(ae);
   render();if(keepScroll){window.scrollTo(0,y);vpFix()}const s2=document.querySelector('.sheet');if(s2&&keepScroll)s2.scrollTop=sy;
   if(s2&&!sh){if(kb){ui._fOpen=[fk,fi];const x=s2.querySelector('.x,button');if(x)try{x.focus({preventScroll:true})}catch(e){}}}else if(!s2&&sh&&ui._fOpen){const o=ui._fOpen;ui._fOpen=null;if(!fk||!fGo(fk,fi))fGo(o[0],o[1])}else if(fk&&document.activeElement===document.body)fGo(fk,Math.max(0,fi))}
+let lvT=0;/* 레벨 단추: 미뤄 둔 다시 그리기 */
 function setLv(c,v){v=Math.max(1,Math.min(60,parseInt(v,10)||c.lv));if(v!==c.lv){c.lv=v;save()}}
 
 /* ===================== 🔎 앱 전체 검색 (2026-12-18 사용자 「1번부터 5번 하고」 → ① 한 칸에서 템·퀘스트·던전·레이드·도안·재료·화면 찾기) =====================
@@ -9543,7 +9592,10 @@ function gsEnLoad(){if(GSE||GSEL||!dTry('gse'))return;GSEL=true;dGet('data/searc
 const gsSc=(k,q)=>!k||!q?-1:k===q?0:k.startsWith(q)?1:k.includes(q)?2:-1;
 const gsBest=(...a)=>{let b=-1;for(const v of a)if(v>=0&&(b<0||v<b))b=v;return b};
 /* 줄임말도 (마부 → 마법부여 · 기공 → 기계공학 …) · 띄어 쓴 말은 다 들어 있으면 맞음 (예: 「마부 손목」, 「손목 힘」) */
-const GS_AL=[['마부','마법부여'],['인챈트','마법부여'],['기공','기계공학'],['가세','가죽세공'],['재봉','재봉술'],['대장','대장기술'],['응치','응급치료'],['약초','약초채집']];
+const GS_AL=[['마부','마법부여'],['인챈트','마법부여'],['기공','기계공학'],['가세','가죽세공'],['재봉','재봉술'],['대장','대장기술'],['응치','응급치료'],['약초','약초채집'],
+  /* 던전·지역 줄임말 (2026-12-22) — 이름 앞 글자로 찾히는 것(놈리·스칼로·마라우 …)은 안 넣어도 됨 */
+  ['줄팔','줄파락'],['스솔','스트라솔름'],['혈장','혈투의전장'],['검나','검은바위나락'],['검탑','검은바위첨탑'],['붉십','붉은십자군'],['통동','통곡의동굴'],['가우','가시덩굴우리'],['가구','가시덩굴구릉'],['아탈','가라앉은사원'],['하정','하이잘정상'],
+  ['가덤','가시덤불골짜기'],['서역','서부역병지대'],['동역','동부역병지대'],['서몰','서부몰락지대'],['여설','여명의설원'],['악숲','악령의숲'],['불평','불타는평원'],['잿골','잿빛골짜기'],['붉마','붉은마루산맥']];
 const gsAlt=k=>{const a=[k];GS_AL.forEach(([f,t])=>{if(k.includes(f)&&!k.includes(t))a.push(k.split(f).join(t))});return a};
 function gsQ(q){const k=gsK(q);const t=String(q||'').trim().split(/\s+/).map(gsK).filter(Boolean);return {k,a:gsAlt(k),t:t.length>1?t.map(gsAlt):[]}}
 const gsM=(key,Q)=>{if(!key||!Q.k)return -1;let b=-1;for(const a of Q.a){const s=gsSc(key,a);if(s>=0&&(b<0||s<b))b=s}if(b>=0)return b;return Q.t.length&&Q.t.every(al=>al.some(x=>key.includes(x)))?2.5:-1};
@@ -9566,9 +9618,11 @@ function gsBuild(){if(GSI)return GSI;const RR=(typeof D_METH!=='undefined'&&D_ME
 function gsHl(nm,q){const s=String(nm||''),t=String(q||'').trim();const i=t?s.toLowerCase().indexOf(t.toLowerCase()):-1;return i<0?esc(s):esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+t.length))+'</mark>'+esc(s.slice(i+t.length))}
 const gsIc=u=>'<span class="gsi" style="background-image:url('+u+')"></span>';
 const gsEm=e=>'<span class="gsi e">'+e+'</span>';
-const GS_GR=[['go','🧭','화면'],['it','🗡️','장비'],['q','📜','퀘스트'],['dg','🏰','던전·레이드'],['rc','📘','도안·마부'],['mt','🧪','재료']];
+const GS_GR=[['go','🧭','화면'],['zo','🗺️','지역'],['it','🗡️','장비'],['q','📜','퀘스트'],['dg','🏰','던전·레이드'],['sk','✨','기술·특성'],['rc','📘','도안·마부'],['mt','🧪','재료']];
+/* 내 캐릭터가 받을 수 있는 퀘스트가 있는 지역 → 개수 (던전·직업·전문기술 묶음 이름은 뺌) */
+let _GSZ=null;function gsZones(c){const k=c.cls+'|'+c.race;if(_GSZ&&_GSZ.k===k&&_GSZ.q===QDB)return _GSZ.m;const m=new Map();for(const x of QDB.values())if(x.z&&MAPZ[zn(x.z)]&&qdbOk(c,x))m.set(zn(x.z),(m.get(zn(x.z))||0)+1);_GSZ={k,q:QDB,m};return m}
 /* 찾기: 그룹마다 [{s 맞은 정도, o 정렬 덤, h 줄 HTML}] */
-function gsFind(c,q){const Q=gsQ(q),k=Q.k;const out={go:[],it:[],q:[],dg:[],rc:[],mt:[]};if(!k)return out;const L=c.lv,lat=gsLat(q),I=gsBuild();if(lat)gsEnLoad();
+function gsFind(c,q){const Q=gsQ(q),k=Q.k;const out={go:[],zo:[],it:[],q:[],dg:[],sk:[],rc:[],mt:[]};if(!k)return out;const L=c.lv,lat=gsLat(q),I=gsBuild();if(lat)gsEnLoad();
   const row=(at,ic,nm,sub,rt,cls)=>'<button class="srow gsr'+(cls?' '+cls:'')+'" '+at+'>'+ic+'<span class="t"><b>'+nm+'</b><span>'+sub+'</span></span>'+(rt||'')+'</button>';
   /* 🧭 화면 */
   for(const g of gsGo(c)){const s=gsBest(...g.ks.map(x=>gsM(x,Q)));if(s<0)continue;
@@ -9583,18 +9637,24 @@ function gsFind(c,q){const Q=gsQ(q),k=Q.k;const out={go:[],it:[],q:[],dg:[],rc:[
     out.it.push({s,o:500,h:row('data-a="rlb" data-k="'+x.ri+':'+x.bi+'"',x.ic?gsIc(ICO(x.ic)):gsEm('🐉'),'<span class="qe">'+gsHl(x.nm,q)+'</span>',esc('레이드 템 · '+x.r.n+' · '+x.b.n+(x.sl?' · '+x.sl:'')),'<span class="gsgo">›</span>')})}
   /* 📜 퀘스트 (퀘스트 자료는 처음 찾을 때 받음) */
   if(QDB){const num=/^\d+$/.test(k)?+k:0;
-    for(const x of QDB.values()){if(!qdbOk(c,x))continue;let s=gsBest(gsM(gsK(x.n),Q),...(x.na||[]).map(a=>gsM(gsK(a),Q)));if(s<0&&x.g&&x.g[0]&&gsM(gsK(x.g[0]),Q)>=0)s=3;if(s<0&&num&&x.id===num)s=0;if(s<0)continue;const d=mqDone(c,x);
+    for(const x of QDB.values()){if(!qdbOk(c,x))continue;let s=gsBest(gsM(gsK(x.n),Q),...(x.na||[]).map(a=>gsM(gsK(a),Q)));if(s<0&&x.g&&x.g[0]&&gsM(gsK(x.g[0]),Q)>=0)s=3;if(s<0&&num&&x.id===num)s=0;/* 지역 이름으로도(「그늘숲」·「가덤」) — 예전엔 퀘스트 탭 검색만 지역을 봐서 전체 검색은 1개, 퀘스트 탭은 80개였음 */if(s<0&&gsM(gsK(x.z),Q)>=0)s=4;if(s<0)continue;const d=mqDone(c,x);
       out.q.push({s,o:(d?500:0)+Math.abs((x.lv||L)-L),h:row('data-a="qopen" data-k="'+x.id+'"','<span class="qlv gsi '+lvCls(x.lv,L)+'">'+(x.lv||'?')+'</span>',gsHl(x.n,q),esc((x.z||'')+(x.g&&x.g[0]?' · '+x.g[0]:'')+(x.m>L?' · 🔒'+mTxt(x):'')),d?'<span class="ok">✓</span>':'',d?'done':'')})}}
   else qdbLoad();
+  /* 🗺️ 지역: 누르면 그 지역 퀘스트 목록 */
+  if(QDB)for(const [z,n] of gsZones(c)){const s=gsM(gsK(z),Q);if(s<0)continue;out.zo.push({s,o:-n,h:row('data-a="goz" data-k="'+esc(z)+'"',gsEm('🗺️'),gsHl(z,q),'지역 퀘스트 '+n+'개 보기','<span class="gsgo">›</span>')})}
+  /* ✨ 내 직업 기술·특성: 누르면 특성 탭에서 설명까지 펼침 */
+  {const C=D_CLS[c.cls];if(C){const S=new Map();C.learns.forEach(l=>{if(l[4]&&l[4]!=='alliance'||l[7]&&l[7]!==c.race)return;const o=S.get(l[1]);if(!o)S.set(l[1],{l,f:l[0],n:1});else{o.n++;if(l[0]<=L||!o.l)o.l=l}});
+    S.forEach((o,nm)=>{const s=gsM(gsK(nm),Q);if(s<0)return;out.sk.push({s,o:o.f,h:row('data-a="gssk" data-k="l|'+o.l[0]+'|'+esc(nm)+'"',gsIc(ICO(o.l[5]||'inv_misc_questionmark')),gsHl(nm,q),esc('기술 · '+o.f+'레벨부터'+(o.n>1?' · '+o.n+'단계':'')),'<span class="gsgo">›</span>')})});
+    Object.entries(C.talents).forEach(([id,v])=>{const s=gsM(gsK(v[0]),Q);if(s<0)return;out.sk.push({s,o:100,h:row('data-a="gssk" data-k="t|'+esc(id)+'"',gsIc(TICO(v[3])),gsHl(v[0],q),esc('특성 · '+v[1]+' '+v[5]+'줄'),'<span class="gsgo">›</span>')})})}}
   /* 🏰 던전 · 🐉 레이드 · 우두머리 */
   for(const x of I.D){const d=x.d;const s=gsBest(gsM(x.k,Q),gsM(x.e,Q),x.l&&gsM(x.l,Q)>=0?3:-1);if(s<0)continue;
     out.dg.push({s,o:Math.abs((d.fit||d.lo)-L),h:row('data-a="dgo" data-k="'+d.slug+'"','<span class="qlv gsi '+lvCls(d.fit||d.lo,L)+'">'+d.lo+'</span>','🏰 '+gsHl(d.ko,q),esc(d.lo+'–'+d.hi+'레벨'+(d.loc?' · '+d.loc:'')+(d.en?' · '+d.en:'')),'<span class="gsgo">›</span>')})}
   for(const x of I.RA){const s=gsBest(gsM(x.k,Q),gsM(x.e,Q));if(s<0)continue;
-    out.dg.push({s,o:-1,h:row('data-a="rlb" data-k="'+x.ri+':-1"',gsEm('🐉'),'🐉 '+gsHl(x.r.n,q),esc('레이드 · 우두머리 '+(x.r.b||[]).filter(b=>b.n!=='일반 몹').length+(x.r.en?' · '+x.r.en:'')),'<span class="gsgo">›</span>')})}
+    out.dg.push({s,o:-1,t:'r',h:row('data-a="rlb" data-k="'+x.ri+':-1"',gsEm('🐉'),'🐉 '+gsHl(x.r.n,q),esc('레이드 · 우두머리 '+(x.r.b||[]).filter(b=>b.n!=='일반 몹').length+(x.r.en?' · '+x.r.en:'')),'<span class="gsgo">›</span>')})}
   for(const x of I.RB){const s=gsBest(gsM(x.k,Q),lat?gsM(x.e,Q):-1);if(s<0)continue;
-    out.dg.push({s:s+.5,o:0,h:row('data-a="rlb" data-k="'+x.ri+':'+x.bi+'"',gsEm('💀'),gsHl(x.b.n,q),esc(x.r.n+' 우두머리 · 떨구는 템 '+(x.b.i||[]).length+'개'),'<span class="gsgo">›</span>')})}
+    out.dg.push({s:s+.5,o:0,t:'b',h:row('data-a="rlb" data-k="'+x.ri+':'+x.bi+'"',gsEm('💀'),gsHl(x.b.n,q),esc(x.r.n+' 우두머리 · 떨구는 템 '+(x.b.i||[]).length+'개'),'<span class="gsgo">›</span>')})}
   for(const x of I.DB){const s=gsM(x.k,Q);if(s<0)continue;
-    out.dg.push({s:s+.5,o:Math.abs((x.d.fit||x.d.lo)-L),h:row('data-a="dgo" data-k="'+x.d.slug+'"',x.img?gsIc(x.img):gsEm('💀'),gsHl(x.n,q),esc(x.d.ko+' 우두머리 · '+x.d.lo+'–'+x.d.hi+'레벨'),'<span class="gsgo">›</span>')})}
+    out.dg.push({s:s+.5,o:Math.abs((x.d.fit||x.d.lo)-L),t:'b',h:row('data-a="dgo" data-k="'+x.d.slug+'"',x.img?gsIc(x.img):gsEm('💀'),gsHl(x.n,q),esc(x.d.ko+' 우두머리 · '+x.d.lo+'–'+x.d.hi+'레벨'),'<span class="gsgo">›</span>')})}
   /* 📘 도안·마부 · 🧪 재료 (목록은 검색 창을 처음 열 때 받음) */
   if(GSX){const ER=lat&&GSE?GSE.r:null,EM=lat&&GSE?GSE.m:null;const PK=id=>typeof PROFS!=='undefined'&&PROFS.find(p=>p.id===id);const my=new Set(c.profs||[]);
     for(const x of GSX.R){const s=gsBest(gsM(x.k,Q),ER?gsM(ER.get(x.pf+'|'+x.nm),Q):-1);if(s<0)continue;if(!AHCR)ahCraftLoad();if(!ENCH)enchLoad();if(gsPfQ(x)===null)continue;const P=PK(x.pf);
@@ -9623,7 +9683,7 @@ function gsRes(c){const q=(ui.gsq||'').trim();
   /* 그룹 순서: 이름이 딱 맞거나 이걸로 시작하는 게 있는 그룹 먼저 */
   const G=GS_GR.filter(g=>F[g[0]].length).map((g,i)=>({g,i,b:Math.min(F[g[0]][0].s,2)})).sort((a,b)=>a.b-b.b||a.i-b.i).map(x=>x.g);
   let h='<div class="chips gsfc"><button class="chip'+(f==='all'?' on':'')+'" data-a="gsf" data-k="all">전체 <em>'+tot+'</em></button>'+G.map(g=>'<button class="chip'+(f===g[0]?' on':'')+'" data-a="gsf" data-k="'+g[0]+'">'+g[1]+' '+g[2]+' <em>'+F[g[0]].length+'</em></button>').join('')+'</div>'+wait;
-  const N={go:3,it:4,q:4,dg:4,rc:4,mt:3};
+  const N={go:3,zo:3,it:4,q:4,dg:4,sk:4,rc:4,mt:3};
   (f==='all'?G:G.filter(g=>g[0]===f)).forEach(g=>{const A=F[g[0]];const n=f==='all'?N[g[0]]:Math.min(A.length,40+(ui.gsn||0));
     h+='<section class="gsg"><div class="gsgh"><span>'+g[1]+' '+g[2]+'</span><em>'+A.length+'</em></div><div class="srl gsl">'+A.slice(0,n).map(x=>x.h).join('')+'</div>'
       +(A.length>n?(f==='all'?'<button class="gsmore" data-a="gsf" data-k="'+g[0]+'">'+g[2]+' '+A.length+'개 모두 보기 ›</button>':'<button class="gsmore" data-a="gsn">'+(A.length-n)+'개 더 보기</button>'):'')+'</section>'});
@@ -9641,7 +9701,7 @@ function gsOpen(){const c=me();if(!c||ui.onb)return;ui.gsFrom=null;ui.sheet='src
 /* 누름: true면 여기서 끝, false면 원래 처리로 */
 function gsClick(a,k,b,c){
   if(a==='close'||a==='bg'){ui.gsFrom=null;return false}
-  if(ui.sheet==='srch'&&b.closest('.gsh')&&/^(info|qopen|mgo|dgo|rlb|chars|gspf|gsah)$/.test(a)){gsMemo();const sh=document.querySelector('.sheet');ui.gsY=sh?sh.scrollTop:0;
+  if(ui.sheet==='srch'&&b.closest('.gsh')&&/^(info|qopen|mgo|dgo|rlb|chars|gspf|gsah|goz|gssk)$/.test(a)){gsMemo();const sh=document.querySelector('.sheet');ui.gsY=sh?sh.scrollTop:0;
     if(a==='info'||a==='qopen')ui.gsFrom=(a==='info'?'info:':'q:')+k;else{ui.gsFrom=null;if(a==='mgo')ui.sheet=null}}
   if(!/^gs/.test(a))return false;
   if(a==='gsopen'){gsOpen();return true}
@@ -9651,6 +9711,9 @@ function gsClick(a,k,b,c){
   if(a==='gsrx'){try{localStorage.removeItem(LSK('wfh_gsr'))}catch(e){}gsPaint();return true}
   if(a==='gsf'){ui.gsf=k;ui.gsn=0;gsPaint();const sh=document.querySelector('.sheet');if(sh)sh.scrollTop=0;return true}
   if(a==='gsn'){ui.gsn=(ui.gsn||0)+60;gsPaint();return true}
+  if(a==='gsall'){ui.gsq=String(k||'');gsOpen();return true}
+  if(a==='gssk'){const p=String(k).split('|');ui.sheet=null;ui.gsFrom=null;ui.tab='class';if(p[0]==='t'){ui.csec='tal';ui.tsel=p.slice(1).join('|');const v=(D_CLS[c.cls].talents||{})[ui.tsel];if(v)ui.ttree=v[1]}else{ui.csec='learn';ui.skfa=1;const lv=+p[1],nm=p.slice(2).join('|');const l=D_CLS[c.cls].learns.filter(x=>x[0]===lv&&x[1]===nm).pop();if(l)ui.skd=skKey(lv,l);if(l&&!l[3]){ui.skx=ui.skx||{};ui.skx[lv]=true}}
+    render();window.scrollTo(0,0);/* 검색 창이 닫히며 브라우저가 스크롤을 되돌리는 일이 있어 한 번 더 */[60,320].forEach(ms=>setTimeout(()=>{const e=[...document.querySelectorAll('.skd,.tinfo')].find(x=>!x.closest('details:not([open])'));if(!e||ui.tab!=='class')return;const r=e.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-80)e.scrollIntoView({block:'center'})},ms));return true}
   if(a==='gspf'){const i=String(k).indexOf('|'),pf=String(k).slice(0,i),nm=String(k).slice(i+1),x=GSX&&GSX.R.find(r=>r.pf===pf&&r.nm===nm);ui.sheet=null;ui.gsFrom=null;ui.tab='prof';ui.pf=pf;ui.pfq=(x&&gsPfQ(x))||nm;ui.pfFrom=null;ui.ahFrom=null;render();window.scrollTo(0,0);return true}
   if(a==='gsah'){const i=String(k).indexOf('|'),id=+String(k).slice(0,i)||null,an=id?ahNm(id):'';bagDbLoad();ahKoLoad();ui.sheet=null;ui.gsFrom=null;ui.tab='ah';ui.ahv='find';ui.ahq=an&&!/^아이템 \d+$/.test(an)?an:String(k).slice(i+1);ui.ahI=id;ui.ahN=0;ui.ahFrom=null;ui.pfFrom=null;render();window.scrollTo(0,0);return true}
   return false}
@@ -9670,6 +9733,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='bg'){if(e.target===b&&!(ui._shAt&&Date.now()-ui._shAt<450)){noteClean(c);ui.sheet=null;ui.delAsk=0;rerender(true)}return}
   if(a==='close'){noteClean(c);ui.sheet=null;ui.delAsk=0;rerender(true);return}
   if(a==='bkpend'){const code=ui.bkpend;ui.bkpend=null;ui.sheet=null;bkImport(code,k);return}
+  if(a==='look'){lookGo(k);render();window.scrollTo(0,0);return}
+  if(a==='lookend'||(LOOK&&a==='add')){lookOff();ui.onb=null;render();window.scrollTo(0,0);return}
+  if(LOOK&&LOOKX.test(a)){toast('둘러보는 중이에요 · 내 캐릭터를 만든 뒤에 할 수 있어요');return}
   if(a==='sypaste'){syPaste();return}
   /* 연동 코드 직접 넣기 — 캐릭터가 아직 없는 첫 화면(홈 화면 앱)에서도 되게 위로 옮김 */
   if(a==='syjn'){const t=document.querySelector('[data-c=syjoin]');const v=t&&t.value.trim();if(!v){toast('연동 코드를 먼저 넣어 주세요');return}toast('연결하는 중…');syJoin(v).then(ok=>{if(ok)ui.onb=null;toast(ok?'연결됐어요! 기록을 맞췄어요':(SY.err||'연결하지 못했어요'));render()});return}
@@ -9684,14 +9750,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='onb-lv-'||a==='onb-lv+'){o.lv=Math.max(1,Math.min(60,(+o.lv||1)+(a==='onb-lv+'?1:-1)));rerender(true);return}
   if(a==='onb-x'){ui.onb=null;rerender();return}
   if(a==='onb-arm'){const A=ARM[k];if(A){armFull([k]);o.arm=k;o.name=A.name;if(CL.includes(A.cls)){o.cls=A.cls;o.spec=''}const ar=armRace(A.race);/* 모르는 종족이거나 그 직업이 안 되는 종족이면 비워 두고 고르게 */o.race=ar&&(!o.cls||(RACE_CLS[ar]||[]).includes(o.cls))?ar:'';o.lv=+A.level||o.lv}rerender(true);return}
-  if(a==='onb-go'){if(!(o.race&&o.cls&&o.spec)||!(RACE_CLS[o.race]||[]).includes(o.cls))return;const n={id:newId(),name:(o.name||'').trim(),race:o.race,cls:o.cls,spec:o.spec,lv:Math.max(1,Math.min(60,+o.lv||1)),eq:{},fq:{},dq:{}};DB.list.push(n);DB.cur=n.id;if(o.arm){n.arm=o.arm;const sp=o.spec,go=()=>{armApply(n,true);n.spec=sp};/* 장비 전체 자료를 아직 못 받았으면 받은 뒤 채움 */if(armHasFull(o.arm))go();else armNeed(o.arm).then(ok=>{if(ok&&DB.list.includes(n)){go();save();rerender(true)}})}save();ui.onb=null;ui.tab='home';ui.sheet=null;ui.dg=dgRunOf(me())/* 앞 캐릭터가 보던 던전이 남지 않게(pick과 같게) */;render();window.scrollTo(0,0);toast('캐릭터를 만들었어요');return}
+  if(a==='onb-go'){if(LOOK)lookOff();if(!(o.race&&o.cls&&o.spec)||!(RACE_CLS[o.race]||[]).includes(o.cls))return;const n={id:newId(),name:(o.name||'').trim(),race:o.race,cls:o.cls,spec:o.spec,lv:Math.max(1,Math.min(60,+o.lv||1)),eq:{},fq:{},dq:{}};DB.list.push(n);DB.cur=n.id;if(o.arm){n.arm=o.arm;const sp=o.spec,go=()=>{armApply(n,true);n.spec=sp};/* 장비 전체 자료를 아직 못 받았으면 받은 뒤 채움 */if(armHasFull(o.arm))go();else armNeed(o.arm).then(ok=>{if(ok&&DB.list.includes(n)){go();save();rerender(true)}})}save();ui.onb=null;ui.tab='home';ui.sheet=null;ui.dg=dgRunOf(me())/* 앞 캐릭터가 보던 던전이 남지 않게(pick과 같게) */;render();window.scrollTo(0,0);toast('캐릭터를 만들었어요');return}
   /* 시험용 칸 처음 상태로 — 캐릭터를 다 지운 처음 화면에서도 되게 if(!c) 위로 */
   if(a==='qareset'){if(!QA)return;DB=QA_DB();saveRaw();ui.onb=null;toast('시험용 칸을 처음 상태로 돌렸어요');rerender();return}
   if(!c)return;
   if(a==='cmpopen'){ui.cmpopen=ui.cmpopen===+k?null:+k;rerender(true);return}
   /* 막혔어요 창의 바로 가기 단추: 창을 닫고 그 화면으로 */if(ui.sheet==='stuck'&&/^(tab|goc|dgo|htab)$/.test(a)&&b.closest('.sheet')){ui.sheet=null;if(a==='htab'){ui.tab='home';ui.htab=k;render();setTimeout(()=>{const e=document.querySelector('.pvtab');if(e)e.scrollIntoView({block:'start'})},50);return}}
   if(a==='tab'){ui.ahFrom=null;ui.pfFrom=null;{const o=TABS.findIndex(t=>t[0]===ui.tab),n=TABS.findIndex(t=>t[0]===k);if(o>=0&&n>=0&&o!==n)ui._tin=n>o?'l':'r'}ui.tab=k;ui.amback=null;if(ui.amdgr){ui.amdgr=null;ui.am=null;ui.amstep=0}if(k==='quest'||k==='dungeon')qdbLoad();if(k==='dungeon')dggLoad();if(k!=='dungeon')ui.dg=dgRunOf(c)/* 떠나면 이 창에서 도는 던전(시작·보스 체크한 것)으로, 없으면 다시 추천 — 다른 칩(오래된 _s 칩 포함)을 잠깐 봤어도 */;render();window.scrollTo(0,0);const dc=document.querySelector('.dchips');if(dc){const on=dc.querySelector('.on');if(on)dc.scrollLeft=on.offsetLeft-20}return}
-  if(a==='lv-'||a==='lv+'){setLv(c,c.lv+(a==='lv+'?1:-1));rerender(true);return}
+  /* 숫자는 누르자마자, 나머지 화면은 손을 떼고 0.1초 뒤 한 번만 — 예전엔 누를 때마다 화면 전체를 다시 그려서 느린 폰에서는 숫자도 1초 넘게 늦게 바뀌었음 (2026-12-22) */
+  if(a==='lv-'||a==='lv+'){setLv(c,c.lv+(a==='lv+'?1:-1));const i=document.querySelector('.lvbox input');if(i)i.value=c.lv;clearTimeout(lvT);lvT=setTimeout(()=>{lvT=0;rerender(true)},100);return}
   if(a==='chars'){ui.sheet='chars';rerender(true);return}
   if(a==='imp'){ui.sheet='imp';rerender(true);if(!QDB)qdbLoad();return}
   if(a==='plan'){c.plan=k;ui.pz=null;save();rerender(true);return}
@@ -9849,6 +9916,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='hlpm'){const H=hlpGet();H.m=k;hlpPut(H);ui.hlpOpen={};rerender(true);toast(k==='off'?'기본 설명을 안 보여 줘요':k==='always'?'기본 설명을 늘 펼쳐 둬요':'기본 설명은 처음만 펼쳐요');return}
   if(a==='hlprs'){const H=hlpGet();H.seen={};hlpPut(H);ui.hlpOpen={};rerender(true);toast('기본 설명을 다시 처음처럼 펼쳐요');return}
   if(a==='lvseen'){c.seenLv=c.lv;save();rerender(true);return}
+  if(a==='skd'){ui.skd=ui.skd===k?null:k;rerender(true);return}
   if(a==='skx'){ui.skx=ui.skx||{};ui.skx[k]=!ui.skx[k];rerender(true);return}
   if(a==='goc'){if(k==='prof')ui.tab='prof';else{ui.tab='class';ui.csec=k}render();window.scrollTo(0,0);return}
   if(a==='pf'){if(ui.pf!==k)ui.pfrq='';ui.pf=k;rerender(true);return}
@@ -9956,7 +10024,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='rpck'){const c=me();if(!c)return;const i=String(k).lastIndexOf(':');const rk=k.slice(0,i),id=k.slice(i+1);c.rprep=c.rprep||{};const M=c.rprep[rk]=c.rprep[rk]||{};if(M[id])delete M[id];else M[id]=1;save();rerender(true);return}
   if(a==='rpclr'){const c=me();if(!c)return;if(c.rprep)delete c.rprep[k];save();rerender(true);return}
   if(a==='mball'){const rr=String(k).startsWith('raid:')?k.slice(5):null;const G=MB&&(rr?MB.raid&&MB.raid[rr]:MB.dg&&MB.dg[k]);if(!G)return;ui.mfo=ui.mfo||{};const K=G.b.map((b,i)=>(rr?'mbr:'+rr:'mb:'+k)+':'+i);const on=!K.every(x=>ui.mfo[x]);K.forEach(x=>ui.mfo[x]=on);rerender(true);return}
-  if(a==='mbretry'){mbLoad(true);rerender(true);return}
+  if(a==='mbretry'){if(DERR.iv){MB=null;delete DERR.iv}mbLoad(true);rerender(true);return}
   if(a==='mbr'){ui.mbr=k;rerender(true);return}
   if(a==='mbrgo'){const [rk,i]=k.split(':');ui.mbr=rk;ui.mfo=ui.mfo||{};ui.mfo.mbraid=true;ui.mfo['mbr:'+rk+':'+i]=true;/* 레이드 상세 「보스」 칸으로(장비 탭 레이드 템에서 눌러도) */ui.tab='dungeon';ui.rsel=rk;ui.rtab='boss';ui.sheet=null;render();requestAnimationFrame(()=>{const e=document.getElementById('mbr-'+rk+'-'+i);if(e)e.scrollIntoView({block:'start'})});return}
   if(a==='bo'){ui.bopen=ui.bopen||{};const cur=b.closest('.st').classList.contains('open');ui.bopen[k]=!cur;rerender(true);return}

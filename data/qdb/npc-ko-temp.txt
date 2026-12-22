@@ -1,0 +1,63 @@
+# 게임 한글 이름을 아직 못 찾은 포에버 몹 — 같은 낱말의 게임 번역(npc-en-ko.txt)을 따라 우리가 옮긴 이름. 게임과 다를 수 있음
+# 게임에서 확인하면 npc-ko-fix.txt 로 옮기기. 우두머리·희귀 몹은 raid-ko.json · method-boss.json · dungeons-wowf.txt 의 한글 이름이 먼저 (app/build.py _nkt)
+Gill|길
+Pyromancer Braxton|화염술사 브랙스턴
+Bossman Toof|두목 투프
+Alcaz Chaplain|알카즈 사제
+Alcaz Jailer|알카즈 간수
+Azurepetal Flayer|칼날가시 푸른꽃잎덩굴손
+Azurepetal Sporecaller|푸른꽃잎 포자소환사
+Azurepetal Trapper|질긴뿌리 푸른꽃잎덩굴손
+Blackmaw Devotee|검은아귀 신도
+Blackmaw Druid|검은아귀 드루이드
+Blackmaw Spearfisher|검은아귀 작살꾼
+Bloated Grizzly|부푼 회색곰
+Bloodstarved Frenzy|피에 굶주린 프렌지
+Defias Bounty Hunter|데피아즈단 현상금 사냥꾼
+Defias Mercenary|데피아즈단 용병
+Defias Truthfinder|데피아즈단 심문관
+Depraved Owlbeast|타락한 올빼미야수
+Dragonmaw Thaumaturgist|용아귀부족 마술사
+Emberleaf Flayer|칼날가시 불씨잎덩굴손
+Emberleaf Germinator|불씨잎 발아꾼
+Emerald Flayer|칼날가시 에메랄드덩굴손
+Emerald Harvester|에메랄드 수확자
+Emerald Overgrowth|에메랄드 덩굴
+Emerald Seedling|에메랄드 새싹
+Fallen Berserker|쓰러진 광전사
+Fallen Necromancer|쓰러진 강령술사
+Fathom Dweller|깊은바다 괴물
+Felfire Imp|지옥불길 임프
+Festering Swarmer|곪은 벌레 떼
+Fragmented Sentry|부서진 파수병
+Ironhide Ravasaur|무쇠가죽 라바사우루스
+Legashi Plaguebringer|레가쉬 역병술사
+Legashi Ritualist|레가쉬 의식술사
+Legashi Subjugator|레가쉬 통제자
+Legashi Summoner|레가쉬 소환사
+Profane Necromancer|불경한 강령술사
+Quickpetal Flayer|칼날가시 날쌘꽃잎덩굴손
+Quickpetal Lasher|채찍줄기 날쌘꽃잎덩굴손
+Rage Talon Quartermaster|성난발톱혈족 병참장교
+Ravasaur Assassin|라바사우루스 암살자
+Ravasaur Juvenile|어린 라바사우루스
+Ravasaur Stalker|라바사우루스 추적자
+Ravasaur Trapper|라바사우루스 덫사냥꾼
+Renegade Conjurer|변절한 요술사
+Risen Sentry|되살아난 파수병
+Rugged Traveler|거친 여행자
+Saltseer Coroner|소금선견자 검시관
+Saltseer Cultist|소금선견자 이교도
+Saltseer Murderer|소금선견자 살인자
+Seeping Slime|스며드는 진흙괴물
+Slavering Hound|굶주린 사냥개
+Thicket Hunter|덤불 사냥꾼
+Thicket Lurker|덤불 잠복꾼
+Thicket Matriarch|덤불 어미
+Thicket Stalker|덤불 추적자
+Twilight Grunt|황혼의 그런트
+Twilight Lieutenant|황혼의 부관
+Twilight Outrider|황혼의 척후병
+"Silvermoon" Harry|실버문 해리
+Kathris|귀신 들린 카스리스
+Vaelorian|바엘로리안

@@ -5,7 +5,7 @@
    - 아이템 아이콘(외부 그림)은 브라우저 기본 캐시에 맡김 */
 const APP='wfh-app-v1';
 self.addEventListener('install',e=>{self.skipWaiting()});
-self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==APP)await caches.delete(k);await self.clients.claim()})())});
+self.addEventListener('activate',e=>{e.waitUntil((async()=>{/* 같은 주소(misfits980.github.io)의 다른 앱이 저장해 둔 것은 건드리지 않음 */for(const k of await caches.keys())if(k!==APP&&k.startsWith('wfh-'))await caches.delete(k);await self.clients.claim()})())});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
   if(u.origin===location.origin){
     /* 새 화면 미리보기(preview/)는 건드리지 않음: 실제 앱 첫 화면 저장본이 미리보기로 바뀌지 않게 */
