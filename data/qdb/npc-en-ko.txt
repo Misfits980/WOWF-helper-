@@ -10614,7 +10614,5 @@ Relathor Moonsong|렐라토르 문송
 Doomed Naturalist|파멸의 식물학자
 Forlorn Sentinel|버려진 파수꾼
 Kroog (크롤도크 보루)|크루그
-Mopes (검은아귀 요새)|모페스
-Sabella No-Eyes (검은아귀 요새)|눈 없는 사벨라
 Old Rusthowl (하이잘 산)|늙은 녹슨울음
 Strashaz Enchantress (알카즈 감옥)|스트라샤즈 요술사
