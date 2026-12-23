@@ -3215,6 +3215,27 @@ if (Q / 'src-ws.txt').exists():
         items[_i] = '|'.join(_f)
     srcs = '\n'.join(_sl)
     print('2페이즈로 뺌 %d · 호드만 %d · 월드 드랍 → 진짜 출처 %d' % tuple(_nn))
+# 와우헤드 포에버 툴팁의 「Dropped by」로 얻는 곳 채우기·고치기 (data/qdb/drop-src.txt, tools/drop-src.py)
+if (Q / 'drop-src.txt').exists():
+    _sl = srcs.split('\n'); _sx = {l: i for i, l in reversed(list(enumerate(_sl)))}; _nn = [0, 0]
+    _fx = dict(_l.split('|', 1) for _l in rd(Q / 'drop-src.txt').splitlines() if _l and _l[0] != '#')
+    _PH = {str(i) for i, l in enumerate(_sl) if l.startswith('2~월드 드랍') or l.startswith('3~드랍 · 얻는 곳 미공개')}
+    for _i, _l in enumerate(items):
+        _f = _l.split('|'); _r = _fx.get(_f[0])
+        if not _r or len(_f) < 10: continue
+        _eq = _r[0] == '='; _r = _r.lstrip('=')
+        if not _eq and [z for z in _f[7].split(';') if z and z not in _PH]: continue
+        if _r not in _sx: _sx[_r] = len(_sl); _sl.append(_r)
+        _f[7] = str(_sx[_r]); _nn[_eq] += 1; items[_i] = '|'.join(_f)
+    srcs = '\n'.join(_sl)
+    print('와우헤드 드랍 몹으로 채움 %d · 고침 %d' % tuple(_nn))
+# 와우헤드 포에버에 번호가 없는 템(drop-rate.txt 세 번째 칸 「-」)은 추천에서 뺌 — 옛 클래식 자료에서 딸려 온 것. 12/23 대조: 게임·애드온·와우로그·전투정보실·심스 어디에도 하나도 없었음
+if (Q / 'drop-rate.txt').exists():
+    _no = {_l.split('|')[0] for _l in rd(Q / 'drop-rate.txt').splitlines() if _l and _l[0] != '#' and _l.split('|')[2] == '-'}; _nn = 0
+    for _i, _l in enumerate(items):
+        _f = _l.split('|')
+        if _f[0] in _no and len(_f) > 9 and _f[9] != 'x': _f[9] = 'x'; items[_i] = '|'.join(_f); _nn += 1
+    print('포에버에 없는 템 뺌', _nn)
 SRC_TXT = srcs + '\n'
 # 템의 다른 출처가 있으면 얼라이언스가 못 하는 퀘스트 출처는 뺌 (호드 퀘스트 · 포에버 퀘스트 자료에 없는 영어 이름 퀘스트)
 #   예: 블랙핸드의 팔찌 = 「For The Horde!」(호드) + 「사령관 드라키사스 처치」 → 얻는 곳 글에 호드 퀘스트가 먼저 보이던 것
@@ -3804,6 +3825,57 @@ DVER = {k: fp(v) for k, v in {'rcp': 'data/rcp.json', 'tip': 'data/tip.json', 'f
 DVER['mb'] += fp('data/guides/icy-boss.json')   # 우두머리 공략 파일 둘 중 하나만 바뀌어도 새로 받게
 # 장비 탭 「✨ 마부」 (data/ench.json, 앱 enchLoad — 마부 칸을 열 때만 받음)
 (ROOT / 'data' / 'ench.json').write_text(json.dumps(_ench(), ensure_ascii=False, separators=(',', ':'), sort_keys=True), encoding='utf-8')
+def _drop():
+    """드랍 확률 data/drop.json — w 와우헤드 포에버 툴팁(data/qdb/drop-rate.txt, tools/drop-rate.py) · r 와우헤드에 없는 던전 장비 참고값(ref-drops.txt) · m 재료 떨구는 몹(mat-drops.txt) — 둘 다 tools/mat-drops.py(클래식 공개 자료)"""
+    rows = lambda n: [l.split('|') for l in rd(Q / n).splitlines() if l and l[0] != '#'] if (Q / n).exists() else []
+    num = lambda x: float('%.3g' % float(x))
+    en = {f[0]: f[1] for f in rows('npc-en-ko.txt') if len(f) > 1}
+    sl = SRC_TXT.split('\n'); lab = {}
+    for l in items:
+        f = l.split('|')
+        if len(f) > 7 and f[0].isdigit(): lab[f[0]] = ' '.join(sl[int(z)] for z in f[7].split(';') if z.isdigit() and int(z) < len(sl))
+    nz = lambda s: re.sub(r"[\s'’,·「」-]", '', s)
+    o = {'w': {}, 'r': {}, 'm': {}}
+    for f in rows('drop-rate.txt'):
+        if len(f) < 4 or not f[1]: continue
+        ko = _nkt().get(f[2].replace('\\"', '"')) or en.get(f[2].replace('\\"', '"')) or ''
+        l_ = lab.get(f[0])
+        if l_ is not None and '2~월드 드랍' in l_ and float(f[1]) < 1: continue      # 어느 몹이나 떨구는 월드 드랍: 한 몹의 확률이라 뺌
+        o['w'][f[0]] = [num(f[1])] + ([ko] if ko and (l_ is None or nz(ko) not in nz(l_)) else [])
+    for f in rows('ref-drops.txt'): o['r'][f[0]] = [[y[0], num(y[1])] for y in (x.split('~') for x in f[1].split('^'))]
+    for f in rows('mat-drops.txt'):
+        o['m'][f[0]] = [[y[1], y[2], y[3], int(y[4]), num(y[5])] + ([int(y[6] or 0)] + ([1] if y[7] else []) if y[6] or y[7] else []) for y in (x.split('~') for x in f[1].split('^'))]
+    (ROOT / 'data/drop.json').write_text(json.dumps(o, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    print('드랍 확률: 와우헤드 %d · 참고 %d · 재료 %d' % tuple(len(o[k]) for k in 'wrm'))
+_drop()
+DVER['drop'] = fp('data/drop.json')
+def _sim():
+    """심스 추천 한 벌 data/sim.json — wowsims 포에버(MIT)가 특성마다 넣어 둔 세트(data/guides/sim-sets.json, tools/sim-sets.py)
+    {at, s:{직업/특성:[{n,k,e:[[칸, 번호, 마부 이름, 마부 주문, 마부 아이템]…]}]}, x:{앱에 없는 번호:[이름, 까닭]}}"""
+    p = ROOT / 'data/guides/sim-sets.json'
+    if not p.exists(): return
+    S, M = json.loads(rd(p)), json.loads(rd(ROOT / 'data/guides/wcl-map.json'))
+    E = {e['i']: e['n'] for e in json.loads(rd(ROOT / 'data/ench.json'))['e']}; T = {'head': '1', 'neck': '2', 'shoulder': '3', 'back': '4', 'chest': '5', 'wrist': '6', 'hands': '7', 'waist': '8', 'legs': '9', 'feet': '10', 'ranged': '14'}
+    KO = {'252487': '신비한 튼튼한 방어구 키트', '279258': '야생 가죽 방어구 키트', '18329': '신속의 영석', '18330': '집중의 영석', '12645': '토륨 방패 스파이크', '18172': '여명의 자연 장막', '18182': '여명의 오색 장막'}
+    have = {l.split('|', 1)[0] for l in items}; no = {}; un = {}
+    for L in S['s'].values():
+        for s in L:
+            e_ = []
+            for sl, i, ef in s['e']:
+                n, sp, it = '', 0, 0
+                v = ef and (M['en'].get(str(ef)) or {}).get(T.get(sl, '13'))
+                if v:
+                    sp, it = v; n = E.get(sp) or (M['kit'].get(str(it)) or [''])[0] or KO.get(str(it)) or ('하급 비전 혼합물' if 11622 <= it <= 11649 else '')
+                    if not n: un[(ef, sp, it)] = 1
+                e_.append([sl, i] + ([n, sp, it] if n else []))
+                if str(i) not in have: no[str(i)] = 1
+            s['e'] = e_
+    S['x'] = {i: [{'19527': '전투 치유사의 망토', '19120': '경비대장의 룬', '12545': '오그리마의 눈'}.get(i, '이름 모르는 템'), '호드만 얻어요'] for i in no}
+    S.pop('_', None)
+    (ROOT / 'data/sim.json').write_text(json.dumps(S, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    print('심스 한 벌', sum(len(L) for L in S['s'].values()), '· 앱에 없는 템', list(no), '· 이름 모르는 마부', list(un))
+_sim()
+DVER['sim'] = fp('data/sim.json')
 DVER['ench'] = fp('data/ench.json')
 # 경매장 「팔면 이득」 제작법 (data/ah-craft.txt, 앱 ahCraftLoad)
 (ROOT / 'data' / 'ah-craft.txt').write_text(_ahcraft(), encoding='utf-8')

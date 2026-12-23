@@ -2253,3 +2253,37 @@ details[class="fold"][open]>summary::after,details[class="mfold"][open]>summary:
 .pff1{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(0,0,0,.2)}.pff1>small{color:var(--gold);font-weight:700;font-size:12.5px}
 .pff1>div{display:flex;align-items:center;gap:8px;margin:8px 0}.pff1>div i{font-style:normal;color:var(--mute)}.pff1 button{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:#f3e6c8;font-family:inherit;font-weight:700;font-size:14px}
 .pff1 p{margin:0;font-size:13px;color:var(--mute);line-height:1.45}
+
+/* ===== 자리 깨짐 고침 (2026-12-23) ===== */
+/* PC 왼쪽 메뉴: 폰 아래 막대용 여백이 PC에도 먹어 그림이 글자에 붙고 왼쪽 테두리에 걸리던 것 */
+@media (min-width:1000px){.tabs button{gap:11px;padding:7px 12px}}
+/* 좁은 폰(360 밑): 재료 칩이 「장보기」 단추 밑으로 들어가던 것 · 부위 이름을 「+149」가 덮던 것 */
+.pmat{max-width:100%;box-sizing:border-box;flex-wrap:wrap}
+/* 휴대폰을 가로로 눕히면 위·아래 막대가 화면 반을 먹던 것 → 얇게 */
+@media (max-height:480px) and (max-width:999px){.tabs button{padding:3px 0 4px;gap:1px}.tabs button .e{width:28px;height:28px}.tabs button .e img{width:20px;height:20px}.tabs button{font-size:10.5px}}
+
+/* 🎲 드랍 확률 (2026-12-23) */
+.drp.ref{background:var(--panel2);color:var(--mute);border:1px dashed var(--line);line-height:14px}
+.drpb .drpg{display:flex;align-items:center;gap:14px;margin:6px 0 4px}
+.drpb .big{font-size:26px;font-weight:800;line-height:1;min-width:74px;text-align:center;color:var(--mute)}.drpb .big.hi{color:var(--good)}.drpb .big.md{color:var(--gold)}
+.drpb .bars{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}.drpb .bars>span{display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:8px;font-size:12px}
+.drpb .bars em{font-style:normal;color:var(--mute)}.drpb .dbar,.mdr .dbar{display:block;height:8px;border-radius:5px;background:var(--panel2);overflow:hidden}.drpb .dbar i,.mdr .dbar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.mdrs{margin:12px 0}.mdh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 6px}.mdh small,.mdn{color:var(--mute);font-size:12px}.mdn{margin:6px 2px 0}
+.mdr{display:grid;grid-template-columns:26px minmax(0,1fr) 64px 48px;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-top:4px}
+.mdr .m{min-width:0;display:flex;flex-direction:column}.mdr .m b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mdr .m small{font-size:11.5px;color:var(--mute)}
+.mdr .dp{text-align:right;font-size:13px;white-space:nowrap}.mdr .mic{display:grid;place-items:center}.mdw{font-style:normal;color:var(--gold)}
+.pmat.tapm,.ahml .tapm{cursor:pointer;border-bottom-color:var(--gold2)}
+.mtop{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.mtop>span{display:flex;flex-direction:column;gap:2px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--panel);min-width:0}.mtop small{color:var(--mute);font-size:11.5px}.mtop>span>b{font-size:14px;display:flex;flex-wrap:wrap;gap:2px 4px}
+.mdr .lvb{white-space:nowrap;padding:1px 6px;width:auto;height:auto;border-radius:7px;display:inline-block}
+/* 🧪 심스 추천 (2026-12-23) */
+.krp .krtab.k5{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+@media (max-width:700px){.krp .krtab.k5{grid-template-columns:repeat(6,minmax(0,1fr))}.krp .krtab.k5>*{grid-column:span 2}.krp .krtab.k5>:nth-child(n+4){grid-column:span 3}}
+.enwhy.ensim{color:#b9a2ff;border-color:#4a3d7a;background:rgba(140,110,240,.12)}
+.simsc{display:grid;gap:6px;margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.simsc>span{display:grid;grid-template-columns:62px 1fr 44px;align-items:center;gap:8px;font-size:13px}.simsc em{font-style:normal;color:var(--mute)}.simsc b{text-align:right}
+.simsc .dbar{display:block;height:10px;border-radius:6px;background:var(--panel2);overflow:hidden}.simsc .dbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#4f6b8f,#7da3d3)}.simsc .s .dbar i{background:linear-gradient(90deg,#6b56b8,#b9a2ff)}
+.simsc small{color:var(--mute)}.simsc small b{display:inline}.simb .ske{grid-column:2/-1;color:var(--good);font-size:12px}
+.simb .ske{padding-left:25px;margin-top:-2px}.simch .chip{display:inline-flex;align-items:center;gap:5px}
+/* 2026-12-23 화면 깨짐: 경매장 머리(1000~1250) 제목이 「일반 · 얼라…」로 잘림 · 작은 전화기 전문기술 고르기 칸이 화면 밖으로 */
+@media (min-width:1000px) and (max-width:1279px){.ahhd .ahhn b{font-size:16px;white-space:normal;line-height:1.25}}
+@media (max-width:359px){.kprof .kpb{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.kprof .kpb button{font-size:12px;padding-left:4px;padding-right:4px;min-width:0;flex-wrap:wrap;justify-content:center;height:auto;gap:2px 4px}
+.urg .ur .t em{font-size:10.5px;padding:0 3px;letter-spacing:-.3px}.urg .ur .ug{font-size:10.5px;padding:0 4px;right:4px}}
