@@ -8732,7 +8732,7 @@ const LGS=[['hit','적중 %'],['crit','치명타 %'],['exp','숙련 %'],['sp','�
 const RGN={US:'북미',EU:'유럽',KR:'한국',TW:'대만',CN:'중국'};
 function lgMine(c){const t=statTotals(c);let a=0;SLOTS.forEach(([s])=>{const it=eqIt(c,s);if(it)a+=(+it.st.bar||0)+(+it.st.armor||0)});t.armor=a;return t}
 const lgN=v=>Math.abs(v)>=100?Math.round(v).toLocaleString():String(Math.round(v*10)/10);
-function logView(c,C,sp,L){wclLoad();if(!WCL)return '<div class="card"><p class="note">'+(DERR.wcl?'로그 자료를 못 받았어요 (인터넷 확인)':'로그 자료를 불러오는 중…')+'</p></div>';
+function lgView(c,C,sp,L){wclLoad();if(!WCL)return '<div class="card"><p class="note">'+(DERR.wcl?'로그 자료를 못 받았어요 (인터넷 확인)':'로그 자료를 불러오는 중…')+'</p></div>';
   const W=wclOf(c.cls,c.spec);if(!W)return '<div class="card"><p class="empty-st">이 특성은 로그 자료가 아직 없어요.</p></div>';
   const kr=ui.lgk==='kr'&&W.kr,Q=kr?W.kr:W,v2=WCL.v===2;const nm=esc(sp.name)+' '+esc(CINFO[c.cls][0]);const role=ROLE[c.cls+'/'+c.spec]||'',hl=role==='치유';
   /* 머리: 몇 명을 봤나 */
@@ -8789,7 +8789,7 @@ function klass(c0){if((c0.lv||1)>=40&&ui.dsp==='2'&&!dspOn(c0)){const r=c0;retur
     const lg=sp.lvg;const esub=lg?(lg.esub||'혼자 사냥하며 올릴 때')+' · 레벨업 가이드':'혼자 사냥하며 올릴 때',rsub=lg?(lg.rsub||'던전·만렙까지 쓰는 기본 순서')+' · 레벨업 가이드':'던전·만렙까지 쓰는 기본 순서';
     h+='<p class="note kn">흐린 기술은 아직 못 배운 거예요 · 작은 숫자는 배우는 레벨</p>'+(L>=40?opH+tuH+tpH:tpH+tuH)+(L<30?blk('🌱 초반 (레벨업)',sp.early,esub)+blk('🔁 기본 운영',sp.rot,rsub):blk('🔁 기본 운영',sp.rot,rsub)+blk('🌱 초반 (레벨업)',sp.early,esub))+blk('🏰 후반',sp.late,'60레벨·레이드')+(L<40?opH:'')+(L<60?methLv(c,C,L):'')}
   if(sec==='learn')h+=learnView(c,C,L);
-  if(sec==='log')h+=logView(c,C,sp,L);
+  if(sec==='log')h+=lgView(c,C,sp,L);
   /* 60 빌드(sp.bsrc)·보스전 순서와 후반(sp.open.src, openers.json)은 Method·Icy Veins — 나머지만 forg */
   const osrc=sp&&sp.open&&sp.open.src;
   if(!(sec==='prof'&&PVE)&&sec!=='log')h+='<p class="note kn">출처: '+(sec==='rot'&&osrc?'보스전 순서·후반 = '+esc(osrc)+' · 기본 운영·초반 = '+(sp.lvg?esc(sp.lvg.src):'forg.gg 직업 가이드'):sec==='tal'&&sp&&sp.bsrc?'60 완성 빌드 = 위 안내에 적힌 가이드 · 그 밖은 forg.gg 직업 가이드':'forg.gg 직업 가이드 (Wowhead·Mobalytics 빌드 정리)')+' · 게임 업데이트로 바뀔 수 있어요</p>';

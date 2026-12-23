@@ -1,4 +1,4 @@
-/* vd9704a @12/23 09:55 */
+/* v3240d5 @12/23 10:05 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -11,7 +11,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/23 09:55';
+const BUILD='12/23 10:05';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -2995,48 +2995,7 @@ function xyOf(t){const m=String(t||'').match(/(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+
 
 
 
-function logView(c){const ql=c.ql||{};const ids=Object.keys(ql).map(Number);
-if(!ids.length)return '<div class="card lgempty"><h3>🎒 지금 퀘스트창</h3><p class="note">게임 퀘스트창에 있는 퀘스트를 가져오면, 어디서 하고 어디서 반납하는지 <b>동선</b>으로 정리해 줘요.</p><button class="btn" data-a="imp">🧩 게임에서 불러오기</button></div>';
-if(!QDB){qdbLoad();return ldNote('qdb','퀘스트 자료를 불러오는 중…')}
-const rdy=ids.filter(id=>ql[id]===2).length;const known=ids.filter(id=>QDB.has(id));const unk=ids.length-known.length;const v=c.lgRoute?'route':'list';
-const QLMAX=40,free=QLMAX-ids.length;
-const S0=routeOf(c).find(S=>c.lv>=S.a&&c.lv<=S.b);let nextGet=0,nextHub=''; const HB=stHubs(c);const hb=HB&&HB.find(x=>x.g);if(HB){if(hb){nextGet=hb.g;nextHub=hb.place.replace(/ \(\d+, \d+\)$/,'')}}else if(S0){const H=nowPlan(c,S0).find(H=>H.get.some(x=>!x.done&&!x.prof&&x.q.min<=c.lv&&!ql[x.q.id]));if(H){nextGet=H.get.filter(x=>!x.done&&!x.prof&&x.q.min<=c.lv&&!ql[x.q.id]).length;nextHub=H.npc?H.npc+' 근처':H.n.replace(/ \(\d+, \d+\)$/,'')}}
-let h='<div class="lgh2 lg3h"><span class="big">'+ids.length+'<small>/'+QLMAX+'</small></span><span class="m"><b>지금 퀘스트창 <i class="lgfree'+(free<=5?' low':'')+'">'+(free>0?free+'칸 남음':'꽉 찼어요')+'</i></b><span class="lgbar"><i style="width:'+Math.min(100,ids.length/QLMAX*100)+'%"></i></span><small>반납 가능 '+rdy+' · 하는 중 '+(ids.length-rdy)+(c.imported?' · '+new Date(c.imported.t).toLocaleDateString('ko-KR')+' 불러옴':'')+'</small></span><button class="btn sm ghost" data-a="imp">다시 불러오기</button></div>';
-if(nextGet)h+='<p class="lgwarn'+(nextGet>free?' bad':'')+'">'+(nextGet>free?'⚠ ':'📥 ')+'다음 갈 곳 <b>'+esc(nextHub)+'</b>에서 받을 퀘스트 '+nextGet+'개 · '+(nextGet>free?'자리가 '+(nextGet-free)+'칸 모자라요. 아래 「정리해도 되는 퀘스트」를 먼저 버려 보세요':'자리는 충분해요')+'</p>';
-h+='<button class="swrow" data-a="lgv"><span class="sw'+(v==='route'?' on':'')+'"></span><b>동선으로 보기</b><small>하는 순서대로 정리</small></button>';
-const qline=(q,type)=>{const st=ql[q.id];return '<button class="lgq" data-a="qopen" data-k="'+q.id+'"><span class="lvq2">'+(q.lv||'?')+'</span><span class="m"><b class="qnb"><span class="qn">'+esc(q.n)+'</span>'+chTag(q.id)+'</b>'+(type?'<small>'+(type==='turn'?'반납'+(st===2?'':' (할 일 끝난 뒤)'):'할 일: '+esc(((QD.get(q.id)||{}).t||[]).map(t=>t[1]).filter(Boolean).slice(0,2).join(' · ')||cutTx(q.o,40)))+'</small>':'')+'</span>'+(st===2?'<em class="rdy">반납 가능</em>':'')+'</button>'};
-if(v==='route'){
-logStops(c,known).forEach(([z,L])=>{h+='<div class="lgz"><b>'+esc(z)+'</b><small>'+L.length+'곳</small></div><div class="lgr2">'+L.map((s,i)=>'<div class="lgs t-'+s.type+'"><span class="n">'+(i+1)+'</span><div class="b"><div class="h"><span class="k">'+(s.type==='turn'?'반납':s.type==='do'?'하기':'하기·반납')+'</span><b>'+esc(s.place)+'</b><small>'+(s.xy?s.xy[0].toFixed(0)+', '+s.xy[1].toFixed(0):'')+'</small>'+(s.items[0]?'<button class="mp" data-a="mmgo" data-k="'+s.items[0].q.id+'">지도</button>':'')+'</div>'+s.items.map(it=>qline(it.q,it.type)).join('')+'</div></div>').join('')+'</div>'})}
-else{const L=c.lv;const DQ={};DGS.forEach(d=>d.q.forEach(x=>{DQ[x.id]=d}));
-const why=q=>{const d=(q.lv||L)-L;if(d<=-8)return ['old','경험치 거의 없음 ('+q.lv+')'];if(d>=5)return ['hard',d+'레벨 높음 · 나중에'];return null};
-const row=(q,extra,rm)=>{const st=ql[q.id];const d0=QD.get(q.id)||{};const TK=tasksOf(d0,q.o||d0.obj||'');const tk=TK.map(t=>t.nm).filter(Boolean).slice(0,2).join(' · ')||objClause(q.o||'');const qa=st===2?'':TK.slice(0,2).map(t=>ahQTag(c,t,1)).find(Boolean)||'';const talk=/반납하는 NPC와 이야기하면 끝나요/.test(tk);
-const r=q.r||[];return '<div class="lg3r'+(st===2?' rdy':'')+'"><button class="lg3m" data-a="qopen" data-k="'+q.id+'"><span class="lvq2 '+lvCls(q.lv||L,L)+'">'+(q.lv||'?')+'</span><span class="m"><b class="qnb"><span class="qn">'+esc(q.n)+'</span>'+chTag(q.id)+'</b><small>'+(st===2||talk?(talk&&st!==2?'대화만 하면 끝 → ':'반납 → ')+esc(r[0]||'?'):'할 일: '+esc(tk))+qa+'</small></span>'+qpHtml(c,q.id)+(extra||'')+'</button><span class="lg3a"><button class="ib" data-a="mmgo" data-k="'+q.id+'" title="지도">📍</button>'+(rm?'<button class="ib rm" data-a="qlrm" data-k="'+q.id+'" title="게임에서 포기했어요">🗑</button>':'<button class="ib ok" data-a="qldone" data-k="'+q.id+'" title="끝냈어요">✓</button>')+'</span></div>'};
-const Q=known.map(id=>QDB.get(id));const used=new Set();const cur=S0?S0.z.split(' · '):[];
-const R=Q.filter(q=>ql[q.id]===2);if(R.length){const G={};R.forEach(q=>{const r=q.r||[];const k=(r[1]||q.z);(G[k]=G[k]||[]).push(q);used.add(q.id)});
-h+='<div class="lg3s"><h4>🔔 반납하러 가기 <small>'+R.length+'개 · 한 번에 들르면 좋은 곳끼리</small></h4>'+'<div class="lg3gs">'+Object.entries(G).sort((a,b)=>(cur.includes(b[0])-cur.includes(a[0]))||b[1].length-a[1].length).map(([z,L2])=>'<div class="lg3g"><div class="lg3gh"><b>'+esc(z)+'</b>'+(cur.includes(z)?'<i class="here">지금 구간</i>':'')+'<em>'+L2.length+'개</em></div><div class="lg3l">'+chRows(L2,q=>row(q))+'</div></div>').join('')+'</div></div>'}
-const X=Q.filter(q=>!used.has(q.id)&&why(q));X.forEach(q=>used.add(q.id));
-const XW={};if(free<=8){const nxt=new Set(routeOf(c).filter(S=>S.b>=L&&S.a<=L+4).flatMap(S=>S.z.split(' · ')).map(zn));const cc=cur.length?CONT[cur[0]]:null;
-const xs=Q.filter(q=>!used.has(q.id)&&!DQ[q.id]&&ql[q.id]!==2).map(q=>{const z=zn(q.z);const far=!nxt.has(z);const other=cc&&CONT[z]&&CONT[z]!==cc;const x=qxpAt(q,L);return {q,far,other,x}});
-const med=xs.map(o=>o.x).filter(Boolean).sort((a,b)=>a-b)[Math.floor(xs.length/2)]||0;
-xs.filter(o=>o.far||(med&&o.x&&o.x<med*.5)).sort((a,b)=>(b.other-a.other)||(b.far-a.far)||(a.x-b.x)).slice(0,Math.max(3,10-free)).forEach(o=>{XW[o.q.id]=o.other?['far','다른 대륙 ('+zn(o.q.z)+')']:o.far?['far','동선에서 먼 곳 ('+zn(o.q.z)+')']:['old','경험치 적음'+(o.x?' (+'+o.x.toLocaleString()+')':'')];X.push(o.q);used.add(o.q.id)})}
-const D=Q.filter(q=>!used.has(q.id)&&DQ[q.id]);D.forEach(q=>used.add(q.id));
-const W=Q.filter(q=>!used.has(q.id));const byZ={}; const doZ=q=>{const o=obPlaces(q).find(o=>!o.dg);return zn(o?o.zone:q.z)};W.forEach(q=>{const z=doZ(q);(byZ[z]=byZ[z]||[]).push(q)});
-if(W.length)h+='<div class="lg3s"><h4>⚔️ 하는 중 <small>'+W.length+'개 · 지역별</small></h4><div class="lg3gs">'+Object.entries(byZ).sort((a,b)=>(cur.includes(b[0])-cur.includes(a[0]))||b[1].length-a[1].length).map(([z,L2])=>'<div class="lg3g"><div class="lg3gh"><b>'+esc(z)+'</b>'+(cur.includes(z)?'<i class="here">지금 구간</i>':'')+'<em>'+L2.length+'개</em></div><div class="lg3l">'+chRows(L2,q=>row(q))+'</div></div>').join('')+'</div></div>';
-{const G={};D.forEach(q=>{const d=DQ[q.id];(G[d.slug]=G[d.slug]||{d,L:[]}).L.push(q)});
-const todo=d=>{const ids=new Set(dqOf(c,d).map(q=>+q.id));const A=dqOf(c,d).filter(q=>!dqIsDone(c,q)&&!ql[q.id]&&!qGone(c,q.id)).map(q=>{const X=QDB.get(q.id);const m2=X&&!X.mEst?X.m||0:0;const inside=dqIn(q)||/아이템/.test(q.start||'')||!q.start;
-const af=dqAft(c,d,q);return {q,X,inside:inside||!!af,af,mEff:Math.max(q.min||0,m2),pf:preFirst(c,q.id)}}).filter(o=>o.mEff<=L+5);const T=A.filter(o=>!(o.pf&&ids.has(+o.pf.id))).sort((a,b)=>(a.inside-b.inside)||((a.mEff>L||!!a.pf)-(b.mEff>L||!!b.pf))||(a.q.lv-b.q.lv));T.hid=A.length-T.length;return T};
-dgNow(L).filter(d=>!G[d.slug]&&todo(d).length).sort((a,b)=>Math.abs((a.fit||a.lo)-L)-Math.abs((b.fit||b.lo)-L)).slice(0,2).forEach(d=>{G[d.slug]={d,L:[],more:1}});
-const stTxt=q=>{let t=startTxt(q.start);const o=QD.get(q.id);if(o&&o.g&&latin(o.g[0])){const k=npcKo(o,'g');if(k&&!latin(k))t=t.split(o.g[0]).join(k)}return t};
-const trow=({q,X,inside,af,mEff,pf})=>{const lock=mEff>L;const good=q.rw.some(id=>{const it=IT.get(id);return it&&usable(it,c)&&((bestSlot(it,c)||{}).g||0)>.01});
-return '<div class="lg3r lgtodo'+(lock||pf?' lock':'')+'"><button class="lg3m" data-a="'+(X?'qopen':'dgo')+'" data-k="'+(X?q.id:DQ[q.id].slug)+'"><span class="lvq2 '+lvCls(q.lv||L,L)+'">'+(q.lv||'?')+'</span><span class="m"><b class="qnb"><span class="qn">'+esc(q.nm)+'</span>'+(X?chTag(q.id):'')+'</b><small>'+esc(stTxt(q))+'</small>'+(af&&!dqIsDone(c,af)?'<small class="lgpre">「'+esc(af.nm)+'」 퀘스트를 던전에서 끝내고 반납한 뒤 받아요</small>':pf?'<small class="lgpre">먼저 「'+esc(pf.n)+'」 끝내야 받아요</small>':lock?'<small class="lgpre hard">'+mEff+'레벨부터 받아요</small>':'')+'</span>'
-+(good?'<span class="qstar" title="나한테 좋은 장비 보상">⭐</span>':'')+'</button>'
-+'<span class="lg3a">'+((!inside||af)&&X?'<button class="ib" data-a="mmgo" data-k="'+q.id+'" title="받는 곳 지도">📍</button>':'')+'</span></div>'};
-const V=Object.values(G).map(o=>Object.assign(o,{T:todo(o.d)})).filter(o=>o.L.length||o.T.length);const nT=V.reduce((a,o)=>a+o.T.length,0);
-if(V.length)h+='<div class="lg3s"><h4>🏰 던전 퀘스트 <small>'+(D.length?'받은 것 '+D.length+'개 · ':'')+(nT?'안 받은 것 '+nT+'개 · ':'')+'던전 갈 때 한꺼번에</small></h4><div class="lg3gs">'+V.map(({d,L:L2,T,more})=>'<div class="lg3g"><div class="lg3gh"><b>'+esc(d.ko)+'</b><small>'+d.lo+'–'+d.hi+'</small>'+(more?'<i class="here">지금 레벨</i>':'')+'<button class="btn sm ghost" data-a="dgo" data-k="'+d.slug+'">던전 공략 ›</button></div><div class="lg3l">'+chRows(L2,q=>row(q))
-+(T.length?'<p class="lgtodoh">📥 아직 안 받은 퀘스트 '+(T.length+(T.hid||0))+'개'+(n=>n?' · 그중 '+n+'개는 던전 가기 전에 받아 두세요':'')(dgState(c,d).Q.filter(q=>dqPick(c,d,q)).length) +(T.hid?' (연계 다음 단계 '+T.hid+'개는 앞 단계를 끝내면 보여요)':'')+'</p>'+T.slice(0,4).map(trow).join('')+(T.length>4?'<details class="lgmore"><summary>나머지 '+(T.length-4)+'개 더 보기</summary><div class="lg3l">'+T.slice(4).map(trow).join('')+'</div></details>':''):'')+'</div></div>').join('')+'</div></div>'}
-if(X.length)h+='<div class="lg3s lg3x"><h4>🗑️ 정리해도 되는 퀘스트 <small>'+X.length+'개 · 자리가 모자랄 때 게임에서 먼저 포기</small></h4><div class="lg3l">'+X.map(q=>{const w=why(q)||XW[q.id];return row(q,'<span class="lgwhy '+w[0]+'">'+w[1]+'</span>',1)}).join('')+'</div><p class="note">앱에서 지워도 게임 퀘스트창은 그대로예요. 게임에서 포기한 뒤 🗑 를 누르면 앱에서도 빠져요 (끝낸 걸로 치지 않아요).</p></div>'}
-if(unk)h+='<p class="note">앱 자료에 없는 퀘스트 '+unk+'개는 빼고 보여 줘요.</p>';
-return h}
+
 function qcut(s,k){const a=s.indexOf('<!--Q:'+k+'-->'),e='<!--/Q:'+k+'-->',b=s.indexOf(e);if(a<0||b<a)return [s,''];return [s.slice(0,a)+s.slice(b+e.length),s.slice(a+k.length+9,b)]}
 
 const EF_NO=/안퀴라즈|퀴라지/;
@@ -3973,7 +3932,7 @@ const LGS=[['hit','적중 %'],['crit','치명타 %'],['exp','숙련 %'],['sp','�
 const RGN={US:'북미',EU:'유럽',KR:'한국',TW:'대만',CN:'중국'};
 function lgMine(c){const t=statTotals(c);let a=0;SLOTS.forEach(([s])=>{const it=eqIt(c,s);if(it)a+=(+it.st.bar||0)+(+it.st.armor||0)});t.armor=a;return t}
 const lgN=v=>Math.abs(v)>=100?Math.round(v).toLocaleString():String(Math.round(v*10)/10);
-function logView(c,C,sp,L){wclLoad();if(!WCL)return '<div class="card"><p class="note">'+(DERR.wcl?'로그 자료를 못 받았어요 (인터넷 확인)':'로그 자료를 불러오는 중…')+'</p></div>';
+function lgView(c,C,sp,L){wclLoad();if(!WCL)return '<div class="card"><p class="note">'+(DERR.wcl?'로그 자료를 못 받았어요 (인터넷 확인)':'로그 자료를 불러오는 중…')+'</p></div>';
 const W=wclOf(c.cls,c.spec);if(!W)return '<div class="card"><p class="empty-st">이 특성은 로그 자료가 아직 없어요.</p></div>';
 const kr=ui.lgk==='kr'&&W.kr,Q=kr?W.kr:W,v2=WCL.v===2;const nm=esc(sp.name)+' '+esc(CINFO[c.cls][0]);const role=ROLE[c.cls+'/'+c.spec]||'',hl=role==='치유';
 let h='<div class="card lgh"><h3>📊 '+nm+' 상위권 <small>'+wclAt()+' 와우로그</small></h3><div class="lgseg">'+[['all','전체 상위권',W.n+'명'],['kr','한국 상위권',W.kr?W.kr.n+'명':'기록 없음']].map(x=>'<button class="'+((kr?'kr':'all')===x[0]?'on':'')+'" data-a="lgk" data-k="'+x[0]+'"'+(x[0]==='kr'&&!W.kr?' disabled':'')+'><b>'+x[1]+'</b><small>'+x[2]+'</small></button>').join('')+'</div>'

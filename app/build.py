@@ -3192,6 +3192,13 @@ if (Q / 'item-src-fix.txt').exists():
     print('출처 채운 템', _nf)
 # 「월드 드랍 (경매장)」으로 잘못 나오던 명예·전장·제작·퀘스트·던전 템의 진짜 출처 · 호드만 받는 보상 · 아직 안 열린 2페이즈 템 (data/qdb/src-ws.txt, tools/src-ws.py)
 #   PHASE 가 2가 되면(블리자드가 2페이즈를 열면) 아래 숫자만 2로 — 2페이즈 템이 다시 추천에 들어옴
+# 같은 이름 함수가 둘이면 뒤의 것이 앞의 것을 덮어써 다른 화면이 깨짐 (12/23 logView: 퀘스트창 화면이 안 열렸음) → 빌드를 멈춤
+_fn = {}
+for _p in ('app.js', 'profs.js', 'profs_m.js', 'profs_s.js', 'hubs.js', 'gearcalc.js', 'report.js'):
+    if (ROOT / 'app' / _p).exists():
+        for _m in re.findall(r'(?m)^(?:async )?function (\w+)\(', rd(ROOT / 'app' / _p)): _fn.setdefault(_m, []).append(_p)
+_fd = {k: v for k, v in _fn.items() if len(v) > 1}
+if _fd: raise SystemExit('같은 이름 함수: %s' % _fd)
 PHASE = 1
 _P2 = []
 if (Q / 'src-ws.txt').exists():
