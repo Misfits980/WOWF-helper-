@@ -1,6 +1,412 @@
 {
- "퀘스트 수": 4145,
- "영어로 남은 퀘스트 이름": [],
+ "퀘스트 수": 4181,
+ "영어로 남은 퀘스트 이름": [
+  [
+   9269,
+   "Atiesh, Greatstaff of the Guardian",
+   "전설"
+  ],
+  [
+   9270,
+   "Atiesh, Greatstaff of the Guardian",
+   "전설"
+  ],
+  [
+   9271,
+   "Atiesh, Greatstaff of the Guardian",
+   "전설"
+  ],
+  [
+   79953,
+   "A Ludite's Guide to Caring for Your Demonic Pet",
+   "특별 퀘스트"
+  ],
+  [
+   80241,
+   "The Origins of Smithing",
+   "대장기술"
+  ],
+  [
+   81786,
+   "Hinterlands Mission I: Defeat Moonkin",
+   "동부 내륙지"
+  ],
+  [
+   81787,
+   "Hinterlands Mission II: Defeat Giant Turtles",
+   "동부 내륙지"
+  ],
+  [
+   81788,
+   "Hinterlands Mission III: Defeat Dragonkin",
+   "동부 내륙지"
+  ],
+  [
+   81789,
+   "Hinterlands Mission IV: Dragon Intelligence",
+   "동부 내륙지"
+  ],
+  [
+   81817,
+   "Hinterlands Mission V: Turtle Intelligence",
+   "동부 내륙지"
+  ],
+  [
+   81820,
+   "Hinterlands Mission VI: Moonkin Intelligence",
+   "동부 내륙지"
+  ],
+  [
+   81826,
+   "Hinterlands Mission VII: Recover Star-Touched Dragonegg",
+   "동부 내륙지"
+  ],
+  [
+   81830,
+   "Hinterlands Mission VIII: Recover Elunar Relic",
+   "동부 내륙지"
+  ],
+  [
+   81832,
+   "Hinterlands Mission IX: Recover Dreampearl",
+   "동부 내륙지"
+  ],
+  [
+   81833,
+   "Hinterlands Mission X: Star Lotus",
+   "동부 내륙지"
+  ],
+  [
+   81834,
+   "Hinterlands Mission XI: Starsilver Ore",
+   "동부 내륙지"
+  ],
+  [
+   81835,
+   "Hinterlands Mission XII: Starshells",
+   "동부 내륙지"
+  ],
+  [
+   81837,
+   "Hinterlands Mission XIII: Defeat Florius",
+   "동부 내륙지"
+  ],
+  [
+   81838,
+   "Hinterlands Mission XIV: Defeat Doomkin",
+   "동부 내륙지"
+  ],
+  [
+   81839,
+   "Hinterlands Mission XV: Defeat Ghamoo-Raja",
+   "동부 내륙지"
+  ],
+  [
+   81850,
+   "Hinterlands Mission XVI: Rescue Elianar Shadowdrinker",
+   "동부 내륙지"
+  ],
+  [
+   81851,
+   "Hinterlands Mission XVII: Rescue Serlina Starbright",
+   "동부 내륙지"
+  ],
+  [
+   81852,
+   "Hinterlands Mission XVIII: Rescue Veanna Cloudsleeper",
+   "동부 내륙지"
+  ],
+  [
+   81855,
+   "Feralas Mission I: Defeat Children of Cenarius",
+   "페랄라스"
+  ],
+  [
+   81856,
+   "Feralas Mission II: Defeat Harpies",
+   "페랄라스"
+  ],
+  [
+   81857,
+   "Feralas Mission III: Defeat Dragonkin",
+   "페랄라스"
+  ],
+  [
+   81858,
+   "Feralas Mission IV: Dragon Intelligence",
+   "페랄라스"
+  ],
+  [
+   81859,
+   "Feralas Mission V: Cenarion Intelligence",
+   "페랄라스"
+  ],
+  [
+   81860,
+   "Feralas Mission VI: Harpy Intelligence",
+   "페랄라스"
+  ],
+  [
+   81861,
+   "Feralas Mission VII: Recover Moonglow Dragonegg",
+   "페랄라스"
+  ],
+  [
+   81863,
+   "Feralas Mission VIII: Recover Keeper's Notes",
+   "페랄라스"
+  ],
+  [
+   81864,
+   "Feralas Mission IX: Recover Harpy Screed",
+   "페랄라스"
+  ],
+  [
+   81865,
+   "Feralas Mission X: Moonroot",
+   "페랄라스"
+  ],
+  [
+   81866,
+   "Feralas Mission XI: Greater Moonstone",
+   "페랄라스"
+  ],
+  [
+   81867,
+   "Feralas Mission XII: Greater Moondragon Scales",
+   "페랄라스"
+  ],
+  [
+   81868,
+   "Feralas Mission XIII: Defeat Tyrannikus",
+   "페랄라스"
+  ],
+  [
+   81870,
+   "Feralas Mission XIV: Defeat Alondrius",
+   "페랄라스"
+  ],
+  [
+   81871,
+   "Feralas Mission XV: Defeat Slirena",
+   "페랄라스"
+  ],
+  [
+   81872,
+   "Feralas Mission XVI: Rescue Mellias Earthtender",
+   "페랄라스"
+  ],
+  [
+   81873,
+   "Feralas Mission XVII: Rescue Nerene Brooksinger",
+   "페랄라스"
+  ],
+  [
+   81874,
+   "Feralas Mission XVIII: Rescue Jamniss Treemender",
+   "페랄라스"
+  ],
+  [
+   81885,
+   "The Ritual",
+   "성기사 직업"
+  ],
+  [
+   81951,
+   "The Liminal and the Arcane",
+   "특별 퀘스트"
+  ],
+  [
+   82135,
+   "The Price of Hope",
+   "성기사 직업"
+  ],
+  [
+   82657,
+   "Wild Leather Vest",
+   "가죽세공"
+  ],
+  [
+   82662,
+   "The Way of the Weaponsmith",
+   "대장기술"
+  ],
+  [
+   84164,
+   "Just Compensation",
+   "아이언포지"
+  ],
+  [
+   84168,
+   "Just Compensation",
+   "아이언포지"
+  ],
+  [
+   84170,
+   "Just Compensation",
+   "아이언포지"
+  ],
+  [
+   84179,
+   "Anthion's Parting Words",
+   "아이언포지"
+  ],
+  [
+   84180,
+   "Anthion's Parting Words",
+   "아이언포지"
+  ],
+  [
+   84181,
+   "Anthion's Parting Words",
+   "아이언포지"
+  ],
+  [
+   84183,
+   "Anthion's Parting Words",
+   "아이언포지"
+  ],
+  [
+   84184,
+   "Anthion's Parting Words",
+   "아이언포지"
+  ],
+  [
+   84186,
+   "Anthion's Parting Words",
+   "아이언포지"
+  ],
+  [
+   84195,
+   "Saving the Best for Last",
+   "아이언포지"
+  ],
+  [
+   84196,
+   "Saving the Best for Last",
+   "아이언포지"
+  ],
+  [
+   84197,
+   "Saving the Best for Last",
+   "아이언포지"
+  ],
+  [
+   84198,
+   "Saving the Best for Last",
+   "아이언포지"
+  ],
+  [
+   84199,
+   "Saving the Best for Last",
+   "아이언포지"
+  ],
+  [
+   84200,
+   "Saving the Best for Last",
+   "아이언포지"
+  ],
+  [
+   84202,
+   "Saving the Best for Last",
+   "아이언포지"
+  ],
+  [
+   85713,
+   "The Art of the Armorsmith",
+   "대장기술"
+  ],
+  [
+   93572,
+   "To Serve The Draenei",
+   "저주받은 땅"
+  ],
+  [
+   93686,
+   "Kum'isha's Endeavors",
+   "저주받은 땅"
+  ],
+  [
+   95817,
+   "Rotgath Stonebeard",
+   "아이언포지"
+  ],
+  [
+   95818,
+   "A Quick Craft",
+   "아이언포지"
+  ],
+  [
+   96344,
+   "Friendly Advice",
+   "하이잘 산"
+  ],
+  [
+   96404,
+   "A Useful Concoction",
+   "하이잘 산"
+  ],
+  [
+   96414,
+   "Choice Ammunition",
+   "하이잘 산"
+  ],
+  [
+   96918,
+   "Field of Honor: Week 7",
+   "검은창 군도"
+  ],
+  [
+   97449,
+   "Anthion's Parting Words",
+   "아이언포지"
+  ],
+  [
+   97450,
+   "Saving the Best for Last",
+   "아이언포지"
+  ],
+  [
+   98685,
+   "Libram of Binding",
+   "혈투의 전장"
+  ],
+  [
+   98917,
+   "Darkspear Island Domination",
+   "검은창 군도"
+  ],
+  [
+   98918,
+   "Conquering the Isles",
+   "검은창 군도"
+  ],
+  [
+   99210,
+   "An Epic Ride",
+   "던 모로"
+  ],
+  [
+   99366,
+   "An Epic Ride",
+   "엘윈 숲"
+  ],
+  [
+   99367,
+   "An Epic Ride",
+   "엘윈 숲"
+  ],
+  [
+   99600,
+   "The Darkness Below",
+   "하이잘 정상"
+  ],
+  [
+   99602,
+   "The Wild King Must Die",
+   "하이잘 정상"
+  ]
+ ],
  "반납 NPC 없는 퀘스트": [
   [
    7402,
@@ -134,7 +540,7 @@
   ],
   [
    79953,
-   "루다이트의 악마 애완동물 돌보기 안내서",
+   "A Ludite's Guide to Caring for Your Demonic Pet",
    35,
    97286,
    "연구 자료 열람 허가",
@@ -158,7 +564,7 @@
   ],
   [
    81951,
-   "경계와 비전",
+   "The Liminal and the Arcane",
    45,
    97286,
    "연구 자료 열람 허가",
@@ -723,7 +1129,7 @@
    "forg"
   ]
  ],
- "출처 없는 장비": 73,
+ "출처 없는 장비": 110,
  "이름 같은 장비(번호 다름)": [
   [
    "민병대 단검",
@@ -1882,7 +2288,7 @@
   [
    "설퍼라스 - 라그나로스의 손",
    [
-    "17182:forg",
+    "17182:extra",
     "289295:wowf"
    ]
   ],
@@ -4720,15 +5126,15 @@
  "진행 순서 없는 던전": [],
  "지도 없는 던전": [],
  "요약": {
-  "퀘스트 수": 4145,
-  "영어로 남은 퀘스트 이름": 0,
+  "퀘스트 수": 4181,
+  "영어로 남은 퀘스트 이름": 81,
   "반납 NPC 없는 퀘스트": 3,
   "레벨 0 퀘스트": 0,
   "레벨이 거꾸로 이어진 연계(5레벨 이상)": 36,
   "장비 수": 10629,
   "영어 이름 장비": 9,
   "능력치가 레벨에 비해 지나친 장비": 52,
-  "출처 없는 장비": 73,
+  "출처 없는 장비": 110,
   "이름 같은 장비(번호 다름)": 200,
   "퀘스트 보상인데 장비 목록에 없는 무기·방어구": 13,
   "게임 값(애드온) 없는 장비": 1000,
