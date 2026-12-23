@@ -1381,14 +1381,10 @@ const fk=PV&&nEq<nAll?JSON.stringify([c,ui.dsp,ui.ifil,!!QDB,RWD.size,QD.size,IT
 const cmpN=(c.cmp||[]).length;
 if(ui.gsub==='soon'||ui.gsub==='stat'||ui.gsub==='bag'&&!c.bag)ui.gsub='up';const gs=ui.gslot&&!offLocked(c,ui.gslot)?'me':(ui.gsub||'up');
 const gTabs=[['up','img/ui-shield.png','바꿀 것',RL.rows.length]].concat(PVE?[['rm','inv_misc_map_01','로드맵','']]:[]).concat(c.bag?[['bag','inv_misc_bag_08','내 가방',bagAll(c).filter(x=>x.ok&&x.g>.5).length||'']]:[]).concat([['cmp','img/ui-target.png','찜·비교',((c.wish||[]).length+cmpN)||''],['fr','spell_holy_prayeroffortitude','친구',frList(c).length||'']]).concat(PVE?[['raid','inv_misc_head_dragon_01','레이드','']]:[]).concat([['ench','trade_engraving','마부','']]);
-const gMenu='<div class="gsub'+(gTabs.length>6?' g7':gTabs.length>5?' g6':gTabs.length>4?' g5':'')+'">'+gTabs.map(x=>'<button class="'+(gs===x[0]?'on':'')+'" data-a="gsub" data-k="'+x[0]+'">'+gic(x[1],'lg')+'<span>'+x[2]+(x[3]!==''&&x[3]!==undefined?' <b>'+x[3]+'</b>':'')+'</span></button>').join('')+'</div>';
-const gDoll=gs==='up'||gs==='me';let h='<div class="wrap g2 gg"><div class="gT">'+gMenu+'</div><div class="gL"><details class="dollf"'+((isPC()||(gDoll?ui.dollf??PV:ui.dollf2))?' open':'')+' data-tg="'+(gDoll?'dollf':'dollf2')+'"><summary><span class="ic" style="background-image:url('+ICO('classicon_'+c.cls)+')"></span><b>내 장비 칸</b><small><span>착용 '+nEq+'/'+nAll+' · 점수 <b class="gscs">'+myS+'</b></span>'+(nUp?'<em>▲ 바꿀 칸 '+nUp+'</em>':'')+'</small><span class="chev">⌄</span></summary><div class="armory"><div class="acol">'+DOLL_L.map(s=>dollCell(c,s,ups,bb)).join('')+'</div>'
-+'<div class="amid"><span class="ic xl" style="background-image:url('+ICO('classicon_'+c.cls)+')"></span><b style="color:'+C[1]+'">'+esc(c.name||C[0])+'</b><small>레벨 '+L+' '+esc((sp?sp.name+' ':'')+C[0])+'</small>'
-+'<div class="gsc" title="착용 장비 능력치 × 내 전문화 점수표를 모두 더한 값"><b>'+myS+'</b><span>장비 점수</span>'+(upS>=1?'<em>추천대로 바꾸면 +'+upS+'</em>':'')+'</div>'
-+'<div class="ast">'+keys.map(k=>{ const hi=k==='hit'&&!isTank(c)?hitInfo(c):null;const v=hi&&!hi.cast?hi.hit:(/%$/.test(STAT_KO[k])?Math.round((tot[k]||0)*10)/10:Math.round(tot[k]||0));return '<div><span>'+STAT_KO[k].replace(' 주문력','').replace('신성 주문 극대화','신성 극대화').replace('회피·막기 당할 확률 감소','숙련').replace('천벌·별빛섬광','천벌·별빛')+'</span><b>'+v+'</b></div>'} ).join('')+'</div>'+hitCapHtml(c)
-+(PV&&!nFill?'':'<button class="btn sm ghost" data-a="autofill" style="margin-top:8px">추천으로 빈 칸 채우기'+(PV?' ('+nFill+'칸)':'')+'</button>') +'<div class="abot">'+DOLL_B.map(s=>dollCell(c,s,ups,bb)).join('')+'</div></div>'
-+'<div class="acol">'+DOLL_R.map(s=>dollCell(c,s,ups,bb)).join('')+'</div></div>';
-h+=PV?'<p class="note pvdn">칸을 누르면 그 칸 비교 · <b>+점수</b> 지금 바꾸면 오르는 점수 · <i>파랑</i> 레벨 오르면</p></details>':'<p class="note" style="text-align:center">칸을 누르면 그 칸 추천이 나와요 · <span style="color:var(--good)">▲</span> = 더 좋은 게 있어요</p></details>';
+const gT0=Object.fromEntries(gTabs.map(x=>[x[0],x]));const GG=[['up','장비','img/ui-shield.png',['up','me']],['bag',c.bag?'가방':'찜',c.bag?'inv_misc_bag_08':'img/ui-target.png',c.bag?['bag','cmp']:['cmp']],['rm','로드맵','inv_misc_map_01',['rm','raid']],['ench','마부','trade_engraving',['ench']],['fr','친구','spell_holy_prayeroffortitude',['fr']]];const G1=GG.find(g=>g[3].includes(gs))||GG[0];
+const gMenu='<nav class="wtabs" role="tablist">'+GG.map(g=>'<button role="tab" aria-selected="'+(g===G1)+'" class="'+(g===G1?'on':'')+'" data-a="gsub" data-k="'+(g[0]==='bag'&&!c.bag?'cmp':g[0])+'">'+gic(g[2])+'<span>'+g[1]+'</span></button>').join('')+'</nav>'
++(G1[3].length>1&&G1[0]!=='up'?'<div class="dsw two">'+G1[3].map(k=>'<button class="'+(gs===k?'on':'')+'" data-a="gsub" data-k="'+k+'"><span>'+gT0[k][2]+'</span>'+(gT0[k][3]?'<b>'+gT0[k][3]+'</b>':'')+'</button>').join('')+'</div>':'');
+const gDoll=gs==='up'||gs==='me';let h='<div class="wrap g2 gg gw"><div class="gT">'+gMenu+'</div><div class="gL">'+(gDoll||isPC()?dollWin(c,{RL,bb,tot,keys,myS,upS,nFill,nEq,nAll,sp}):'');
 h+='</div><div class="gR">';
 if(gs==='rm'&&PVE){ h+=rmView(c,'<div class="gopt">'+'<span class="gseg">'+IFIL.map(o=>'<button class="'+((ui.ifil||'ok')===o[0]?'on':'')+'" data-a="ifil" data-k="'+o[0]+'" title="'+esc(o[2]||'')+'"><span>'+o[1]+'</span></button>').join('')+'</span></div>');return h+'</div></div>'}
 if(gs==='raid'&&PVE){h+=raidPrep(c);return h+'</div></div>'}
@@ -1401,11 +1397,11 @@ const fh=dspSeg(c)+seg('ifil',ui.ifil||'ok',IFIL)
 +(isTank(c)?seg('tmode',c.tmode||'bal',TMODE):gmOther(c)?'<span class="gmnote" title="이 특성은 힐 기준으로 추천해요">'+gic('img/role-dp.png')+'사냥은 '+(c._dsp===2?'첫째':'둘째')+' 특성('+esc(((D_CLS[c.cls].specs.find(x=>x.id===gmOther(c)))||{}).name||'')+')</span>':(W[c.cls]||{})[c.spec]&&W[c.cls][c.spec].heal&&SOLO[c.cls]?seg('gmode',c.gmode||'heal',[['heal','힐','파티·던전','img/role-hl.png'],['solo','사냥','혼자 레벨업','img/role-dp.png']]):c.cls==='warrior'&&c.spec==='fury'?seg('wset',c.wset==='2h'?'2h':'dw',WSET):'');
 const nw=(L,k)=>(L.find(x=>x[0]===k)||L[0])[1];const now=[(c.lv||1)>=40&&sp?sp.name:'',nw(IFIL,ui.ifil||'ok'),isTank(c)?nw(TMODE,c.tmode||'bal'):gmOther(c)?'':(W[c.cls]||{})[c.spec]&&W[c.cls][c.spec].heal&&SOLO[c.cls]?((c.gmode||'heal')==='solo'?'사냥':'힐'):c.cls==='warrior'&&c.spec==='fury'?nw(WSET,c.wset==='2h'?'2h':'dw'):''].filter(Boolean);
 const op=ui.gopf==null?innerWidth>=900:ui.gopf;
-h+=specMis(c)+'<details class="gopf" data-tg="gopf"'+(op?' open':'')+'><summary><span class="gs1">추천 기준</span>'+now.map(x=>'<b>'+esc(x)+'</b>').join('')+'<i class="gs2"></i></summary><div class="gopt">'+fh+'</div></details>'}
+h+=specMis(c)+(gs==='up'?whereWin(c,RL):'')+'<details class="gopf" data-tg="gopf"'+(op?' open':'')+'><summary><span class="gs1">추천 기준 바꾸기</span>'+now.map(x=>'<b>'+esc(x)+'</b>').join('')+'<i class="gs2"></i></summary><div class="gopt">'+fh+'</div></details>'}
 if(gs==='up'&&ui.dsp==='2'&&!dspOn(me())&&(c.lv||1)>=40){h+=dspPick(c);return h+'</div></div>'}
 if(gs==='me')h+=slotPanel(c,ui.gslot);
 const prioCard=(()=>{const P=prioLine(c);return '<div class="card prio"><div class="ph2"><b>📊 '+esc((CINFO[c.cls]||[])[0]||'')+' '+esc(sp?sp.name:'')+' 능력치 우선순위</b></div><div class="pl">'+P.map((x,i)=>'<span><i>'+(i+1)+'</i>'+esc(x)+'</span>').join('<em>›</em>')+'</div>'+(whyOf(c)?'<p class="note">'+esc(whyOf(c))+'</p>':'')+(gmEff(c)!=='solo'&&prioGap(c)?'<p class="note pgap">앱 점수로 보면 '+esc(prioGap(c))+' 순이라 가이드 순서와 달라요. 장비 추천은 이 점수(아래 기준)로 골라요.</p>':'')+'<p class="mute src">기준: '+esc(gmEff(c)==='solo'?'사냥용 표(forg 기본표 바탕)':(WSRC[c.cls+'/'+c.spec]||'forg 기본표'))+' · forg.gg와 같은 공식</p></div>'})();
-if(gs==='up')h+=upAll(c,nowU,soonU,RL);
+if(gs==='up')h+='<details class="card fold ulf" data-tg="ulf"'+(ui.ulf?' open':'')+'><summary>바꿀 것 이름까지 보기 <b>'+RL.rows.length+'칸</b>'+(RL.later.length?' <small>레벨 오르면 '+RL.later.length+'칸 더</small>':'')+'</summary>'+upAll(c,nowU,soonU,RL)+'</details>';
 if(gs!=='up')return h+'</div></div>';
 h+=(PV?setFold(c):setCard(c))+setCmpCard(c);
 h+='<details class="card fold statf"'+(ui.statf?' open':'')+' data-tg="statf"><summary>📊 내 능력치 · 점수 매기는 법</summary>'+prioCard;
@@ -1715,7 +1711,7 @@ if(!BAGDB)bagDbLoad();ahKoLoad();const S=ahStats(H.k);const V=ui.ahv||'find';
 let h='<div class="ahw">'+ahHead(c,H,P);
 const WH=ahWHits(c),TR=ahTmReady(c);const sb=([x,t])=>'<button role="tab" aria-selected="'+(x===V)+'" class="'+(x===V?'on':'')+'" data-a="ahv" data-k="'+x+'">'+ahSvgI(x)+'<span>'+t+'</span>'+(x==='watch'&&WH.length+TR.length?'<em class="ahsbd">'+(WH.length+TR.length)+'</em>':'')+'</button>';
 const G0=ahGrpOf(V),gl=ui.ahgl=ui.ahgl||{};gl[G0[0]]=V;const nm=x=>AH_SEG.find(y=>y[0]===x);
-h+='<div class="ahsg3"><div class="ahgrp" role="tablist">'+AH_GRP.map(g=>'<button role="tab" aria-selected="'+(g===G0)+'" class="'+(g===G0?'on':'')+'" data-a="ahv" data-k="'+(g===G0?V:gl[g[0]]||g[2][0])+'">'+g[1]+(g[0]==='mine'&&WH.length+TR.length?'<em class="ahsbd">'+(WH.length+TR.length)+'</em>':'')+'</button>').join('')+'</div>'+(G0[2].length>1?'<div class="ahseg n'+G0[2].length+'" role="tablist">'+G0[2].map(x=>sb(nm(x))).join('')+'</div>':'')+'</div>';
+h+='<div class="ahsg3"><div class="ahgrp med n4" role="tablist">'+AH_GRP.map(g=>'<button role="tab" aria-selected="'+(g===G0)+'" class="'+(g===G0?'on':'')+'" data-a="ahv" data-k="'+(g===G0?V:gl[g[0]]||g[2][0])+'">'+gic({see:'inv_misc_spyglass_03',raid:'inv_potion_54',earn:'inv_misc_coin_02',make:'trade_engineering',mine:'inv_misc_bag_10'}[g[0]],'lg')+'<span>'+g[1]+'</span>'+(g[0]==='mine'&&WH.length+TR.length?'<b class="medn">'+(WH.length+TR.length)+'</b>':'')+'</button>').join('')+'</div>'+(G0[2].length>1?'<div class="ahseg n'+G0[2].length+'" role="tablist">'+G0[2].map(x=>sb(nm(x))).join('')+'</div>':'')+'</div>';
 if(WH.length&&V!=='watch')h+='<button class="ahwbn" data-a="ahv" data-k="watch"><span class="ahwbi">🎯</span><span class="m"><b>목표 값에 닿은 것 '+WH.length+'가지</b><small>'+WH.slice(0,3).map(id=>esc(ahNm(id))).join(' · ')+(WH.length>3?' 외':'')+'</small></span><span class="ahwbc">'+WH.slice(0,4).map(ahIco).join('')+'</span></button>';
 if(TR.length&&V!=='watch')h+='<button class="ahwbn tm" data-a="ahv" data-k="watch"><span class="ahwbi">⏱️</span><span class="m"><b>다 된 도안 타이머 '+TR.length+'개</b><small>'+TR.slice(0,3).map(([,e])=>esc(e.n||ahNm(e.r))).join(' · ')+(TR.length>3?' 외':'')+'</small></span><span class="ahwbc">'+TR.slice(0,4).map(([,e])=>ahIco(e.r)).join('')+'</span></button>';
 if(!BAGDB)return h+'<p class="note">아이템 이름을 불러오는 중…</p></div>';
@@ -2841,9 +2837,10 @@ function efRouteHtml(c,G,max){const L=c.lv;const S=(routeOf(c)||[]).find(s=>L>=s
 G.forEach(x=>{const g=efGrp(x.q);if(!M.has(g.k))M.set(g.k,Object.assign(g,{qs:[]}));M.get(g.k).qs.push(x)});
 const A=[...M.values()].map(g=>{g.qs.sort((a,b)=>(!!efLock(c,a.q))-(!!efLock(c,b.q))||(a.q.m||0)-(b.q.m||0)||(a.q.lv||0)-(b.q.lv||0));g.lo=Math.min(...g.qs.map(x=>x.q.m||x.q.lv||0));g.hi=Math.max(...g.qs.map(x=>x.q.lv||0));g.lk=g.qs.every(x=>efLock(c,x.q));g.here=L<60&&!!g.z&&here.has(g.z);return g})
 .sort((a,b)=>b.here-a.here||a.lk-b.lk||a.lo-b.lo||b.qs.length-a.qs.length);let n=0;
-return A.slice(0,max||8).map((g,i)=>{const go=g.dg?'<button class="lnk" data-a="dgo" data-k="'+g.dg+'">던전 보기 ›</button>':g.z?'<button class="lnk" data-a="zq" data-k="'+esc(g.z)+'">지역 퀘스트 ›</button>':'';
+const V=A.slice(0,max||8).map((g,i)=>{const go=g.dg?'<button class="lnk" data-a="dgo" data-k="'+g.dg+'">던전 보기 ›</button>':g.z?'<button class="lnk" data-a="zq" data-k="'+esc(g.z)+'">지역 퀘스트 ›</button>':'';
 return '<div class="efstop"><div class="efsh"><span><b>'+(g.dg?'🏰 ':'📍 ')+esc(g.nm)+'</b> <small class="mute">'+(g.lo&&g.lo!==g.hi?g.lo+'–'+g.hi:g.hi)+'레벨 · '+g.qs.length+'개'+(g.here?' · 지금 구간':'')+'</small></span>'+go+'</div>'
-+g.qs.slice(0,6).map(x=>efRow(c,x.q,++n,efUp(x.u)+(efWho(x.q)?' · '+efWho(x.q):''))).join('')+(g.qs.length>6?'<p class="mute mp">이곳에 '+(g.qs.length-6)+'개 더 — 「'+(g.dg?'던전 보기':'지역 퀘스트')+'」에서 봐요</p>':'')+'</div>'}).join('')+(A.length>(max||8)?'<p class="mute mp">뒤쪽(레벨이 더 높거나 아직 잠긴 곳)에 '+(A.length-(max||8))+'군데 더 있어요.</p>':'')}
++g.qs.slice(0,6).map(x=>efRow(c,x.q,++n,efUp(x.u)+(efWho(x.q)?' · '+efWho(x.q):''))).join('')+(g.qs.length>6?'<p class="mute mp">이곳에 '+(g.qs.length-6)+'개 더 — 「'+(g.dg?'던전 보기':'지역 퀘스트')+'」에서 봐요</p>':'')+'</div>'});
+const N=V.length>4?3:V.length;return V.slice(0,N).join('')+(V.length>N?'<details class="mrp" data-tg="efm"'+(ui.efm?' open':'')+'><summary>나머지 '+(V.length-N)+'곳 더 보기<i class="wgo dn"></i></summary>'+V.slice(N).join('')+'</details>':'')+(A.length>(max||8)?'<p class="mute mp">뒤쪽(레벨이 더 높거나 아직 잠긴 곳)에 '+(A.length-(max||8))+'군데 더 있어요.</p>':'')}
 function efRoute(c,R){const L=c.lv;if(!RW_OK){rwLoad();return '<div class="card"><p class="note">퀘스트 보상 자료를 불러오는 중이에요…</p></div>'}
 const hi=Math.min(60,L+R),G=efGifts(c,L-3,hi);
 return '<div class="card efc"><h3>🧭 좋은 보상 퀘스트 동선 <small class="mute">'+L+'~'+hi+'레벨</small></h3><p class="mute mp">지금 구간 지역부터, 그다음 낮은 레벨 순서로 묶었어요 · 번호 순서대로 받으면 돼요 · 받는 사람 (좌표)</p>'+efEqNote(c)
@@ -2905,7 +2902,7 @@ return h+'<div class="efv">'+(ef==='end'?efEnd(c):ef==='route'?efRoute(c,R):ef==
 function quest(c){const L=c.lv;if(ui.qmode==='route')ui.qmode='rec'; if(!ui._qpick){if(L>=60&&ui.qmode==='rec'){ui.qmode='eff';ui._qauto=1}else if(L<60&&ui._qauto&&ui.qmode==='eff'){ui.qmode='rec';ui._qauto=0}}const qm=ui.qmode||'rec';if(qm!=='atlas')ui.amForce=0;const q0=(ui.qsrch||'').trim();
 let h='<div class="wrap"><div class="qsearch"><span>'+qico('quest')+'</span><input class="inp" placeholder="퀘스트·장비·던전·NPC·지역 이름으로 찾기" value="'+esc(ui.qsrch||'')+'" data-c="qsrch">'+(q0?'<button class="x2" data-a="qsclr">✕</button>':'')+'</div>';
 h+='<div id="qsres">'+(q0?qSearchHtml(c,q0):'')+'</div><div id="qbody"'+(q0?' hidden':'')+'>';
-h+='<div class="chips seg">'+(L>=60?[['eff','만렙 할 일','inv_misc_head_dragon_01']]:[]).concat([['rec','레벨업','img/qget.png'],['log','퀘스트창'+(c.ql&&Object.keys(c.ql).length?' '+Object.keys(c.ql).length:''),'img/qturn.png'],['atlas','지도','inv_misc_map_01'],['map','모든 퀘스트'+(()=>{const n=qNewN(c);return n?' <span class="n nw">새 '+n+'</span>':''})(),'inv_misc_map02'],['tier','티어'+(()=>{const P=c.t1q||{};const n=Object.values(P).filter(v=>v===3).length;return n?' '+n+'/6':''})(),'inv_helmet_15']]).concat(L<60?[['eff','추천·효율','inv_misc_gift_02']]:[]).map(m=>'<button class="chip'+(qm===m[0]?' on':'')+'" data-a="qmode" data-k="'+m[0]+'">'+gic(m[2])+m[1]+'</button>').join('')+'</div>';
+h+=medRow((L>=60?[['eff','inv_misc_head_dragon_01','만렙 할 일','']]:[]).concat([['rec','img/qget.png','레벨업',''],['log','img/qturn.png','퀘스트창',c.ql&&Object.keys(c.ql).length||''],['atlas','inv_misc_map_01','지도',''],['map','inv_misc_map02','모든 퀘스트',qNewN(c)||'',qNewN(c)?'새로 들어온 퀘스트 '+qNewN(c)+'개':''],['tier','inv_helmet_15','티어',(n=>n?n+'/6':'')(Object.values(c.t1q||{}).filter(v=>v===3).length)]]).concat(L<60?[['eff','inv_misc_gift_02','추천·효율','']]:[]),qm,'qmode','qmed');
 const end='</div></div>';
 if(qm==='rec')return h+(PVE?qwin(c,recView(c),routeView(c,1)):recView(c)+routeView(c,1))+end;
 if(qm==='log')return h+logView(c)+end;
@@ -3330,7 +3327,7 @@ if(!ui.dg||!DG[ui.dg]){const n=dgRank(c);ui.dg=(n[0]||DGS.slice().sort((a,b)=>Ma
 {const rn=dgRunOf(c),pv=c.id+'|'+ui.dg;if(ui._dgPv&&ui._dgPv!==pv){ui.stopen={};ui.dfloor=0;if(rn&&ui.dg===rn)ui.dtab='route'}ui._dgPv=pv}
 const rk=L>=55&&ui.rsel&&rdRi(ui.rsel)>=0?ui.rsel:null;
 return dgChips(c,rk?null:ui.dg,rk)+dgSplit(rk?rdDetail(c,rk):dgDetail(c,DG[ui.dg]))}
-function dgSplit(h){const W='<div class="wrap">',t=h.indexOf('<div class="tabs3');if(!h.startsWith(W)||t<0||!h.endsWith('</div>'))return h;const e=h.indexOf('</div>',t)+6;let R=h.slice(e,-6),F='';const g=R.indexOf('<div class="dg2');if(g>=0){F=R.slice(g);R=R.slice(0,g)}
+function dgSplit(h){const W='<div class="wrap">',t0=h.indexOf('<div class="med'),t=t0<0?h.indexOf('<div class="tabs3'):t0;if(!h.startsWith(W)||t<0||!h.endsWith('</div>'))return h.replace('\u0003','');const m=h.indexOf('\u0003');const e=m>=0?m:h.indexOf('</div>',t)+6;let R=h.slice(m>=0?m+1:e,-6),F='';const g=R.indexOf('<div class="dg2');if(g>=0){F=R.slice(g);R=R.slice(0,g)}
 return '<div class="wrap dgx2"><div class="dgsT"><div class="dgsL">'+h.slice(W.length,e)+'</div><div class="dgsR">'+R+'</div></div>'+(F?'<div class="dgsF">'+F+'</div>':'')+'</div>'}
 function statTop(it,c,n){const w=wOf(c);return Object.keys(it.st).filter(k=>STAT_KO[k]&&k!=='armor'&&!SHDUP(k,it.st)).sort((a,b)=>(w[b]||0)*it.st[b]-(w[a]||0)*it.st[a]).slice(0,n||3).map(k=>STAT_KO[k].replace('무기 초당 공격력','DPS')+' '+(k==='dps'?it.st[k].toFixed(1):'+'+Math.round(it.st[k]))).join(' · ')}
 function dropLine(c,it){const use=usable(it,c);const b=use?bestSlot(it,c):null;
@@ -3630,12 +3627,11 @@ let h='<div class="card ready2"><div class="ready"><div class="roles">'+['tk','d
 :'<button class="go" data-a="rkgo"><span class="ic" style="background-image:url('+ICO('ability_warrior_charge')+')"></span>던전 시작</button>')+'</div>'
 +(on?'':'<p class="rhint">'+RNM[me]+' 기준으로 보여 줘요 · 시작하면 보스 잡을 때마다 ✓'+(()=>{const r=(c.dgRuns||[]).filter(x=>x.d===d.slug);return r.length?' · 지난번 '+new Date(r[0].t).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})+(r[0].m?' '+r[0].m+'분':'')+(r.length>1?' (모두 '+r.length+'번)':''):''})()+'</p>')+'</div>';
 h+=tg||'';
-h+=dgAcc(g)+dgRcp(g)+dgPrep(g)+dgMust(S);
-if(g.sum)h+='<details class="card sum2"><summary><p>'+esc(g.sum)+'</p><span class="more">더 보기 ›</span></summary><p>'+esc(g.sum)+'</p></details>';
-h+='<div class="dg2"><div class="dgL" data-dg="'+d.slug+'">';
+h+=wwin({c:'np wpre',t:'들어가기 전에',b:dgMust(S)+'\u0004'+dgAcc(g)+dgRcp(g)+dgPrep(g)+(g.sum?'<details class="sum2"><summary><p>'+esc(g.sum)+'</p><span class="more">더 보기 ›</span></summary><p>'+esc(g.sum)+'</p></details>':'')});
+h+='<div class="dg2"><div class="dgL wsec" data-dg="'+d.slug+'">';
 const FL=stepFloor(g);
 h+=dgMapBlock(c,d,g,G3,S,KL);
-h+='</div><div class="dgR">';
+h+='</div><div class="dgR wsec">';
 let lastF=null;
 {const nO=S.filter(x=>x.kind==='obj').length;h+='<div class="tlh"><b>보스 동선</b><small>보스 '+B2.length+(nO?' · 물건 '+nO:'')+'</small><button class="btn sm ghost" data-a="stall" data-k="'+(S.some(x=>!ui.stopen[x.st.n])?1:0)+'">'+(S.some(x=>!ui.stopen[x.st.n])?'모두 펼치기':'모두 접기')+'</button></div><p class="legend ableg">'+['dz','int','dis','av','add'].map(t=>'<i class="abk k-'+t+'">'+ABK[t]+'</i>').join('')+'</p>'}
 h+='<div class="rlist tl2">'+S.map(x=>{const st=x.st,fb=x.fb;let r='';const f=FL[st.n];
@@ -3711,9 +3707,9 @@ if(!DGG)dggLoad();const me=myRole(c);const g=DGG&&DGG[d.slug];const st=g&&g.step
 const porOf=i=>{const s=st.find(x=>mbIdx(d.slug,x)===i);const nm=s?s.nm:G.b[i].ko;const bi=d.bosses.findIndex(x=>x.nm===nm);return bossImg(d,nm,bi)||npcThumb((wyBoss(d,nm)||{}).id)||''};
 const keys=G.b.map((b,i)=>'mb:'+d.slug+':'+i);const allOpen=keys.every(k=>ui.mfo&&ui.mfo[k]);
 let h='<div class="card ready2 mbtop"><div class="ready">'+mbRoles(me)+'<div class="mbhd"><b>📘 '+esc(G.s||'Method')+' 우두머리 공략</b><small>우두머리 '+G.b.length+'명 · '+RNM[me]+' 기준으로 내 일을 초록색으로 보여 줘요</small></div></div></div>';
-h+='<div class="tlh mbtl"><b>우두머리마다</b><small>눌러서 펼치기</small><button class="btn sm ghost" data-a="mball" data-k="'+d.slug+'">'+(allOpen?'모두 접기':'모두 펼치기')+'</button></div>';
+h+='<div class="wsec"><div class="tlh mbtl"><b>우두머리마다</b><small>눌러서 펼치기</small><button class="btn sm ghost" data-a="mball" data-k="'+d.slug+'">'+(allOpen?'모두 접기':'모두 펼치기')+'</button></div>';
 h+=G.b.map((b,i)=>mbCard(c,b,keys[i],'mb-'+d.slug+'-'+i,i+1,porOf(i),me)).join('');
-h+='<p class="mute src">'+esc(G.s||'Method')+' 던전 가이드'+(G.w?' ('+esc(G.w)+(G.d?' · '+mbDay(G.d):'')+')':'')+'를 우리 말로 짧게 옮겼어요 · 기술 이름은 한글로 옮긴 것이 있어요 · 패치로 달라질 수 있어요 · '+mLink(G.u,(G.s||'Method')+' 원문')+'</p>';
+h+='<p class="mute src">'+esc(G.s||'Method')+' 던전 가이드'+(G.w?' ('+esc(G.w)+(G.d?' · '+mbDay(G.d):'')+')':'')+'를 우리 말로 짧게 옮겼어요 · 기술 이름은 한글로 옮긴 것이 있어요 · 패치로 달라질 수 있어요 · '+mLink(G.u,(G.s||'Method')+' 원문')+'</p></div>';
 return h}
 function mbRaid(c){if(typeof D_MBS==='undefined'||!D_MBS.raid)return '';const K=Object.keys(MBRN).filter(k=>(D_MBS.raid[k]||[]).length);if(!K.length)return '';
 const rk=K.includes(ui.mbr)?ui.mbr:K[0];const me=myRole(c);let body='<div class="chips wr rlsl">'+K.map(k=>'<button class="chip'+(k===rk?' on':'')+'" data-a="mbr" data-k="'+k+'" aria-pressed="'+(k===rk)+'">'+esc(MBRN[k][0])+' <small>'+D_MBS.raid[k].length+'</small></button>').join('')+'</div>';
@@ -3732,7 +3728,7 @@ const LS=rdLootSum(c,ri);
 let h='<div class="wrap"><div class="dhero2 rhero">'+rdImg(rk,1)+'<div class="dt"><h2>'+esc(r.n||m[0])+'</h2><small>'+esc(r.en||m[1])+'</small><div class="meta"><span class="pill lvp">Lv 60</span><span class="pill">⚔️ '+(r.p?r.p+'인 ':'')+'공격대</span>'+(r.loc?'<span class="pill"><span class="ic" style="background-image:url('+ICO('inv_misc_map_01')+')"></span>'+esc(r.loc)+'</span>':'')+'<span class="pill"><span class="ic" style="background-image:url('+ICO('inv_misc_bone_humanskull_01')+')"></span>보스 '+rdNb(rk)+'</span></div></div></div>';
 const T=[...(hasMB?[['guide','inv_misc_map02','공략',''],['boss','inv_misc_bone_humanskull_01','보스','']]:[]),['loot','inv_misc_bag_10','템',LS.nG?'⭐'+LS.nG:'']];
 const rt=T.some(x=>x[0]===ui.rtab)?ui.rtab:T[0][0];if(rt!=='loot'&&!MB)mbLoad();
-h+='<div class="tabs3'+(T.length===2?' t2':'')+'">'+T.map(x=>'<button class="'+(rt===x[0]?'on':'')+'" data-a="rtab" data-k="'+x[0]+'"><span class="ic" style="background-image:url('+ICO(x[1])+')"></span>'+x[2]+(x[3]?' <em>'+x[3]+'</em>':'')+'</button>').join('')+'</div>';
+h+=medRow(T.map(x=>[x[0],x[1],x[2],x[3]?String(x[3]).replace('⭐',''):'']),rt,'rtab','tabs3'+(T.length===2?' t2':''));
 if(rt==='guide')return h+rdGuide(c,rk,ri)+'</div>';
 if(rt==='boss')return h+rdBoss(c,rk)+'</div>';
 return h+rdLoot(c,rk,ri)+'</div>'}
@@ -3804,13 +3800,14 @@ const cls='drr'+((it&&!e.use)||(e.tk&&!e.tk.mine)?' no':'')+(mk?' mk':'');const 
 return it?'<button class="'+cls+'" data-a="info" data-k="'+it.id+'">'+inner+'</button>':'<div class="'+cls+'">'+inner+'</div>'};
 return mFold('rddr:'+rk+':'+x.bi,'<b>🎲 드랍 테이블</b> <small class="mute">'+E.length+'개 · 떨어질 확률 높은 순</small>','<div class="drt">'+E.map(row).join('')+'</div>','rdfo')};
 let h='';
+h+='<div class="wsec wloot"><div class="tlh"><b>우두머리마다 나오는 템</b></div>';
 if(top)h+='<button class="lsum" data-a="cmpq" data-k="'+top.b.s+':'+top.it.id+'">'+itIcon(top.it)+'<span class="m"><b class="q'+top.it.q+'">'+esc(top.it.nm)+'</b><small>이 레이드 최고 · '+esc(bossOf(top))+' · '+esc(SL_KO[top.it.sl]||'')+'</small>'+(why(top.it,top.b)?'<small class="why">'+esc(why(top.it,top.b))+' 덕분</small>':'')+'</span><span class="g">+'+Math.round(top.b.g)+'</span></button>';
 h+='<div class="rdsm"><span><b>🎟 '+nT1+'</b><small>내 T1 증표</small></span><span><b>⬆ '+nUp+'</b><small>지금보다 좋은 템</small></span><span><b>❔ '+nUnk+'</b><small>능력치 미공개 내 템</small></span></div>';
 if(nT1)h+=t1Go(c,c.cls,my,ST);
 h+='<div class="flt2">'+[['good','⭐ 챙길 것 '+nG],['mine','내 것 전부 '+nM],['all','전부 '+all.length]].map(x=>'<button class="'+(lf===x[0]?'on':'')+'" data-a="rlf" data-k="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>';
 h+=B.map(x=>{const show=lf==='good'?x.good:lf==='mine'?x.mine:x.E.slice().sort((p,q)=>val(q)-val(p)||(x.mine.includes(q)-x.mine.includes(p)));const t1=x.good.filter(e=>e.tk&&e.tk.mine);
 return '<div class="bs2"><div class="h"><span class="por">🐉</span><span class="m"><b>'+esc(x.b.n)+'</b><small>'+(x.g?(x.o+1)+'번째 · ':'')+'드랍 '+x.E.length+(t1.length?' · 🎟 내 T1 '+esc(t1.map(e=>(e.o&&e.o.t)||'').join('·')):'')+'</small></span><span class="cnt'+(x.good.length?'':' none')+'">'+(x.good.length?'챙길 것 '+x.good.length:'챙길 것 없음')+'</span></div>'
-+(show.length?'<div class="dgg2">'+show.map(tile).join('')+'</div>':'')+drTab(x)+(x.g?'<button class="lnk mbgo2" data-a="mbrgo" data-k="'+x.g[0]+':'+x.g[1]+'">⚔️ 이 우두머리 공략 보기 ›</button>':'')+'</div>'}).join('');
++(show.length?'<div class="dgg2">'+show.map(tile).join('')+'</div>':'')+drTab(x)+(x.g?'<button class="lnk mbgo2" data-a="mbrgo" data-k="'+x.g[0]+':'+x.g[1]+'">⚔️ 이 우두머리 공략 보기 ›</button>':'')+'</div>'}).join('')+'</div>';
 h+='<div class="card ktip kmeth krl rdloot">'+t1How(c)+mFold('rdall:'+rk,'<b>📋 부위별로 전부 보기</b> <small class="mute">머리·어깨·반지… 부위마다</small>',raidLoot(c,c.cls,ri))
 +'<button class="lnk rlgo" data-a="mgo" data-k="gear:raid">내 특성 적중 목표 · 레이드 전 BiS는 장비 탭 「레이드」 ›</button>'
 +'<p class="mute src">⬆ = 지금 낀 장비와 비교한 점수(템 탭과 같은 기준) · 능력치가 아직 안 나온 템은 점수가 없어요 · '+(R.note?esc(R.note)+' · ':'')+'Method 1페이즈 레이드 전리품('+esc(R.d)+') · 🎲 떨어질 확률은 Wowhead 이용자들이 모은 값'+(R.drs?'('+esc(R.drs.d)+')':'')+'이라 조금씩 달라져요 · 📦 상자 = 우두머리를 잡으면 나오는 상자에서 · '+mLink(R.u)+'</p></div>';
@@ -3818,9 +3815,9 @@ return h}
 function rdBoss(c,rk){if(!MB)return mbWait();const G=(MB.raid||{})[rk];if(!G)return '<p class="empty-st">이 레이드는 Method 공략이 아직 없어요.</p>';const me=myRole(c);
 const keys=G.b.map((b,i)=>'mbr:'+rk+':'+i);const allOpen=keys.every(k=>ui.mfo&&ui.mfo[k]);
 let h='<div class="card ready2 mbtop"><div class="ready">'+mbRoles(me)+'<div class="mbhd"><b>📘 Method 우두머리 공략</b><small>우두머리 '+G.b.length+'명 · '+RNM[me]+' 기준으로 내 일을 초록색으로 보여 줘요</small></div></div></div>';
-h+='<div class="tlh mbtl"><b>우두머리마다</b><small>눌러서 펼치기</small><button class="btn sm ghost" data-a="mball" data-k="raid:'+rk+'">'+(allOpen?'모두 접기':'모두 펼치기')+'</button></div>';
+h+='<div class="wsec"><div class="tlh mbtl"><b>우두머리마다</b><small>눌러서 펼치기</small><button class="btn sm ghost" data-a="mball" data-k="raid:'+rk+'">'+(allOpen?'모두 접기':'모두 펼치기')+'</button></div>';
 h+=rdOrd(G).map((i,n)=>mbCard(c,G.b[i],keys[i],'mbr-'+rk+'-'+i,n+1,rbPor(G.b[i]),me,'🐉')).join('');
-return h+'<p class="mute src">Method 레이드 우두머리 글을 우리 말로 짧게 옮겼어요 · 우두머리 한글 이름은 와포 한글 도감 · 패치로 달라질 수 있어요 · '+mLink(G.u)+'</p>'}
+return h+'</div><p class="mute src">Method 레이드 우두머리 글을 우리 말로 짧게 옮겼어요 · 우두머리 한글 이름은 와포 한글 도감 · 패치로 달라질 수 있어요 · '+mLink(G.u)+'</p>'}
 function mbRaidIdx(r,b){const rk=Object.keys(MBRN).find(k=>MBRN[k][1]===r.en||MBRN[k][0]===r.n);const L=rk&&typeof D_MBS!=='undefined'&&D_MBS.raid&&D_MBS.raid[rk];if(!L)return null;const i=L.findIndex(x=>mbNz(x)===mbNz(b.en||b.n));return i>=0?[rk,i]:null}
 function bossTacOnly(g){return '<ol class="route">'+Object.entries(g.boss).map(([nm,b],i)=>'<li class="rs boss"><span class="no">'+(i+1)+'</span><div class="rb2"><div class="rt3"><b>'+esc(nm)+'</b></div>'+(b.tac?'<ul class="roles">'+roleLines(b.tac)+'</ul>':'')+'</div></li>').join('')+'</ol>'}
 function dgQBanner(c,d){const S=dgState(c,d);if(!S.Q.length)return '';const notTaken=S.Q.filter(q=>dqPick(c,d,q)).length;
@@ -3843,18 +3840,19 @@ const qrUps=[];{const S=new Set();dqOf(c,d).forEach(q=>(q.rw||[]).forEach(id=>{c
 const nU=dgGood(c,d).length;
 const DS=dgState(c,d);const pcN=DS.left.filter(q=>!(c.ql||{})[q.id]&&preChain(q.id,c).some(i=>!mqDone(c,QDB.get(i)))).length;
 let h='<div class="wrap"><div class="dhero2"><img src="'+DG_IMG(d.slug)+'" alt="" onerror="this.remove()"><div class="dt"><h2>'+esc(d.ko)+'</h2><small>'+esc(d.en)+'</small><div class="meta"><span class="pill lvp">Lv '+d.lo+'–'+d.hi+'</span>'+(d.soon?'<span class="pill soonp">🚧 개방 예정</span>':'')+(d.loc?'<span class="pill"><span class="ic" style="background-image:url('+ICO('inv_misc_map_01')+')"></span>'+esc(d.loc)+'</span>':'')+'<span class="pill"><span class="ic" style="background-image:url('+ICO('inv_misc_bone_humanskull_01')+')"></span>보스 '+ (d.bosses.length||order.filter(x=>x!=='기타').length)+'</span></div></div></div>';
-const dt=ui.dtab==='boss'&&!mbHas(d.slug)?'route':ui.dtab||'route'; if(dt==='boss'&&!MB)mbLoad(); h+=(dt==='quest'?'':dgQBanner(c,d))+spCard(c,d);
-h+='<div class="tabs3'+(mbHas(d.slug)?' t4':'')+'">'+[['route','inv_misc_map02','공략',''],...(mbHas(d.slug)?[['boss','inv_misc_bone_humanskull_01','보스','']]:[]),['loot','inv_misc_bag_10','템',nU?'⭐'+nU:''],['quest','inv_misc_note_01','퀘스트',(()=>{const lf=DS.left.length; return !DS.Q.length?'':!lf?'✓':'<span class="bl">남은 </span>'+lf})(),(()=>{const lf=DS.left.length;return lf?'남은 퀘스트 '+lf+'개'+(pcN?' · 앞 연계가 필요한 퀘스트 '+pcN+'개':''):''})()]].map(x=>'<button class="'+(dt===x[0]?'on':'')+'" data-a="dtab" data-k="'+x[0]+'"><span class="ic" style="background-image:url('+ICO(x[1])+')"></span>'+x[2]+(x[3]!==''?' <em'+(x[4]?' title="'+x[4]+'"':'')+'>'+x[3]+'</em>':'')+'</button>').join('')+'</div>';
-if(dt==='route')return h+dgRoute(c,d,dgTargets(c,d,dt))+'</div>';
-if(dt==='boss')return h+dgBoss(c,d)+'</div>';
+const dt=ui.dtab==='boss'&&!mbHas(d.slug)?'route':ui.dtab||'route'; if(dt==='boss'&&!MB)mbLoad(); const wd=innerWidth>=1160;const QB=dt==='quest'?'':dgQBanner(c,d),SP=spCard(c,d);
+h+=medRow([['route','inv_misc_map02','공략',''],...(mbHas(d.slug)?[['boss','inv_misc_bone_humanskull_01','보스','']]:[]),['loot','inv_misc_bag_10','템',nU||'',nU?'내게 좋은 템 '+nU+'개':''],['quest','inv_misc_note_01','퀘스트',!DS.Q.length?'':DS.left.length||'✓',DS.left.length?'남은 퀘스트 '+DS.left.length+'개'+(pcN?' · 앞 연계가 필요한 퀘스트 '+pcN+'개':''):'']],dt,'dtab','tabs3'+(mbHas(d.slug)?' t4':''))+(wd?QB+'\u0003':'');const TL=wd?SP:QB+SP,TW=TL?wwin({c:'np wpre',t:'같이 챙길 것',b:TL}):'';
+if(dt==='route'){const R=dgRoute(c,d,dgTargets(c,d,dt));return h+(R.includes('\u0004')?R.replace('\u0004',()=>TL):TW+R)+'</div>'}
+if(dt==='boss')return h+dgBoss(c,d)+TW+'</div>';
 if(dt==='quest'){const outN=DS.Q.filter(q=>dqPick(c,d,q)).length;const inN=DS.left.filter(q=>(dqIn(q)||!q.start)&&!(c.ql||{})[q.id]).length;const dn=DS.done.length;const nLg=dqOf(c,d).filter(q=>!dqIsDone(c,q)&&(c.ql||{})[q.id]).length,nRd=dqOf(c,d).filter(q=>!dqIsDone(c,q)&&(c.ql||{})[q.id]===2).length;
 if(dqOf(c,d).length)h+='<div class="qtop"><span class="ic" style="background-image:url('+ICO('inv_misc_note_01')+')"></span><span class="m"><b>'+(outN?'미리 받아 갈 퀘스트 '+outN+'개':DS.all?'던전 퀘스트 다 했어요':inN?'던전 안에서 받는 퀘스트':'지금 미리 받아 갈 퀘스트는 없어요')+'</b><small>'+[outN?'던전 들어가기 전에 받아 두세요':DS.all?'':inN?'들어가서 받아요':'',PV?(n=>n?'안에서 반납 '+n+'개(나오기 전에)':'')(dqOf(c,d).filter(q=>!dqIsDone(c,q)&&dqRetIn(q,d)).length):'',nLg?'🎒 퀘스트창에 '+nLg+'개'+(nRd?'(반납 가능 '+nRd+')':''):''].filter(Boolean).join(' · ')+'</small></span><span class="ok">끝냄 '+dn+'/'+DS.Q.length+'</span></div>'+(c.imported?'<p class="dqsync">🎮 게임에서 불러온 기록으로 표시했어요 · '+armAgo(c.imported.t)+' 불러옴</p>':'');
-h+=(dqOf(c,d).length?dqPrep(c,d)+dqFlt(c,d)+'<div class="card">'+dqList(c,d)+'</div>'+dqGuide(c,d)+dqFold(c,d):'<p class="empty-st">이 던전 퀘스트가 없어요.</p>');return h+'</div>'}
+h+=(dqOf(c,d).length?dqPrep(c,d)+dqFlt(c,d)+'<div class="wsec wdq"><div class="tlh"><b>던전 퀘스트</b><small>끝냄 '+dn+'/'+DS.Q.length+'</small></div>'+dqList(c,d)+'</div>'+dqGuide(c,d)+dqFold(c,d):'<p class="empty-st">이 던전 퀘스트가 없어요.</p>');return h+TW+'</div>'}
 if(false)h+='<div class="card"><h3>📜 퀘스트 '+d.q.length+'개</h3>'+dqList(c,d)+'</div>';
 const lf=ui.lf||'good';const why=(it,b,cc)=>{cc=cc||c;const cur=eqIt(cc,b.s);const w=wOf(cc);return Object.keys(it.st).filter(k=>STAT_KO[k]&&(w[k]||0)>0&&!SHDUP(k,it.st)).map(k=>[k,(it.st[k]||0)-((cur&&cur.st[k])||0)]).filter(x=>x[1]>0).sort((x,y)=>y[1]*(w[y[0]]||0)-x[1]*(w[x[0]]||0)).slice(0,2).map(([k,v])=>STAT_KO[k].replace('무기 초당 공격력','DPS')+' +'+(k==='dps'?v.toFixed(1):Math.round(v))).join(' · ')};
 const top=myUps.slice().sort((x,y)=>y.b.g-x.b.g)[0];const bossOf=it=>{const s2=it.src.map(i=>SRC[i]).find(z=>z&&z.k===0&&z.dg===d.slug);return s2?s2.boss:''};
 const top2=C2?myUps2.slice().sort((x,y)=>y.b.g-x.b.g)[0]:null;const spN=id=>(((D_CLS[c.cls]||{}).specs||[]).find(x=>x.id===id)||{}).name||id;
 const lsum=(t,cc,lab)=>'<button class="lsum" data-a="cmpq" data-k="'+t.b.s+':'+t.it.id+(C2?':'+cc.spec:'')+'">'+itIcon(t.it)+'<span class="m"><b class="q'+t.it.q+'">'+esc(t.it.nm)+'</b><small>'+esc(lab)+' · '+esc(bossOf(t.it)||'몹 드랍')+' · '+esc(SL_KO[t.it.sl]||'')+((t.it.lv||0)>cc.lv?' · '+t.it.lv+'레벨부터':'')+drpTag(t.it.id)+'</small>'+(why(t.it,t.b,cc)?'<small class="why">'+esc(why(t.it,t.b,cc))+' 덕분</small>':'')+'</span><span class="g">+'+Math.round(t.b.g)+'</span></button>';
+h+='<div class="wsec wloot"><div class="tlh"><b>보스마다 나오는 템</b></div>';
 if(top)h+=lsum(top,c,C2?(top2&&top2.it.id===top.it.id?'두 특성 다 이 던전 최고':spN(c.spec)+' 최고'):'이 던전 최고');
 if(top2&&!(top&&top2.it.id===top.it.id))h+=lsum(top2,C2,spN(C2.spec)+' 최고');
 h+='<div class="flt2">'+[['good',(C2?'⭐ 두 특성 좋은 것 ':'⭐ 내게 좋은 것 ')+nU+(()=>{ const n=new Set([...myUps,...myUps2,...qrUps].filter(x=>(x.it.lv||0)>c.lv).map(x=>x.it.id)).size;return n&&n<nU?' (지금 '+(nU-n)+')':n&&n===nU?' (다 레벨 오르면)':''})()],['all','전부 '+ new Set([...items.map(it=>it.id),...dqOf(c,d).flatMap(q=>(q.rw||[]).filter(id=>IT.get(id)))]).size]].map(x=>'<button class="'+(lf===x[0]?'on':'')+'" data-a="lf" data-k="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>';
@@ -3867,20 +3865,22 @@ return [['🔁 두 특성 다',A,null],[spN(c.spec)+'용',P,c],[spN(C2.spec)+'�
 const isG=it=>!!(gs(it,1)||gs(it,2));
 const gB=it=>Math.max((gs(it,1)||{g:0}).g,(gs(it,2)||{g:0}).g);
 const B=order.map((nm,i)=>{const its=byBoss[nm]||[];const good=its.filter(isG).sort((x,y)=>gB(y)-gB(x));return {nm,i,its,good}});
-h+=B.map(x=>{const show=lf==='all'?x.its.slice().sort((p,q)=>(x.good.includes(q)-x.good.includes(p))||(usable(q,c)-usable(p,c))):x.good;
+const bRow=x=>{const show=lf==='all'?x.its.slice().sort((p,q)=>(x.good.includes(q)-x.good.includes(p))||(usable(q,c)-usable(p,c))):x.good;
 const bi=d.bosses.findIndex(b=>b.nm===x.nm);const im=x.nm==='기타'?'':(bossImg(d,x.nm,bi)||npcThumb((wyBoss(d,x.nm)||{}).id));
 return '<div class="bs2"><div class="h"><span class="por"'+(im?' style="background-image:url('+im+'),url('+ICO('inv_misc_bone_humanskull_01')+')"':'')+'>'+(im?'':'👹')+'</span><span class="m"><b>'+esc(x.nm==='기타'?'보스 외 드랍':x.nm)+(kdBoss(c,d,x.nm)?' <em class="kdm">✓ 잡음</em>':'')+'</b><small>'+(bi>=0?(bi+1)+'번째 보스 · ':'')+'드랍 '+x.its.length+'</small></span><span class="cnt'+(x.good.length?'':' none')+'">'+(x.good.length?'좋은 템 '+x.good.length:'좋은 템 없음')+'</span></div>'
-+(show.length?(lf==='all'||!C2?'<div class="dgg2">'+show.map(it=>tile(it)).join('')+'</div>':grpH(show)):'')+'</div>'}).join('');
++(show.length?(lf==='all'||!C2?'<div class="dgg2">'+show.map(it=>tile(it)).join('')+'</div>':grpH(show)):'')+'</div>'};
+const B0=lf==='all'?[]:B.filter(x=>!x.good.length);h+=B.filter(x=>!B0.includes(x)).map(bRow).join('');const BN=B0.length?'<details class="mrp" data-tg="lno"'+(ui.lno?' open':'')+'><summary>좋은 템 없는 보스 '+B0.length+'<i class="wgo dn"></i></summary>'+B0.map(bRow).join('')+'</details>':'';
 {const QR=dqOf(c,d).map(q=>({q,its:q.rw.map(id=>IT.get(id)).filter(Boolean),oth:q.rw.filter(id=>!IT.get(id)&&D_RWNM[id]).map(id=>D_RWNM[id])})).filter(x=>x.its.length||x.oth.length);
 if(QR.length){const gd=it=>{if(C2)return isG(it)?gB(it):0;if(!usable(it,c))return 0;const b=bestSlot(it,c);return b&&b.g>.01?b.g:0};const nG=QR.reduce((n,x)=>n+x.its.filter(gd).length,0);
 h+='<div class="bs2 dqr"><div class="h"><span class="por">📜</span><span class="m"><b>던전 퀘스트 보상</b><small>퀘스트 '+QR.length+'개 · 하나 골라 받는 건 「택1」</small></span><span class="cnt'+(nG?'':' none')+'">'+(nG?'좋은 템 '+nG:'좋은 템 없음')+'</span></div>'
 +QR.map(x=>{const show=lf==='all'?x.its:x.its.filter(gd);if(!show.length&&!(lf==='all'&&x.oth.length))return '';return '<p class="dqrn">'+(dqIsDone(c,x.q)?'✅ ':'')+esc(x.q.nm)+(x.q.choose&&x.its.length+x.oth.length>1?' <em>택1</em>':'')+(x.q.lv>0?' <span class="mute">Lv '+x.q.lv+'</span>':'')+'</p>'+(show.length?(lf==='all'||!C2?'<div class="dgg2">'+show.map(it=>tile(it)).join('')+'</div>':grpH(show)):'')+(x.oth.length?'<p class="dqro">🎁 '+x.oth.map(esc).join(' · ')+'</p>':'')}).join('')+'</div>'}}
+h+=BN+'</div>';
 h+=ddBlock(c,d);
 const W=wyOf(d);if(!WY)wyLoad();
 if(W&&W.trash&&W.trash.length){const T=W.trash;
 h+='<details class="trash2"><summary>🗡️ 그 밖의 몹 드랍 '+T.length+'<span class="ics">'+T.slice(0,4).map(t=>{const it=IT.get(t[0]);return it?itIcon(it):''}).join('')+'</span><i>›</i></summary><div class="sb">'+T.map(t=>{const it=IT.get(t[0]);return it?dropLine(c,it)+(t[6]?'<p class="wysrc">↳ '+esc(t[6])+'</p>':''):'<div class="wyit q'+t[4]+'"><b>'+esc(t[1])+'</b><span>'+esc([t[2],t[3]?'iLv '+t[3]:'',t[6]].filter(Boolean).join(' · '))+'</span></div>'}).join('')+'</div></details>'}
 h+='<p class="note"><a href="https://forg.gg/forever/dungeons/'+d.slug+'" target="_blank" rel="noopener">forg.gg에서 지도·보스 공략 보기 ↗</a>'+(W?' · <a href="https://wythic.com/ko/forever/dungeons/'+W.id+'" target="_blank" rel="noopener">wythic.com에서 보기 ↗</a>':'')+'</p>';
-return h+'</div>'}
+return h+TW+'</div>'}
 function kdBoss(c,d,nm){const KL=killOf(c,d.slug);if(KL[nm])return true;const g=DGG&&DGG[d.slug];if(!nm||nm==='기타'||!g||!g.steps||g.steps.some(st=>st.nm===nm))return false;
 return g.steps.some(st=>KL[st.nm]&&(String(st.nm).split(/[()·,]/).map(t=>t.trim()).some(t=>t.length>=2&&(nm.includes(t)||t.includes(nm)))||String(st.note||'').split(/(?<=[.!?])\s+/).some(se=>/함께/.test(se)&&se.includes(nm))))}
 function picoOf(t){const P=(typeof PICO!=='undefined'&&PICO)||{};return P[pnm(t)]||''}
@@ -3907,13 +3907,17 @@ const wait=!AHCR||!ENCH;
 if(!G.length)return '<p class="pfrnone">'+(wait?'자료를 불러오는 중이에요…':'「'+esc(q)+'」에 맞는 도안·마부·재료가 없어요 · 짧게 쳐 보세요')+'</p>';
 return '<div class="pfrcn pfscn"><span>🔎 「'+esc(q)+'」 '+tot+'개</span>'+pfSortBtn()+'</div>'
 +G.map((g,i)=>'<details class="pfsg"'+(i===0||g.n<=6||G.length<=2?' open':'')+'><summary>'+pIco(g.P.id)+'<b>'+esc(g.P.ko)+'</b><em>'+g.n+'</em><i class="pfra">⌄</i></summary><div class="pfsgl">'+g.h+(g.cut?'<p class="pfrnone">'+g.cut+'개 더 있어요 · 더 길게 쳐 보세요</p>':'')+'</div></details>').join('')}
-function klass(c0){if((c0.lv||1)>=40&&ui.dsp==='2'&&!dspOn(c0)){const r=c0;return '<div class="wrap"><div class="khead" style="--cc:'+CINFO[r.cls][1]+'">'+clsIcon(r.cls,1)+'<div class="kt"><b>'+esc(CINFO[r.cls][0])+'</b><span>이중 특성 · 레벨 '+r.lv+'</span></div></div><div class="gopt">'+dspSeg(r)+'</div>'+dspPick(r)+'</div>'}
+function klass(c0){if((c0.lv||1)>=40&&ui.dsp==='2'&&!dspOn(c0)){const r=c0;return '<div class="wrap">'+wwin({c:'kwin',p:icBg(ICO('classicon_'+r.cls),'wwp'),t:esc(CINFO[r.cls][0]),r:'<span class="wsp">이중 특성 · '+r.lv+'</span>',b:'<div class="kdsp">'+dspSeg(r)+'</div>'})+dspPick(r)+'</div>'}
 const c=dspView(c0);const C=D_CLS[c.cls],sp=specOf(c),L=c.lv,sec=CSEC.some(x=>x[0]===ui.csec)?ui.csec:'tal';
 const role=ROLE[c.cls+'/'+c.spec]||'';
-let h='<div class="wrap'+(sec==='log'?' klog':'')+'"><div class="khead" style="--cc:'+CINFO[c.cls][1]+'">'+clsIcon(c.cls,1)+'<div class="kt"><b>'+esc(CINFO[c.cls][0])+'</b><span>'+esc(sp.name)+' · '+(RLEMO[role]||'')+' '+esc(role)+' · 레벨 '+L+'</span></div></div>';
-if((c0.lv||1)>=40)h+='<div class="gopt kdsp">'+dspSeg(c)+(c0.dsAct&&dspOn(c0)?'<small class="mute">게임에서 지금 쓰는 특성: '+c0.dsAct+'번</small>':'')+'</div>';
-h+='<div class="kspec">'+C.specs.map(s=>{const r=ROLE[c.cls+'/'+s.id]||'';return '<button class="'+(s.id===c.spec?'on':'')+'" data-a="spec" data-k="'+s.id+'"><span class="ic" style="background-image:url('+ICO(s.icon)+')"></span><b>'+esc(s.name)+'</b><small>'+(RLEMO[r]||'')+' '+esc(r)+'</small></button>'}).join('')+'</div>';
-h+='<div class="ksec">'+CSEC.map(x=>'<button class="'+(sec===x[0]?'on':'')+'" data-a="csec" data-k="'+x[0]+'">'+gic(x[0]==='tal'?((sp&&sp.icon)||'ability_marksmanship'):x[1],'lg')+'<span>'+x[2]+'</span></button>').join('')+'</div>';
+const tn=(()=>{if(L<10)return '특성은 10레벨부터 찍어요';const st=(sp&&sp.steps)||[],T=k=>C.talents[k]?C.talents[k][0]:'';const M=c.tal&&c.tal.cls===c.cls&&c.tal.r&&Object.keys(c.tal.r).length?c.tal.r:null;
+if(M){const fr=L-9-Object.values(M).reduce((a,b)=>a+b,0);if(fr<=0)return '특성 '+(L-9)+'점 다 찍었어요';const nx=st.find(x=>x[0]<=L&&(M[x[1]]||0)<x[2]&&C.talents[x[1]]);return '특성 '+fr+'점 남음'+(nx?' · 다음 「'+T(nx[1])+'」':'')}
+const s1=st.find(x=>x[0]===L&&C.talents[x[1]]);return s1?'이번 레벨에 찍을 것 「'+T(s1[1])+'」':'레벨 '+L+' · 특성 '+(L-9)+'점'})();
+let h='<div class="wrap'+(sec==='log'?' klog':'')+'">'+wwin({c:'kwin',p:sp&&sp.icon?icBg(ICO(sp.icon),'wwp'):icBg(ICO('classicon_'+c.cls),'wwp'),t:esc(sp.name)+' <span style="color:'+CINFO[c.cls][1]+'">'+esc(CINFO[c.cls][0])+'</span>',r:'<span class="wsp">'+(RLEMO[role]||'')+' '+esc(role)+' · '+L+'</span>',
+b:((c0.lv||1)>=40?'<div class="kdsp">'+dspSeg(c)+(c0.dsAct&&dspOn(c0)?'<small class="mute">게임에서 지금 쓰는 특성: '+c0.dsAct+'번</small>':'')+'</div>':'')
++'<div class="kspec">'+C.specs.map(s=>{const r=ROLE[c.cls+'/'+s.id]||'';return '<button class="'+(s.id===c.spec?'on':'')+'" data-a="spec" data-k="'+s.id+'"><span class="ic" style="background-image:url('+ICO(s.icon)+')"></span><b>'+esc(s.name)+'</b><small>'+(RLEMO[r]||'')+' '+esc(r)+'</small></button>'}).join('')+'</div>'
++(sec==='tal'?'<p class="ktn">'+esc(tn)+'</p>':'')});
+h+=medRow(CSEC.map(x=>[x[0],x[0]==='tal'?((sp&&sp.icon)||'ability_marksmanship'):x[1],x[2],'']),sec,'csec','kmed');
 if(sec==='tal')h+=talView(c,C,sp,L);
 if(sec==='rot'){const blk=(t,arr,sub)=>arr.length?'<div class="card krot"><h3>'+t+'</h3>'+(sub?'<p class="note">'+sub+'</p>':'')+arr.map(r=>'<div class="rot2"><div class="w"><i>'+rotEmo(r[0])+'</i>'+esc(r[0])+'</div><div class="v">'+rotHtml(C,r[1],L)+'</div></div>').join('')+'</div>':'';
 const op=sp.open;const opH=op&&op.open&&op.open.length?'<div class="card krot kopen"><h3>'+(role==='치유'?'💚 보스전 치유 순서':role==='탱커'?'🛡️ 보스전 탱킹 여는 법':'⚔️ 딜 사이클 여는 법')+' <small>보스 · 60레벨 기준'+(L<60&&/\[[^\]@]+@(\d+)/.test(op.open.join(' ')+(op.pre||'')+(op.cd||''))&&[op.pre||'',op.cd||''].concat(op.open).some(t=>[...t.matchAll(/@(\d+)/g)].some(m=>+m[1]>L))?' · 흐린 기술은 '+L+'레벨엔 아직 없어요':'')+'</small></h3>'+(op.pre?'<p class="kpre"><b>시작 전</b> '+rotHtml(C,op.pre,L)+'</p>':'')+'<ol class="kop">'+op.open.map(t=>'<li>'+rotHtml(C,t,L)+'</li>').join('')+'</ol>'+(op.cd?'<p class="kcd"><b>큰 기술</b> '+rotHtml(C,op.cd,L)+'</p>':'')+(op.src?'<p class="mute src">'+esc(op.src)+(op.chk?' · '+(+op.chk.slice(5,7))+'/'+(+op.chk.slice(8))+' 다시 확인':'')+'</p>':'')+'</div>':'';
@@ -4113,7 +4117,7 @@ function pfChH(S,sk){const X=S&&S[8];if(!X||!X.co)return '';const k=Math.max(sk,
 return '<span class="pfch '+cl+'">'+({o:'주황 · 만들 때마다 1점',y:'노랑 · 1점에 약 '+(1/p).toFixed(1)+'번',g:'초록 · 1점에 약 '+(1/p).toFixed(1)+'번',x:'회색 · 안 올라요'}[cl]||'')+'</span>'}
 function pfView(c){const P0=PROFS.find(p=>p.id===ui.pf)||PROFS.find(p=>(c.profs||[]).includes(p.ko))||PROFS[0];const P=pfRoute(P0);const HM=typeof PROFS_M!=='undefined'&&PROFS_M[P0.id];
 const mine=PROFS.filter(p=>(c.profs||[]).includes(p.ko)||pfSk(c,p).has);
-let h=(mine.length?'':pfFirst(c))+'<div class="kprof">'+PGRP.map(([g,ids])=>'<div class="kpg"><span class="kpl">'+g+'</span><div class="kpb">'+ids.map(id=>PROFS.find(p=>p.id===id)).filter(Boolean).map(p=>{const S=pfSk(c,p);return '<button class="'+(P&&p.id===P.id?'on':'')+'" data-a="pf" data-k="'+p.id+'">'+pIco(p.id)+esc(p.ko)+(S.has?'<em class="pfn">'+S.v+'</em>':(c.profs||[]).includes(p.ko)?' ★':'')+'</button>'}).join('')+'</div></div>').join('')+'</div>';
+let h=(mine.length?'':pfFirst(c))+'<div class="pmed">'+PGRP.map(([g,ids])=>ids.map((id,i)=>{const p=PROFS.find(p=>p.id===id);if(!p)return '';const S=pfSk(c,p),my=S.has||(c.profs||[]).includes(p.ko);return '<button class="'+(p.id===P0.id ?'on':'')+(my?' my':'')+(g==='보조'&&!i?' sp':'')+'" data-a="pf" data-k="'+p.id+'" title="'+g+'"><span class="rg" style="--p:'+(S.has?Math.round((S.v||0)/3):0)+'">'+pIco(p.id)+'</span><span>'+esc(p.ko)+'</span>'+(S.has?'<b class="medn">'+S.v+'</b>':my?'<b class="medn">★</b>':'')+'</button>'}).join('')).join('')+'</div>';
 const S=pfSk(c,P);const sk=S.v||0;const cap=pfCap(sk,S.mx);const ri=PF_CAP.indexOf(cap);const RK=PROF_RANK[Math.max(0,ri)];const myp=(c.profs||[]).includes(P.ko);
 h+='<div class="qwin pfw"><div class="pfwl"><div class="pfh">'+pIco(P.id)+'<span class="m"><b>'+esc(P.ko)+'</b><small>'+(S.has?esc(RK[0])+' 등급 · '+(S.g&&S.g>=S.m?'게임에서 불러옴':'직접 넣음'):'숙련도를 넣으면 지금 할 단계를 골라 줘요')+'</small></span>'
 +'<button class="btn sm '+(myp?'':'ghost')+' mypb" data-a="myprof" data-k="'+esc(P.ko)+'">'+(myp?'★ 내 것':'☆ 내 것으로')+'</button></div>'
