@@ -1936,7 +1936,7 @@ let ENCH=null,ENCH_LD=false;
    data/wcl.json = tools/wcl/top.py 가 매주 공식 API로 받은 레이드 우두머리 순위 100명씩의 비율(이름·서버 없음) → build.py _wcl 이 앱 번호로 바꿈
    s[직업/특성]: n 사람 수 · t 특성{top 똑같은 빌드 위 셋, has 특성마다 [%, 점수]} · g 칸마다 장비 [번호,%] · e 칸마다 마부 [주문, 강화템, %] · c 싸움 시작 때 도핑 · u 레이드 한 번에 쓴 것 [번호들, %, 개수] */
 let WCL=null,WCL_LD=false;
-function wclLoad(force){if(WCL||WCL_LD||!D_VER.wcl||D_VER.wcl==='0'||!dTry('wcl',force))return;WCL_LD=true;dGet('data/wcl.json?v='+D_VER.wcl,'json').then(j=>{WCL=j&&j.s?j:{s:{}};WCL_LD=false;delete DERR.wcl;if(me())rerender(true)}).catch(()=>{WCL_LD=false;DERR.wcl=Date.now()})}
+function wclLoad(force){if(WCL||WCL_LD||!D_VER.wcl||D_VER.wcl==='0'||!dTry('wcl',force))return;WCL_LD=true;dGet('data/wcl.json?v='+D_VER.wcl,'json').then(j=>{WCL=j&&j.s?j:{s:{}};for(const W of Object.values(WCL.s)){const K=W.kr&&W.kr.t&&W.kr.t.top[0];if(K&&!W.t.top.some(x=>x[2]))W.t.top.push([K[0],K[1],'kr'])}WCL_LD=false;delete DERR.wcl;if(me())rerender(true)}).catch(()=>{WCL_LD=false;DERR.wcl=Date.now()})}
 /* 앱 특성 이름 → 와우로그 자료 이름 (다른 것 둘) */
 const WCSP={'shadow-magic':'shadow','elemental-combat':'elemental'};const wclOf=(cls,sp)=>(WCL&&WCL.s[cls+'/'+(WCSP[sp]||sp)])||null;
 const wclAt=()=>{const m=String((WCL&&WCL.at)||'').split('-');return m[2]?(+m[1])+'/'+(+m[2]):''};
@@ -8684,7 +8684,7 @@ function killOf(c,slug){c.dk=c.dk||{};return c.dk[slug]||{}}
 function kdBoss(c,d,nm){const KL=killOf(c,d.slug);if(KL[nm])return true;const g=DGG&&DGG[d.slug];if(!nm||nm==='기타'||!g||!g.steps||g.steps.some(st=>st.nm===nm))return false;
   return g.steps.some(st=>KL[st.nm]&&(String(st.nm).split(/[()·,]/).map(t=>t.trim()).some(t=>t.length>=2&&(nm.includes(t)||t.includes(nm)))||String(st.note||'').split(/(?<=[.!?])\s+/).some(se=>/함께/.test(se)&&se.includes(nm))))}
 /* ===================== 직업 ===================== */
-const CSEC=[['tal','','특성'],['rot','inv_misc_pocketwatch_01','운영 순서'],['learn','img/ui-book.png','기술 습득']];/* 전문기술은 아래 바 「전문기술」 칸(profPage)으로 옮김 */
+const CSEC=[['tal','','특성'],['rot','inv_misc_pocketwatch_01','운영 순서'],['learn','img/ui-book.png','기술 습득'],['log','inv_misc_spyglass_03','로그 분석']];/* 전문기술은 아래 바 「전문기술」 칸(profPage)으로 옮김 */
 const RLIC={'치유':'hl','탱커':'tk','원거리 딜':'dp','근접 딜':'dp'};
 const RLEMO=new Proxy({},{get:(o,k)=>RLIC[k]?'<img class="rli" src="img/role-'+RLIC[k]+'.png" alt="">':''});
 const PICON={alch:'trade_alchemy',bs:'trade_blacksmithing',ench:'trade_engraving',eng:'trade_engineering',lw:'trade_leatherworking',tail:'trade_tailoring',cook:'inv_misc_food_15',fa:'spell_holy_sealofsacrifice',mine:'trade_mining',herb:'trade_herbalism',skin:'inv_misc_pelt_wolf_01',fish:'trade_fishing'};
@@ -8726,6 +8726,50 @@ function pfSearchH(c,q){if(!AHCR)ahCraftLoad();if(!ENCH)enchLoad();if(!BAGDB)bag
   if(!G.length)return '<p class="pfrnone">'+(wait?'자료를 불러오는 중이에요…':'「'+esc(q)+'」에 맞는 도안·마부·재료가 없어요 · 짧게 쳐 보세요')+'</p>';
   return '<div class="pfrcn pfscn"><span>🔎 「'+esc(q)+'」 '+tot+'개</span>'+pfSortBtn()+'</div>'
     +G.map((g,i)=>'<details class="pfsg"'+(i===0||g.n<=6||G.length<=2?' open':'')+'><summary>'+pIco(g.P.id)+'<b>'+esc(g.P.ko)+'</b><em>'+g.n+'</em><i class="pfra">⌄</i></summary><div class="pfsgl">'+g.h+(g.cut?'<p class="pfrnone">'+g.cut+'개 더 있어요 · 더 길게 쳐 보세요</p>':'')+'</div></details>').join('')}
+/* 📊 로그 분석 (2026-12-23 용현 「로그로 할 수 있는게 매우많아 고려해서 넣어보고 … 로그상위권 템분석 통계로도 정확하게 다시뽑아줘 최대 각섭에 인100 한국은 5명만」)
+   data/wcl.json v2 (tools/wcl/top.py — 와우로그 공개 순위 API · 이름·서버 없음): 지역마다 100명까지, 한국은 특성마다 5명 따로 */
+const LGS=[['hit','적중 %'],['crit','치명타 %'],['exp','숙련 %'],['sp','주문력'],['heal','치유량'],['ap','전투력'],['str','힘'],['agi','민첩'],['int','지능'],['spi','정신력'],['mp5','5초당 마나'],['sta','체력'],['def','방어 숙련'],['armor','방어도']];
+const RGN={US:'북미',EU:'유럽',KR:'한국',TW:'대만',CN:'중국'};
+function lgMine(c){const t=statTotals(c);let a=0;SLOTS.forEach(([s])=>{const it=eqIt(c,s);if(it)a+=(+it.st.bar||0)+(+it.st.armor||0)});t.armor=a;return t}
+const lgN=v=>Math.abs(v)>=100?Math.round(v).toLocaleString():String(Math.round(v*10)/10);
+function logView(c,C,sp,L){wclLoad();if(!WCL)return '<div class="card"><p class="note">'+(DERR.wcl?'로그 자료를 못 받았어요 (인터넷 확인)':'로그 자료를 불러오는 중…')+'</p></div>';
+  const W=wclOf(c.cls,c.spec);if(!W)return '<div class="card"><p class="empty-st">이 특성은 로그 자료가 아직 없어요.</p></div>';
+  const kr=ui.lgk==='kr'&&W.kr,Q=kr?W.kr:W,v2=WCL.v===2;const nm=esc(sp.name)+' '+esc(CINFO[c.cls][0]);const role=ROLE[c.cls+'/'+c.spec]||'',hl=role==='치유';
+  /* 머리: 몇 명을 봤나 */
+  let h='<div class="card lgh"><h3>📊 '+nm+' 상위권 <small>'+wclAt()+' 와우로그</small></h3><div class="lgseg">'+[['all','전체 상위권',W.n+'명'],['kr','한국 상위권',W.kr?W.kr.n+'명':'기록 없음']].map(x=>'<button class="'+((kr?'kr':'all')===x[0]?'on':'')+'" data-a="lgk" data-k="'+x[0]+'"'+(x[0]==='kr'&&!W.kr?' disabled':'')+'><b>'+x[1]+'</b><small>'+x[2]+'</small></button>').join('')+'</div>'
+    +(W.rg?'<div class="lgrg">'+Object.entries(W.rg).sort((a,b)=>b[1]-a[1]).map(([r,n])=>'<span><b>'+esc(RGN[r]||r)+'</b> '+n+'명</span>').join('')+'</div>':'')+(L<60?'<p class="note">60레벨 레이드 기준이에요. 지금은 구경만 하고, 58레벨쯤부터 맞춰 가면 돼요.</p>':'')+'</div>';
+  if(!v2)h+='<p class="note kn">능력치·기술·한국 상위권 통계는 다음 자료부터 나와요. 지금은 칸마다 많이 낀 것만 볼 수 있어요.</p>';
+  /* 1. 내 능력치 견주기 */
+  if(Q.S){const M=L>=55?lgMine(c):null,w=wOf(c);const wt=k=>w[k]||(k==='hit'?w.shit||w.rhit:k==='crit'?w.scrit:k==='exp'?w.exp:0)||0;const tank=role==='탱커';
+    const R=LGS.filter(([k])=>Q.S[k]&&Q.S[k][1]>0&&(wt(k)>0||k==='sta'||(tank&&(k==='armor'||k==='def'))||(k==='int'&&(hl||w.sp>0))||(k==='mp5'&&hl))&&!(k==='sp'&&hl)&&!(k==='heal'&&!hl)&&!(k==='armor'&&!tank)).slice(0,8);
+    if(R.length)h+='<div class="card lgc"><h3>'+(M?'내 능력치 견주기':'상위권 능력치')+' <small>'+Q.S.n+'명 가운데 값</small></h3><div class="lgst">'+R.map(([k,l])=>{const [a,m,b]=Q.S[k],me=M?(M[k]||0):null;const mx=Math.max(b*1.18,(me||0)*1.08,1);const p=x=>Math.max(0,Math.min(100,x/mx*100)).toFixed(1);const st=me==null?'':me>=m?'ok':me>=a?'md':'lo';
+        return '<div class="lgv2 '+st+'"><span class="l">'+l+'</span><span class="r"><i class="bd" style="left:'+p(a)+'%;width:'+Math.max(1.5,p(b)-p(a)).toFixed(1)+'%"></i><i class="md" style="left:'+p(m)+'%"></i>'+(me!=null?'<i class="me" style="left:'+p(me)+'%"></i>':'')+'</span><span class="v">'+(me!=null?'<b>'+lgN(me)+'</b><small>/ '+lgN(m)+'</small>':'<b>'+lgN(m)+'</b>')+'</span></div>'}).join('')+'</div>'
+      +'<p class="lgk">'+(M?'<span><i class="me"></i>나</span>':'')+'<span><i class="md"></i>가운데</span><span><i class="bd"></i>절반이 여기</span></p><p class="note">장비에 붙은 값만 더했어요. 상위권 값에는 마법부여도 들어 있어서, 마부를 안 셈한 내 값이 조금 낮게 보여요.</p></div>'}
+  /* 2. 기술: 1분 횟수 · 피해(치유) 몫 — 전체만 */
+  if(!kr&&(W.cast||W.dmg)){const m=ui.lgm==='d'&&W.dmg||!W.cast?'d':'c';const X=m==='d'?W.dmg:W.cast,A=X.a.slice(0,ui.lgx?20:8),mx=Math.max(...A.map(x=>x[1]),1);
+    h+='<div class="card lgc"><h3>기술을 얼마나 쓰나 <small>레이드 기록 '+X.n+'명</small></h3><div class="lgseg sm">'+[['c','1분에 몇 번',W.cast],['d',hl?'치유량 몫':'피해 몫',W.dmg]].filter(x=>x[2]).map(x=>'<button class="'+(m===x[0]?'on':'')+'" data-a="lgm" data-k="'+x[0]+'"><b>'+x[1]+'</b></button>').join('')+'</div><div class="lgab">'
+      +A.map(x=>{const a=WCL.ab[x[0]]||['?',''];return '<div class="lga">'+(a[1]?gic(a[1]):'<span class="gic"></span>')+'<span class="n">'+esc(a[0])+(m==='c'&&x[2]<60?'<small>'+x[2]+'%만 써요</small>':'')+'</span><span class="dbar"><i style="width:'+Math.max(3,x[1]/mx*100).toFixed(0)+'%"></i></span><b>'+(m==='d'?x[1]+'%':lgN(x[1])+'번')+'</b></div>'}).join('')+'</div>'
+      +(X.a.length>8?'<button class="lnk" data-a="lgx" data-k="1">'+(ui.lgx?'접기':'나머지 '+(X.a.length-8)+'개 더 보기')+'</button>':'')+'</div>'}
+  /* 3. 조합: 세트 · 장신구 짝 · 무기 짝 */
+  const own=new Set(Object.values(c.eq||{}).map(Number)),bg=id=>own.has(+id)?' on':ownedOf(c,+id)?' bg':'';
+  const ico=(id,x)=>{const it=IT.get(+id);return it?'<button class="lgi'+bg(id)+'" data-a="info" data-k="'+it.id+'">'+itIcon(it)+'<span>'+esc(it.nm)+'</span></button>':'<span class="lgi">'+(x||'다른 템')+'</span>'};
+  const pair=(t,A)=>A&&A.length?'<h4>'+t+'</h4><div class="lgpr">'+A.slice(0,4).map(x=>'<div class="lgp"><span class="ii">'+ico(x[0])+(x[1]?ico(x[1]):'')+'</span><b>'+x[2]+'%</b></div>').join('')+'</div>':'';
+  const SE=(Q.se||[]).filter((x,i,A)=>!A.some((y,j)=>j<i&&y[0]===x[0]&&y[2]===x[2]&&y[1]>x[1])).slice(0,6);
+  const cb=(SE.length?'<h4>세트 효과</h4><div class="lgab">'+SE.map(x=>'<div class="lga se2"><span class="n">'+esc(x[0])+' <em>'+x[1]+'개</em></span><span class="dbar"><i style="width:'+Math.max(3,x[2])+'%"></i></span><b>'+x[2]+'%</b></div>').join('')+'</div>':'')+pair('장신구 짝',Q.tr)+pair('무기 짝',Q.wp);
+  if(cb)h+='<div class="card lgc"><h3>같이 끼는 조합</h3>'+cb+'</div>';
+  /* 4. 칸마다 */
+  {const SL=[['head','머리'],['neck','목'],['shoulder','어깨'],['back','등'],['chest','가슴'],['wrist','손목'],['hands','손'],['waist','허리'],['legs','다리'],['feet','발'],['ring','반지'],['trink','장신구'],['main','주무기'],['off','보조'],['ranged','원거리']];
+    const R=SL.map(([k,l])=>[l,((Q.g||{})[k]||[]).filter(x=>IT.get(x[0])).slice(0,ui.lgs?3:1)]).filter(x=>x[1].length);
+    if(R.length)h+='<div class="card lgc"><h3>칸마다 많이 낀 것 <small>초록 테두리 = 내가 낀 것</small></h3><div class="lgsl'+(ui.lgs?'':' one')+'">'+R.map(([l,A])=>'<div class="lgr"><em>'+l+'</em>'+A.map((x,i)=>{const it=IT.get(x[0]);return '<button class="lgg'+bg(x[0])+(i?'':' top')+'" data-a="info" data-k="'+it.id+'">'+itIcon(it)+'<span class="m"><b class="q'+it.q+'">'+esc(it.nm)+'</b><small><u style="width:'+Math.max(4,Math.min(100,x[1]))+'%"></u></small></span><i>'+x[1]+'%</i></button>'}).join('')+'</div>').join('')+'</div><button class="lnk" data-a="lgs" data-k="1">'+(ui.lgs?'1위만 보기':'2위·3위도 보기')+'</button></div>'}
+  /* 5. 특성 순위 (우두머리마다) */
+  {const T=WCL.tier||{},B=WCL.bt||{},E=Object.keys(T).filter(e=>Object.keys(T[e]).length>3).concat(Object.keys(B).filter(e=>!T[e]));if(E.length){const e=E.includes(ui.lgb)?ui.lgb:E[0];const met=ui.lgh==null?(hl?'h':'d'):ui.lgh;const isH=k=>{const [a,b]=k.split('/');const s=Object.keys(WCSP).find(z=>WCSP[z]===b)||b;return ROLE[a+'/'+s]==='치유'};
+    let R=T[e]?Object.entries(T[e]).filter(([k])=>isH(k)===(met==='h')).map(([k,v])=>[k,v[0],v[2]]).sort((a,b)=>b[1]-a[1]):((met==='h'?B[e].hps:B[e].dps)||[]).map(x=>[x[0],x[1],0]);const mx=Math.max(1,...R.map(x=>x[1])),pct=!T[e],mk=c.cls+'/'+(WCSP[c.spec]||c.spec);const D=B[e]&&B[e].dur||(WCL.dur||{})[e];
+    const nmS=k=>{const [a,b]=k.split('/');const z=Object.keys(WCSP).find(y=>WCSP[y]===b)||b;const S=((D_CLS[a]||{}).specs||[]).find(x=>x.id===z||x.id===b);return (S?S.name:'')+' '+(CINFO[a]||[a])[0]};
+    h+='<div class="card lgc"><h3>특성 순위 <small>'+(pct?'순위 100명 안에 든 비율':'상위권 초당 '+(met==='h'?'치유량':'피해량')+' 가운데 값')+'</small></h3><div class="lgseg sm">'+[['d','딜·탱'],['h','치유']].map(x=>'<button class="'+(met===x[0]?'on':'')+'" data-a="lgh" data-k="'+x[0]+'"><b>'+x[1]+'</b></button>').join('')+'</div>'
+      +'<div class="chips lgbs">'+E.map(x=>'<button class="chip'+(x===e?' on':'')+'" data-a="lgb" data-k="'+x+'">'+esc((B[x]&&B[x].n)||x)+'</button>').join('')+'</div>'+(D?'<p class="note">잡는 데 보통 <b>'+Math.floor(D/60)+'분 '+(Math.round(D)%60)+'초</b> 걸려요'+(B[e]&&B[e].z?' · '+esc(B[e].z):'')+'</p>':'')
+      +'<div class="lgab rk">'+R.slice(0,ui.lgt?30:10).map((x,i)=>'<div class="lga'+(x[0]===mk?' me':'')+'"><em class="no">'+(i+1)+'</em><span class="n" style="--cc:'+((CINFO[x[0].split('/')[0]]||[])[1]||'#ccc')+'">'+esc(nmS(x[0]))+'</span><span class="dbar"><i style="width:'+Math.max(3,x[1]/mx*100).toFixed(0)+'%"></i></span><b>'+(pct?x[1]+'%':Math.round(x[1]).toLocaleString())+'</b></div>').join('')+'</div>'
+      +(R.length>10?'<button class="lnk" data-a="lgt" data-k="1">'+(ui.lgt?'접기':'나머지 '+(R.length-10)+'개 더 보기')+'</button>':'')+'<p class="note">잘하는 사람들끼리 견준 값이라, 특성을 고르는 기준보다는 참고로 봐 주세요.</p></div>'}}
+  return h+'<p class="mute src">와우로그 공개 순위에서 지역마다 많아야 100명, 한국은 특성마다 5명만 봤어요 · 이름과 서버는 저장하지 않아요 · 매주 수요일 밤에 새로 받아요 · <a href="https://forever.warcraftlogs.com/" target="_blank" rel="noopener">Warcraft Logs ↗</a></p>'}
 function klass(c0){if((c0.lv||1)>=40&&ui.dsp==='2'&&!dspOn(c0)){const r=c0;return '<div class="wrap"><div class="khead" style="--cc:'+CINFO[r.cls][1]+'">'+clsIcon(r.cls,1)+'<div class="kt"><b>'+esc(CINFO[r.cls][0])+'</b><span>이중 특성 · 레벨 '+r.lv+'</span></div></div><div class="gopt">'+dspSeg(r)+'</div>'+dspPick(r)+'</div>'}
   const c=dspView(c0);const C=D_CLS[c.cls],sp=specOf(c),L=c.lv,sec=CSEC.some(x=>x[0]===ui.csec)?ui.csec:'tal';
   const role=ROLE[c.cls+'/'+c.spec]||'';
@@ -8745,9 +8789,10 @@ function klass(c0){if((c0.lv||1)>=40&&ui.dsp==='2'&&!dspOn(c0)){const r=c0;retur
     const lg=sp.lvg;const esub=lg?(lg.esub||'혼자 사냥하며 올릴 때')+' · 레벨업 가이드':'혼자 사냥하며 올릴 때',rsub=lg?(lg.rsub||'던전·만렙까지 쓰는 기본 순서')+' · 레벨업 가이드':'던전·만렙까지 쓰는 기본 순서';
     h+='<p class="note kn">흐린 기술은 아직 못 배운 거예요 · 작은 숫자는 배우는 레벨</p>'+(L>=40?opH+tuH+tpH:tpH+tuH)+(L<30?blk('🌱 초반 (레벨업)',sp.early,esub)+blk('🔁 기본 운영',sp.rot,rsub):blk('🔁 기본 운영',sp.rot,rsub)+blk('🌱 초반 (레벨업)',sp.early,esub))+blk('🏰 후반',sp.late,'60레벨·레이드')+(L<40?opH:'')+(L<60?methLv(c,C,L):'')}
   if(sec==='learn')h+=learnView(c,C,L);
+  if(sec==='log')h+=logView(c,C,sp,L);
   /* 60 빌드(sp.bsrc)·보스전 순서와 후반(sp.open.src, openers.json)은 Method·Icy Veins — 나머지만 forg */
   const osrc=sp&&sp.open&&sp.open.src;
-  if(!(sec==='prof'&&PVE))h+='<p class="note kn">출처: '+(sec==='rot'&&osrc?'보스전 순서·후반 = '+esc(osrc)+' · 기본 운영·초반 = '+(sp.lvg?esc(sp.lvg.src):'forg.gg 직업 가이드'):sec==='tal'&&sp&&sp.bsrc?'60 완성 빌드 = 위 안내에 적힌 가이드 · 그 밖은 forg.gg 직업 가이드':'forg.gg 직업 가이드 (Wowhead·Mobalytics 빌드 정리)')+' · 게임 업데이트로 바뀔 수 있어요</p>';
+  if(!(sec==='prof'&&PVE)&&sec!=='log')h+='<p class="note kn">출처: '+(sec==='rot'&&osrc?'보스전 순서·후반 = '+esc(osrc)+' · 기본 운영·초반 = '+(sp.lvg?esc(sp.lvg.src):'forg.gg 직업 가이드'):sec==='tal'&&sp&&sp.bsrc?'60 완성 빌드 = 위 안내에 적힌 가이드 · 그 밖은 forg.gg 직업 가이드':'forg.gg 직업 가이드 (Wowhead·Mobalytics 빌드 정리)')+' · 게임 업데이트로 바뀔 수 있어요</p>';
   return h+'</div>'}
 
 /* ===== 직업: 특성 칸 (게임 특성 창처럼 3개 트리, 칸·선행 화살표) ===== */
@@ -8762,7 +8807,7 @@ function talCan(C,M,k){const v=C.talents[k];const r=M[k]||0;if(r>=v[2])return fa
 function wclTalHead(c,C,sp,W,bi,M,used){const spl=b=>C.trees.map(t=>Object.keys(b).reduce((n,k)=>n+(C.talents[k]&&C.talents[k][1]===t?b[k]:0),0)).join('/');const B=W.t.top[bi][1];
   const df=used?[...new Set([...Object.keys(B),...Object.keys(M)])].filter(k=>C.talents[k]&&(B[k]||0)!==(M[k]||0)).length:0;
   return '<p class="note">레이드 상위 <b>'+W.t.n+'명</b>이 실제로 찍은 특성이에요.'+(used?df?' 내 특성과 다른 칸 <b>'+df+'개</b>':' <b>내 특성과 똑같아요 ✓</b>':'')+'<br><small class="mute">'+wclSrc()+'</small></p>'
-    +'<div class="wtb">'+W.t.top.map((x,i)=>'<button class="'+(i===bi?'on':'')+'" data-a="tlb" data-k="'+i+'"><small>'+(i?(i+1)+'위 빌드':'가장 많이')+'</small><b>'+spl(x[1])+'</b><span>'+x[0]+'%</span>'+(i?'<em>1위와 '+[...new Set([...Object.keys(x[1]),...Object.keys(W.t.top[0][1])])].filter(k=>(x[1][k]||0)!==(W.t.top[0][1][k]||0)).length+'칸 달라요</em>':'<em>기준</em>')+'</button>').join('')+'</div>'
+    +'<div class="wtb">'+W.t.top.map((x,i)=>'<button class="'+(i===bi?'on':'')+'" data-a="tlb" data-k="'+i+'"><small>'+(x[2]?'한국 '+W.kr.n+'명':i?(i+1)+'위 빌드':'가장 많이')+'</small><b>'+spl(x[1])+'</b><span>'+x[0]+'%</span>'+(i?'<em>1위와 '+[...new Set([...Object.keys(x[1]),...Object.keys(W.t.top[0][1])])].filter(k=>(x[1][k]||0)!==(W.t.top[0][1][k]||0)).length+'칸 달라요</em>':'<em>기준</em>')+'</button>').join('')+'</div>'
     +'<div class="tcbtn"><button class="btn sm ghost" data-a="tlbc">이 빌드를 직접 찍기로 옮기기</button></div>'}
 function talGrid(c,C,sp,L){const st=sp.steps.filter(s=>s[0]<=60);const GM=c.tal&&/^(game|armory)/.test(c.tal.src||'')&&c.tal.cls===c.cls;/* 불러온 특성을 고친 것(game-edit·armory-edit)도 「내 특성」 — 예전엔 한 칸 고치면 새로고침 뒤 가이드 보기로 돌아갔음 *//* 이 직업 특성을 직접 찍은 점이 있어도 「직접 찍기」로 먼저(사용자 결정 2026-12-04 「내 특성 먼저」) — 예전엔 새로고침하면 가이드 보기로 열려 찍은 게 사라진 듯 보였음 */const MY=GM||!!(c.tal&&c.tal.cls===c.cls&&Object.values(c.tal.r||{}).some(x=>x>0));const ME=ui.tlv==='me'||(ui.tlv==null&&MY);const V=ui.tlv==='60'?60:L;wclLoad();const W9=wclOf(c.cls,sp.id),TB=W9&&W9.t.top||[];const TOP=ui.tlv==='top'&&TB.length>0,BI=TOP?Math.min(+ui.tlb||0,TB.length-1):0,HAS=TOP?W9.t.has:null;
   const rk=lv=>{const m={};st.forEach(s=>{if(s[0]<=lv)m[s[1]]=Math.max(m[s[1]]||0,s[2])});return m};
@@ -10137,6 +10182,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='ccls'){if(c.cls!==k&&rcNo(c.race,k))return;if(c.cls!==k){const s1o=c.spec,s2o=c.spec2;c.cls=k;c.spec=D_CLS[k].specs[0].id;c.spec2=null;c.tal2=null;c.eq={};rmgSp(c,s1o,s2o);save()}rerender(true);return}
   if(a==='spec'){/* 둘째 특성을 보고 있으면 둘째 특성을 바꿈. 다른 쪽과 같은 특성을 고르면 1·2를 맞바꿈(특성 페이지도 같이) */const two=ui.dsp==='2'&&dspOn(c);const mine=two?'spec2':'spec',oth=two?'spec':'spec2';const s1o=c.spec,s2o=c.spec2;
     if(c[oth]===k&&(c.lv||1)>=40&&c.spec2){const s1=c.spec,t1=c.tal,p1=c.setPick;c.spec=c.spec2;c.tal=c.tal2;c.spec2=s1;c.tal2=t1;/* 세트 고른 칸도 특성을 따라감(특성 1 = setPick · 특성 2 = setPick2) — 예전엔 칸만 남아 맞바꾼 뒤 무기 때 고른 칸이 방어 보기에 나왔음 */c.setPick=c.setPick2;c.setPick2=p1;if(c.setPick==null)delete c.setPick;if(c.setPick2==null)delete c.setPick2}else c[mine]=k;rmgSp(c,s1o,s2o);save();rerender(true);return}
+  if(a==='lgk'){ui.lgk=k;rerender(true);return}if(a==='lgm'){ui.lgm=k;rerender(true);return}if(a==='lgx'){ui.lgx=!ui.lgx;rerender(true);return}if(a==='lgb'){ui.lgb=k;rerender(true);return}if(a==='lgh'){ui.lgh=k;rerender(true);return}if(a==='lgs'){ui.lgs=!ui.lgs;rerender(true);return}if(a==='lgt'){ui.lgt=!ui.lgt;rerender(true);return}
   if(a==='csec'){if(k==='prof'){ui.tab='prof';render();window.scrollTo(0,0);return}ui.csec=k;rerender(true);return}
   if(a==='rprep'){/* 홈 「레이드 준비」 세 칸 */if(k==='buy'){ui.tab='ah';ui.ahv='buy';ui.ahI=null;ui.ahN=0}else if(k==='tal'){ui.tab='class';ui.csec='tal';ui.tlv='top'}else{ui.tab='gear';ui.gsub='ench';ui.gslot=null}render();window.scrollTo(0,0);return}
   if(a==='tlv'){ui.tlv=k;rerender(true);return}

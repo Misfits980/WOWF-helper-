@@ -3772,6 +3772,11 @@ def _wcl():
     ET = {'0': '1', '1': '2', '2': '3', '4': '5', '5': '8', '6': '9', '7': '10', '8': '6', '9': '7', '14': '4', '15': '13', '16': '13', '17': '14', '10': '11', '11': '11', '12': '12', '13': '12'}
     unk = {}
     use, out = set(), {}
+    SN = {k: v[0] for k, v in (json.loads(rd(ROOT / 'data/game-sets.json')).get('s') or {}).items()}   # 게임 세트 번호 → 한글 이름
+    for l_ in rd(ROOT / 'data/guides/set-ids.txt').splitlines():
+        f_ = l_.split('|')
+        if len(f_) > 2 and f_[0].isdigit(): SN.setdefault(f_[0], f_[1])
+    AB = {k: [v[0], re.sub(r'\.(jpg|png)$', '', v[1] or '')] for k, v in (J.get('ab') or {}).items() if re.search('[가-힣]', v[0] or '')}   # 한글 이름을 찾은 기술만
     for sp, x in J['specs'].items():
         o = {'n': x['n'], 'il': x.get('ilv')}
         t = x['tal']
@@ -3811,11 +3816,36 @@ def _wcl():
         u = x.get('use') or {}
         o['u'] = {'n': u.get('n', 0), 'l': [[items(b), pc, av] for b, pc, av in u.get('u', []) if items(b)]}
         for L in o['c']['b'] + o['c']['w'] + o['u']['l']: use.update(L[0])
+        # v2 (2026-12-23): 능력치 가운데 값 · 세트·장신구·무기 짝 · 시전 횟수 · 피해(치유) 몫 · 지역마다 몇 명 · 한국 상위 5명
+        def two(x):
+            return {'S': x.get('st') or None, 'se': [[SN[str(i)], w, pc] for i, w, pc in x.get('set') or [] if str(i) in SN], 'tr': x.get('tr') or [], 'wp': x.get('wp') or [], 'iq': x.get('ilq')}
+        if J.get('v') == 2:
+            o.update(two(x)); o['rg'] = x.get('reg') or {}
+            for k_ in ('cast', 'dmg'):
+                a_ = x.get(k_) or {}
+                if a_.get('n', 0) >= 3: o[k_] = {'n': a_['n'], 'a': [y for y in a_['a'] if str(y[0]) in AB]}
+            kr = x.get('kr')
+            if kr and kr.get('n'):
+                q = {'n': kr['n'], 'il': kr.get('ilv'), 't': {'n': kr['tal']['n'], 'top': [[pc, pts(b)] for pc, b in kr['tal']['top']]}}; q.update(two(kr)); d2 = {}
+                for i, (n, L) in kr['gear'].items():
+                    if i in GS:
+                        for id_, pc in L: d2.setdefault(GS[i], {}); d2[GS[i]][id_] = d2[GS[i]].get(id_, 0) + pc
+                q['g'] = {k: sorted(([i, c] for i, c in d.items()), key=lambda z: -z[1])[:5] for k, d in d2.items()}; o['kr'] = q
         out[sp] = o
     if unk: print('와우로그 모르는 번호', sorted(unk)[:20], len(unk))
     kt = {str(r[1]) for o in out.values() for L in o['e'].values() for r in L if r[1]}   # 방어구 키트·영석·조준경: [이름, 그림, 능력치, 글, 부위]
     kit = {i: M['kit'][i] for i in sorted(kt) if i in (M.get('kit') or {})}
-    return {'k': kit, 'at': J['at'], 'boss': J['boss'], 'hours': (J.get('raid') or {}).get('hours'), 'rep': (J.get('raid') or {}).get('reports'), 's': out, 'i': {str(i): C[str(i)] for i in sorted(use) if str(i) in C}}
+    r_ = {'k': kit, 'at': J['at'], 'boss': J['boss'], 'hours': (J.get('raid') or {}).get('hours'), 'rep': (J.get('raid') or {}).get('reports'), 's': out, 'i': {str(i): C[str(i)] for i in sorted(use) if str(i) in C}}
+    if J.get('v') == 2:
+        ua = {str(y[0]) for o in out.values() for k_ in ('cast', 'dmg') for y in (o.get(k_) or {}).get('a', [])}
+        nk = _nkt(); ZN = {'Hyjal Summit': '하이잘 정상', '하이잘 정상': '하이잘 정상', 'Barrow Deeps': '지하굴', '고분 지하': '지하굴', "Onyxia's Lair": '오닉시아의 둥지', '오닉시아': '오닉시아의 둥지'}
+        for e_, y in (J.get('bt') or {}).items():
+            if y.get('n') and not re.search('[가-힣]', y['n']):
+                if y['n'] not in nk: unk[('boss', y['n'])] = 1; print('와우로그 우두머리 한글 없음', e_, y['n'])
+                y['n'] = nk.get(y['n'], y['n'])
+            y['z'] = ZN.get(y.get('z'), y.get('z') or '')
+        r_.update({'v': 2, 'cap': J.get('cap'), 'ab': {k: v for k, v in AB.items() if k in ua}, 'tier': J.get('tier') or {}, 'bt': J.get('bt') or {}, 'dur': J.get('dur') or {}})
+    return r_
 
 
 _WCL = _wcl()

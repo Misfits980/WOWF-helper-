@@ -1,4 +1,4 @@
-/* v0c44c6 @12/23 09:22 */
+/* vd9704a @12/23 09:55 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -11,7 +11,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/23 09:22';
+const BUILD='12/23 09:55';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -1123,7 +1123,7 @@ return (fh===1&&h.hit<h.cap-1?0:seg((w.hit||0)+(w.shit||0),h.hit,p=>hitF(Object.
 function frScore(fc){return eqScore(fc)}
 let ENCH=null,ENCH_LD=false;
 let WCL=null,WCL_LD=false;
-function wclLoad(force){if(WCL||WCL_LD||!D_VER.wcl||D_VER.wcl==='0'||!dTry('wcl',force))return;WCL_LD=true;dGet('data/wcl.json?v='+D_VER.wcl,'json').then(j=>{WCL=j&&j.s?j:{s:{}};WCL_LD=false;delete DERR.wcl;if(me())rerender(true)}).catch(()=>{WCL_LD=false;DERR.wcl=Date.now()})}
+function wclLoad(force){if(WCL||WCL_LD||!D_VER.wcl||D_VER.wcl==='0'||!dTry('wcl',force))return;WCL_LD=true;dGet('data/wcl.json?v='+D_VER.wcl,'json').then(j=>{WCL=j&&j.s?j:{s:{}};for(const W of Object.values(WCL.s)){const K=W.kr&&W.kr.t&&W.kr.t.top[0];if(K&&!W.t.top.some(x=>x[2]))W.t.top.push([K[0],K[1],'kr'])}WCL_LD=false;delete DERR.wcl;if(me())rerender(true)}).catch(()=>{WCL_LD=false;DERR.wcl=Date.now()})}
 const WCSP={'shadow-magic':'shadow','elemental-combat':'elemental'};const wclOf=(cls,sp)=>(WCL&&WCL.s[cls+'/'+(WCSP[sp]||sp)])||null;
 const wclAt=()=>{const m=String((WCL&&WCL.at)||'').split('-');return m[2]?(+m[1])+'/'+(+m[2]):''};
 const wclSrc=()=>'<a href="https://www.warcraftlogs.com" target="_blank" rel="noopener">Warcraft Logs</a> 공개 순위 · '+esc(((WCL&&WCL.boss)||[]).join('·'))+' · '+wclAt()+' 기준';
@@ -2995,7 +2995,48 @@ function xyOf(t){const m=String(t||'').match(/(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+
 
 
 
-
+function logView(c){const ql=c.ql||{};const ids=Object.keys(ql).map(Number);
+if(!ids.length)return '<div class="card lgempty"><h3>🎒 지금 퀘스트창</h3><p class="note">게임 퀘스트창에 있는 퀘스트를 가져오면, 어디서 하고 어디서 반납하는지 <b>동선</b>으로 정리해 줘요.</p><button class="btn" data-a="imp">🧩 게임에서 불러오기</button></div>';
+if(!QDB){qdbLoad();return ldNote('qdb','퀘스트 자료를 불러오는 중…')}
+const rdy=ids.filter(id=>ql[id]===2).length;const known=ids.filter(id=>QDB.has(id));const unk=ids.length-known.length;const v=c.lgRoute?'route':'list';
+const QLMAX=40,free=QLMAX-ids.length;
+const S0=routeOf(c).find(S=>c.lv>=S.a&&c.lv<=S.b);let nextGet=0,nextHub=''; const HB=stHubs(c);const hb=HB&&HB.find(x=>x.g);if(HB){if(hb){nextGet=hb.g;nextHub=hb.place.replace(/ \(\d+, \d+\)$/,'')}}else if(S0){const H=nowPlan(c,S0).find(H=>H.get.some(x=>!x.done&&!x.prof&&x.q.min<=c.lv&&!ql[x.q.id]));if(H){nextGet=H.get.filter(x=>!x.done&&!x.prof&&x.q.min<=c.lv&&!ql[x.q.id]).length;nextHub=H.npc?H.npc+' 근처':H.n.replace(/ \(\d+, \d+\)$/,'')}}
+let h='<div class="lgh2 lg3h"><span class="big">'+ids.length+'<small>/'+QLMAX+'</small></span><span class="m"><b>지금 퀘스트창 <i class="lgfree'+(free<=5?' low':'')+'">'+(free>0?free+'칸 남음':'꽉 찼어요')+'</i></b><span class="lgbar"><i style="width:'+Math.min(100,ids.length/QLMAX*100)+'%"></i></span><small>반납 가능 '+rdy+' · 하는 중 '+(ids.length-rdy)+(c.imported?' · '+new Date(c.imported.t).toLocaleDateString('ko-KR')+' 불러옴':'')+'</small></span><button class="btn sm ghost" data-a="imp">다시 불러오기</button></div>';
+if(nextGet)h+='<p class="lgwarn'+(nextGet>free?' bad':'')+'">'+(nextGet>free?'⚠ ':'📥 ')+'다음 갈 곳 <b>'+esc(nextHub)+'</b>에서 받을 퀘스트 '+nextGet+'개 · '+(nextGet>free?'자리가 '+(nextGet-free)+'칸 모자라요. 아래 「정리해도 되는 퀘스트」를 먼저 버려 보세요':'자리는 충분해요')+'</p>';
+h+='<button class="swrow" data-a="lgv"><span class="sw'+(v==='route'?' on':'')+'"></span><b>동선으로 보기</b><small>하는 순서대로 정리</small></button>';
+const qline=(q,type)=>{const st=ql[q.id];return '<button class="lgq" data-a="qopen" data-k="'+q.id+'"><span class="lvq2">'+(q.lv||'?')+'</span><span class="m"><b class="qnb"><span class="qn">'+esc(q.n)+'</span>'+chTag(q.id)+'</b>'+(type?'<small>'+(type==='turn'?'반납'+(st===2?'':' (할 일 끝난 뒤)'):'할 일: '+esc(((QD.get(q.id)||{}).t||[]).map(t=>t[1]).filter(Boolean).slice(0,2).join(' · ')||cutTx(q.o,40)))+'</small>':'')+'</span>'+(st===2?'<em class="rdy">반납 가능</em>':'')+'</button>'};
+if(v==='route'){
+logStops(c,known).forEach(([z,L])=>{h+='<div class="lgz"><b>'+esc(z)+'</b><small>'+L.length+'곳</small></div><div class="lgr2">'+L.map((s,i)=>'<div class="lgs t-'+s.type+'"><span class="n">'+(i+1)+'</span><div class="b"><div class="h"><span class="k">'+(s.type==='turn'?'반납':s.type==='do'?'하기':'하기·반납')+'</span><b>'+esc(s.place)+'</b><small>'+(s.xy?s.xy[0].toFixed(0)+', '+s.xy[1].toFixed(0):'')+'</small>'+(s.items[0]?'<button class="mp" data-a="mmgo" data-k="'+s.items[0].q.id+'">지도</button>':'')+'</div>'+s.items.map(it=>qline(it.q,it.type)).join('')+'</div></div>').join('')+'</div>'})}
+else{const L=c.lv;const DQ={};DGS.forEach(d=>d.q.forEach(x=>{DQ[x.id]=d}));
+const why=q=>{const d=(q.lv||L)-L;if(d<=-8)return ['old','경험치 거의 없음 ('+q.lv+')'];if(d>=5)return ['hard',d+'레벨 높음 · 나중에'];return null};
+const row=(q,extra,rm)=>{const st=ql[q.id];const d0=QD.get(q.id)||{};const TK=tasksOf(d0,q.o||d0.obj||'');const tk=TK.map(t=>t.nm).filter(Boolean).slice(0,2).join(' · ')||objClause(q.o||'');const qa=st===2?'':TK.slice(0,2).map(t=>ahQTag(c,t,1)).find(Boolean)||'';const talk=/반납하는 NPC와 이야기하면 끝나요/.test(tk);
+const r=q.r||[];return '<div class="lg3r'+(st===2?' rdy':'')+'"><button class="lg3m" data-a="qopen" data-k="'+q.id+'"><span class="lvq2 '+lvCls(q.lv||L,L)+'">'+(q.lv||'?')+'</span><span class="m"><b class="qnb"><span class="qn">'+esc(q.n)+'</span>'+chTag(q.id)+'</b><small>'+(st===2||talk?(talk&&st!==2?'대화만 하면 끝 → ':'반납 → ')+esc(r[0]||'?'):'할 일: '+esc(tk))+qa+'</small></span>'+qpHtml(c,q.id)+(extra||'')+'</button><span class="lg3a"><button class="ib" data-a="mmgo" data-k="'+q.id+'" title="지도">📍</button>'+(rm?'<button class="ib rm" data-a="qlrm" data-k="'+q.id+'" title="게임에서 포기했어요">🗑</button>':'<button class="ib ok" data-a="qldone" data-k="'+q.id+'" title="끝냈어요">✓</button>')+'</span></div>'};
+const Q=known.map(id=>QDB.get(id));const used=new Set();const cur=S0?S0.z.split(' · '):[];
+const R=Q.filter(q=>ql[q.id]===2);if(R.length){const G={};R.forEach(q=>{const r=q.r||[];const k=(r[1]||q.z);(G[k]=G[k]||[]).push(q);used.add(q.id)});
+h+='<div class="lg3s"><h4>🔔 반납하러 가기 <small>'+R.length+'개 · 한 번에 들르면 좋은 곳끼리</small></h4>'+'<div class="lg3gs">'+Object.entries(G).sort((a,b)=>(cur.includes(b[0])-cur.includes(a[0]))||b[1].length-a[1].length).map(([z,L2])=>'<div class="lg3g"><div class="lg3gh"><b>'+esc(z)+'</b>'+(cur.includes(z)?'<i class="here">지금 구간</i>':'')+'<em>'+L2.length+'개</em></div><div class="lg3l">'+chRows(L2,q=>row(q))+'</div></div>').join('')+'</div></div>'}
+const X=Q.filter(q=>!used.has(q.id)&&why(q));X.forEach(q=>used.add(q.id));
+const XW={};if(free<=8){const nxt=new Set(routeOf(c).filter(S=>S.b>=L&&S.a<=L+4).flatMap(S=>S.z.split(' · ')).map(zn));const cc=cur.length?CONT[cur[0]]:null;
+const xs=Q.filter(q=>!used.has(q.id)&&!DQ[q.id]&&ql[q.id]!==2).map(q=>{const z=zn(q.z);const far=!nxt.has(z);const other=cc&&CONT[z]&&CONT[z]!==cc;const x=qxpAt(q,L);return {q,far,other,x}});
+const med=xs.map(o=>o.x).filter(Boolean).sort((a,b)=>a-b)[Math.floor(xs.length/2)]||0;
+xs.filter(o=>o.far||(med&&o.x&&o.x<med*.5)).sort((a,b)=>(b.other-a.other)||(b.far-a.far)||(a.x-b.x)).slice(0,Math.max(3,10-free)).forEach(o=>{XW[o.q.id]=o.other?['far','다른 대륙 ('+zn(o.q.z)+')']:o.far?['far','동선에서 먼 곳 ('+zn(o.q.z)+')']:['old','경험치 적음'+(o.x?' (+'+o.x.toLocaleString()+')':'')];X.push(o.q);used.add(o.q.id)})}
+const D=Q.filter(q=>!used.has(q.id)&&DQ[q.id]);D.forEach(q=>used.add(q.id));
+const W=Q.filter(q=>!used.has(q.id));const byZ={}; const doZ=q=>{const o=obPlaces(q).find(o=>!o.dg);return zn(o?o.zone:q.z)};W.forEach(q=>{const z=doZ(q);(byZ[z]=byZ[z]||[]).push(q)});
+if(W.length)h+='<div class="lg3s"><h4>⚔️ 하는 중 <small>'+W.length+'개 · 지역별</small></h4><div class="lg3gs">'+Object.entries(byZ).sort((a,b)=>(cur.includes(b[0])-cur.includes(a[0]))||b[1].length-a[1].length).map(([z,L2])=>'<div class="lg3g"><div class="lg3gh"><b>'+esc(z)+'</b>'+(cur.includes(z)?'<i class="here">지금 구간</i>':'')+'<em>'+L2.length+'개</em></div><div class="lg3l">'+chRows(L2,q=>row(q))+'</div></div>').join('')+'</div></div>';
+{const G={};D.forEach(q=>{const d=DQ[q.id];(G[d.slug]=G[d.slug]||{d,L:[]}).L.push(q)});
+const todo=d=>{const ids=new Set(dqOf(c,d).map(q=>+q.id));const A=dqOf(c,d).filter(q=>!dqIsDone(c,q)&&!ql[q.id]&&!qGone(c,q.id)).map(q=>{const X=QDB.get(q.id);const m2=X&&!X.mEst?X.m||0:0;const inside=dqIn(q)||/아이템/.test(q.start||'')||!q.start;
+const af=dqAft(c,d,q);return {q,X,inside:inside||!!af,af,mEff:Math.max(q.min||0,m2),pf:preFirst(c,q.id)}}).filter(o=>o.mEff<=L+5);const T=A.filter(o=>!(o.pf&&ids.has(+o.pf.id))).sort((a,b)=>(a.inside-b.inside)||((a.mEff>L||!!a.pf)-(b.mEff>L||!!b.pf))||(a.q.lv-b.q.lv));T.hid=A.length-T.length;return T};
+dgNow(L).filter(d=>!G[d.slug]&&todo(d).length).sort((a,b)=>Math.abs((a.fit||a.lo)-L)-Math.abs((b.fit||b.lo)-L)).slice(0,2).forEach(d=>{G[d.slug]={d,L:[],more:1}});
+const stTxt=q=>{let t=startTxt(q.start);const o=QD.get(q.id);if(o&&o.g&&latin(o.g[0])){const k=npcKo(o,'g');if(k&&!latin(k))t=t.split(o.g[0]).join(k)}return t};
+const trow=({q,X,inside,af,mEff,pf})=>{const lock=mEff>L;const good=q.rw.some(id=>{const it=IT.get(id);return it&&usable(it,c)&&((bestSlot(it,c)||{}).g||0)>.01});
+return '<div class="lg3r lgtodo'+(lock||pf?' lock':'')+'"><button class="lg3m" data-a="'+(X?'qopen':'dgo')+'" data-k="'+(X?q.id:DQ[q.id].slug)+'"><span class="lvq2 '+lvCls(q.lv||L,L)+'">'+(q.lv||'?')+'</span><span class="m"><b class="qnb"><span class="qn">'+esc(q.nm)+'</span>'+(X?chTag(q.id):'')+'</b><small>'+esc(stTxt(q))+'</small>'+(af&&!dqIsDone(c,af)?'<small class="lgpre">「'+esc(af.nm)+'」 퀘스트를 던전에서 끝내고 반납한 뒤 받아요</small>':pf?'<small class="lgpre">먼저 「'+esc(pf.n)+'」 끝내야 받아요</small>':lock?'<small class="lgpre hard">'+mEff+'레벨부터 받아요</small>':'')+'</span>'
++(good?'<span class="qstar" title="나한테 좋은 장비 보상">⭐</span>':'')+'</button>'
++'<span class="lg3a">'+((!inside||af)&&X?'<button class="ib" data-a="mmgo" data-k="'+q.id+'" title="받는 곳 지도">📍</button>':'')+'</span></div>'};
+const V=Object.values(G).map(o=>Object.assign(o,{T:todo(o.d)})).filter(o=>o.L.length||o.T.length);const nT=V.reduce((a,o)=>a+o.T.length,0);
+if(V.length)h+='<div class="lg3s"><h4>🏰 던전 퀘스트 <small>'+(D.length?'받은 것 '+D.length+'개 · ':'')+(nT?'안 받은 것 '+nT+'개 · ':'')+'던전 갈 때 한꺼번에</small></h4><div class="lg3gs">'+V.map(({d,L:L2,T,more})=>'<div class="lg3g"><div class="lg3gh"><b>'+esc(d.ko)+'</b><small>'+d.lo+'–'+d.hi+'</small>'+(more?'<i class="here">지금 레벨</i>':'')+'<button class="btn sm ghost" data-a="dgo" data-k="'+d.slug+'">던전 공략 ›</button></div><div class="lg3l">'+chRows(L2,q=>row(q))
++(T.length?'<p class="lgtodoh">📥 아직 안 받은 퀘스트 '+(T.length+(T.hid||0))+'개'+(n=>n?' · 그중 '+n+'개는 던전 가기 전에 받아 두세요':'')(dgState(c,d).Q.filter(q=>dqPick(c,d,q)).length) +(T.hid?' (연계 다음 단계 '+T.hid+'개는 앞 단계를 끝내면 보여요)':'')+'</p>'+T.slice(0,4).map(trow).join('')+(T.length>4?'<details class="lgmore"><summary>나머지 '+(T.length-4)+'개 더 보기</summary><div class="lg3l">'+T.slice(4).map(trow).join('')+'</div></details>':''):'')+'</div></div>').join('')+'</div></div>'}
+if(X.length)h+='<div class="lg3s lg3x"><h4>🗑️ 정리해도 되는 퀘스트 <small>'+X.length+'개 · 자리가 모자랄 때 게임에서 먼저 포기</small></h4><div class="lg3l">'+X.map(q=>{const w=why(q)||XW[q.id];return row(q,'<span class="lgwhy '+w[0]+'">'+w[1]+'</span>',1)}).join('')+'</div><p class="note">앱에서 지워도 게임 퀘스트창은 그대로예요. 게임에서 포기한 뒤 🗑 를 누르면 앱에서도 빠져요 (끝낸 걸로 치지 않아요).</p></div>'}
+if(unk)h+='<p class="note">앱 자료에 없는 퀘스트 '+unk+'개는 빼고 보여 줘요.</p>';
+return h}
 function qcut(s,k){const a=s.indexOf('<!--Q:'+k+'-->'),e='<!--/Q:'+k+'-->',b=s.indexOf(e);if(a<0||b<a)return [s,''];return [s.slice(0,a)+s.slice(b+e.length),s.slice(a+k.length+9,b)]}
 
 const EF_NO=/안퀴라즈|퀴라지/;
@@ -3907,7 +3948,7 @@ const SPELUNK=[['초급 던전 탐험','초급',['hall-of-thanes','ruins-of-lord
 
 function killOf(c,slug){c.dk=c.dk||{};return c.dk[slug]||{}}
 
-const CSEC=[['tal','','특성'],['rot','inv_misc_pocketwatch_01','운영 순서'],['learn','img/ui-book.png','기술 습득']];
+const CSEC=[['tal','','특성'],['rot','inv_misc_pocketwatch_01','운영 순서'],['learn','img/ui-book.png','기술 습득'],['log','inv_misc_spyglass_03','로그 분석']];
 const RLIC={'치유':'hl','탱커':'tk','원거리 딜':'dp','근접 딜':'dp'};
 const RLEMO=new Proxy({},{get:(o,k)=>RLIC[k]?'<img class="rli" src="img/role-'+RLIC[k]+'.png" alt="">':''});
 const PICON={alch:'trade_alchemy',bs:'trade_blacksmithing',ench:'trade_engraving',eng:'trade_engineering',lw:'trade_leatherworking',tail:'trade_tailoring',cook:'inv_misc_food_15',fa:'spell_holy_sealofsacrifice',mine:'trade_mining',herb:'trade_herbalism',skin:'inv_misc_pelt_wolf_01',fish:'trade_fishing'};
@@ -3928,6 +3969,42 @@ const rotEmo=t=>{for(const [re,e] of ROTEMO)if(re.test(t))return e;return '•'}
 
 
 
+const LGS=[['hit','적중 %'],['crit','치명타 %'],['exp','숙련 %'],['sp','주문력'],['heal','치유량'],['ap','전투력'],['str','힘'],['agi','민첩'],['int','지능'],['spi','정신력'],['mp5','5초당 마나'],['sta','체력'],['def','방어 숙련'],['armor','방어도']];
+const RGN={US:'북미',EU:'유럽',KR:'한국',TW:'대만',CN:'중국'};
+function lgMine(c){const t=statTotals(c);let a=0;SLOTS.forEach(([s])=>{const it=eqIt(c,s);if(it)a+=(+it.st.bar||0)+(+it.st.armor||0)});t.armor=a;return t}
+const lgN=v=>Math.abs(v)>=100?Math.round(v).toLocaleString():String(Math.round(v*10)/10);
+function logView(c,C,sp,L){wclLoad();if(!WCL)return '<div class="card"><p class="note">'+(DERR.wcl?'로그 자료를 못 받았어요 (인터넷 확인)':'로그 자료를 불러오는 중…')+'</p></div>';
+const W=wclOf(c.cls,c.spec);if(!W)return '<div class="card"><p class="empty-st">이 특성은 로그 자료가 아직 없어요.</p></div>';
+const kr=ui.lgk==='kr'&&W.kr,Q=kr?W.kr:W,v2=WCL.v===2;const nm=esc(sp.name)+' '+esc(CINFO[c.cls][0]);const role=ROLE[c.cls+'/'+c.spec]||'',hl=role==='치유';
+let h='<div class="card lgh"><h3>📊 '+nm+' 상위권 <small>'+wclAt()+' 와우로그</small></h3><div class="lgseg">'+[['all','전체 상위권',W.n+'명'],['kr','한국 상위권',W.kr?W.kr.n+'명':'기록 없음']].map(x=>'<button class="'+((kr?'kr':'all')===x[0]?'on':'')+'" data-a="lgk" data-k="'+x[0]+'"'+(x[0]==='kr'&&!W.kr?' disabled':'')+'><b>'+x[1]+'</b><small>'+x[2]+'</small></button>').join('')+'</div>'
++(W.rg?'<div class="lgrg">'+Object.entries(W.rg).sort((a,b)=>b[1]-a[1]).map(([r,n])=>'<span><b>'+esc(RGN[r]||r)+'</b> '+n+'명</span>').join('')+'</div>':'')+(L<60?'<p class="note">60레벨 레이드 기준이에요. 지금은 구경만 하고, 58레벨쯤부터 맞춰 가면 돼요.</p>':'')+'</div>';
+if(!v2)h+='<p class="note kn">능력치·기술·한국 상위권 통계는 다음 자료부터 나와요. 지금은 칸마다 많이 낀 것만 볼 수 있어요.</p>';
+if(Q.S){const M=L>=55?lgMine(c):null,w=wOf(c);const wt=k=>w[k]||(k==='hit'?w.shit||w.rhit:k==='crit'?w.scrit:k==='exp'?w.exp:0)||0;const tank=role==='탱커';
+const R=LGS.filter(([k])=>Q.S[k]&&Q.S[k][1]>0&&(wt(k)>0||k==='sta'||(tank&&(k==='armor'||k==='def'))||(k==='int'&&(hl||w.sp>0))||(k==='mp5'&&hl))&&!(k==='sp'&&hl)&&!(k==='heal'&&!hl)&&!(k==='armor'&&!tank)).slice(0,8);
+if(R.length)h+='<div class="card lgc"><h3>'+(M?'내 능력치 견주기':'상위권 능력치')+' <small>'+Q.S.n+'명 가운데 값</small></h3><div class="lgst">'+R.map(([k,l])=>{const [a,m,b]=Q.S[k],me=M?(M[k]||0):null;const mx=Math.max(b*1.18,(me||0)*1.08,1);const p=x=>Math.max(0,Math.min(100,x/mx*100)).toFixed(1);const st=me==null?'':me>=m?'ok':me>=a?'md':'lo';
+return '<div class="lgv2 '+st+'"><span class="l">'+l+'</span><span class="r"><i class="bd" style="left:'+p(a)+'%;width:'+Math.max(1.5,p(b)-p(a)).toFixed(1)+'%"></i><i class="md" style="left:'+p(m)+'%"></i>'+(me!=null?'<i class="me" style="left:'+p(me)+'%"></i>':'')+'</span><span class="v">'+(me!=null?'<b>'+lgN(me)+'</b><small>/ '+lgN(m)+'</small>':'<b>'+lgN(m)+'</b>')+'</span></div>'}).join('')+'</div>'
++'<p class="lgk">'+(M?'<span><i class="me"></i>나</span>':'')+'<span><i class="md"></i>가운데</span><span><i class="bd"></i>절반이 여기</span></p><p class="note">장비에 붙은 값만 더했어요. 상위권 값에는 마법부여도 들어 있어서, 마부를 안 셈한 내 값이 조금 낮게 보여요.</p></div>'}
+if(!kr&&(W.cast||W.dmg)){const m=ui.lgm==='d'&&W.dmg||!W.cast?'d':'c';const X=m==='d'?W.dmg:W.cast,A=X.a.slice(0,ui.lgx?20:8),mx=Math.max(...A.map(x=>x[1]),1);
+h+='<div class="card lgc"><h3>기술을 얼마나 쓰나 <small>레이드 기록 '+X.n+'명</small></h3><div class="lgseg sm">'+[['c','1분에 몇 번',W.cast],['d',hl?'치유량 몫':'피해 몫',W.dmg]].filter(x=>x[2]).map(x=>'<button class="'+(m===x[0]?'on':'')+'" data-a="lgm" data-k="'+x[0]+'"><b>'+x[1]+'</b></button>').join('')+'</div><div class="lgab">'
++A.map(x=>{const a=WCL.ab[x[0]]||['?',''];return '<div class="lga">'+(a[1]?gic(a[1]):'<span class="gic"></span>')+'<span class="n">'+esc(a[0])+(m==='c'&&x[2]<60?'<small>'+x[2]+'%만 써요</small>':'')+'</span><span class="dbar"><i style="width:'+Math.max(3,x[1]/mx*100).toFixed(0)+'%"></i></span><b>'+(m==='d'?x[1]+'%':lgN(x[1])+'번')+'</b></div>'}).join('')+'</div>'
++(X.a.length>8?'<button class="lnk" data-a="lgx" data-k="1">'+(ui.lgx?'접기':'나머지 '+(X.a.length-8)+'개 더 보기')+'</button>':'')+'</div>'}
+const own=new Set(Object.values(c.eq||{}).map(Number)),bg=id=>own.has(+id)?' on':ownedOf(c,+id)?' bg':'';
+const ico=(id,x)=>{const it=IT.get(+id);return it?'<button class="lgi'+bg(id)+'" data-a="info" data-k="'+it.id+'">'+itIcon(it)+'<span>'+esc(it.nm)+'</span></button>':'<span class="lgi">'+(x||'다른 템')+'</span>'};
+const pair=(t,A)=>A&&A.length?'<h4>'+t+'</h4><div class="lgpr">'+A.slice(0,4).map(x=>'<div class="lgp"><span class="ii">'+ico(x[0])+(x[1]?ico(x[1]):'')+'</span><b>'+x[2]+'%</b></div>').join('')+'</div>':'';
+const SE=(Q.se||[]).filter((x,i,A)=>!A.some((y,j)=>j<i&&y[0]===x[0]&&y[2]===x[2]&&y[1]>x[1])).slice(0,6);
+const cb=(SE.length?'<h4>세트 효과</h4><div class="lgab">'+SE.map(x=>'<div class="lga se2"><span class="n">'+esc(x[0])+' <em>'+x[1]+'개</em></span><span class="dbar"><i style="width:'+Math.max(3,x[2])+'%"></i></span><b>'+x[2]+'%</b></div>').join('')+'</div>':'')+pair('장신구 짝',Q.tr)+pair('무기 짝',Q.wp);
+if(cb)h+='<div class="card lgc"><h3>같이 끼는 조합</h3>'+cb+'</div>';
+{const SL=[['head','머리'],['neck','목'],['shoulder','어깨'],['back','등'],['chest','가슴'],['wrist','손목'],['hands','손'],['waist','허리'],['legs','다리'],['feet','발'],['ring','반지'],['trink','장신구'],['main','주무기'],['off','보조'],['ranged','원거리']];
+const R=SL.map(([k,l])=>[l,((Q.g||{})[k]||[]).filter(x=>IT.get(x[0])).slice(0,ui.lgs?3:1)]).filter(x=>x[1].length);
+if(R.length)h+='<div class="card lgc"><h3>칸마다 많이 낀 것 <small>초록 테두리 = 내가 낀 것</small></h3><div class="lgsl'+(ui.lgs?'':' one')+'">'+R.map(([l,A])=>'<div class="lgr"><em>'+l+'</em>'+A.map((x,i)=>{const it=IT.get(x[0]);return '<button class="lgg'+bg(x[0])+(i?'':' top')+'" data-a="info" data-k="'+it.id+'">'+itIcon(it)+'<span class="m"><b class="q'+it.q+'">'+esc(it.nm)+'</b><small><u style="width:'+Math.max(4,Math.min(100,x[1]))+'%"></u></small></span><i>'+x[1]+'%</i></button>'}).join('')+'</div>').join('')+'</div><button class="lnk" data-a="lgs" data-k="1">'+(ui.lgs?'1위만 보기':'2위·3위도 보기')+'</button></div>'}
+{const T=WCL.tier||{},B=WCL.bt||{},E=Object.keys(T).filter(e=>Object.keys(T[e]).length>3).concat(Object.keys(B).filter(e=>!T[e]));if(E.length){const e=E.includes(ui.lgb)?ui.lgb:E[0];const met=ui.lgh==null?(hl?'h':'d'):ui.lgh;const isH=k=>{const [a,b]=k.split('/');const s=Object.keys(WCSP).find(z=>WCSP[z]===b)||b;return ROLE[a+'/'+s]==='치유'};
+let R=T[e]?Object.entries(T[e]).filter(([k])=>isH(k)===(met==='h')).map(([k,v])=>[k,v[0],v[2]]).sort((a,b)=>b[1]-a[1]):((met==='h'?B[e].hps:B[e].dps)||[]).map(x=>[x[0],x[1],0]);const mx=Math.max(1,...R.map(x=>x[1])),pct=!T[e],mk=c.cls+'/'+(WCSP[c.spec]||c.spec);const D=B[e]&&B[e].dur||(WCL.dur||{})[e];
+const nmS=k=>{const [a,b]=k.split('/');const z=Object.keys(WCSP).find(y=>WCSP[y]===b)||b;const S=((D_CLS[a]||{}).specs||[]).find(x=>x.id===z||x.id===b);return (S?S.name:'')+' '+(CINFO[a]||[a])[0]};
+h+='<div class="card lgc"><h3>특성 순위 <small>'+(pct?'순위 100명 안에 든 비율':'상위권 초당 '+(met==='h'?'치유량':'피해량')+' 가운데 값')+'</small></h3><div class="lgseg sm">'+[['d','딜·탱'],['h','치유']].map(x=>'<button class="'+(met===x[0]?'on':'')+'" data-a="lgh" data-k="'+x[0]+'"><b>'+x[1]+'</b></button>').join('')+'</div>'
++'<div class="chips lgbs">'+E.map(x=>'<button class="chip'+(x===e?' on':'')+'" data-a="lgb" data-k="'+x+'">'+esc((B[x]&&B[x].n)||x)+'</button>').join('')+'</div>'+(D?'<p class="note">잡는 데 보통 <b>'+Math.floor(D/60)+'분 '+(Math.round(D)%60)+'초</b> 걸려요'+(B[e]&&B[e].z?' · '+esc(B[e].z):'')+'</p>':'')
++'<div class="lgab rk">'+R.slice(0,ui.lgt?30:10).map((x,i)=>'<div class="lga'+(x[0]===mk?' me':'')+'"><em class="no">'+(i+1)+'</em><span class="n" style="--cc:'+((CINFO[x[0].split('/')[0]]||[])[1]||'#ccc')+'">'+esc(nmS(x[0]))+'</span><span class="dbar"><i style="width:'+Math.max(3,x[1]/mx*100).toFixed(0)+'%"></i></span><b>'+(pct?x[1]+'%':Math.round(x[1]).toLocaleString())+'</b></div>').join('')+'</div>'
++(R.length>10?'<button class="lnk" data-a="lgt" data-k="1">'+(ui.lgt?'접기':'나머지 '+(R.length-10)+'개 더 보기')+'</button>':'')+'<p class="note">잘하는 사람들끼리 견준 값이라, 특성을 고르는 기준보다는 참고로 봐 주세요.</p></div>'}}
+return h+'<p class="mute src">와우로그 공개 순위에서 지역마다 많아야 100명, 한국은 특성마다 5명만 봤어요 · 이름과 서버는 저장하지 않아요 · 매주 수요일 밤에 새로 받아요 · <a href="https://forever.warcraftlogs.com/" target="_blank" rel="noopener">Warcraft Logs ↗</a></p>'}
 
 const TICO=n=>/^\d+$/.test(String(n))?'https://forg.gg/wow/forever/icons/'+n+'.jpg':ICO(n);
 
@@ -3935,7 +4012,7 @@ const TICO=n=>/^\d+$/.test(String(n))?'https://forg.gg/wow/forever/icons/'+n+'.j
 function wclTalHead(c,C,sp,W,bi,M,used){const spl=b=>C.trees.map(t=>Object.keys(b).reduce((n,k)=>n+(C.talents[k]&&C.talents[k][1]===t?b[k]:0),0)).join('/');const B=W.t.top[bi][1];
 const df=used?[...new Set([...Object.keys(B),...Object.keys(M)])].filter(k=>C.talents[k]&&(B[k]||0)!==(M[k]||0)).length:0;
 return '<p class="note">레이드 상위 <b>'+W.t.n+'명</b>이 실제로 찍은 특성이에요.'+(used?df?' 내 특성과 다른 칸 <b>'+df+'개</b>':' <b>내 특성과 똑같아요 ✓</b>':'')+'<br><small class="mute">'+wclSrc()+'</small></p>'
-+'<div class="wtb">'+W.t.top.map((x,i)=>'<button class="'+(i===bi?'on':'')+'" data-a="tlb" data-k="'+i+'"><small>'+(i?(i+1)+'위 빌드':'가장 많이')+'</small><b>'+spl(x[1])+'</b><span>'+x[0]+'%</span>'+(i?'<em>1위와 '+[...new Set([...Object.keys(x[1]),...Object.keys(W.t.top[0][1])])].filter(k=>(x[1][k]||0)!==(W.t.top[0][1][k]||0)).length+'칸 달라요</em>':'<em>기준</em>')+'</button>').join('')+'</div>'
++'<div class="wtb">'+W.t.top.map((x,i)=>'<button class="'+(i===bi?'on':'')+'" data-a="tlb" data-k="'+i+'"><small>'+(x[2]?'한국 '+W.kr.n+'명':i?(i+1)+'위 빌드':'가장 많이')+'</small><b>'+spl(x[1])+'</b><span>'+x[0]+'%</span>'+(i?'<em>1위와 '+[...new Set([...Object.keys(x[1]),...Object.keys(W.t.top[0][1])])].filter(k=>(x[1][k]||0)!==(W.t.top[0][1][k]||0)).length+'칸 달라요</em>':'<em>기준</em>')+'</button>').join('')+'</div>'
 +'<div class="tcbtn"><button class="btn sm ghost" data-a="tlbc">이 빌드를 직접 찍기로 옮기기</button></div>'}
 
 
@@ -4533,6 +4610,7 @@ if(a==='armoff'){delete c.arm;save();rerender(true);return}
 if(a==='ccls'){if(c.cls!==k&&rcNo(c.race,k))return;if(c.cls!==k){const s1o=c.spec,s2o=c.spec2;c.cls=k;c.spec=D_CLS[k].specs[0].id;c.spec2=null;c.tal2=null;c.eq={};rmgSp(c,s1o,s2o);save()}rerender(true);return}
 if(a==='spec'){ const two=ui.dsp==='2'&&dspOn(c);const mine=two?'spec2':'spec',oth=two?'spec':'spec2';const s1o=c.spec,s2o=c.spec2;
 if(c[oth]===k&&(c.lv||1)>=40&&c.spec2){const s1=c.spec,t1=c.tal,p1=c.setPick;c.spec=c.spec2;c.tal=c.tal2;c.spec2=s1;c.tal2=t1; c.setPick=c.setPick2;c.setPick2=p1;if(c.setPick==null)delete c.setPick;if(c.setPick2==null)delete c.setPick2}else c[mine]=k;rmgSp(c,s1o,s2o);save();rerender(true);return}
+if(a==='lgk'){ui.lgk=k;rerender(true);return}if(a==='lgm'){ui.lgm=k;rerender(true);return}if(a==='lgx'){ui.lgx=!ui.lgx;rerender(true);return}if(a==='lgb'){ui.lgb=k;rerender(true);return}if(a==='lgh'){ui.lgh=k;rerender(true);return}if(a==='lgs'){ui.lgs=!ui.lgs;rerender(true);return}if(a==='lgt'){ui.lgt=!ui.lgt;rerender(true);return}
 if(a==='csec'){if(k==='prof'){ui.tab='prof';render();window.scrollTo(0,0);return}ui.csec=k;rerender(true);return}
 if(a==='rprep'){ if(k==='buy'){ui.tab='ah';ui.ahv='buy';ui.ahI=null;ui.ahN=0}else if(k==='tal'){ui.tab='class';ui.csec='tal';ui.tlv='top'}else{ui.tab='gear';ui.gsub='ench';ui.gslot=null}render();window.scrollTo(0,0);return}
 if(a==='tlv'){ui.tlv=k;rerender(true);return}

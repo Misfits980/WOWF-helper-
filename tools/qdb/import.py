@@ -52,6 +52,8 @@ RACE['ALL_ALLIANCE'] = 1 + 4 + 8 + 64 + 2**32
 RACE['ALL_HORDE'] = 2 + 16 + 32 + 128 + 2**33
 CLASS = {'NONE': 0, 'WARRIOR': 1, 'PALADIN': 2, 'HUNTER': 4, 'ROGUE': 8, 'PRIEST': 16, 'SHAMAN': 64, 'MAGE': 128, 'WARLOCK': 256, 'DRUID': 1024, 'ALL_CLASSES': 1503}
 ALLY = RACE['ALL_ALLIANCE']
+# 앞 퀘스트가 다른 종족 것만 적힌 곳 (12/23 원본 대조: 이런 곳은 이것 하나) — 「끝과 끝이 맞닿는 곳」 앞은 나이트엘프 92102 · 다른 얼라 종족 93551 「찬사」
+PRE1_ADD = {93567: [93551]}
 
 
 def keys_of(path, name):
