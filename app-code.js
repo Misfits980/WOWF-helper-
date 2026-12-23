@@ -1,4 +1,4 @@
-/* v9c8434 @12/23 20:20 */
+/* v752f3f @12/24 00:34 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -11,7 +11,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/23 20:20';
+const BUILD='12/24 00:34';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -1526,7 +1526,7 @@ const FV_SUB=[['raid','일정'],['road','레이드까지'],['zone','새 지역']
 function dDay(ds){const t=new Date();const a=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate());const [y,m,d]=ds.split('-').map(Number);return Math.round((Date.UTC(y,m-1,d)-a)/864e5)}
 function fvCard(c){const k=FV_SUB.some(x=>x[0]===ui.fvs)?ui.fvs:'raid';const F={road:methRoad,raid:schedCard,zone:zoneCard,lib:libCard,camp:campCard,dlv:dlvCard,leg:legCard}[k];
 const ev=(typeof D_SCHED!=='undefined'&&D_SCHED.ev||[]).filter(e=>e.d&&dDay(e.d)>=0).sort((a,b)=>a.d.localeCompare(b.d))[0];
-return '<div class="flt2 fvs" role="tablist">'+FV_SUB.map(([x,t])=>'<button role="tab" aria-selected="'+(x===k)+'" class="'+(x===k?'on':'')+'" data-a="fvs" data-k="'+x+'">'+t+(x==='raid'&&ev?' <small>D-'+dDay(ev.d)+'</small>':'')+'</button>').join('')+'</div>'+(F?F(c):'')}
+return '<div class="flt2 fvs" role="tablist">'+FV_SUB.map(([x,t])=>'<button role="tab" aria-selected="'+(x===k)+'" class="'+(x===k?'on':'')+'" data-a="fvs" data-k="'+x+'">'+t+(x==='raid'&&ev?' <small>'+(dDay(ev.d)?'D-'+dDay(ev.d):'오늘')+'</small>':'')+'</button>').join('')+'</div>'+(F?F(c):'')}
 function schedCard(c){const D=typeof D_SCHED!=='undefined'?D_SCHED:null;if(!D||!D.ev)return ''; const E=D.ev.filter(e=>e.soon||(e.e?dDay(e.e)>=0:dDay(e.d)>=-7)).sort((a,b)=>(a.soon?1:0)-(b.soon?1:0)||(a.d||'').localeCompare(b.d||''));if(!E.length)return '<div class="card schc"><p class="note">다가오는 일정이 아직 없어요.</p></div>';
 return '<div class="card schc">'+E.map(e=>{const md=x=>{const [,m,d]=x.split('-').map(Number);return m+'월 '+d+'일'};const n=e.soon?1:dDay(e.d);return '<div class="sche'+(e.soon?' sn':n<=0?' on':'')+'"><div class="schd"><b>'+(e.soon?'예정':n>0?'D-'+n:e.e?'진행 중':n===0?'오늘':'열림')+'</b><small>'+(e.soon?esc(e.soon):n<=0&&e.e?md(e.e)+'까지':md(e.d))+'</small></div><div class="m"><h3>'+esc(e.t)+'</h3>'+(e.items||[]).map(x=>'<p><b>'+esc(x[0])+'</b> <span class="mute">'+esc(x[1])+'</span></p>').join('')+(e.note?'<p class="mute">'+esc(e.note)+'</p>':'')+'</div></div>'}).join('')+'<p class="mute src">'+esc(D.src)+'</p></div>'}
 
@@ -1615,7 +1615,7 @@ const row=(ic,t,sub,a,k,right,dim)=>'<div class="trow'+(dim?' dim':'')+'" data-a
 const tile=(ic,t,big,sub,a,k,btn,dim)=>'<div class="htile'+(dim?' dim':'')+'" data-a="'+a+'" data-k="'+k+'"><span class="hth"><img src="'+ic+'" alt=""><b>'+t+'</b></span><span class="hbig">'+big+'</span><small>'+sub+'</small>'+(btn||'')+'</div>';
 const PT=pfHomeTile(c),LD=lvTodo(c,1);const i2=h.length;const RW=[];const cnt=(n,u)=>'<span class="cn">'+n+'<i>'+u+'</i></span>';
 if(U.length)RW.push(trk({i:itIcon(U[0].it),t:'장비 바꾸기',s:'<span class="q'+U[0].it.q+'">'+esc(U[0].it.nm)+'</span> <em>+'+gNum(U[0].g)+'</em>',a:'tab',k:'gear',r:cnt(U.length,'칸')}));
-if(D.length)RW.push(trk({i:icBg('img/eye.png','rd'),t:'던전 가기',s:esc(D[0].ko)+(D[0]._v.g?' · 좋은 템 <em>'+D[0]._v.g+'개</em>':''),a:'dgo',k:D[0].slug,r:cnt(D.length,'곳')}));
+if(D.length)RW.push(trk({i:icBg('img/eye.png','rd'),t:'던전 가기',s:esc(D[0].ko)+(D[0]._v.g?(D[0]._v.g1?' · 좋은 템 <em>'+D[0]._v.g1+'개</em>':' · 둘째 특성 템 <em>'+D[0]._v.g+'개</em>'):''),a:'dgo',k:D[0].slug,r:cnt(D.length,'곳')}));
 LD.rows.filter(x=>!x.dim).forEach(x=>RW.push(trk({i:icBg(x.ic,/^img\//.test(x.ic)?'rd':''),t:x.t,s:x.s,a:x.a,k:x.k,r:x.r})));
 if(PT)RW.push(trk({i:PT.k?pIco(PT.k):icBg('img/ui-prof.png','rd'),t:'전문기술',s:PT.sub,a:'mgo',k:'prof'+(PT.k?':'+PT.k:''),r:PT.dim?'':'<span class="cn">'+PT.big+'</span>',dim:PT.dim}));
 {const ms=msRows(c);if(ms)RW.push('<details class="msf" data-tg="msf"'+(ui.msf?' open':'')+'><summary>'+icBg(ICO('inv_misc_pocketwatch_02'))+'<span class="m"><b>레벨 '+L+' 준비물</b><small>탈것·레이드처럼 한 번만 하면 되는 것</small></span><i class="wgo dn"></i></summary>'+ms+'</details>')}
@@ -1633,7 +1633,7 @@ qlC+='<div class="card hpc"><div class="hd"><h3>🎒 퀘스트창</h3><button cl
 +(R.length?'<div class="hpz">'+Object.entries(G).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([z,n])=>'<span>'+esc(z)+' <b>'+n+'</b></span>').join('')+'</div>':'')+'</div>'}
 else qlC+='<div class="card hpc"><div class="hd"><h3>🎒 퀘스트창</h3></div><p class="note">게임 퀘스트창을 가져오면 반납할 곳·정리할 퀘스트를 알려 줘요.</p><button class="btn sm ghost" data-a="imp">🧩 게임에서 불러오기</button></div>';
 if(U.length)gC+=wwin({c:'np hgw',t:'바꾸면 좋은 장비',r:'<button class="btn sm ghost" data-a="tab" data-k="gear">'+U.length+'칸 모두</button>',b:'<div class="wtrks">'+U.slice(0,5).map(x=>trk({i:itIcon(x.it),t:'<span class="q'+x.it.q+'">'+esc(x.it.nm)+'</span>',s:SLOT_KO[x.slot]+' · '+esc(srcTxtF(x.it,c)),a:'cmpq',k:x.slot+':'+x.it.id,r:'<span class="cn up">+'+gNum(x.g)+'</span>'})).join('')+'</div>'});
-if(D.length)dC+=wwin({c:'np hdw',t:'지금 갈 만한 던전',r:'<button class="btn sm ghost" data-a="tab" data-k="dungeon">던전 보기</button>',b:'<div class="wtrks">'+D.map(d=>[d,dgState(c,d)]).sort((x,y)=>x[1].all-y[1].all).slice(0,4).map(([d,S])=>trk({i:'<span class="ic" style="background-image:url('+DG_IMG(d.slug)+'),url(img/eye.png)"></span>',t:esc(d.ko),s:d.lo+'–'+d.hi+'레벨'+(S.Q.length?' · 퀘스트 '+S.done.length+'/'+S.Q.length:'')+(S.inLog.length?' · 퀘스트창 '+S.inLog.length:''),a:'dgo',k:d.slug,r:d._v&&d._v.g?'<span class="cn up">'+d._v.g+'<i>개 좋은 템</i></span>':''})).join('')+'</div>'});
+if(D.length)dC+=wwin({c:'np hdw',t:'지금 갈 만한 던전',r:'<button class="btn sm ghost" data-a="tab" data-k="dungeon">던전 보기</button>',b:'<div class="wtrks">'+D.map(d=>[d,dgState(c,d)]).sort((x,y)=>x[1].all-y[1].all).slice(0,4).map(([d,S])=>trk({i:'<span class="ic" style="background-image:url('+DG_IMG(d.slug)+'),url(img/eye.png)"></span>',t:esc(d.ko),s:d.lo+'–'+d.hi+'레벨'+(S.Q.length?' · 퀘스트 '+S.done.length+'/'+S.Q.length:'')+(S.inLog.length?' · 퀘스트창 '+S.inLog.length:''),a:'dgo',k:d.slug,r:d._v&&d._v.g?'<span class="cn up">'+(d._v.g1||d._v.g)+'<i>개 '+(d._v.g1?'좋은 템':'둘째 특성')+'</i></span>':''})).join('')+'</div>'});
 h+='<div class="hcols"><div>'+QW+hq+qlC+dC+'</div><div>'+TW+td+gC+adC+'</div></div>'}
 else h=h.slice(0,i1)+QW+TW+h.slice(i1,i3)+adC;
 return h.replace('\u0002',()=>HERO)+'</div>'}
@@ -3152,7 +3152,7 @@ let _DGI=null;function dgItems(c,d){if(!_DGI||_DGI.n!==ITEMS.length)_DGI={n:ITEM
 
 function dgGood(c,d){const C2=dgC2(c),M=new Map(),L=c.lv;const put=(it,q)=>{if(!it||M.has(it.id))return;let b=null,s2=0; [c,C2].forEach((cc,i)=>{if(b||!cc||!usable(it,cc))return;const x=bestSlot(it,cc);if(x&&x.g>.01){b=x;s2=i}});if(b)M.set(it.id,{it,b,q,s2})};
 dgItems(c,d).forEach(it=>put(it));dqOf(c,d).forEach(q=>(q.rw||[]).forEach(id=>put(IT.get(id),q)));return [...M.values()]}
-function dgRank(c){const L=c.lv;return dgNow(L).map(d=>{const S=dgState(c,d);const G=dgGood(c,d).filter(x=>!ownedOf(c,x.it.id)&&!(x.q&&dqIsDone(c,x.q)));const qg=G.filter(x=>x.q).length,B=G.filter(x=>!x.q),nNow=B.filter(x=>(x.it.lv||0)<=L).length;d._v={g:G.length,now:nNow,later:B.length-nNow,qg,q:S.left.length,all:S.all};return d}).sort((a,b)=>(a._v.all-b._v.all)||(b._v.g*2+b._v.q)-(a._v.g*2+a._v.q)||(a.fit-b.fit))}
+function dgRank(c){const L=c.lv;return dgNow(L).map(d=>{const S=dgState(c,d);const G=dgGood(c,d).filter(x=>!ownedOf(c,x.it.id)&&!(x.q&&dqIsDone(c,x.q)));const qg=G.filter(x=>x.q).length,B=G.filter(x=>!x.q),nNow=B.filter(x=>(x.it.lv||0)<=L).length;d._v={g:G.length,g1:G.filter(x=>!x.s2).length ,now:nNow,later:B.length-nNow,qg,q:S.left.length,all:S.all};return d}).sort((a,b)=>(a._v.all-b._v.all)||(b._v.g*2+b._v.q)-(a._v.g*2+a._v.q)||(a.fit-b.fit))}
 function dgUps(c,d){const L=c.lv;return dgItems(c,d).filter(it=>usable(it,c)&&it.lv<=Math.max(L,d.hi)).map(it=>({it,b:bestSlot(it,c)})).filter(x=>x.b&&x.b.g>.01)}
 const DG_NOFORG={'alcaz-prison':16620,'blackmaw-hold':16554,'shapers-terrace':16667};
 const DG_IMG=slug=>(typeof DG!=='undefined'&&DG[slug]&&(DG[slug].wy||DG_NOFORG[slug])?'https://wythic.com/dungeons/'+(DG[slug].wy||DG_NOFORG[slug])+'.jpg?v=2':'https://forg.gg/images/wow-forever/dungeons/'+slug+'-loading.webp') ;
@@ -4337,7 +4337,7 @@ if(P.qop&&P.qop.length){DB.gjp=DB.gjp||{};P.qop.forEach(o=>{(DB.gjp[o.id]=DB.gjp
 if(P.pf.length){const ok=new Set(PROFS.map(p=>p.ko));c.profLv={};P.pf.forEach(p=>{if(ok.has(p[0]))c.profLv[p[0]]=[p[1],p[2]]});c.profs=Object.keys(c.profLv);extra.push('전문기술 '+c.profs.length+'개')}
 if(P.xp){c.xp=Object.assign({lv:P.lv,t:o.ft||Date.now()},P.xp);extra.push('경험치')}
 if(P.sess)c.sess=Object.assign({t:Date.now()},P.sess);if(P.gold!=null){c.gold=P.gold;goldLog(c,o.ft||Date.now(),P.gold)}if(P.bag)c.bag=P.bag;if(P.bank)c.bank=P.bank;if(P.rep.length){c.rep=P.rep;c.repT=o.ft||Date.now();c.repSrc='game';extra.push('평판')}
-if(P.alts.length&&U.alt!==false){let na=0,ua=0,nh=0;P.alts.forEach(a=>{ if(HORDE_RC.test(a.race)){nh++;return} const x=DB.list.find(y=>y&&gameNm(y)===a.name&&(!y.cls||y.cls===a.cls))||DB.list.find(y=>y&&gameNm(y)===a.name);if(x){if(x.lv!==a.lv&&!(x.lv>a.lv&&impT(x)>(o.ft||0))){x.lv=a.lv;x._t=Date.now();ua++}}else{
+if(P.alts.length&&U.alt!==false){let na=0,ua=0,nh=0;P.alts.forEach(a=>{ if(HORDE_RC.test(a.race)){nh++;return} const x=DB.list.find(y=>y&&gameNm(y)===a.name&&(!y.cls||y.cls===a.cls)); if(x===c)return;if(x){if(x.lv!==a.lv&&!(x.lv>a.lv&&impT(x)>(o.ft||0))){x.lv=a.lv;x._t=Date.now();ua++}}else{
 const ok=r=>(RACE_CLS[r]||[]).includes(a.cls);const race=RACES.some(r=>r[0]===a.race)?a.race:/sky/i.test(a.race)?'skyborne':ok(c.race)?c.race:(Object.keys(RACE_CLS).find(ok)||c.race);
 DB.list.push({id:newId(),name:a.name,race,cls:a.cls,spec:D_CLS[a.cls].specs[0].id,lv:a.lv,eq:{},fq:{},dq:{},_t:Date.now()});na++}});if(na||ua)extra.push('부캐 '+(na?na+'명 추가':'')+(na&&ua?' · ':'')+(ua?ua+'명 레벨':''));if(nh)extra.push('호드 부캐 '+nh+'명은 뺐어요')}
 jlAdd(c,P);

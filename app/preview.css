@@ -2768,3 +2768,13 @@ details[class="fold"][open]>summary::after,details[class="mfold"][open]>summary:
 /* 따라 내려오는 꼬리표 줄: 뒤로 지나가는 글이 비치지 않게 */
 .wrap .tabs3.med{background:#130d07}
 @media (min-width:1000px){.g2 .gL,.dg2 .dgL,.rec2r,.q2r,.ahside{top:calc(var(--toph,76px) + 6px)}}
+
+/* ===== 글씨를 「아주 크게」로 쓸 때 (2026-12-24) — 좁은 칸의 이름만 조금 덜 커지게. 보통 크기에서는 그대로 ===== */
+.top .lvlab{white-space:nowrap;font-size:min(calc(12px*var(--fs,1)),12.5px)}
+@media (max-width:699.98px){
+  .wrap .med.n6 button>span:not(.gic),.wrap .med.n7 button>span:not(.gic),.wrap .ahgrp.med button>span:not(.gic){font-size:min(calc(12px*var(--fs,1)),13px)}
+  .wrap .plsc.rty button{font-size:min(calc(13px*var(--fs,1)),13.6px)}
+}
+@media (max-width:360px){.wrap .med.n6 button>span:not(.gic),.wrap .med.n7 button>span:not(.gic),.wrap .ahgrp.med button>span:not(.gic){font-size:min(calc(12px*var(--fs,1)),12px)}}
+@media (max-width:699.98px){.ahwq.ahgq{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(54px*var(--fs,1)*var(--fs,1)),1fr))}}
+.bgv{color:var(--gold);font-weight:700}

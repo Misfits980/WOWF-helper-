@@ -4709,6 +4709,7 @@ i|10716|Gnomish Shrink Ray
 i|10720|Gnomish Net-o-Matic Projector
 i|10721|Gnomish Harm Prevention Belt
 i|10724|Gnomish Rocket Boots
+i|10725|Gnomish Battle Chicken
 i|10726|Gnomish Mind Control Cap
 i|10739|Ring of Fortitude
 i|10740|Centurion Legplates

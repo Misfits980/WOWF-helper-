@@ -1,4 +1,5 @@
 # 앱에 없던 레이드 템·0.5티어 조각 — tools/raid-fill-ws.py · wowsims/forever(MIT) · 칸은 items-raid-wh.txt 와 같고 끝에 무기 최소-최대-속도
+10725|58|tr||r||1||511||||Gnomish Battle Chicken|spell_magic_polymorphchicken|live|
 20133|58|ha|4.3|e|bar249 sta12 heal14 sp14 hit1 crit1|||32||shaman||Skyfury Gauntlets|inv_gauntlets_30|live|
 221344|58|ho||r|int9 heal16 sp16|||64||mage||Personal Spellbook|inv_misc_book_11|live|
 226884|58|sh|4.3|r|bar286 agi13 sta18 int12|||4||hunter||Beastmaster's Mantle|inv_shoulder_10|live|
@@ -9,7 +10,7 @@
 278223|60|mh|2.15|e|dps34.43 sta14 heal184 sp61 spi13|||509|hyjal-summit|||Fang of the Forlorn|inv_weapon_shortblade_54|live|40-76-1.7
 278392|60|wa|4.3|e|bar251 sta11 int19 heal44 sp15 crit1|||39|hyjal-summit|||Grovemender's Cinch|inv_belt_23|live|
 278393|60|wa|4.4|e|bar445 sta18 int11 holy36 def8|||3|hyjal-summit|||Primeval Beast Girdle|inv_belt_12|live|
-278444|60|fe|4.3|e|bar315 agi22 sta11 int19 hit1.2|||39|barrow-deeps|||Boots of Emerald Lightning|inv_boots_chain_03|live|
+278444|60|fe|4.3|e|bar315 agi22 sta11 int19 hit1.2|||39|hyjal-summit|||Boots of Emerald Lightning|inv_boots_chain_03|live|
 278446|60|ba|4.1|e|bar54 str10 sta10 exp1.6 def7|||511|hyjal-summit|||Cloak of the Verdant Conclave|inv_misc_cape_09|live|
 278452|60|ch|4.4|e|bar814 str39 agi22 crit1|1||3|hyjal-summit|||Warplate of Burden|inv_chest_plate12|live|
 278459|60|fe|4.4|e|bar544 str25 int8 holy23 crit1|||3|hyjal-summit|||Direclaw Greaves|inv_boots_plate_06|live|
@@ -66,5 +67,7 @@
 278991|60|2h|2.5|e|dps58.52 str20 sta30 def7|||291|barrow-deeps|||Ancient Verdict|inv_hammer_10|live|159-239-3.4
 279498|60|ne||e|agi10 sta10 crit1.5 exp1|||511|barrow-deeps|||Locket of Forbidden Love|inv_jewelry_necklace_05|live|
 279499|60|fi||e|sta10 arcane37|||511|barrow-deeps|||Paradox Band|inv_jewelry_ring_10|live|
+279503|60|ha|4.2|e|bar139 str20 agi10 sta12 exp2 def7|||303|barrow-deeps|||Talons of the Iron Raven|inv_gauntlets_13|live|
 280208|60|wr|4.1|e|bar48 sta13 int12 heal18 sp18 spen3|||511|hyjal-summit|||Bracers of the Unmade King||live|
 280212|60|fi||e|str16 agi14 hit1.6|||511|hyjal-summit|||Band of Fallen Ambition|inv_jewelry_ring_ahnqiraj_05|live|
+280573|60|tr||e|exp1.1|1||511|barrow-deeps|||Right Tusk of Umbrinoth|inv_misc_horn_03|live|

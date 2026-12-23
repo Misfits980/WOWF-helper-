@@ -3929,8 +3929,23 @@ def _exact_fix(txt):
 
 
 ITEMS_TXT = _armor_est(_exact_fix(ITEMS_TXT))
+# 조건이 붙은 효과(언데드·악마 상대, 어떤 지역에서, 스컬지석 획득) — 능력치 줄처럼 생겨 「효과 없음」으로 빠져 있었음 → 여명의 룬을 「팔아요」라고 했음 (2026-12-24)
+_COND = re.compile(r'(?:언데드|악마|인간형|정령|야수|용족|거인)에 대한 (?:마법 )?주문|지역에서|요새와 도시에서|스컬지석을 획득')
+def _cond_eff(txt):
+    AD, WR, ids, out = globals().get('_AD') or {}, globals().get('WREC') or {}, set(), []
+    for l in txt.split('\n'):
+        f = l.split('|')
+        if len(f) > 6 and f[0].isdigit() and any(_COND.search(str(x)) for S in (AD, WR) for x in ((S.get(int(f[0])) or {}).get('lines') or [])):
+            ids.add(f[0]); f[6] = '1'; l = '|'.join(f)
+        out.append(l)
+    return '\n'.join(out), ids
+ITEMS_TXT, _CND = _cond_eff(ITEMS_TXT)
+print('조건 붙은 효과', len(_CND))
 _EFT = _efft()
 _EFS = _effst(_EFT)
+_EFS = (_EFS[0], _EFS[1] - _CND)
+for _k in _CND:   # 점수에 못 넣은 효과가 있다고 표시
+    if _k in _EFS[0]: _EFS[0][_k][-1] = max(1, _EFS[0][_k][-1])
 # 제작 장비 만드는 법은 따로 파일(data/rcp.json) — 제작 칸을 열 때만 받음(앱 rcpLoad) · 게임 툴팁 줄은 data/tip.json(앱 tipLoad, 템 자세히 보기를 열 때)
 _RC3 = _rcp()
 for _v in _RC3[2].values():   # 도안·재료 상인 이름 중 영어로 남은 것 → 게임 한글 (2026-12-22)
