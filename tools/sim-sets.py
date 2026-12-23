@@ -19,7 +19,7 @@ for e in db['enchants']:
         EN.setdefault(n, e['effectId']); EN['%s_%d' % (n, e['effectId'])] = e['effectId']
 ALIAS = {'horn_of_veho': 275736}   # 심스 세트 글에 옛 이름으로 남은 목걸이(자료에는 Horn of Ve'han)
 SL = ['head', 'neck', 'shoulder', 'back', 'chest', 'wrist', 'hands', 'waist', 'legs', 'feet', 'finger1', 'finger2', 'trinket1', 'trinket2', 'main_hand', 'off_hand', 'ranged']
-AP = dict(zip(SL, ['head', 'neck', 'shoulder', 'back', 'chest', 'wrist', 'hands', 'waist', 'legs', 'feet', 'ring1', 'ring2', 'trinket1', 'trinket2', 'main', 'off', 'ranged']))
+AP = dict(zip(SL, ['head', 'neck', 'shoulder', 'back', 'chest', 'wrist', 'hands', 'waist', 'legs', 'feet', 'ring1', 'ring2', 'trink1', 'trink2', 'main', 'off', 'ranged']))
 miss = collections.Counter()
 
 

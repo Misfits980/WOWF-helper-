@@ -786,7 +786,7 @@ if(it.lv>c.lv&&!it.nr)return {k:'later',t:it.lv+'레벨에 껴요',s:why};
 if(!usable(it,c))return {k:'later',t:'아직 못 껴요',s:why+' · 레벨이 더 올라야 해요'};
 return {k:'wear',t:'껴요',s:why}}
 if(typeof dspOn==='function'&&dspOn(c)){const c2=Object.assign({},c,{spec:c.spec2,tal:c.tal2||null,_dsp:2,_spec1:c.spec});const b2=bestSlot(it,c2);if(b2&&b2.g>.01&&usable(it,c))return {k:'wear2',t:'둘째 특성에 껴요',s:(SLOT_KO[b2.s]||'')}}
-{const wp=wclPc(it,c),sm=simHas(it,c);if((wp>=5||sm)&&b)return {k:'wear2',t:'효과 보고 껴요',s:(SLOT_KO[b.s]||'')+(wp>=5?' · 레이드 상위권 '+wp+'%가 껴요':'')+(sm?' · 심스 추천 한 벌에 있어요':'')};
+{const wp=wclPc(it,c),sm=simHas(it,c); if(wp>=5&&!sm&&b&&!it.eff&&!setOfIt(it)&&eqIt(c,b.s))return {k:'wear2',t:'지금 것이 더 좋아요',s:'레이드 상위권 '+wp+'%가 끼지만 점수는 「'+eqIt(c,b.s).nm+'」 쪽이 높아요'};if((wp>=5||sm)&&b)return {k:'wear2',t:'효과 보고 껴요',s:(SLOT_KO[b.s]||'')+(wp>=5?' · 레이드 상위권 '+wp+'%가 껴요':'')+(sm?' · 심스 추천 한 벌에 있어요':'')};
 if(it.eff&&b)return {k:'wear2',t:'효과 보고 정하세요',s:'능력치만 보면 지금 것이 좋아요 · 특수 효과는 점수에 안 들어가요'}}
 return sell(b&&eqIt(c,b.s)?'지금 것이 더 좋아요':'쓸 데 없어요')}
 function infoSheet(c,id){const it=IT.get(+id);if(!it)return '';if(!QDB)qdbLoad();const b=bestSlot(it,c);const cur=b?eqIt(c,b.s):null;
@@ -1223,12 +1223,12 @@ if(o.k!=='q'&&o.k!=='dg'&&o.lv>c.lv)o.t.push(o.lv+'레벨부터');
 o.t=o.t.filter(Boolean);return o}
 function rmGoalSet(c,R,mode){const G=rmGoals(c,R);const have=id=>Object.values(c.eq||{}).includes(id)||!!ownedOf(c,id);
 const QL=new Map();QL.byIt=new Map();rmQuestLine(c,1).forEach(x=>{if(!QL.has(x.last.id))QL.set(x.last.id,x);if(!QL.byIt.has(x.it.id))QL.byIt.set(x.it.id,x)});
-const rows=SLOTS.map(s=>s[0]).filter(s=>G[s]).map(s=>{const it=G[s].it;return {s,it,w:G[s].wish,h:have(it.id),o:rmHow(c,it,R,QL,mode)}});
+const rows=SLOTS.map(s=>s[0]).filter(s=>G[s]).map(s=>{const it=G[s].it;return {s,it,w:G[s].wish,k:G[s].keep,h:have(it.id),o:rmHow(c,it,R,QL,mode)}});
 const nh=rows.filter(r=>!r.h);
 return {rows,X:{q:nh.some(r=>(r.o.k==='q'||r.o.k==='up')&&r.o.q),dg:[...new Set(nh.filter(r=>r.o.k==='dg'&&DG[r.o.dg]&&!DG[r.o.dg].soon).map(r=>r.o.dg))]}}}
 function rmGoalCard(c,R,mode){if(!PVE||!QDB)return '';const {rows,X}=rmGoalSet(c,R,mode);if(!rows.length)return '';const on=rmgIn(c,X,c);const L=c.lv;
 const rowH=r=>{const o=r.o;const sd=r.h?'':o.k==='dg'&&o.dg?'<button class="spk" data-a="dgo" data-k="'+o.dg+'">던전 ›</button>':o.q?'<button class="spk" data-a="qopen" data-k="'+o.q+'">퀘스트 ›</button>':'';
-const tag=r.w?'<i class="rmgt me">내 BiS</i>':'<i class="rmgt">추천</i>';const xo=ui.rmgx===r.s;
+const lo=r.w&&!r.h&&nowBetter(c,r.it,r.s);const tag=r.k?'<i class="rmgt">지금 것이 제일 좋아요</i>':(r.w?'<i class="rmgt me">내 BiS</i>':'<i class="rmgt">추천</i>')+(lo?'<i class="rmgt">지금 것이 +'+gNum(lo)+'점 좋아요</i>':'');const xo=ui.rmgx===r.s;
 const b='<button class="grmr'+(r.h?' own':'')+'" data-a="info" data-k="'+r.it.id+'">'+itIcon(r.it)+'<span class="m"><b>'+(r.w?'⭐ ':'')+itName(r.it)+'</b><span>'+tag+esc((SLOT_KO[r.s]||'').replace(/ \d$/,''))+' · '+esc(o.t.join(' · '))+'</span></span><em>'+(r.h?'✓':'')+'</em></button>';
 const xb='<button class="spk rmgxb'+(xo?' on':'')+'" data-a="rmgx" data-k="'+r.s+'" aria-expanded="'+xo+'">'+(xo?'닫기':'바꾸기')+'</button>';
 return '<div class="grmpk on rmgrow">'+b+'<span class="rmgbt">'+sd+xb+'</span></div>'+(xo?rmgAlt(c,r,mode):'')};
@@ -3194,13 +3194,13 @@ P+='<p class="mute src">'+esc(by)+' · '+mLink(E.u,E.by+' 원문')+(E.u2?' · '+
 const tg=g.m||g.s;let pv='적중 '+tg+'%',pc='';if(!tg)pv='적중 필요 없음';else if(hi){const cap=hi.cast?g.s:g.m;if(cap){pv=hi.hit+' / '+cap+'%';pc=hi.hit>=cap?'full':hi.hit>=cap*.85?'near':'low'}}
 const have=id=>Object.values(c.eq||{}).includes(id)?'eq':ownedOf(c,id);const HV={eq:'✓ 착용',bag:'✓ 가방',bank:'✓ 은행'};
 const NA=r=>/얼라이언스는 못 받아요/.test(r[4]||'');
-const hasRb=!!(E.rb&&E.rb.length),vRb=hasRb&&ui.krbv==='rb',ER=vRb?E.rb:E.r;const ids=ER.filter(r=>!NA(r)).map(r=>r[1]).filter(id=>id&&IT.get(id));const need=own?ids.filter(id=>!have(id)):[];const allW=need.length&&need.every(id=>isWish(c,id));const got=own?ids.length-need.length:0;
+const hasRb=!!(E.rb&&E.rb.length),vRb=hasRb&&ui.krbv==='rb',ER=vRb?E.rb:E.r;const ids=ER.filter(r=>!NA(r)).map(r=>r[1]).filter(id=>id&&IT.get(id));const need0=own?ids.filter(id=>!have(id)):[],need=mine?need0.filter(id=>!nowBetter(c,IT.get(id),null,1)):need0,lowN=need0.length-need.length;const allW=need.length&&need.every(id=>isWish(c,id));const got=own?ids.length-need0.length:0;
 const row=r=>{const id=r[1],it=id&&IT.get(id),hv=own&&it&&have(id);
-return '<li'+(hv?' class="own"':'')+'><b class="mlv">'+esc(r[0])+'</b><span class="krbi">'+rpItem(id,r[2])+(hv?' <small class="mtag">'+HV[hv]+'</small>':'')+'</span>'+(own&&it&&!hv&&!NA(r)?'<button class="krst'+(isWish(c,id)?' on':'')+'" data-a="wish" data-k="'+id+'" aria-pressed="'+isWish(c,id)+'" aria-label="장비 목표로 찜">⭐</button>':'<i></i>')
+return '<li'+(hv?' class="own"':'')+'><b class="mlv">'+esc(r[0])+'</b><span class="krbi">'+rpItem(id,r[2])+(hv?' <small class="mtag">'+HV[hv]+'</small>':mine&&it&&!NA(r)?cmpNow(c,it):'')+'</span>'+(own&&it&&!hv&&!NA(r)?'<button class="krst'+(isWish(c,id)?' on':'')+'" data-a="wish" data-k="'+id+'" aria-pressed="'+isWish(c,id)+'" aria-label="장비 목표로 찜">⭐</button>':'<i></i>')
 +'<small class="mute krs">'+esc(r[3])+'</small>'+(r[4]?'<small class="krw">'+esc(r[4])+'</small>':'')+'</li>'};
 const GI=s=>RP_SLOT8.includes(s)?0:['목','등','반지','장신구'].includes(s)?1:2;
 const Bh=(hasRb?'<div class="chips krbv">'+[['r','⚔️ 레이드 전',E.r.length],['rb','🐉 1페이즈 레이드',E.rb.length]].map(([v,t,n])=>'<button class="chip'+((v==='rb')===vRb?' on':'')+'" data-a="krbv" data-k="'+v+'" aria-pressed="'+((v==='rb')===vRb)+'">'+t+' <small>'+n+'칸</small></button>').join('')+'</div>':'')
-+(own&&need.length?'<button class="btn sm'+(allW?' ghost':'')+' full" data-a="bisw" data-k="'+esc(k)+(vRb?'|rb':'')+'">'+(allW?'BiS 찜 '+need.length+'개 빼기':'⭐ 안 가진 BiS '+need.length+'개 전부 찜하기')+'</button>':own&&ids.length?'<p class="kron">✓ 이 표의 BiS를 다 가졌어요</p>':'')
++(own&&need.length?'<button class="btn sm'+(allW?' ghost':'')+' full" data-a="bisw" data-k="'+esc(k)+(vRb?'|rb':'')+'">'+(allW?'BiS 찜 '+need.length+'개 빼기':'⭐ 안 가진 BiS '+need.length+'개 전부 찜하기')+'</button>':own&&ids.length?'<p class="kron">✓ '+(lowN?'이 표에서 지금 것보다 좋은 것이 없어요':'이 표의 BiS를 다 가졌어요')+'</p>':'')+(lowN&&need.length?'<p class="note">지금 낀 것이 더 좋은 '+lowN+'개는 찜하기에서 뺐어요</p>':'')
 +'<p class="note">'+(own?'⭐ 찜하면 로드맵 「부위별 목표 템」에 들어가요 · ':'')+'템을 누르면 어디서 얻는지 나와요</p>'
 +['방어구','목 · 등 · 반지 · 장신구','무기'].map((t,gi)=>{const rs=ER.filter(r=>GI(r[0])===gi);return rs.length?'<h4>'+t+'</h4><ul class="mlist krb">'+rs.map(row).join('')+'</ul>':''}).join('')
 +'<p class="mute src">'+(vRb?esc(E.by)+' 「1페이즈 레이드 BiS」 표('+esc(String(E.rbt||'').replace(/^.*— */,''))+')':esc(E.by)+' 「'+esc(E.tb||'레이드 전 BiS')+'」 표'+(hasRb?'':' · 1페이즈 레이드 BiS는 글에 아직 「작성 중」이라 채워지면 매주 확인 때 넣어요'))+' · 영어 이름은 아직 한글 이름을 못 찾은 것 · '+mLink(E.u,E.by+' 원문')+'</p>';
