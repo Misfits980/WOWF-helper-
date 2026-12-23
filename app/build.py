@@ -1118,6 +1118,172 @@ def _efft():
     return out
 
 
+# 효과 글 → 점수에 넣을 평균값 재료 (2026-12-23 용현 「남은것지금해」: 장신구 효과가 점수에 안 들어가 0점이던 것)
+_EST = [('모든 능력치', ('str', 'agi', 'sta', 'int', 'spi')), ('정신력', ('spi',)), ('지능', ('int',)), ('민첩성', ('agi',)), ('체력', ('sta',)), ('힘', ('str',))]
+_ESC = {'냉기': 'frost', '암흑': 'shadow', '화염': 'fire', '비전': 'arcane', '자연': 'nature', '신성': 'holy'}
+# 점수와 상관없는 줄 — 못 센 효과로 치지 않음
+_ETRIV = re.compile(r'에 대한 전투력|숙련도가|은신|이동 속도|달리기 속도|탑승 속도|호흡|낙하|저항력|추적할 수 없|귀환|더 먼 곳|위협 수준|지속시간이 \d+%만큼 감소|적중률이 \d+%만큼 감소|생명력을 회복합니다|투척 공격|수영')
+
+
+def _eline(t):
+    """효과 한 줄 → [언제, 무엇, 지속(초), 재사용(초)] 또는 None(점수로 못 바꿈). 언제: u 사용 · m 때릴 때 · r 해로운 주문 · s 아무 주문 · h 치유 주문 · w 이 무기로 때릴 때마다"""
+    m = re.match(r'^(사용|발동|착용) 효과: (.+)$', t)
+    if not m:
+        return None
+    k, b = m.groups()
+    cd = 0
+    mc = re.search(r'\((?:(\d+)시간 ?)?(?:(\d+)분 ?)?(?:(\d+)초 ?)?후 재사용 가능\)', b)
+    if mc:
+        cd = int(mc.group(1) or 0) * 3600 + int(mc.group(2) or 0) * 60 + int(mc.group(3) or 0)
+    b = re.sub(r'\s*\([^()]*재사용 가능\)', '', b).replace(',', '')
+    f = re.split(r'(?<=다)\.\s*', b)[0]  # 첫 문장만 — 뒤 문장은 「오크에게는 2배」처럼 조건이 붙은 것
+    # 「치명타가 터질 때까지」: 보통 7초 안에 끝남
+    x = re.search(r'극대화 공격을 가할 때까지 모든 주문 및 공격의 치명타 및 극대화율이 (\d+)%만큼 증가', f)
+    if x and k == '사용':
+        return ['u', {'crit': int(x.group(1)), 'scrit': int(x.group(1))}, 7, cd]
+    if re.search(r'지역에서|때까지|하지만|파티원|소환|당했을 때|공격을 받|막기에 성공|상대로|(?<!대상)에 대한|아군', f):
+        return None
+    num = lambda a, z=None: (float(a) + float(z)) / 2 if z else float(a)
+    dur = 0
+    md = re.search(r'(?:(\d+)분 ?)?(?:(\d+)초)?(?: 동안|에 걸쳐)', f)
+    if md:
+        dur = int(md.group(1) or 0) * 60 + int(md.group(2) or 0)
+    if k == '사용':
+        w = 'u'
+        if not cd:
+            return None
+    elif k == '발동':
+        w = 'm'
+    elif re.search(r'이 무기의 근접 공격', f):
+        w = 'w'
+    elif re.search(r'치유 주문 (?:사용|시전)', f):
+        w = 'h'
+    elif re.search(r'해로운 주문', f):
+        w = 'r'
+    elif re.search(r'주문 시전|주문을 시전', f):
+        w = 's'
+    elif re.search(r'공격 (?:적중 )?시|공격 시|^일정 확률로', f):
+        w = 'm'
+    else:
+        return None
+    st = {}
+    # 마나
+    x = re.search(r'(\d+)초마다 (\d+)의 마나를 회복', f)
+    if x and dur:
+        return [w, {'mana': round(dur / int(x.group(1)) * int(x.group(2)))}, 0, cd]
+    x = re.search(r'(\d+)(?:~(\d+))?의 마나(?:가|를) 회복', f)
+    if x:
+        return [w, {'mana': num(x.group(1), x.group(2))}, 0, cd]
+    x = re.search(r'모든 주문의 마나 (?:소비량|소모량)이 (\d+)만큼 감소', f)
+    if x and dur:
+        return [w, {'free': int(x.group(1))}, dur, cd]
+    # 능력치
+    for nm, ks in _EST:
+        x = re.search(nm + r'(?:이|가|을|를) (\d+)만큼 증가', f)
+        if x:
+            for q in ks:
+                st[q] = int(x.group(1))
+            break
+    x = re.search(r'(?:주문 공격력 및 치유량|모든 주문 및 효과의 공격력과 치유량)이 최대 (\d+)만큼 증가', f)
+    if x:
+        st['sp'] = st['heal'] = int(x.group(1))
+    elif re.search(r'치유량이 최대 (\d+)만큼 증가', f):
+        st['heal'] = int(re.search(r'치유량이 최대 (\d+)만큼 증가', f).group(1))
+    else:
+        x = re.search(r'((?:냉기|암흑|화염|비전|자연|신성)(?:(?: 및 |, )(?:냉기|암흑|화염|비전|자연|신성))*) 주문 공격력이 최대 (\d+)만큼 증가', f)
+        if x:
+            for q in re.findall('|'.join(_ESC), x.group(1)):
+                st[_ESC[q]] = int(x.group(2))
+        else:
+            x = re.search(r'주문 공격력이 최대 (\d+)만큼 증가', f)
+            if x:
+                st['sp'] = int(x.group(1))
+    x = re.search(r'(?<!주문 )(?<!원거리 )전투력이 (\d+)만큼 증가', f)
+    if x:
+        st['ap'] = int(x.group(1))
+    x = re.search(r'치명타(?: 및 극대화)?율(?:이|을) (\d+)%만큼 증가', f)
+    if x:
+        st['crit'] = st['scrit'] = int(x.group(1))
+    if re.search(r'초 동안의 모든 공격은 치명타 및 극대화로', f):
+        st['crit'] = st['scrit'] = 75  # 평소 치명타 25%로 보고 나머지
+    x = re.search(r'(주문 )?적중률이 (\d+)%만큼 증가', f)
+    if x:
+        st['shit'] = int(x.group(2))
+        if not x.group(1):
+            st['hit'] = int(x.group(2))
+    x = re.search(r'(공격|시전) 속도가 (\d+)%만큼 증가', f)
+    if x:
+        st['hasteA' if x.group(1) == '공격' else 'hasteC'] = int(x.group(2))
+    for nm, q in (('방패 막기 확률', 'blockp'), ('회피율', 'dodge'), ('회피 확률', 'dodge'), ('무기 막기 확률', 'parry')):
+        x = re.search(nm + r'(?:이|을) (\d+)%만큼 증가', f)
+        if x:
+            st[q] = int(x.group(1))
+    x = re.search(r'방어 숙련도가 (\d+)만큼 증가', f)
+    if x:
+        st['def'] = int(x.group(1))
+    x = re.search(r'방어도가 (\d+)만큼 증가', f)
+    if x:
+        st['armor'] = int(x.group(1))
+    if st:
+        return [w, st, dur, cd] if dur else None
+    # 추가 공격
+    x = re.search(r'(\d+)회의 추가 공격|추가로 (\d+)회 공격', f)
+    if x:
+        return [w, {'atk': int(x.group(1) or x.group(2))}, 0, cd]
+    # 피해: 한 번 + 나눠서
+    d = 0
+    S = '(?:냉기|암흑|화염|비전|자연|신성|물리)'
+    x = re.search(r'(\d+)(?:~(\d+))?의 (?:추가 )?(?:' + S + r' )?피해를 입', f)
+    y = re.search(r'매 (\d+)초마다 (\d+)의', f)
+    z = re.search(r'총 (\d+)의', f)
+    if y and dur:
+        d += dur / int(y.group(1)) * int(y.group(2))
+        x = re.search(r'(\d+)(?:~(\d+))?의 (?:' + S + r' )?피해를 입히고', f)
+    elif z:
+        d += int(z.group(1))
+        x = re.search(r'(\d+)(?:~(\d+))?의 (?:' + S + r' )?피해를 입히고', f)
+    if x:
+        d += num(x.group(1), x.group(2))
+    if d and '흡수' not in f:
+        return [w, {'dmg': round(d)}, 0, cd]
+    return None
+
+
+def _effst(T):
+    """{번호: [[언제, {값}, 지속, 재사용 또는 발동(양수 = 1분에 몇 번, 음수 = 몇 %), 안쿨, 어림 1], …, 못 센 줄 수]} · 효과가 없는데 표시된 번호 모음"""
+    W, NO = {}, set()
+    for l in rd(ROOT / 'data/guides/item-eff-ws.txt').splitlines():
+        if l and l[0] != '#':
+            f = l.split('|')
+            if f[1] == '0':
+                NO.add(f[0])
+            else:
+                W[f[0]] = f
+    out = {}
+    for i, t in T.items():
+        L, miss = [], 0
+        for x in t.split('\n'):
+            e = e0 = _eline(x)
+            if e and e[0] not in 'uw':
+                p = W.get(i)
+                mc = re.search(r'(\d+)%의 확률로', x)
+                if p:
+                    e = e[:3] + [float(p[2]) * (1 if p[1] == 'p' else -1), float(p[4]), 1 if int(p[3]) > 2 else 0]
+                elif mc:
+                    e = e[:3] + [-float(mc.group(1)), 0, 0]
+                else:
+                    e = None
+            if e:
+                L.append(e)
+            elif e0 or not _ETRIV.search(x):
+                miss += 1
+        if L:
+            out[i] = L + [miss]
+        elif not miss:
+            out[i] = [0]
+    return out, NO - set(T)
+
+
 def _sets():
     """세트 장비: wowf.io 툴팁의 「세트 이름 (0/N)」 + 부위 이름 + 「(n) 세트: 효과」 → [[이름, [부위], [[n, 효과]]]]"""
     out = {}
@@ -3763,6 +3929,8 @@ def _exact_fix(txt):
 
 
 ITEMS_TXT = _armor_est(_exact_fix(ITEMS_TXT))
+_EFT = _efft()
+_EFS = _effst(_EFT)
 # 제작 장비 만드는 법은 따로 파일(data/rcp.json) — 제작 칸을 열 때만 받음(앱 rcpLoad) · 게임 툴팁 줄은 data/tip.json(앱 tipLoad, 템 자세히 보기를 열 때)
 _RC3 = _rcp()
 for _v in _RC3[2].values():   # 도안·재료 상인 이름 중 영어로 남은 것 → 게임 한글 (2026-12-22)
@@ -4203,7 +4371,8 @@ data = '\n'.join([
     'const D_SETS=' + json.dumps(_sets(), ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_SETX=' + json.dumps(_setx(), ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_T1=' + json.dumps(D_T1, ensure_ascii=False, separators=(',', ':')) + ';',
-    'const D_EFFT=' + json.dumps(_efft(), ensure_ascii=False, separators=(',', ':')) + ';',
+    'const D_EFFT=' + json.dumps(_EFT, ensure_ascii=False, separators=(',', ':')) + ';',
+    'const D_EFFS=' + json.dumps(_EFS[0], ensure_ascii=False, separators=(',', ':')).replace('.0,', ',').replace('.0]', ']').replace('.0}', '}') + ',D_EFF0=new Set(' + json.dumps(sorted(int(x) for x in _EFS[1] if re.search(r'(?:^|\n)' + x + r'\|(?:[^|\n]*\|){5}1\|', ITEMS_TXT)), separators=(',', ':')) + ');',
     'const D_BIND=' + json.dumps(_bind(), ensure_ascii=False, separators=(',', ':')) + ';',
     rd(A / 'hubs.js'),
 ])

@@ -1,4 +1,4 @@
-/* v536b3b @12/23 16:33 */
+/* v9eb624 @12/23 16:52 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -11,7 +11,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/23 16:33';
+const BUILD='12/23 16:52';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -106,7 +106,7 @@ if(o.k===1)o.qn=label.replace(/^퀘스트 · /,'');
 return o});
 function normST(st){const h=Math.max(st.hit||0,st.shit||0),c=Math.max(st.crit||0,st.scrit||0);if(h){st.hit=st.shit=h}if(c){st.crit=st.scrit=c}return st}
 const ITEMS=D_ITEMS.split('\n').filter(Boolean).map(l=>{const f=l.split('|');const st={};for(const tok of (f[5]||'').split(' ')){const m=tok.match(/^(mp5|[a-z]+)(-?[\d.]+)$/);if(m)st[m[1]]=+m[2]}normST(st);{ const o={13965:'scrit',13968:'crit'}[+f[0]];if(o)delete st[o]}
-return {id:+f[0],lv:parseInt(f[1])||1,est:/\?/.test(f[1]),nr:/!/.test(f[1]) ,sl:f[2],cs:f[3],q:f[4]||'c',st,eff:f[6]==='1',src:f[7]?f[7].split(';').map(Number):[],mask:+f[8],ph:f[9]||'',allow:f[10]?f[10].split(','):null,prof:f[11]||'',nm:f[12],ic:f[13]||''}}).filter(i=>i.lv<=60);
+return {id:+f[0],lv:parseInt(f[1])||1,est:/\?/.test(f[1]),nr:/!/.test(f[1]) ,sl:f[2],cs:f[3],q:f[4]||'c',st,eff:f[6]==='1'&&!D_EFF0.has(+f[0]),src:f[7]?f[7].split(';').map(Number):[],mask:+f[8],ph:f[9]||'',allow:f[10]?f[10].split(','):null,prof:f[11]||'',nm:f[12],ic:f[13]||''}}).filter(i=>i.lv<=60);
 const IT=new Map(ITEMS.map(i=>[i.id,i]));
 const WDM=new Map();if(typeof D_WDMG==='string')D_WDMG.split(';').forEach(x=>{if(!x)return;const f=x.split(',');WDM.set(+f[0],{lo:+f[1],hi:+f[2],spd:+f[3],src:f[4]})});
 const ICO=n=>n?'https://wow.zamimg.com/images/wow/icons/medium/'+String(n).toLowerCase()+'.jpg':'';
@@ -802,7 +802,34 @@ if(!dh&&!de)return 0;const f=rateF(c.lv||60),h=hitInfo(c);let r=0;
 if(dh&&V0){const B=h.b||(h.b={br:hitBr(h,c),f0:hitF(h,c)});const x0=h.hit,x1=h.hit+dh*f,lo=Math.min(x0,x1),hi=Math.max(x0,x1); if(B.br.some(x=>x>=lo-1e-9&&x<=hi+1e-9))r+=V0/B.f0*(capInt(p=>hitF(Object.assign({},h,{hit:p}),c),B.br,x0,x1)/f-B.f0*dh)}
 if(de&&X0&&h.phys){const e0=capF(h.exp,h.ecap);r+=X0/e0*(capInt(p=>capF(p,h.ecap),[h.ecap-1,h.ecap],h.exp,h.exp+de*f)/f-e0*de)}
 return Math.abs(r)<.005?0:r}
-function sc(it,slot,w,c){if(!it)return 0;let s=c?setGain(c,it,slot,w)+capAdj(c,it,slot,w):0;for(const k in it.st){const v=it.st[k]; if(k==='bar'||k==='bare'){s+=v*(w.armor||0);continue}if(k==='armor'&&(it.st.bar!=null||it.st.bare!=null))continue; if(k==='ap'&&it.sl==='ra'&&!(w.dpsRanged>0)&&/^2\.(2|3|18|16)$/.test(it.cs||''))continue; if(k==='dps'){s+=v*dpsW(it,slot,w)+wpnK(it,slot,w);continue}s+=v*(w[k]||0)}return s}
+const EFT=180,EFC=360;
+const effU=it=>{if(!it||!it.eff)return false;const E=D_EFFS[it.id];return !E||E[E.length-1]>0};
+function effAvg(it,w,lv,slot){const E=D_EFFS[it.id];if(!E||E.length<2)return null;const heal=!!w.heal&&!(w.sp>=1&&!w.heal),cast=!heal&&(w.sp||0)>=.9,phys=!heal&&!cast;const out=[];
+for(const e of E){if(typeof e==='number')continue;const [k,V,dur,x,icd,est]=e;let n;
+if(k==='u'){ n=.8*(lv>=58?(x<=EFC?Math.max(1,.5+EFT/x):EFC/x)*60/EFT:60/x)}
+else{if(k==='m'&&!phys&&!V.sp&&!V.heal||k==='r'&&!cast||k==='h'&&!heal||k==='s'&&phys||k==='w'&&!phys)continue;
+const sp=mhSpd(it)||0,hits=phys?(it.sl==='2h'?26:it.sl==='ra'?30:it.sl==='tr'||!sp?(w.dpsOff||w.avgOff?75:45):60/sp*1.3):26;
+n=k==='w'?60/(sp||2.5)*1.3:x>=0?x:hits*-x/100;if(icd)n=Math.min(n,60/icd)}
+const up=Math.min(1,k==='u'?n*dur/60:1-Math.exp(-n*dur/60)),st={};let dps=0;
+for(const q in V){const v=V[q];
+if(q==='mana')st.mp5=(st.mp5||0)+v*n/12;
+else if(q==='free')st.mp5=(st.mp5||0)+v*Math.floor(dur/2.1)*n/12;
+else if(q==='dmg')dps+=v*n/60;
+else if(q==='atk')dps+=v*n/60*(lv*lv*.04)*(sp0(it)||2.6);
+else st[q]=(st[q]||0)+v*up}
+out.push({k,st,dps,est,n,dur,x})}
+return out.length?{L:out,heal,cast,phys}:null}
+function effTxt(it,c){const m=c||me(),w=wOf(m),lv=m.lv||60;if(!it||!it.eff)return '';const A=effAvg(it,w,lv),U=effU(it);if(!A)return U?'점수에 못 넣은 효과가 있어요':D_EFFS[it.id].length>1?'이 효과는 내 특성에는 도움이 안 돼요':'';const v=effSc(it,w,m);
+const T=A.L.map(e=>{const P=[],S=e.st;const n1=x=>x>=10?Math.round(x):+x.toFixed(1);for(const q in S){if(q==='shit'&&S.hit||q==='scrit'&&S.crit||q==='sp'&&S.heal)continue;const nm=q==='mp5'?'5초당 마나':q==='hasteA'?'공격 속도 %':q==='hasteC'?'시전 속도 %':q==='heal'&&S.sp?'주문 공격력·치유량':q==='crit'?'치명타 %':STAT_KO[q]||q;P.push(nm+' +'+n1(S[q]))}if(e.dps&&!A.heal)P.push('1초에 피해 +'+n1(e.dps));
+return P.length?P.join(' · ')+' ('+(e.k==='u'?(lv>=58?'보스전 3분에 '+(e.n*3/.8>=1.45?'두 번쯤':e.n*3/.8<.95?'한 번이 안 되게(재사용이 길어요)':'한 번')+' 쓸 때':'재사용될 때마다 쓸 때'):e.k==='w'?'때릴 때마다':'1분에 '+n1(e.n)+'번 발동'+(e.est?', 횟수는 어림':''))+')':''}).filter(Boolean);
+if(!T.length)return U?'점수에 못 넣은 효과가 있어요':'';return '효과를 평균으로 쳐서 점수에 넣었어요: '+T.join(' · ')+' → +'+gNum(v)+'점'+(U?' · 나머지 효과는 못 넣었어요':'')}
+const sp0=it=>/^2\./.test(it.cs||'')?mhSpd(it):0;
+function effSc(it,w,c,slot){const m=c||(typeof me==='function'?me():null),lv=(m&&m.lv)||60;const A=effAvg(it,w,lv,slot);if(!A)return 0;let s=0;
+for(const e of A.L){for(const q in e.st){const v=e.st[q];if(q==='hasteA'){ if(A.phys)s+=v*hasteW(w)*.6*((it.st||{}).dps&&(m||{}).cls!=='druid'?Math.min(1,it.st.dps/(lv*.9))**2:1);continue}if(q==='hasteC'){if(!A.phys)s+=v*hasteW(w);continue}
+s+=v*(w[q]||0)*(q==='hit'||q==='shit'?.5:1)}
+if(e.dps&&!A.heal)s+=e.dps*(A.cast?1.4*(w.sp||0):4*(w.ap||0))}
+return s}
+function sc(it,slot,w,c){if(!it)return 0;let s=(c?setGain(c,it,slot,w)+capAdj(c,it,slot,w):0)+(it.eff&&D_EFFS[it.id]?effSc(it,w,c,slot):0);for(const k in it.st){const v=it.st[k]; if(k==='bar'||k==='bare'){s+=v*(w.armor||0);continue}if(k==='armor'&&(it.st.bar!=null||it.st.bare!=null))continue; if(k==='ap'&&it.sl==='ra'&&!(w.dpsRanged>0)&&/^2\.(2|3|18|16)$/.test(it.cs||''))continue; if(k==='dps'){s+=v*dpsW(it,slot,w)+wpnK(it,slot,w);continue}s+=v*(w[k]||0)}return s}
 const GPRI=['str','agi','sta','int','spi'];
 function mergeGameSt(db,g){const r=Object.assign({},db||{});GPRI.forEach(k=>{if(g[k])r[k]=g[k];else delete r[k]});for(const k in g)if(!GPRI.includes(k))r[k]=g[k];const D=db||{},one=!g.crit&&!g.scrit&&(D.crit>0)!==(D.scrit>0)?(D.crit>0?'scrit':'crit'):'';normST(r);if(one)delete r[one];return r}
 function varDiff(it,nm,g){if(!it)return false;if(nm&&nm!==it.nm)return true;const m=mergeGameSt(it.st,g);return [...new Set([...Object.keys(m),...Object.keys(it.st||{})])].some(k=>Math.abs((m[k]||0)-((it.st||{})[k]||0))>.5)}
@@ -1048,7 +1075,7 @@ const eqd=slot&&c.eq&&c.eq[slot]===it.id;const cur=slot&&!eqd?eqIt(c,slot):null;
 if(!TIPD)tipLoad();const G=gameLines(it);
 let h='<div class="gcard">'+gtCard(c,it,G?gTipGame(G,it,c):gTipLines(it,c),{ic:1})+'</div>'+(eqd?'<div class="tt-eq">지금 끼고 있어요</div>':'');
 if(fstOf(it))h+='<div class="tt-lv">능력치는 forg 자료예요 · 게임 툴팁엔 아직 방어도만 보여요</div>';
-if(it.eff)h+='<div class="tt-lv">'+(G||effLines(it).length?'특수 효과(발동·사용 등)는 점수에 안 들어가요':'특수 효과 있음 (게임 툴팁 확인) · 점수 밖')+'</div>';
+if(it.eff){const t=effTxt(it,c);if(t)h+='<div class="tt-lv">'+esc(t)+'</div>'}
 if((it.lv<=1||it.nr)&&it.ob>1)h+='<div class="tt-lv">보통 '+it.ob+'레벨쯤 얻어요</div>';
 if(cur){const d=diffHtml(it,cur,c);h+='<div class="tt-cmp"><div class="tt-ch">지금 낀 것과 비교 <small>'+esc(cur.nm)+'</small></div>'+(d||'<span class="dif">달라지는 능력치 없음</span>')+'</div>'}
 else if(slot&&!c.eq?.[slot])h+='<div class="tt-cmp"><div class="tt-ch">이 칸은 비어 있어요</div></div>';
@@ -1159,7 +1186,7 @@ const enHorde=c=>HORDE_RC.test(c.race||'');
 
 
 
-const enWhy=x=>x.m===4?'<i class="enwhy enwwc">상위권 '+x.pc+'%</i>'+(x.mt?'<i class="enwhy enwmt">📘 메소드도 추천</i>':''):x.m===1?'<i class="enwhy enwmt">📘 메소드 추천</i>':x.m===2?'<i class="enwhy enwmt">📘 메소드 대안</i>':x.m===3?'<i class="enwhy enwmt">📘 '+esc(x.lb)+'</i>':x.m===0?'<i class="enwhy">📊 점수 기준</i>':x.p?'<i class="enwhy">⚔️ 근접 무기 기본</i>':'';
+const enWhy=x=>x.m===4?'<i class="enwhy enwwc">상위권 '+x.pc+'%</i>'+(x.mt?'<i class="enwhy enwmt">📘 메소드도 추천</i>':''):x.m===1?'<i class="enwhy enwmt">📘 메소드 추천</i>':x.m===2?'<i class="enwhy enwmt">📘 메소드 대안</i>':x.m===3?'<i class="enwhy enwmt">📘 '+esc(x.lb)+'</i>':x.m===0?'<i class="enwhy">📊 점수 기준'+(x.nu?' · 상위권은 거의 안 써요':'')+'</i>':x.p?'<i class="enwhy">⚔️ 근접 무기 기본</i>':'';
 
 const enEun=w=>{const k=String(w||'').trim().slice(-1).charCodeAt(0)-0xAC00;return k<0||k>=11172?'은(는)':k%28?'은':'는'};
 const enOldWhere=e=>[...new Set((e.rc||[]).flatMap(r=>(r.d||[]).map(d=>d[0])).filter(Boolean))].join('·')||'포에버에 없는 레이드';
@@ -1896,7 +1923,7 @@ function keepNow(c,E,lock){const now=c.eq||{},w=wOf(c);const tot=e=>eqScore(Obje
 E=Object.assign({},E);let S=tot(E);const ok=sl=>!lock.has(sl)&&now[sl]&&IT.get(now[sl])&&now[sl]!==E[sl];
 const hands=e=>{if(lock.has('main')||lock.has('off')||!now.main)return null;const n=Object.assign({},e,{main:now.main});if(now.off&&!two(now.main))n.off=now.off;else delete n.off;return n};
 const tryAll=()=>{let n=Object.assign({},E);for(const [sl] of SLOTS)if(sl!=='main'&&sl!=='off'&&ok(sl))n[sl]=now[sl];n=hands(n)||n;return n};
-const uq=e=>{const v=Object.values(e);return new Set(v).size===v.length||(e.main&&e.main===e.off&&new Set(v).size===v.length-1)};
+const uq=e=>{const v=Object.values(e);{const G=v.map(id=>uqOf(+id)).filter(Boolean);if(new Set(G).size!==G.length)return false}return new Set(v).size===v.length||(e.main&&e.main===e.off&&new Set(v).size===v.length-1)};
 {const n=tryAll();if(uq(n)){const v=tot(n);if(v>S+.05){E=n;S=v}}}
 for(let r=0;r<20;r++){let b=null;const go=(n,t)=>{if(!n||!uq(n))return;const v=tot(n);if(v>=S-(t||.05)&&(!b||v>b.v))b={n,v}};
 for(const [sl] of SLOTS){if(!ok(sl))continue;if((sl==='main'||sl==='off')&&(two(E.main)||two(now.main)))continue;go(Object.assign({},E,{[sl]:now[sl]}),sc(IT.get(now[sl]),sl,w,null)>sc(IT.get(E[sl]),sl,w,null)+1&&!setOfIt(IT.get(E[sl]))?S*.01:0)}
@@ -1917,8 +1944,8 @@ const f=[R.final[sl],pr[sl]&&R.final[pr[sl]]].map(id=>id&&IT.get(id)).find(it=>i
 return out}
 
 function setShare(it,w){const o=setOfIt(it);if(!o)return 0;const P=o.ps.filter(Boolean);if(!P.length)return 0;return setScoreEq(Object.fromEntries(P.map((p,i)=>['s'+i,p.id])),w)/P.length}
-function nowBetter(c,it,s,any){ if(!it||!it.sl||it.eff&&!setOfIt(it))return 0;const b=s?null:bestSlot(it,c);s=s||(b&&b.s);const me=s&&eqIt(c,s);if(!me)return 0;const w=wOf(c),m=sc(me,s,w,c)+(s==='main'&&it.sl==='2h'?sc(eqIt(c,'off'),'off',w,c):0),v=sc(it,s,w,c),d=m-(setOfIt(it)?Math.max(v,v-setGain(c,it,s,w)+setShare(it,w)):v);return d>=(any?.05:Math.max(1,Math.abs(m)*.03))?d:0}
-function cmpNow(c,it){const lo=nowBetter(c,it);if(lo)return ' <small class="nowb">지금 것이 +'+gNum(lo)+'점 좋아요</small>';const b=bestSlot(it,c);return b&&eqIt(c,b.s)&&b.g>=1&&!eqIt(c,b.s).eff?' <small class="up">+'+gNum(b.g)+'</small>':''}
+function nowBetter(c,it,s,any){ if(!it||!it.sl||effU(it)&&!setOfIt(it))return 0;const b=s?null:bestSlot(it,c);s=s||(b&&b.s);const me=s&&eqIt(c,s);if(!me)return 0;const w=wOf(c),m=sc(me,s,w,c)+(s==='main'&&it.sl==='2h'?sc(eqIt(c,'off'),'off',w,c):0),v=sc(it,s,w,c),d=m-(setOfIt(it)?Math.max(v,v-setGain(c,it,s,w)+setShare(it,w)):v);return d>=(any?.05:Math.max(1,Math.abs(m)*.03))?d:0}
+function cmpNow(c,it){const lo=nowBetter(c,it);if(lo)return ' <small class="nowb">지금 것이 +'+gNum(lo)+'점 좋아요</small>';const b=bestSlot(it,c);return b&&eqIt(c,b.s)&&b.g>=1&&!effU(eqIt(c,b.s))?' <small class="up">+'+gNum(b.g)+'</small>':''}
 
 const rmgRec=c=>{const r=c.rmgAdd;return r&&(r.g||(r.d&&r.d.length)||r.s===2||r.p)?r:null};
 const rmgBtn=c=>{const r=c.rmgAdd;return !!(r&&(r.g||(r.d&&r.d.length)||r.p))};
@@ -3955,15 +3982,16 @@ const LGST={empty:'비어 있는 칸이에요',same:'상위권과 같은 템이�
 const lgWk=s=>s.startsWith('ring')?'ring':s.startsWith('trink')?'trink':s;
 const lgThr=v=>Math.max(1,Math.abs(v)*.03);
 function lgGain(c,s,it,w){if(!slotsFor(it,c).includes(s))return 0;const me=eqIt(c,s),b0=sc(me,s,w,c)+(s==='main'&&it.sl==='2h'?sc(eqIt(c,'off'),'off',w,c):0),g=sc(it,s,w,c)-b0;
-if(g<lgThr(b0))return 0;if(me&&me.eff&&(/^trink/.test(s)||g<b0*.25))return 0;return g}
+if(g<lgThr(b0))return 0;if(effU(me)&&(/^trink/.test(s)||g<b0*.25))return 0;return g}
 function lgSlots(c,Q){const own=new Set(Object.values(c.eq||{}).map(Number)),w=wOf(c),used=new Set(),mn=eqIt(c,'main');
 const L=LGL.concat(LGR,['ranged']).map(s=>{const A=((Q.g||{})[lgWk(s)]||[]).filter(x=>IT.get(x[0])&&IT.get(x[0]).ph!=='x'); if(!A.length)return null;const me=eqIt(c,s),i=me?A.findIndex(x=>x[0]===me.id):-1;
 const x={s,A,me,pc:i>=0?A[i][1]:0,top:A[/2$/.test(s)&&A[1]?1:0],T:IT.get((A.find(y=>usable(IT.get(y[0]),c,60))||A[0])[0])};x.df=me?-(sc(x.T,s,w,c)-sc(me,s,w,c)-(s==='main'&&x.T.sl==='2h'&&me.sl!=='2h'?sc(eqIt(c,'off'),'off',w,c):0)):0;
 x.same=i>=0&&(i<3||A[i][1]>=10);x.two=s==='off'&&!me&&!!mn&&mn.sl==='2h';if(x.same)x.top=A[i];return x}).filter(Boolean);
-const ups=[];for(const x of L){if(x.two)continue;for(const y of x.A){if(y[1]<5||own.has(y[0]))continue;const it=IT.get(y[0]);if(!usable(it,c,60))continue;const g=lgGain(c,x.s,it,w);if(g>0)ups.push({x,y,g})}}
-ups.sort((a,b)=>b.g-a.g).forEach(u=>{if(!u.x.up&&!used.has(u.y[0])){u.x.up=u;used.add(u.y[0])}});
-for(const x of L){if(!x.me&&!x.two&&!x.up){const y=x.A.find(y=>!own.has(y[0])&&!used.has(y[0])&&usable(IT.get(y[0]),c,60));if(y){x.up={x,y,g:0};used.add(y[0])}}
-const t=lgThr(x.me?sc(x.me,x.s,w,c):0);x.st=x.two?'two':!x.me?'empty':x.up?'chg':x.same?'same':x.me.eff||(x.T.eff&&!(x.df>=t&&!/^trink/.test(x.s)))?'eff':x.df>=t?'best':x.df>-t?'near':'low'}
+const ups=[];for(const x of L){if(x.two)continue;for(const y of x.A){if(y[1]<5||own.has(y[0]))continue;const it=IT.get(y[0]);if(!usable(it,c,60)||uqClash(c,y[0],x.s))continue; const g=lgGain(c,x.s,it,w);if(g>0)ups.push({x,y,g})}}
+const ug=new Set(),ugOk=id=>{const q=uqOf(id);return !q||!ug.has(q)},ugAdd=id=>{const q=uqOf(id);if(q)ug.add(q)};
+ups.sort((a,b)=>b.g-a.g).forEach(u=>{if(!u.x.up&&!used.has(u.y[0])&&ugOk(u.y[0])){u.x.up=u;used.add(u.y[0]);ugAdd(u.y[0])}});
+for(const x of L){if(!x.me&&!x.two&&!x.up){const y=x.A.find(y=>!own.has(y[0])&&!used.has(y[0])&&usable(IT.get(y[0]),c,60)&&!uqClash(c,y[0],x.s)&&ugOk(y[0]));if(y){x.up={x,y,g:0};used.add(y[0]);ugAdd(y[0])}}
+const t=lgThr(x.me?sc(x.me,x.s,w,c):0);x.st=x.two?'two':!x.me?'empty':x.up?'chg':x.same?'same':effU(x.me)||(effU(x.T)&&!(x.df>=t&&!/^trink/.test(x.s)))?'eff':x.df>=t?'best':x.df>-t?'near':'low'}
 return L}
 function lgGearSum(SL){const n=k=>SL.filter(x=>x.st===k).length,a=n('same')+n('near'),b=n('best'),e=n('eff'),g=n('chg')+n('empty')+n('low');
 return {go:g>0,pill:g?'바꿀 칸 '+g+'개':'바꿀 칸이 없어요',h:'<i class="lgbar" aria-hidden="true">'+[['a',a],['b',b],['e',e],['c',g]].filter(x=>x[1]).map(x=>'<u class="'+x[0]+'" style="flex:'+x[1]+'"></u>').join('')+'</i><p class="lgleg">'+[['a','상위권 수준',a],['b','내 것이 더 좋음',b],['e','효과로 견줄 칸',e],['c','바꿀 칸',g]].filter(x=>x[2]).map(x=>'<span class="'+x[0]+'">'+x[1]+' <b>'+x[2]+'</b></span>').join('')+'</p>'}}
@@ -3973,6 +4001,13 @@ function lgCasts(W){const nm=id=>(WCL.ab[id]||['',''])[0],by={};for(const x of (
 for(const x of (W.cast&&W.cast.a)||[]){const n=nm(x[0]);if(!n)continue;const b=by[n]||(by[n]={n,ic:WCL.ab[x[0]][1],p:0,c:0,u:100});b.c=x[1];b.u=x[2];if(!b.ic)b.ic=WCL.ab[x[0]][1]}
 const lo=W.dmg&&!W.dmg.f?5:1.5;const L=Object.values(by);for(const x of L)if(x.p<lo)x.p=0;const main=L.filter(x=>x.p>0).sort((a,b)=>b.p-a.p);return {main,rest:Math.max(0,100-Math.round(main.reduce((a,x)=>a+x.p,0))),etc:L.filter(x=>!x.p&&x.c>0).sort((a,b)=>b.c-a.c)}}
 function lgStatH(R){const mine=R.some(x=>x.me!=null);return '<div class="lgst">'+R.map(x=>'<div class="lgq '+x.st+'"><small>'+x.l+'</small><b>'+lgN(mine?x.me:x.m)+'</b>'+(mine?'<i class="g"><u style="width:'+Math.max(3,Math.min(100,x.me/x.m*100)).toFixed(0)+'%"></u></i><em>'+(x.st==='ok'?'충분해요':lgN(x.m-x.me)+' 부족')+'</em>':'<em>상위권</em>')+'</div>').join('')+'</div>'}
+const RT_SKIP=/^(자동 공격|자동 사격|발사|사격)$|해제|정화|해독|도발|태세$|변신$|질병 치료/;
+function rotLog(c,C,sp){wclLoad();const W=wclOf(c.cls,c.spec),A=W&&W.cast&&W.cast.a;if(!A||!A.length)return '';const LN=new Set((C.learns||[]).map(l=>l[1]).concat(Object.values(C.talents||{}).map(v=>v[0]))),by=new Map();
+for(const [id,n,p] of A){const a=WCL.ab[id];if(!a||RT_SKIP.test(a[0])||!LN.has(a[0]))continue;const o=by.get(a[0]);if(o){o.c+=n;o.p=Math.max(o.p,p)}else by.set(a[0],{n:a[0],ic:a[1],c:n,p})}
+const txt=JSON.stringify([sp.open&&[sp.open.pre,sp.open.open,sp.open.cd],sp.late,sp.rot]);const L=[...by.values()].filter(x=>x.p>=50&&x.c>=.4).sort((a,b)=>b.c-a.c).slice(0,8);if(L.length<2)return '';
+L.forEach(x=>{x.no=!txt.includes('['+x.n+'@')&&!txt.includes('['+x.n+']')&&!txt.includes('['+x.n+'*')});const no=L.filter(x=>x.no),mx=L[0].c;
+return '<div class="card lgc rtl"><div class="lghd"><h3>상위권이 실제로 누르는 기술 <small>1분에 몇 번</small></h3><button class="lnk" data-a="csec" data-k="log">로그 분석 ›</button></div><div class="lgsk">'+L.map(x=>'<div class="lgk1'+(x.no?' no':'')+'">'+gic(x.ic)+'<span class="m"><b>'+esc(x.n)+'<em>'+lgN(x.c)+'번</em></b><i class="g"><u style="width:'+Math.max(4,x.c/mx*100).toFixed(0)+'%"></u></i><small>상위권 '+x.p+'%가 써요'+(x.no?' · <strong>위 순서엔 없어요</strong>':'')+'</small></span></div>').join('')+'</div>'
++(no.length?'<p class="note">위 순서는 '+(c.cls==='priest'&&c.spec==='discipline'?'Icy Veins':'메소드')+' 가이드예요. 표시한 '+no.length+'가지는 가이드 순서엔 없지만 상위권 절반 넘게 써요.</p>':'')+'</div>'}
 function lgSkH(L){const mx=Math.max(1,...L.map(x=>x.p));return '<div class="lgsk">'+L.map(x=>'<div class="lgk1">'+(x.ic?gic(x.ic):'<span class="gic"></span>')+'<span class="m"><b>'+esc(x.n)+'<em>'+lgN(x.p)+'%</em></b><i class="g"><u style="width:'+Math.max(4,x.p/mx*100).toFixed(0)+'%"></u></i><small>'+(x.c?'1분에 '+lgN(x.c)+'번 써요':'저절로 나가요')+'</small></span></div>').join('')+'</div>'}
 const lgSp=k=>{const [a,b]=k.split('/'),z=Object.keys(WCSP).find(y=>WCSP[y]===b)||b;const S=((D_CLS[a]||{}).specs||[]).find(x=>x.id===z||x.id===b);return {cls:a,sp:z,nm:(S?S.name:'')+' '+(CINFO[a]||[a])[0],ic:S&&S.icon,cc:(CINFO[a]||[])[1]||'#ccc',h:ROLE[a+'/'+z]==='치유'}};
 function lgRank(e,met){const T=(WCL.tier||{})[e],B=(WCL.bt||{})[e]||{};return T?Object.entries(T).filter(([k])=>lgSp(k).h===(met==='h')).map(([k,v])=>[k,v[0]]).sort((a,b)=>b[1]-a[1]):((met==='h'?B.hps:B.dps)||[]).map(x=>[x[0],x[1]])}
@@ -3995,7 +4030,7 @@ if(e){const A=lgRank(e,hl?'h':'d'),i=A.findIndex(x=>x[0]===c.cls+'/'+(WCSP[c.spe
 h+='</div>'}
 if(tb==='gear'){const S0=SL.find(x=>x.s===ui.lgsl)||(geared?SL.filter(x=>x.up).sort((a,b)=>b.up.g-a.up.g)[0]:null)||SL[0];
 const cell=s=>{const x=SL.find(y=>y.s===s);if(!x)return '<span class="lgd none"><span class="ic empty">–</span><small>'+LGKO[s]+'</small></span>';const st=geared?x.st:'',mi=/^(same|near|best|eff|low)$/.test(st),it=mi?x.me:IT.get(x.top[0]),tx=mi?(x.pc?x.pc+'%':'내 것'):x.top[1]+'%';return '<button class="lgd st-'+st+(S0&&S0.s===s?' on':'')+'" data-a="lgslot" data-k="'+s+'" aria-pressed="'+(S0&&S0.s===s)+'" aria-label="'+LGKO[s]+' '+esc(it.nm)+' '+tx+(LGST[st]?' · '+LGST[st]:'')+'">'+itIcon(it)+(LGST[st]?'<i class="ck"></i>':'')+'<small>'+tx+'</small></button>'};
-const two=/^(main|off)$/.test(S0?S0.s:''),wt=wOf(c);const dT=it=>{if(!geared||!S0.me||own.has(it.id))return '';const g=lgGain(c,S0.s,it,wt);if(g>0)return '<small class="up">바꾸면 +'+gNum(g)+'점</small>';if(it.eff||S0.me.eff)return '<small class="ef">효과가 있어 점수로 못 견줘요</small>';if(two)return '';const d=sc(it,S0.s,wt,c)-sc(S0.me,S0.s,wt,c);return d<=-lgThr(sc(S0.me,S0.s,wt,c))?'<small class="dn">내 것보다 −'+gNum(-d)+'점</small>':'<small class="dn">점수가 거의 같아요</small>'};
+const two=/^(main|off)$/.test(S0?S0.s:''),wt=wOf(c);const dT=it=>{if(!geared||!S0.me||own.has(it.id))return '';const g=lgGain(c,S0.s,it,wt);if(g>0)return '<small class="up">바꾸면 +'+gNum(g)+'점</small>';if(effU(it)||effU(S0.me))return '<small class="ef">효과가 있어 점수로 못 견줘요</small>';if(two)return '';const d=sc(it,S0.s,wt,c)-sc(S0.me,S0.s,wt,c);return d<=-lgThr(sc(S0.me,S0.s,wt,c))?'<small class="dn">내 것보다 −'+gNum(-d)+'점</small>':'<small class="dn">점수가 거의 같아요</small>'};
 const row=x=>{const it=IT.get(x[0]);return '<button class="lgo" data-a="info" data-k="'+it.id+'">'+itIcon(it)+'<span class="m"><b class="q'+it.q+'">'+esc(it.nm)+'</b><i class="g"><u style="width:'+Math.max(4,Math.min(100,x[1]))+'%"></u></i><small>'+esc(srcTxt(it,1))+'</small>'+(own.has(it.id)?'<small class="up">✓ 내가 낀 것</small>':dT(it))+'</span><em>'+x[1]+'%</em></button>'};
 h+='<div class="lggear">';if(S0){const me=S0.me;
 h+='<div class="card lgc">'+hd('상위권 장비창',geared?'':'칸을 눌러 보세요',geared?'<span class="lgpill'+(GS.go?' go':'')+'">'+GS.pill+'</span>':'')+(geared?GS.h:'')+'<div class="lgdoll"><div class="cl">'+LGL.map(cell).join('')+'</div><div class="md"><h4>'+LGKO[S0.s]+'</h4>'
@@ -4825,7 +4860,7 @@ if(a==='prepdg'){const O=c.prepOff=c.prepOff||{};if(O[k])delete O[k];else{if(!(u
 if(a==='rtgm'){ui.rtgm=1;rerender(true);return}
 if(a==='gsub'){ui.gsub=k;ui.gslot=null;ui.gmore=0;rerender(true);return}
 if(a==='ensub'){ui.enTab=k;rerender(true);return}
-if(a==='enpk'){const [sl,id]=String(k).split(':');ui.enPk=Object.assign({},ui.enPk,{[sl]:+id});rerender(true);return}
+if(a==='enpk'){const [sl,id]=String(k).split(':');{const P=Object.assign({},ui.enPk); if(P[sl]===+id)delete P[sl];else P[sl]=+id;ui.enPk=P}rerender(true);return}
 if(a==='enopen'){ui.enOpen=Object.assign({},ui.enOpen,{[k]:!(ui.enOpen||{})[k]});rerender(true);return}
 if(a==='enretry'){enchLoad(true);rerender(true);return}
 if(a==='gmore'){ui.gmore=1;rerender(true);return}
