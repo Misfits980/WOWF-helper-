@@ -7961,32 +7961,23 @@ i|21891|Shard of the Fallen Star
 i|21994|Belt of Heroism
 i|21995|Boots of Heroism
 i|21996|Bracers of Heroism
-i|21997|Breastplate of Heroism
 i|21998|Gauntlets of Heroism
 i|21999|Helm of Heroism
-i|22000|Legplates of Heroism
-i|22001|Spaulders of Heroism
 i|22002|Darkmantle Belt
 i|22003|Darkmantle Boots
 i|22004|Darkmantle Bracers
-i|22005|Darkmantle Cap
 i|22006|Darkmantle Gloves
 i|22007|Darkmantle Pants
-i|22008|Darkmantle Spaulders
-i|22009|Darkmantle Tunic
 i|22010|Beastmaster's Belt
 i|22011|Beastmaster's Bindings
 i|22013|Beastmaster's Cap
 i|22015|Beastmaster's Gloves
 i|22016|Beastmaster's Mantle
-i|22017|Beastmaster's Pants
 i|22060|Beastmaster's Tunic
 i|22061|Beastmaster's Boots
 i|22063|Sorcerer's Bindings
 i|22064|Sorcerer's Boots
-i|22065|Sorcerer's Crown
 i|22066|Sorcerer's Gloves
-i|22067|Sorcerer's Leggings
 i|22068|Sorcerer's Mantle
 i|22069|Sorcerer's Robes
 i|22072|Deathmist Leggings
@@ -7996,10 +7987,8 @@ i|22075|Deathmist Robe
 i|22076|Deathmist Sandals
 i|22078|Virtuous Belt
 i|22079|Virtuous Bracers
-i|22080|Virtuous Crown
 i|22081|Virtuous Gloves
 i|22082|Virtuous Mantle
-i|22084|Virtuous Sandals
 i|22085|Virtuous Skirt
 i|22086|Soulforge Belt
 i|22087|Soulforge Boots
@@ -9545,7 +9534,6 @@ i|273906|Manaflare Mantle
 i|273907|Manaflare Boots
 i|273908|Justice Leggings
 i|273909|Justice Gauntlets
-i|273910|Justice Spaulders
 i|273911|Justice Greaves
 i|273912|Justice Legplates
 i|273913|Justice Gloves
@@ -9566,7 +9554,6 @@ i|273927|Boots of Conviction
 i|273929|Grimstitch Gloves
 i|273930|Grimstitch Spaulders
 i|273931|Grimstitch Boots
-i|273932|Spiritcaller Leggings
 i|273933|Spiritcaller Grips
 i|273934|Spiritcaller Spaulders
 i|273935|Spiritcaller Treads
@@ -9577,13 +9564,10 @@ i|273939|Spiritcaller Greaves
 i|273941|Demonheart Gloves
 i|273942|Demonheart Spaulders
 i|273943|Demonheart Boots
-i|273944|Legplates of Glory
-i|273945|Gauntlets of Glory
 i|273946|Shoulders of Glory
 i|273947|Greaves of Glory
 i|273948|Legguards of Glory
 i|273949|Handguards of Glory
-i|273950|Pauldrons of Glory
 i|273951|Sabatons of Glory
 i|274021|Barrens Headband
 i|274022|Tough Guy's Eyepatch
@@ -9972,6 +9956,7 @@ i|278019|Apology Ring
 i|278157|Premier Grand Marshal's Tome of Restoration
 i|278158|Premier Grand Marshal's Tome of Power
 i|278202|Dreampiercer
+i|278215|Drape of the Black Thorn
 i|278217|Wyr'raendor, the Rotcleaver
 i|278219|Featherstorm Longbow
 i|278237|Mask of Festering Madness
@@ -9991,6 +9976,7 @@ i|278508|Last Seer's Handwraps
 i|278509|Vest of the Lightless Sky
 i|278519|Votive Ring
 i|278545|Dawnbloom Bracers
+i|278546|Shockseed Amulet
 i|278550|Regent's Veil
 i|278555|Deepscar Knucklebreaker
 i|278567|Stromgarde Hood
@@ -10000,6 +9986,7 @@ i|278668|The Tangleclaw
 i|278920|Talusguard Legplates
 i|278921|Ring of Violet Diamonds
 i|278930|Stillwater Striders
+i|278933|Riptide Pendant
 i|278935|Scarletfang Vest
 i|278939|The Hanging Thread
 i|278958|Greatbear Legguards
@@ -10492,6 +10479,7 @@ i|284859|Silithid Sinew Crossbow
 i|284866|Windserpent Scaled Cloak
 i|285043|Snarling Fang
 i|285047|Yeti Hide Stompers
+i|285066|Ooze Rummagers
 i|285089|Swamp Roamer's Band
 i|285093|Ripscaled Cuffs
 i|285095|Twitching Eye
