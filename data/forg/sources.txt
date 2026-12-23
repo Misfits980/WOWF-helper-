@@ -449,7 +449,7 @@
 0~가라앉은 도시 · 바르타카~dg:drowned-city
 0~가라앉은 도시 · 대장 드레드라이즈~dg:drowned-city
 0~가라앉은 도시 · 태고의 정령~dg:drowned-city
-3~드랍 · 263886~
+3~드랍 · Primeval Elemental~
 3~드랍 · 로그로쉬~
 1~퀘스트 · 덩치큰 바다악어 가죽~/forever/quest/628
 1~퀘스트 · 마젠의 부탁~/forever/quest/1364
@@ -491,7 +491,7 @@
 5~상인 · 레트릭~
 8~상인 · 레트릭~
 0~크롤도크 보루 · 황혼의 사령관 자르모크~dg:kroldok-stronghold
-0~크롤도크 보루 · 조련사 아쉬카~dg:kroldok-stronghold
+0~크롤도크 보루 · 전투조련사 아쉬카~dg:kroldok-stronghold
 6~상인 · 프리즈 프래즐스파크~
 7~상인 · 프리즈 프래즐스파크~
 8~상인 · 프리즈 프래즐스파크~
@@ -513,7 +513,7 @@
 3~드랍 · 순교자 데카~
 3~드랍 · 가즈릴라~
 3~드랍 · 안투술~
-0~크롤도크 보루 · 감독관 머그~dg:kroldok-stronghold
+0~크롤도크 보루 · 대군주 머그~dg:kroldok-stronghold
 0~줄파락 · 가즈릴라~dg:zul-farrak
 1~줄파락 · 퀘스트 보상~dg:zul-farrak
 1~퀘스트 · OOX-22/FE 구출!~/forever/quest/2767
@@ -590,20 +590,20 @@
 8~상인 · 라흐라~
 1~퀘스트 · 트롤의 깃털~/forever/quest/8422
 1~퀘스트 · 북방의 마른가지일족~/forever/quest/8461
-1~퀘스트 · 정당한 보상~/forever/quest/8937
-1~퀘스트 · 정당한 보상~/forever/quest/8944
-1~퀘스트 · 정당한 보상~/forever/quest/8935
-1~퀘스트 · 정당한 보상~/forever/quest/8941
-1~퀘스트 · 정당한 보상~/forever/quest/8932
-1~퀘스트 · 정당한 보상~/forever/quest/8939
-1~퀘스트 · 정당한 보상~/forever/quest/8936
-1~퀘스트 · 정당한 보상~/forever/quest/8943
 3~드랍 · 파이너스 다크바이어~
 3~드랍 · 그리즐~
 1~퀘스트 · 정당한 보상~/forever/quest/8926
 1~퀘스트 · 정당한 보상~/forever/quest/8927
+1~퀘스트 · 정당한 보상~/forever/quest/8935
+1~퀘스트 · 정당한 보상~/forever/quest/8941
+1~퀘스트 · 정당한 보상~/forever/quest/8937
+1~퀘스트 · 정당한 보상~/forever/quest/8944
 1~퀘스트 · 정당한 보상~/forever/quest/8931
 1~퀘스트 · 정당한 보상~/forever/quest/8938
+1~퀘스트 · 정당한 보상~/forever/quest/8936
+1~퀘스트 · 정당한 보상~/forever/quest/8943
+1~퀘스트 · 정당한 보상~/forever/quest/8932
+1~퀘스트 · 정당한 보상~/forever/quest/8939
 1~퀘스트 · 정당한 보상~/forever/quest/8934
 1~퀘스트 · 정당한 보상~/forever/quest/8940
 1~퀘스트 · 정당한 보상~/forever/quest/8933
@@ -674,7 +674,7 @@
 0~검은바위 나락 · 마그무스~dg:blackrock-depths
 3~드랍 · 두간 와일드해머~
 3~드랍 · 포효의 메찌르~
-3~드랍 · 247237~
+3~드랍 · Blackmaw Thrall~
 0~검은바위 첨탑 하층 · 뾰족바위일족 학살자~dg:lower-blackrock-spire
 0~검은바위 첨탑 하층 · 뾰족바위일족 전투대장~dg:lower-blackrock-spire
 0~스트라솔름: 정문 · 하스싱어 포레스턴~dg:stratholme-live
@@ -700,7 +700,7 @@
 3~드랍 · 말다자르 경~
 3~드랍 · 죽음의전령사 셀렌드레~
 3~드랍 · 데시쿠스~
-3~드랍 · 250027~
+3~드랍 · Blackmaw Headhunter~
 0~검은바위 나락 · 골렘 군주 아젤마크~dg:blackrock-depths
 0~검은바위 나락 · 제왕 다그란 타우릿산~dg:blackrock-depths
 0~검은바위 나락 · 공주 모이라 브론즈비어드~dg:blackrock-depths
@@ -730,8 +730,6 @@
 3~드랍 · 마르두크 블랙풀~
 3~드랍 · 에즈라 그림~
 0~검은아귀 요새 · 간수 임판~dg:blackmaw-hold
-3~드랍 · 250023~
-3~드랍 · 255247~
 0~검은바위 첨탑 하층 · 반노크 그림액스~dg:lower-blackrock-spire
 0~검은바위 첨탑 상층 · 기스~dg:upper-blackrock-spire
 0~검은바위 첨탑 하층 · 대군주 오모크~dg:lower-blackrock-spire
@@ -761,35 +759,11 @@
 3~드랍 · 덩치큰 고르독일족 하이에나~
 3~드랍 · 남작 차르~
 3~드랍 · 아발란치온~
-1~퀘스트 · Strength of Mount Mugamba~
-1~퀘스트 · The Eye of Zuldazar~
-1~퀘스트 · Kezan's Taint~
-1~퀘스트 · Zandalarian Shadow Talisman~
-1~퀘스트 · The Maelstrom's Tendril~
-1~퀘스트 · 안시온의 작별 인사~/forever/quest/8959
-1~퀘스트 · 안시온의 작별 인사~/forever/quest/9022
-1~퀘스트 · 은혜의 보답~/forever/quest/9006
-1~퀘스트 · 마지막 보은~/forever/quest/9013
-1~퀘스트 · 안시온의 작별 인사~/forever/quest/8956
-1~퀘스트 · 안시온의 작별 인사~/forever/quest/9020
-1~퀘스트 · 은혜의 보답~/forever/quest/9004
-1~퀘스트 · 마지막 보은~/forever/quest/9010
-1~퀘스트 · 은혜의 보답~/forever/quest/9000
-1~퀘스트 · 마지막 보은~/forever/quest/9008
-1~퀘스트 · 안시온의 작별 인사~/forever/quest/8952
-1~퀘스트 · 안시온의 작별 인사~/forever/quest/9017
-1~퀘스트 · 안시온의 작별 인사~/forever/quest/8953
-1~퀘스트 · 안시온의 작별 인사~/forever/quest/9018
-1~퀘스트 · 은혜의 보답~/forever/quest/9001
-1~퀘스트 · 마지막 보은~/forever/quest/9014
-1~퀘스트 · 은혜의 보답~/forever/quest/9005
-1~퀘스트 · 마지막 보은~/forever/quest/9012
-1~퀘스트 · 안시온의 작별 인사~/forever/quest/8958
-1~퀘스트 · 안시온의 작별 인사~/forever/quest/9021
-1~퀘스트 · 은혜의 보답~/forever/quest/9003
-1~퀘스트 · 마지막 보은~/forever/quest/9009
-1~퀘스트 · 안시온의 작별 인사~/forever/quest/8955
-1~퀘스트 · 안시온의 작별 인사~/forever/quest/9019
+1~퀘스트 · 무감바의 힘~
+1~퀘스트 · 줄다자르의 눈~
+1~퀘스트 · 케잔의 타락~
+1~퀘스트 · 잔달라 그림자 부적~
+1~퀘스트 · 혼돈의 소용돌이 덩굴손~
 3~드랍 · 제왕 다그란 타우릿산~
 1~퀘스트 · 영웅을 위한 전투 장비: 여명회에 약간 우호적~/forever/quest/9222
 3~드랍 · 발자폰~
@@ -797,6 +771,30 @@
 1~퀘스트 · 마지막 보은~/forever/quest/9007
 1~퀘스트 · 안시온의 작별 인사~/forever/quest/8951
 1~퀘스트 · 안시온의 작별 인사~/forever/quest/9016
+1~퀘스트 · 은혜의 보답~/forever/quest/9004
+1~퀘스트 · 마지막 보은~/forever/quest/9010
+1~퀘스트 · 안시온의 작별 인사~/forever/quest/8956
+1~퀘스트 · 안시온의 작별 인사~/forever/quest/9020
+1~퀘스트 · 안시온의 작별 인사~/forever/quest/8959
+1~퀘스트 · 안시온의 작별 인사~/forever/quest/9022
+1~퀘스트 · 은혜의 보답~/forever/quest/9006
+1~퀘스트 · 마지막 보은~/forever/quest/9013
+1~퀘스트 · 안시온의 작별 인사~/forever/quest/8952
+1~퀘스트 · 안시온의 작별 인사~/forever/quest/9017
+1~퀘스트 · 은혜의 보답~/forever/quest/9000
+1~퀘스트 · 마지막 보은~/forever/quest/9008
+1~퀘스트 · 은혜의 보답~/forever/quest/9005
+1~퀘스트 · 마지막 보은~/forever/quest/9012
+1~퀘스트 · 안시온의 작별 인사~/forever/quest/8958
+1~퀘스트 · 안시온의 작별 인사~/forever/quest/9021
+1~퀘스트 · 안시온의 작별 인사~/forever/quest/8953
+1~퀘스트 · 안시온의 작별 인사~/forever/quest/9018
+1~퀘스트 · 은혜의 보답~/forever/quest/9001
+1~퀘스트 · 마지막 보은~/forever/quest/9014
+1~퀘스트 · 은혜의 보답~/forever/quest/9003
+1~퀘스트 · 마지막 보은~/forever/quest/9009
+1~퀘스트 · 안시온의 작별 인사~/forever/quest/8955
+1~퀘스트 · 안시온의 작별 인사~/forever/quest/9019
 1~퀘스트 · 은혜의 보답~/forever/quest/9002
 1~퀘스트 · 안시온의 작별 인사~/forever/quest/8954
 1~퀘스트 · 마지막 보은~/forever/quest/9011
@@ -808,7 +806,7 @@
 3~드랍 · 광신자 말로~
 3~드랍 · 진홍십자군 대장장이~
 3~드랍 · 검은호위대 검제작자~
-3~드랍 · 250070~
+3~드랍 · Old Gloomlurker~
 0~검은아귀 요새 · 꺾이지 않는 해골주둥이~dg:blackmaw-hold
 0~검은아귀 요새 · 마른아귀~dg:blackmaw-hold
 3~드랍 · 퓨트리디우스~
@@ -818,6 +816,7 @@
 1~스트라솔름: 후문 · 퀘스트 보상~dg:stratholme-dead
 1~스트라솔름: 정문 · 퀘스트 보상~dg:stratholme-live
 0~스트라솔름: 정문 · 우체국장 말로운~dg:stratholme-live
+0~스칼로맨스 · 벡투스~dg:scholomance
 0~스칼로맨스~dg:scholomance
 0~스트라솔름: 후문 · 남작 리븐데어~dg:stratholme-dead
 0~혈투의 전장: 서쪽 · 일샨나 레이븐오크~dg:dire-maul-west
@@ -825,7 +824,6 @@
 0~혈투의 전장: 서쪽 · 굽이나무 텐드리스~dg:dire-maul-west
 0~혈투의 전장: 북쪽 · 정찰병 초루쉬~dg:dire-maul-north
 3~드랍 · 정찰병 초루쉬~
-0~스칼로맨스 · 벡투스~dg:scholomance
 3~드랍 · 검은호위대 보초병~
 1~퀘스트 · 마력의 보물: 구원자의 허리띠~/forever/quest/8078
 1~퀘스트 · 마력의 보물: 구원자의 손목보호대~/forever/quest/8058
@@ -897,7 +895,7 @@
 1~퀘스트 · 전쟁 장비~/forever/quest/8381
 1~퀘스트 · 전쟁 장비~/forever/quest/8379
 0~검은바위 첨탑 상층 · 군주 발타라크~dg:upper-blackrock-spire
-1~퀘스트 · Argent Dawn Gloves~
+1~퀘스트 · 은빛 여명회 장갑~
 0~구체자의 정원 · 티타노사우루스~dg:shapers-terrace
 0~구체자의 정원 · 갈퀴발톱 라바사우루스~dg:shapers-terrace
 0~구체자의 정원 · 맹독마루~dg:shapers-terrace
@@ -907,92 +905,92 @@
 0~구체자의 정원~dg:shapers-terrace
 3~드랍 · 지휘관 칼 필립스~
 3~드랍 · 오닉시아~
-3~드랍 · Magmadar~
-3~드랍 · 249790~
-3~드랍 · 259867~
-1~퀘스트 · For All To See~
+3~드랍 · 마그마다르~
+3~드랍 · Bandalar, Summit Guardian~
+3~드랍 · Chillhowl~
+1~퀘스트 · 승리의 축제~
 3~드랍 · 라그나로스~
 3~드랍 · 불꽃꼬리일족 치유사~
-3~드랍 · 루시프론~
-1~퀘스트 · Darkmoon Beast Deck~
-1~퀘스트 · Darkmoon Elementals Deck~
-1~퀘스트 · The Lord of Blackrock~
+3~드랍 · 설퍼론 사자~
+1~퀘스트 · 다크문 야수 카드~
+1~퀘스트 · 다크문 정령 카드~
+1~퀘스트 · 검은바위부족의 군주~
 3~드랍 · 네파리안~
 3~드랍 · 크로마구스~
 3~드랍 · 플레임고르~
 3~드랍 · 에본로크~
-1~퀘스트 · 1200 Tickets - Orb of the Darkmoon~
+1~퀘스트 · 상품권 1200매 - 다크문의 보주~
 3~드랍 · 검은날개 역술사~
-1~퀘스트 · 1200 Tickets - Amulet of the Darkmoon~
+1~퀘스트 · 상품권 1200 매 - 다크문의 아뮬렛~
 1~퀘스트 · 마력의 보물: 구원자의 흉갑~/forever/quest/8079
 1~퀘스트 · 마력의 보물: 자유사상가의 흉갑~/forever/quest/8055
 1~퀘스트 · 마력의 보물: 점술가의 갑옷~/forever/quest/8075
 1~퀘스트 · 마력의 보물: 수렵꾼의 어깨보호대~/forever/quest/8067
 3~드랍 · 주술사 진도~
 1~퀘스트 · 마력의 보물: 환영술사의 로브~/forever/quest/8069
-1~퀘스트 · A Collection of Heads~
+1~퀘스트 · 머리카락 수집~
 3~드랍 · 왕자 스칼레녹스~
 3~드랍 · 군주 스퀄~
 3~드랍 · 쑨~
 1~퀘스트 · 정예 용사의 전투장비~/forever/quest/8572
 1~퀘스트 · 영웅의 전투장비~/forever/quest/8573
-1~퀘스트 · The Protector of Kalimdor~
-1~퀘스트 · The Path of the Conqueror~
-1~퀘스트 · The Qiraji Conqueror~
-1~퀘스트 · The Path of the Invoker~
-1~퀘스트 · The Grand Invoker~
+1~퀘스트 · 칼림도어의 수호자~
+1~퀘스트 · 정복자의 길~
+1~퀘스트 · 퀴라지 정복자~
+1~퀘스트 · 기원사의 길~
+1~퀘스트 · 위대한 기원사~
 1~퀘스트 · 제국의 퀴라지 무기~
 1~퀘스트 · 제국의 퀴라지 표장~
-1~퀘스트 · Conqueror's Crown~
-1~퀘스트 · Conqueror's Spaulders~
-1~퀘스트 · Conqueror's Breastplate~
-1~퀘스트 · Conqueror's Legguards~
-1~퀘스트 · Conqueror's Greaves~
-1~퀘스트 · Doomcaller's Robes~
-1~퀘스트 · Doomcaller's Mantle~
-1~퀘스트 · Doomcaller's Trousers~
-1~퀘스트 · Doomcaller's Circlet~
-1~퀘스트 · Doomcaller's Footwraps~
-1~퀘스트 · Enigma Robes~
-1~퀘스트 · Enigma Boots~
-1~퀘스트 · Enigma Shoulderpads~
-1~퀘스트 · Enigma Leggings~
-1~퀘스트 · Enigma Circlet~
-1~퀘스트 · Tiara of the Oracle~
-1~퀘스트 · Footwraps of the Oracle~
-1~퀘스트 · Mantle of the Oracle~
-1~퀘스트 · Vestments of the Oracle~
-1~퀘스트 · Trousers of the Oracle~
-1~퀘스트 · Genesis Shoulderpads~
-1~퀘스트 · Genesis Boots~
-1~퀘스트 · Genesis Vest~
-1~퀘스트 · Deathdealer's Boots~
-1~퀘스트 · Deathdealer's Helm~
-1~퀘스트 · Deathdealer's Spaulders~
-1~퀘스트 · Deathdealer's Leggings~
-1~퀘스트 · Deathdealer's Vest~
-1~퀘스트 · Striker's Footguards~
-1~퀘스트 · Striker's Diadem~
-1~퀘스트 · Striker's Pauldrons~
-1~퀘스트 · Striker's Leggings~
-1~퀘스트 · Striker's Hauberk~
-1~퀘스트 · Stormcaller's Hauberk~
-1~퀘스트 · Stormcaller's Pauldrons~
-1~퀘스트 · Avenger's Crown~
-1~퀘스트 · Avenger's Greaves~
-1~퀘스트 · Avenger's Breastplate~
-1~퀘스트 · Avenger's Legguards~
-1~퀘스트 · Avenger's Pauldrons~
-1~퀘스트 · Drape of Unyielding Strength~
-1~퀘스트 · Signet of the Unseen Path~
-1~퀘스트 · Cloak of the Unseen Path~
-1~퀘스트 · Cloak of Veiled Shadows~
-1~퀘스트 · Mace of Unending Life~
-1~퀘스트 · Gavel of Infinite Wisdom~
-1~퀘스트 · Shroud of Infinite Wisdom~
-1~퀘스트 · Blade of Vaulted Secrets~
-1~퀘스트 · Drape of Vaulted Secrets~
-1~퀘스트 · Shroud of Unspoken Names~
+1~퀘스트 · 정복자의 왕관~
+1~퀘스트 · 정복자의 어깨갑옷~
+1~퀘스트 · 정복자의 흉갑~
+1~퀘스트 · 정복자의 다리갑옷~
+1~퀘스트 · 정복자의 경갑~
+1~퀘스트 · 파멸의 소환사 로브~
+1~퀘스트 · 파멸의 소환사 어깨보호대~
+1~퀘스트 · 파멸의 소환사 바지~
+1~퀘스트 · 파멸의 소환사 머리장식~
+1~퀘스트 · 파멸의 소환사 덧신~
+1~퀘스트 · 불가사의의 로브~
+1~퀘스트 · 불가사의의 장화~
+1~퀘스트 · 불가사의의 어깨보호대~
+1~퀘스트 · 불가사의의 다리보호구~
+1~퀘스트 · 불가사의의 머리장식~
+1~퀘스트 · 신탁의 티아라~
+1~퀘스트 · 신탁의 덧신~
+1~퀘스트 · 신탁의 어깨보호대~
+1~퀘스트 · 신탁의 의복~
+1~퀘스트 · 신탁의 바지~
+1~퀘스트 · 태초의 어깨보호구~
+1~퀘스트 · 태초의 장화~
+1~퀘스트 · 태초의 조끼~
+1~퀘스트 · 죽음의 선고자 장화~
+1~퀘스트 · 죽음의 선고자 투구~
+1~퀘스트 · 죽음의 선고자 어깨갑옷~
+1~퀘스트 · 죽음의 선고자 다리보호구~
+1~퀘스트 · 죽음의 선고자 조끼~
+1~퀘스트 · 관통의 경갑~
+1~퀘스트 · 관통의 머리관~
+1~퀘스트 · 관통의 어깨갑옷~
+1~퀘스트 · 관통의 다리보호구~
+1~퀘스트 · 관통의 갑옷~
+1~퀘스트 · 폭풍소환사의 갑옷~
+1~퀘스트 · 폭풍소환사의 어깨갑옷~
+1~퀘스트 · 응징의 왕관~
+1~퀘스트 · 응징의 경갑~
+1~퀘스트 · 응징의 흉갑~
+1~퀘스트 · 응징의 다리갑옷~
+1~퀘스트 · 응징의 어깨갑옷~
+1~퀘스트 · 굴하지 않는 힘의 망토~
+1~퀘스트 · 보이지 않는 길의 인장~
+1~퀘스트 · 선도자의 망토~
+1~퀘스트 · 어두운 그림자의 망토~
+1~퀘스트 · 영원한 삶의 철퇴~
+1~퀘스트 · 무한한 지혜의 망치~
+1~퀘스트 · 무한한 지혜의 외투~
+1~퀘스트 · 밝혀진 비밀의 칼날~
+1~퀘스트 · 밝혀진 비밀의 망토~
+1~퀘스트 · 절대자의 망토~
 1~퀘스트 · 오시리안 처치~/forever/quest/8791
 1~퀘스트 · 시간 지배자의 보물~/forever/quest/8745
 1~퀘스트 · 넵튤론의 분노~/forever/quest/8729
@@ -1007,91 +1005,85 @@
 3~드랍 · 벰~
 3~드랍 · 군주 크리~
 3~드랍 · 예언자 스케람~
-1~퀘스트 · The Savior of Kalimdor~
+1~퀘스트 · 칼림도어의 구세주~
 3~드랍 · 사령관 제란~
 3~드랍 · 병정 베크니스~
-1~퀘스트 · 진지한 제안~/forever/quest/8912
-1~퀘스트 · 진지한 제안~/forever/quest/8920
-1~퀘스트 · 진지한 제안~/forever/quest/8910
-1~퀘스트 · 진지한 제안~/forever/quest/8917
-1~퀘스트 · 진지한 제안~/forever/quest/8906
-1~퀘스트 · 진지한 제안~/forever/quest/8914
-1~퀘스트 · 진지한 제안~/forever/quest/8907
-1~퀘스트 · 진지한 제안~/forever/quest/8915
 1~퀘스트 · 완벽한 독~/forever/quest/9023
-1~퀘스트 · Dreadnaught Breastplate~
-1~퀘스트 · Dreadnaught Legplates~
-1~퀘스트 · Dreadnaught Helmet~
-1~퀘스트 · Dreadnaught Pauldrons~
-1~퀘스트 · Dreadnaught Sabatons~
-1~퀘스트 · Dreadnaught Gauntlets~
-1~퀘스트 · Dreadnaught Waistguard~
-1~퀘스트 · Dreadnaught Bracers~
-1~퀘스트 · Redemption Wristguards~
-1~퀘스트 · Redemption Tunic~
-1~퀘스트 · Redemption Handguards~
-1~퀘스트 · Redemption Legguards~
-1~퀘스트 · Redemption Headpiece~
-1~퀘스트 · Redemption Spaulders~
-1~퀘스트 · Redemption Boots~
-1~퀘스트 · Redemption Girdle~
-1~퀘스트 · Cryptstalker Tunic~
-1~퀘스트 · Cryptstalker Legguards~
-1~퀘스트 · Cryptstalker Headpiece~
-1~퀘스트 · Cryptstalker Spaulders~
-1~퀘스트 · Cryptstalker Boots~
-1~퀘스트 · Cryptstalker Handguards~
-1~퀘스트 · Cryptstalker Girdle~
-1~퀘스트 · Cryptstalker Wristguards~
-1~퀘스트 · Earthshatter Tunic~
-1~퀘스트 · Earthshatter Legguards~
-1~퀘스트 · Earthshatter Headpiece~
-1~퀘스트 · Earthshatter Spaulders~
-1~퀘스트 · Earthshatter Boots~
-1~퀘스트 · Earthshatter Handguards~
-1~퀘스트 · Earthshatter Girdle~
-1~퀘스트 · Earthshatter Wristguards~
-1~퀘스트 · Bonescythe Breastplate~
-1~퀘스트 · Bonescythe Legplates~
-1~퀘스트 · Bonescythe Helmet~
-1~퀘스트 · Bonescythe Pauldrons~
-1~퀘스트 · Bonescythe Sabatons~
-1~퀘스트 · Bonescythe Gauntlets~
-1~퀘스트 · Bonescythe Waistguard~
-1~퀘스트 · Bonescythe Bracers~
-1~퀘스트 · Dreamwalker Tunic~
-1~퀘스트 · Dreamwalker Legguards~
-1~퀘스트 · Dreamwalker Headpiece~
-1~퀘스트 · Dreamwalker Spaulders~
-1~퀘스트 · Dreamwalker Boots~
-1~퀘스트 · Dreamwalker Handguards~
-1~퀘스트 · Dreamwalker Girdle~
-1~퀘스트 · Dreamwalker Wristguards~
-1~퀘스트 · Frostfire Robe~
-1~퀘스트 · Frostfire Leggings~
-1~퀘스트 · Frostfire Circlet~
-1~퀘스트 · Frostfire Shoulderpads~
-1~퀘스트 · Frostfire Sandals~
-1~퀘스트 · Frostfire Gloves~
-1~퀘스트 · Frostfire Belt~
-1~퀘스트 · Frostfire Bindings~
-1~퀘스트 · Plagueheart Robe~
-1~퀘스트 · Plagueheart Leggings~
-1~퀘스트 · Plagueheart Circlet~
-1~퀘스트 · Plagueheart Shoulderpads~
-1~퀘스트 · Plagueheart Sandals~
-1~퀘스트 · Plagueheart Gloves~
-1~퀘스트 · Plagueheart Belt~
-1~퀘스트 · Plagueheart Bindings~
-1~퀘스트 · Robe of Faith~
-1~퀘스트 · Leggings of Faith~
-1~퀘스트 · Circlet of Faith~
-1~퀘스트 · Shoulderpads of Faith~
-1~퀘스트 · Sandals of Faith~
-1~퀘스트 · Gloves of Faith~
-1~퀘스트 · Belt of Faith~
-1~퀘스트 · Bindings of Faith~
+1~퀘스트 · 무쌍의 흉갑~
+1~퀘스트 · 무쌍의 다리갑옷~
+1~퀘스트 · 무쌍의 투구~
+1~퀘스트 · 무쌍의 어깨갑옷~
+1~퀘스트 · 무쌍의 발덮개~
+1~퀘스트 · 무쌍의 건틀릿~
+1~퀘스트 · 무쌍의 허리보호대~
+1~퀘스트 · 무쌍의 팔보호구~
+1~퀘스트 · 구원의 손목보호구~
+1~퀘스트 · 구원의 튜닉~
+1~퀘스트 · 구원의 장갑~
+1~퀘스트 · 구원의 다리보호대~
+1~퀘스트 · 구원의 투구~
+1~퀘스트 · 구원의 어깨갑옷~
+1~퀘스트 · 구원의 장화~
+1~퀘스트 · 구원의 벨트~
+1~퀘스트 · 지하추적자 튜닉~
+1~퀘스트 · 지하추적자 다리보호대~
+1~퀘스트 · 지하추적자 투구~
+1~퀘스트 · 지하추적자 어깨보호대~
+1~퀘스트 · 지하추적자 장화~
+1~퀘스트 · 지하추적자 장갑~
+1~퀘스트 · 지하추적자 벨트~
+1~퀘스트 · 지하추적자 손목보호대~
+1~퀘스트 · 지축이동의 튜닉~
+1~퀘스트 · 지축이동의 다리갑옷~
+1~퀘스트 · 지축이동의 투구~
+1~퀘스트 · 지축이동의 어깨갑옷~
+1~퀘스트 · 지축이동의 장화~
+1~퀘스트 · 지축이동의 장갑~
+1~퀘스트 · 지축이동의 벨트~
+1~퀘스트 · 지축이동의 손목보호구~
+1~퀘스트 · 해골사신의 흉갑~
+1~퀘스트 · 해골사신의 다리갑옷~
+1~퀘스트 · 해골사신의 투구~
+1~퀘스트 · 해골사신의 어깨갑옷~
+1~퀘스트 · 해골사신의 발덮개~
+1~퀘스트 · 해골사신의 건틀릿~
+1~퀘스트 · 해골사신의 허리보호대~
+1~퀘스트 · 해골사신의 팔보호구~
+1~퀘스트 · 꿈의감시자 튜닉~
+1~퀘스트 · 꿈의감시자 다리갑옷~
+1~퀘스트 · 꿈의감시자 투구~
+1~퀘스트 · 꿈의감시자 어깨갑옷~
+1~퀘스트 · 꿈의감시자 장화~
+1~퀘스트 · 꿈의감시자 장갑~
+1~퀘스트 · 꿈의감시자 벨트~
+1~퀘스트 · 꿈의감시자 손목보호구~
+1~퀘스트 · 얼음불꽃 로브~
+1~퀘스트 · 얼음불꽃 다리보호구~
+1~퀘스트 · 얼음불꽃 관~
+1~퀘스트 · 얼음불꽃 어깨보호대~
+1~퀘스트 · 얼음불꽃 덧신~
+1~퀘스트 · 얼음불꽃 장갑~
+1~퀘스트 · 얼음불꽃 허리띠~
+1~퀘스트 · 얼음불꽃 팔보호구~
+1~퀘스트 · 역병의심장 로브~
+1~퀘스트 · 역병의심장 다리보호구~
+1~퀘스트 · 역병의심장 관~
+1~퀘스트 · 역병의심장 어깨보호대~
+1~퀘스트 · 역병의심장 덧신~
+1~퀘스트 · 역병의심장 장갑~
+1~퀘스트 · 역병의심장 허리띠~
+1~퀘스트 · 역병의심장 팔보호구~
+1~퀘스트 · 신념의 로브~
+1~퀘스트 · 신념의 다리보호구~
+1~퀘스트 · 신념의 관~
+1~퀘스트 · 신념의 어깨보호대~
+1~퀘스트 · 신념의 덧신~
+1~퀘스트 · 신념의 장갑~
+1~퀘스트 · 신념의 허리띠~
+1~퀘스트 · 신념의 팔보호구~
 1~퀘스트 · Atiesh, Greatstaff of the Guardian~
+1~퀘스트 · 아티쉬, 수호자의 지팡이~
+1~퀘스트 · 빙하의 손목보호대~
 1~퀘스트 · 희귀한 전투 장비: 여명회에 약간 우호적~/forever/quest/9221
 3~드랍 · 아눕레칸~
 3~드랍 · 귀부인 팰리나~
@@ -1108,6 +1100,14 @@
 3~드랍 · 공포의 암흑거미~
 1~퀘스트 · 진지한 제안~/forever/quest/8905
 1~퀘스트 · 진지한 제안~/forever/quest/8913
+1~퀘스트 · 진지한 제안~/forever/quest/8910
+1~퀘스트 · 진지한 제안~/forever/quest/8917
+1~퀘스트 · 진지한 제안~/forever/quest/8912
+1~퀘스트 · 진지한 제안~/forever/quest/8920
+1~퀘스트 · 진지한 제안~/forever/quest/8906
+1~퀘스트 · 진지한 제안~/forever/quest/8914
+1~퀘스트 · 진지한 제안~/forever/quest/8907
+1~퀘스트 · 진지한 제안~/forever/quest/8915
 1~퀘스트 · 진지한 제안~/forever/quest/8909
 1~퀘스트 · 진지한 제안~/forever/quest/8916
 1~퀘스트 · 진지한 제안~/forever/quest/8908
@@ -1119,16 +1119,16 @@
 8~평판 보상~
 7~평판 보상~
 9~평판 보상~
-3~드랍 · 250076~
-3~드랍 · 250081~
-3~드랍 · 257638~
-3~드랍 · 249787~
-3~드랍 · 253861~
-3~드랍 · 250077~
-3~드랍 · 250074~
-3~드랍 · 250078~
-3~드랍 · 259907~
-3~드랍 · 259902~
-3~드랍 · 259866~
-3~드랍 · 259904~
+3~드랍 · Ancient of Decay~
+3~드랍 · Vaelorian~
+3~드랍 · Sylvestris Dusksong~
+3~드랍 · Anara Chillwind~
+3~드랍 · Elder Minderel~
+3~드랍 · Kathris~
+3~드랍 · Tracker Stillwind~
+3~드랍 · Nythus the Dreambound~
+3~드랍 · Amethrax~
+3~드랍 · Khalith the Dreadspinner~
+3~드랍 · Well of Sorrow~
+3~드랍 · Elder Tangleclaw~
 3~드랍 · 붉은십자군 고위성직자~

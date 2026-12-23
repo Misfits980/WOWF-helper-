@@ -466,7 +466,6 @@
 3~드랍 · 라스 프로스트위스퍼 (스칼로맨스)~
 3~드랍 · 들창어금니 (스칼로맨스)~
 3~드랍 · 잔다이스 바로브 (스칼로맨스)~
-3~드랍 · 벡투스 (스칼로맨스)~
 3~드랍 · 마르두크 블랙풀 (스칼로맨스)~
 3~드랍 · 스칼로맨스 몹~
 1~퀘스트 · 완성된 노오라힐의 보주~wh:quest=4975
@@ -769,16 +768,34 @@
 3~드랍 · 공주 야우즈 (Temple of Ahn'Qiraj)~
 3~드랍 · 벰 (Temple of Ahn'Qiraj)~
 3~드랍 · Temple of Ahn'Qiraj 몹~
+1~퀘스트 · 정당한 보상~wh:quest=8937
+1~퀘스트 · 안시온의 작별 인사~wh:quest=8959
+1~퀘스트 · 진지한 제안~wh:quest=8912
+1~퀘스트 · 은혜의 보답~wh:quest=9006
+1~퀘스트 · 정당한 보상~wh:quest=8935
+1~퀘스트 · Just Compensation~wh:quest=8941
+1~퀘스트 · 안시온의 작별 인사~wh:quest=8956
+1~퀘스트 · 진지한 제안~wh:quest=8910
+1~퀘스트 · 은혜의 보답~wh:quest=9004
 1~퀘스트 · 정당한 보상~wh:quest=8931
+1~퀘스트 · 진지한 제안~wh:quest=8906
+1~퀘스트 · An Earnest Proposition~wh:quest=8914
+1~퀘스트 · 은혜의 보답~wh:quest=9000
+1~퀘스트 · 안시온의 작별 인사~wh:quest=8952
+1~퀘스트 · 정당한 보상~wh:quest=8932
+1~퀘스트 · 진지한 제안~wh:quest=8907
 1~퀘스트 · 안시온의 작별 인사~wh:quest=8953
+1~퀘스트 · 은혜의 보답~wh:quest=9001
+1~퀘스트 · 정당한 보상~wh:quest=8936
 1~퀘스트 · 진지한 제안~wh:quest=8911
 1~퀘스트 · An Earnest Proposition~wh:quest=8919
 1~퀘스트 · 안시온의 작별 인사~wh:quest=8958
+1~퀘스트 · 은혜의 보답~wh:quest=9005
 1~퀘스트 · 정당한 보상~wh:quest=8934
 1~퀘스트 · 진지한 제안~wh:quest=8909
 1~퀘스트 · An Earnest Proposition~wh:quest=8916
-1~퀘스트 · Anthion's Parting Words~wh:quest=9019
 1~퀘스트 · 은혜의 보답~wh:quest=9003
+1~퀘스트 · Anthion's Parting Words~wh:quest=9019
 1~퀘스트 · 안시온의 작별 인사~wh:quest=8955
 1~퀘스트 · 정당한 보상~wh:quest=8933
 1~퀘스트 · 안시온의 작별 인사~wh:quest=8954

@@ -18,6 +18,8 @@ if bad:
     sys.exit('게임 자료와 다른 번호가 있어 멈춤: %s' % bad[:10])
 src = (R / 'app-data.js').read_text(encoding='utf-8')
 have = {int(x) for x in re.findall(r'(?:\\n|`|"|\n)(\d+)\|\d+[?!]*\|[a-z0-9]{2}\|', src)}
+if len(have) < 1000:   # app-data.js 모양이 바뀌면 빈 표로 덮어쓰지 않게 멈춤
+    sys.exit('앱 템 번호를 못 읽음(%d개) — 표는 그대로 둠' % len(have))
 out = {}
 for i, s in list(W.items()) + list(seen.items()):
     if i in have and i not in api and str(s) in G['s']:

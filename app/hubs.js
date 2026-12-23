@@ -37,3 +37,5 @@ function qHub(zone,q){
   if(H){let best=null,bd=1e9;H.forEach((h,i)=>{const d=Math.hypot(h[1]-x,h[2]-y);if(d<bd){bd=d;best=[h[0],i]}});if(bd<14)return best}
   return [q.gv+' 근처 ('+Math.round(x)+', '+Math.round(y)+')',50+Math.round(x/10)];
 }
+/* 방향만 적힌 이름(「남쪽」)은 지역 이름을 앞에 — 「다음 갈 곳 남쪽에서 받을 퀘스트 1개」처럼 어딘지 모르게 나왔음 (2026-12-24) */
+for(const z in QHUB)QHUB[z].forEach(h=>{if(/^(북|남|동|서|북동|북서|남동|남서)쪽$|^중앙$/.test(h[0]))h[0]=z+' '+h[0]});

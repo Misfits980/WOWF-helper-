@@ -1,0 +1,73 @@
+# 앱에 없던 레이드 템·0.5티어 조각 — tools/raid-fill-ws.py · wowsims/forever(MIT) · 칸은 items-raid-wh.txt 와 같고 끝에 무기 최소-최대-속도
+10725|58|tr||r||1||511||||Gnomish Battle Chicken|spell_magic_polymorphchicken|live|
+20133|58|ha|4.3|e|bar249 sta12 heal14 sp14 hit1 crit1|||32||shaman||Skyfury Gauntlets|inv_gauntlets_30|live|
+221344|58|ho||r|int9 heal16 sp16|||64||mage||Personal Spellbook|inv_misc_book_11|live|
+226884|58|sh|4.3|r|bar286 agi13 sta18 int12|||4||hunter||Beastmaster's Mantle|inv_shoulder_10|live|
+226912|58|sh|4.1|r|bar69 sta13 int16 heal12 sp12 spen2|||128||warlock||Deathmist Mantle|inv_misc_bone_taurenskull_01|live|
+226972|58|le|4.4|r|bar601 str17 sta17 int19 heal11 sp11|||2||paladin||Soulforge Legplates|inv_pants_04|live|
+227019|58|sh|4.3|r|bar286 str10 sta11 int11 heal8 sp8 exp1|||32||shaman||Spaulders of The Five Thunders|inv_shoulder_29|live|
+269027|60|1h|2.7|e|dps51.64 sta-11|||207|barrow-deeps|||Sonya's Darkened Glaive||live|90-168-2.5
+278223|60|mh|2.15|e|dps34.43 sta14 heal184 sp61 spi13|||509|hyjal-summit|||Fang of the Forlorn|inv_weapon_shortblade_54|live|40-76-1.7
+278392|60|wa|4.3|e|bar251 sta11 int19 heal44 sp15 crit1|||39|hyjal-summit|||Grovemender's Cinch|inv_belt_23|live|
+278393|60|wa|4.4|e|bar445 sta18 int11 holy36 def8|||3|hyjal-summit|||Primeval Beast Girdle|inv_belt_12|live|
+278444|60|fe|4.3|e|bar315 agi22 sta11 int19 hit1.2|||39|hyjal-summit|||Boots of Emerald Lightning|inv_boots_chain_03|live|
+278446|60|ba|4.1|e|bar54 str10 sta10 exp1.6 def7|||511|hyjal-summit|||Cloak of the Verdant Conclave|inv_misc_cape_09|live|
+278452|60|ch|4.4|e|bar814 str39 agi22 crit1|1||3|hyjal-summit|||Warplate of Burden|inv_chest_plate12|live|
+278459|60|fe|4.4|e|bar544 str25 int8 holy23 crit1|||3|hyjal-summit|||Direclaw Greaves|inv_boots_plate_06|live|
+278460|60|ra|4.8|e||1||256|hyjal-summit|||Idol of the Wild Court|inv_relics_idolofrejuvenation|live|
+278476|60|tr||e||1||511|hyjal-summit|||Bark of the Scale|inv_misc_herb_nightmareseed|live|
+278478|60|2h|2.8|e|dps67.13 str31 agi9 sta20|||7|hyjal-summit|||Temerabor, Greatsword of Reckoning||live|187-282-3.5
+278495|60|ne||e|int6 heal27 sp27 hit1.1|||511|hyjal-summit|||King's Covenant|inv_jewelry_amulet_02|live|
+278522|60|fe|4.2|e|bar144 sta16 int12 heal48 sp16 spi16|||303|hyjal-summit|||Footpads of the Sisterhood|inv_boots_08|live|
+278540|60|ra|2.16|e|dps46.47 str10 def4|1||13|hyjal-summit|||Starlight Throwing Knives|inv_throwingknife_05|live|52-97-1.6
+278556|60|fe|4.1|e|bar74 sta12 int25 heal37 sp13 spi11|||511|barrow-deeps|||Sayaadstep Sandals|inv_boots_cloth_13|live|
+278608|60|ch|4.2|e|bar215 sta23 int13 heal44 sp15 spi20 crit1|||303|barrow-deeps|||Demonhide Harness|inv_chest_leather_05|live|
+278613|60|sh|4.4|e|bar610 str22 sta16 exp1.6 def8|||3|barrow-deeps|||Pit Lord Pauldrons|inv_shoulder_20|live|
+278655|60|ha|4.3|e|bar286 agi22 sta15 int14|||39|barrow-deeps|||Felclaw Gauntlets|inv_gauntlets_12|live|
+278665|60|1h|2.0|e|dps51.64|1||47|barrow-deeps|||Riftbite||live|65-121-1.8
+278670|60|1h|2.15|e|dps51.64 agi14 sta6|||509|barrow-deeps|||Edge of Obsession||live|65-121-1.8
+278671|60|2h|2.10|e|dps49.92 sta27 int25 heal98 sp98 mp54|||501|barrow-deeps|||Parallax|inv_staff_04|live|127-192-3.2
+278678|60|2h|2.6|e|dps67.13 str25 sta16 hit1.6|||263|barrow-deeps|||Drazhuul, Harvester of Empires||live|204-306-3.8
+278685|60|wr|4.4|e|bar370 str23 sta10 exp1.1|||3|barrow-deeps|||Armplates of Dominion|inv_bracer_17|live|
+278915|60|sh|4.4|e|bar610 str23 hit1.1 crit1.5|||3|barrow-deeps|||Pauldrons of Shattered Summits|inv_shoulder_27|live|
+278917|60|ba|4.1|e|bar55 sta8 int6 heal26 sp9 crit1.5|||511|barrow-deeps|||Drape of the Black March|inv_cape_cloth_raidpriesthyjalc60_d_01|live|
+278922|60|sh|4.1|e|bar83 sta15 int19 heal48 sp16|||511|barrow-deeps|||Legion Commander Mantle|inv_shoulder_09|live|
+278923|60|ha|4.1|e|bar69 sta15 int23 heal33 sp11 spi-15 crit1.5|||511|barrow-deeps|||Grips of Tortured Worlds|inv_gauntlets_24|live|
+278924|60|ha|4.2|e|bar134 str17 sta22 exp1.1 def8 armor60|||303|barrow-deeps|||Mooncrusher Handguards|inv_gauntlets_08|live|
+278925|60|sh|4.3|e|bar344 agi22 sta11 int20|||39|barrow-deeps|||Skullforged Pauldrons|inv_shoulder_71|live|
+278926|60|wa|4.4|e|bar458 sta22 heal9 sp9 def9 block23|||3|barrow-deeps|||Fallen World Girdle|inv_belt_01|live|
+278940|60|he|4.1|e|bar87 int26 heal86 sp29|||511|barrow-deeps|||Circlet of Preserved Moments|inv_helmet_08|live|
+278941|60|ha|4.2|e|bar131 sta12 int12 heal19 sp19 hit1.9|||303|barrow-deeps|||Songwood Grasps|inv_gauntlets_14|live|
+278943|60|wr|4.3|e|bar195 sta11 int8 heal15 sp15 spen5|||39|barrow-deeps|||Bracers of Elsewhere|inv_bracer_05|live|
+278944|60|wa|4.4|e|bar458 str19 sta17|1||3|barrow-deeps|||Waistguard of the Inexorable|inv_belt_34|live|
+278945|60|fi||e|agi20 sta12 exp0.9|||511|barrow-deeps|||The Uncertain Circle|inv_jewelry_ring_21|live|
+278948|60|wr|4.2|e|bar94 str12 agi11 sta11 hit1.1|||303|barrow-deeps|||Destructive Bindings|inv_bracer_01|live|
+278951|60|wa|4.3|e|bar258 agi22 sta15 int15 crit1|||39|barrow-deeps|||Darklash Girdle|inv_belt_16|live|
+278956|60|ch|4.4|e|bar814 sta13 heal59 sp20 spi29 crit1|||3|barrow-deeps|||Doomseer Breastplate|inv_chest_plate08|live|
+278957|60|ra|2.18|e|dps40.28 agi8|1||13|barrow-deeps|||Buriza-Do Kyanon||live|99-150-3.1
+278965|60|wa|4.2|e|bar118 str12 agi21 sta16 hit1.2|1||303|barrow-deeps|||Lover's Guile|inv_belt_25|live|
+278966|60|fe|4.2|e|bar144 sta11 int10 heal19 sp19 spi20 crit1|||303|barrow-deeps|||Footpads of Secret Trysts|inv_boots_03|live|
+278967|60|le|4.3|e|bar390 sta16 int27 heal44 sp15 spi12 crit1|||39|barrow-deeps|||Kilt of Eternal Devotion|inv_pants_mail_08|live|
+278968|60|sh|4.4|e|bar594 str29 int12 heal14 sp14|||3|barrow-deeps|||Mantle of Desire|inv_shoulder_31|live|
+278970|60|le|4.1|e|bar97 sta25 int17 heal44 sp15 crit1|||511|barrow-deeps|||Legwraps of Gathering Flame|inv_pants_11|live|
+278971|60|ha|4.1|e|bar67 int16 heal25 sp25 crit1.5|||511|barrow-deeps|||Gloves of Distant Self|inv_gauntlets_20|live|
+278972|60|he|4.2|e|bar175 str22 agi20 sta17 int11 hit1.7|||303|barrow-deeps|||Hood of Fractured Halls|inv_helmet_24|live|
+278973|60|ch|4.3|e|bar458 agi29 sta20 int22|||39|barrow-deeps|||Warhide Vest|inv_chest_chain_17|live|
+278974|60|fe|4.4|e|bar559 sta15 heal34 sp34 def7|||3|barrow-deeps|||Dreadbound Sabatons|inv_boots_plate_01|live|
+278976|60|fe|4.1|e|bar76 sta8 int19 heal21 sp21|||511|barrow-deeps|||Footpads of Final Judgment|inv_boots_cloth_01|live|
+278978|60|wr|4.3|e|bar201 sta12 int10 heal29 sp10|||39|barrow-deeps|||Bracers of Unending Watch|inv_bracer_10|live|
+278979|60|ch|4.4|e|bar814 str20 sta29 def10 block30|||3|barrow-deeps|||Warden's Resolve|inv_chest_plate16|live|
+278980|60|ne||e|agi12 sta11 hit1.6|||511|barrow-deeps|||Hunter's Trophy|inv_jewelry_necklace_06|live|
+278981|60|fi||e|sta9 int9 heal16 sp16 spen3 hit1.2|||511|barrow-deeps|||Signet of Darkhallow|inv_jewelry_ring_16|live|
+278985|60|mh|2.7|e|dps34.43 heal184 sp61 spi-10 crit1|||207|barrow-deeps|||Felbrand||live|57-107-2.4
+278986|60|wa|4.1|e|bar62 sta11 int12 heal33 sp11 spi19 crit1|||511|barrow-deeps|||Defiance Waistcord|inv_belt_29|live|
+278987|60|sh|4.2|e|bar161 str17 sta24 exp1.2 def9|||303|barrow-deeps|||Doomwarden Spaulders|inv_shoulder_16|live|
+278989|60|wa|4.4|e|bar458 str27 sta8 int8 heal13 sp13 crit0.5|||3|barrow-deeps|||Worldbreaker Belt|inv_belt_39|live|
+278990|60|tr||e|hit1.1|1||511|barrow-deeps|||Left Tusk of Umbrinoth|inv_misc_horn_05|live|
+278991|60|2h|2.5|e|dps58.52 str20 sta30 def7|||291|barrow-deeps|||Ancient Verdict|inv_hammer_10|live|159-239-3.4
+279498|60|ne||e|agi10 sta10 crit1.5 exp1|||511|barrow-deeps|||Locket of Forbidden Love|inv_jewelry_necklace_05|live|
+279499|60|fi||e|sta10 arcane37|||511|barrow-deeps|||Paradox Band|inv_jewelry_ring_10|live|
+279503|60|ha|4.2|e|bar139 str20 agi10 sta12 exp2 def7|||303|barrow-deeps|||Talons of the Iron Raven|inv_gauntlets_13|live|
+280208|60|wr|4.1|e|bar48 sta13 int12 heal18 sp18 spen3|||511|hyjal-summit|||Bracers of the Unmade King||live|
+280212|60|fi||e|str16 agi14 hit1.6|||511|hyjal-summit|||Band of Fallen Ambition|inv_jewelry_ring_ahnqiraj_05|live|
+280573|60|tr||e|exp1.1|1||511|barrow-deeps|||Right Tusk of Umbrinoth|inv_misc_horn_03|live|

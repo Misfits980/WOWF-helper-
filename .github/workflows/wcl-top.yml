@@ -1,0 +1,40 @@
+name: 와우로그 상위권 통계
+# 직업별 상위 100명이 무슨 특성·마부·도핑·장비를 쓰는지 비율만 (이름·서버·기록 주소는 남기지 않음) — 매주 목요일 새벽
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 19 * * 3'
+permissions:
+  contents: write
+concurrency:
+  group: wcl-top-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  top:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/wcl/top.py
+        env:
+          WCL_CLIENT_ID: ${{ secrets.WCL_CLIENT_ID }}
+          WCL_CLIENT_SECRET: ${{ secrets.WCL_CLIENT_SECRET }}
+      - name: 올리기
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/wcl-top.json
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git commit -q -m "와우로그 상위권 통계 갱신"
+          # 자료를 최신 코드 위에 올린 뒤 앱을 다시 만듦 (자료 버전 번호가 앱 안에 있음)
+          for i in 1 2 3 4 5; do
+            git reset --hard -q HEAD && git clean -fdq
+            git pull -q --rebase -X theirs || { git rebase --abort 2>/dev/null; sleep $((i*15)); continue; }
+            D=$(git rev-parse HEAD)
+            python3 app/build.py
+            git add index.html app-code.js app-more.js app-style.css app-data.js addon data/wcl.json data/search-en.txt
+            git diff --cached --quiet || git commit -q -m "rebuild"
+            git push -q && exit 0
+            git reset -q --hard "$D"; sleep $((i*15))
+          done
+          echo "올리기 실패"; exit 1

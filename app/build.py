@@ -367,6 +367,17 @@ def _setst(t):
     m = re.search(r'방패로 적의 공격을 방어할 확률이 ([\d.]+)%', t)
     if m:
         st['blockp'] = float(m.group(1))
+    # 기술 하나의 적중(「도발 및 도전의 외침의 적중률」·「별빛섬광의 적중률」)은 전체 적중이 아님 · 치명타가 근접/주문 한쪽만이면 한쪽만 (0을 같이 적어 앱이 양쪽으로 안 늘림) (2026-12-23)
+    if ('hit' in st or 'shit' in st) and not re.match(r'^(?:모든 공격의 |공격의 )?적중률', t):
+        st.pop('hit', None); st.pop('shit', None)
+    if 'crit' in st or 'scrit' in st:
+        v = st.get('crit') or st.get('scrit')
+        if re.match(r'^주문(?:이 |의 )', t):
+            st['crit'] = 0; st['scrit'] = v
+        elif re.match(r'^(?:근접 공격|근접 및 원거리 공격)의 ', t):
+            st['crit'] = v; st['scrit'] = 0
+        elif not re.match(r'^(?:모든 공격의 )?치명타', t):
+            st.pop('crit', None); st.pop('scrit', None)
     m = re.search(r'치유량이 최대 (\d+)만큼,\s*(?:주문 및 효과의 )?공격력(?:은|이)? 최대 (\d+)', t)
     if m:
         st['heal'] = int(m.group(1)); st['sp'] = int(m.group(2))
@@ -1116,6 +1127,172 @@ def _efft():
     return out
 
 
+# 효과 글 → 점수에 넣을 평균값 재료 (2026-12-23 용현 「남은것지금해」: 장신구 효과가 점수에 안 들어가 0점이던 것)
+_EST = [('모든 능력치', ('str', 'agi', 'sta', 'int', 'spi')), ('정신력', ('spi',)), ('지능', ('int',)), ('민첩성', ('agi',)), ('체력', ('sta',)), ('힘', ('str',))]
+_ESC = {'냉기': 'frost', '암흑': 'shadow', '화염': 'fire', '비전': 'arcane', '자연': 'nature', '신성': 'holy'}
+# 점수와 상관없는 줄 — 못 센 효과로 치지 않음
+_ETRIV = re.compile(r'에 대한 전투력|숙련도가|은신|이동 속도|달리기 속도|탑승 속도|호흡|낙하|저항력|추적할 수 없|귀환|더 먼 곳|위협 수준|지속시간이 \d+%만큼 감소|적중률이 \d+%만큼 감소|생명력을 회복합니다|투척 공격|수영')
+
+
+def _eline(t):
+    """효과 한 줄 → [언제, 무엇, 지속(초), 재사용(초)] 또는 None(점수로 못 바꿈). 언제: u 사용 · m 때릴 때 · r 해로운 주문 · s 아무 주문 · h 치유 주문 · w 이 무기로 때릴 때마다"""
+    m = re.match(r'^(사용|발동|착용) 효과: (.+)$', t)
+    if not m:
+        return None
+    k, b = m.groups()
+    cd = 0
+    mc = re.search(r'\((?:(\d+)시간 ?)?(?:(\d+)분 ?)?(?:(\d+)초 ?)?후 재사용 가능\)', b)
+    if mc:
+        cd = int(mc.group(1) or 0) * 3600 + int(mc.group(2) or 0) * 60 + int(mc.group(3) or 0)
+    b = re.sub(r'\s*\([^()]*재사용 가능\)', '', b).replace(',', '')
+    f = re.split(r'(?<=다)\.\s*', b)[0]  # 첫 문장만 — 뒤 문장은 「오크에게는 2배」처럼 조건이 붙은 것
+    # 「치명타가 터질 때까지」: 보통 7초 안에 끝남
+    x = re.search(r'극대화 공격을 가할 때까지 모든 주문 및 공격의 치명타 및 극대화율이 (\d+)%만큼 증가', f)
+    if x and k == '사용':
+        return ['u', {'crit': int(x.group(1)), 'scrit': int(x.group(1))}, 7, cd]
+    if re.search(r'지역에서|때까지|하지만|파티원|소환|당했을 때|공격을 받|막기에 성공|상대로|(?<!대상)에 대한|아군', f):
+        return None
+    num = lambda a, z=None: (float(a) + float(z)) / 2 if z else float(a)
+    dur = 0
+    md = re.search(r'(?:(\d+)분 ?)?(?:(\d+)초)?(?: 동안|에 걸쳐)', f)
+    if md:
+        dur = int(md.group(1) or 0) * 60 + int(md.group(2) or 0)
+    if k == '사용':
+        w = 'u'
+        if not cd:
+            return None
+    elif k == '발동':
+        w = 'm'
+    elif re.search(r'이 무기의 근접 공격', f):
+        w = 'w'
+    elif re.search(r'치유 주문 (?:사용|시전)', f):
+        w = 'h'
+    elif re.search(r'해로운 주문', f):
+        w = 'r'
+    elif re.search(r'주문 시전|주문을 시전', f):
+        w = 's'
+    elif re.search(r'공격 (?:적중 )?시|공격 시|^일정 확률로', f):
+        w = 'm'
+    else:
+        return None
+    st = {}
+    # 마나
+    x = re.search(r'(\d+)초마다 (\d+)의 마나를 회복', f)
+    if x and dur:
+        return [w, {'mana': round(dur / int(x.group(1)) * int(x.group(2)))}, 0, cd]
+    x = re.search(r'(\d+)(?:~(\d+))?의 마나(?:가|를) 회복', f)
+    if x:
+        return [w, {'mana': num(x.group(1), x.group(2))}, 0, cd]
+    x = re.search(r'모든 주문의 마나 (?:소비량|소모량)이 (\d+)만큼 감소', f)
+    if x and dur:
+        return [w, {'free': int(x.group(1))}, dur, cd]
+    # 능력치
+    for nm, ks in _EST:
+        x = re.search(nm + r'(?:이|가|을|를) (\d+)만큼 증가', f)
+        if x:
+            for q in ks:
+                st[q] = int(x.group(1))
+            break
+    x = re.search(r'(?:주문 공격력 및 치유량|모든 주문 및 효과의 공격력과 치유량)이 최대 (\d+)만큼 증가', f)
+    if x:
+        st['sp'] = st['heal'] = int(x.group(1))
+    elif re.search(r'치유량이 최대 (\d+)만큼 증가', f):
+        st['heal'] = int(re.search(r'치유량이 최대 (\d+)만큼 증가', f).group(1))
+    else:
+        x = re.search(r'((?:냉기|암흑|화염|비전|자연|신성)(?:(?: 및 |, )(?:냉기|암흑|화염|비전|자연|신성))*) 주문 공격력이 최대 (\d+)만큼 증가', f)
+        if x:
+            for q in re.findall('|'.join(_ESC), x.group(1)):
+                st[_ESC[q]] = int(x.group(2))
+        else:
+            x = re.search(r'주문 공격력이 최대 (\d+)만큼 증가', f)
+            if x:
+                st['sp'] = int(x.group(1))
+    x = re.search(r'(?<!주문 )(?<!원거리 )전투력이 (\d+)만큼 증가', f)
+    if x:
+        st['ap'] = int(x.group(1))
+    x = re.search(r'치명타(?: 및 극대화)?율(?:이|을) (\d+)%만큼 증가', f)
+    if x:
+        st['crit'] = st['scrit'] = int(x.group(1))
+    if re.search(r'초 동안의 모든 공격은 치명타 및 극대화로', f):
+        st['crit'] = st['scrit'] = 75  # 평소 치명타 25%로 보고 나머지
+    x = re.search(r'(주문 )?적중률이 (\d+)%만큼 증가', f)
+    if x:
+        st['shit'] = int(x.group(2))
+        if not x.group(1):
+            st['hit'] = int(x.group(2))
+    x = re.search(r'(공격|시전) 속도가 (\d+)%만큼 증가', f)
+    if x:
+        st['hasteA' if x.group(1) == '공격' else 'hasteC'] = int(x.group(2))
+    for nm, q in (('방패 막기 확률', 'blockp'), ('회피율', 'dodge'), ('회피 확률', 'dodge'), ('무기 막기 확률', 'parry')):
+        x = re.search(nm + r'(?:이|을) (\d+)%만큼 증가', f)
+        if x:
+            st[q] = int(x.group(1))
+    x = re.search(r'방어 숙련도가 (\d+)만큼 증가', f)
+    if x:
+        st['def'] = int(x.group(1))
+    x = re.search(r'방어도가 (\d+)만큼 증가', f)
+    if x:
+        st['armor'] = int(x.group(1))
+    if st:
+        return [w, st, dur, cd] if dur else None
+    # 추가 공격
+    x = re.search(r'(\d+)회의 추가 공격|추가로 (\d+)회 공격', f)
+    if x:
+        return [w, {'atk': int(x.group(1) or x.group(2))}, 0, cd]
+    # 피해: 한 번 + 나눠서
+    d = 0
+    S = '(?:냉기|암흑|화염|비전|자연|신성|물리)'
+    x = re.search(r'(\d+)(?:~(\d+))?의 (?:추가 )?(?:' + S + r' )?피해를 입', f)
+    y = re.search(r'매 (\d+)초마다 (\d+)의', f)
+    z = re.search(r'총 (\d+)의', f)
+    if y and dur:
+        d += dur / int(y.group(1)) * int(y.group(2))
+        x = re.search(r'(\d+)(?:~(\d+))?의 (?:' + S + r' )?피해를 입히고', f)
+    elif z:
+        d += int(z.group(1))
+        x = re.search(r'(\d+)(?:~(\d+))?의 (?:' + S + r' )?피해를 입히고', f)
+    if x:
+        d += num(x.group(1), x.group(2))
+    if d and '흡수' not in f:
+        return [w, {'dmg': round(d)}, 0, cd]
+    return None
+
+
+def _effst(T):
+    """{번호: [[언제, {값}, 지속, 재사용 또는 발동(양수 = 1분에 몇 번, 음수 = 몇 %), 안쿨, 어림 1], …, 못 센 줄 수]} · 효과가 없는데 표시된 번호 모음"""
+    W, NO = {}, set()
+    for l in rd(ROOT / 'data/guides/item-eff-ws.txt').splitlines():
+        if l and l[0] != '#':
+            f = l.split('|')
+            if f[1] == '0':
+                NO.add(f[0])
+            else:
+                W[f[0]] = f
+    out = {}
+    for i, t in T.items():
+        L, miss = [], 0
+        for x in t.split('\n'):
+            e = e0 = _eline(x)
+            if e and e[0] not in 'uw':
+                p = W.get(i)
+                mc = re.search(r'(\d+)%의 확률로', x)
+                if p:
+                    e = e[:3] + [float(p[2]) * (1 if p[1] == 'p' else -1), float(p[4]), 1 if int(p[3]) > 2 else 0]
+                elif mc:
+                    e = e[:3] + [-float(mc.group(1)), 0, 0]
+                else:
+                    e = None
+            if e:
+                L.append(e)
+            elif e0 or not _ETRIV.search(x):
+                miss += 1
+        if L:
+            out[i] = L + [miss]
+        elif not miss:
+            out[i] = [0]
+    return out, NO - set(T)
+
+
 def _sets():
     """세트 장비: wowf.io 툴팁의 「세트 이름 (0/N)」 + 부위 이름 + 「(n) 세트: 효과」 → [[이름, [부위], [[n, 효과]]]]"""
     out = {}
@@ -1671,7 +1848,10 @@ if (Q / 'items-cache.txt').exists():
     if (Q / 'item-drops.txt').exists():
         for _l in rd(Q / 'item-drops.txt').splitlines():
             if _l and not _l.startswith('#') and '|' in _l:
-                _i, _s = _l.split('|', 1); _QDR[int(_i)] = _s.split('^')
+                _i, _s = _l.split('|', 1); _i = int(_i)
+                # 상인 「아이언포지 경비병」은 잘못 붙은 값 · 0.5티어의 「상인 델리아나」는 다른 조각과 같은 이름(델리아나의 퀘스트)으로 — 바꾸기 안내가 한 줄기로 묶이게
+                _s = [z for z in _s.split('^') if z != '5~상인 · 아이언포지 경비병~'] or _s.split('^')
+                _QDR[_i] = ['1~델리아나의 퀘스트~' if z == '5~상인 · 델리아나~' and 226700 <= _i <= 227100 else z for z in _s]
     _FRW = {}
     if (F / 'rewards.jsonl').exists():
         for _l in rd(F / 'rewards.jsonl').splitlines():
@@ -2143,6 +2323,13 @@ srcs = '\n'.join(_sl)
 
 # Method(method.gg) 와우 포에버 자료 — data/guides/method.json (레벨업 보충·1페이즈 레이드 전리품·T1·평판)
 _METH = json.loads(rd(ROOT / 'data/guides/method.json')) if (ROOT / 'data/guides/method.json').exists() else {}
+# Method 레이드 준비 표가 옛 고전 번호로 링크한 0.5티어 조각 → 이름이 같은 포에버 번호 (data/guides/old-ids.json, tools/raid-fill-ws.py)
+if (ROOT / 'data/guides/old-ids.json').exists() and (_METH.get('bis') or {}).get('s'):
+    _oid = json.loads(rd(ROOT / 'data/guides/old-ids.json')); _no = 0
+    for _v in _METH['bis']['s'].values():
+        for _r in _v.get('r') or []:
+            if isinstance(_r, list) and len(_r) > 1 and str(_r[1]) in _oid: _r[1] = _oid[str(_r[1])]; _no += 1
+    print('Method 표 옛 번호 → 포에버 번호', _no)
 # 레이드 우두머리·증표·전리품 한글 이름 (12/17 용현 「드랍 출처도 안 나와」 — 영어 우두머리·「Sentinel T1」·영어 증표 이름)
 #  data/guides/raid-ko.json(wowf.io 한글 도감 우두머리 페이지) 으로 Method 영어 이름 위에 덮어씀. method.json 은 매주 확인 때 다시 받아도 그대로 둠.
 #  raid.r[].n 한글 레이드 이름(+p 인원·loc 위치) · b.n 한글 우두머리(b.en 영어 그대로) · raid.ko {번호: [한글 이름, 아이콘]} (도감 템 목록에 없는 증표·새 템)
@@ -2201,8 +2388,10 @@ def _raid_ko():
         if len(t) > 1: t[1] = bko(t[1])
     # 손·다리 증표: Method 표에 번호가 비어 있음 → 게임 가방 자료의 같은 줄 번호(감시관·파수꾼·선구자 순, 「타락한 … 장갑/다리보호구」)로 채움
     _TN = {'손': (279034, '장갑'), '다리': (279037, '다리보호구')}
+    # Method 표에 우두머리가 비어 있던 손·다리: 심스 자료(wowsims 포에버)의 T1 조각 36개가 모두 같은 곳 — 손 라부스(259905)·다리 Cache of the Warden, 둘 다 지하굴. 와우로그 상위권도 이미 끼고 있음(12/23)
+    _TB = {'손': '라부스와 달리사 (지하굴)', '다리': '감시관의 보관함 (지하굴)'}
     for q in T.get('q') or []:
-        if len(q) > 2: q[2] = bko(q[2])
+        if len(q) > 2: q[2] = bko(q[2]) or _TB.get(q[0], '')
         if len(q) > 3 and not q[3] and q[0] in _TN:
             b0, w_ = _TN[q[0]]; ids = {'w': b0, 's': b0 + 1, 'h': b0 + 2}
             if all(w_ in (bag.get(i_) or ('',))[0] for i_ in ids.values()):
@@ -2249,6 +2438,23 @@ items, srcs = _meth_src(items, srcs)
 #  ① Method 레이드 표(우두머리 한글)의 템으로 몹 번호 → 우두머리를 정해(번호마다 가장 많이 맞는 우두머리) 그 출처 줄을 「드랍 · 우두머리 (레이드)」 + 레이드 표시(r)로 바꿈
 #     — 같은 번호를 쓰는 표 밖 템(하이잘 16개 등)도 같이 바로잡힘
 #  ② 표에 있는 템은 우두머리 줄을 맨 앞에 넣고, 몹 드랍·월드 드랍 줄(자리표시·포에버에 없는 레이드·같은 우두머리 옛 줄)은 뺌 — 퀘스트·상인·제작 출처는 그대로
+# 레이드 전리품 표에 빠진 것 채움(고분 지하 마지막 우두머리들은 Method 표가 아직 거의 비었음) — data/guides/raid-fill.json (tools/raid-fill-ws.py, wowsims)
+if (ROOT / 'data/guides/raid-fill.json').exists() and _METH.get('raid'):
+    _rf = json.loads(rd(ROOT / 'data/guides/raid-fill.json'))['b']
+    _in = {str(x[0]) for r_ in _METH['raid']['r'] for b_ in r_['b'] for x in b_.get('i') or []}
+    _nf = 0
+    _FS = {'he': '머리', 'ne': '목', 'sh': '어깨', 'ba': '등', 'ch': '가슴', 'wr': '손목', 'ha': '손', 'wa': '허리', 'le': '다리', 'fe': '발', 'fi': '반지', 'tr': '장신구', 'mh': '무기', '1h': '무기', '2h': '무기', 'oh': '보조', 'ho': '보조', 'ra': '원거리'}
+    _FA = {'4.1': ' 천', '4.2': ' 가죽', '4.3': ' 사슬', '4.4': ' 판금'}
+    _fl = {l_.split('|')[0]: l_.split('|') for l_ in rd(Q / 'items-raid-ws.txt').splitlines() if l_ and l_[0] != '#'}
+    for r_ in _METH['raid']['r']:
+        for b_ in r_['b']:
+            for x_ in _rf.get(b_.get('en')) or []:
+                if str(x_[0]) in _in: continue
+                g_ = _fl.get(str(x_[0])) or ['', '', '', '']
+                b_.setdefault('i', []).append([x_[0], x_[1], (_FS.get(g_[2], '') + (_FA.get(g_[3], '') if g_[2] != 'ba' else '')).strip()]); _nf += 1
+            if b_.get('note', '').startswith('Method 가 부위를') and len(b_.get('i') or []) > 5: b_['note'] = 'Method 표가 아직 비어 있어 wowsims 자료로 채웠어요'
+    print('레이드 전리품 표 채움', _nf)
+
 def _raid_src(items, srcs):
     R = _METH.get('raid') or {}
     W = {}
@@ -2315,10 +2521,19 @@ def _raid_wh(items):
     RK_ = (_METH.get('raid') or {}).get('ko') or {}
     pos = {int(l.split('|', 1)[0]): k for k, l in enumerate(items) if l.split('|', 1)[0].isdigit()}
     na = nk = 0
-    for l_ in rd(p_).splitlines():
+    # 와우로그 상위권이 끼는데 앱에 없던 템(고분 지하 마지막 우두머리들·0.5티어 조각)도 같은 모양으로 — tools/raid-fill-ws.py (2026-12-23)
+    p2_ = Q / 'items-raid-ws.txt'
+    icd_ = {}
+    for l_ in items:
+        g_ = l_.split('|')
+        if len(g_) > 13 and g_[13] and g_[4] == 'e':
+            icd_.setdefault((g_[2], g_[3]), {}).setdefault(g_[13], 0); icd_[(g_[2], g_[3])][g_[13]] += 1
+    for l_ in rd(p_).splitlines() + (rd(p2_).splitlines() if p2_.exists() else []):
         if not l_ or l_.startswith('#'):
             continue
         f = l_.split('|')
+        if len(f) > 13 and not f[13] and icd_.get((f[2], f[3])):
+            f[13] = max(icd_[(f[2], f[3])].items(), key=lambda z: z[1])[0]
         got = f[14] if len(f) > 14 else ''
         f = f[:14]
         i_ = int(f[0])
@@ -2432,6 +2647,17 @@ def _arm_items(items):
     print('전투정보실 능력치로 고침', nf, '/', len(A))
     return items
 items = _arm_items(items)
+# 조건이 붙은 효과를 늘 붙는 능력치로 센 것 · 빠뜨린 것 (2026-12-23, 게임 툴팁·게임이 돌려준 능력치·wowsims 셋을 견줘 다른 7개)
+#   「원혼 지역에서 5초당 마나」「숲과 초원 지역에서…」「임프의 마나」「기계 대상 전투력」「성전사의 문장으로 오르는 전투력」 → 뺌 · 고요한 수면의 성큼장화 치명타 1%(물에서는 2배) → 넣음
+_STX = {18472: {'mp5': 0}, 279892: {'mp5': 0}, 18354: {'mp5': 0}, 7506: {'ap': 0}, 275700: {'ap': 0}, 23203: {'ap': 0}, 278930: {'crit': 1}}
+_nx = 0
+for _i, _l in enumerate(items):
+    _f = _l.split('|')
+    _x = _STX.get(int(_f[0])) if _f[0].isdigit() else None
+    if _x and len(_f) > 5:
+        _q = [z for z in _f[5].split() if re.match(r'[a-z]+', z).group(0) not in {**_x, **({'mp': 0} if 'mp5' in _x else {})}]
+        _f[5] = ' '.join(_q + ['%s%g' % kv for kv in _x.items() if kv[1]]); items[_i] = '|'.join(_f); _nx += 1
+print('조건 효과 바로잡음', _nx)
 items, srcs = _raid_src(items, srcs)
 
 # 🛡 레이드 준비 「BiS」 표 한글로 (12/17 장비 탭 다시 점검 — 「Blackmaw Hold · Blackmaw Behemoth」, 퀘스트 「In Dreams」, 「Virtuous Robe」처럼 영어로 남아 있었음)
@@ -3186,8 +3412,69 @@ if (Q / 'item-src-fix.txt').exists():
             _f[7] = str(_sl.index(_r[1])); _nf += 1
         if _r[0]: _f[9] = 'x'
         items[_i] = '|'.join(_f)
+    # 호드 쪽 사람 이름(모크바르)으로 적힌 0.5티어 출처 → 얼라이언스는 아이언포지 델리아나 (둘 다 있으면 하나만)
+    if '1~모크바르의 퀘스트~' in _sl and '1~델리아나의 퀘스트~' in _sl:
+        _mk, _dl = str(_sl.index('1~모크바르의 퀘스트~')), str(_sl.index('1~델리아나의 퀘스트~')); _nm = 0
+        for _i, _l in enumerate(items):
+            _f = _l.split('|')
+            if len(_f) > 7 and _mk in _f[7].split(';'):
+                _f[7] = ';'.join(dict.fromkeys(_dl if z == _mk else z for z in _f[7].split(';'))); items[_i] = '|'.join(_f); _nm += 1
+        print('모크바르 → 델리아나', _nm)
     srcs = '\n'.join(_sl)
     print('출처 채운 템', _nf)
+# 「월드 드랍 (경매장)」으로 잘못 나오던 명예·전장·제작·퀘스트·던전 템의 진짜 출처 · 호드만 받는 보상 · 아직 안 열린 2페이즈 템 (data/qdb/src-ws.txt, tools/src-ws.py)
+#   PHASE 가 2가 되면(블리자드가 2페이즈를 열면) 아래 숫자만 2로 — 2페이즈 템이 다시 추천에 들어옴
+# 같은 이름 함수가 둘이면 뒤의 것이 앞의 것을 덮어써 다른 화면이 깨짐 (12/23 logView: 퀘스트창 화면이 안 열렸음) → 빌드를 멈춤
+_fn = {}
+for _p in ('app.js', 'profs.js', 'profs_m.js', 'profs_s.js', 'hubs.js', 'gearcalc.js', 'report.js'):
+    if (ROOT / 'app' / _p).exists():
+        for _m in re.findall(r'(?m)^(?:async )?function (\w+)\(', rd(ROOT / 'app' / _p)): _fn.setdefault(_m, []).append(_p)
+_fd = {k: v for k, v in _fn.items() if len(v) > 1}
+if _fd: raise SystemExit('같은 이름 함수: %s' % _fd)
+PHASE = 1
+_P2 = []
+if (Q / 'src-ws.txt').exists():
+    _sl = srcs.split('\n'); _sx = {l: i for i, l in reversed(list(enumerate(_sl)))}; _fx = {}
+    for _l in rd(Q / 'src-ws.txt').splitlines():
+        if _l and _l[0] != '#': _fx[_l.split('|', 1)[0]] = _l.split('|', 1)[1]
+    _WD = {str(i) for i, l in enumerate(_sl) if l.startswith('2~월드 드랍')}; _nn = [0, 0, 0]
+    for _i, _l in enumerate(items):
+        _f = _l.split('|'); _r = _fx.get(_f[0])
+        if not _r or len(_f) < 10: continue
+        if _r == 'p2':
+            if PHASE < 2: _P2.append(int(_f[0])); _f[9] = 'x'; _nn[0] += 1
+        elif [z for z in _f[7].split(';') if z and z not in _WD]: continue
+        elif _r == 'h': _f[9] = 'x'; _nn[1] += 1
+        else:
+            _o = []
+            for _s in _r.split('^'):
+                if _s not in _sx: _sx[_s] = len(_sl); _sl.append(_s)
+                _o.append(str(_sx[_s]))
+            _f[7] = ';'.join(_o); _nn[2] += 1
+        items[_i] = '|'.join(_f)
+    srcs = '\n'.join(_sl)
+    print('2페이즈로 뺌 %d · 호드만 %d · 월드 드랍 → 진짜 출처 %d' % tuple(_nn))
+# 와우헤드 포에버 툴팁의 「Dropped by」로 얻는 곳 채우기·고치기 (data/qdb/drop-src.txt, tools/drop-src.py)
+if (Q / 'drop-src.txt').exists():
+    _sl = srcs.split('\n'); _sx = {l: i for i, l in reversed(list(enumerate(_sl)))}; _nn = [0, 0]
+    _fx = dict(_l.split('|', 1) for _l in rd(Q / 'drop-src.txt').splitlines() if _l and _l[0] != '#')
+    _PH = {str(i) for i, l in enumerate(_sl) if l.startswith('2~월드 드랍') or l.startswith('3~드랍 · 얻는 곳 미공개')}
+    for _i, _l in enumerate(items):
+        _f = _l.split('|'); _r = _fx.get(_f[0])
+        if not _r or len(_f) < 10: continue
+        _eq = _r[0] == '='; _r = _r.lstrip('=')
+        if not _eq and [z for z in _f[7].split(';') if z and z not in _PH]: continue
+        if _r not in _sx: _sx[_r] = len(_sl); _sl.append(_r)
+        _f[7] = str(_sx[_r]); _nn[_eq] += 1; items[_i] = '|'.join(_f)
+    srcs = '\n'.join(_sl)
+    print('와우헤드 드랍 몹으로 채움 %d · 고침 %d' % tuple(_nn))
+# 와우헤드 포에버에 번호가 없는 템(drop-rate.txt 세 번째 칸 「-」)은 추천에서 뺌 — 옛 클래식 자료에서 딸려 온 것. 12/23 대조: 게임·애드온·와우로그·전투정보실·심스 어디에도 하나도 없었음
+if (Q / 'drop-rate.txt').exists():
+    _no = {_l.split('|')[0] for _l in rd(Q / 'drop-rate.txt').splitlines() if _l and _l[0] != '#' and _l.split('|')[2] == '-'}; _nn = 0
+    for _i, _l in enumerate(items):
+        _f = _l.split('|')
+        if _f[0] in _no and len(_f) > 9 and _f[9] != 'x': _f[9] = 'x'; items[_i] = '|'.join(_f); _nn += 1
+    print('포에버에 없는 템 뺌', _nn)
 SRC_TXT = srcs + '\n'
 # 템의 다른 출처가 있으면 얼라이언스가 못 하는 퀘스트 출처는 뺌 (호드 퀘스트 · 포에버 퀘스트 자료에 없는 영어 이름 퀘스트)
 #   예: 블랙핸드의 팔찌 = 「For The Horde!」(호드) + 「사령관 드라키사스 처치」 → 얻는 곳 글에 호드 퀘스트가 먼저 보이던 것
@@ -3296,6 +3583,18 @@ def _npcko_q():
 # 포에버 새 지역을 레벨업 동선에 넣기 (블리자드 공식: 강물터 35~40 · 셴드랄라스 40~45)
 # forg 동선(오리지널 가이드)의 35~39·40~43 가시덤불 골짜기 구간을 강물터·셴드랄라스로 바꾸고 44~50 구간은 46부터로.
 # 퀘스트는 data/qdb/quests.jsonl 의 그 지역 퀘스트(던전·직업·기타 빼고), 퀘스트 레벨 순. 가시덤불 골짜기는 앱의 「퀘스트 많은 곳」 동선에 그대로 남음.
+def _lvl_ok(txt):
+    """레벨업 동선이 빈 채로 나가지 않게: 종족마다 퀘스트 3개 넘는 구간이 8개는 되어야 빌드가 됨 (2026-12-11 자료가 깨져 1~55레벨 동선이 통째로 비었음)"""
+    C, k = {}, None
+    for l in txt.split('\n'):
+        if l.startswith('@'): k = l; C[k] = []
+        elif l.startswith('#'): C[k].append(0)
+        elif l.strip() and k and C[k]: C[k][-1] += 1
+    bad = {k: v for k, v in C.items() if sum(n > 3 for n in v) < 8}
+    if len(C) < 4 or bad:
+        raise SystemExit('레벨업 동선 자료(data/forg/leveling.txt)가 비었음: %s' % (bad or len(C)))
+    return txt
+
 def _lvl_forever(txt):
     qp = ROOT / 'data/qdb/quests.jsonl'
     if not qp.exists():
@@ -3409,6 +3708,32 @@ def _hyjal(txt, qp):
 
 def js_str(s):
     return json.dumps(s, ensure_ascii=False)
+
+def _items_js(t):
+    """⚡ 장비 표(1만 줄)를 줄마다가 아니라 칸마다 모아 실음 — 비슷한 글이 붙어 있어 받는 양이 약 60KB 줄어듦(2026-12-22). 번호는 앞 줄과의 차이로.
+    앱이 열릴 때 원래 글로 되살리고, 빌드가 똑같은지 확인함(다르면 예전 방식)"""
+    L = t.rstrip('\n').split('\n'); R = [l.split('|') for l in L]; w = max(map(len, R))
+    try:
+        assert all(len(x) == w for x in R) and all(x[0].isdigit() for x in R) and '\x01' not in t
+        ids = [int(x[0]) for x in R]; C = [[str(a - b) for a, b in zip(ids, [0] + ids)]] + [[x[c] for x in R] for c in range(1, w)]
+        pk = '\x01'.join('\n'.join(c) for c in C)
+        q = [c.split('\n') for c in pk.split('\x01')]; a = 0; out = []
+        for k in range(len(q[0])):
+            a += int(q[0][k]); out.append('|'.join([str(a)] + [c[k] for c in q[1:]]))
+        assert '\n'.join(out) + '\n' == t
+    except (AssertionError, ValueError, IndexError) as e:
+        print('⚠ 장비 표 칸 묶기 건너뜀:', e); return 'const D_ITEMS=' + js_str(t) + ';'
+    return ('const D_ITEMS=(t=>{const C=t.split("\\u0001").map(x=>x.split("\\n")),n=C[0].length,w=C.length,o=new Array(n);let a=0;'
+            'for(let i=0;i<n;i++){a+=+C[0][i];let r=""+a;for(let c=1;c<w;c++)r+="|"+C[c][i];o[i]=r}return o.join("\\n")+"\\n"})(' + js_str(pk) + ');')
+
+_CLSX = {}
+def _cls_lite(S):
+    """직업 자료에서 기술·특성 설명 글만 빼서(약 40KB) 첫 화면 뒤에 받는 파일로 — 앱이 받으면 제자리에 채움"""
+    out = {}
+    for k, c in S.items():
+        x = _CLSX[k] = {'l': [l[6] for l in c['learns']], 't': {t: v[4] for t, v in c['talents'].items() if v[4]}}
+        out[k] = {**c, 'learns': [l[:6] + [''] + l[7:] for l in c['learns']], 'talents': {t: v[:4] + [''] + v[5:] for t, v in c['talents'].items()}}
+    return out
 
 def _lvl_pack(t):
     """⚡ 첫 화면 가볍게 (2026-12-18): 레벨업 동선(D_LVL)은 종족 동선 4개가 같은 퀘스트 줄을 되풀이해 785KB였음
@@ -3668,14 +3993,188 @@ def _exact_fix(txt):
 
 
 ITEMS_TXT = _armor_est(_exact_fix(ITEMS_TXT))
+# 조건이 붙은 효과(언데드·악마 상대, 어떤 지역에서, 스컬지석 획득) — 능력치 줄처럼 생겨 「효과 없음」으로 빠져 있었음 → 여명의 룬을 「팔아요」라고 했음 (2026-12-24)
+_COND = re.compile(r'(?:언데드|악마|인간형|정령|야수|용족|거인)에 대한 (?:마법 )?주문|지역에서|요새와 도시에서|스컬지석을 획득')
+def _cond_eff(txt):
+    AD, WR, ids, out = globals().get('_AD') or {}, globals().get('WREC') or {}, set(), []
+    for l in txt.split('\n'):
+        f = l.split('|')
+        if len(f) > 6 and f[0].isdigit() and any(_COND.search(str(x)) for S in (AD, WR) for x in ((S.get(int(f[0])) or {}).get('lines') or [])):
+            ids.add(f[0]); f[6] = '1'; l = '|'.join(f)
+        out.append(l)
+    return '\n'.join(out), ids
+ITEMS_TXT, _CND = _cond_eff(ITEMS_TXT)
+print('조건 붙은 효과', len(_CND))
+_EFT = _efft()
+_EFS = _effst(_EFT)
+_EFS = (_EFS[0], _EFS[1] - _CND)
+for _k in _CND:   # 점수에 못 넣은 효과가 있다고 표시
+    if _k in _EFS[0]: _EFS[0][_k][-1] = max(1, _EFS[0][_k][-1])
 # 제작 장비 만드는 법은 따로 파일(data/rcp.json) — 제작 칸을 열 때만 받음(앱 rcpLoad) · 게임 툴팁 줄은 data/tip.json(앱 tipLoad, 템 자세히 보기를 열 때)
 _RC3 = _rcp()
+for _v in _RC3[2].values():   # 도안·재료 상인 이름 중 영어로 남은 것 → 게임 한글 (2026-12-22)
+    if re.match('[A-Za-z]', str(_v[0])): _v[0] = _npcko.get(_v[0]) or {'Marcy Baker': '마시 베이커', 'Namdo Bizzfizzle': '남도 비즈피즐', 'Maximillian "The Greaser"': '기름쟁이 막시밀리안'}.get(_v[0], _v[0])
 (ROOT / 'data' / 'rcp.json').write_text(json.dumps({'r': _RC3[0], 'm': _RC3[1], 'n': _RC3[2]}, ensure_ascii=False, separators=(',', ':'), sort_keys=True), encoding='utf-8')
 (ROOT / 'data' / 'tip.json').write_text(json.dumps(_tips(), ensure_ascii=False, separators=(',', ':'), sort_keys=True), encoding='utf-8')
-DVER = {k: fp(v) for k, v in {'rcp': 'data/rcp.json', 'tip': 'data/tip.json', 'fq': 'data/forg/quests.jsonl', 'rw': 'data/forg/rewards.jsonl', 'qdb': 'data/qdb/quests.jsonl', 'dgg': 'data/forg/dungeon-guide.json', 'm3': 'data/guides/dungeon-maps3d.json', 'rp': 'data/guides/dungeon-replays.json', 'fdt': 'data/guides/fdt-map.json', 'world': 'data/qdb/world.json', 'wy': 'data/wythic/dungeons.json', 'bag': 'data/qdb/item-bag.txt', 'mb': 'data/guides/method-boss.json'}.items()}
+def _wcl():
+    """와우로그 상위권 통계(data/wcl-top.json — tools/wcl/top.py 가 매주 받음, 이름·서버 없음) → 앱이 읽는 data/wcl.json
+    와우로그 번호를 앱 자료로 바꿈: 특성 번호 → 앱 특성 키 · 마부 효과 번호 → 주문/강화템 번호 · 버프 → 소모품 번호 (data/guides/wcl-map.json)
+    모르는 번호는 빼고 세어서 알려 줌"""
+    p = ROOT / 'data' / 'wcl-top.json'
+    if not p.exists():
+        return {}
+    J, M, C = json.loads(rd(p)), json.loads(rd(ROOT / 'data/guides/wcl-map.json')), json.loads(rd(ROOT / 'data/guides/cons.json'))['i']
+    GS = {'0': 'head', '1': 'neck', '2': 'shoulder', '4': 'chest', '5': 'waist', '6': 'legs', '7': 'feet', '8': 'wrist', '9': 'hands', '10': 'ring', '11': 'ring', '12': 'trink', '13': 'trink', '14': 'back', '15': 'main', '16': 'off', '17': 'ranged'}
+    ET = {'0': '1', '1': '2', '2': '3', '4': '5', '5': '8', '6': '9', '7': '10', '8': '6', '9': '7', '14': '4', '15': '13', '16': '13', '17': '14', '10': '11', '11': '11', '12': '12', '13': '12'}
+    unk = {}
+    use, out = set(), {}
+    SN = {k: v[0] for k, v in (json.loads(rd(ROOT / 'data/game-sets.json')).get('s') or {}).items()}   # 게임 세트 번호 → 한글 이름
+    for l_ in rd(ROOT / 'data/guides/set-ids.txt').splitlines():
+        f_ = l_.split('|')
+        if len(f_) > 2 and f_[0].isdigit(): SN.setdefault(f_[0], f_[1])
+    AB_ = dict(J.get('ab') or {}); AB_.update({'1': ['자동 공격', 'inv_sword_04.jpg']})
+    AB = {k: [v[0], re.sub(r'\.(jpg|png)$', '', v[1] or '')] for k, v in AB_.items() if re.search('[가-힣]', v[0] or '')}   # 한글 이름을 찾은 기술만
+    def _mrg(L, AB, k):
+        """이름이 같은 기술(등급만 다름)은 한 줄로: 몫은 더하고, 1분 횟수는 쓰는 사람 비율로 무게를 둬 더함"""
+        o_ = {}
+        for y in L: o_.setdefault(AB[str(y[0])][0], []).append(y)
+        r = []
+        for G_ in o_.values():
+            if len(G_) == 1: r.append(G_[0]); continue
+            if k == 'dmg': r.append([G_[0][0], round(sum(y[1] for y in G_), 1)])
+            else:
+                pm = max(y[2] for y in G_); r.append([G_[0][0], round(sum(y[1] * y[2] for y in G_) / pm, 1), pm])
+        return sorted(r, key=lambda z: -z[1])
+    for sp, x in J['specs'].items():
+        o = {'n': x['n'], 'il': x.get('ilv')}
+        t = x['tal']
+        def pts(b):
+            r = {}
+            for i, n in b:
+                k = M['tal'].get(str(i))
+                if not k: unk[('tal', i)] = 1; continue
+                r[k] = n
+            return r
+        o['t'] = {'n': t['n'], 'top': [[pc, pts(b)] for pc, b in t['top']], 'has': {M['tal'][str(i)]: [pc, n] for i, pc, n in t['has'] if str(i) in M['tal']}}
+        g = {}
+        for i, (n, L) in x['gear'].items():
+            if i not in GS: continue
+            d = g.setdefault(GS[i], {})
+            for id_, pc in L: d[id_] = d.get(id_, 0) + pc
+        o['g'] = {k: sorted(([i, c] for i, c in d.items()), key=lambda z: -z[1])[:8] for k, d in g.items()}
+        e = {}
+        for i, (n, L) in x['en'].items():
+            if i not in GS or n < 5: continue
+            gn = x['gear'].get(i, [n])[0]
+            r = []
+            for id_, pc in L:
+                v = M['en'].get(str(id_))   # {부위: [주문, 강화템]} — 같은 효과 번호를 여러 부위가 씀(민첩성: 목·장갑)
+                v = v and (v.get(ET[i]) or next(iter(v.values())))
+                if not v: unk[('en', id_)] = 1; continue
+                r.append([v[0] or 0, v[1] or 0, round(pc * n / max(n, gn))])   # [주문, 강화템, 그 칸을 낀 사람 중 %]
+            if r: e[GS[i] + ('2' if i in ('11', '13') else '')] = r
+        o['e'] = e
+        def items(b): return M['con'].get(str(b))
+        c = x.get('cons') or {}
+        o['c'] = {'n': c.get('n', 0), 'b': [[items(b), pc] for b, pc in c.get('b', []) if items(b)], 'w': [[M['temp'][str(t_)], pc] for t_, pc in c.get('temp', []) if str(t_) in M['temp']]}
+        for b, pc in c.get('b', []):
+            if not items(b): unk[('con', b)] = 1
+        for t_, pc in c.get('temp', []):
+            if str(t_) not in M['temp']: unk[('temp', t_)] = 1
+        u = x.get('use') or {}
+        o['u'] = {'n': u.get('n', 0), 'l': [[items(b), pc, av] for b, pc, av in u.get('u', []) if items(b)]}
+        for L in o['c']['b'] + o['c']['w'] + o['u']['l']: use.update(L[0])
+        # v2 (2026-12-23): 능력치 가운데 값 · 세트·장신구·무기 짝 · 시전 횟수 · 피해(치유) 몫 · 지역마다 몇 명 · 한국 상위 5명
+        def two(x):
+            return {'S': x.get('st') or None, 'se': [[SN[str(i)], w, pc] for i, w, pc in x.get('set') or [] if str(i) in SN], 'tr': x.get('tr') or [], 'wp': x.get('wp') or [], 'iq': x.get('ilq')}
+        if J.get('v') == 2:
+            o.update(two(x)); o['rg'] = x.get('reg') or {}
+            for k_ in ('cast', 'dmg'):
+                a_ = x.get(k_) or {}
+                if a_.get('n', 0) >= 3: o[k_] = {'n': a_['n'], 'a': _mrg([y for y in a_['a'] if str(y[0]) in AB], AB, k_)}
+                if a_.get('f') and k_ in o: o[k_]['f'] = 1
+            kr = x.get('kr')
+            if kr and kr.get('n'):
+                q = {'n': kr['n'], 'il': kr.get('ilv'), 't': {'n': kr['tal']['n'], 'top': [[pc, pts(b)] for pc, b in kr['tal']['top']]}}; q.update(two(kr)); d2 = {}
+                for i, (n, L) in kr['gear'].items():
+                    if i in GS:
+                        for id_, pc in L: d2.setdefault(GS[i], {}); d2[GS[i]][id_] = d2[GS[i]].get(id_, 0) + pc
+                q['g'] = {k: sorted(([i, c] for i, c in d.items()), key=lambda z: -z[1])[:5] for k, d in d2.items()}; o['kr'] = q
+        out[sp] = o
+    if unk: print('와우로그 모르는 번호', sorted(unk)[:20], len(unk))
+    kt = {str(r[1]) for o in out.values() for L in o['e'].values() for r in L if r[1]}   # 방어구 키트·영석·조준경: [이름, 그림, 능력치, 글, 부위]
+    kit = {i: M['kit'][i] for i in sorted(kt) if i in (M.get('kit') or {})}
+    r_ = {'k': kit, 'at': J['at'], 'boss': J['boss'], 'hours': (J.get('raid') or {}).get('hours'), 'rep': (J.get('raid') or {}).get('reports'), 's': out, 'i': {str(i): C[str(i)] for i in sorted(use) if str(i) in C}}
+    if J.get('v') == 2:
+        ua = {str(y[0]) for o in out.values() for k_ in ('cast', 'dmg') for y in (o.get(k_) or {}).get('a', [])}
+        nk = dict(_nkt()); nk['Bandalar, Summit Guardian'] = '반달라'; ZN = {'a': '하이잘 정상', 'b': '지하굴', 'c': '오닉시아의 둥지', 'Hyjal Summit': '하이잘 정상', '하이잘 정상': '하이잘 정상', 'Barrow Deeps': '지하굴', '고분 지하': '지하굴', "Onyxia's Lair": '오닉시아의 둥지', '오닉시아': '오닉시아의 둥지'}
+        for e_, y in (J.get('bt') or {}).items():
+            if y.get('n') and not re.search('[가-힣]', y['n']):
+                if y['n'] not in nk: unk[('boss', y['n'])] = 1; print('와우로그 우두머리 한글 없음', e_, y['n'])
+                y['n'] = nk.get(y['n'], y['n'])
+            y['z'] = ZN.get(y.get('z'), y.get('z') or '')
+        r_.update({'v': 2, 'cap': J.get('cap'), 'ab': {k: v for k, v in AB.items() if k in ua}, 'tier': J.get('tier') or {}, 'bt': J.get('bt') or {}, 'dur': J.get('dur') or {}})
+    return r_
+
+
+_WCL = _wcl()
+if _WCL:
+    (ROOT / 'data' / 'wcl.json').write_text(json.dumps(_WCL, ensure_ascii=False, separators=(',', ':'), sort_keys=True), encoding='utf-8')
+DVER = {k: fp(v) for k, v in {'rcp': 'data/rcp.json', 'tip': 'data/tip.json', 'fq': 'data/forg/quests.jsonl', 'rw': 'data/forg/rewards.jsonl', 'qdb': 'data/qdb/quests.jsonl', 'dgg': 'data/forg/dungeon-guide.json', 'm3': 'data/guides/dungeon-maps3d.json', 'rp': 'data/guides/dungeon-replays.json', 'fdt': 'data/guides/fdt-map.json', 'world': 'data/qdb/world.json', 'wy': 'data/wythic/dungeons.json', 'bag': 'data/qdb/item-bag.txt', 'mb': 'data/guides/method-boss.json', 'wcl': 'data/wcl.json'}.items()}
 DVER['mb'] += fp('data/guides/icy-boss.json')   # 우두머리 공략 파일 둘 중 하나만 바뀌어도 새로 받게
 # 장비 탭 「✨ 마부」 (data/ench.json, 앱 enchLoad — 마부 칸을 열 때만 받음)
 (ROOT / 'data' / 'ench.json').write_text(json.dumps(_ench(), ensure_ascii=False, separators=(',', ':'), sort_keys=True), encoding='utf-8')
+def _drop():
+    """드랍 확률 data/drop.json — w 와우헤드 포에버 툴팁(data/qdb/drop-rate.txt, tools/drop-rate.py) · r 와우헤드에 없는 던전 장비 참고값(ref-drops.txt) · m 재료 떨구는 몹(mat-drops.txt) — 둘 다 tools/mat-drops.py(클래식 공개 자료)"""
+    rows = lambda n: [l.split('|') for l in rd(Q / n).splitlines() if l and l[0] != '#'] if (Q / n).exists() else []
+    num = lambda x: float('%.3g' % float(x))
+    en = {f[0]: f[1] for f in rows('npc-en-ko.txt') if len(f) > 1}
+    sl = SRC_TXT.split('\n'); lab = {}
+    for l in items:
+        f = l.split('|')
+        if len(f) > 7 and f[0].isdigit(): lab[f[0]] = ' '.join(sl[int(z)] for z in f[7].split(';') if z.isdigit() and int(z) < len(sl))
+    nz = lambda s: re.sub(r"[\s'’,·「」-]", '', s)
+    o = {'w': {}, 'r': {}, 'm': {}}
+    for f in rows('drop-rate.txt'):
+        if len(f) < 4 or not f[1]: continue
+        ko = _nkt().get(f[2].replace('\\"', '"')) or en.get(f[2].replace('\\"', '"')) or ''
+        l_ = lab.get(f[0])
+        if l_ is not None and '2~월드 드랍' in l_ and float(f[1]) < 1: continue      # 어느 몹이나 떨구는 월드 드랍: 한 몹의 확률이라 뺌
+        o['w'][f[0]] = [num(f[1])] + ([ko] if ko and (l_ is None or nz(ko) not in nz(l_)) else [])
+    for f in rows('ref-drops.txt'): o['r'][f[0]] = [[y[0], num(y[1])] for y in (x.split('~') for x in f[1].split('^'))]
+    for f in rows('mat-drops.txt'):
+        o['m'][f[0]] = [[y[1], y[2], y[3], int(y[4]), num(y[5])] + ([int(y[6] or 0)] + ([1] if y[7] else []) if y[6] or y[7] else []) for y in (x.split('~') for x in f[1].split('^'))]
+    (ROOT / 'data/drop.json').write_text(json.dumps(o, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    print('드랍 확률: 와우헤드 %d · 참고 %d · 재료 %d' % tuple(len(o[k]) for k in 'wrm'))
+_drop()
+DVER['drop'] = fp('data/drop.json')
+def _sim():
+    """심스 추천 한 벌 data/sim.json — wowsims 포에버(MIT)가 특성마다 넣어 둔 세트(data/guides/sim-sets.json, tools/sim-sets.py)
+    {at, s:{직업/특성:[{n,k,e:[[칸, 번호, 마부 이름, 마부 주문, 마부 아이템]…]}]}, x:{앱에 없는 번호:[이름, 까닭]}}"""
+    p = ROOT / 'data/guides/sim-sets.json'
+    if not p.exists(): return
+    S, M = json.loads(rd(p)), json.loads(rd(ROOT / 'data/guides/wcl-map.json'))
+    E = {e['i']: e['n'] for e in json.loads(rd(ROOT / 'data/ench.json'))['e']}; T = {'head': '1', 'neck': '2', 'shoulder': '3', 'back': '4', 'chest': '5', 'wrist': '6', 'hands': '7', 'waist': '8', 'legs': '9', 'feet': '10', 'ranged': '14'}
+    KO = {'252487': '신비한 튼튼한 방어구 키트', '279258': '야생 가죽 방어구 키트', '18329': '신속의 영석', '18330': '집중의 영석', '12645': '토륨 방패 스파이크', '18172': '여명의 자연 장막', '18182': '여명의 오색 장막'}
+    have = {l.split('|', 1)[0] for l in items}; no = {}; un = {}
+    for L in S['s'].values():
+        for s in L:
+            e_ = []
+            for sl, i, ef in s['e']:
+                n, sp, it = '', 0, 0
+                v = ef and (M['en'].get(str(ef)) or {}).get(T.get(sl, '13'))
+                if v:
+                    sp, it = v; n = E.get(sp) or (M['kit'].get(str(it)) or [''])[0] or KO.get(str(it)) or ('하급 비전 혼합물' if 11622 <= it <= 11649 else '')
+                    if not n: un[(ef, sp, it)] = 1
+                e_.append([sl, i] + ([n, sp, it] if n else []))
+                if str(i) not in have: no[str(i)] = 1
+            s['e'] = e_
+    S['x'] = {i: [{'19527': '전투 치유사의 망토', '19120': '경비대장의 룬', '12545': '오그리마의 눈'}.get(i, '이름 모르는 템'), '호드만 얻어요'] for i in no}
+    S.pop('_', None)
+    (ROOT / 'data/sim.json').write_text(json.dumps(S, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    print('심스 한 벌', sum(len(L) for L in S['s'].values()), '· 앱에 없는 템', list(no), '· 이름 모르는 마부', list(un))
+_sim()
+DVER['sim'] = fp('data/sim.json')
 DVER['ench'] = fp('data/ench.json')
 # 경매장 「팔면 이득」 제작법 (data/ah-craft.txt, 앱 ahCraftLoad)
 (ROOT / 'data' / 'ah-craft.txt').write_text(_ahcraft(), encoding='utf-8')
@@ -3873,6 +4372,12 @@ def _wdmg():
                 continue
             lo, hi, sp = g[5].split('-')
             got[int(g[0])] = (int(lo), int(hi), float(sp), 'h')
+    if (Q / 'items-raid-ws.txt').exists():  # wowsims 값(끝 칸 「최소-최대-속도」)
+        for l in rd(Q / 'items-raid-ws.txt').splitlines():
+            g = l.split('|')
+            if not l.startswith('#') and len(g) > 15 and g[15] and int(g[0]) in wid and int(g[0]) not in got:
+                lo, hi, sp = g[15].split('-')
+                got[int(g[0])] = (int(lo), int(hi), float(sp), 'h')
     print('무기 공격력·속도', len(got), '/', len(wid))
     return ';'.join('%d,%d,%d,%g,%s' % ((k,) + got[k]) for k in sorted(got))
 WDMG_TXT = _wdmg()
@@ -3897,12 +4402,13 @@ print('평판 아이템', sum(len(v) for v in REP_ITEMS.values()), '세력', len
 data = '\n'.join([
     'const D_VER=' + json.dumps(DVER) + ';',
     'const D_SRCREP=' + json.dumps(SRC_REP, ensure_ascii=False, separators=(',', ':')) + ';',
+    'const D_P2=' + json.dumps(_P2, separators=(',', ':')) + ';',
     'const D_IREP=' + json.dumps(ITEM_REP, ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_FST=' + json.dumps(sorted(set(globals().get('_FST', []))), separators=(',', ':')) + ';',
     'const D_UNIQ=' + json.dumps(ITEM_UNIQ, ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_REPI=' + json.dumps(REP_ITEMS, separators=(',', ':')) + ';',
     '/* 와포 도우미 자료 — forg.gg 공개 페이지에서 GitHub Actions로 모은 것 (tools/forg-*.mjs) */',
-    'const D_ITEMS=' + js_str(ITEMS_TXT) + ';',
+    _items_js(ITEMS_TXT),
     'const D_WDMG=' + js_str(WDMG_TXT) + ';',
     'const D_SRC=' + js_str(SRC_TXT) + ';',
     'const D_VNZ=' + json.dumps(_vnz(), ensure_ascii=False, separators=(',', ':'), sort_keys=True) + ';',
@@ -3924,10 +4430,10 @@ data = '\n'.join([
     'const D_NKT=' + json.dumps(_nkt_used(), ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_NPCKO=' + json.dumps(_npcko_q(), ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_RWNM=' + json.dumps(_rwnm(), ensure_ascii=False, separators=(',', ':')) + ';',
-    'const D_LVL=' + _lvl_pack(_lvl_forever(rd(F / 'leveling.txt'))) + ';',
+    'const D_LVL=' + _lvl_pack(_lvl_ok(_lvl_forever(rd(F / 'leveling.txt')))) + ';',
     'const D_BOSS=' + js_str(rd(F / 'bosses.txt') if (F / 'bosses.txt').exists() else '') + ';',
     'const D_AB=' + js_str('\n'.join(l for l in rd(ROOT / 'data/guides/abilities.txt').split('\n') if l and not l.startswith('# '))) + ';',
-    'const D_CLS=' + json.dumps(slim, ensure_ascii=False, separators=(',', ':')) + ';',
+    'const D_CLS=' + json.dumps(_cls_lite(slim), ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_CAMP=' + (json.dumps(json.loads(rd(ROOT / 'data/guides/camp.json')), ensure_ascii=False, separators=(',', ':')) if (ROOT / 'data/guides/camp.json').exists() else '{}') + ';',
     'const D_METH=' + json.dumps({k: v for k, v in _METH.items() if k not in ('src', 'pages')}, ensure_ascii=False, separators=(',', ':')).replace('Brooch of the Wardens', '감시자의 브로치').replace('Secret of the Barrow Deeps', '지하굴의 비밀').replace('Thera Duskwhisper', '테라 더스크위스퍼').replace("Vord'anaar Prison", '보르다나르 감옥') + ';',
     # 📘 Method 우두머리 공략(data/guides/method-boss.json, 만드는 곳 /mnt/project-files/wowf-method/tools/method_boss.py) — 자료는 던전 탭에서 따로 받고, 여기엔 어느 던전·레이드에 공략이 있는지(우두머리 수)만 (2026-12-19)
@@ -3944,14 +4450,63 @@ data = '\n'.join([
     'const D_SETS=' + json.dumps(_sets(), ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_SETX=' + json.dumps(_setx(), ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_T1=' + json.dumps(D_T1, ensure_ascii=False, separators=(',', ':')) + ';',
-    'const D_EFFT=' + json.dumps(_efft(), ensure_ascii=False, separators=(',', ':')) + ';',
+    'const D_EFFT=' + json.dumps(_EFT, ensure_ascii=False, separators=(',', ':')) + ';',
+    'const D_EFFS=' + json.dumps(_EFS[0], ensure_ascii=False, separators=(',', ':')).replace('.0,', ',').replace('.0]', ']').replace('.0}', '}') + ',D_EFF0=new Set(' + json.dumps(sorted(int(x) for x in _EFS[1] if re.search(r'(?:^|\n)' + x + r'\|(?:[^|\n]*\|){5}1\|', ITEMS_TXT)), separators=(',', ':')) + ');',
     'const D_BIND=' + json.dumps(_bind(), ensure_ascii=False, separators=(',', ':')) + ';',
     rd(A / 'hubs.js'),
 ])
+# ⚡ 홈 첫 그리기에 안 쓰는 자료는 app-more.js 로 (2026-12-22) — 앱 맨 바깥 문장이 바로 쓰는 것은 넣으면 안 됨(앱이 안 열림)
+_LATER_D = {'D_METH', 'PROFS', 'PROFS_S', 'PROFS_M', 'PROF_TIPS', 'D_LEG', 'D_DLV', 'D_PTR'}
+def _data_split(t):
+    ms = list(re.finditer(r'(?m)^(?:const|let) ([A-Za-z_0-9]+)=', t)); keep = [t[:ms[0].start()]]; more = []
+    for a, b in zip(ms, ms[1:] + [None]):
+        (more if a.group(1) in _LATER_D else keep).append(t[a.start():b.start() if b else len(t)])
+    return ''.join(keep), ''.join(more)
+data, more_data = _data_split(data)
+more_data += '\nconst D_CLSX=' + json.dumps(_CLSX, ensure_ascii=False, separators=(',', ':')) + ';\nfor(const k in D_CLSX){const C=D_CLS[k],X=D_CLSX[k];X.l.forEach((d,i)=>{if(C.learns[i])C.learns[i][6]=d});for(const t in X.t)if(C.talents[t])C.talents[t][4]=X.t[t]}\n'
 (ROOT / 'app-data.js').write_text(data, encoding='utf-8')
 ver = hashlib.md5(data.encode()).hexdigest()[:8]
 app = rd(A / 'app.js') + '\n' + rd(A / 'gearcalc.js') + ('\n' + rd(A / 'report.js') if (A / 'report.js').exists() else ''); css = rd(A / 'style.css') + ('\n' + rd(A / 'theme.css') if (A / 'theme.css').exists() else '')
 css += ('\n' + rd(A / 'report.css') if (A / 'report.css').exists() else '')
+# 🎨 글씨 크기·모서리를 몇 단계로 맞춤 (2026-12-22 그래픽 정리): 글씨 31가지 → 12·13·14·16·20·24(30px부터는 그림 글자라 그대로), 모서리 39가지 → 4·8·12px·알약·동그라미.
+#   원래 파일(style.css 등)에는 예전 숫자가 남아 있어도 빌드가 맞춤 → 새 화면을 만들 때 아무 숫자나 써도 이 단계로 들어감. 꼭 그 크기여야 하면 /*=*/ 를 숫자 뒤에
+def _fstep(v):
+    v = float(v)
+    return next((b for a, b in ((12.4, 12), (13.4, 13), (14.9, 14), (17.9, 16), (21.9, 20), (29.9, 24)) if v <= a), None)
+def _rstep(v):
+    v = float(v)
+    return 0 if v == 0 else 2 if v < 3 else 4 if v <= 5 else 8 if v <= 10 else 12 if v <= 16 else 999
+_PAL = [l.strip().lstrip('#') for l in rd(A / 'palette.txt').splitlines() if re.match(r'#[0-9a-f]{6}$', l.strip())] if (A / 'palette.txt').exists() else []
+def _oklab(c):
+    f = lambda v: v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4
+    r, g, b = (f(x / 255) for x in c)
+    l, m, s_ = (.4122214708 * r + .5363325363 * g + .0514459929 * b) ** (1 / 3), (.2119034982 * r + .6806995451 * g + .1073969566 * b) ** (1 / 3), (.0883024619 * r + .2817188376 * g + .6299787005 * b) ** (1 / 3)
+    return .2104542553 * l + .7936177850 * m - .0040720468 * s_, 1.9779984951 * l - 2.4285922050 * m + .4505937099 * s_, .0259040371 * l + .7827717662 * m - .8086757660 * s_
+_PALC = [tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) for h in _PAL]; _PALL = [_oklab(c) for c in _PALC]; _PALM = {}
+def _pal(c):
+    """가장 가까운 앱 색 — 눈에 띄게 다르면(새로 정한 색) 그대로"""
+    if c not in _PALM:
+        q = _oklab(c); ds = [((q[0] - l[0]) ** 2 + 4 * (q[1] - l[1]) ** 2 + 4 * (q[2] - l[2]) ** 2) ** .5 for l in _PALL]
+        k = min(range(len(ds)), key=ds.__getitem__) if ds else -1
+        _PALM[c] = _PALC[k] if k >= 0 and ds[k] < .075 else c
+    return _PALM[c]
+def _norm_col(t):
+    def hx(m):
+        h = m.group(1)
+        if len(h) not in (3, 4, 6, 8): return m.group(0)
+        w = ''.join(x * 2 for x in h) if len(h) < 6 else h
+        return '#%02x%02x%02x' % _pal(tuple(int(w[i:i + 2], 16) for i in (0, 2, 4))) + w[6:8].lower()
+    def body(b):   # { … } 안만 — 고르개(#app 등)는 건드리지 않음
+        b = re.sub(r'(?<![\w&/])#([0-9a-fA-F]{3,8})\b', hx, b.group(0))
+        return re.sub(r'(rgba?\()\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)', lambda m: m.group(1) + '%d,%d,%d' % _pal(tuple(int(m.group(i)) for i in (2, 3, 4))), b)
+    return re.sub(r'\{[^{}]*\}', body, t)
+def _norm_css(t):
+    t = _norm_col(t)
+    f = lambda m: m.group(0) if _fstep(m.group(2)) is None else m.group(1) + str(_fstep(m.group(2))) + 'px'
+    t = re.sub(r'(font-size:\s*)([\d.]+)px(?!/\*=)', f, t)
+    t = re.sub(r'(font:\s*(?:(?:italic|normal|bold|[1-9]00)\s+)*)([\d.]+)px(?!/\*=)', f, t)
+    return re.sub(r'(border(?:-(?:top|bottom)-(?:left|right))?-radius:)([^;}]+)', lambda m: m.group(1) + re.sub(r'([\d.]+)px(?!/\*=)', lambda k: (str(_rstep(k.group(1))) + 'px') if _rstep(k.group(1)) else '0', m.group(2)), t)
+css = _norm_css(css)
 # 글씨 크기 설정(--fs 배율): 모든 font-size px를 배율과 곱함
 css = re.sub(r'font-size:\s*([\d.]+)px', r'font-size:calc(\1px*var(--fs,1))', css)
 css = re.sub(r'(font:\s*(?:(?:italic|normal|bold|[1-9]00)\s+)*)([\d.]+)px', r'\1calc(\2px*var(--fs,1))', css)
@@ -3959,6 +4514,7 @@ css = re.sub(r'(font:\s*(?:(?:italic|normal|bold|[1-9]00)\s+)*)([\d.]+)px', r'\1
 pcss = ''
 if (A / 'preview.css').exists():
     pcss = rd(A / 'preview.css') + ('\n' + rd(A / 'search.css') if (A / 'search.css').exists() else '')  # search.css = 🔎 앱 전체 검색 (2026-12-18)
+    pcss = _norm_css(pcss)
     pcss = re.sub(r'font-size:\s*([\d.]+)px', r'font-size:calc(\1px*var(--fs,1))', pcss)
     pcss = re.sub(r'(font:\s*(?:(?:italic|normal|bold|[1-9]00)\s+)*)([\d.]+)px', r'\1calc(\2px*var(--fs,1))', pcss)
 aver = hashlib.md5((app + css + ver).encode()).hexdigest()[:6]
@@ -4002,7 +4558,23 @@ def _slim_css(src):
     except Exception as e:
         print('⚠ 꾸밈 줄이기 건너뜀(원래 것 씀):', e)
         return src
-code = '/* v' + aver + ' @' + stamp + ' */\n' + _slim_js(app)
+code = _slim_js(app); more_code = ''
+try:   # 나중에 받을 함수 떼기(app/later.txt). 이상하면 예전처럼 한 파일로
+    _ln = {x.strip() for x in rd(A / 'later.txt').splitlines() if x.strip() and not x.startswith('#')}
+    _k, _m, _mv, _al = slim.split(code, _ln)
+    for _t in (_k, _m):
+        _tmp = ROOT / '.split-check.js'; _tmp.write_text(_t, encoding='utf-8')
+        try: _r = subprocess.run(['node', '--check', str(_tmp)], capture_output=True, text=True, timeout=120)
+        finally: _tmp.unlink()
+        if _r.returncode: raise ValueError(_r.stderr[:200])
+    code, more_code = _k, _m
+    print('나중에 받는 함수', len(_mv), '/', len(_al), '· 목록에 있는데 없는 이름', len(_ln - set(_mv)))
+except Exception as e:
+    print('⚠ 코드 나누기 건너뜀(한 파일로):', e)
+code = '/* v' + aver + ' @' + stamp + ' */\n' + code
+more = more_data + more_code + 'MORE_OK();\n'
+mver = hashlib.md5(more.encode()).hexdigest()[:8]
+(ROOT / 'app-more.js').write_text(more, encoding='utf-8')
 style = _slim_css(css)
 cver = hashlib.md5(code.encode()).hexdigest()[:8]
 sver = hashlib.md5(style.encode()).hexdigest()[:8]
@@ -4025,16 +4597,17 @@ html = f'''<!DOCTYPE html>
 </head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script src="app-data.js?v={ver}" onerror="{_boot_err}"></script>
+<script>window.WFH_MORE='app-more.js?v={mver}'</script>
 <script src="app-code.js?v={cver}" onerror="{_boot_err}"></script>
 <script>/* 앱 파일을 폰에 저장(sw.js) — 처음 연 날에도 저장해 두어 다음엔 바뀐 것만 받음 */
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>{{navigator.serviceWorker.register('sw.js').catch(()=>{{}});
  navigator.serviceWorker.ready.then(()=>caches.open('wfh-app-v1')).then(async c=>{{const ks=await c.keys();
   /* 첫 화면 글(index.html)도 — 처음 열 때는 sw.js가 아직 없어서 저장이 안 됐고, 한 번만 열어 본 사람은 인터넷이 끊기면 앱이 안 열렸음 */if(!(await c.match('./')))try{{const r=await fetch('./');if(r.ok)await c.put('./',r)}}catch(_){{}}
-  for(const u of ['app-data.js?v={ver}','app-code.js?v={cver}','app-style.css?v={sver}'].map(x=>new URL(x,location.href))){{if(await c.match(u.href))continue;
+  for(const u of ['app-data.js?v={ver}','app-code.js?v={cver}','app-more.js?v={mver}','app-style.css?v={sver}'].map(x=>new URL(x,location.href))){{if(await c.match(u.href))continue;
    try{{const r=await fetch(u.href);if(!r.ok)continue;for(const k of ks){{const ku=new URL(k.url);if(ku.pathname===u.pathname&&ku.search!==u.search)await c.delete(k)}}await c.put(u.href,r)}}catch(_){{}}}}}}).catch(()=>{{}})}})</script>
 </body></html>'''
 (ROOT / 'index.html').write_text(html, encoding='utf-8')
-print('index.html', len(html), 'app-code.js', len(code), 'app-style.css', len(style), 'app-data.js', len(data))
+print('index.html', len(html), 'app-code.js', len(code), 'app-more.js', len(more), 'app-style.css', len(style), 'app-data.js', len(data))
 
 # 🧪 미리보기 주소(preview/): 2026-12-01 새 화면을 실제 앱에 다 넣어서 없앰 — 예전 주소로 오면 실제 앱으로 보냄(?qa·#링크 그대로)
 #    (미리보기는 기록이 따로라 실제로 써 볼 수가 없었음 — 사용자 「미리보기인데 써보는게 똑바로될까?」) · 예전 미리보기 기록(wowf2_pv)은 안 건드림

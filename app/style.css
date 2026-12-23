@@ -1872,7 +1872,7 @@ html.fits,html.fits body{overscroll-behavior-y:none}
 /* 레벨업 한 화면: 루트 고르기 (작게) */
 .plsc{display:flex;align-items:center;gap:6px;margin:8px 0 2px;overflow-x:auto;scrollbar-width:none}.plsc::-webkit-scrollbar{display:none}
 .plsc>span{flex:none;font-size:12px;color:var(--mute);margin-right:2px}
-.plsc button{flex:none;height:30px;padding:0 11px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:#cfc6b3;font:600 12.5px/1 inherit;font-family:inherit;cursor:pointer}
+.plsc button{flex:none;height:30px;padding:0 11px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:#cfc6b3;font-weight:600;font-size:12.5px;line-height:1;font-family:inherit;cursor:pointer}
 .plsc button small{font-weight:500;color:var(--mute);margin-left:2px}
 .plsc button.on{border-color:var(--gold2);color:var(--gold);background:#2e2412}
 /* 마을별로 한눈에 보기 (접힘) */
@@ -1919,23 +1919,23 @@ html.fits,html.fits body{overscroll-behavior-y:none}
 .tmode .chip .n{font-size:11px}
 /* 바꿀 것 통합 */
 .upf{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px -2px 4px;padding:0 2px}.upf::-webkit-scrollbar{display:none}
-.upf button{flex:none;height:32px;padding:0 11px;border-radius:999px;background:#211b13;border:1px solid var(--line);color:#d8ccb2;font:600 12.5px/1 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.upf button{flex:none;height:32px;padding:0 11px;border-radius:999px;background:#211b13;border:1px solid var(--line);color:#d8ccb2;font-weight:600;font-size:12.5px;line-height:1;font-family:inherit;cursor:pointer;white-space:nowrap}
 .upf button b{color:var(--gold);margin-left:2px}.upf button.on{background:#3a2c16;border-color:var(--gold2);color:var(--gold)}.upf button.rt{box-shadow:inset 0 0 0 1px #2f5a39}
-.upgo{display:block;width:100%;margin:6px 0 2px;padding:9px 12px;border-radius:10px;background:#1d2a1f;border:1px solid #2f5a39;color:#bfe8c5;font:600 13px/1.2 inherit;font-family:inherit;text-align:left;cursor:pointer}
+.upgo{display:block;width:100%;margin:6px 0 2px;padding:9px 12px;border-radius:10px;background:#1d2a1f;border:1px solid #2f5a39;color:#bfe8c5;font-weight:600;font-size:13px;line-height:1.2;font-family:inherit;text-align:left;cursor:pointer}
 .ur .s.bagt{color:var(--gold)}.ur .s.nxl{color:#9cc8ff;font-size:11.5px}.ur .s.nxl b{color:#9fe0a8}
 .ulsep{margin:12px 0 2px;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px;font-weight:700;color:#9cc8ff}
 .lnk{background:none;border:0;color:#9cc8ff;text-decoration:underline;font:inherit;cursor:pointer;padding:0 2px}
 .gopt{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
 .gseg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#1b1610}
-.gseg button{height:32px;padding:0 10px;border:0;background:transparent;color:#bfb399;font:600 12.5px/1 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.gseg button{height:32px;padding:0 10px;border:0;background:transparent;color:#bfb399;font-weight:600;font-size:12.5px;line-height:1;font-family:inherit;cursor:pointer;white-space:nowrap}
 .gseg button+button{border-left:1px solid var(--line)}.gseg button.on{background:#3a2c16;color:var(--gold)}
 @media(max-width:400px){.gseg button{padding:0 7px}}
-.gmnote{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 10px;border:1px dashed var(--line);border-radius:10px;color:#bfb399;font:600 12.5px/1 inherit;font-family:inherit;white-space:nowrap}.gmnote b{color:var(--gold)}
+.gmnote{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 10px;border:1px dashed var(--line);border-radius:10px;color:#bfb399;font-weight:600;font-size:12.5px;line-height:1;font-family:inherit;white-space:nowrap}.gmnote b{color:var(--gold)}
 .pill.soonp{background:#3a2c16;color:var(--gold);border-color:var(--gold2)}.lkt.soon{background:#2e2412;color:#e8c06a;border-color:#5a4520}
 .soonm{font-style:normal;font-size:11px;color:var(--gold);font-weight:600}
 .rs .bt{margin:4px 0 0;font-size:12.5px;color:#cfc3a8;line-height:1.5}
 /* 우리 지도: 땅 이름 */
-.amzl{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:0;font:700 11.5px/1.1 inherit;font-family:inherit;color:#fbf0d4;letter-spacing:.02em;white-space:nowrap;cursor:pointer;text-shadow:0 0 3px #000,0 0 6px #000,0 1px 2px #000;z-index:3}
+.amzl{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:0;font-weight:700;font-size:11.5px;line-height:1.1;font-family:inherit;color:#fbf0d4;letter-spacing:.02em;white-space:nowrap;cursor:pointer;text-shadow:0 0 3px #000,0 0 6px #000,0 1px 2px #000;z-index:3}
 .amzl:hover{color:var(--gold)}
 @media (min-width:700px){.amzl{font-size:12.5px}}
 /* 지도: 그림 칸(z-index 0~2)이 핀 위로 올라오던 문제 → 두 층을 따로 쌓기 (끌 때만 핀이 보이던 원인) */
@@ -2516,10 +2516,10 @@ details.rcpd .src.craft{margin:4px 0}
 .pfbar u{position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:#7a5d27}
 .pfbl{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;font-size:11.5px;color:#8f8470;text-align:center}
 .pfbl span{display:flex;flex-direction:column}.pfbl small{font-size:10.5px;font-variant-numeric:tabular-nums}.pfbl .done{color:#a59d8c}.pfbl .on{color:#ffd75a;font-weight:800}
-.pfsk{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;color:#cfc4ad}.pfsk span{flex:1}
-.pfsk button{width:40px;height:34px;border-radius:8px;border:1px solid #6b5a3a;background:#1f1912;color:#e8c06a;font:inherit;font-weight:800;cursor:pointer}
-.pfsk input{width:64px;height:34px;border-radius:8px;border:1px solid #8a6a2c;background:#0d0b07;color:#ffd75a;text-align:center;font:inherit;font-size:16px;font-weight:800}
-.pfsk small{color:#8f8470;font-variant-numeric:tabular-nums}
+.pfskr{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;color:#cfc4ad}.pfskr span{flex:1}
+.pfskr button{width:40px;height:34px;border-radius:8px;border:1px solid #6b5a3a;background:#1f1912;color:#e8c06a;font:inherit;font-weight:800;cursor:pointer}
+.pfskr input{width:64px;height:34px;border-radius:8px;border:1px solid #8a6a2c;background:#0d0b07;color:#ffd75a;text-align:center;font:inherit;font-size:16px;font-weight:800}
+.pfskr small{color:#8f8470;font-variant-numeric:tabular-nums}
 .pfnow h3{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.pfnow h3 .pic.sm{width:30px;height:30px}.pfnow h3 .par{font-style:normal;color:#8a6a34;margin:0 2px}
 .pfmn{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:10px}.pfmn .pml{font-size:11.5px;font-weight:800;color:#8a4b10}
 .pfnow .pmat{background:#fff7e3;border-color:#c9a86a;color:#3b2a14}.pfnow .pmat em{color:#8a4b10}.pfnow .pmat.have{border-color:#5a8a3a}.pfnow .pmat .hv{color:#2f6a1a}
