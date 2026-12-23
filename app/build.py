@@ -240,6 +240,26 @@ if _OPN_MISS:
 # 장비: forg 목록 + QuestieDB·클래식 자료로 더한 장비(data/qdb). 영어 이름은 한글로 바꿈
 import re
 Q = ROOT / 'data' / 'qdb'
+def _bag_ko():
+    """가방 표(item-bag.txt)에 영어로 남은 이름 중 한글이 있는 것을 바꿈 — 「Partially Digested Journal Page」가 영어로 나왔음 (2026-12-24). 다 바뀌어 있으면 아무 일도 안 함"""
+    p = Q / 'item-bag.txt'
+    if not p.exists(): return
+    M, K, n = {}, {}, 0
+    for f in ('item-en-ko.txt', 'item-en-ko2.txt'):
+        for l in ((Q / f).read_text(encoding='utf-8').splitlines() if (Q / f).exists() else []):
+            a = l.split('|')
+            if len(a) > 1 and re.search('[가-힣]', a[1]): M.setdefault(a[0], a[1])
+    for l in ((Q / 'item-ko.txt').read_text(encoding='utf-8').splitlines() if (Q / 'item-ko.txt').exists() else []):
+        a = l.split('|')
+        if len(a) > 1 and re.search('[가-힣]', a[1]): K[a[0]] = a[1]
+    t = p.read_text(encoding='utf-8'); out = []
+    for l in t.split('\n'):
+        a = l.split('|')
+        if len(a) > 2 and not re.search('[가-힣]', a[1]) and re.search('[A-Za-z]{3}', a[1]) and (K.get(a[0]) or M.get(a[1])):
+            a[1] = K.get(a[0]) or M[a[1]]; l = '|'.join(a); n += 1
+        out.append(l)
+    if n: p.write_text('\n'.join(out), encoding='utf-8'); print('가방 표 한글 이름', n)
+_bag_ko()
 
 def _dnew():
     """포에버 신규 던전 (tools/dungeons-new.py → data/qdb/dungeons-new.txt)"""
@@ -3948,8 +3968,9 @@ for _k in _CND:   # 점수에 못 넣은 효과가 있다고 표시
     if _k in _EFS[0]: _EFS[0][_k][-1] = max(1, _EFS[0][_k][-1])
 # 제작 장비 만드는 법은 따로 파일(data/rcp.json) — 제작 칸을 열 때만 받음(앱 rcpLoad) · 게임 툴팁 줄은 data/tip.json(앱 tipLoad, 템 자세히 보기를 열 때)
 _RC3 = _rcp()
+_NPCK2 = {'Marcy Baker': '마시 베이커', 'Namdo Bizzfizzle': '남도 비즈피즐', 'Maximillian "The Greaser"': '기름쟁이 막시밀리안'}
 for _v in _RC3[2].values():   # 도안·재료 상인 이름 중 영어로 남은 것 → 게임 한글 (2026-12-22)
-    if re.match('[A-Za-z]', str(_v[0])): _v[0] = _npcko.get(_v[0]) or {'Marcy Baker': '마시 베이커', 'Namdo Bizzfizzle': '남도 비즈피즐', 'Maximillian "The Greaser"': '기름쟁이 막시밀리안'}.get(_v[0], _v[0])
+    if re.match('[A-Za-z]', str(_v[0])): _v[0] = _npcko.get(_v[0]) or _NPCK2.get(_v[0], _v[0])
 (ROOT / 'data' / 'rcp.json').write_text(json.dumps({'r': _RC3[0], 'm': _RC3[1], 'n': _RC3[2]}, ensure_ascii=False, separators=(',', ':'), sort_keys=True), encoding='utf-8')
 (ROOT / 'data' / 'tip.json').write_text(json.dumps(_tips(), ensure_ascii=False, separators=(',', ':'), sort_keys=True), encoding='utf-8')
 def _wcl():
@@ -4113,10 +4134,19 @@ _sim()
 DVER['sim'] = fp('data/sim.json')
 DVER['ench'] = fp('data/ench.json')
 # 경매장 「팔면 이득」 제작법 (data/ah-craft.txt, 앱 ahCraftLoad)
-(ROOT / 'data' / 'ah-craft.txt').write_text(_ahcraft(), encoding='utf-8')
+def _vko(t):
+    """상인 줄(V|번호|이름|…)의 영어 이름 → 한글 (npc-en-ko.txt) — 계약서·재료 칸에 「Namdo Bizzfizzle」로 나왔음 (2026-12-24)"""
+    out = []
+    for l in t.split('\n'):
+        f = l.split('|')
+        if f[0] == 'V' and len(f) > 2 and re.match('[A-Za-z]', f[2]):
+            f[2] = _npcko.get(f[2]) or _NPCK2.get(f[2]) or f[2]; l = '|'.join(f)
+        out.append(l)
+    return '\n'.join(out)
+(ROOT / 'data' / 'ah-craft.txt').write_text(_vko(_ahcraft()), encoding='utf-8')
 DVER['ahc'] = fp('data/ah-craft.txt')
 # 전문기술 루트 계산 (data/pf-route.txt, 앱 pfRtLoad)
-(ROOT / 'data' / 'pf-route.txt').write_text(_pfroute(), encoding='utf-8')
+(ROOT / 'data' / 'pf-route.txt').write_text(_vko(_pfroute()), encoding='utf-8')
 DVER['pfr'] = fp('data/pf-route.txt')
 # 🔎 앱 전체 검색 (2026-12-18 사용자 「1번부터 5번 하고」 → ① 앱 전체 검색): 검색 창을 처음 열 때만 받는 작은 목록 — 첫 화면 자료(app-data.js)엔 안 넣음
 #  data/search.txt  = R|전문기술|숙련|한글 이름|아이콘|만드는 템 번호|등급  (도안·마부)  ·  M|번호|한글 이름|아이콘|등급  (재료)

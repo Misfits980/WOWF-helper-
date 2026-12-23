@@ -1950,7 +1950,7 @@
 3031|미사용 날카로운 화살|1|6|0|inv_ammo_arrow_02
 3032|Deprecated Impact Shot|1|6|0|inv_ammo_bullet_02
 3033|합금 탄환|1|6|0|inv_ammo_bullet_02
-3034|Glyphed Breastplate|1|6|0|inv_ammo_bullet_02
+3034|문양장식 흉갑|1|6|0|inv_ammo_bullet_02
 3035|줄무늬 호박|1|12|0|inv_misc_food_25
 3036|강화 단궁|2|2|515|inv_weapon_bow_12
 3037|채찍나무 곡궁|2|2|4814|inv_weapon_bow_12
@@ -5007,7 +5007,7 @@
 6292|5Kg 진흙퉁돔|1|15|1000|inv_misc_fish_33
 6293|말라붙은 박쥐 피|0|15|33|spell_shadow_lifedrain
 6294|6Kg 진흙퉁돔|1|15|1200|inv_misc_fish_33
-6295|15 Pound Mud Snapper|1|15|1500|inv_misc_fish_33
+6295|7Kg 진흙퉁돔|1|15|1500|inv_misc_fish_33
 6296|엉겨붙은 박쥐털|0|15|28|inv_misc_pelt_bear_ruin_05
 6297|오래된 해골|0|15|7|inv_misc_bone_orcskull_01
 6298|피투성이 박쥐 송곳니|0|15|130|inv_misc_monsterfang_01
@@ -5023,7 +5023,7 @@
 6308|표범메기|1|7|2|inv_misc_fish_30
 6309|9Kg 메기|1|15|1700|inv_misc_fish_30
 6310|10Kg 메기|1|15|1900|inv_misc_fish_30
-6311|22 Pound Catfish|1|15|2200|inv_misc_fish_30
+6311|11Kg 메기|1|15|2200|inv_misc_fish_30
 6312|달린의 유품|1|12|0|inv_misc_organ_01
 6313|코마의 심장|1|12|0|inv_misc_organ_01
 6314|늑대왕 단망토|3|4|1215|inv_misc_cape_10
@@ -5076,7 +5076,7 @@
 6361|무지개날개다랑어|1|7|2|inv_misc_fish_25
 6362|돌비늘대구|1|7|4|inv_misc_fish_04
 6363|13Kg 메기|1|15|2600|inv_misc_fish_30
-6364|32 Pound Catfish|1|15|3200|inv_misc_fish_30
+6364|16Kg 메기|1|15|3200|inv_misc_fish_30
 6365|튼튼한 낚싯대|1|2|180|inv_fishingpole_02
 6367|큰 철제 낚싯대|1|2|3378|inv_fishingpole_01
 6368|조리법: 무지개날개다랑어 구이|1|9|100|inv_scroll_03
@@ -10276,17 +10276,17 @@
 13873|강당 열쇠|1|13|0|inv_misc_key_14
 13874|무거운 상자|1|15|1|inv_crate_03
 13875|자물쇠가 달린 철제 궤짝|1|15|1|inv_box_01
-13876|40 Pound Grouper|1|15|4000|inv_misc_fish_06
-13877|47 Pound Grouper|1|15|4700|inv_misc_fish_06
-13878|53 Pound Grouper|1|15|5300|inv_misc_fish_06
-13879|59 Pound Grouper|1|15|5900|inv_misc_fish_06
+13876|20kg 점박이놀래기|1|15|4000|inv_misc_fish_06
+13877|24Kg 점박이놀래기|1|15|4700|inv_misc_fish_06
+13878|27Kg 점박이놀래기|1|15|5300|inv_misc_fish_06
+13879|30Kg 점박이놀래기|1|15|5900|inv_misc_fish_06
 13880|68 Pound Grouper|1|15|6800|inv_misc_fish_06
 13881|불어오른 붉은퉁돔|2|15|100|inv_misc_fish_06
-13882|42 Pound Redgill|1|15|4200|inv_misc_fish_06
-13883|45 Pound Redgill|1|15|4500|inv_misc_fish_06
+13882|21Kg 붉은퉁돔|1|15|4200|inv_misc_fish_06
+13883|23Kg 붉은퉁돔|1|15|4500|inv_misc_fish_06
 13884|49 Pound Redgill|1|15|4900|inv_misc_fish_06
-13885|34 Pound Redgill|1|15|3400|inv_misc_fish_06
-13886|37 Pound Redgill|1|15|3700|inv_misc_fish_06
+13885|17Kg 붉은퉁돔|1|15|3400|inv_misc_fish_06
+13886|19Kg 붉은퉁돔|1|15|3700|inv_misc_fish_06
 13887|52 Pound Redgill|1|15|5200|inv_misc_fish_06
 13888|검은발톱 랍스터|1|7|12|inv_misc_fish_14
 13889|유리비늘연어|1|7|5|inv_misc_fish_20
@@ -10301,18 +10301,18 @@
 13898|궁중 당의|1|4|57739|inv_chest_cloth_30
 13899|붉은색 전통 한복|1|4|3528|inv_chest_cloth_24
 13900|녹의홍상|1|4|27442|inv_chest_cloth_22
-13901|15 Pound Salmon|1|15|1500|inv_misc_fish_02
+13901|8Kg 연어|1|15|1500|inv_misc_fish_02
 13902|18 Pound Salmon|1|15|1800|inv_misc_fish_02
 13903|22 Pound Salmon|1|15|2200|inv_misc_fish_02
 13904|25 Pound Salmon|1|15|2500|inv_misc_fish_02
-13905|29 Pound Salmon|1|15|2900|inv_misc_fish_02
+13905|15Kg 연어|1|15|2900|inv_misc_fish_02
 13906|32 Pound Salmon|1|15|3200|inv_misc_fish_02
-13907|7 Pound Lobster|1|15|700|inv_misc_fish_14
-13908|9 Pound Lobster|1|15|900|inv_misc_fish_14
+13907|4Kg 랍스터|1|15|700|inv_misc_fish_14
+13908|5Kg 랍스터|1|15|900|inv_misc_fish_14
 13909|12 Pound Lobster|1|15|1200|inv_misc_fish_14
 13910|15 Pound Lobster|1|15|1500|inv_misc_fish_14
 13911|19 Pound Lobster|1|15|1900|inv_misc_fish_14
-13912|21 Pound Lobster|1|15|2100|inv_misc_fish_14
+13912|11Kg 랍스터|1|15|2100|inv_misc_fish_14
 13913|22 Pound Lobster|1|15|2200|inv_misc_fish_14
 13914|70 Pound Mightfish|1|15|7000|inv_misc_monsterhead_02
 13915|85 Pound Mightfish|1|15|8500|inv_misc_monsterhead_02
@@ -13482,8 +13482,8 @@
 18562|엘레멘티움 광석|4|7|100000|inv_stone_sharpeningstone_01
 18563|바람추적자의 족쇄|5|15|0|spell_ice_lament
 18564|바람추적자의 족쇄|5|15|0|spell_ice_lament
-18565|Vessel of Rebirth|5|12|0|inv_enchant_shardglowinglarge
-18566|Essence of the Firelord|5|12|0|spell_fire_selfdestruct
+18565|환생의 관|5|12|0|inv_enchant_shardglowinglarge
+18566|불의 군주의 정수|5|12|0|spell_fire_selfdestruct
 18567|원소 융해촉진제|1|7|37500|spell_frost_fireresistancetotem
 18582|아지노스의 쌍날검|6|2|1224473|spell_arcane_portalstormwind
 18583|아지노스의 전투검 (오른손)|6|2|1111948|inv_sword_07
@@ -18213,14 +18213,14 @@
 234819|Demonic Gauntlet|4|4|0|inv_gauntlets_84
 234820|Acidic Goo|1|12|0|ability_creature_poison_06
 235044|Goo-Covered Demonic Gauntlet|4|4|0|inv_gauntlets_85
-235256|Severed Legashi Horn|1|12|200|inv_misc_monsterhorn_03
+235256|절잔된 레가쉬 뿔|1|12|200|inv_misc_monsterhorn_03
 235275|차원문 카드 한 벌|4|15|100000|inv_misc_ticket_tarot_stack_01
 235276|정령 카드 한 벌|4|15|100000|inv_misc_ticket_tarot_stack_01
 235277|대장군 카드 한 벌|4|15|100000|inv_misc_ticket_tarot_stack_01
 235278|야수 카드 한 벌|4|15|100000|inv_misc_ticket_tarot_stack_01
-235334|Feardred's Amulet|1|12|0|inv_jewelry_amulet_06
-235470|Satyrweed|1|12|0|inv_misc_herb_nightmarevine
-235471|Fel Mote|1|12|0|spell_fire_felflamering
+235334|피어드레드의 아뮬렛|1|12|0|inv_jewelry_amulet_06
+235470|사티로스풀|1|12|0|inv_misc_herb_nightmarevine
+235471|지옥 티끌|1|12|0|spell_fire_felflamering
 235472|Legashi Firewater|1|12|0|inv_potion_20
 235509|사티로스풀 물약|1|12|0|inv_potion_57
 235510|Bramblesnap's Panacea|1|12|0|inv_alchemy_elixir_01
@@ -18235,7 +18235,7 @@
 235603|정의의 복수의 룬|2|0|0|inv_misc_rune_06
 235604|정의의 방패의 룬|2|0|0|inv_misc_rune_06
 235605|충격과 공포의 룬|2|0|0|inv_misc_rune_06
-235645|Legashi Firewater Recipe|1|12|0|inv_scroll_02
+235645|레가쉬 화주 조제법|1|12|0|inv_scroll_02
 235785|죽음의 고개 우리 "열쇠"|1|13|0|inv_misc_pocketwatch_03
 235786|카라잔 수집품|2|7|0|inv_crate_02
 235787|고대 강철나무 가지|1|12|0|inv_staff_02
@@ -18259,7 +18259,7 @@
 236395|신입의 여명의 문장|1|15|0|achievement_reputation_argentchampion
 236396|지원자의 여명의 문장|1|15|0|achievement_reputation_argentchampion
 236414|손상된 언더마인 보급품 상자|2|15|0|inv_crate_03
-236631|Bloodmaw's Basher|1|12|0|inv_mace_15
+236631|피아귀의 분쇄기|1|12|0|inv_mace_15
 236754|Recipe: Distilled Firewater|2|9|2500|inv_scroll_06
 236755|[TMP] Funerary Headdress|2|4|8467|inv_helmet_04
 236759|[TMP] Furbolg Ritual Stave|2|2|29952|inv_staff_09
@@ -18278,10 +18278,10 @@
 237261|고운 모래|0|15|101|inv_misc_dust_02
 237263|보급품 자루|2|0|0|inv_misc_bag_enchantedrunecloth
 237504|보급품 화물|2|7|0|inv_crate_03
-238057|Krellian's Head|1|12|0|achievement_boss_warlord_kalithresh
-238244|Tablet of Creation|1|12|0|inv_misc_stonetablet_03
-238245|Tablet of Manipulation|1|12|0|inv_misc_stonetablet_08
-238246|Tablet of Power|1|12|0|inv_misc_stonetablet_10
+238057|크렐리안의 머리카락|1|12|0|achievement_boss_warlord_kalithresh
+238244|창조의 서판|1|12|0|inv_misc_stonetablet_03
+238245|조작의 서판|1|12|0|inv_misc_stonetablet_08
+238246|힘의 서판|1|12|0|inv_misc_stonetablet_10
 238298|도안: 붉은십자군 예언자의 두건|3|9|0|inv_scroll_04
 238299|도안: 붉은십자군 예언자의 어깨덧옷|3|9|0|inv_scroll_04
 238300|도안: 붉은십자군 예언자의 예복|3|9|0|inv_scroll_04
@@ -18314,17 +18314,17 @@
 238327|도면: 붉은십자군 병사의 허리보호대|3|9|0|inv_scroll_04
 238328|도면: 붉은십자군 병사의 다리갑옷|3|9|0|inv_scroll_04
 238329|도면: 붉은십자군 병사의 디딤장화|3|9|0|inv_scroll_04
-238345|Lady Sesspira's Key|1|12|0|inv_misc_key_10
-238347|Staff of Archmage Selwyn|1|12|0|inv_staff_07
-238385|Memory Crystal|1|12|0|inv_datacrystal02
+238345|여군주 세스피라의 열쇠|1|12|0|inv_misc_key_10
+238347|대마법사 셀윈의 지팡이|1|12|0|inv_staff_07
+238385|기억 수정|1|12|0|inv_datacrystal02
 238449|Nullifying Ward|1|12|0|inv_jewelry_talisman_05
-238463|Mosshoof Hide|1|12|0|inv_misc_leatherscrap_05
+238463|이끼발굽 가죽|1|12|0|inv_misc_leatherscrap_05
 238464|Astringent Spider Venom|1|12|0|ability_creature_poison_06
 238497|Air Elemental Core|1|12|0|inv_elemental_eternal_air
 238501|Pellet Gun|1|12|0|inv_weapon_rifle_01
-238503|Wild Honey|1|12|0|inv_potion_124
-238507|Mammoth Shark Steak|1|12|0|inv_misc_food_136_fish
-238517|Mark of the Queen|1|12|0|spell_holy_mindsooth
+238503|야생 꿀|1|12|0|inv_potion_124
+238507|매머드 상어 스테이크|1|12|0|inv_misc_food_136_fish
+238517|여왕의 징표|1|12|0|spell_holy_mindsooth
 238637|배회자 스테이크|1|0|250|inv_misc_food_84_roastclefthoof
 238638|순살 널빤지|1|0|250|inv_misc_food_88_ravagernuggets
 238639|일출 오믈렛|1|0|250|inv_misc_food_35
@@ -18438,7 +18438,7 @@
 242710|Monster Weapon [DNT]|0|2|2|inv_sword_24
 243065|부러진 마법봉|2|15|17|inv_weapon_shortblade_09
 243177|정교한 장난감|3|13|17000|inv_misc_enggizmos_27
-243203|Humongous Crystal|1|15|0|inv_jewelcrafting_empyreansapphire_01
+243203|거대한 수정|1|15|0|inv_jewelcrafting_empyreansapphire_01
 243266|Fel-Tainted Giblets|1|12|0|inv_misc_food_meat_raw_01_color04
 243299|Big Bag o' Gold|1|15|0|inv_misc_bag_10_green
 244228|Sash of the Tipsy Sage|1|4|3
@@ -18453,24 +18453,24 @@
 246213|튼튼한 목재|1|12|0|inv_tradeskillitem_03
 246265|재활용 목재 거대방패|2|4|15|inv_shield_11
 246377|Monster - Sword, 1h - Kirin Tor|0|2|2|inv_sword_04
-246680|Mana-Siphoning Wand|1|12|0|inv_wand_01
+246680|마나흡수 마법봉|1|12|0|inv_wand_01
 246683|Treasure Trowel 3000|1|12|0|inv_misc_2h_arathor_gardenshovel_b_02
-246684|Highborne Treasure Fragment|1|12|0|trade_archaeology_highborne_artifactfragment
-246721|Seal of the Warrior|1|12|0|ability_paladin_swiftretribution
-246722|Seal of the Ranger|1|12|0|ability_hunter_aspectoftheironhawk
-246725|Seal of the Warden|1|12|0|inv_glaive_1h_warfrontsnightelf_d_01
+246684|명가 보물 조각|1|12|0|trade_archaeology_highborne_artifactfragment
+246721|전사의 인장|1|12|0|ability_paladin_swiftretribution
+246722|순찰자의 인장|1|12|0|ability_hunter_aspectoftheironhawk
+246725|감시관의 인장|1|12|0|inv_glaive_1h_warfrontsnightelf_d_01
 246770|Sin'dorei Tome of Summoning|1|12|0|inv_misc_book_06
 246778|Sin'dorei Tome of Summoning|1|12|0|inv_misc_book_06
-246780|Heart of Vek'zol|1|12|0|inv_ragnaros_heart
+246780|벡졸의 심장|1|12|0|inv_ragnaros_heart
 246885|Soft Cow Doll|1|12|0|spell_nature_polymorph_cow
-246888|Humongous Crystal|1|15|0|inv_jewelcrafting_empyreansapphire_01
-246938|Tear of Mennar|1|12|0|inv_misc_ancient_mana
+246888|거대한 수정|1|15|0|inv_jewelcrafting_empyreansapphire_01
+246938|멘나르의 눈물|1|12|0|inv_misc_ancient_mana
 246948|증류된 화주|1|0|200|inv_potion_92
 247000|Fel-Tainted Rock|1|12|0|inv_misc_stonetablet_10
 247001|Fel-Tainted Branch|1|12|0|ability_creature_poison_04
-247238|Mana-Siphoning Wand|1|12|0|inv_wand_01
+247238|마나흡수 마법봉|1|12|0|inv_wand_01
 247239|Lesser Discolored Healing Potion|1|0|25|inv_potion_36
-247240|Discolored Healing Potion|1|0|75|inv_potion_37
+247240|빛바랜 치유 물약|1|0|75|inv_potion_37
 247241|Greater Discolored Healing Potion|1|0|125|inv_potion_38
 247242|Superior Discolored Healing Potion|1|0|250|inv_potion_39
 247684|Forgotten Ashes|1|12|0|inv_stone_05
@@ -18527,9 +18527,9 @@
 248692|잘못 놓인 보급품: 숙련 광석|1|0|0|inv_crate_07
 248693|잘못 놓인 보급품: 숙련 직물|1|0|0|inv_crate_07
 248694|잘못 놓인 보급품: 숙련 진귀품|1|0|0|inv_crate_07
-248695|Waylaid Crate: Earthly Artisan Herbs|1|0|0|inv_crate_07
+248695|잘못 놓인 보급품: 대지의 전문가 약초|1|0|0|inv_crate_07
 248696|잘못 놓인 보급품: 만개하는 전문가 약초|1|0|0|inv_crate_07
-248697|Waylaid Crate: Artisan Ore|1|0|0|inv_crate_07
+248697|잘못 놓인 보급품: 전문 광석|1|0|0|inv_crate_07
 248698|잘못 놓인 보급품: 전문 직물|1|0|0|inv_crate_07
 248699|잘못 놓인 보급품: 전문 진귀품|1|0|0|inv_crate_07
 248702|잘못 놓인 보급품: 초급 원단|2|0|0|inv_crate_07
@@ -18542,7 +18542,7 @@
 248709|잘못 놓인 보급품: 숙련 주괴|2|0|0|inv_crate_07
 248710|잘못 놓인 보급품: 숙련 부품|2|0|0|inv_crate_07
 248711|잘못 놓인 보급품: 전문 원단|2|0|0|inv_crate_07
-248712|Waylaid Crate: Artisan Ingots|2|0|0|inv_crate_07
+248712|잘못 놓인 보급품: 전문 주괴|2|0|0|inv_crate_07
 248713|잘못 놓인 보급품: 전문 부품|2|0|0|inv_crate_07
 248765|Sealed Apprentice Crate|1|15|0|inv_crate_08
 248766|Sealed Journeyman Crate|1|15|0|inv_crate_08
@@ -18559,15 +18559,15 @@
 248777|Sealed Expert Crate|3|15|0|inv_crate_03
 248778|Sealed Artisan Crate|3|15|0|inv_crate_03
 248779|Sealed Elite Crate|3|15|0|inv_crate_03
-248815|Heavy Thorium Ore|1|7|375|inv_ore_oxxein
-248819|Fel Crystal|2|7|3000|inv_misc_uncutgemnormal1
-248820|Torbernite|2|7|15000|inv_jewelcrafting_gem_34
-248821|Demonsage|1|7|225|inv_misc_herb_heartblossom
-248822|Death Lotus|2|7|1500|inv_nulllotus_void
-248823|Marefoil|1|7|150|item_herbc
-248824|Fel Hide|1|7|750|inv_misc_leatherscrap_13
-248825|Fel Leather|1|7|750|inv_misc_leatherscrap_10
-248930|Quinn's Potion|1|12|0|inv_potion_09
+248815|육중한 토륨 광석|1|7|375|inv_ore_oxxein
+248819|지옥 수정|2|7|3000|inv_misc_uncutgemnormal1
+248820|인동석|2|7|15000|inv_jewelcrafting_gem_34
+248821|악마현자|1|7|225|inv_misc_herb_heartblossom
+248822|죽음 연꽃|2|7|1500|inv_nulllotus_void
+248823|악몽풀|1|7|150|item_herbc
+248824|지옥 통가죽|1|7|750|inv_misc_leatherscrap_13
+248825|지옥 가죽|1|7|750|inv_misc_leatherscrap_10
+248930|쿠인의 물약|1|12|0|inv_potion_09
 248975|Seed of the Ancients|1|12|0|inv_seed_normal
 249144|Twisted Nether Wand|2|2|1000|inv_wand_03
 249232|Lesser Eternal Wand|2|2|2000|inv_wand_05
@@ -18592,7 +18592,7 @@
 249426|역청우란광|2|7|375|inv_ore_elethium_nugget
 249427|온전한 가죽|2|7|125|item_pristinehide
 249428|온전한 생가죽|2|7|250|inv_leatherworking_90_leatherhide
-249429|Pristine Scale|2|7|375|inv_misc_monsterscales_09
+249429|온전한 비늘|2|7|375|inv_misc_monsterscales_09
 249430|Magenta Dye|2|7|250|inv_inscription_inkpurple02
 249431|Viridian Dye|2|7|375|inv_inscription_inkgreen01
 249432|Sandpaper|2|7|250|inv_inscription_papyrus
@@ -18607,7 +18607,7 @@
 249470|Molten Heart of the Mountain|3|4|1500|inv_misc_gem_ruby_01
 249473|Dormant Heart of the Mountain|3|4|1500|inv_misc_gem_diamond_01
 249474|주문식: 손목보호구 마법부여 - 최하급 지능|2|9|2000|inv_misc_note_01
-249475|Formula: Enchant Bracer - Minor Healing Power|2|9|2000|inv_misc_note_01
+249475|주문식: 손목보호구 마법부여 - 최하급 치유력|2|9|2000|inv_misc_note_01
 249476|Formula: Mystic Mushroom|3|9|650|inv_misc_note_01
 249477|Formula: Tenets of the Silver Hand|3|9|650|inv_misc_note_01
 249478|Formula: Polished Driftwood Icon|3|9|650|inv_misc_note_01
@@ -18619,8 +18619,8 @@
 249484|Formula: Orb of Mystic Insight|3|9|700|inv_misc_note_01
 249485|Formula: Orb of Souls|3|9|700|inv_misc_note_01
 249486|Formula: Enchant Bracer - Lesser Agility|2|9|2000|inv_misc_note_01
-249487|Formula: Twisted Nether Wand|2|9|2000|inv_misc_note_01
-249488|Formula: Enchant Bracer - Agility|2|9|2000|inv_misc_note_01
+249487|주문식: 뒤틀린 황천 마법봉|2|9|2000|inv_misc_note_01
+249488|주문식: 손목보호구 마법부여 - 민첩성|2|9|2000|inv_misc_note_01
 249489|Formula: Enchant Bracer - Lesser Healing Power|2|9|2000|inv_misc_note_01
 249493|Formula: Talons of Wrath|3|9|1050|inv_misc_note_01
 249494|Formula: Libram of Invocation|3|9|1050|inv_misc_note_01
@@ -18636,17 +18636,17 @@
 249509|Formula: Twisting Essence Jar|3|9|1100|inv_misc_note_01
 249510|Formula: Enchant Chest - Absorption|2|9|1100|inv_misc_note_01
 249511|Formula: Enchant 2H Weapon - Lesser Agility|2|9|2000|inv_misc_note_01
-249512|Formula: Dreambough Wand|2|9|2000|inv_misc_note_01
+249512|주문식: 꿈결가지 마법봉|2|9|2000|inv_misc_note_01
 249513|Formula: Enchant 2H Weapon - Lesser Strength|2|9|2000|inv_misc_note_01
-249514|Formula: Enchant Bracer - Greater Agility|2|9|2000|inv_misc_note_01
+249514|주문식: 손목보호구 마법부여 - 상급 민첩성|2|9|2000|inv_misc_note_01
 249515|Formula: Lesser Eternal Wand|2|9|2000|inv_misc_note_01
-249516|Formula: Enchant Gloves - Advanced Skinning|2|9|2000|inv_misc_note_01
+249516|주문식: 장갑 마법부여 - 무두질 숙련|2|9|2000|inv_misc_note_01
 249519|주문식: 얼어붙은 산의 정수|3|9|2000|inv_misc_note_01
 249520|주문식: 불타는 산의 정수|3|9|2000|inv_misc_note_01
 249521|주문식: 휴면 중인 산의 정수|3|9|2000|inv_misc_note_01
-249522|Formula: Greater Eternal Wand|2|9|2000|inv_misc_note_01
+249522|주문식: 상급 영원의 마법봉|2|9|2000|inv_misc_note_01
 249523|Formula: Enchant 2H Weapon - Strength|2|9|2000|inv_misc_note_01
-249524|Formula: Enchant Bracer - Superior Agility|2|9|2000|inv_misc_note_01
+249524|주문식: 손목보호구 마법부여 - 최상급 민첩성|2|9|2000|inv_misc_note_01
 249525|Formula: Enchant 2H Weapon - Mighty Spell Power|2|9|1500|inv_misc_note_01
 249526|Formula: Enchant 2H Weapon - Mighty Healing Power|2|9|1500|inv_misc_note_01
 249529|Formula: Idol of the Dream|3|9|1500|inv_misc_note_01
@@ -18658,13 +18658,13 @@
 249537|Formula: Brilliant Wand|3|9|1375|inv_misc_note_01
 249538|Formula: Enchant Bracer - Superior Intellect|2|9|1500|inv_misc_note_01
 249539|Formula: Enchant Bracer - Superior Deflection|2|9|1500|inv_misc_note_01
-249692|Head of Varrox Bleakhoof|1|12|0|spell_shadow_zdemonformgreen
-249693|Totem of Ursol|1|12|0|inv_10_misc_winterpeltfurbolg_trinket02
-249694|Totem of Ursoc|1|12|0|inv_10_misc_winterpeltfurbolg_totem
+249692|바록스 블릭후프의 머리카락|1|12|0|spell_shadow_zdemonformgreen
+249693|우르솔의 토템|1|12|0|inv_10_misc_winterpeltfurbolg_trinket02
+249694|우르속의 토템|1|12|0|inv_10_misc_winterpeltfurbolg_totem
 249695|지옥 마력에 오염된 살점|1|12|200|inv_misc_food_83_talbuksteak
-249696|Tusks of the Unbroken|1|12|0|inv_misc_wailingbone
-249697|Claws of the Great Bear|1|12|0|inv_misc_monsterclaw_03
-249698|Feathered Charm Necklace|1|12|0|inv_misc_necklace_feather09
+249696|굽히지 않는 자의 엄니|1|12|0|inv_misc_wailingbone
+249697|위대한 곰의 발톱|1|12|0|inv_misc_monsterclaw_03
+249698|깃털 장식 부적 목걸이|1|12|0|inv_misc_necklace_feather09
 249726|Azerothium Bar|2|7|3000|inv_ingot_livingsteel
 249796|Hyjal Berries|1|0|150|inv_misc_food_40
 249865|평화의 차|1|0|1|inv_drink_15
@@ -18683,18 +18683,18 @@
 249880|조리법: 왕실 차|1|9|1875|inv_scroll_03
 249881|조리법: 뿌리 차|1|9|1875|inv_scroll_03
 249882|조리법: 구호의 차|1|9|1875|inv_scroll_03
-249883|Recipe: Sunny Tea|1|9|1875|inv_scroll_03
-249884|Recipe: Sage's Tea|1|9|1875|inv_scroll_03
+249883|조리법: 햇살 차|1|9|1875|inv_scroll_03
+249884|조리법: 현자의 차|1|9|1875|inv_scroll_03
 249885|Recipe: Venomous Smoothie|1|9|125|inv_scroll_03
 249886|Recipe: Slimy Smoothie|1|9|500|inv_scroll_03
 249887|Recipe: Mrrggl Smrrthle|1|9|625|inv_scroll_03
 249888|Recipe: Calcified Smoothie|1|9|900|inv_scroll_03
 249889|Recipe: Spicy Smoothie|1|9|1000|inv_scroll_03
 249890|Recipe: Wicked Smoothie|1|9|1250|inv_scroll_03
-249895|Frosty Lashling Bud|1|15|1250|inv_10_herb_seed_magiccolor1
+249895|서리 덮인 덩굴손 싹|1|15|1250|inv_10_herb_seed_magiccolor1
 249896|Viridian Lashling Bud|1|15|1250|inv_10_herb_seed_magiccolor2
 249897|Flowery Lashling Bud|1|15|1250|inv_10_herb_seed_magiccolor4
-249898|Wilted Lashling Bud|1|15|1250|inv_10_herb_seed_magiccolor3
+249898|시든 덩굴손 싹|1|15|1250|inv_10_herb_seed_magiccolor3
 249900|Regurgitated Seed Pod|1|15|0|inv_farm_goldenseed
 249905|Scribbled I.O.U.|0|15|300|inv_misc_note_05
 250065|Savory Stag Sliders|1|0|150|inv_misc_food_122_steak
@@ -18717,21 +18717,21 @@
 250101|Summit Guardian Polearm|0|2|4
 250173|Recipe: Savory Stag Sliders|1|9|5000|inv_scroll_03
 250174|Recipe: Soaring Pamplona|1|9|0|inv_scroll_03
-250175|Recipe: Bat Hachee|1|9|0|inv_scroll_03
-250176|Recipe: Savory Turtle Stew|1|9|0|inv_scroll_03
+250175|조리법: 박쥐 아셰|1|9|0|inv_scroll_03
+250176|조리법: 맛 좋은 거북이 스튜|1|9|0|inv_scroll_03
 250177|Recipe: Flank au Poivre|1|9|0|inv_scroll_03
 250178|Recipe: Bear Bruscitti|1|9|0|inv_scroll_03
 250179|Recipe: Steaming Stag Steak|1|9|25000|inv_scroll_03
-250180|Recipe: Swiftstrike Steak|1|9|0|inv_scroll_03
-250181|Recipe: Raging Raptor Ribs|1|9|0|inv_scroll_03
+250180|조리법: 신속 타격 스테이크|1|9|0|inv_scroll_03
+250181|조리법: 성난 랩터 갈비|1|9|0|inv_scroll_03
 250182|조리법: 곰 브리스켓|1|9|0|inv_scroll_03
-250183|Recipe: Prehistoric Pulled Raptor|1|9|0|inv_scroll_03
+250183|조리법: 태고의 랩터 고기찜|1|9|0|inv_scroll_03
 250184|조리법: 랩터 고기말이|1|9|0|inv_scroll_03
 250185|조리법: 두 번 양념한 랩터 조각|1|9|0|inv_scroll_03
-250186|Recipe: Giant Scrambled Eggs|1|9|0|inv_scroll_03
+250186|조리법: 거대한 스크램블드 에그|1|9|0|inv_scroll_03
 250187|조리법: 맛있는 랩터 한입요리|1|9|0|inv_scroll_03
 250188|조리법: 아침 오믈렛|1|9|0|inv_scroll_03
-250189|Recipe: Clam Linguine|1|9|0|inv_scroll_03
+250189|조리법: 조개 링귀니|1|9|0|inv_scroll_03
 250217|Purveyor of Light|0|2|2|inv_spear_08
 250327|포식자의 감각 물약|1|0|100|trade_alchemy_dpotion_d12
 250328|Elixir of Cunning|1|0|125|inv_potion_166
@@ -18740,7 +18740,7 @@
 250331|Lesser Cleric's Elixir|1|0|50|inv_potion_128
 250332|Cleric's Elixir|1|0|75|inv_potion_139
 250333|Greater Cleric's Elixir|1|0|100|inv_potion_150
-250334|Elixir of Fortitude|1|0|75|inv_potion_44
+250334|인내의 비약|1|0|75|inv_potion_44
 250335|Elixir of Greater Fortitude|1|0|100|inv_potion_45
 250336|Elixir of Wicked Regeneration|1|0|125|trade_alchemy_dpotion_a22
 250337|Elixir of the Owl|1|0|125|inv_potion_164
@@ -18765,9 +18765,9 @@
 250365|Recipe: Elixir of the Phalanx|1|9|1250|inv_scroll_03
 250366|조제법: 최하급 성직자의 비약|1|9|0|inv_scroll_03
 250367|Recipe: Lesser Cleric's Elixir|1|9|475|inv_scroll_03
-250368|Recipe: Cleric's Elixir|1|9|0|inv_scroll_03
+250368|조제법: 성직자의 비약|1|9|0|inv_scroll_03
 250369|Recipe: Greater Cleric's Elixir|1|9|975|inv_scroll_03
-250370|Recipe: Elixir of Fortitude|1|9|0|inv_scroll_03
+250370|조제법: 인내의 비약|1|9|0|inv_scroll_03
 250371|Recipe: Elixir of Greater Fortitude|1|9|1000|inv_scroll_03
 250372|Recipe: Elixir of Wicked Regeneration|1|9|1425|inv_scroll_03
 250373|Recipe: Elixir of the Owl|1|9|1400|inv_scroll_03
@@ -18779,14 +18779,14 @@
 250379|Recipe: Elixir of Nature Power|1|9|1425|inv_scroll_03
 250380|조제법: 최하급 정신력의 비약|1|9|0|inv_scroll_03
 250381|Recipe: Elixir of Lesser Spirit|1|9|325|inv_scroll_03
-250382|Recipe: Elixir of Spirit|1|9|0|inv_scroll_03
+250382|조제법: 정신력의 비약|1|9|0|inv_scroll_03
 250383|Recipe: Elixir of Greater Spirit|1|9|825|inv_scroll_03
 250384|Recipe: Elixir of the Whale|1|9|1375|inv_scroll_03
 250385|Recipe: Elixir of Strength|1|9|0|inv_scroll_03
 250386|Recipe: Elixir of Ferocity|1|9|1375|inv_scroll_03
 250387|Recipe: Elixir of the Grizzly|1|9|1500|inv_scroll_03
 250388|Recipe: Elixir of Lesser Intellect|1|9|475|inv_scroll_03
-250389|Recipe: Elixir of Intellect|1|9|0|inv_scroll_03
+250389|조제법: 지능의 비약|1|9|0|inv_scroll_03
 250482|빛나는 구리 장화|3|4|207
 250483|Sterling Silver Boots|2|4|1267
 250484|Sterling Silver Leggings|2|4|1908
@@ -18812,7 +18812,7 @@
 250504|Guard's Boots|3|4|1057
 250505|Protector's Boots|3|4|1061
 250506|Acolyte's Boots|3|4|1065
-250507|Crusader's Boots|3|4|1069
+250507|고래의 십자군 장화|3|4|1069
 250508|Veteran's Gloves|3|4|487
 250509|Guard's Gloves|3|4|489
 250510|Protector's Gloves|3|4|504
@@ -18929,8 +18929,8 @@
 250621|기묘한 구리 장화|3|4|191
 250725|특수 부품 상자|1|12|0|inv_box_01
 250744|Firestarter Fir|1|12|0|inv_misc_herb_15
-250773|Nordrassil Root Cap|1|12|0|inv_misc_herb_nightmarevine_stem
-250775|Frayed Wire|1|12|0|inv_jewelcrafting_delicatecopperwire
+250773|놀드랏실 뿌리 버섯|1|12|0|inv_misc_herb_nightmarevine_stem
+250775|닳아 해진 전선|1|12|0|inv_jewelcrafting_delicatecopperwire
 250932|Minor Spellblasting Potion|1|0|1|trade_alchemy_dpotion_d14
 250933|Lesser Spellblasting Potion|1|0|25|inv_misc_potionsetc
 250934|Spellblasting Potion|1|0|25|inv_potiond_2
@@ -18946,7 +18946,7 @@
 250944|Minor Mender's Potion|1|0|1|trade_alchemy_dpotion_d13
 250945|Lesser Mender's Potion|1|0|1|inv_misc_potionsete
 250946|Mender's Potion|1|0|1|inv_potiond_6
-250947|Greater Mender's Potion|1|0|1|inv_potionf_3
+250947|상급 치유사의 물약|1|0|1|inv_potionf_3
 250948|Superior Mender's Potion|1|0|1|inv_misc_potiona3
 250949|Major Mender's Potion|1|0|1|inv_potione_2
 250950|Potion of Venomous Blood|1|0|1|inv_potion_19
@@ -18958,7 +18958,7 @@
 250977|조제법: 하급 주문 작렬 물약|1|9|0|inv_scroll_03
 250978|Recipe: Spellblasting Potion|1|9|675|inv_scroll_03
 250979|Recipe: Greater Spellblasting Potion|2|9|0|inv_scroll_03
-250980|Recipe: Superior Spellblasting Potion|1|9|0|inv_scroll_03
+250980|조제법: 최상급 주문 작렬 물약|1|9|0|inv_scroll_03
 250981|Recipe: Major Spellblasting Potion|1|9|1425|inv_scroll_03
 250982|조제법: 최하급 광기의 물약|1|9|0|inv_scroll_03
 250983|조제법: 하급 광기의 물약|1|9|0|inv_scroll_03
@@ -18966,11 +18966,11 @@
 250985|Recipe: Greater Frenzy Potion|2|9|0|inv_scroll_03
 250986|조제법: 최상급 광기의 물약|1|9|0|inv_scroll_03
 250987|Recipe: Major Frenzy Potion|1|9|1450|inv_scroll_03
-250988|Recipe: Minor Mender's Potion|1|9|0|inv_scroll_03
-250989|Recipe: Lesser Mender's Potion|1|9|0|inv_scroll_03
+250988|조제법: 최하급 치유사의 물약|1|9|0|inv_scroll_03
+250989|조제법: 하급 치유사의 물약|1|9|0|inv_scroll_03
 250990|Recipe: Mender's Potion|1|9|650|inv_scroll_03
 250991|Recipe: Greater Mender's Potion|1|9|2500|inv_scroll_03
-250992|Recipe: Superior Mender's Potion|1|9|0|inv_scroll_03
+250992|조제법: 최상급 치유사의 물약|1|9|0|inv_scroll_03
 250993|Recipe: Major Mender's Potion|1|9|1400|inv_scroll_03
 250994|Recipe: Potion of Venomous Blood|1|9|1375|inv_scroll_03
 250995|Recipe: Caustic Smog Potion|1|9|1325|inv_scroll_03
@@ -18992,9 +18992,9 @@
 251336|도면: 순은 다리보호구|2|9|300|inv_scroll_03
 251337|도면: 순은 건틀릿|2|9|300|inv_scroll_03
 251338|도면: 순은 어깨보호구|2|9|450|inv_scroll_03
-251339|Plans: Sterling Silver Breastplate|2|9|500|inv_scroll_03
+251339|도면: 순은 가슴보호갑|2|9|500|inv_scroll_03
 251340|도면: 역전용사의 사슬 셔츠|3|9|150|inv_scroll_03
-251341|Plans: Guard's Chain Shirt|3|9|150|inv_scroll_03
+251341|도면: 경비병의 사슬 셔츠|3|9|150|inv_scroll_03
 251342|도면: 수호자의 사슬 셔츠|3|9|150|inv_scroll_03
 251343|도면: 수행사제의 사슬 셔츠|3|9|150|inv_scroll_03
 251344|도면: 성전사의 사슬 셔츠|3|9|150|inv_scroll_03
@@ -19042,24 +19042,24 @@
 251386|도면: 경화된 황금 장화|2|9|850|inv_scroll_03
 251387|도면: 경화된 황금 팔보호구|2|9|900|inv_scroll_03
 251388|도면: 경화된 황금 다리보호구|2|9|950|inv_scroll_03
-251389|Plans: Hard Gold Coif|2|9|1250|inv_scroll_03
+251389|도면: 경화된 황금 코이프|2|9|1250|inv_scroll_03
 251390|Plans: Hard Gold Gauntlet|2|9|1250|inv_scroll_03
 251391|도면: 경화된 황금 견갑|2|9|1250|inv_scroll_03
 251392|도면: 빛나는 미스릴 가슴보호갑|2|9|2000|inv_scroll_03
-251393|Plans: Shining Mithril Pauldrons|2|9|2000|inv_scroll_03
+251393|도면: 빛나는 미스릴 견갑|2|9|2000|inv_scroll_03
 251394|도면: 빛나는 미스릴 장화|2|9|2000|inv_scroll_03
 251395|도면: 빛나는 미스릴 투구|3|9|2500|inv_scroll_03
-251396|Plans: Shining Mithril Pants|2|9|2500|inv_scroll_03
-251397|Plans: Shining Mithril Gauntlet|2|9|2500|inv_scroll_03
+251396|도면: 빛나는 미스릴 바지|2|9|2500|inv_scroll_03
+251397|도면: 빛나는 미스릴 건틀릿|2|9|2500|inv_scroll_03
 251398|도면: 장교의 장화|3|9|2000|inv_scroll_03
 251399|도면: 파수꾼의 장화|3|9|2000|inv_scroll_03
 251400|도면: 보초병의 장화|3|9|2000|inv_scroll_03
 251401|도면: 완벽의 장화|3|9|2000|inv_scroll_03
-251402|Plans: Justicar's Boots|3|9|2000|inv_scroll_03
-251403|Plans: Officer's Gloves|3|9|4000|inv_scroll_03
+251402|도면: 심판관의 장화|3|9|2000|inv_scroll_03
+251403|도면: 장교의 장갑|3|9|4000|inv_scroll_03
 251404|도면: 파수꾼의 장갑|3|9|4000|inv_scroll_03
-251405|Plans: Warder's Gloves|3|9|4000|inv_scroll_03
-251406|Plans: Prefect's Gloves|3|9|4000|inv_scroll_03
+251405|도면: 보초병의 장갑|3|9|4000|inv_scroll_03
+251406|도면: 완벽의 장갑|3|9|4000|inv_scroll_03
 251407|도면: 심판관의 장갑|3|9|4000|inv_scroll_03
 251408|Plans: Officer's Belt|3|9|850|inv_scroll_03
 251409|Plans: Sentinel's Belt|3|9|850|inv_scroll_03
@@ -19091,36 +19091,36 @@
 251435|Plans: Warder's Wristguard|3|9|1125|inv_scroll_03
 251436|Plans: Prefect's Wristguard|3|9|1125|inv_scroll_03
 251437|Plans: Justicar's Wristguards|3|9|1125|inv_scroll_03
-251438|Plans: Blessed Plate Pauldrons|2|9|3000|inv_scroll_03
-251439|Plans: Blessed Plate Boots|2|9|3000|inv_scroll_03
-251440|Plans: Blessed Plate Gauntlet|2|9|4000|inv_scroll_03
-251441|Plans: Imperial Plate Gauntlets|2|9|4000|inv_scroll_03
-251442|Plans: Blessed Plate Bracers|2|9|4000|inv_scroll_03
-251443|Plans: Blessed Plate Leggings|2|9|4000|inv_scroll_03
-251444|Plans: Blessed Plate Belt|2|9|4000|inv_scroll_03
-251445|Plans: Blessed Plate Helm|2|9|5000|inv_scroll_03
-251446|Plans: Blessed Plate Chest|2|9|5000|inv_scroll_03
+251438|도면: 축복받은 판금 견갑|2|9|3000|inv_scroll_03
+251439|도면: 축복받은 판금 장화|2|9|3000|inv_scroll_03
+251440|도면: 축복받은 판금 건틀릿|2|9|4000|inv_scroll_03
+251441|도면: 황제의 판금 건틀릿|2|9|4000|inv_scroll_03
+251442|도면: 축복받은 판금 팔보호구|2|9|4000|inv_scroll_03
+251443|도면: 축복받은 판금 다리보호구|2|9|4000|inv_scroll_03
+251444|도면: 축복받은 판금 허리띠|2|9|4000|inv_scroll_03
+251445|도면: 축복받은 판금 투구|2|9|5000|inv_scroll_03
+251446|도면: 축복받은 판금 가슴보호구|2|9|5000|inv_scroll_03
 251447|Plans: Enriched Thorium Breastplate|3|9|1500|inv_scroll_03
 251448|Plans: Enriched Thorium Leggings|3|9|1500|inv_scroll_03
 251449|Plans: Enriched Thorium Helm|3|9|1500|inv_scroll_03
 251450|Plans: Champion's Legplates|4|9|5000|inv_scroll_03
-251451|Plans: Stalwart Helm|4|9|5000|inv_scroll_03
-251452|Plans: Martyr's Legplates|4|9|5000|inv_scroll_03
-251453|Plans: Breastplate of Salvation|4|9|5000|inv_scroll_03
+251451|도면: 굳건한 투구|4|9|5000|inv_scroll_03
+251452|도면: 순교자의 다리갑옷|4|9|5000|inv_scroll_03
+251453|도면: 구원의 가슴보호갑|4|9|5000|inv_scroll_03
 251454|도면: 청동너클|2|9|300|inv_scroll_03
 251455|도면: 청동 뾰족창|2|9|400|inv_scroll_03
-251456|Plans: Iron Fists|2|9|750|inv_scroll_03
-251457|Plans: Steel Spear|2|9|1100|inv_scroll_03
+251456|도면: 무쇠 주먹|2|9|750|inv_scroll_03
+251457|도면: 강철 창|2|9|1100|inv_scroll_03
 251458|Plans: Iron Morningstar|2|9|1200|inv_scroll_03
-251459|Plans: Mithril Shortsword|2|9|1250|inv_scroll_03
+251459|도면: 미스릴 쇼트소드|2|9|1250|inv_scroll_03
 251460|Plans: Mithril Warhammer|2|9|1500|inv_scroll_03
 251461|도면: 미스릴 발톱|2|9|2000|inv_scroll_03
-251462|Plans: Mithril Claymore|2|9|2000|inv_scroll_03
-251463|Plans: Mithril Stiletto|2|9|2500|inv_scroll_03
-251464|Plans: Charged Mithril Battleaxe|2|9|2500|inv_scroll_03
+251462|도면: 미스릴 클레이모어|2|9|2000|inv_scroll_03
+251463|도면: 미스릴 스틸레토|2|9|2500|inv_scroll_03
+251464|도면: 충전된 미스릴 전투도끼|2|9|2500|inv_scroll_03
 251465|Plans: Thorium Greatmace|3|9|1250|inv_scroll_03
 251466|Plans: Thorium Cestus|3|9|1250|inv_scroll_03
-251467|Plans: Thorium Poleaxe|3|9|5000|inv_scroll_03
+251467|도면: 토륨 도끼장창|3|9|5000|inv_scroll_03
 251468|Plans: Bold Dirk|3|9|25000|inv_scroll_03
 251469|Plans: Stormcarver|3|9|20000|inv_scroll_03
 251470|Plans: Bagh Nakh|3|9|20000|inv_scroll_03
@@ -19165,7 +19165,7 @@
 251760|Plans: Earthweaver's Adaptive Links|3|9|0|inv_scroll_04
 251761|Plans: Earthweaver's Adaptive Waistguard|3|9|0|inv_scroll_04
 251780|Rabbit Carcass|1|12|0|inv_misc_food_132_meat
-251781|Head Scratcher's Scratchers|1|12|0|inv_misc_bearclaw
+251781|머리 긁개의 긁개|1|12|0|inv_misc_bearclaw
 251900|Thendal Grove Gift Voucher|1|12|0|inv_misc_gift_01
 251917|Falorne's Homemade Tart|1|0|1|inv_cooking_80_ravenberrytart
 251918|마른 우르세라 발톱|1|12|0|ability_druid_maul
@@ -19458,10 +19458,10 @@
 252840|Pattern: Skirmisher's Leather Gloves|3|9|875|inv_scroll_06
 252841|Pattern: Skycaller's Leather Gloves|3|9|875|inv_scroll_06
 252842|Pattern: Mender's Leather Gloves|3|9|875|inv_scroll_06
-252843|Pattern: Prowler's Leather Shoes|3|9|1125|inv_scroll_06
+252843|도안: 배회자의 가죽 신발|3|9|1125|inv_scroll_06
 252844|도안: 잠행자의 가죽 신발|3|9|1125|inv_scroll_06
 252845|도안: 감시관의 가죽 신발|3|9|1125|inv_scroll_06
-252846|Pattern: Skycaller's Leather Shoes|3|9|1125|inv_scroll_06
+252846|도안: 하늘소환사의 가죽 신발|3|9|1125|inv_scroll_06
 252847|도안: 치유사의 가죽 신발|3|9|1125|inv_scroll_06
 252848|Pattern: Prowler's Leather Shoulders|3|9|1050|inv_scroll_06
 252849|Pattern: Skulker's Leather Shoulder|3|9|1050|inv_scroll_06
@@ -19473,46 +19473,46 @@
 252855|Pattern: Warden's Leather Bracers|3|9|1125|inv_scroll_06
 252856|Pattern: Skycaller's Leather Bracers|3|9|1125|inv_scroll_06
 252857|Pattern: Mender's Leather Bracers|3|9|1125|inv_scroll_06
-252858|Pattern: Tooled Leather Belt|2|9|3000|inv_scroll_06
+252858|도안: 무늬새김 가죽 허리띠|2|9|3000|inv_scroll_06
 252859|도안: 푸른 고급가죽 신발|2|9|3000|inv_scroll_06
 252860|Pattern: Prowler's Leather Boots|3|9|1175|inv_scroll_06
 252861|Pattern: Skulker's Leather Boots|3|9|1175|inv_scroll_06
 252862|Pattern: Warden's Leather Boots|3|9|1175|inv_scroll_06
 252863|Pattern: Skycaller's Leather Boots|3|9|1175|inv_scroll_06
 252864|Pattern: Mender's Leather Boots|3|9|1175|inv_scroll_06
-252865|Pattern: Tooled Leather Boots|2|9|3000|inv_scroll_06
-252866|Pattern: Blue Suede Gloves|2|9|3000|inv_scroll_06
-252867|Pattern: Prowler's Leather Gauntlets|3|9|4000|inv_scroll_06
+252865|도안: 무늬새김 가죽 장화|2|9|3000|inv_scroll_06
+252866|도안: 푸른 고급가죽 장갑|2|9|3000|inv_scroll_06
+252867|도안: 배회자의 가죽 건틀릿|3|9|4000|inv_scroll_06
 252868|도안: 잠행자의 가죽 건틀릿|3|9|4000|inv_scroll_06
-252869|Pattern: Warden's Leather Gauntlets|3|9|4000|inv_scroll_06
-252870|Pattern: Skycaller's Leather Gauntlets|3|9|4000|inv_scroll_06
-252871|Pattern: Mender's Leather Gauntlets|3|9|4000|inv_scroll_06
+252869|도안: 감시관의 가죽 건틀릿|3|9|4000|inv_scroll_06
+252870|도안: 하늘소환사의 가죽 건틀릿|3|9|4000|inv_scroll_06
+252871|도안: 치유사의 가죽 건틀릿|3|9|4000|inv_scroll_06
 252872|Pattern: Prowler's Leather Waistguard|3|9|1250|inv_scroll_06
 252873|Pattern: Skulker's Leather Waistguard|3|9|1250|inv_scroll_06
 252874|Pattern: Warden's Leather Waistguard|3|9|1250|inv_scroll_06
 252875|Pattern: Skycaller's Leather Waistguard|3|9|1250|inv_scroll_06
 252876|Pattern: Mender's Leather Waistguard|3|9|1250|inv_scroll_06
 252877|Pattern: Tooled Leather Armor|2|9|25000|inv_scroll_06
-252878|Pattern: Blue Suede Pants|2|9|5000|inv_scroll_06
-252879|Pattern: Wicked Leather Boots|2|9|5000|inv_scroll_06
+252878|도안: 푸른 고급가죽 바지|2|9|5000|inv_scroll_06
+252879|도안: 악의의 가죽 장화|2|9|5000|inv_scroll_06
 252880|Pattern: Tooled Leather Gauntlets|2|9|5000|inv_scroll_06
 252881|Pattern: Blue Suede Shoulders|2|9|5000|inv_scroll_06
-252882|Pattern: Tooled Leather Crown|2|9|5500|inv_scroll_06
-252883|Pattern: Blue Suede Armor|2|9|5500|inv_scroll_06
+252882|도안: 무늬새김 가죽 왕관|2|9|5500|inv_scroll_06
+252883|도안: 푸른 고급가죽 갑옷|2|9|5500|inv_scroll_06
 252884|Pattern: Wicked Leather Shoulders|2|9|6250|inv_scroll_06
-252885|Pattern: Tooled Leather Bracers|2|9|6250|inv_scroll_06
-252886|Pattern: Blue Suede Belt|2|9|6250|inv_scroll_06
+252885|도안: 무늬새김 가죽 팔보호구|2|9|6250|inv_scroll_06
+252886|도안: 푸른 고급가죽 허리띠|2|9|6250|inv_scroll_06
 252887|Pattern: Tooled Leather Epaulets|2|9|7500|inv_scroll_06
-252888|Pattern: Blue Suede Bracers|2|9|7500|inv_scroll_06
+252888|도안: 푸른 고급가죽 팔보호구|2|9|7500|inv_scroll_06
 252889|Pattern: Tooled Leather Pants|2|9|7500|inv_scroll_06
-252890|Pattern: Blue Suede Hat|2|9|7500|inv_scroll_06
-252891|Pattern: Living Crown|4|9|7500|inv_scroll_06
-252892|Pattern: Dawn Armor|4|9|7500|inv_scroll_06
-252893|Pattern: Timbermaw Tunic|4|9|7500|inv_scroll_06
+252890|도안: 푸른 고급가죽 모자|2|9|7500|inv_scroll_06
+252891|도안: 살아있는 왕관|4|9|7500|inv_scroll_06
+252892|도안: 여명의 갑옷|4|9|7500|inv_scroll_06
+252893|도안: 나무구렁 튜닉|4|9|7500|inv_scroll_06
 252894|Pattern: Warbear Helm|4|9|7500|inv_scroll_06
-252895|Pattern: Ironfeather Leggings|4|9|7500|inv_scroll_06
+252895|도안: 무쇠깃털 다리보호구|4|9|7500|inv_scroll_06
 252896|도안: 추적자의 쇠사슬 장화|3|9|1125|inv_scroll_06
-252897|Pattern: Skycaller's Mail Boots|3|9|1125|inv_scroll_06
+252897|도안: 하늘소환사의 쇠사슬 장화|3|9|1125|inv_scroll_06
 252898|도안: 척후병의 쇠사슬 장화|3|9|1125|inv_scroll_06
 252899|도안: 치유사의 쇠사슬 장화|3|9|1125|inv_scroll_06
 252900|Pattern: Stalker's Mail Shoulders|3|9|1050|inv_scroll_06
@@ -19524,50 +19524,50 @@
 252906|Pattern: Skirmisher's Mail Bracers|3|9|1125|inv_scroll_06
 252907|Pattern: Mender's Mail Bracers|3|9|1125|inv_scroll_06
 252908|Pattern: Supple Scorpid Boots|2|9|3000|inv_scroll_06
-252909|Pattern: Charged Scorpid Belt|2|9|3000|inv_scroll_06
+252909|도안: 충전된 전갈 허리띠|2|9|3000|inv_scroll_06
 252910|Pattern: Stalker's Mail Sabatons|3|9|1175|inv_scroll_06
 252911|Pattern: Skycaller's Mail Sabatons|3|9|1175|inv_scroll_06
 252912|Pattern: Skirmisher's Mail Sabatons|3|9|1175|inv_scroll_06
 252913|Pattern: Mender's Mail Sabatons|3|9|1175|inv_scroll_06
 252914|도안: 유연한 전갈 다리보호구|2|9|3000|inv_scroll_06
 252915|도안: 충전된 전갈 투구|2|9|3000|inv_scroll_06
-252916|Pattern: Supple Scorpid Bracers|2|9|4000|inv_scroll_06
+252916|도안: 유연한 전갈 팔보호구|2|9|4000|inv_scroll_06
 252917|Pattern: Charged Scorpid Shoulders|2|9|4000|inv_scroll_06
-252918|Pattern: Stalker's Mail Gauntlets|3|9|4000|inv_scroll_06
-252919|Pattern: Skycaller's Mail Gauntlets|3|9|4000|inv_scroll_06
-252920|Pattern: Skirmisher's Mail Gauntlets|3|9|4000|inv_scroll_06
-252921|Pattern: Mender's Mail Gauntlets|3|9|4000|inv_scroll_06
+252918|도안: 추적자의 쇠사슬 건틀릿|3|9|4000|inv_scroll_06
+252919|도안: 하늘소환사의 쇠사슬 건틀릿|3|9|4000|inv_scroll_06
+252920|도안: 척후병의 쇠사슬 건틀릿|3|9|4000|inv_scroll_06
+252921|도안: 치유사의 쇠사슬 건틀릿|3|9|4000|inv_scroll_06
 252922|Pattern: Stalker's Mail Belt|3|9|1250|inv_scroll_06
 252923|Pattern: Skycaller's Mail Belt|3|9|1250|inv_scroll_06
 252924|Pattern: Skirmisher's Mail Belt|3|9|1250|inv_scroll_06
 252925|Pattern: Mender's Mail Belt|3|9|1250|inv_scroll_06
-252926|Pattern: Supple Scorpid Shoulders|2|9|5000|inv_scroll_06
-252927|Pattern: Charged Scorpid Bracers|2|9|5000|inv_scroll_06
-252928|Pattern: Heavy Scorpid Boots|2|9|5000|inv_scroll_06
-252929|Pattern: Supple Scorpid Belt|2|9|5000|inv_scroll_06
-252930|Pattern: Charged Scorpid Gauntlets|2|9|5000|inv_scroll_06
-252931|Pattern: Supple Scorpid Helm|2|9|5000|inv_scroll_06
-252932|Pattern: Charged Scorpid Vest|2|9|5000|inv_scroll_06
+252926|도안: 유연한 전갈 어깨보호구|2|9|5000|inv_scroll_06
+252927|도안: 충전된 전갈 팔보호구|2|9|5000|inv_scroll_06
+252928|도안: 두꺼운 전갈 장화|2|9|5000|inv_scroll_06
+252929|도안: 유연한 전갈 허리띠|2|9|5000|inv_scroll_06
+252930|도안: 충전된 전갈 건틀릿|2|9|5000|inv_scroll_06
+252931|도안: 유연한 전갈 투구|2|9|5000|inv_scroll_06
+252932|도안: 충전된 전갈 조끼|2|9|5000|inv_scroll_06
 252933|Pattern: Supple Scorpid Vest|2|9|25000|inv_scroll_06
-252934|Pattern: Charged Scorpid Leggings|2|9|6250|inv_scroll_06
-252935|Pattern: Supple Scorpid Sabatons|2|9|7500|inv_scroll_06
+252934|도안: 충전된 전갈 다리보호구|2|9|6250|inv_scroll_06
+252935|도안: 유연한 전갈 발덮개|2|9|7500|inv_scroll_06
 252936|Pattern: Charged Scorpid Boots|2|9|7500|inv_scroll_06
-252937|Pattern: Red Dragonscale Leggings|4|9|7500|inv_scroll_06
-252938|Pattern: Blue Dragonscale Helm|4|9|7500|inv_scroll_06
-252939|Pattern: Black Dragonscale Helm|4|9|7500|inv_scroll_06
-252940|Pattern: Pristine Scorpid Leggings|4|9|7500|inv_scroll_06
+252937|도안: 붉은용비늘 다리보호구|4|9|7500|inv_scroll_06
+252938|도안: 푸른용비늘 투구|4|9|7500|inv_scroll_06
+252939|도안: 검은용비늘 투구|4|9|7500|inv_scroll_06
+252940|도안: 온전한 전갈 다리보호구|4|9|7500|inv_scroll_06
 252941|Pattern: Mystic Rugged Armor Kit|2|9|1175|inv_scroll_06
 252942|Pattern: Forceful Rugged Armor Kit|2|9|1375|inv_scroll_06
 252948|정화된 지옥 독초|1|12|0|inv_collections_armor_flowerbracelet_a_01
 253017|Corrupted Felbloom|1|12|0|inv_collections_armor_flowerbracelet_b_01
 253152|Aonda's Written Report|1|12|0|inv_letter_13
-253239|Azgalor's Ashes|1|12|0|inv_misc_dust_02
+253239|아즈갈로의 재|1|12|0|inv_misc_dust_02
 253247|Banner of Ironforge|1|12|0|inv_shield_1h_ironforge_c_01
-253249|Horde Flag|1|12|0|inv_bannerpvp_01
+253249|호드 깃발|1|12|0|inv_bannerpvp_01
 253258|The Hum Gun|1|12|0|inv_weapon_rifle_19
 253259|Cool Heat|1|15|600|spell_fire_windsofwoe
 253260|Miniature Morphologic Mimic Encabulator|1|15|600|spell_magic_polymorphrabbit
-253341|Hyjal Owl Feather|1|12|0|inv_feather_03
+253341|하이잘 올빼미 깃털|1|12|0|inv_feather_03
 253378|Tenn's Road-Worn Flute|2|15|0|8xp_vulperaflute
 253391|Test Reagent Bag|1|1|5000|inv_misc_bag_30
 253591|잘 익은 폭풍사과|1|12|0|inv_misc_food_43
@@ -19603,7 +19603,7 @@
 253903|세공된 비단결 화장복|3|4|342
 253904|도안: 세공된 비단결 화장복|3|9|100|inv_scroll_03
 253905|세공된 불꽃 화장복|3|4|345
-253906|Pattern: Filigreed Flame Gown|3|9|100|inv_scroll_03
+253906|도안: 세공된 불꽃 화장복|3|9|100|inv_scroll_03
 253907|세공된 그림자 화장복|3|4|347
 253908|도안: 세공된 그림자 화장복|3|9|100|inv_scroll_03
 253909|세공된 진줏빛 화장복|3|4|353
@@ -19697,7 +19697,7 @@
 253997|Shining Leggings|3|4|2155
 253998|Pattern: Shining Leggings|3|9|625|inv_scroll_03
 253999|Earthen Leggings|2|4|2990
-254000|Pattern: Earthen Leggings|2|9|275|inv_scroll_03
+254000|도안: 대지의 다리보호구|2|9|275|inv_scroll_03
 254001|금박 끌신|3|4|1356
 254002|Pattern: Gilded Slippers|3|9|275|inv_scroll_03
 254003|부글거리는 끌신|3|4|1365
@@ -19713,11 +19713,11 @@
 254013|대지의 비단 끌신|2|4|2351
 254014|Pattern: Earthen Silk Slippers|2|9|295|inv_scroll_03
 254015|Earthen Silk Hood|2|4|2675
-254016|Pattern: Earthen Silk Hood|2|9|315|inv_scroll_03
+254016|도안: 대지의 비단 두건|2|9|315|inv_scroll_03
 254017|Earthen Silk Gloves|2|4|2095
 254018|도안: 대지의 비단 장갑|2|9|355|inv_scroll_03
 254019|Earthen Silk Cuffs|2|4|2279
-254020|Pattern: Earthen Silk Cuffs|2|9|375|inv_scroll_03
+254020|도안: 대지의 비단 소매장식|2|9|375|inv_scroll_03
 254021|Gilded Handwraps|3|4|2754
 254022|Pattern: Gilded Handwraps|3|9|375|inv_scroll_03
 254023|Frothing Handwraps|3|4|2773
@@ -19731,7 +19731,7 @@
 254031|Radiant Handwraps|3|4|2656
 254032|Pattern: Radiant Handwraps|3|9|825|inv_scroll_03
 254033|Earthen Silk Shoulders|2|4|3613
-254034|Pattern: Earthen Silk Shoulders|2|9|375|inv_scroll_03
+254034|도안: 대지의 비단 어깨보호구|2|9|375|inv_scroll_03
 254035|Mageweave Reagent Bag|1|1|200|inv_misc_bag_01
 254036|Pattern: Mageweave Reagent Bag|2|9|950|inv_scroll_03
 254037|금박 장식끈|3|4|1995
@@ -19739,13 +19739,13 @@
 254039|부글거리는 장식끈|3|4|2009
 254040|도안: 부글거리는 장식끈|3|9|1500|inv_scroll_03
 254041|불타는 장식끈|3|4|2023
-254042|Pattern: Fiery Cord|3|9|1500|inv_scroll_03
+254042|도안: 불타는 장식끈|3|9|1500|inv_scroll_03
 254043|검은 장식끈|3|4|2038
 254044|도안: 검은 장식끈|3|9|1500|inv_scroll_03
 254045|황금 장식끈|3|4|1857
 254046|도안: 황금 장식끈|3|9|1500|inv_scroll_03
 254047|찬란하게 빛나는 장식끈|3|4|1923
-254048|Pattern: Radiant Cord|3|9|1500|inv_scroll_03
+254048|도안: 찬란하게 빛나는 장식끈|3|9|1500|inv_scroll_03
 254049|Nethergeld Shoulders|3|4|6779
 254050|Pattern: Nethergeld Shoulders|3|9|975|inv_scroll_03
 254051|Netherfroth Shoulders|3|4|6828
@@ -19771,11 +19771,11 @@
 254071|Netherlight Cuffs|3|4|5628
 254072|Pattern: Netherlight Cuffs|3|9|1025|inv_scroll_03
 254073|Ghostweave Cord|2|4|5359
-254074|Pattern: Ghostweave Cord|2|9|3000|inv_scroll_03
+254074|도안: 유령매듭 장식끈|2|9|3000|inv_scroll_03
 254075|Earthenweave Gloves|2|4|5398
-254076|Pattern: Earthenweave Gloves|2|9|3000|inv_scroll_03
+254076|도안: 토양매듭 장갑|2|9|3000|inv_scroll_03
 254077|Earthenweave Cord|2|4|5437
-254078|Pattern: Earthenweave Cord|2|9|3000|inv_scroll_03
+254078|도안: 토양매듭 장식끈|2|9|3000|inv_scroll_03
 254079|Runecloth Reagent Bag|1|1|200|inv_misc_bag_01
 254080|Pattern: Runecloth Reagent Bag|2|9|1075|inv_scroll_03
 254081|Gilded Waistcord|3|4|6149
@@ -19791,19 +19791,19 @@
 254091|Radiant Waistcord|3|4|6383
 254092|Pattern: Radiant Waistcord|3|9|1075|inv_scroll_03
 254093|Earthenweave Boots|2|4|9030
-254094|Pattern: Earthenweave Boots|2|9|3500|inv_scroll_03
+254094|도안: 토양매듭 장화|2|9|3500|inv_scroll_03
 254095|금박 장갑|3|4|3958
-254096|Pattern: Gilded Gloves|3|9|4000|inv_scroll_03
+254096|도안: 금박 장갑|3|9|4000|inv_scroll_03
 254097|부글거리는 장갑|3|4|3606
-254098|Pattern: Frothing Gloves|3|9|4000|inv_scroll_03
+254098|도안: 부글거리는 장갑|3|9|4000|inv_scroll_03
 254099|불타는 장갑|3|4|3634
 254100|도안: 불타는 장갑|3|9|4000|inv_scroll_03
 254101|검은 장갑|3|4|3662
-254102|Pattern: Black Gloves|3|9|4000|inv_scroll_03
+254102|도안: 검은 장갑|3|9|4000|inv_scroll_03
 254103|황금 장갑|3|4|3690
-254104|Pattern: Golden Gloves|3|9|4000|inv_scroll_03
+254104|도안: 황금 장갑|3|9|4000|inv_scroll_03
 254105|찬란하게 빛나는 장갑|3|4|3717
-254106|Pattern: Radiant Gloves|3|9|4000|inv_scroll_03
+254106|도안: 찬란하게 빛나는 장갑|3|9|4000|inv_scroll_03
 254107|Gilded Sandals|3|4|11236
 254108|Pattern: Gilded Sandals|3|9|1175|inv_scroll_03
 254109|Frothing Sandals|3|4|11319
@@ -19817,27 +19817,27 @@
 254117|Radiant Sandals|3|4|10816
 254118|Pattern: Radiant Sandals|3|9|1175|inv_scroll_03
 254119|Earthenweave Mantle|2|4|10205
-254120|Pattern: Earthenweave Mantle|2|9|5000|inv_scroll_03
+254120|도안: 토양매듭 어깨덧옷|2|9|5000|inv_scroll_03
 254121|Earthenweave Vest|2|4|15262
-254122|Pattern: Earthenweave Vest|2|9|6250|inv_scroll_03
+254122|도안: 토양매듭 조끼|2|9|6250|inv_scroll_03
 254123|Runecloth Cuffs|2|4|7688
 254124|Pattern: Runecloth Cuffs|2|9|25000|inv_scroll_03
 254125|Earthenweave Leggings|2|4|14756
-254126|Pattern: Earthenweave Leggings|2|9|6250|inv_scroll_03
+254126|도안: 토양매듭 다리보호구|2|9|6250|inv_scroll_03
 254127|Ghostweave Mantle|2|4|12020
-254128|Pattern: Ghostweave Mantle|2|9|6250|inv_scroll_03
+254128|도안: 유령매듭 어깨덧옷|2|9|6250|inv_scroll_03
 254129|Ghostweave Boots|2|4|12714
 254130|Pattern: Ghostweave Boots|2|9|7500|inv_scroll_03
 254131|Earthenweave Cuffs|2|4|8536
-254132|Pattern: Earthenweave Cuffs|2|9|7500|inv_scroll_03
+254132|도안: 토양매듭 소매장식|2|9|7500|inv_scroll_03
 254133|Mooncloth Reagent Bag|1|1|200|inv_misc_bag_01
 254134|Pattern: Mooncloth Reagent Bag|2|9|0|inv_scroll_03
 254135|Ghostweave Hood|2|4|13637
-254136|Pattern: Ghostweave Hood|2|9|7500|inv_scroll_03
+254136|도안: 유령매듭 두건|2|9|7500|inv_scroll_03
 254137|Earthenweave Crown|2|4|12426
 254138|Pattern: Earthenweave Crown|2|9|7500|inv_scroll_03
 254139|Bottomless Reagent Bag|1|1|200|inv_misc_bag_01
-254140|Pattern: Bottomless Reagent Bag|2|9|7500|inv_scroll_03
+254140|도안: 끝없는 재료 가방|2|9|7500|inv_scroll_03
 254378|괴성조 갈퀴발톱|1|12|0|inv_misc_raptortalon
 254392|정복자의 투구|1|12|0|inv_helmet_104
 254432|조각한 켄타우로스 토템|2|15|0|trade_archaeology_vrykul_runestick
@@ -19852,25 +19852,25 @@
 254553|Extra-Destructive Explosives|1|12|0|inv_misc_bomb_05
 254562|Quest Item Placeholder|1|12|0|inv_box_01
 254584|Index Esoteria|1|12|0|misc_torgast_theboxofmanythings
-254663|Gently Cursed Bone|1|12|0|inv_misc_bone_01
+254663|가벼운 저주를 받은 뼈|1|12|0|inv_misc_bone_01
 254676|수상한 공업용 보급품|1|12|0|inv_eng_crate
 254679|Stillwind String|0|2|75746|inv_weapon_bow_08
 254680|Twin's Pact|0|2|4|inv_staff_97
-254681|Pattern: Stormcloth Pants|2|9|1375|inv_scroll_03
-254682|Pattern: Stormcloth Gloves|2|9|1375|inv_scroll_03
-254683|Pattern: Stormcloth Vest|2|9|1500|inv_scroll_03
-254684|Pattern: Stormcloth Headband|2|9|1875|inv_scroll_03
-254685|Pattern: Stormcloth Shoulders|2|9|2000|inv_scroll_03
-254686|Pattern: Stormcloth Boots|2|9|2125|inv_scroll_03
+254681|도안: 폭풍매듭 바지|2|9|1375|inv_scroll_03
+254682|도안: 폭풍매듭 장갑|2|9|1375|inv_scroll_03
+254683|도안: 폭풍매듭 조끼|2|9|1500|inv_scroll_03
+254684|도안: 폭풍매듭 머리띠|2|9|1875|inv_scroll_03
+254685|도안: 폭풍매듭 어깨보호구|2|9|2000|inv_scroll_03
+254686|도안: 폭풍매듭 장화|2|9|2125|inv_scroll_03
 254687|Spire of Astral Awakening|0|2|2|inv_stave_2h_pvp400_c_01
-254692|Staff of Ohk'zi|1|12|0|inv_staff_11
+254692|오크지의 지팡이|1|12|0|inv_staff_11
 254695|Fel-Tainted Remains|1|12|0|inv_obliterum_ash
 254696|Reverence|0|2|0|inv_staff_30
 254779|A'sharahm, the Roiling Tempest|2|2|326|inv_sword_1h_arakkoa_c_02
 254780|Huge Feather|1|12|0|inv_feather_11
 254840|Imbued Tears|1|12|0|inv_misc_gem_sapphire_03
 254841|돌껍질|1|12|0|inv_weapon_shortblade_09
-254842|Well Cursed Bone|1|12|0|inv_misc_bone_03
+254842|잘 저주받은 뼈|1|12|0|inv_misc_bone_03
 254859|Vicious Hook Talon|1|12|0|ability_druid_disembowel
 254870|Rudimentary Necromancy Staff|1|12|0|inv_staff_06
 254871|Bloody Note|1|12|0|inv_misc_notefolded2b
@@ -19917,7 +19917,7 @@
 256057|드레니시스트 수정|1|12|0|inv_misc_gem_crystalcut_01
 256058|우텍의 지팡이|1|12|0|inv_staff_10
 256061|우텍의 드레니시스트 지팡이|1|12|0|inv_staff_07
-256892|Stolen Supplies|1|12|0|inv_crate_05
+256892|도난당한 보급품|1|12|0|inv_crate_05
 256935|Simple Leather Satchel|1|1|250|inv_misc_bag_horadricsatchel
 257103|(DNT) Trophy Axe REUSE|0|12|2|inv_axe_01
 257107|괴성조 어미의 머리|1|12|0|inv_dragonhawk2_cyan
@@ -19975,7 +19975,7 @@
 257945|훔친 바람석|1|12|0|flightstone-blue
 258051|Spittle|0|15|250|inv_misc_slime_02
 258296|대지의 노래 물병|2|12|0|ability_mage_conjurefoodrank12
-258323|Missing Mail|1|12|0|inv_misc_note_01
+258323|잃어버린 우편|1|12|0|inv_misc_note_01
 258526|Flight Log|1|7|0|inv_misc_book_09
 258530|행운의 미끼|1|12|0|inv_fishing_lure_worm
 258661|우텍의 드레니시스트 지팡이|1|12|0|inv_staff_07
@@ -19986,17 +19986,17 @@
 258773|Broken Dart Trap|1|12|0|inv_weapon_crossbow_01
 258774|기마시의 연구 결과|1|12|0|inv_scroll_13
 258882|Worn Greatsword|1|2|20|inv_sword_2h_blood_b_01
-259226|Spectral Iron Ore|1|12|0|inv_ore_ghostiron
+259226|망령무쇠 광석|1|12|0|inv_ore_ghostiron
 259229|Vindael's Spectral Pickaxe|1|12|0|inv_axe_1h_6miningpick
 259268|Bag of Thorn Seeds|1|12|0|inv_misc_coinbag12
 259357|불타는 쐐기돌|1|15|0|inv_elemental_crystal_fire
 259460|Shield, Lordaeron Guard|0|4|1|inv_shield_05
-259461|Partially Digested Collar|1|15|0|inv_jewelry_necklace_21
+259461|반쯤 소화된 목줄|1|15|0|inv_jewelry_necklace_21
 259846|Wide-Brimmed Fishing Hat|2|4|3396
 259890|심해 방수장화|2|4|979|inv_boots_05
 259891|베르둔의 믿음직한 소총|2|2|11026
 259892|Feardred's Cleansed Amulet|2|4|5396|inv_jewelry_amulet_07
-259893|Corpsefeeder's Carapace|1|15|0|inv_qiraj_carapaceoldgod
+259893|시체먹보의 갑각|1|15|0|inv_qiraj_carapaceoldgod
 259990|Tusk Ring|0|15|3|inv_misc_primitive_ring08
 260166|Rageroar's Best Club|2|2|37833
 260167|Adventurer's Lost Boots|2|4|4200
@@ -20018,7 +20018,7 @@
 260196|Belt of Shadows|2|4|6010|inv_belt_37b
 260201|명가의 기억 수정|2|4|8982
 260205|Highborne Research Tablet|2|4|21612|inv_misc_stonetablet_10
-260207|Staff of Archmage Selwyn|2|2|31666|inv_staff_07
+260207|대마법사 셀윈의 지팡이|2|2|31666|inv_staff_07
 260208|Prelate's Orb|2|4|8982
 260209|Truesong's Hammer|2|2|30144
 260210|A Bigger Shield|3|4|21163
@@ -20032,9 +20032,9 @@
 260218|악인의 종말|3|4|21960|inv_jewelry_ring_66
 260219|의장 고리|3|4|22039|inv_jewelcrafting_70_lvlupring_purple
 260236|Scribbled Directions to Sulfur Vents|1|0|0|inv_misc_scrollunrolled01b
-260237|Virulent Blood of Agamaggan|1|12|0|inv_potion_08
+260237|아감마간의 악성 핏덩이|1|12|0|inv_potion_08
 260244|Benevolent Bouquet|2|12|0|inv_offhand_1h_creepybouquet_b_01
-260245|Vibrant Flower|2|12|0|inv_misc_herb_02
+260245|생생한 꽃|2|12|0|inv_misc_herb_02
 260247|Forlorn Necklace|1|15|0|inv_jewelry_necklace_zulgurub_02
 260307|Hyjal Postal Satchel|1|1|5000|inv_misc_bag_18
 260308|하이잘 우편 걸쇠|2|4|111303|inv_misc_herb_gromsbloodleaf
@@ -20064,7 +20064,7 @@
 260704|Polished Bronze Safety Goggles|0|4|722|inv_helmet_47
 260784|SAF-T Tabs|1|7|4|inv_misc_punchcards_white
 260792|SAF-T Dynamite|1|0|75|inv_misc_bomb_06
-260793|SAF-T Copper Bomb|1|0|60|inv_misc_bomb_09
+260793|안전-제일 구리 폭탄|1|0|60|inv_misc_bomb_09
 260794|EZ-Thro Wrap|1|7|150|inv_misc_giftwrap_03
 260795|EZ-Thro Copper Bomb XL|1|0|175|inv_misc_bomb_01
 260796|No Slip SAF-T Padding|1|7|200|inv_misc_leatherscrap_11
@@ -20115,10 +20115,10 @@
 262765|Azeroth Commerce Authority Tabard|1|4|12500
 262766|Reins of the Pack Kodo|4|15|0|ability_mount_kodo_03
 262801|Barkskin Satchel|2|1|6575|inv_misc_bag_01
-262802|Moonveil Moss|1|12|0|inv_misc_herb_gravemoss
+262802|달빛장막 이끼|1|12|0|inv_misc_herb_gravemoss
 262803|땅굴 딱정벌레 조각|1|12|0|inv_misc_ahnqirajtrinket_01
-262816|Intact Owl Body|1|12|0|ability_hunter_pet_owl
-262818|Bear Berries|1|12|0|inv_misc_food_43
+262816|온전한 올빼미 사체|1|12|0|ability_hunter_pet_owl
+262818|곰 열매|1|12|0|inv_misc_food_43
 262887|Sealed Apprentice's Writ|3|0|0|inv_misc_note_02
 262888|봉인된 수습 제작자의 증서|3|0|0|inv_misc_note_02
 262889|봉인된 숙련 제작자의 증서|3|0|0|inv_misc_note_02
@@ -20133,12 +20133,12 @@
 263015|하늘선견자의 바지|2|4|9|inv_pant_armor_skybornec60_d_01
 263016|정찰대 순찰자의 다리보호구|2|4|13|inv_pant_leather_skybornec60_b_02
 263017|센달 감시자의 다리보호구|2|4|14|inv_pant_mail_skybornec60_b_01
-263028|Enchanted Harpy Amulet|1|12|0|inv_jewelry_amulet_05
+263028|마력 깃든 하피 아뮬렛|1|12|0|inv_jewelry_amulet_05
 263029|Empty Waterskin|1|12|0|inv_drink_waterskin_10
 263030|Filled Hyjal Waterskin|1|12|0|inv_drink_waterskin_09
 263183|Sharp Ursera Tooth|0|15|47|inv_misc_tootha_01
 263184|Chipped Ursera Bone|0|15|18|inv_misc_bone_01
-263227|Thorn Seed|1|12|0|inv_misc_thornnecklace
+263227|가시 씨앗|1|12|0|inv_misc_thornnecklace
 263305|Windshaped Shield|2|4|94|inv_shield_1h_skybornec60_b_01
 263306|한밤발톱 장갑|2|4|47|inv_glove_leather_skybornec60_b_02
 263307|Shadowgale Pants|2|4|119|inv_pant_cloth_skybornec60_b_01
@@ -20189,14 +20189,14 @@
 263434|Winged Beast Staff|2|2|302|inv_staff_2h_skybornec60_b_01
 263435|Mark of Urs'endris|2|4|0|talentspec_druid_feral_bear
 263436|Firestorm Totem|2|4|0|spell_fire_totemofwrath
-263439|Deadwood Tribal Beads|1|12|200|inv_jewelcrafting_dragonseye02
+263439|마른가지 부족 구슬|1|12|200|inv_jewelcrafting_dragonseye02
 263491|섀도송 가문 인장|1|12|0|inv_10_dungeonjewelry_titan_ring_1_color4
 263493|히포그리프 솜털|1|12|0|inv_icon_feather03c
 263509|Skywall Souffle|1|0|100|inv_misc_food_cooked_fishcake
 263511|Recipe: Skywall Souffle|1|9|50|inv_scroll_03
 263512|Pincer Bites|1|0|100|inv_misc_claw_deepcrab_purple
 263513|Recipe: Pincer Bites|1|9|50|inv_scroll_03
-263930|Farholde Scouting Report|1|12|0|inv_letter_15
+263930|파홀드 정찰 보고서|1|12|0|inv_letter_15
 263931|Crudely Fashioned Report|1|12|0|inv_leatherworking_90_leatherhide
 263935|엘루나르 긴지팡이|2|2|601|inv_staff_08
 263936|바람벼림 단도|2|2|501|inv_knife_1h_skybornec60_b_01
@@ -20365,12 +20365,12 @@
 264207|Schematic: SAF-T Bronze Bomb|1|9|375|inv_scroll_03
 264208|Schematic: SAF-T Jumbo Dynamite|1|9|450|inv_scroll_03
 264209|Schematic: SAF-T Bell|1|9|875|inv_scroll_03
-264210|Schematic: Shafety Sheep|1|9|500|inv_scroll_03
+264210|설계도: 안전제일 양|1|9|500|inv_scroll_03
 264211|Schematic: EZ-Thro Fireproof Fuse|1|9|950|inv_scroll_03
-264212|Schematic: EZ-Thro Bronze Mortar|1|9|600|inv_scroll_03
+264212|설계도: 초보자용 청동 막자사발|1|9|600|inv_scroll_03
 264213|Schematic: EZ-Thro Grenade|1|9|675|inv_scroll_03
-264214|Schematic: SAF-T Casing|1|9|800|inv_scroll_03
-264215|Schematic: SAF-T Bomb|1|9|800|inv_scroll_03
+264214|설계도: 안전-제일 외피|1|9|800|inv_scroll_03
+264215|설계도: 안전-제일 폭탄|1|9|800|inv_scroll_03
 264216|Schematic: Emergency Field Cloak|1|9|1125|inv_scroll_03
 264217|Schematic: Compact Critter Carrier|1|9|1125|inv_scroll_03
 264218|Schematic: EZ-Thro Tru-Trigger|1|9|950|inv_scroll_03
@@ -20379,14 +20379,14 @@
 264221|Schematic: Gnomish Army Knife|1|9|1250|inv_scroll_03
 264222|Schematic: Loot-A-Rang|1|9|1375|inv_scroll_03
 264223|Schematic: SAF-T Tube|1|9|4000|inv_scroll_03
-264224|Schematic: SAF-T Clever Dynamite|1|9|4000|inv_scroll_03
+264224|설계도: 안전-제일 총명 다이너마이트|1|9|4000|inv_scroll_03
 264225|Schematic: EZ-Thro Shell|1|9|5000|inv_scroll_03
 264226|Schematic: EZ-Thro Thorium Grenade|1|9|5000|inv_scroll_03
 264227|Schematic: EZ-Thro Dark Bomb|1|9|6000|inv_scroll_03
-264228|Schematic: EZ-Thro Mana Bomb|1|9|6000|inv_scroll_03
-264229|Schematic: EZ-Thro Field Transporter: Gadgetzan|1|9|6000|inv_scroll_03
-264230|Schematic: SAF-T Emergency Ripper: Everlook|1|9|6000|inv_scroll_03
-264231|Schematic: EZ and SAF Field Transporter: Mt. Hyjal|1|9|6000|inv_scroll_03
+264228|설계도: 초보자용 마나 폭탄|1|9|6000|inv_scroll_03
+264229|설계도: 초보자용 야전 순간이동기: 가젯잔|1|9|6000|inv_scroll_03
+264230|설계도: 초보자용 비상 분할기: 눈망루 마을|1|9|6000|inv_scroll_03
+264231|설계도: 초보자용 & 안전-제일 야전 순간이동기: 하이잘 산|1|9|6000|inv_scroll_03
 264232|Schematic: Ultrasafe Rechargeable Battery|1|9|1500|inv_scroll_03
 264233|Schematic: Dimensional Transporter: Mt. Hyjal|1|9|25000|inv_scroll_03
 264234|Schematic: Gnomish Poultryizer|1|9|1500|inv_scroll_03
@@ -20397,8 +20397,8 @@
 264239|Schematic: EZ-Thro Magnetic Displacer|1|9|6000|inv_scroll_03
 264240|Schematic: SAF-T Teleport|1|9|6000|inv_scroll_03
 264356|얼음발톱 곰 펜던트|1|12|0|inv_jewelry_necklace_09
-264360|Diemetradon Meat|1|12|0|inv_misc_food_14
-264361|Pterrordax Meat|1|12|0|inv_misc_food_14
+264360|디메트로돈 고기|1|12|0|inv_misc_food_14
+264361|테러닥스 고기|1|12|0|inv_misc_food_14
 264501|고대 스카이본 검|2|2|0|inv_sword_1h_skybornec60_b_01
 264671|(DNT) Sylvestris' Bow|0|2|2|inv_bow_1h_warfrontsnightelf_d_01
 264693|붉은십자군 공격 계획서|1|12|0|inv_letter_16
@@ -20453,7 +20453,7 @@
 266434|Resaan's Heirloom|1|12|0|trade_archaeology_mithrilnecklace
 266884|로비의 모자|1|12|0|inv_helm_armor_buckledhat_b_01_brown
 266888|귀한 사자 가죽|1|12|0|inv_misc_pelt_bear_02
-266889|Komuk's Warmaul|1|12|0|inv_hammer_03
+266889|코무크의 전쟁망치|1|12|0|inv_hammer_03
 266891|Shipment to Farholde Keep|1|12|0|inv_crate_03
 266895|Solomon's Plea to Farholde|1|12|0|inv_letter_04
 266897|톱날|1|12|0|inv_misc_sawblade_01
@@ -20474,7 +20474,7 @@
 267223|발자국 탁본|1|12|0|ability_tracking
 267224|Tuft of Bloody Fur|1|12|0|inv_misc_pelt_wolf_ruin_03
 267225|Gnawed Horse Skull|1|12|0|inv_misc_skull_04
-267234|Twilight Bangle|1|12|0|inv_7_0raid_necklace_13b
+267234|황혼의 팔찌|1|12|0|inv_7_0raid_necklace_13b
 267244|Care Package|1|12|0|inv_misc_gift_01
 267256|야전사령관의 기록|0|15|0|inv_misc_book_08
 267263|Bundle of Lion Pelts|1|12|0|inv_misc_paperpackage01a
@@ -20486,7 +20486,7 @@
 267336|Fluffy Wolf Fur|1|12|0|inv_misc_pelt_09
 267337|Fresh Pine Needles|1|12|0|inv_misc_plant_02
 267341|Sweetpaw Jam|1|0|200|inv_misc_bowl_01
-267361|Enchanted Silver Ingot|1|12|0|inv_ingot_ghostiron
+267361|마력 깃든 은 주괴|1|12|0|inv_ingot_ghostiron
 267362|Pyrewood Blacksmith's Hammer|1|12|0|inv_hammer_09
 267369|늑대잡이|3|2|7459|inv_sword_25
 267412|펜리스 섬 열쇠|1|13|0|inv_misc_key_11
@@ -20525,7 +20525,7 @@
 268503|Tiny Azure Whelpling|1|15|2500|inv_misc_head_dragon_blue
 268505|Remote Explosive Charge|1|12|0|inv_misc_bomb_02
 268506|라모라의 전리품|1|12|0|inv_misc_coin_02
-268507|Broken Staff|1|12|0|inv_staff_02
+268507|부서진 지팡이|1|12|0|inv_staff_02
 268516|Twilight Scouting Report|1|12|0|inv_misc_note_02
 268518|남작의 머리카락|1|12|0|ui_darkshore_warfront_horde_abomination
 268520|라모라의 열쇠|1|12|0|inv_misc_key_11
@@ -20538,7 +20538,7 @@
 268558|Trogg's Lucky Rock|1|12|0|inv_stone_sharpeningstone_06
 268559|Leopard's Head|1|12|0|ability_mount_whitetiger
 268560|Troll's Pendant|1|12|0|trade_archaeology_troll_tablet
-268573|Reanimator's Amulet|1|12|0|inv_jewelry_amulet_02
+268573|되살리는 자의 아뮬렛|1|12|0|inv_jewelry_amulet_02
 268579|로데론의 문장|1|15|0|inv_shield_1h_lordaeron_d_01
 268580|온전한 사지|1|12|0|ability_deathknight_boneshield
 268581|정찰대장의 눈|1|12|0|inv_wand_03
@@ -20574,17 +20574,17 @@
 268912|Expiring Crab Cake|1|0|0|inv_misc_food_08
 268913|Expiring Crocolisk Steak|1|0|0|inv_misc_food_47
 268967|Token of the Wild King|1|12|0|druid_stagstatue01
-268990|Pristine Fel-Slime Crystal|1|12|0|inv_misc_apexis_crystal
-268997|Wormwing Pinfeather|1|12|0|inv_feather_03
-268998|Omnuron's Spear|1|12|0|inv_spear_02
+268990|온전한 지옥수액 결정|1|12|0|inv_misc_apexis_crystal
+268997|벌레날개 가시깃털|1|12|0|inv_feather_03
+268998|옴누론의 창|1|12|0|inv_spear_02
 269000|SI:7 Disguise Kit|1|15|0|inv_helmet_02
 269008|Corrupted Grovewalker Sap|1|12|0|inv_misc_food_legion_gooslime_drop
 269011|Ash-tainted Sap|1|12|0|inv_misc_food_legion_gooslime_chunk
 269013|Altered Concoction of Cleansing|1|12|0|inv_alchemy_80_potion02orange
 269025|Ceremonial Mastic|2|12|0|inv_misc_gem_goldendraenite_01
 269233|Ashen Infused Crystal|1|12|0|inv_enchanting_wod_crystal
-269244|Calcified Excrement|1|12|0|inv_misc_powder_iron
-269246|Warped Metal Scrap|1|12|0|trade_archaeology_dentedshield
+269244|석화된 배설물|1|12|0|inv_misc_powder_iron
+269246|뒤틀린 금속 조각|1|12|0|trade_archaeology_dentedshield
 269247|Inert Phylactery|1|15|0|spell_shadow_devouringplague.
 269257|해골분쇄자|1|12|0|inv_hammer_09
 269326|NOT USED|5|12|0|inv_misc_herb_twilightjasmine
@@ -20675,7 +20675,7 @@
 270049|Mavoris's Warstaff|2|2|8088|inv_staff_10
 270050|Fury Ring|2|4|1713|inv_jewelry_ring_13
 270051|Ladimore Heirloom Ring|2|4|2144|inv_jewelry_ring_08
-270052|Swamp Ring|2|4|2144|inv_jewelry_ring_08
+270052|산적의 늪지 반지|2|4|2144|inv_jewelry_ring_08
 270053|Ring of Ruin|2|4|2144|inv_jewelry_ring_08
 270054|이교도의 가슴보호대|2|4|5665|inv_chest_leather_08
 270055|충전된 가죽 팔보호구|2|4|2865|inv_bracer_08
@@ -20825,7 +20825,7 @@
 271216|버려진 자의 홀|3|2|1654
 271217|시체 절단기|3|2|2076
 271218|썩은피 시미터|3|2|1667|inv_sword_16
-271220|Ephemeral Essence|1|12|0|inv_misc_orb_04
+271220|덧없는 정수|1|12|0|inv_misc_orb_04
 271343|쪽지 조각|1|15|0|inv_misc_note_05
 271350|괴로워하는 영혼|1|12|0|ability_warlock_eradication
 271425|검귀의 깃발|1|12|0|inv_bannerpvp_01
@@ -20923,7 +20923,7 @@
 271768|노래검 안정기|2|4|3688|inv_belt_35
 271769|Daewyn's Girdle|2|4|1000|inv_belt_16
 271770|Explorers' League Cartographer's Kit|1|12|0|inv_misc_map07
-271771|Drained Crystal Fragment|1|12|0|inv_jewelcrafting_taladitecrystal
+271771|고갈된 수정 조각|1|12|0|inv_jewelcrafting_taladitecrystal
 271776|숲살무사 독|1|12|0|inv_ability_poison_missile
 271777|Gnawed Skull|1|12|0|inv_misc_bone_orcskull_01
 271778|온전한 타조 부리|1|12|0|inv_misc_birdbeck_01
@@ -20960,9 +20960,9 @@
 271882|Pile of Pylon Parts|2|12|0|inv_misc_gem_crystal_03
 271892|좋은 돌멩이|1|12|0|inv_stone_10
 271893|나쁜 돌멩이|0|15|1|inv_stone_10
-271894|Fiery Crystal|1|12|0|inv_jewelcrafting_crimsonspinel_01
+271894|불타는 수정|1|12|0|inv_jewelcrafting_crimsonspinel_01
 271898|충전된 수정|1|12|0|inv_jewelcrafting_lionseye_01
-271902|Noxious Crystal|1|12|0|inv_jewelcrafting_seasprayemerald_01
+271902|유독한 수정|1|12|0|inv_jewelcrafting_seasprayemerald_01
 271903|Enriched Seal|3|4|23691|inv_misc_rune_06
 271904|Volunteer's Lucky Seal|3|4|13921|inv_misc_rune_08
 271905|Enriched Seal|3|4|6908|inv_misc_rune_06
@@ -21010,28 +21010,28 @@
 271957|테라모어 어깨덧옷|4|4|33472|inv_shoulder_25
 271959|테라모어 어깨덮개|4|4|33714|inv_shoulder_22
 271965|Jewelcrafting Chisel|0|2|2|inv_misc_1h_blacksmithchisel_a_01
-271972|Partially Digested Journal Page|1|12|0|inv_misc_note_04
+271972|반쯤 소화된 일지 한 쪽|1|12|0|inv_misc_note_04
 271992|Phantasmal Blade|2|12|0|inv_sword_28
 271993|Monster Weapon|0|2|0
 271994|Undermine Satchel|1|15|0|inv_misc_bag_31
 272000|Golden Statue|3|15|3000000|inv_misc_thegoldencheep
-272001|Gold Ring|2|15|1000000|inv_jewelry_ring_38
+272001|금 반지|2|15|1000000|inv_jewelry_ring_38
 272004|늪지 가스 약병|1|12|0|trade_alchemy_potiona4
 272011|Activated Ogre Lightning Rod|1|15|0|inv_rod_enchantedadamantite
-272014|Silver Necklace|2|15|400000|inv_jewelry_necklace_03
-272015|Huge Quartz Gem|1|15|200000|inv_misc_gem_diamond_02
-272016|Gold Nugget|1|15|100000|inv_ore_gold_01
-272017|Nefarion's Remit|3|12|0|inv_scroll_03
-272018|Overseer's License|3|12|0|inv_scroll_05
-272019|Bronzebeard Wedding Contract|3|12|0|inv_scroll_01
+272014|은 목걸이|2|15|400000|inv_jewelry_necklace_03
+272015|거대한 석영 보석|1|15|200000|inv_misc_gem_diamond_02
+272016|금덩어리|1|15|100000|inv_ore_gold_01
+272017|네파리온의 위임장|3|12|0|inv_scroll_03
+272018|감독관의 면허증|3|12|0|inv_scroll_05
+272019|브론즈비어드 결혼 계약서|3|12|0|inv_scroll_01
 272020|Felvine Seed|3|12|0|spell_shadow_seedofdestruction
 272021|Ancient Memento|3|12|0|inv_jewelry_talisman_09
 272022|Earthstone Diamond Pinky Ring|3|12|0|inv_misc_diamondring1
 272023|Headmaster's Records|3|12|0|inv_misc_book_01
 272024|Grain Shipment Records|3|12|0|inv_misc_book_09
 272025|Dathrohan's Correspondance|3|12|0|inv_misc_book_09
-272026|Ysera's Tear|3|12|0|inv_jewelcrafting_seasprayemerald_02
-272027|Mark of Xavius|3|12|0|spell_shadow_demonicfortitude
+272026|이세라의 눈물|3|12|0|inv_jewelcrafting_seasprayemerald_02
+272027|자비우스의 징표|3|12|0|spell_shadow_demonicfortitude
 272028|프레이야의 인장|3|12|0|inv_sigil_freya
 272053|Darkspear Islands Field Ration|1|0|50|inv_misc_food_09
 272054|Darkspear Islands Iron Ration|1|0|75|inv_misc_food_08
@@ -21112,7 +21112,7 @@
 272185|Amulet of Forgiveness|2|4|5653|inv_jewelry_necklace_06
 272186|Overgrown Cuffs|3|4|7777
 272187|Thornplated Cord|3|4|7777
-272190|Gronok's Key|1|12|0|inv_misc_key_11
+272190|그로노크의 열쇠|1|12|0|inv_misc_key_11
 272313|Ancient Hilt|2|12|0|trade_archaeology_engravedscimitarpommel
 272314|Neutralizing Concoction|1|12|0|inv_alchemy_80_potion02yellow
 272319|너덜너덜한 쪽지|2|12|0|inv_scroll_08
@@ -21493,7 +21493,7 @@
 272957|테라모어 어깨보호대|4|4|28766|inv_shoulder_14
 272958|검은창 어깨보호대|4|4|28766|inv_shoulder_14
 272973|빼앗긴 생명의 방울|1|12|0|spell_shadow_lifedrain
-272974|The Jewel of the Horizon|1|12|0|inv_jewelcrafting_70_cutgem03_blue
+272974|지평선의 보석|1|12|0|inv_jewelcrafting_70_cutgem03_blue
 272976|Bent Wire|0|15|37|inv_misc_cat_trinket01
 272977|Spare Part|1|12|0|inv_misc_gear_01
 272996|트로그 홀|3|2|1118|inv_misc_bone_10
@@ -21504,7 +21504,7 @@
 273003|이글거리는 단검|3|2|1038|inv_weapon_shortblade_03
 273005|사티로스가죽 망토|3|4|313|inv_misc_cape_18
 273007|협곡 장화|3|4|396|inv_boots_06
-273008|Fel-Slime Ooze|1|12|0|inv_misc_food_legion_gooslime_chunk
+273008|지옥수액 진액|1|12|0|inv_misc_food_legion_gooslime_chunk
 273015|Toxin Extractor|1|12|0|ability_poisons
 273022|유연한 뱃가죽 다리보호구|3|4|2683|inv_pants_11
 273023|소금비늘 요대|3|4|1717
@@ -21534,7 +21534,7 @@
 273047|불안정한 수정 어깨보호대|3|4|2715
 273048|날뛰는 비늘보호대|3|4|4348
 273049|고위 마법학자의 각면 펜던트|3|4|2909|inv_misc_necklacea8
-273050|Blackmaw Pouch|1|15|200|inv_misc_bag_03
+273050|검은아귀 주머니|1|15|200|inv_misc_bag_03
 273051|보랏빛 마술사의 어깨보호대|3|4|2659
 273052|묵직한 보주|3|4|2941|inv_misc_orb_04
 273053|힘줄긁개 단검|3|2|7379|inv_misc_bone_06
@@ -21546,37 +21546,37 @@
 273087|도면: 수습 모닥불|2|9|375|inv_garrison_blueprints3
 273088|뱀눈 만화경|3|4|912|inv_misc_eye_01
 273089|구렁이 장식끈|3|4|457|inv_belt_21
-273092|Blueprint: Repair Bot|2|9|375|inv_garrison_blueprints3
+273092|도면: 수리 로봇|2|9|375|inv_garrison_blueprints3
 273096|도면: 무두질 선반|2|9|375|inv_garrison_blueprints3
-273097|Blueprint: Rock Garden|2|9|375|inv_garrison_blueprints3
+273097|도면: 바위 정원|2|9|375|inv_garrison_blueprints3
 273098|도면: 현장 안내서|2|9|375|inv_garrison_blueprints3
 273099|도면: 물레|2|9|375|inv_garrison_blueprints3
-273101|Blueprint: Expert Campfire|2|9|30000|inv_garrison_blueprints3
-273102|Blueprint: Cookie's Feast|2|9|375|inv_garrison_blueprints3
+273101|도면: 숙련 모닥불|2|9|30000|inv_garrison_blueprints3
+273102|설계도: 쿠키의 잔칫상|2|9|375|inv_garrison_blueprints3
 273103|도면: 비전 수거기|2|9|375|inv_garrison_blueprints3
 273105|도면: 독소 연구대|2|9|375|inv_garrison_blueprints3
 273106|도면: 온실|2|9|375|inv_garrison_blueprints3
-273109|Blueprint: Trapper's Workbench|2|9|12000|inv_garrison_blueprints3
-273112|Blueprint: Alchemy Laboratory|2|9|120000|inv_garrison_blueprints3
-273113|Blueprint: Master Forge|2|9|120000|inv_garrison_blueprints3
-273115|Blueprint: Iron Oven|2|9|120000|inv_garrison_blueprints3
-273116|Blueprint: Arcane Forge|2|9|120000|inv_garrison_blueprints3
-273117|Blueprint: Anarchist's Workbench|2|9|120000|inv_garrison_blueprints3
-273118|Blueprint: Plague Doctor's Laboratory|2|9|120000|inv_garrison_blueprints3
-273119|Blueprint: Fishing Hut|2|9|120000|inv_garrison_blueprints3
-273120|Blueprint: Seed Hybridizer|2|9|120000|inv_garrison_blueprints3
-273121|Blueprint: Sewing Machine|2|9|120000|inv_garrison_blueprints3
-273122|Blueprint: Molten Foundry|2|9|120000|inv_garrison_blueprints3
-273124|Blueprint: Loom|2|9|120000|inv_garrison_blueprints3
-273125|Lich's Index Finger|2|15|25000|inv_misc_bone_10
+273109|도면: 덫사냥꾼의 작업대|2|9|12000|inv_garrison_blueprints3
+273112|도면: 연금술 실험실|2|9|120000|inv_garrison_blueprints3
+273113|도면: 대가의 가열로|2|9|120000|inv_garrison_blueprints3
+273115|도면: 철 가마|2|9|120000|inv_garrison_blueprints3
+273116|도면: 비전 가열로|2|9|120000|inv_garrison_blueprints3
+273117|도면: 무정부주의자의 작업대|2|9|120000|inv_garrison_blueprints3
+273118|도면: 역병 의사의 실험실|2|9|120000|inv_garrison_blueprints3
+273119|도면: 낚시 오두막|2|9|120000|inv_garrison_blueprints3
+273120|도면: 씨앗 교배기|2|9|120000|inv_garrison_blueprints3
+273121|도면: 바느질 기계|2|9|120000|inv_garrison_blueprints3
+273122|도면: 타오르는 주조소|2|9|120000|inv_garrison_blueprints3
+273124|도면: 베틀|2|9|120000|inv_garrison_blueprints3
+273125|리치의 검지|2|15|25000|inv_misc_bone_10
 273127|골렘 심장|2|15|25000|inv_ore_blackrock_ore
-273128|Maker's Spark|2|15|25000|inv_enchant_essencecosmicgreater
-273129|Essence of Anarchy|2|15|25000|inv_misc_bomb_04
-273130|Undeath Engine|2|15|25000|inv_axe_2h_undeadguitar_c_01
-273131|Bottled Screams|2|15|25000|spell_holy_senseundead
+273128|창조자의 불꽃|2|15|25000|inv_enchant_essencecosmicgreater
+273129|무질서의 정수|2|15|25000|inv_misc_bomb_04
+273130|언데드 동력장치|2|15|25000|inv_axe_2h_undeadguitar_c_01
+273131|병에 담긴 비명|2|15|25000|spell_holy_senseundead
 273137|스컴의 양동이|3|4|2188|inv_misc_1h_bucket_c_01
 273141|도면: 낚시 선반|2|9|375|inv_garrison_blueprints3
-273164|Tarnished Highfeather Bangle|1|12|0|inv_jewelry_ring_23
+273164|빛바랜 높은깃털 팔찌|1|12|0|inv_jewelry_ring_23
 273166|Monster - Sword1H, Skyborne (Blue - Glowing)|0|2|4|inv_sword_1h_skybornec60_b_01
 273167|Monster - Staff, Skyborne (White - Glow)|0|2|2|inv_staff_08
 273168|Olvek's Guide to Tinctures, Tonics, and Toxins|1|12|0|inv_10_specialization_professionbook_alchemy_color2
@@ -21584,15 +21584,15 @@
 273181|수정 비단|1|12|0|inv_ability_web_beam
 273289|오우거 헝겊|3|4|895|inv_pants_09
 273290|프레즐리 팝위즈의 유골|1|12|0|inv_misc_bone_humanskull_01
-273291|Bones of Tyaeha Darkoath|1|12|0|inv_misc_bone_elfskull_01
-273292|Bones of Dazka Shadowsleep|1|12|0|inv_misc_bone_orcskull_01
+273291|티에하 다크오스의 유골|1|12|0|inv_misc_bone_elfskull_01
+273292|다즈카 섀도슬립의 유골|1|12|0|inv_misc_bone_orcskull_01
 273293|띠톱 손목띠|3|4|592|inv_bracer_03
 273294|Sutara's Lasso|1|12|0|inv_misc_noose_01
 273295|Seasonal Fish Steaks|1|7|7|inv_misc_food_156_fish_79
 273296|Bag of Ashen Warlock Bones|1|12|0|inv_misc_bag_felclothbag
 273297|고블린 망치|3|2|2605|inv_mace_07
 273298|루키의 망원경|3|4|1045|inv_misc_spyglass_01
-273304|Prickly Pinecone|1|12|0|inv_seed_crystallineworldsoul
+273304|까칠까칠한 솔방울|1|12|0|inv_seed_crystallineworldsoul
 273308|Disease Ward - Fel Ash Experimentation Notes|1|12|0|inv_inscription_modified_craftingreagent03
 273309|Vessel Ward - Fel Ash Experimentation Notes|1|12|0|inv_inscription_modified_craftingreagent07
 273310|Alchemey Ward - Fel Ash Experimentation Notes|1|12|0|inv_inscription_modified_craftingreagent06
@@ -21600,7 +21600,7 @@
 273319|Pack of Apprentice Supplies|1|15|0|inv_misc_bag_09_green
 273320|Pack of Expert Supplies|1|15|0|inv_misc_bag_09_blue
 273321|Pack of Artisan Supplies|1|15|0|inv_misc_bag_09_red
-273322|Watcher's Eye|1|12|0|inv_stone_weightstone_08
+273322|감시자의 눈|1|12|0|inv_stone_weightstone_08
 273323|Slimy Pinecone|1|12|0|spell_lifegivingseed
 273324|Premier Mortarplate Girdle|3|4|0|inv_belt_09
 273325|Premier Plate Girdle|3|4|0|inv_belt_27
@@ -21910,7 +21910,7 @@
 273659|피투성이 양피지|1|12|0|inv_scroll_02
 273771|Sentinel's Sight|1|12|0|ability_eyeoftheowl
 273772|블랙쏜 기밀 정보|1|12|0|inv_scroll_03
-273798|Ring of the Fallen Soldier|1|12|0|inv_jewelry_ring_22
+273798|쓰러진 병사의 반지|1|12|0|inv_jewelry_ring_22
 273799|토마스의 반지|1|12|0|inv_jewelry_ring_22
 273800|Thomas's Ring|2|4|15251|inv_jewelry_ring_22
 273801|Marn's Warding Incense|1|12|0|inv_misc_powder_green
@@ -21952,7 +21952,7 @@
 273877|Windswept Shortbow|1|2|141|inv_weapon_bow_05
 273878|[DNT] Crafted Tier Piece Placeholder|4|4|0
 273879|Refined Shortbow|1|2|141|inv_weapon_bow_15
-273883|Ca'zass's Head|1|12|0|inv_misc_nagafemale
+273883|카자스의 머리카락|1|12|0|inv_misc_nagafemale
 273884|숲지기 긴바지|4|4|33238
 273885|숲지기 손장갑|4|4|16817
 273886|숲지기 어깨덧대|4|4|25189
@@ -22097,7 +22097,7 @@
 274025|Guardians of Hyjal Tabard|1|4|0
 274026|Extravagant Extravaganza Coin|3|15|0|inv_misc_coin_16
 274027|Placeholder|4|4|0|inv_boots_03
-274028|Blood Red Bandana|1|12|0|inv_misc_bandana_03
+274028|핏빛 붉은 복면|1|12|0|inv_misc_bandana_03
 274029|화려한 족쇄 열쇠|1|12|0|inv_misc_key_15
 274030|Malleable Essence of Nature|4|7|0|ability_druid_cyclone
 274035|수사슴가죽 망토|2|4|11142|inv_misc_cape_10
@@ -22117,7 +22117,7 @@
 274092|날카로운 식기|3|2|2761|inv_throwingknife_02
 274093|Glowing Kaleidoscope|3|13|4618|inv_jewelcrafting_dragonseye02
 274149|가시직조 외투|3|4|1537|inv_misc_cape_11
-274151|Tender Nightsaber Haunch|1|12|0|inv_misc_food_50
+274151|연한 흑호 허벅지 고기|1|12|0|inv_misc_food_50
 274152|루구그의 절단된 머리카락|3|4|2073|inv_misc_head_quillboar_01
 274155|흙점쟁이 머리장식|3|4|2025|inv_helmet_14
 274158|죽음의 예언자 가시|3|2|7487|inv_staff_17
@@ -22220,8 +22220,8 @@
 274279|조제법: 자연의 정밀함 영약|3|9|0|inv_scroll_04
 274280|조제법: 자연의 신속함 영약|3|9|0|inv_scroll_04
 274286|드루겐 더지해머의 머리카락|1|12|0|inv_misc_head_dwarf_01
-274287|Grand Hippogryph Feather|1|12|0|inv_feather_12
-274288|Oily Chimaera Hair|1|12|0|inv_misc_monstertail_01
+274287|웅장한 히포그리프 깃털|1|12|0|inv_feather_12
+274288|기름 묻은 키메라 털|1|12|0|inv_misc_monstertail_01
 274289|드워프 가보|1|12|0|trade_archaeology_silverdoorknocker of female dwarf
 274290|고통방랑자 버클러|3|4|5083|inv_shield_07
 274291|광택 나는 해골모자|3|4|4360|inv_helmet_16
@@ -22246,16 +22246,16 @@
 274393|Formula: Enchant Off-Hand - Wisdom|3|9|1500|inv_enchant_formulasuperior_01
 274394|Formula: Enchant 2H Weapon - Spellblasting|3|9|1500|inv_enchant_formulasuperior_01
 274395|Formula: Enchant Shield - Excellent Stamina|3|9|1250|inv_enchant_formulasuperior_01
-274396|Fel Ash Experimentation Notes|1|12|0|inv_misc_notescript2d
+274396|지옥 재 실험 기록|1|12|0|inv_misc_notescript2d
 274398|Formula: Enchant Gloves - Superior Strength|3|9|1500|inv_enchant_formulasuperior_01
 274399|Formula: Enchant Cloak - Agility|3|9|1500|inv_enchant_formulasuperior_01
 274400|Formula: Enchant Shield - Critical Strike|3|9|1250|inv_enchant_formulasuperior_01
 274401|Formula: Enchant Bracer - Greater Spellpower|3|9|1500|inv_enchant_formulasuperior_01
 274408|Ashen Crystal Vial|1|12|0|inv_alchemy_crystalvial
 274411|Survivor's Torch|1|12|0|inv_torch_lit
-274412|Fel-Slime Crystal|1|12|0|tooltip_crystallizedfel
+274412|지옥수액 결정|1|12|0|tooltip_crystallizedfel
 274413|Bag of Ashen Warlock Bones|1|12|0|inv_misc_bag_felclothbag
-274414|Pristine Fel-Slime Crystal|1|12|0|inv_misc_apexis_crystal
+274414|온전한 지옥수액 결정|1|12|0|inv_misc_apexis_crystal
 274415|Recipe: Sweetpaw Jam|1|9|1000|inv_scroll_03
 274417|나무껍질 장신구|3|4|164835
 274418|Burrow Barricade|3|4|28525
@@ -22298,7 +22298,7 @@
 274571|Level 60 Leather Gear|3|15|0|inv_misc_bag_07
 274572|Level 60 Mail Gear|3|15|0|inv_misc_bag_07
 274573|Level 60 Plate Gear|3|15|0|inv_misc_bag_07
-274586|Rustleaf Fox Tail|1|12|0|inv_misc_pelt_12
+274586|녹슨잎 여우 꼬리|1|12|0|inv_misc_pelt_12
 274598|혈기절단 도끼|3|2|13759|inv_axe_13
 274599|서약의 결속 팔보호구|3|4|3479
 274600|광전사의 족쇄|3|4|4156
@@ -22318,7 +22318,7 @@
 274614|손마디뼈 반지|3|4|5425|inv_misc_bone_05
 274615|태고의 심장|3|4|5444|inv_elemental_primal_water
 274616|Aetherstill Spirits|1|15|0|inv_drink_05
-274617|Sturdy Tree Branch|1|12|0|inv_misc_branch_01
+274617|튼튼한 나뭇가지|1|12|0|inv_misc_branch_01
 274638|성난모래 견갑|3|4|9901|inv_shoulder_19
 274639|제물의 사슬 조끼|3|4|13193|inv_chest_plate12
 274641|데카의 마지막 숨결|3|4|8862|inv_misc_stonetablet_03
@@ -22421,18 +22421,18 @@
 274946|Gnollblood Robe|2|4|5140|inv_chest_cloth_24
 274947|하급 불꽃 주입의 두루마리|2|0|75|inv_10_inscription2_repcontracts_scroll_02_uprez_color2
 274948|Bottle of Powderfuse Port|2|2|12947|inv_drink_11
-274949|Scrap of Horde Heraldry|1|12|0|achievement_general_hordeslayer
+274949|호드 문장 조각|1|12|0|achievement_general_hordeslayer
 274952|좀좀의 가바르|2|2|14187|inv_weapon_shortblade_25
 274955|Clobrok's Block Rock|2|4|5736|trade_archaeology_soapstonescarabnecklace
-274956|Wild Chicken Egg|1|15|2|inv_egg_02
+274956|야생 달걀|1|15|2|inv_egg_02
 274957|Lumber Luggers|2|4|3381|inv_gauntlets_21
-274958|Especially Delicious Berries|1|12|0|inv_misc_food_93_skethylberries 
+274958|유난히 맛있는 딸기|1|12|0|inv_misc_food_93_skethylberries 
 274959|파홀드 뿔|2|4|4851|inv_helmet_25
 274961|Brute Slayer Band|2|4|4325|inv_jewelry_ring_05
 274962|악어가죽 방수바지|2|4|6330|inv_pants_13
 274963|썩어 문드러진 작살|2|2|17157|inv_spear_06
 274964|불안정한 마법의 티끌|1|15|200|inv_elemental_primal_mana
-274966|Silvermoon Shimmerwine|1|12|0|inv_drink_29_sunkissedwine
+274966|실버문 반짝포도주|1|12|0|inv_drink_29_sunkissedwine
 274968|Premier Senior Sergeant's Insignia|3|4|0|inv_misc_monsterscales_15
 274969|Premier Master Sergeant's Insignia|3|4|0|inv_misc_monsterscales_09
 274971|Briny Seafood Stew|1|0|12|inv_misc_food_154_fish_77green
@@ -22441,7 +22441,7 @@
 274975|로그마 보급품 상자|1|12|0|inv_crate_02
 274976|Plain Ol' Paletusk|1|0|75|inv_misc_food_16
 274977|Recipe: Plain Ol' Paletusk|1|9|500|inv_scroll_03
-274979|Hyjal Silphium|1|12|0|inv_misc_herb_snowlily
+274979|하이잘 실피움|1|12|0|inv_misc_herb_snowlily
 274981|Rog'mar Report|1|12|0|inv_misc_note_05
 274995|노예분쇄자 홀|3|2|18635
 274996|저항 파괴자 어깨덮개|3|4|8455
@@ -22478,7 +22478,7 @@
 275050|Cloak of the Cult|2|4|5458|inv_misc_cape_22
 275051|Twilight Barrier|2|4|11685|inv_shield_03
 275052|오크 뼈 활|2|2|9353|inv_misc_bone_10
-275067|Scroll of Imbue Chillknife|2|0|75|inv_10_inscription2_repcontracts_scroll_02_uprez
+275067|냉기칼날 주입의 두루마리|2|0|75|inv_10_inscription2_repcontracts_scroll_02_uprez
 275069|쥐 사역마의 두루마리|1|0|75|inv_10_inscription2_repcontracts_scroll_02_uprez_color1
 275229|Premier Emboldened Shoulder Seal|4|4|0|inv_shoulder_25
 275238|Premier Emboldened Chest Seal|4|4|0|inv_chest_cloth_50
@@ -22501,7 +22501,7 @@
 275441|Cremation Longbow|2|2|30689|inv_weapon_bow_08
 275443|고독성 변종|1|12|0|ability_creature_poison_06
 275478|Monster - Mace, Barrow Deeps|0|2|3|inv_mace_2h_raidbarrowc60_d_01
-275482|Barton's Scouting Report|1|12|0|inv_misc_book_09
+275482|바턴의 정찰 보고서|1|12|0|inv_misc_book_09
 275521|로데론의 문장|1|15|0|inv_shield_1h_lordaeron_d_01
 275580|Pattern: Venomspew Gloves|3|9|18750|inv_scroll_04
 275581|Pattern: Venomspew Cord|3|9|18750|inv_scroll_04
@@ -22553,8 +22553,8 @@
 275627|Clutchlord's Stompers|3|4|23882
 275630|Depleted Eye of Influence|2|4|15359|inv_misc_gem_sapphire_02
 275633|Foxtail Ward|1|0|300|inv_misc_monstertail_02
-275635|Blade of House Perenolde|1|12|0|inv_sword_23
-275636|Royal Aegis of Perenolde|1|12|0|inv_shield_garrison_a_01
+275635|페레놀드 가문의 검|1|12|0|inv_sword_23
+275636|페레놀드의 왕실 아이기스|1|12|0|inv_shield_garrison_a_01
 275642|Waylaid Herbs|1|15|0|inv_misc_note_03
 275645|Reforged Spear|2|2|49485|inv_spear_03
 275646|Alliance Equipment|1|12|0|inv_box_01
@@ -22573,7 +22573,7 @@
 275701|Copper Plated Pipe|2|2|47664|inv_gizmo_pipe_02
 275706|Syndicate Uniform|1|12|0|inv_misc_bandana_03
 275708|Ghansurok Hide Tunic|3|4|27156|inv_chest_leather_10
-275709|Stolen Funds|1|12|0|inv_misc_coin_02
+275709|도난당한 자금|1|12|0|inv_misc_coin_02
 275711|Chimaera Wing Cape|3|4|14897|inv_misc_cape_10
 275713|약탈병의 활|1|12|0|inv_weapon_bow_07
 275715|Rocket Pilot Gloves|2|4|7459|inv_gauntlets_16
@@ -22608,7 +22608,7 @@
 275843|털뭉치|0|15|5|inv_misc_monstertail_02
 275851|괴저 수정 파편|1|12|0|inv_elemental_crystal_life
 275864|타락의 장벽|3|4|21577|inv_shield_13
-275882|Intercepted Shipment|1|12|0|inv_box_02
+275882|가로챈 화물|1|12|0|inv_box_02
 275891|드워프 해골|0|15|115|inv_misc_bone_dwarfskull_01
 275892|작은 흑맥주|1|15|350|inv_holiday_beerfest_darkiron
 275893|타오르는 박|1|15|45|inv_misc_food_25
@@ -22616,12 +22616,12 @@
 275895|희미한 메아리|0|15|66|inv_misc_dust_04
 275903|Hol'anyee's Big Book of Big Lizards|1|12|0|inv_misc_book_09
 275916|Glaive|0|2|2|inv_sword_09
-275927|Sun-Bleached Bone|1|12|0|inv_misc_bone_01
+275927|햇빛에 표백된 뼈|1|12|0|inv_misc_bone_01
 275929|Acid-Etched Blade|4|12|0|inv_sword_63
-275939|Arcane Fragment|0|15|1853|inv_misc_gem_diamond_03
+275939|비전 조각|0|15|1853|inv_misc_gem_diamond_03
 275940|Solidified Mana Shard|0|15|2758|inv_misc_gem_diamond_02
 275957|Tuft of Fox Fur|1|15|0|inv_misc_monstertail_01
-275958|Abandoned Supplies|1|12|0|inv_engineering_90_toolbox_orange
+275958|버려진 보급품|1|12|0|inv_engineering_90_toolbox_orange
 275968|흉포함의 수습생 인장|3|4|0|inv_jewelry_ring_25
 275969|영민함의 수습생 인장|3|4|0|inv_jewelry_ring_09
 275970|결의의 수습생 인장|3|4|0|inv_jewelry_ring_11
@@ -22638,7 +22638,7 @@
 275982|영민함의 감시관 인장|4|4|0|inv_jewelry_ring_09
 275983|결의의 감시관 인장|4|4|0|inv_jewelry_ring_11
 275984|방비의 감시관 인장|4|4|0|inv_jewelry_ring_10
-275985|Unsullied Owl Statuette|3|15|0|inv_jewelcrafting_azureowl
+275985|흠없는 작은 올빼미 조각상|3|15|0|inv_jewelcrafting_azureowl
 275989|Tome of Dalaran|2|15|0|inv_misc_book_04
 275991|Galvinquam's Drinking Gourd|1|12|0|inv_drink_16
 275993|흰색 코도|3|15|0|ability_mount_kodo_01
@@ -22654,10 +22654,10 @@
 276068|Cask of Powderfuse Port|1|12|0|inv_cask_02
 276070|촐라루크의 머리카락|1|12|0|inv_misc_boarshead
 276073|저주받은 자의 고리|3|4|20645|inv_jewelry_ring_17
-276087|Nail|1|12|0|inv_rod_platinum
-276088|Metal Bracket|1|12|0|inv_gizmo_03
+276087|못|1|12|0|inv_rod_platinum
+276088|금속 버팀대|1|12|0|inv_gizmo_03
 276099|Sawyer Family Ledger|1|12|0|inv_misc_book_09
-276100|Felhound Spike|1|12|0|inv_misc_monsterhorn_08
+276100|지옥사냥개 가시|1|12|0|inv_misc_monsterhorn_08
 276101|Zizplink's Grocery List|0|15|0|inv_scroll_08
 276102|Bladewind|2|2|16843|inv_sword_07
 276105|정찰대장의 안대|2|4|5006|inv_helmet_46
@@ -22671,7 +22671,7 @@
 276202|Disengagement Ring|2|4|4713|inv_jewelry_ring_42
 276203|Primitive Fishing Pole|3|2|18922
 276204|Thrash's Trash|3|4|7597
-276235|Seeping Slime Essence|1|12|0|inv_misc_slime_02
+276235|스며 나오는 수액괴물 정수|1|12|0|inv_misc_slime_02
 276236|Holstered Replica Ironforge Air Rifle|3|15|0|inv_weapon_rifle_22
 276242|Replica Dartol's Rod of Transformation|1|15|0|inv_wand_01
 276271|Monster - Staff, Skyborne (White)|0|2|2|inv_staff_08
@@ -22766,10 +22766,10 @@
 276887|Big Bad Basher|2|2|0
 276888|Quilboar Toothpick|2|2|0
 276889|Thornwoven Shield|2|4|0
-276890|Zarla's Journal|1|12|0|inv_10_specialization_professionbook_jewelcrafting_color1
+276890|자를라의 일지|1|12|0|inv_10_specialization_professionbook_jewelcrafting_color1
 276891|거미줄 주머니|2|1|2500|inv_misc_bag_21
 276892|거미줄 자루|2|1|2500|inv_misc_bag_12
-276893|Blackmaw Ritual Totem|1|12|0|spell_nature_agitatingtotem
+276893|검은아귀 의식 토템|1|12|0|spell_nature_agitatingtotem
 276894|고대 구루바시 우상|1|12|0|inv_misc_archaeology_trollgolem
 276895|Transformative Cocoon|2|4|0|inv_misc_web_02
 276896|Everlasting Silvermoon Shimmerwine|3|15|5000|inv_misc_potionsetb
@@ -22781,7 +22781,7 @@
 276902|Youngster's First Bow|2|2|0
 276903|Shimmerwine Shanker|2|2|0
 276904|Shimmerwine Spirits|2|4|0
-276909|Corrupted Cat Figurine|0|15|0|inv_jewelcrafting_jadepanther
+276909|타락한 고양이 조각상|0|15|0|inv_jewelcrafting_jadepanther
 276916|혹한의 눈|1|12|0|spell_animamaldraxxus_orb
 276928|Plans: Cloudy Skyforged Chainmail|2|9|312|inv_scroll_06
 276929|Plans: Cloudy Skyforged Wristguards|2|9|237|inv_scroll_06
@@ -22974,7 +22974,7 @@
 277117|잔인한 검투사의 어깨보호구|3|4|8646|inv_shoulder_02
 277119|Gatehouse Shipment|1|12|0|inv_crate_02
 277128|붉은발톱랩터 어미의 알|1|12|0|inv_pet_pinkmurlocegg
-277129|Fragment of the Firelands|1|12|0|inv_10_elementalshardfoozles_fire
+277129|불의 땅의 파편|1|12|0|inv_10_elementalshardfoozles_fire
 277132|Harvester Override Signalcaster|2|0|200|inv_gizmo_goblingtonkcontroller
 277135|잊힌 로아 우상|1|12|0|inv_waepon_bow_zulgrub_d_01
 277136|Brooch of the Wardens|2|13|0|item_icecrownnecklaced
@@ -22982,11 +22982,11 @@
 277153|Intricate Filigree|1|12|20000|inv_misc_desecrated_platebelt
 277154|타락한 보석|1|15|0|inv_misc_gem_saphirerough_03
 277158|Wrapped Reading Material|1|12|0|inv_letter_03
-277172|Corrupted Chillhowl Shard|3|15|0|inv_jewelcrafting_gem_10
-277174|Corrupted Dreadspinner Shard|3|15|0|inv_misc_gem_x4_rare_cut_blue
-277175|Corrupted Tangleclaw Shard|3|15|0|inv_misc_uncutgemsuperior6
-277178|Corrupted Sorrowful Shard|3|15|0|inv_jewelcrafting_gem_42
-277179|Corrupted Amethrax Shard|3|15|0|jewelcrafting_cut standart gem_color1
+277172|타락한 한기포효 파편|3|15|0|inv_jewelcrafting_gem_10
+277174|타락한 공포실거미 파편|3|15|0|inv_misc_gem_x4_rare_cut_blue
+277175|타락한 얽힌발톱 파편|3|15|0|inv_misc_uncutgemsuperior6
+277178|타락한 슬픔 어린 파편|3|15|0|inv_jewelcrafting_gem_42
+277179|타락한 아메스랙스 파편|3|15|0|jewelcrafting_cut standart gem_color1
 277190|기시이스의 송곳니|1|12|0|inv_misc_monsterfang_01
 277194|트롤베인 정복기|1|12|0|inv_misc_book_08
 277195|포세이큰 동맹|1|12|0|inv_misc_book_01
@@ -23031,7 +23031,7 @@
 277235|Soldier's Visor|2|4|0
 277236|Pauldrons of Vindication|3|4|0
 277237|Inspiring Chestplate|2|4|0
-277238|Shimmering Bracers|2|4|0
+277238|정신력의 미명 팔보호구|2|4|0
 277239|Bejeweled Punchers|2|4|0
 277240|Gilded Plate Belt|2|4|0
 277241|Double-Plated Legplates|2|4|0
@@ -23068,22 +23068,22 @@
 277484|야수 혼란의 두루마리|1|0|37|inv_10_inscription2_repcontracts_scroll_02_uprez_color4
 277485|냉기 주입의 두루마리|2|0|75|inv_10_inscription2_repcontracts_scroll_02_uprez
 277486|타격 주입의 두루마리|2|0|75|inv_10_inscription2_repcontracts_scroll_02_uprez_color4
-277487|Scroll of Imbue Baleflame|2|0|75|inv_10_inscription2_repcontracts_scroll_02_uprez_color2
+277487|뭉치화염 주입의 두루마리|2|0|75|inv_10_inscription2_repcontracts_scroll_02_uprez_color2
 277488|얼음칼 주입의 두루마리|2|0|75|inv_10_inscription2_repcontracts_scroll_02_uprez
 277489|전기 불꽃 주입의 두루마리|2|0|75|inv_10_inscription2_repcontracts_scroll_02_uprez_color2
 277490|Scroll of the Saber|3|0|37|inv_10_inscription2_repcontracts_scroll_02_uprez_color5
-277491|Scroll of Rebuke Elemental|1|0|37|inv_10_inscription2_repcontracts_scroll_02_uprez_color4
+277491|정령의 비난의 두루마리|1|0|37|inv_10_inscription2_repcontracts_scroll_02_uprez_color4
 277492|카드가의 자물쇠 해제의 두루마리|1|0|37|inv_10_inscription2_repcontracts_scroll_02_uprez_color3
-277493|Scroll of Cat Familiar|1|0|75|inv_10_inscription2_repcontracts_scroll_02_uprez_color1
-277494|Scroll of Imbue Accuracy|2|0|75|inv_10_inscription2_repcontracts_scroll_02_uprez_color4
-277495|Scroll of Imbue Quickening|2|0|75|inv_10_inscription2_repcontracts_scroll_02_uprez_color4
-277496|Scroll of Imbue Balefrost|2|0|75|inv_10_inscription2_repcontracts_scroll_02_uprez
+277493|고양이 사역마의 두루마리|1|0|75|inv_10_inscription2_repcontracts_scroll_02_uprez_color1
+277494|정확도 주입의 두루마리|2|0|75|inv_10_inscription2_repcontracts_scroll_02_uprez_color4
+277495|촉진 주입의 두루마리|2|0|75|inv_10_inscription2_repcontracts_scroll_02_uprez_color4
+277496|뭉치서리 주입의 두루마리|2|0|75|inv_10_inscription2_repcontracts_scroll_02_uprez
 277497|불꽃 주입의 두루마리|2|0|75|inv_10_inscription2_repcontracts_scroll_02_uprez_color2
-277498|Scroll of Imbue Manablade|2|0|75|inv_10_inscription2_repcontracts_scroll_02_uprez_color4
-277499|Scroll of Greater Cryoblast|1|0|200|inv_10_inscription2_repcontracts_scroll_02_uprez
-277500|Scroll of Imbue Greater Flame|2|0|75|inv_10_inscription2_repcontracts_scroll_02_uprez_color2
+277498|마나검 주입의 두루마리|2|0|75|inv_10_inscription2_repcontracts_scroll_02_uprez_color4
+277499|상급 냉동 작렬의 두루마리|1|0|200|inv_10_inscription2_repcontracts_scroll_02_uprez
+277500|상급 불꽃 주입의 두루마리|2|0|75|inv_10_inscription2_repcontracts_scroll_02_uprez_color2
 277501|Scroll of Imbue Greater Frost|2|0|75|inv_10_inscription2_repcontracts_scroll_02_uprez
-277502|Scroll of Imbue Precision|2|0|75|inv_10_inscription2_repcontracts_scroll_02_uprez_color4
+277502|정밀함 주입의 두루마리|2|0|75|inv_10_inscription2_repcontracts_scroll_02_uprez_color4
 277503|Scroll of Imbue Spellbreak|2|0|75|inv_10_inscription2_repcontracts_scroll_02_uprez_color2
 277504|Scroll of Wit|3|0|37|inv_10_inscription2_repcontracts_scroll_02_uprez_color5
 277505|Misplaced Package|1|12|0|inv_misc_paperpackage01a
@@ -23093,8 +23093,8 @@
 277515|Dagger of Deals|2|2|0
 277518|Last Week's Ration|1|2|2|inv_misc_food_11
 277519|Nelanna's Enchanted Jewel|3|0|25000|inv_misc_gem_sapphire_01
-277533|Fel Tainted Journal|1|15|0|warlock_grimoireofservice
-277534|Arena Spoils|2|15|12|inv_misc_bag_12
+277533|지옥 마력에 물든 일지|1|15|0|warlock_grimoireofservice
+277534|투기장 전리품|2|15|12|inv_misc_bag_12
 277555|Monster - Shield, Skyborne (Gray)|2|4|15|inv_shield_1h_skybornec60_b_01
 277556|라자의 심장|2|4|12002|inv_misc_organ_02
 277557|스카르의 부서진 건틀릿|2|4|12002|inv_misc_wartornscrap_plate
@@ -23124,7 +23124,7 @@
 277952|매끈한 바위|1|12|0|inv_stone_11
 277953|도난당한 화물|1|12|0|inv_box_01
 277957|원시 열쇠|1|12|0|achievement_reputation_tuskarr
-277958|Putrescent Bear Organs|1|12|0|inv_misc_organ_04
+277958|부패한 곰 장기|1|12|0|inv_misc_organ_04
 277959|부패한 늑대 장기|1|12|0|inv_misc_organmass_color1
 277960|연보라색 코도|3|15|0|ability_mount_kodo_01
 277972|거울비늘의 날개|1|12|0|inv_icon_wingbroken05c
@@ -23135,14 +23135,14 @@
 277979|Mauler's Mutton|2|2|0
 277980|Ogre Bone|2|4|0
 277981|Souvenir Ogre Tooth|2|4|0|inv_10_worlddroplevelingoptionalreagent_archaeology_trolltooth_color2
-277986|Drum of Crude Oil|1|12|0|inv_cask_03
+277986|석유 드럼통|1|12|0|inv_cask_03
 277988|Hoof-Holstered Blade|2|2|325|inv_weapon_shortblade_18
 278002|Valley Cosh|2|2|326|inv_mace_10
 278017|Refunded Ring|2|4|0|inv_jewelry_ring_22
 278018|Renegotiated Ring|2|4|0|inv_jewelry_ring_23
 278019|Apology Ring|2|4|0|inv_jewelry_ring_02
 278029|짙은 보랏빛 열매|0|15|0|inv_misc_food_58
-278030|Scarlet Banner|2|15|0|inv_misc_token_scarletcrusade
+278030|진홍빛 깃발|2|15|0|inv_misc_token_scarletcrusade
 278049|발굴 도구|1|12|0|inv_axe_1h_6miningpick
 278051|Monogrammed Silver Hair Clip|1|12|0|inv_jewelry_necklace_35
 278066|Level 60 Tradeskill Supplies|3|15|0|inv_misc_bag_12
@@ -23152,9 +23152,9 @@
 278080|Bundle of Dried Cedar Twigs|1|12|0|inv_fishingpole_06
 278081|Sinew Thread|1|12|0|inv_leatherworking_90_sinew
 278083|Ceremonial Flint and Tinder|1|12|0|inv_misc_blackironore
-278091|Hailspite Frostmoss|1|12|0|inv_misc_herb_frostlotus
-278097|Kuroma's Head|1|12|0|ability_hunter_pet_bear
-278098|Kamuro's Head|1|12|0|ability_druid_demoralizingroar
+278091|우박원한 서리이끼|1|12|0|inv_misc_herb_frostlotus
+278097|쿠로마의 머리카락|1|12|0|ability_hunter_pet_bear
+278098|카무로의 머리카락|1|12|0|ability_druid_demoralizingroar
 278117|Hard Boiled Eggs|1|0|6|inv_egg_01
 278118|Rich Broth|1|0|62|inv_drink_17
 278119|Bread with Butter|1|0|1|inv_misc_food_11
@@ -23217,7 +23217,7 @@
 279046|금이 간 게 집게발|0|15|390|inv_ore_ironclaw_corrupted
 279048|Alexston's Reply|1|12|0|inv_misc_scrollrolled02
 279082|나무옹이일족 토템|1|12|0|inv_misc_stonetablet_06
-279171|Diplomatic Satchel|1|12|0|inv_misc_bag_13
+279171|외교관의 주머니|1|12|0|inv_misc_bag_13
 279173|Veteran Adventurer's Chestpiece|1|4|2
 279174|Veteran Adventurer's Belt|1|4|2
 279175|Veteran Adventurer's Legguards|1|4|2
@@ -23230,8 +23230,8 @@
 279182|Ensemble: Veteran Adventurer's Outdoor Wear|1|0|0|inv_helm_armor_dwarfc60_d_02
 279186|폭풍심장의 살아 맥동하는 심장|1|12|0|inv_misc_organ_01
 279215|Monster - Bow, Skyborne|0|2|1|inv_weapon_bow_05
-279225|Vilebranch Totem|1|12|0|spell_nature_natureresistancetotem
-279229|Lost Gryphon Egg|1|12|0|inv_egg_03
+279225|썩은가지 토템|1|12|0|spell_nature_natureresistancetotem
+279229|잃어버린 그리핀 알|1|12|0|inv_egg_03
 279246|Torch of Light|4|2|13687|inv_torch_lit
 279247|Steadfast Libram|4|4|18929|inv_relics_libramofgrace
 279248|Libram of Infusion|4|4|18929|inv_misc_book_13
@@ -23279,7 +23279,7 @@
 279305|Pattern: Tranquil Wristguards|4|9|125000|inv_scroll_06
 279306|Pattern: Mourning Handguards|4|9|125000|inv_scroll_06
 279307|Pattern: Wild Leather Armor Kit|4|9|125000|inv_scroll_05
-279308|Plans: Ironwood Blade|4|9|125000|inv_scroll_06
+279308|도면: 강철나무 칼날|4|9|125000|inv_scroll_06
 279309|Plans: Forest Defender's Axe|4|9|125000|inv_scroll_06
 279310|Plans: Greenhammer|4|9|125000|inv_scroll_06
 279311|Plans: Evergreen Shield|4|9|125000|inv_scroll_06
@@ -23309,7 +23309,7 @@
 279393|Frostfall|3|2|3|inv_sword_24
 279394|Darthalia's Orders|1|12|0|inv_letter_17
 279395|Apothecary Vials|1|12|0|inv_potion_12
-279415|Ash of Asharell|1|12|0|inv_misc_ashenpigment
+279415|아샤렐의 재|1|12|0|inv_misc_ashenpigment
 279448|피투성이 복면|2|4|14716
 279450|Fractured Insignia|2|15|0|inv_misc_armorkit_04
 279464|Monster Shoulder (DNT)|0|4|0
@@ -23320,13 +23320,13 @@
 279469|때 묻은 열쇠|1|12|0|inv_misc_key_03
 279470|Monster Hand (DNT)|0|4|0
 279471|알카즈 요원 계급장|3|15|0|achievement_boss_edwinvancleef
-279472|Pristine Pesterhide Pelt|1|12|0|inv_misc_pelt_boar_01
+279472|온전한 점박이하이에나 모피|1|12|0|inv_misc_pelt_boar_01
 279473|급조한 허리띠|2|4|0|inv_misc_clothscrap_02
 279474|먼지진흙 손칼|3|2|0
 279480|더 큰 막대기에 달린 더 큰 돌멩이|3|2|28448
 279481|Package of Pristine Pelts|1|12|0|inv_misc_paperpackage01c
-279505|Jagged Orcish Sword|1|2|0|inv_sword_1h_undergroundquest_b_01
-279507|Curved Orcish Dagger|1|2|0|inv_weapon_shortblade_04
+279505|삐죽빼죽한 오크 검|1|2|0|inv_sword_1h_undergroundquest_b_01
+279507|휘어진 오크 단검|1|2|0|inv_weapon_shortblade_04
 279537|썩은무더기 내장|1|15|0|inv_eyeballclam_white
 279589|메네실 조각상|1|12|0|spell_holy_divineintervention
 279591|마레크의 악어 사냥용 손칼|1|12|0|inv_knife_1h_newplayer_a_02
@@ -23406,7 +23406,7 @@
 279908|수정이 깃든 가로날도끼|3|2|54231|inv_axe_21
 279910|야수사냥꾼의 삼지창|3|2|0
 279912|희미하게 빛나는 보주|3|4|22015
-279913|Ti'ik's Head|1|12|0|inv_misc_head_troll_01
+279913|티이크의 머리|1|12|0|inv_misc_head_troll_01
 279915|노르델|1|12|0|item_herbd
 279924|노르델|1|12|0|item_herbd
 279930|소금선견자의 투구|2|4|5781
@@ -23525,7 +23525,7 @@
 280132|온전한 칼날아귀 알|1|12|0|inv_pet_pinkmurlocegg
 280179|화물 송장|1|12|0|inv_misc_note_03
 280180|화물 송장|1|12|0|inv_misc_note_03
-280181|Redstone Basilisk Scale|1|12|0|inv_misc_monsterscales_15
+280181|붉은바위 바실리스크 비늘|1|12|0|inv_misc_monsterscales_15
 280203|제임슨의 훈련용 검|1|12|0|inv_sword_23
 280304|투명 단검|4|2|160453|inv_sword_50
 280306|Whimsical Waistwrap|2|4|1710
@@ -23552,7 +23552,7 @@
 280369|용아귀 무장|1|12|0|garrison_building_armory
 280375|늑대인간 토막|1|12|0|inv_misc_bone_07
 280390|돌로 조각한 장신구|1|12|0|inv_misc_statue_08
-280391|Carved Stone Trinket|1|12|0|inv_misc_statue_08
+280391|돌로 조각한 장신구|1|12|0|inv_misc_statue_08
 280392|Howin's Missive|1|12|0|inv_letter_02
 280394|Goaz Stone|1|12|0|inv_misc_stonetablet_03
 280395|아도스의 심장|1|12|0|inv_misc_rune_06
@@ -23580,8 +23580,8 @@
 280604|폭풍의 분노|3|2|0|inv_mace_42
 280605|Tidebringer's Claw|3|2|0|inv_weapon_hand_15
 280607|Lightning's Grasp|3|2|0|inv_weapon_hand_09
-280608|Eldarath Relic|1|12|0|inv_qirajidol_night
-280610|Lord Sarthiss' Head|1|12|0|inv_misc_nagamale
+280608|엘다라스 유물|1|12|0|inv_qirajidol_night
+280610|군주 사르시스의 머리카락|1|12|0|inv_misc_nagamale
 280611|Veteran Adventurer's Loyal Companion|3|15|0|inv_dwarfbearmount_c60
 280612|밤의 감시자의 횃불|2|15|0|inv_torch_lit
 280614|Pachimari|3|15|0|inv_pachimarapet
@@ -23612,10 +23612,10 @@
 280911|가시 박힌 목줄|1|12|0|inv_jewelry_necklace_22
 280943|Tome of Tremayne Family Blacksmithing Techniques|1|15|0|inv_misc_book_08
 281014|덩굴에 감싸인 두루마리|1|12|0|inv_misc_scrollrolled02b
-281015|Scroll: DOST OREM|1|0|15|inv_scroll_11
+281015|두루마리: 문주 속지 은많 더|1|0|15|inv_scroll_11
 281016|두루마리: 식양 의각생|1|0|15|inv_scroll_11
-281017|Scroll: KEEP CLEF FOCI|1|0|15|inv_scroll_11
-281018|Scroll: RARE SERVICHI RADAR|1|0|15|inv_scroll_11
+281017|두루마리: 피커 임절|1|0|15|inv_scroll_11
+281018|두루마리: 착도 함모주우|1|0|15|inv_scroll_11
 281019|Monster - Sword1H, Skyborne Back Sheathe (Blue)|0|2|4|inv_sword_1h_skybornec60_b_01
 281020|Monster - Shield, Skyborne (White)|2|4|15|inv_shield_1h_skybornec60_b_01
 281023|다 자란 지옥이끼|1|12|0|inv_misc_herb_12
@@ -23650,8 +23650,8 @@
 281229|Empty Phial|1|12|0|inv_potion_15
 281234|Potion of Winterspring Shrouding|1|0|0|inv_potion_15
 281240|Tom's Gift|1|12|0|achievement_halloween_worms_01
-281241|Chillwind Chimaera Fur|1|12|0|inv_misc_pelt_09
-281242|Winterspring Owl Feather|1|12|0|inv_feather_03
+281241|서리바람 키메라 털가죽|1|12|0|inv_misc_pelt_09
+281242|여명의 설원 올빼미 깃털|1|12|0|inv_feather_03
 281243|Hollee's Note|1|12|0|inv_valentinescard02
 281246|유독한 해골갓|1|12|15|inv_mushroom_01
 281250|Forest Oracle's Cloak|2|4|0
@@ -23758,7 +23758,7 @@
 281637|Antique Bulwark|3|4|0
 281648|굴가쉬의 거대망치|3|2|22504|inv_hammer_16
 281650|용비늘 버클러|3|4|18815|spell_shadow_grimward
-281657|Corrupted Riverglades Pendant|3|4|4912|inv_jewelry_necklace_11
+281657|오염된 강물터 펜던트|3|4|4912|inv_jewelry_necklace_11
 281660|Iron Star|2|2|2531|ability_upgrademoonglaive
 281661|마모된 쇠스랑|2|2|28348|inv_misc_2h_farmpitchfork_a_01
 281665|황혼의 제련망치|3|2|17291|inv_hammer_20
@@ -23843,7 +23843,7 @@
 282020|돌의 주시 마법봉|2|2|1535|inv_wand_03
 282021|드레드스콘의 어깨덮개|2|4|12247|inv_shoulder_23
 282023|딸깍이의 발톱|2|2|1647|inv_weapon_shortblade_27
-282026|Unyielding Battle Signet|2|4|1875|inv_jewelry_ring_16
+282026|불굴의 전투 인장|2|4|1875|inv_jewelry_ring_16
 282028|셀라스트루스의 부서진 잎사귀|1|12|0|inv_misc_plant_03
 282029|전투절단기의 연발총|2|2|1179|inv_weapon_rifle_07
 282046|노움 해골|0|15|250|inv_misc_bone_dwarfskull_01
@@ -23855,7 +23855,7 @@
 282070|그루클라쉬의 분쇄기|2|2|56588|inv_hammer_21
 282071|정강이 절단기|2|4|4701|inv_boots_plate_06
 282074|오우거 마술사 허리띠|2|4|221|inv_belt_10
-282080|Flame Seared Signet|2|4|17157|inv_jewelry_ring_04
+282080|화염에 그슬린 인장|2|4|17157|inv_jewelry_ring_04
 282088|스몰더의 심장|2|4|4538|inv_misc_orb_05
 282094|블랙하트의 조끼|2|4|250
 282097|부서지지 않는 골렘 손장갑|2|4|7951|inv_gauntlets_29
@@ -23887,7 +23887,7 @@
 282556|지면진동자의 손목띠|2|4|2777|inv_bracer_13
 282557|부러진 이빨의 벗겨진 가죽|2|4|982|inv_chest_leather_01
 282558|불새의 수도두건|3|4|3149|inv_helmet_28
-282559|Fallen Adventurer's Femur|0|15|604|inv_misc_bone_01
+282559|쓰러진 모험가의 다리뼈|0|15|604|inv_misc_bone_01
 282560|대지력 깃든 바위보호대|3|4|1449|inv_shoulder_03
 282561|공성파괴자 작렬총|3|2|940|inv_weapon_rifle_04
 282568|불꽃섬광 손등싸개|2|4|497|inv_gauntlets_19
@@ -24036,8 +24036,8 @@
 284866|천둥매 비늘 망토|2|4|292|inv_misc_cape_17
 284868|Holy Hand Grenade of Alterac|1|0|1500|spell_shadow_mindbomb
 284869|Unsanctified Grenade|1|0|1500|inv_misc_bomb_01
-284870|Schematic: Unsanctified Grenade|1|9|3000|inv_scroll_03
-284871|Recipe: Transmute Legionite|1|9|12500|inv_scroll_03
+284870|설계도: 신성화되지 않은 수류탄|1|9|3000|inv_scroll_03
+284871|조제법: 군단석으로 변환|1|9|12500|inv_scroll_03
 285043|으르렁거리는 송곳니|2|2|6
 285047|설인 가죽 장화|2|4|408
 285063|검은혈족 전투장화|3|4|4701|inv_boots_plate_06
@@ -24117,8 +24117,8 @@
 285359|따뜻한 사과 주스|1|0|200|inv_drink_04
 285362|적포도주 잔|1|4|125|inv_drink_02
 285366|휠리기그의 보급품 보관함|1|0|0|inv_misc_bag_10
-285808|Eye of Blackhand|1|12|0|inv_misc_eye_02
-285868|Eye of Drakkisath|1|12|0|ability_evoker_discerningeye
+285808|블랙핸드의 눈|1|12|0|inv_misc_eye_02
+285868|드라키사스의 눈|1|12|0|ability_evoker_discerningeye
 285872|Mantle of the Grand Crusader|1|12|0|inv_shoulder_23
 285873|Shattered Pauldron of Rivendare|1|12|0|inv_shoulder_plate_pvpdeathknight_c_01
 285949|Blood of Immol'thar|1|12|0|inv_misc_food_legion_goobloodgel_bottle
@@ -24151,7 +24151,7 @@
 286104|Longwalker Malah's Report|1|12|0|inv_scroll_11
 286139|Monster - 1H Mace, Barrow Deeps - Red|0|2|3|inv_mace_2h_raidbarrowc60_d_01
 286140|Monster - Shield, Paladin|0|4|1|inv_shield_05
-286152|Plated Armorfish|1|0|8|inv_misc_fish_04
+286152|날것의 무쇠비늘 철갑어|1|0|8|inv_misc_fish_04
 286153|Recipe: Plated Armorfish|1|9|0|inv_scroll_03
 286176|Executor's Motivator|1|12|0|inv_mace_15
 286200|Dillinger's Report|1|12|0|inv_scroll_03
@@ -24219,7 +24219,7 @@
 286405|Blooming Heart|1|0|50|inv_misc_flower_03
 286408|애도의 검|3|2|44863|inv_sword_25
 286411|Plant Stem|0|15|7|inv_misc_herb_khdgwhskr_stem
-286415|Reliquary of Tyr|4|12|0|inv_gizmo_electrifiedether
+286415|티르의 성물함|4|12|0|inv_gizmo_electrifiedether
 286424|Monster - Sword, Scimitar Basic|0|2|3|inv_sword_24
 286425|Monster - Sword, Scimitar Basic|0|2|3|inv_sword_24
 286426|Honorbound Cloak|2|4|213|inv_misc_cape_14

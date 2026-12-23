@@ -1291,7 +1291,7 @@ function qRw(id){let R=RWD.get(id)||{};
   {const have=new Set([...(R.ch||[]),...(R.fx||[])].map(x=>x[0]));const its=qRwItems(id).filter(i=>!have.has(i)).map(i=>IT.get(i)).filter(Boolean).map(it=>[it.id,it.nm,it.ic,it.q,1]);
     if(its.length){R=Object.assign({},R);if(R.ch&&R.ch.length)R.ch=R.ch.concat(its);else if(R.fx&&R.fx.length||its.length<2)R.fx=(R.fx||[]).concat(its);else R.ch=its}}
   /* 옛 고전 번호(못 얻음)와 포에버 번호가 이름까지 같게 나란히 나오던 것 — 실제로 받는 쪽만 (0.5티어 퀘스트, 2026-12-23) */
-  {const xx=x=>{const i=IT.get(x[0]);return !!i&&i.ph==='x'};const A=[...(R.fx||[]),...(R.ch||[])];if(A.some(xx)&&A.some(x=>IT.has(x[0])&&!xx(x))){R=Object.assign({},R);if(R.fx)R.fx=R.fx.filter(x=>!xx(x));if(R.ch)R.ch=R.ch.filter(x=>!xx(x))}}
+  {const A=[...(R.fx||[]),...(R.ch||[])];const xx=x=>{const i=IT.get(x[0]);if(i)return i.ph==='x';/* 12/23에 못 얻는 템 557개를 목록에서 뺀 뒤로는 옛 번호가 여기 없어서 다시 두 번씩 나왔음 (2026-12-24) */return A.some(y=>y!==x&&y[1]===x[1]&&IT.has(y[0])&&IT.get(y[0]).ph!=='x')};if(A.some(xx)&&A.some(x=>IT.has(x[0])&&!xx(x))){R=Object.assign({},R);if(R.fx)R.fx=R.fx.filter(x=>!xx(x));if(R.ch)R.ch=R.ch.filter(x=>!xx(x))}}
   return R}
 /* 연계 표(forg)에 직업·종족별 갈래가 한 줄로 이어 들어간 경우(드워프 장갑 → 직업별 룬·쪽지, 성년식 → 직업별 길이 두 번): 내 캐릭터가 못 받는 단계·호드 퀘스트는 빼고,
    같은 퀘스트가 두 번 나오면 처음 것만 남기고 단계 번호를 다시 매김. 지금 연 퀘스트(id)는 그대로 둠 — 창의 연계 상자와 제목 태그(chainTag)가 같은 표를 씀 */
@@ -1338,7 +1338,7 @@ let chx=chainOf(id);
   /* ★ 추천·좋아짐은 장비 탭과 같은 기준: 근접·탱커에게 천(clothNo)은 안 권함 — 예전엔 전사에게 「탄돌 교각」 천 바지가 ★였고 게임 「고를 템」 코드도 그걸 알려 줬음 */
   /* base.oth = 다른 직업 퀘스트(던전 퀘스트 맨 아래 접힌 칸): 내가 못 받으니 ★ 추천·좋아짐·고를 템 고르기 없이 보기만 */const OTH=!!base.oth;
   const tile=(x,best)=>{const it=IT.get(x[0]);const use=it&&usable(it,c);const b=use&&!clothNo(c,it)&&!OTH?bestSlot(it,c):null;
-    return '<button class="rt2'+(best?' best':'')+(it&&!use?' no':'')+'" data-a="'+(it?'info':'')+'" data-k="'+x[0]+'"><span class="ic q-'+x[3]+'" style="background-image:url('+ICO(x[2])+')"></span><span class="rn q'+x[3]+'">'+esc(x[1])+(x[4]>1?' ×'+x[4]:'')+'</span>'+(best?'<span class="rb">★ 추천</span>':b&&b.g>.01?'<span class="rb s">좋아짐</span>':it&&!use?'<span class="rb nx">못 씀</span>':'')+'</button>'};
+    const T=it?'button':'div';/* 앱 장비 목록에 없는 보상(물약·증표 등)은 눌러도 열 게 없어 단추로 안 만듦 */return '<'+T+' class="rt2'+(best?' best':'')+(it&&!use?' no':'')+'"'+(it?' data-a="info" data-k="'+x[0]+'"':'')+'><span class="ic q-'+x[3]+'" style="background-image:url('+ICO(x[2])+')"></span><span class="rn q'+x[3]+'">'+esc(x[1])+(x[4]>1?' ×'+x[4]:'')+'</span>'+(best?'<span class="rb">★ 추천</span>':b&&b.g>.01?'<span class="rb s">좋아짐</span>':it&&!use?'<span class="rb nx">못 씀</span>':'')+'</'+T+'>'};
   if(R.ch||R.fx||R.xp||R.money||R.rep){h+='<h5>보상</h5>';
     if(R.ch&&R.ch.length&&OTH)h+='<p>아래의 보상 중 한 가지를 선택할 수 있습니다:</p><div class="rgrid">'+R.ch.map(x=>tile(x,false)).join('')+'</div>';
     else if(R.ch&&R.ch.length){let bi=-1,bg=.01;R.ch.forEach((x,i)=>{const it=IT.get(x[0]);if(it&&usable(it,c)&&!clothNo(c,it)){const b=bestSlot(it,c);if(b&&b.g>bg){bg=b.g;bi=i}}});
