@@ -233,6 +233,7 @@ while left and len(order) < 150:
 cons = collections.defaultdict(collections.Counter); cn = collections.Counter(); temp = collections.defaultdict(collections.Counter)
 use = collections.defaultdict(lambda: collections.defaultdict(list)); un = collections.Counter(); auraname = {}; used = 0; hours = []
 cast = collections.defaultdict(lambda: collections.defaultdict(list)); can = collections.Counter(); dmg = collections.defaultdict(lambda: collections.defaultdict(float)); dn = collections.Counter(); abn = {}
+ful = collections.defaultdict(lambda: collections.defaultdict(float)); fn = collections.Counter(); PET = 883; SUMMON = {883, 688, 697, 712, 691, 1122, 18540, 31687, 33831}   # 한 사람 표(기술 전부) — 큰 표는 사람마다 기술 5개만 줘서 작은 몫이 실제보다 적게 나왔음(12/23 확인)
 METR = {k: m for k, _, _, m in SPEC}
 FX = 'ability.id in (%s)' % ', '.join(map(str, CON))
 QR = '''query($c:String,$f:[Int],$x:String){ reportData { report(code:$c) { startTime endTime masterData { actors(type:"Player") { id name } abilities { gameID name icon } } ci: events(dataType: CombatantInfo, fightIDs:$f, limit: 100) { data } cs: events(dataType: Casts, startTime: 0, endTime: 99999999999, limit: 10000, filterExpression: $x) { data } fc: events(dataType: Casts, fightIDs:$f, limit: 10000) { data } da: table(dataType: DamageDone, fightIDs:$f) he: table(dataType: Healing, fightIDs:$f) } } }'''
@@ -240,7 +241,7 @@ done = set()
 for code, fid in order:
     if used >= 125 or time.time() - T0 > 5.2 * 3600: break
     if code in done: continue
-    if used % 5 == 0: room(75)
+    if used % 5 == 0: room(120)
     done.add(code); want = collections.defaultdict(set)
     for c in rep:
         if c[0] == code:
@@ -283,6 +284,18 @@ for code, fid in order:
                     dn[key] += 1
                     for a in e.get('abilities') or []:
                         if a.get('guid') and a.get('total'): dmg[key][a['guid']] += a['total'] / e['total']; abn.setdefault(a['guid'], [a.get('name'), (a.get('icon') or '').replace('.jpg', '')])
+        # 기술마다 몫: 아직 모자란 특성 사람만 한 사람씩(1점쯤). 소환수 줄은 불러내는 주문 번호로 옴 → 「소환수」로 묶음. 표의 이름 칸은 소환수 이름(사람이 지은 것)일 수 있어 안 씀
+        ids = {v: k for k, v in nm.items()}; need = sorted(((fn[k], ids[w], k) for w, ks in here.items() if w in ids for k in ks if fn[k] < 20), key=lambda z: z[0])[:8]
+        if need:
+            al = ' '.join('p%d: table(dataType: %s, fightIDs:$f, sourceID: %d)' % (n, 'Healing' if METR[k] == 'hps' else 'DamageDone', i) for n, (_, i, k) in enumerate(need))
+            P = (((q('query($c:String,$f:[Int]){ reportData { report(code:$c) { %s } } }' % al, {'c': code, 'f': [fid]}).get('data') or {}).get('reportData') or {}).get('report')) or {}
+            for n, (_, i, k) in enumerate(need):
+                E = ((P.get('p%d' % n) or {}).get('data') or {}).get('entries') or []; T = sum(e.get('total') or 0 for e in E)
+                if not T: continue
+                fn[k] += 1
+                for e in E:
+                    g_ = e.get('guid')
+                    if g_ and e.get('total'): ful[k][PET if g_ in SUMMON else g_] += e['total'] / T
 print('기록', used, '· 레이드 시간 가운데', round(med(hours), 1) if hours else '-', '시간 · 점수', round(pts()[0]), flush=True)
 known = set(MAP['con']); unk = collections.Counter(); needab = set()
 for key in OUT:
@@ -295,7 +308,10 @@ for key in OUT:
     if can[key] >= 3:
         L = [[a, round(sum(v) / can[key], 1), round(len(v) * 100 / can[key])] for a, v in cast[key].items() if a not in (1, 75) and a not in CON and len(v) >= max(2, can[key] * .25)]
         OUT[key]['cast'] = {'n': can[key], 'a': sorted(L, key=lambda z: -z[1])[:14]}; needab |= {z[0] for z in OUT[key]['cast']['a']}
-    if dn[key] >= 3:
+    if fn[key] >= 5:
+        L = [[a, round(v * 100 / fn[key], 1)] for a, v in ful[key].items() if v * 100 / fn[key] >= 1]
+        OUT[key]['dmg'] = {'n': fn[key], 'f': 1, 'a': sorted(L, key=lambda z: -z[1])[:16]}; needab |= {z[0] for z in OUT[key]['dmg']['a']} - {PET}
+    elif dn[key] >= 3:
         L = [[a, round(v * 100 / dn[key])] for a, v in dmg[key].items() if v * 100 / dn[key] >= 1.5]
         OUT[key]['dmg'] = {'n': dn[key], 'a': sorted(L, key=lambda z: -z[1])[:10]}; needab |= {z[0] for z in OUT[key]['dmg']['a']}
 # 기술 한글 이름: 와우헤드 툴팁(붙이라고 공개한 주소)에서 — 받아 둔 것은 다시 안 받음
@@ -307,6 +323,7 @@ for a in sorted(needab):
         with urllib.request.urlopen(urllib.request.Request('https://nether.wowhead.com/forever/tooltip/spell/%d?locale=1' % a, headers={'User-Agent': 'Mozilla/5.0'}), timeout=20) as r_: ko = json.loads(r_.read().decode('utf8')).get('name')
     except Exception: pass
     ab[str(a)] = [ko or (abn.get(a) or ['?'])[0], (abn.get(a) or ['', ''])[1], (abn.get(a) or [''])[0]]; time.sleep(.2)
+if any(y[0] == PET for o in OUT.values() for y in (o.get('dmg') or {}).get('a', [])): ab[str(PET)] = ['소환수', 'ability_hunter_beastcall', '']
 print('기술', len(ab), '· 한글', sum(bool(re.search('[가-힣]', v[0] or '')) for v in ab.values()))
 print('모르는 버프', unk.most_common(25))
 for k in OLD['specs']:

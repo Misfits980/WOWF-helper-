@@ -1,4 +1,4 @@
-/* v9b0020 @12/23 13:16 */
+/* vf1acef @12/23 13:28 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -11,7 +11,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/23 13:16';
+const BUILD='12/23 13:28';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -3941,7 +3941,7 @@ function lgStats(c,Q,role,L){if(!Q.S)return [];const hl=role==='치유',tank=rol
 return LGS.filter(([k])=>Q.S[k]&&Q.S[k][1]>0&&(wt(k)>0||k==='sta'||(tank&&(k==='armor'||k==='def'))||(k==='int'&&(hl||w.sp>0))||(k==='mp5'&&hl))&&!(k==='sp'&&hl)&&!(k==='heal'&&!hl)&&!(k==='armor'&&!tank)).slice(0,9).map(([k,l])=>{const [a,m]=Q.S[k],me=M?(M[k]||0):null;return {k,l,m,me,st:me==null?'':me>=m*.97?'ok':me>=a?'md':'lo'}})}
 function lgCasts(W){const nm=id=>(WCL.ab[id]||['',''])[0],by={};for(const x of (W.dmg&&W.dmg.a)||[]){const n=nm(x[0]);if(n)by[n]={n,ic:WCL.ab[x[0]][1],p:x[1],c:0,u:100}}
 for(const x of (W.cast&&W.cast.a)||[]){const n=nm(x[0]);if(!n)continue;const b=by[n]||(by[n]={n,ic:WCL.ab[x[0]][1],p:0,c:0,u:100});b.c=x[1];b.u=x[2];if(!b.ic)b.ic=WCL.ab[x[0]][1]}
-const lo=W.dmg&&!W.dmg.f?5:1;const L=Object.values(by);for(const x of L)if(x.p<lo)x.p=0;const main=L.filter(x=>x.p>0).sort((a,b)=>b.p-a.p);return {main,rest:Math.max(0,100-Math.round(main.reduce((a,x)=>a+x.p,0))),etc:L.filter(x=>!x.p&&x.c>0).sort((a,b)=>b.c-a.c)}}
+const lo=W.dmg&&!W.dmg.f?5:1.5;const L=Object.values(by);for(const x of L)if(x.p<lo)x.p=0;const main=L.filter(x=>x.p>0).sort((a,b)=>b.p-a.p);return {main,rest:Math.max(0,100-Math.round(main.reduce((a,x)=>a+x.p,0))),etc:L.filter(x=>!x.p&&x.c>0).sort((a,b)=>b.c-a.c)}}
 function lgStatH(R){const mine=R.some(x=>x.me!=null);return '<div class="lgst">'+R.map(x=>'<div class="lgq '+x.st+'"><small>'+x.l+'</small><b>'+lgN(mine?x.me:x.m)+'</b>'+(mine?'<i class="g"><u style="width:'+Math.max(3,Math.min(100,x.me/x.m*100)).toFixed(0)+'%"></u></i><em>'+(x.st==='ok'?'충분해요':lgN(x.m-x.me)+' 부족')+'</em>':'<em>상위권</em>')+'</div>').join('')+'</div>'}
 function lgSkH(L){const mx=Math.max(1,...L.map(x=>x.p));return '<div class="lgsk">'+L.map(x=>'<div class="lgk1">'+(x.ic?gic(x.ic):'<span class="gic"></span>')+'<span class="m"><b>'+esc(x.n)+'<em>'+lgN(x.p)+'%</em></b><i class="g"><u style="width:'+Math.max(4,x.p/mx*100).toFixed(0)+'%"></u></i><small>'+(x.c?'1분에 '+lgN(x.c)+'번 써요':'저절로 나가요')+'</small></span></div>').join('')+'</div>'}
 const lgSp=k=>{const [a,b]=k.split('/'),z=Object.keys(WCSP).find(y=>WCSP[y]===b)||b;const S=((D_CLS[a]||{}).specs||[]).find(x=>x.id===z||x.id===b);return {cls:a,sp:z,nm:(S?S.name:'')+' '+(CINFO[a]||[a])[0],ic:S&&S.icon,cc:(CINFO[a]||[])[1]||'#ccc',h:ROLE[a+'/'+z]==='치유'}};

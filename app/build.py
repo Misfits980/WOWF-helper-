@@ -3843,6 +3843,7 @@ def _wcl():
             for k_ in ('cast', 'dmg'):
                 a_ = x.get(k_) or {}
                 if a_.get('n', 0) >= 3: o[k_] = {'n': a_['n'], 'a': _mrg([y for y in a_['a'] if str(y[0]) in AB], AB, k_)}
+                if a_.get('f') and k_ in o: o[k_]['f'] = 1
             kr = x.get('kr')
             if kr and kr.get('n'):
                 q = {'n': kr['n'], 'il': kr.get('ilv'), 't': {'n': kr['tal']['n'], 'top': [[pc, pts(b)] for pc, b in kr['tal']['top']]}}; q.update(two(kr)); d2 = {}
