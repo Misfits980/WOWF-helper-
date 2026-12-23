@@ -2435,7 +2435,7 @@ details[class="fold"][open]>summary::after,details[class="mfold"][open]>summary:
 .scroll2 .rsk,.qhd .rsk{color:#7a5520}.scroll2 .stck,.scroll2 .efsrc{color:#5f4a22}.scroll2 .efsrc a{color:#7a3f0a}
 .qln.none,.qln .none{color:var(--mute)}.pr2.done .pl,.pr2.done .pl i{color:#2a1c04}.ahhm .d{color:#fff}
 /* 붙었을 때는 머리줄 밑으로 아이콘이 들어가고 이름만 남음 (화면을 덜 가리게) */
-@media (max-width:1159.98px){.tabs3.med{top:calc(var(--toph,60px) - 56px)}}
+/* 둥근 메뉴 때의 −56px은 뺌: 꼬리표 모양에선 줄 전체가 머리 뒤에 숨었음 (2026-12-23) */
 
 /* =====================================================================
    게임 창 (2026-12-22): 홈 · 장비 — 창 하나에 한 가지만, 상자 안에 상자 없음
@@ -2750,3 +2750,21 @@ details[class="fold"][open]>summary::after,details[class="mfold"][open]>summary:
 .scroll2 .efnx{color:#8f3608}.scroll2 .efjq .efgo{color:#6b4c1c}
 .wrap .qwin.pfw{padding:0 10px 10px}@media (min-width:1000px){.wrap .qwin.pfw{padding:10px}}
 @media (min-width:900px){#app.t-ah .ahhn{margin:0;background:none;box-shadow:none}#app.t-ah .ahhd{padding:8px 14px 8px 10px}#app.t-ah .ahhn>.ahi{width:54px!important;height:54px!important}}
+/* PC 던전 공략 칸: 지도·보스 동선을 첫 화면 오른쪽에, 이름·칸 고르기·시작·준비물은 왼쪽 줄에 (2026-12-23) */
+@media (min-width:1160px){
+  .dgx2.dgm{display:grid;grid-template-columns:300px minmax(0,1fr);gap:0 18px;align-items:start}
+  .dgm>.dgsT{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+  .dgm .dgt2>.hd h3{flex:none;white-space:nowrap}.dgm .dgt2>.hd>:last-child{flex:1;min-width:0;white-space:normal;text-align:right;font-size:12px;line-height:1.3}
+  .dgm .dgsR>.wpre{margin-top:4px}
+  .dgm .dgsL,.dgm .dgsR{display:contents}.dgm .dgsL>*,.dgm .dgsR>*{min-width:0}
+  .dgm .dgsL .dqb{order:9;margin-top:4px}
+  .dgm>.dgsF{margin:0;min-width:0}
+  .dgm .dg2{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+  .dgm .dg2>.wsec{margin-top:14px}
+}
+@media (min-width:1160px){.dgm .dg2:has(.pmw){grid-template-columns:minmax(0,1fr)}}
+/* 좁은 PC에서 탱 풀 짜기: 지도·풀 목록이 넓게 필요해 맨 위 전체 폭으로 */
+@media (min-width:1160px) and (max-width:1439.98px){.dgx2.dgm:has(.pmw){grid-template-columns:minmax(0,1fr)}.dgm:has(.pmw)>.dgsF{order:-1;margin-bottom:14px}}
+/* 따라 내려오는 꼬리표 줄: 뒤로 지나가는 글이 비치지 않게 */
+.wrap .tabs3.med{background:#130d07}
+@media (min-width:1000px){.g2 .gL,.dg2 .dgL,.rec2r,.q2r,.ahside{top:calc(var(--toph,76px) + 6px)}}

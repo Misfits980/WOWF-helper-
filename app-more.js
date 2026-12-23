@@ -3328,7 +3328,7 @@ if(!ui.dg||!DG[ui.dg]){const n=dgRank(c);ui.dg=(n[0]||DGS.slice().sort((a,b)=>Ma
 const rk=L>=55&&ui.rsel&&rdRi(ui.rsel)>=0?ui.rsel:null;
 return dgChips(c,rk?null:ui.dg,rk)+dgSplit(rk?rdDetail(c,rk):dgDetail(c,DG[ui.dg]))}
 function dgSplit(h){const W='<div class="wrap">',t0=h.indexOf('<div class="med'),t=t0<0?h.indexOf('<div class="tabs3'):t0;if(!h.startsWith(W)||t<0||!h.endsWith('</div>'))return h.replace('\u0003','');const m=h.indexOf('\u0003');const e=m>=0?m:h.indexOf('</div>',t)+6;let R=h.slice(m>=0?m+1:e,-6),F='';const g=R.indexOf('<div class="dg2');if(g>=0){F=R.slice(g);R=R.slice(0,g)}
-return '<div class="wrap dgx2"><div class="dgsT"><div class="dgsL">'+h.slice(W.length,e)+'</div><div class="dgsR">'+R+'</div></div>'+(F?'<div class="dgsF">'+F+'</div>':'')+'</div>'}
+return '<div class="wrap dgx2'+(F?' dgm':'')+'"><div class="dgsT"><div class="dgsL">'+h.slice(W.length,e)+'</div><div class="dgsR">'+R+'</div></div>'+(F?'<div class="dgsF">'+F+'</div>':'')+'</div>'}
 function statTop(it,c,n){const w=wOf(c);return Object.keys(it.st).filter(k=>STAT_KO[k]&&k!=='armor'&&!SHDUP(k,it.st)).sort((a,b)=>(w[b]||0)*it.st[b]-(w[a]||0)*it.st[a]).slice(0,n||3).map(k=>STAT_KO[k].replace('무기 초당 공격력','DPS')+' '+(k==='dps'?it.st[k].toFixed(1):'+'+Math.round(it.st[k]))).join(' · ')}
 function dropLine(c,it){const use=usable(it,c);const b=use?bestSlot(it,c):null;
 const g=b&&b.g>.01?'<span class="gp'+(b.g>=20?' hi':'')+'">+'+Math.round(b.g)+'</span>':use?'':'<span class="gp no">못 씀</span>';
@@ -3869,7 +3869,7 @@ const bRow=x=>{const show=lf==='all'?x.its.slice().sort((p,q)=>(x.good.includes(
 const bi=d.bosses.findIndex(b=>b.nm===x.nm);const im=x.nm==='기타'?'':(bossImg(d,x.nm,bi)||npcThumb((wyBoss(d,x.nm)||{}).id));
 return '<div class="bs2"><div class="h"><span class="por"'+(im?' style="background-image:url('+im+'),url('+ICO('inv_misc_bone_humanskull_01')+')"':'')+'>'+(im?'':'👹')+'</span><span class="m"><b>'+esc(x.nm==='기타'?'보스 외 드랍':x.nm)+(kdBoss(c,d,x.nm)?' <em class="kdm">✓ 잡음</em>':'')+'</b><small>'+(bi>=0?(bi+1)+'번째 보스 · ':'')+'드랍 '+x.its.length+'</small></span><span class="cnt'+(x.good.length?'':' none')+'">'+(x.good.length?'좋은 템 '+x.good.length:'좋은 템 없음')+'</span></div>'
 +(show.length?(lf==='all'||!C2?'<div class="dgg2">'+show.map(it=>tile(it)).join('')+'</div>':grpH(show)):'')+'</div>'};
-const B0=lf==='all'?[]:B.filter(x=>!x.good.length);h+=B.filter(x=>!B0.includes(x)).map(bRow).join('');const BN=B0.length?'<details class="mrp" data-tg="lno"'+(ui.lno?' open':'')+'><summary>좋은 템 없는 보스 '+B0.length+'<i class="wgo dn"></i></summary>'+B0.map(bRow).join('')+'</details>':'';
+const B0=lf==='all'?[]:B.filter(x=>!x.good.length);h+=B.filter(x=>!B0.includes(x)).map(bRow).join('');const BN=B0.length?'<details class="mrp" data-tg="lno"'+(ui.lno===false?'':' open')+'><summary>좋은 템 없는 보스 '+B0.length+'<i class="wgo dn"></i></summary>'+B0.map(bRow).join('')+'</details>':'';
 {const QR=dqOf(c,d).map(q=>({q,its:q.rw.map(id=>IT.get(id)).filter(Boolean),oth:q.rw.filter(id=>!IT.get(id)&&D_RWNM[id]).map(id=>D_RWNM[id])})).filter(x=>x.its.length||x.oth.length);
 if(QR.length){const gd=it=>{if(C2)return isG(it)?gB(it):0;if(!usable(it,c))return 0;const b=bestSlot(it,c);return b&&b.g>.01?b.g:0};const nG=QR.reduce((n,x)=>n+x.its.filter(gd).length,0);
 h+='<div class="bs2 dqr"><div class="h"><span class="por">📜</span><span class="m"><b>던전 퀘스트 보상</b><small>퀘스트 '+QR.length+'개 · 하나 골라 받는 건 「택1」</small></span><span class="cnt'+(nG?'':' none')+'">'+(nG?'좋은 템 '+nG:'좋은 템 없음')+'</span></div>'

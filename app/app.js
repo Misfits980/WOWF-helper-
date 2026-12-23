@@ -7371,7 +7371,8 @@ function dungeon(c){const L=c.lv;
 /* PC(1160px부터): 던전·레이드 상세를 좌우로 — 왼쪽 = 이름·알림·칸 고르기(따라 내려옴), 오른쪽 = 내용, 지도와 보스 동선(dg2)은 아래 전체 폭 (2026-12-22 점검표). 휴대폰은 순서·모양 그대로 */
 function dgSplit(h){const W='<div class="wrap">',t0=h.indexOf('<div class="med'),t=t0<0?h.indexOf('<div class="tabs3'):t0;if(!h.startsWith(W)||t<0||!h.endsWith('</div>'))return h.replace('\u0003','');const m=h.indexOf('\u0003');const e=m>=0?m:h.indexOf('</div>',t)+6;let R=h.slice(m>=0?m+1:e,-6),F='';const g=R.indexOf('<div class="dg2');if(g>=0){F=R.slice(g);R=R.slice(0,g)}
   /* 두 줄(.dgsT)을 따로 감쌈: 붙어서 따라오는 왼쪽 줄은 감싼 칸 끝에서 멈춤. 감싸지 않으면 격자 전체가 한계라 아래 지도(.dgsF) 위까지 덮었음 (2026-12-22 사용자 PC 화면) */
-  return '<div class="wrap dgx2"><div class="dgsT"><div class="dgsL">'+h.slice(W.length,e)+'</div><div class="dgsR">'+R+'</div></div>'+(F?'<div class="dgsF">'+F+'</div>':'')+'</div>'}
+  /* 지도·보스 동선이 있으면(공략 칸) .dgm: PC에서 지도·보스를 오른쪽 맨 위에, 준비물은 왼쪽 줄에 — 예전엔 준비물 아래라 848px 창에서 던전 34곳 모두 첫 화면 밖이었음 (2026-12-23 「던전이 뭔가 안나와 컴터로」) */
+  return '<div class="wrap dgx2'+(F?' dgm':'')+'"><div class="dgsT"><div class="dgsL">'+h.slice(W.length,e)+'</div><div class="dgsR">'+R+'</div></div>'+(F?'<div class="dgsF">'+F+'</div>':'')+'</div>'}
 /* 보스 모습 (wythic.com → 와우헤드 모델 썸네일) */
 const BIMG={};{const nz=x=>String(x||'').replace(/[\s:·,'"!.\-]/g,'').replace(/의/g,'');D_BOSS.split('\n').filter(Boolean).forEach(l=>{const [dn,bn,u]=l.split('|');(BIMG[nz(dn)]=BIMG[nz(dn)]||[]).push({n:nz(bn),u})});
   window.bossImg=(d,boss,i)=>{const on=d.old||d.ko;const L=BIMG[nz(d.ko)]||BIMG[nz(on)]||BIMG[nz(on.split(':')[0])]||[];const f=L.find(x=>x.n&&(x.n===nz(boss)||x.n.includes(nz(boss))||nz(boss).includes(x.n)));return f?f.u:(L.length===d.bosses.length&&!on.includes(':')&&L[i]?L[i].u:'')}}
@@ -8786,7 +8787,7 @@ function dgDetail(c,d){const L=c.lv;const items=dgItems(c,d);
     const bi=d.bosses.findIndex(b=>b.nm===x.nm);const im=x.nm==='기타'?'':(bossImg(d,x.nm,bi)||npcThumb((wyBoss(d,x.nm)||{}).id));
     return '<div class="bs2"><div class="h"><span class="por"'+(im?' style="background-image:url('+im+'),url('+ICO('inv_misc_bone_humanskull_01')+')"':'')+'>'+(im?'':'👹')+'</span><span class="m"><b>'+esc(x.nm==='기타'?'보스 외 드랍':x.nm)+(kdBoss(c,d,x.nm)?' <em class="kdm">✓ 잡음</em>':'')+'</b><small>'+(bi>=0?(bi+1)+'번째 보스 · ':'')+'드랍 '+x.its.length+'</small></span><span class="cnt'+(x.good.length?'':' none')+'">'+(x.good.length?'좋은 템 '+x.good.length:'좋은 템 없음')+'</span></div>'
      +(show.length?(lf==='all'||!C2?'<div class="dgg2">'+show.map(it=>tile(it)).join('')+'</div>':grpH(show)):'')+'</div>'};
-  /* 「좋은 것」만 볼 때 좋은 템이 없는 보스는 한 줄로 접음 — 29곳 중 20곳이 「좋은 템 없음」이라 길기만 했음 */const B0=lf==='all'?[]:B.filter(x=>!x.good.length);h+=B.filter(x=>!B0.includes(x)).map(bRow).join('');const BN=B0.length?'<details class="mrp" data-tg="lno"'+(ui.lno?' open':'')+'><summary>좋은 템 없는 보스 '+B0.length+'<i class="wgo dn"></i></summary>'+B0.map(bRow).join('')+'</details>':'';
+  /* 「좋은 것」만 볼 때 좋은 템이 없는 보스는 한 줄로 접음 — 29곳 중 20곳이 「좋은 템 없음」이라 길기만 했음 */const B0=lf==='all'?[]:B.filter(x=>!x.good.length);h+=B.filter(x=>!B0.includes(x)).map(bRow).join('');const BN=B0.length?'<details class="mrp" data-tg="lno"'+(ui.lno===false?'':' open')+'><summary>좋은 템 없는 보스 '+B0.length+'<i class="wgo dn"></i></summary>'+B0.map(bRow).join('')+'</details>':'';
   /* 던전 퀘스트 보상 템 (보스 드랍과 따로) */
   {const QR=dqOf(c,d).map(q=>({q,its:q.rw.map(id=>IT.get(id)).filter(Boolean),oth:q.rw.filter(id=>!IT.get(id)&&D_RWNM[id]).map(id=>D_RWNM[id])})).filter(x=>x.its.length||x.oth.length);
    if(QR.length){const gd=it=>{if(C2)return isG(it)?gB(it):0;if(!usable(it,c))return 0;const b=bestSlot(it,c);return b&&b.g>.01?b.g:0};const nG=QR.reduce((n,x)=>n+x.its.filter(gd).length,0);
