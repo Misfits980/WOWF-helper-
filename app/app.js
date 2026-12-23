@@ -1441,6 +1441,9 @@ const VARC=new WeakMap();
 function eqIt(c,slot){const id=c.eq&&c.eq[slot];if(!id)return null;const it=IT.get(id);const v=c.eqv&&c.eqv[slot];if(!it||!v||v.id!==id)return it||null;
   let r=VARC.get(v);if(!r){r=Object.assign({},it,{nm:v.nm||it.nm,st:mergeGameSt(it.st,v.st||{}),gv:1});VARC.set(v,r)}return r}
 /* 이 아이템을 낄 때 가장 이득인 칸과 이득 */
+/* it 를 sl 칸에 끼면 {g 오르는 점수, base 지금 점수}: 두 손 무기는 보조까지 빼고 끼니 보조 점수도 지금 것에 넣음.
+   12/23: 가방·심스 줄은 주무기 하나하고만 견줘, 보조를 낀 28레벨 마법사에게 −8점 지팡이를 「바로 끼세요 +4.8」이라고 했음 */
+function swapG(c,it,sl,w){const base=sc(eqIt(c,sl),sl,w,c)+(sl==='main'&&it.sl==='2h'?sc(eqIt(c,'off'),'off',w,c):0);return {g:sc(it,sl,w,c)-base,base}}
 function bestSlot(it,c){const w=wOf(c);let best=null;
   for(const s of slotsFor(it,c)){let base;
     if(s==='main'&&it.sl==='2h')base=sc(eqIt(c,'main'),'main',w,c)+sc(eqIt(c,'off'),'off',w,c);
@@ -2357,6 +2360,8 @@ function gearVerdict(c,it){if(!it||!it.sl)return null;
   /* 발동·사용 효과는 점수 밖이라 「팔아요」라고 단정하지 않음 (예: 심판의 손길) — 상위권·심스가 쓰면 그걸 알려 줌 */
   {const wp=wclPc(it,c),sm=simHas(it,c);/* 효과도 세트도 없는데 많이 끼는 템(폴드링의 인장 등) — 능력치만으로 견줄 수 있으니 점수대로 말함 */if(wp>=5&&!sm&&b&&!it.eff&&!setOfIt(it)&&eqIt(c,b.s))return {k:'wear2',t:'지금 것이 더 좋아요',s:'레이드 상위권 '+wp+'%가 끼지만 점수는 「'+eqIt(c,b.s).nm+'」 쪽이 높아요'};if((wp>=5||sm)&&b)return {k:'wear2',t:'효과 보고 껴요',s:(SLOT_KO[b.s]||'')+(wp>=5?' · 레이드 상위권 '+wp+'%가 껴요':'')+(sm?' · 심스 추천 한 벌에 있어요':'')};
     if(it.eff&&b)return {k:'wear2',t:'효과 보고 정하세요',s:'능력치만 보면 지금 것이 좋아요 · 특수 효과는 점수에 안 들어가요'}}
+  /* 세트 조각(T1 등): 한 개만 견주면 낮아도 모으면 오르는 것 — 다 모은 효과를 얹어 지금 것보다 나을 수 있거나 영웅 등급이면 팔라고 안 함 (12/23) */
+  if(b&&setOfIt(it)&&(it.q==='e'||!nowBetter(c,it)))return {k:'wear2',t:'세트로 모을 때 껴요',s:'하나만 보면 지금 것이 좋아요 · 세트 효과까지 보고 정하세요'};
   return sell(b&&eqIt(c,b.s)?'지금 것이 더 좋아요':'쓸 데 없어요')}
 const gvHtml=v=>v?'<div class="gvd '+v.k+'"><b>'+esc(v.t)+'</b><span>'+v.s.split(' · ').map(x=>/^경매장 최저 /.test(x)?x:esc(x)).join(' · ')+'</span></div>':'';
 function infoSheet(c,id){const it=IT.get(+id);if(!it)return '';if(!QDB)qdbLoad();const b=bestSlot(it,c);const cur=b?eqIt(c,b.s):null;
@@ -2961,7 +2966,7 @@ const ownTag=(c,id)=>{const o=ownedOf(c,id);return o?'<span class="owt">'+(o==='
 /* 내 가방·은행의 낄 수 있는 템 전부: 칸마다 지금 것과 비교 */
 function bagAll(c){const w=wOf(c);const out=[];
   [['bag',c.bag||{}],['bank',c.bank||{}]].forEach(([where,B])=>Object.keys(B).forEach(k=>{const id=+k;const it=IT.get(id);if(!it||out.some(x=>x.it.id===id)||Object.values(c.eq||{}).includes(id))return;
-    const ok=usable(it,c)&&!(it.lv>c.lv&&!it.est&&!it.nr);const lvUp=usable(it,c)&&it.lv>c.lv&&!it.est&&!it.nr;/* 착용 레벨 제한 없는 템(nr)은 지금 낄 수 있음 */let best=null;SLOTS.forEach(([sl])=>{if(!fits(it,sl,c))return;const cur=eqIt(c,sl);const g=sc(it,sl,w,c)-sc(cur,sl,w,c);if(!best||g>best.g)best={slot:sl,g,cur}});
+    const ok=usable(it,c)&&!(it.lv>c.lv&&!it.est&&!it.nr);const lvUp=usable(it,c)&&it.lv>c.lv&&!it.est&&!it.nr;/* 착용 레벨 제한 없는 템(nr)은 지금 낄 수 있음 */let best=null;SLOTS.forEach(([sl])=>{if(!fits(it,sl,c))return;const cur=eqIt(c,sl);/* 두 손 무기를 낀 동안 보조 템은 못 끼니 견주지 않음(0) */const g=offLocked(c,sl)?0:swapG(c,it,sl,w).g;if(!best||g>best.g)best={slot:sl,g,cur}});
     if(!best)return;out.push({it,slot:best.slot,g:best.g,cur:best.cur,where,ok,lvUp,n:B[k]})}));
   return out}
 /* 🏘️ 마을 들를 때 할 일: 마을(거점)별로 기술 배우기 · 반납 · 받을 퀘스트 · 팔 것 · 은행 · 전문기술 승급을 한 장에 */
@@ -3077,7 +3082,7 @@ function bagSort(c){if(!BAGDB)return null;const eqd=new Set(Object.values(c.eq||
     /* 아직 할 수 있는 퀘스트에 내는 템(반납용 장비·회색 재료 등)은 퀘스트창에 없어도 팔 것에 넣지 않음 — 예전엔 산악인의 망토(퀘스트 565 반납)·해골 조각이 「팔아도 돼요」로 나왔음 */
     const qNeed=()=>itemQuests(c,I.nm).some(y=>y.s!==3&&!hordeQ(y.id));
     const e=E.get(id);
-    if(e){if(e.ok&&e.g>.5||e.lvUp||W.has(id)||(I.q||0)>=3){G.other.push(x);return}if(I.sell>0&&qNeed()){G.q.push(x);return}if(I.sell>0){G.sell.push(x);sellSum+=I.sell*n;x.why=e.ok?'지금 낀 게 더 좋아요':'못 끼는 장비'}else G.other.push(x);return}
+    if(e){if(e.ok&&e.g>.5||e.lvUp||W.has(id)||(I.q||0)>=3){G.other.push(x);return}if(I.sell>0&&qNeed()){G.q.push(x);return}/* 템 창이 껴요·둘째 특성·세트라고 하는 것은 여기서도 팔라고 안 함 */{const v=gearVerdict(c,IT.get(id));if(v&&v.k!=='sell'){G.other.push(x);return}}if(I.sell>0){G.sell.push(x);sellSum+=I.sell*n;x.why=e.ok?'지금 낀 게 더 좋아요':'못 끼는 장비'}else G.other.push(x);return}
     if(I.q===0&&I.sell>0){if(qNeed()){G.q.push(x);return}G.sell.push(x);sellSum+=I.sell*n;x.why='잡동사니';return}
     if(I.cls===7||I.cls===5){if(MM.has(id))G.mat.push(x);else G.bank.push(x);return}
     G.other.push(x)}));
@@ -3162,7 +3167,7 @@ function upPlaces(c,U){const M=new Map();const rt=myRoute(c);
 /* 가방·은행 템 중 지금보다 좋은 것 */
 function bagUps(c){const w=wOf(c);const out=[];const seen=new Set();
   [['bag',c.bag||{}],['bank',c.bank||{}]].forEach(([where,B])=>Object.keys(B).forEach(k=>{const id=+k;const it=IT.get(id);if(!it||seen.has(id)||!usable(it,c)||(it.lv>c.lv&&!it.est&&!it.nr)/* 착용 레벨 제한 없는 템은 지금 낄 수 있음(bagAll과 같게) */||Object.values(c.eq||{}).includes(id))return;
-    let best=null;SLOTS.forEach(([sl])=>{if(!fits(it,sl,c)||offLocked(c,sl))return;const cur=eqIt(c,sl);if(cur&&cur.id===id)return;const g=sc(it,sl,w,c)-sc(cur,sl,w,c);if(g>.5&&(!best||g>best.g))best={it,slot:sl,g,base:sc(cur,sl,w,c),where}});
+    let best=null;SLOTS.forEach(([sl])=>{if(!fits(it,sl,c)||offLocked(c,sl))return;const cur=eqIt(c,sl);if(cur&&cur.id===id)return;const {g,base}=swapG(c,it,sl,w);if(g>.5&&(!best||g>best.g))best={it,slot:sl,g,base,where}});
     if(best){seen.add(id);out.push(best)}}));
   return out.sort((a,b)=>b.g-a.g)}
 /* 🎮 애드온 툴팁용 추천 코드: WFR1;U:번호-점수×10-칸.…;W:찜 */
@@ -3857,7 +3862,7 @@ function slotPanel(c,slot){const L=c.lv;const cur=eqIt(c,slot);const best=bestFo
   if(!best.length){h+='<div class="row">'+itIcon(cur)+'<span class="m"><span class="sub">지금 착용</span><span class="nm">'+(cur?itName(cur):'<span class="mute">비어 있음</span>')+'</span>'+(cur?'<span class="sub">'+itMeta(cur)+'</span>'+statLine(cur):'')+'</span>'+(cur?'<button class="btn sm ghost" data-a="unequip" data-k="'+slot+'">빼기</button>':'')+'</div>'+curSrcNote(c,cur)+(relicCands(c,L,ui.ifil||'ok').length&&slot==='ranged'?'':'<p class="note">'+fltNone(cur)+'</p>')}
   else{const cols=(cur?[{it:cur,eq:1,slot}]:[]).concat(best.map(x=>({it:x.it,slot})));h+=cmpTable(c,cols,w)+curSrcNote(c,cur);h+='<div class="picks"><h4>🎯 추천 3개 · 어디서 얻나요?</h4>'+best.map((x,i)=>'<details class="cpk"'+(i===0?' open':'')+'><summary>'+itIcon(x.it)+'<span class="m"><b>'+itName(x.it)+ownTag(c,x.it.id)+luckTag(x.it,c)+'</b><small>'+esc(srcTxt(x.it,1))+'</small></span><span class="g">+'+x.g.toFixed(1)+'</span><span class="ar">▾</span></summary>'+srcList(x.it,c)+'<div class="pka"><button class="btn sm ghost" data-a="wish" data-k="'+x.it.id+'">'+(isWish(c,x.it.id)?'⭐ 찜함':'☆ 찜하기')+'</button><button class="btn sm ghost" data-a="nogo" data-k="'+x.it.id+'">🚫 못 얻어요 · 다음 추천</button></div></details>').join('')+'</div>';if(cur)h+='<button class="btn sm ghost" data-a="unequip" data-k="'+slot+'">지금 장비 빼기</button>'}
   h+=wclSlotBox(c,slot);h+=nextBox(c,slot,best);h+=relicBox(c,slot);
-  if(c.bag){const w2=wOf(c);const O=bagAll(c).filter(x=>x.ok&&fits(x.it,slot,c)&&x.it.id!==(cur&&cur.id)).map(x=>Object.assign({},x,{g:sc(x.it,slot,w2,c)-sc(cur,slot,w2,c)})).sort((a,b)=>b.g-a.g);
+  if(c.bag){const w2=wOf(c);const O=bagAll(c).filter(x=>x.ok&&fits(x.it,slot,c)&&x.it.id!==(cur&&cur.id)).map(x=>Object.assign({},x,{g:offLocked(c,slot)?0:swapG(c,x.it,slot,w2).g})).sort((a,b)=>b.g-a.g);
     h+='<div class="owb"><h4>🎒 내 가방·은행의 '+SLOT_KO[slot]+' 템 <small>'+(O.length?O.length+'개':'없어요')+'</small></h4>'+O.slice(0,5).map(x=>'<div class="row">'+itIcon(x.it)+'<span class="m"><span class="sub">'+(x.where==='bank'?'🏦 은행':'🎒 가방')+'</span><span class="nm">'+itName(x.it)+'</span>'+itStats(x.it,c)+dif2(x.it,cur,c)+'</span>'+(x.g>.5?'<button class="btn sm" data-a="equip" data-k="'+slot+'" data-id="'+x.it.id+'">끼기 +'+(x.g>=10?Math.round(x.g):x.g.toFixed(1))+'</button>':'<span class="gain no">'+(x.g<-.5?'−'+(x.g<=-10?Math.round(-x.g):(-x.g).toFixed(1))+'점':'비슷해요')+'</span>')+'</div>').join('')+'</div>'}
   {const ng=(c.nogo||[]).filter(id=>{const it=IT.get(id);return it&&fits(it,slot,c)});if(ng.length)h+='<p class="note">🚫 못 얻는다고 뺀 장비 '+ng.length+'개 · <button class="lnk" data-a="nogoclr" data-k="'+slot+'">다시 넣기</button></p>'}
   h+='<button class="btn ghost full" style="margin-top:8px" data-a="slot" data-k="'+slot+'">후보 전체 보기 · 이름으로 찾기</button></div>';
@@ -6905,10 +6910,10 @@ function startTxt(s,kind){if(!s)return '아이템을 주워서 시작';/* 「X �
 let _DGI=null;function dgItems(c,d){if(!_DGI||_DGI.n!==ITEMS.length)_DGI={n:ITEMS.length,M:{}};return (_DGI.M[d.slug]||(_DGI.M[d.slug]=ITEMS.filter(it=>it.src.some(i=>SRC[i]&&SRC[i].k===0&&SRC[i].dg===d.slug)))).slice()}
 /* 🎯 이 던전에서 노릴 템: 내 착용 장비보다 좋은 것 + 찜한 것, 점수순 5개 */
 function dgTargets(c,d,dt){if(dt==='quest')return '';
-  const U=dgGood(c,d).sort((a,b)=>b.b.g-a.b.g);const W=dgItems(c,d).filter(it=>isWish(c,it.id)&&!U.some(x=>x.it.id===it.id)).map(it=>({it,b:usable(it,c)?bestSlot(it,c):null}));
+  const U=dgGood(c,d).sort((a,b)=>(a.s2-b.s2)||(b.b.g-a.b.g));const sn=c.spec2?((D_CLS[c.cls].specs.find(x=>x.id===c.spec2)||{}).name||'둘째 특성'):'';const W=dgItems(c,d).filter(it=>isWish(c,it.id)&&!U.some(x=>x.it.id===it.id)).map(it=>({it,b:usable(it,c)?bestSlot(it,c):null}));
   const L=W.concat(U).slice(0,5);if(!L.length)return '';
   return '<div class="card dgt2"><button class="hd" data-a="dtab" data-k="loot"><span class="ic" style="background-image:url('+ICO('ability_hunter_snipershot')+')"></span><b>여기서 노릴 템</b><small>내 장비보다 좋은 순 '+U.length+'개 ›</small></button><div class="ltg">'
-   +L.map(x=>'<button class="lt" data-a="'+(x.b?'cmpq':'info')+'" data-k="'+(x.b?x.b.s+':'+x.it.id:x.it.id)+'">'+itIcon(x.it)+(x.b&&x.b.g>.01?'<em class="g">+'+Math.round(x.b.g)+'</em>':isWish(c,x.it.id)?'<em class="g w">⭐</em>':'')+'<span class="q'+x.it.q+'">'+esc(x.it.nm)+'</span></button>').join('')+'</div></div>'}
+   +L.map(x=>'<button class="lt" data-a="'+(x.b?'cmpq':'info')+'" data-k="'+(x.b?x.b.s+':'+x.it.id+(sn?':'+(x.s2?c.spec2:c.spec):''):x.it.id)+'">'+itIcon(x.it)+(x.b&&x.b.g>.01?'<em class="g">+'+Math.round(x.b.g)+'</em>':isWish(c,x.it.id)?'<em class="g w">⭐</em>':'')+'<span class="q'+x.it.q+'">'+esc(x.it.nm)+'</span>'+(x.s2?'<small class="s2n">'+esc(sn)+'</small>':'')+'</button>').join('')+'</div></div>'}
 /* 🏁 던전 끝나고 정리: 끝낸 퀘스트·얻은 템·다음 던전 */
 function dgEndItems(c,d){const its=dgItems(c,d).concat(dqOf(c,d).flatMap(q=>q.rw.map(i=>IT.get(i)).filter(Boolean)));const seen=new Set();
   return its.filter(it=>{if(seen.has(it.id))return false;seen.add(it.id);return usable(it,c)}).map(it=>({it,b:bestSlot(it,c)})).filter(x=>x.b&&x.b.g>.01).sort((a,b)=>b.b.g-a.b.g)}
@@ -6926,7 +6931,7 @@ function dgEndSheet(c,slug){const d=DG[slug];if(!d||!ui.de)return '';const L=c.l
   if(U.length)h+='<h3>얻은 템 <small class="mute">고르면 바로 껴요 (칸마다 하나)</small></h3><div class="dechk">'+U.map(({it,b})=>'<button class="'+(ui.de.i.has(it.id)?'on':'')+'" data-a="dei" data-k="'+it.id+'"><i>'+(ui.de.i.has(it.id)?'✓':'')+'</i>'+itIcon(it)+'<span><b class="q'+it.q+'">'+esc(it.nm)+'</b> <small>'+esc(SL_KO[it.sl]||'')+' · +'+Math.round(b.g)+'</small></span></button>').join('')+'</div>';
   return h+'<button class="btn full" data-a="deok" data-k="'+slug+'">정리하기</button><button class="btn ghost full" style="margin-top:6px" data-a="rkclr">체크만 지우기</button>'}
 /* 이 던전에서 얻는 내게 좋은 템: 보스 드랍 + 던전 퀘스트 보상, 이중 특성이면 둘째 특성 것도. 홈·「여기서 노릴 템」·「템」 탭이 모두 이 목록을 셈 — 예전엔 셋이 따로 세서 한 화면에 59개·52개로 다르게 나왔음 (2026-12-22) */
-function dgGood(c,d){const C2=dgC2(c),M=new Map(),L=c.lv;const put=(it,q)=>{if(!it||M.has(it.id))return;let b=null;[c,C2].forEach(cc=>{if(!cc||!usable(it,cc))return;const x=bestSlot(it,cc);if(x&&x.g>.01&&(!b||x.g>b.g))b=x});if(b)M.set(it.id,{it,b,q})};
+function dgGood(c,d){const C2=dgC2(c),M=new Map(),L=c.lv;const put=(it,q)=>{if(!it||M.has(it.id))return;let b=null,s2=0;/* 첫 특성에 좋으면 그 점수, 아니면 둘째 특성 점수(s2 = 그 특성 이름을 붙여 보임) — 12/23: 큰 쪽 점수만 이름 없이 보여, 첫 특성엔 −64점인 망치가 「내 장비보다 좋은 순 +15」로 나왔음 */[c,C2].forEach((cc,i)=>{if(b||!cc||!usable(it,cc))return;const x=bestSlot(it,cc);if(x&&x.g>.01){b=x;s2=i}});if(b)M.set(it.id,{it,b,q,s2})};
   dgItems(c,d).forEach(it=>put(it));dqOf(c,d).forEach(q=>(q.rw||[]).forEach(id=>put(IT.get(id),q)));return [...M.values()]}
 /* 지금 갈 던전: 덜 끝낸 곳 먼저 · 내게 좋은 템과 남은 퀘스트가 많은 순. 홈 「갈 던전」과 던전 탭이 처음 고르는 던전이 같은 순서를 씀 — 예전엔 던전 탭만 레벨이 높은 순이라 서로 다른 곳을 추천했음 (2026-12-22) */
 function dgRank(c){const L=c.lv;return dgNow(L).map(d=>{const S=dgState(c,d);const G=dgGood(c,d).filter(x=>!ownedOf(c,x.it.id)&&!(x.q&&dqIsDone(c,x.q)));const qg=G.filter(x=>x.q).length,B=G.filter(x=>!x.q),nNow=B.filter(x=>(x.it.lv||0)<=L).length;d._v={g:G.length,now:nNow,later:B.length-nNow,qg,q:S.left.length,all:S.all};return d}).sort((a,b)=>(a._v.all-b._v.all)||(b._v.g*2+b._v.q)-(a._v.g*2+a._v.q)||(a.fit-b.fit))}
@@ -7030,7 +7035,7 @@ function simBody(c,cls,sp,own,mine){simLoad();if(!SIM)return '<p class="note">'+
   const w=cc?wOf(c):null;
   const row=x=>{const it=IT.get(x[1]),u=SIM.x&&SIM.x[x[1]];const ench=x[2]?'<small class="ske">✨ '+esc(x[2])+'</small>':'';const lb='<b class="mlv">'+esc((SLOT_KO[x[0]]||'').replace(/ /g,''))+'</b>';
     if(!it)return '<li class="far">'+lb+'<span class="krbi"><span class="men">'+esc(u?u[0]:'이름 모르는 템')+'</span></span><i></i><small class="mute krs">'+esc(u?u[1]:'')+'</small>'+ench+'</li>';
-    const hv=own&&have(it.id),p2=isP2(it.id),no=it.ph==='x';let g='';if(cc&&!hv&&!no){const cur=eqIt(c,x[0]),d=sc(it,x[0],w,c)-sc(cur,x[0],w,c);if(Math.abs(d)>.05)g=' <small class="'+(d>0?'up':'dn')+'">'+(d>0?'+':'−')+gNum(Math.abs(d))+'</small>'}
+    const hv=own&&have(it.id),p2=isP2(it.id),no=it.ph==='x';let g='';if(cc&&!hv&&!no){const pr={ring1:'ring2',ring2:'ring1',trink1:'trink2',trink2:'trink1'}[x[0]],d=Math.max(swapG(c,it,x[0],w).g,pr?swapG(c,it,pr,w).g:-1e9);/* 반지·장신구는 두 칸 가운데 더 좋아지는 쪽 */if(Math.abs(d)>.05)g=' <small class="'+(d>0?'up':'dn')+'">'+(d>0?'+':'−')+gNum(Math.abs(d))+'</small>'}
     return '<li'+(hv?' class="own"':no?' class="far"':'')+'>'+lb+'<span class="krbi">'+rpItem(it.id,it.nm)+(hv?' <small class="mtag">'+HV[hv]+'</small>':'')+g+'</span>'+(own&&!hv&&!no?'<button class="krst'+(isWish(c,it.id)?' on':'')+'" data-a="wish" data-k="'+it.id+'" aria-pressed="'+isWish(c,it.id)+'" aria-label="장비 목표로 찜">⭐</button>':'<i></i>')
       +'<small class="mute krs">'+(p2?'🔒 아직 안 열린 2페이즈 템':no?'지금 포에버에선 못 얻어요':esc(srcTxt(it,1))+drpTag(it.id))+'</small>'+ench+'</li>'};
   const G=[['방어구',['head','shoulder','chest','wrist','hands','waist','legs','feet']],['목 · 등 · 반지 · 장신구',['neck','back','ring1','ring2','trink1','trink2']],['무기',['main','off','ranged']]];

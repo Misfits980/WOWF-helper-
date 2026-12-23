@@ -1,4 +1,4 @@
-/* v48ccee @12/23 15:34 */
+/* v3cbc5c @12/23 15:59 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -11,7 +11,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/23 15:34';
+const BUILD='12/23 15:59';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -809,6 +809,7 @@ function varDiff(it,nm,g){if(!it)return false;if(nm&&nm!==it.nm)return true;cons
 const VARC=new WeakMap();
 function eqIt(c,slot){const id=c.eq&&c.eq[slot];if(!id)return null;const it=IT.get(id);const v=c.eqv&&c.eqv[slot];if(!it||!v||v.id!==id)return it||null;
 let r=VARC.get(v);if(!r){r=Object.assign({},it,{nm:v.nm||it.nm,st:mergeGameSt(it.st,v.st||{}),gv:1});VARC.set(v,r)}return r}
+function swapG(c,it,sl,w){const base=sc(eqIt(c,sl),sl,w,c)+(sl==='main'&&it.sl==='2h'?sc(eqIt(c,'off'),'off',w,c):0);return {g:sc(it,sl,w,c)-base,base}}
 function bestSlot(it,c){const w=wOf(c);let best=null;
 for(const s of slotsFor(it,c)){let base;
 if(s==='main'&&it.sl==='2h')base=sc(eqIt(c,'main'),'main',w,c)+sc(eqIt(c,'off'),'off',w,c);
@@ -1716,7 +1717,7 @@ const onRouteQ=(rt,q)=>!!q&&(rt.q.has(q)||(QDB&&QDB.get(q)&&rt.zs.has(QDB.get(q)
 
 function bagUps(c){const w=wOf(c);const out=[];const seen=new Set();
 [['bag',c.bag||{}],['bank',c.bank||{}]].forEach(([where,B])=>Object.keys(B).forEach(k=>{const id=+k;const it=IT.get(id);if(!it||seen.has(id)||!usable(it,c)||(it.lv>c.lv&&!it.est&&!it.nr) ||Object.values(c.eq||{}).includes(id))return;
-let best=null;SLOTS.forEach(([sl])=>{if(!fits(it,sl,c)||offLocked(c,sl))return;const cur=eqIt(c,sl);if(cur&&cur.id===id)return;const g=sc(it,sl,w,c)-sc(cur,sl,w,c);if(g>.5&&(!best||g>best.g))best={it,slot:sl,g,base:sc(cur,sl,w,c),where}});
+let best=null;SLOTS.forEach(([sl])=>{if(!fits(it,sl,c)||offLocked(c,sl))return;const cur=eqIt(c,sl);if(cur&&cur.id===id)return;const {g,base}=swapG(c,it,sl,w);if(g>.5&&(!best||g>best.g))best={it,slot:sl,g,base,where}});
 if(best){seen.add(id);out.push(best)}}));
 return out.sort((a,b)=>b.g-a.g)}
 
@@ -3078,7 +3079,7 @@ let _DGI=null;function dgItems(c,d){if(!_DGI||_DGI.n!==ITEMS.length)_DGI={n:ITEM
 
 
 
-function dgGood(c,d){const C2=dgC2(c),M=new Map(),L=c.lv;const put=(it,q)=>{if(!it||M.has(it.id))return;let b=null;[c,C2].forEach(cc=>{if(!cc||!usable(it,cc))return;const x=bestSlot(it,cc);if(x&&x.g>.01&&(!b||x.g>b.g))b=x});if(b)M.set(it.id,{it,b,q})};
+function dgGood(c,d){const C2=dgC2(c),M=new Map(),L=c.lv;const put=(it,q)=>{if(!it||M.has(it.id))return;let b=null,s2=0; [c,C2].forEach((cc,i)=>{if(b||!cc||!usable(it,cc))return;const x=bestSlot(it,cc);if(x&&x.g>.01){b=x;s2=i}});if(b)M.set(it.id,{it,b,q,s2})};
 dgItems(c,d).forEach(it=>put(it));dqOf(c,d).forEach(q=>(q.rw||[]).forEach(id=>put(IT.get(id),q)));return [...M.values()]}
 function dgRank(c){const L=c.lv;return dgNow(L).map(d=>{const S=dgState(c,d);const G=dgGood(c,d).filter(x=>!ownedOf(c,x.it.id)&&!(x.q&&dqIsDone(c,x.q)));const qg=G.filter(x=>x.q).length,B=G.filter(x=>!x.q),nNow=B.filter(x=>(x.it.lv||0)<=L).length;d._v={g:G.length,now:nNow,later:B.length-nNow,qg,q:S.left.length,all:S.all};return d}).sort((a,b)=>(a._v.all-b._v.all)||(b._v.g*2+b._v.q)-(a._v.g*2+a._v.q)||(a.fit-b.fit))}
 function dgUps(c,d){const L=c.lv;return dgItems(c,d).filter(it=>usable(it,c)&&it.lv<=Math.max(L,d.hi)).map(it=>({it,b:bestSlot(it,c)})).filter(x=>x.b&&x.b.g>.01)}
@@ -3110,7 +3111,7 @@ if(own&&need.length)h+='<button class="btn sm'+(allW?' ghost':'')+' full" data-a
 const w=cc?wOf(c):null;
 const row=x=>{const it=IT.get(x[1]),u=SIM.x&&SIM.x[x[1]];const ench=x[2]?'<small class="ske">✨ '+esc(x[2])+'</small>':'';const lb='<b class="mlv">'+esc((SLOT_KO[x[0]]||'').replace(/ /g,''))+'</b>';
 if(!it)return '<li class="far">'+lb+'<span class="krbi"><span class="men">'+esc(u?u[0]:'이름 모르는 템')+'</span></span><i></i><small class="mute krs">'+esc(u?u[1]:'')+'</small>'+ench+'</li>';
-const hv=own&&have(it.id),p2=isP2(it.id),no=it.ph==='x';let g='';if(cc&&!hv&&!no){const cur=eqIt(c,x[0]),d=sc(it,x[0],w,c)-sc(cur,x[0],w,c);if(Math.abs(d)>.05)g=' <small class="'+(d>0?'up':'dn')+'">'+(d>0?'+':'−')+gNum(Math.abs(d))+'</small>'}
+const hv=own&&have(it.id),p2=isP2(it.id),no=it.ph==='x';let g='';if(cc&&!hv&&!no){const pr={ring1:'ring2',ring2:'ring1',trink1:'trink2',trink2:'trink1'}[x[0]],d=Math.max(swapG(c,it,x[0],w).g,pr?swapG(c,it,pr,w).g:-1e9); if(Math.abs(d)>.05)g=' <small class="'+(d>0?'up':'dn')+'">'+(d>0?'+':'−')+gNum(Math.abs(d))+'</small>'}
 return '<li'+(hv?' class="own"':no?' class="far"':'')+'>'+lb+'<span class="krbi">'+rpItem(it.id,it.nm)+(hv?' <small class="mtag">'+HV[hv]+'</small>':'')+g+'</span>'+(own&&!hv&&!no?'<button class="krst'+(isWish(c,it.id)?' on':'')+'" data-a="wish" data-k="'+it.id+'" aria-pressed="'+isWish(c,it.id)+'" aria-label="장비 목표로 찜">⭐</button>':'<i></i>')
 +'<small class="mute krs">'+(p2?'🔒 아직 안 열린 2페이즈 템':no?'지금 포에버에선 못 얻어요':esc(srcTxt(it,1))+drpTag(it.id))+'</small>'+ench+'</li>'};
 const G=[['방어구',['head','shoulder','chest','wrist','hands','waist','legs','feet']],['목 · 등 · 반지 · 장신구',['neck','back','ring1','ring2','trink1','trink2']],['무기',['main','off','ranged']]];
