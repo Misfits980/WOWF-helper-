@@ -140,7 +140,7 @@ Q|razorfen-downs|6522|horde|36|28|사악한 동맹||작은 두루마리|0|17039,
 B|sm-cathedral|scarlet-commander-mograine=붉은십자군 사령관 모그레인;high-inquisitor-whitemane=종교재판관 화이트메인;high-inquisitor-fairbanks=종교재판관 페어뱅크스
 Q|sm-cathedral|1053|alliance|40|34|빛의 이름으로!||경건한 신자 랄레이 · 힐스브래드 구릉지 51.5, 58.4|1|6829,6830,6831,11262||1|kill
 Q|sm-cathedral|1048|horde|42|33|붉은십자군 수도원으로||바리마트라스 · 언더시티 56.3, 92.2|0|6802,6803,10711||1|kill
-B|kroldok-stronghold|slavecrusher-grox=노예파괴자 그록스;twilight-commander-zarmok=황혼의 사령관 자르모크;handler-ashka=조련사 아쉬카;nargurk=나르구르크;bossman-toof=두목 투프;overseer-mugg=감독관 머그
+B|kroldok-stronghold|slavecrusher-grox=노예파괴자 그록스;twilight-commander-zarmok=황혼의 사령관 자르모크;handler-ashka=전투조련사 아쉬카;nargurk=나르구르크;bossman-toof=두목 투프;overseer-mugg=대군주 머그
 Q|kroldok-stronghold|94984|alliance|44|39|황혼의 고서|크롤도크 보루에서 나르구르크를 처치하고 귀중한 정보를 확보해야 합니다.|시작 · 강물터|1|279854,279855||1|item
 Q|kroldok-stronghold|94972|horde|44|39|황혼의 고서|크롤도크 보루에서 황혼의 고서를 회수해야 합니다.|트란굴 · 강물터 59.5, 44.0|0|279859,279860||1|item
 Q|kroldok-stronghold|94982|alliance|45|40|머그의 눈|크롤도크 보루에 침투한 뒤, 우두머리가 죽었다는 증거를 확보해 사령관 브랜트에게 가야 합니다.|시작 · 강물터|0|279852,279853,279480||1|item
