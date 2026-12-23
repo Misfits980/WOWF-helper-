@@ -8754,7 +8754,8 @@ function lgView(c,C,sp,L){wclLoad();if(!WCL)return '<div class="card"><p class="
   const own=new Set(Object.values(c.eq||{}).map(Number)),bg=id=>own.has(+id)?' on':ownedOf(c,+id)?' bg':'';
   const ico=(id,x)=>{const it=IT.get(+id);return it?'<button class="lgi'+bg(id)+'" data-a="info" data-k="'+it.id+'">'+itIcon(it)+'<span>'+esc(it.nm)+'</span></button>':'<span class="lgi">'+(x||'다른 템')+'</span>'};
   const pair=(t,A)=>A&&A.length?'<h4>'+t+'</h4><div class="lgpr">'+A.slice(0,4).map(x=>'<div class="lgp"><span class="ii">'+ico(x[0])+(x[1]?ico(x[1]):'')+'</span><b>'+x[2]+'%</b></div>').join('')+'</div>':'';
-  const SE=(Q.se||[]).filter((x,i,A)=>!A.some((y,j)=>j<i&&y[0]===x[0]&&y[2]===x[2]&&y[1]>x[1])).slice(0,6);
+  /* 세트마다 많이 갖춘 단계만: 큰 수부터 보며 비율이 8% 넘게 늘 때만 한 줄 */
+  const SE=[];[...new Set((Q.se||[]).map(x=>x[0]))].forEach(n=>{let l=-9;(Q.se||[]).filter(x=>x[0]===n).sort((a,b)=>b[1]-a[1]).forEach(x=>{if(x[2]>=5&&x[2]-l>=8){SE.push(x);l=x[2]}})});SE.sort((a,b)=>b[2]-a[2]);SE.splice(6);
   const cb=(SE.length?'<h4>세트 효과</h4><div class="lgab">'+SE.map(x=>'<div class="lga se2"><span class="n">'+esc(x[0])+' <em>'+x[1]+'개</em></span><span class="dbar"><i style="width:'+Math.max(3,x[2])+'%"></i></span><b>'+x[2]+'%</b></div>').join('')+'</div>':'')+pair('장신구 짝',Q.tr)+pair('무기 짝',Q.wp);
   if(cb)h+='<div class="card lgc"><h3>같이 끼는 조합</h3>'+cb+'</div>';
   /* 4. 칸마다 */
@@ -8769,7 +8770,7 @@ function lgView(c,C,sp,L){wclLoad();if(!WCL)return '<div class="card"><p class="
       +'<div class="chips lgbs">'+E.map(x=>'<button class="chip'+(x===e?' on':'')+'" data-a="lgb" data-k="'+x+'">'+esc((B[x]&&B[x].n)||x)+'</button>').join('')+'</div>'+(D?'<p class="note">잡는 데 보통 <b>'+Math.floor(D/60)+'분 '+(Math.round(D)%60)+'초</b> 걸려요'+(B[e]&&B[e].z?' · '+esc(B[e].z):'')+'</p>':'')
       +'<div class="lgab rk">'+R.slice(0,ui.lgt?30:10).map((x,i)=>'<div class="lga'+(x[0]===mk?' me':'')+'"><em class="no">'+(i+1)+'</em><span class="n" style="--cc:'+((CINFO[x[0].split('/')[0]]||[])[1]||'#ccc')+'">'+esc(nmS(x[0]))+'</span><span class="dbar"><i style="width:'+Math.max(3,x[1]/mx*100).toFixed(0)+'%"></i></span><b>'+(pct?x[1]+'%':Math.round(x[1]).toLocaleString())+'</b></div>').join('')+'</div>'
       +(R.length>10?'<button class="lnk" data-a="lgt" data-k="1">'+(ui.lgt?'접기':'나머지 '+(R.length-10)+'개 더 보기')+'</button>':'')+'<p class="note">잘하는 사람들끼리 견준 값이라, 특성을 고르는 기준보다는 참고로 봐 주세요.</p></div>'}}
-  return h+'<p class="mute src">와우로그 공개 순위에서 지역마다 많아야 100명, 한국은 특성마다 5명만 봤어요 · 이름과 서버는 저장하지 않아요 · 매주 수요일 밤에 새로 받아요 · <a href="https://forever.warcraftlogs.com/" target="_blank" rel="noopener">Warcraft Logs ↗</a></p>'}
+  return h+'<p class="mute src">와우로그 공개 순위에서 지역마다 많아야 100명, 한국은 특성마다 5명만 봤어요 · 이름과 서버는 저장하지 않아요 · 매주 목요일 새벽에 새로 받아요 · <a href="https://forever.warcraftlogs.com/" target="_blank" rel="noopener">Warcraft Logs ↗</a></p>'}
 function klass(c0){if((c0.lv||1)>=40&&ui.dsp==='2'&&!dspOn(c0)){const r=c0;return '<div class="wrap"><div class="khead" style="--cc:'+CINFO[r.cls][1]+'">'+clsIcon(r.cls,1)+'<div class="kt"><b>'+esc(CINFO[r.cls][0])+'</b><span>이중 특성 · 레벨 '+r.lv+'</span></div></div><div class="gopt">'+dspSeg(r)+'</div>'+dspPick(r)+'</div>'}
   const c=dspView(c0);const C=D_CLS[c.cls],sp=specOf(c),L=c.lv,sec=CSEC.some(x=>x[0]===ui.csec)?ui.csec:'tal';
   const role=ROLE[c.cls+'/'+c.spec]||'';

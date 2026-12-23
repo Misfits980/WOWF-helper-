@@ -2304,3 +2304,4 @@ details[class="fold"][open]>summary::after,details[class="mfold"][open]>summary:
 @media (max-width:700px){.lgr{grid-template-columns:40px minmax(0,1fr)}.lgr>em{grid-row:1/span 3}.lgsl:not(.one) .lgg{grid-column:2}.lgg:not(.top){padding:3px 7px}.lgg:not(.top) .ic{width:22px;height:22px}.lgsl.one{grid-template-columns:repeat(2,minmax(0,1fr))}.lgsl.one .lgr>em{grid-row:auto}.lgsl.one .lgg .m b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
 .lgc h4{margin:12px 0 4px}.lgc>.note{margin-top:6px}
 @media (min-width:1000px){.ksec{grid-template-columns:repeat(4,1fr)}}
+.lgc>.lnk{display:inline-block;margin:10px 2px 2px;padding:4px 0;font-size:14px}

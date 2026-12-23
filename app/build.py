@@ -3783,7 +3783,19 @@ def _wcl():
     for l_ in rd(ROOT / 'data/guides/set-ids.txt').splitlines():
         f_ = l_.split('|')
         if len(f_) > 2 and f_[0].isdigit(): SN.setdefault(f_[0], f_[1])
-    AB = {k: [v[0], re.sub(r'\.(jpg|png)$', '', v[1] or '')] for k, v in (J.get('ab') or {}).items() if re.search('[가-힣]', v[0] or '')}   # 한글 이름을 찾은 기술만
+    AB_ = dict(J.get('ab') or {}); AB_.update({'1': ['자동 공격', 'inv_sword_04.jpg']})
+    AB = {k: [v[0], re.sub(r'\.(jpg|png)$', '', v[1] or '')] for k, v in AB_.items() if re.search('[가-힣]', v[0] or '')}   # 한글 이름을 찾은 기술만
+    def _mrg(L, AB, k):
+        """이름이 같은 기술(등급만 다름)은 한 줄로: 몫은 더하고, 1분 횟수는 쓰는 사람 비율로 무게를 둬 더함"""
+        o_ = {}
+        for y in L: o_.setdefault(AB[str(y[0])][0], []).append(y)
+        r = []
+        for G_ in o_.values():
+            if len(G_) == 1: r.append(G_[0]); continue
+            if k == 'dmg': r.append([G_[0][0], round(sum(y[1] for y in G_), 1)])
+            else:
+                pm = max(y[2] for y in G_); r.append([G_[0][0], round(sum(y[1] * y[2] for y in G_) / pm, 1), pm])
+        return sorted(r, key=lambda z: -z[1])
     for sp, x in J['specs'].items():
         o = {'n': x['n'], 'il': x.get('ilv')}
         t = x['tal']
@@ -3830,7 +3842,7 @@ def _wcl():
             o.update(two(x)); o['rg'] = x.get('reg') or {}
             for k_ in ('cast', 'dmg'):
                 a_ = x.get(k_) or {}
-                if a_.get('n', 0) >= 3: o[k_] = {'n': a_['n'], 'a': [y for y in a_['a'] if str(y[0]) in AB]}
+                if a_.get('n', 0) >= 3: o[k_] = {'n': a_['n'], 'a': _mrg([y for y in a_['a'] if str(y[0]) in AB], AB, k_)}
             kr = x.get('kr')
             if kr and kr.get('n'):
                 q = {'n': kr['n'], 'il': kr.get('ilv'), 't': {'n': kr['tal']['n'], 'top': [[pc, pts(b)] for pc, b in kr['tal']['top']]}}; q.update(two(kr)); d2 = {}
@@ -3845,7 +3857,7 @@ def _wcl():
     r_ = {'k': kit, 'at': J['at'], 'boss': J['boss'], 'hours': (J.get('raid') or {}).get('hours'), 'rep': (J.get('raid') or {}).get('reports'), 's': out, 'i': {str(i): C[str(i)] for i in sorted(use) if str(i) in C}}
     if J.get('v') == 2:
         ua = {str(y[0]) for o in out.values() for k_ in ('cast', 'dmg') for y in (o.get(k_) or {}).get('a', [])}
-        nk = _nkt(); ZN = {'Hyjal Summit': '하이잘 정상', '하이잘 정상': '하이잘 정상', 'Barrow Deeps': '지하굴', '고분 지하': '지하굴', "Onyxia's Lair": '오닉시아의 둥지', '오닉시아': '오닉시아의 둥지'}
+        nk = dict(_nkt()); nk['Bandalar, Summit Guardian'] = '반달라'; ZN = {'a': '하이잘 정상', 'b': '지하굴', 'c': '오닉시아의 둥지', 'Hyjal Summit': '하이잘 정상', '하이잘 정상': '하이잘 정상', 'Barrow Deeps': '지하굴', '고분 지하': '지하굴', "Onyxia's Lair": '오닉시아의 둥지', '오닉시아': '오닉시아의 둥지'}
         for e_, y in (J.get('bt') or {}).items():
             if y.get('n') and not re.search('[가-힣]', y['n']):
                 if y['n'] not in nk: unk[('boss', y['n'])] = 1; print('와우로그 우두머리 한글 없음', e_, y['n'])
