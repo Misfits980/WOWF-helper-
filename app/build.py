@@ -2207,8 +2207,10 @@ def _raid_ko():
         if len(t) > 1: t[1] = bko(t[1])
     # 손·다리 증표: Method 표에 번호가 비어 있음 → 게임 가방 자료의 같은 줄 번호(감시관·파수꾼·선구자 순, 「타락한 … 장갑/다리보호구」)로 채움
     _TN = {'손': (279034, '장갑'), '다리': (279037, '다리보호구')}
+    # Method 표에 우두머리가 비어 있던 손·다리: 심스 자료(wowsims 포에버)의 T1 조각 36개가 모두 같은 곳 — 손 라부스(259905)·다리 Cache of the Warden, 둘 다 지하굴. 와우로그 상위권도 이미 끼고 있음(12/23)
+    _TB = {'손': '라부스와 달리사 (지하굴)', '다리': '감시관의 보관함 (지하굴)'}
     for q in T.get('q') or []:
-        if len(q) > 2: q[2] = bko(q[2])
+        if len(q) > 2: q[2] = bko(q[2]) or _TB.get(q[0], '')
         if len(q) > 3 and not q[3] and q[0] in _TN:
             b0, w_ = _TN[q[0]]; ids = {'w': b0, 's': b0 + 1, 'h': b0 + 2}
             if all(w_ in (bag.get(i_) or ('',))[0] for i_ in ids.values()):

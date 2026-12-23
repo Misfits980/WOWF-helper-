@@ -1,4 +1,4 @@
-/* vca0e9f @12/23 13:31 */
+/* v44f7d5 @12/23 13:38 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -11,7 +11,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/23 13:31';
+const BUILD='12/23 13:38';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -3936,7 +3936,7 @@ const LGTB=[['sum','한눈에'],['gear','장비'],['cast','기술'],['rank','순
 const LGL=['head','neck','shoulder','back','chest','wrist','main','off'],LGR=['hands','waist','legs','feet','ring1','ring2','trinket1','trinket2'];
 const LGKO={head:'머리',neck:'목',shoulder:'어깨',back:'등',chest:'가슴',wrist:'손목',main:'주무기',off:'보조',hands:'손',waist:'허리',legs:'다리',feet:'발',ring1:'반지',ring2:'반지',trinket1:'장신구',trinket2:'장신구',ranged:'원거리'};
 const lgWk=s=>s.startsWith('ring')?'ring':s.startsWith('trinket')?'trink':s;
-function lgSlots(c,Q){return LGL.concat(LGR,['ranged']).map(s=>{const A=((Q.g||{})[lgWk(s)]||[]).filter(x=>IT.get(x[0]));if(!A.length)return null;const me=eqIt(c,s),i=me?A.findIndex(x=>x[0]===me.id):-1;const same=i>=0&&i<3;const t=same?A[i]:A[/2$/.test(s)&&A[1]?1:0];return {s,A,me,same,top:t}}).filter(Boolean)}
+function lgSlots(c,Q){return LGL.concat(LGR,['ranged']).map(s=>{const A=((Q.g||{})[lgWk(s)]||[]).filter(x=>IT.get(x[0])&&IT.get(x[0]).ph!=='x'); if(!A.length)return null;const me=eqIt(c,s),i=me?A.findIndex(x=>x[0]===me.id):-1;const same=i>=0&&i<3;const t=same?A[i]:A[/2$/.test(s)&&A[1]?1:0];return {s,A,me,same,top:t}}).filter(Boolean)}
 function lgStats(c,Q,role,L){if(!Q.S)return [];const hl=role==='치유',tank=role==='탱커',M=L>=55&&Object.keys(c.eq||{}).length?lgMine(c):null,w=wOf(c);const wt=k=>w[k]||(k==='hit'?w.shit||w.rhit:k==='crit'?w.scrit:0)||0;
 return LGS.filter(([k])=>Q.S[k]&&Q.S[k][1]>0&&(wt(k)>0||k==='sta'||(tank&&(k==='armor'||k==='def'))||(k==='int'&&(hl||w.sp>0))||(k==='mp5'&&hl))&&!(k==='sp'&&hl)&&!(k==='heal'&&!hl)&&!(k==='armor'&&!tank)).slice(0,9).map(([k,l])=>{const [a,m]=Q.S[k],me=M?(M[k]||0):null;return {k,l,m,me,st:me==null?'':me>=m*.97?'ok':me>=a?'md':'lo'}})}
 function lgCasts(W){const nm=id=>(WCL.ab[id]||['',''])[0],by={};for(const x of (W.dmg&&W.dmg.a)||[]){const n=nm(x[0]);if(n)by[n]={n,ic:WCL.ab[x[0]][1],p:x[1],c:0,u:100}}
@@ -3956,7 +3956,7 @@ const SL=lgSlots(c,Q),geared=L>=50&&SL.some(x=>x.me),same=SL.filter(x=>x.same).l
 const own=new Set(Object.values(c.eq||{}).map(Number)),mk=id=>own.has(+id)?'<em class="ok">✓ 착용</em>':ownedOf(c,+id)?'<em class="ok">✓ 가짐</em>':'';
 if(tb==='sum'){const R=lgStats(c,Q,role,L),K=lgCasts(W),ok=R.filter(x=>x.st==='ok').length;h+='<div class="lgsum">';
 if(R.length)h+='<div class="card lgc">'+hd(R[0].me!=null?'내 능력치':'상위권 능력치',R[0].me!=null?'상위권 가운데 값까지':'가운데 값',R[0].me!=null?'<span class="lgpill">'+ok+' / '+R.length+' 충분</span>':'')+lgStatH(R)+(R[0].me!=null?'<p class="note">장비에 붙은 값만 셌어요. 상위권 값에는 마부도 들어 있어서 조금 높아요.</p>':'')+'</div>';
-{const N=SL.filter(x=>!x.same&&IT.get(x.A[0][0]).ph!=='x').sort((a,b)=>b.top[1]-a.top[1]).filter((x,i,A)=>A.findIndex(y=>y.top[0]===x.top[0])===i&&!own.has(x.top[0])).slice(0,3);
+{const N=SL.filter(x=>!x.same).sort((a,b)=>b.top[1]-a.top[1]).filter((x,i,A)=>A.findIndex(y=>y.top[0]===x.top[0])===i&&!own.has(x.top[0])).slice(0,3);
 h+='<div class="card lgc">'+hd('장비','',geared?'<span class="lgpill">'+same+' / '+SL.length+'칸 같아요</span>':'')+(geared?'<i class="g big"><u style="width:'+Math.max(3,same/Math.max(1,SL.length)*100).toFixed(0)+'%"></u></i>':'')
 +(N.length?'<p class="lgsb">'+(geared?'먼저 바꿔 볼 칸':'가장 많이 끼는 것')+'</p>'+N.map(x=>{const it=IT.get(x.top[0]);return '<button class="lgn" data-a="info" data-k="'+it.id+'">'+(geared&&x.me?itIcon(x.me)+'<i class="ar">›</i>':'')+itIcon(it)+'<span class="m"><b class="q'+it.q+'">'+esc(it.nm)+'</b><small>'+LGKO[x.s]+' · '+esc(srcTxt(it,1))+'</small></span><em>'+x.top[1]+'%</em></button>'}).join(''):'<p class="note">모든 칸이 상위권과 같아요 ✓</p>')+go('gear','칸마다 보기')+'</div>'}
 if(K.main.length)h+='<div class="card lgc">'+hd(hl?'치유량이 나오는 곳':'피해가 나오는 곳')+lgSkH(K.main.slice(0,4))+go('cast','기술 모두 보기')+'</div>';
@@ -3970,7 +3970,7 @@ h+='<div class="lggear">';if(S0){const me=S0.me,inA=me&&S0.A.some(x=>x[0]===me.i
 h+='<div class="card lgc">'+hd('상위권 장비창',geared?'✓ 나도 낀 것':'칸을 눌러 보세요',geared?'<span class="lgpill">'+same+' / '+SL.length+'칸 같아요</span>':'')+'<div class="lgdoll"><div class="cl">'+LGL.map(cell).join('')+'</div><div class="md"><h4>'+LGKO[S0.s]+'</h4>'
 +(geared?'<div class="mine"><small>내가 낀 것</small>'+(me?'<button class="lgo" data-a="info" data-k="'+me.id+'">'+itIcon(me)+'<span class="m"><b class="q'+me.q+'">'+esc(me.nm)+'</b><small>'+(inA?'상위권도 많이 껴요 ✓':'상위권은 거의 안 껴요')+'</small></span></button>':'<p class="note">비어 있어요</p>')+'</div>':'')+'<small class="tt">상위권이 낀 것</small>'+S0.A.slice(0,5).map(row).join('')+'</div><div class="cl">'+LGR.map(cell).join('')+'</div>'+(SL.some(x=>x.s==='ranged')?'<div class="bt">'+cell('ranged')+'</div>':'')+'</div></div>'}
 const SE=[];[...new Set((Q.se||[]).map(x=>x[0]))].forEach(n=>{let l=-9;(Q.se||[]).filter(x=>x[0]===n).sort((a,b)=>b[1]-a[1]).forEach(x=>{if(x[2]>=5&&x[2]-l>=8){SE.push(x);l=x[2]}})});SE.sort((a,b)=>b[2]-a[2]);SE.splice(4);
-const it2=id=>IT.get(+id),pr=(t,A)=>{const Z=(A||[]).filter(x=>it2(x[0])).slice(0,3);return Z.length?'<div class="lgcb"><h4>'+t+'</h4>'+Z.map(x=>{const a=it2(x[0]),b=x[1]&&it2(x[1]);return '<div class="lgp"><button data-a="info" data-k="'+a.id+'" aria-label="'+esc(a.nm)+'">'+itIcon(a)+'</button>'+(b?'<button data-a="info" data-k="'+b.id+'" aria-label="'+esc(b.nm)+'">'+itIcon(b)+'</button>':'')+'<span>'+esc(a.nm)+(b?'<br>'+esc(b.nm):x[1]?'<br>다른 템':'')+'</span><em>'+x[2]+'%</em></div>'}).join('')+'</div>':''};
+const it2=id=>{const i=IT.get(+id);return i&&i.ph!=='x'?i:null},pr=(t,A)=>{const Z=(A||[]).filter(x=>it2(x[0])).slice(0,3);return Z.length?'<div class="lgcb"><h4>'+t+'</h4>'+Z.map(x=>{const a=it2(x[0]),b=x[1]&&it2(x[1]);return '<div class="lgp"><button data-a="info" data-k="'+a.id+'" aria-label="'+esc(a.nm)+'">'+itIcon(a)+'</button>'+(b?'<button data-a="info" data-k="'+b.id+'" aria-label="'+esc(b.nm)+'">'+itIcon(b)+'</button>':'')+'<span>'+esc(a.nm)+(b?'<br>'+esc(b.nm):x[1]?'<br>호드만 얻는 템':'')+'</span><em>'+x[2]+'%</em></div>'}).join('')+'</div>':''};
 const cb=(SE.length?'<div class="lgcb"><h4>세트</h4>'+SE.map(x=>'<div class="lgse"><b>'+x[1]+'개</b><span>'+esc(x[0])+'<i class="g"><u style="width:'+Math.max(3,x[2])+'%"></u></i></span><em>'+x[2]+'%</em></div>').join('')+'</div>':'')+pr('장신구 짝',Q.tr)+pr('무기 짝',Q.wp);
 if(cb)h+='<div class="card lgc">'+hd('같이 끼는 조합')+'<div class="lgcbs">'+cb+'</div></div>';h+='</div>'}
 if(tb==='cast'){const K=lgCasts(W);h+='<div class="card lgc">'+hd(hl?'치유량이 나오는 곳':'피해가 나오는 곳','레이드 기록 '+((W.dmg||W.cast||{}).n||0)+'명')+(kr?'<p class="note">기술은 한국만 따로 셀 만큼 기록이 없어서 전체로 보여요.</p>':'')+(K.main.length?lgSkH(K.main)+(K.rest>2?'<p class="lgrest"><span>나머지 기술 모두 더해서</span><b>'+K.rest+'%</b></p>':''):'<p class="note">자료가 아직 없어요.</p>')+'</div>'
