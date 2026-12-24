@@ -11,6 +11,7 @@ on:
     paths: ['tools/report-collect.mjs', '.github/workflows/reports.yml']
 permissions:
   contents: write
+  actions: write   # 끝날 때 다음 실행을 스스로 부르려고 (경매장과 같은 방식)
 concurrency:
   group: reports-${{ github.ref }}
   cancel-in-progress: false
@@ -26,6 +27,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "T0=$(date +%s)" >> "$GITHUB_ENV"   # 이어 가기 전에 얼마나 돌았는지 보려고
           end=0; [ "$GITHUB_REF" = "refs/heads/main" ] && end=$(( $(date +%s) + 330*60 ))
           # 깃허브에 잠깐 못 닿아도(2026-12-19 04:57 KST 처럼) 한 번만 건너뛰고 다음에 다시 — 몇 시간 도는 작업 전체가 멈추지 않게
           pull(){ git pull -q --rebase || { git rebase --abort 2>/dev/null; git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME"; } || echo "깃허브 연결 안 됨 — 이번엔 건너뜀"; }
@@ -47,3 +49,13 @@ jobs:
             [ $(( $(date +%s) + left + 60 )) -lt $end ] || break
             sleep $left
           done
+      - name: 다음 실행 이어 가기
+        # 2026-12-24: 예약 실행이 늦게 와서 끝난 뒤 최대 두세 시간 멈춰 있었음(12/21~23에 58·139·218분) → 끝나면 바로 다음 것을 부름. 동시 실행은 늘 1개.
+        # 실패했거나 가지에서 돌면 부르지 않음 → 예약 실행이 다시 살림
+        if: success() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # 30분도 안 돌고 끝났으면 뭔가 이상한 것 — 쉬지 않고 헛도는 일이 없게 부르지 않음(예약 실행이 다시 살림)
+          [ $(( $(date +%s) - ${T0:-0} )) -ge 1800 ] && [ -n "$T0" ] || { echo "너무 빨리 끝나서 다음 실행을 안 불러요"; exit 0; }
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/reports.yml/dispatches" -f ref=main && echo "다음 실행을 불렀어요"
