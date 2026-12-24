@@ -285,7 +285,7 @@ Q|blackmaw-hold|92344|alliance|55|45|뿌리를 찾아서|검은아귀 요새에�
 Q|blackmaw-hold|92066|both|55|47|쌍둥이 곰|검은아귀 요새에서 우르속의 토템과 우르솔의 토템을 찾아야 합니다. 그런 다음 우르솔란에 있는 현자 노크에게 반환해야 합니다.|Lorekeeper Nok · 아즈샤라 41.4, 20.0|0|279891,279892||1|
 Q|blackmaw-hold|97327|both|60|55|검은아귀 주머니|아즈샤라 엘다라스 폐허에 있는 에칼을 위해 검은아귀 요새에 진입해 검은아귀 주머니 5개를 회수해야 합니다.|에칼 · 아즈샤라 41.9, 39.0|0||||
 Q|blackmaw-hold|92346|horde|55|45|놀드랏실 아래|썬더 블러프 장로의 봉우리에서 나라 와일드메인과 대화해야 합니다.|제디가 · 아즈샤라 22.4, 51.4|0||||
-B|lower-blackrock-spire|highlord-omokk=대군주 오모크;spirestone-butcher=뾰족바위일족 학살자;spirestone-battle-lord=뾰족바위일족 전투대장;spirestone-lord-magus=뾰족바위일족 마법사장;burning-felguard=불타는 지옥군단병;shadow-hunter-vosh-gajin=어둠사냥꾼 보쉬가진;crystal-fang=수정 맹독거미;war-master-voone=대장군 부네;mor-grayhoof=모르 그레이후프;bannok-grimaxe=반노크 그림액스;mother-smolderweb=여왕 불그물거미;urok-doomhowl=우로크 둠하울;quartermaster-zigris=병참장교 지그리스;halycon=할리콘;gizrul-the-slavener=흉포한 기즈룰;ghok-bashguud=고크 배시구드;overlord-wyrmthalak=대군주 웜타라크
+B|lower-blackrock-spire|highlord-omokk=대군주 오모크;spirestone-butcher=뾰족바위일족 학살자;spirestone-battle-lord=뾰족바위일족 전투대장;spirestone-lord-magus=뾰족바위일족 마법사장;burning-felguard=불타는 지옥군단병;shadow-hunter-vosh-gajin=어둠사냥꾼 보쉬가진;war-master-voone=대장군 부네;mor-grayhoof=모르 그레이후프;bannok-grimaxe=반노크 그림액스;mother-smolderweb=여왕 불그물거미;crystal-fang=수정 맹독거미;urok-doomhowl=우로크 둠하울;quartermaster-zigris=병참장교 지그리스;halycon=할리콘;gizrul-the-slavener=흉포한 기즈룰;ghok-bashguud=고크 배시구드;overlord-wyrmthalak=대군주 웜타라크
 Q|lower-blackrock-spire|4742|both|60|57|승천의 인장||방패부대 첩보원 · 던전 안|0|12344|||item
 Q|lower-blackrock-spire|4903|horde|60|55|장군의 명령||장군 고어투스 · 황야의 땅 5.8, 47.5|0|13958,13959,13961,13962,13963||1|kill
 Q|lower-blackrock-spire|5081|alliance|60|55|맥스웰의 임무||치안대장 맥스웰 · 불타는 평원 84.7, 69.0|1|13958,13959,13961,13962,13963||1|kill
