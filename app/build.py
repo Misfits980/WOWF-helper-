@@ -4430,8 +4430,8 @@ def _data_split(t):
     return ''.join(keep), ''.join(more)
 data, more_data = _data_split(data)
 more_data += '\nconst D_CLSX=' + json.dumps(_CLSX, ensure_ascii=False, separators=(',', ':')) + ';\nfor(const k in D_CLSX){const C=D_CLS[k],X=D_CLSX[k];X.l.forEach((d,i)=>{if(C.learns[i])C.learns[i][6]=d});for(const t in X.t)if(C.talents[t])C.talents[t][4]=X.t[t]}\n'
-(ROOT / 'app-data.js').write_text(data, encoding='utf-8')
 ver = hashlib.md5(data.encode()).hexdigest()[:8]
+(ROOT / 'app-data.js').write_text(data.rstrip() + '\n/*wfh:' + ver + '*/', encoding='utf-8')   # 끝 표시: 아래 _vend 설명
 app = rd(A / 'app.js') + '\n' + rd(A / 'gearcalc.js') + ('\n' + rd(A / 'report.js') if (A / 'report.js').exists() else ''); css = rd(A / 'style.css') + ('\n' + rd(A / 'theme.css') if (A / 'theme.css').exists() else '')
 css += ('\n' + rd(A / 'report.css') if (A / 'report.css').exists() else '')
 # 🎨 글씨 크기·모서리를 몇 단계로 맞춤 (2026-12-22 그래픽 정리): 글씨 31가지 → 12·13·14·16·20·24(30px부터는 그림 글자라 그대로), 모서리 39가지 → 4·8·12px·알약·동그라미.
@@ -4540,13 +4540,21 @@ except Exception as e:
 code = '/* v' + aver + ' @' + stamp + ' */\n' + code
 more = more_data + more_code + 'MORE_OK();\n'
 mver = hashlib.md5(more.encode()).hexdigest()[:8]
-(ROOT / 'app-more.js').write_text(more, encoding='utf-8')
+# 파일 맨 끝에 「/*wfh:버전*/」 (2026-12-24): 서버가 바뀌는 순간에 새 주소로 옛 파일이 오면 폰에 그대로 저장돼 다음 업데이트까지 앱이 깨져 있었음
+#   → sw.js 와 아래 첫 화면 코드가 이 표시를 보고, 주소의 버전과 다르면 저장하지 않고 다시 받음
+_vend = lambda t, v: t.rstrip() + '\n/*wfh:' + v + '*/'
+# 정규식 뒤돌아보기((?<= · (?<!)는 iOS 16.3 이하가 못 읽어 앱 전체가 안 열림 → app.js 의 cutAt 을 쓸 것
+import re as _re2
+for _n, _t in (('app-code.js', code), ('app-more.js', more)):
+    if _re2.search(r'\(\?<[=!]', _t):
+        raise SystemExit('✋ ' + _n + ' 에 정규식 뒤돌아보기 (?<= 또는 (?<! 가 있어요 — 옛 아이폰에서 앱이 안 열려요. cutAt() 을 써 주세요: ' + _t[max(0, _re2.search(r'\(\?<[=!]', _t).start() - 60):][:140])
+(ROOT / 'app-more.js').write_text(_vend(more, mver), encoding='utf-8')
 style = _slim_css(css)
 cver = hashlib.md5(code.encode()).hexdigest()[:8]
 sver = hashlib.md5(style.encode()).hexdigest()[:8]
-(ROOT / 'app-code.js').write_text(code, encoding='utf-8')
-(ROOT / 'app-style.css').write_text(style, encoding='utf-8')
-_boot_err = "document.getElementById('app').innerHTML='<p class=boot>자료를 못 받았어요. 인터넷을 확인한 뒤 <button onclick=location.reload()>다시 열기</button></p>'"
+(ROOT / 'app-code.js').write_text(_vend(code, cver), encoding='utf-8')
+(ROOT / 'app-style.css').write_text(_vend(style, sver), encoding='utf-8')
+_boot_err = "wfhErr('자료를 못 받았어요. 인터넷을 확인한 뒤 다시 열어 주세요')"
 html = f'''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -4562,15 +4570,19 @@ html = f'''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap" media="print" onload="this.media='all'">
 </head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
+<script>/* 앱이 못 열렸을 때 나갈 길: 폰에 저장해 둔 앱 파일만 지우고(기록은 그대로) 새로 받아 다시 엶 */
+function wfhErr(t){{var a=document.getElementById('app');if(a)a.innerHTML='<p class="boot">'+t+'<br><small>내 기록은 그대로 있어요</small><br><br><button onclick="wfhFix()">다시 열기</button></p>'}}
+function wfhFix(){{var go=function(){{location.reload()}};setTimeout(go,3000);try{{caches.keys().then(function(k){{return Promise.all(k.filter(function(x){{return x.indexOf('wfh-')===0}}).map(function(x){{return caches.delete(x)}}))}}).then(go,go)}}catch(e){{go()}}}}</script>
 <script src="app-data.js?v={ver}" onerror="{_boot_err}"></script>
 <script>window.WFH_MORE='app-more.js?v={mver}'</script>
 <script src="app-code.js?v={cver}" onerror="{_boot_err}"></script>
+<script>if(!window.WFH_OK&&!/못 받았어요/.test(document.getElementById('app').textContent))wfhErr('앱을 여는 데 문제가 생겼어요')</script>
 <script>/* 앱 파일을 폰에 저장(sw.js) — 처음 연 날에도 저장해 두어 다음엔 바뀐 것만 받음 */
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>{{navigator.serviceWorker.register('sw.js').catch(()=>{{}});
  navigator.serviceWorker.ready.then(()=>caches.open('wfh-app-v1')).then(async c=>{{const ks=await c.keys();
   /* 첫 화면 글(index.html)도 — 처음 열 때는 sw.js가 아직 없어서 저장이 안 됐고, 한 번만 열어 본 사람은 인터넷이 끊기면 앱이 안 열렸음 */if(!(await c.match('./')))try{{const r=await fetch('./');if(r.ok)await c.put('./',r)}}catch(_){{}}
   for(const u of ['app-data.js?v={ver}','app-code.js?v={cver}','app-more.js?v={mver}','app-style.css?v={sver}'].map(x=>new URL(x,location.href))){{if(await c.match(u.href))continue;
-   try{{const r=await fetch(u.href);if(!r.ok)continue;for(const k of ks){{const ku=new URL(k.url);if(ku.pathname===u.pathname&&ku.search!==u.search)await c.delete(k)}}await c.put(u.href,r)}}catch(_){{}}}}}}).catch(()=>{{}})}})</script>
+   try{{const r=await fetch(u.href);if(!r.ok||!(await r.clone().text()).endsWith('/*wfh:'+u.searchParams.get('v')+'*/'))continue;for(const k of ks){{const ku=new URL(k.url);if(ku.pathname===u.pathname&&ku.search!==u.search)await c.delete(k)}}await c.put(u.href,r)}}catch(_){{}}}}}}).catch(()=>{{}})}})</script>
 </body></html>'''
 (ROOT / 'index.html').write_text(html, encoding='utf-8')
 print('index.html', len(html), 'app-code.js', len(code), 'app-more.js', len(more), 'app-style.css', len(style), 'app-data.js', len(data))

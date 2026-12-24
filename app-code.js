@@ -1,4 +1,4 @@
-/* vdf4d8e @12/24 07:15 */
+/* v445607 @12/24 09:38 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -11,7 +11,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/24 07:15';
+const BUILD='12/24 09:38';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -169,7 +169,29 @@ const PV=true;
 const KEY=QA?'wowf2_qa':PVP?'wowf2_pv':'wowf2';
 const QABAR='<div class="pvbar qa"><b>🧪 시험용 칸</b><span>실제 기록·기기 연동과 따로 저장돼요</span><button class="lnk" data-a="qareset">처음 상태로</button><a href="./">실제 앱 ›</a></div>';
 const QA_DB=()=>({cur:'qa1',list:[{id:'qa1',name:'시험 캐릭터',race:'human',cls:'warrior',spec:'protection',lv:30,eq:{},fq:{},dq:{}}]});
-let DB=(()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||(PVP&&!QA?localStorage.getItem('wowf2'):null));if(o&&o.list)return o}catch(e){}return QA?QA_DB():{cur:null,list:[]}})();
+const C_OBJ='eq eqv mq dq fq ql qp bag bank profLv pfSk notes dk fxQ rpbd dgpOld dgp dgrs qc stChk ahtm ahw ahbuy rwPick fpk unkL rsSkip t1q legDg legC legP ms rprep repOn prepOff frsp lib gcIn setPick bisPick imported sess xp wsk tal tal2 _f'.split(' '),
+C_ARR='jl gl pdg wish dgRuns profs cmp nogo rep rsBack taxi'.split(' '),DB_OBJ='del gq gobs gql gjp frsp frpin frown'.split(' ');
+const isMap=v=>!!v&&typeof v==='object'&&!Array.isArray(v),hasK=(o,k)=>!!o&&Object.prototype.hasOwnProperty.call(o,k);
+const txC=t=>t.replace(/</g,'‹').replace(/>/g,'›').replace(/"/g,'”');
+function txFix(v){if(typeof v==='string')return txC(v);if(Array.isArray(v)){for(let i=0;i<v.length;i++)v[i]=txFix(v[i]);return v}
+if(v&&typeof v==='object')for(const k of Object.keys(v)){const n=txC(k),x=txFix(v[k]);if(n!==k)delete v[k];v[n]=x}return v}
+function dbFix(o){if(!isMap(o)||!Array.isArray(o.list))return null;
+if(/[<>]|\\"/.test(JSON.stringify(o))){const K=o.list.map(c=>{const n=isMap(c)&&isMap(c.notes)?c.notes:null;return n?[isMap(n.q)?{...n.q}:null,Array.isArray(n.p)?n.p.map(x=>x&&x.t):null]:null});txFix(o);
+o.list.forEach((c,i)=>{const k=K[i];if(!k)return;const n=c.notes;if(k[0])for(const id in k[0])if(typeof k[0][id]==='string'&&hasK(n.q,id))n.q[id]=k[0][id];if(k[1])n.p.forEach((x,j)=>{if(x&&typeof k[1][j]==='string')x.t=k[1][j]})})}
+o.list=o.list.filter(c=>{if(!isMap(c)||!c.id||!hasK(CINFO,c.cls))return false;
+c.id=String(c.id);if(c.name!=null&&typeof c.name!=='string')c.name=typeof c.name==='object'?'':String(c.name);if(!RACES.some(r=>r[0]===c.race))c.race='human';
+if(typeof c.lv!=='number'||!(c.lv>=1&&c.lv<=60))c.lv=Math.max(1,Math.min(60,parseInt(c.lv)||1));if(typeof c._t!=='number')delete c._t;
+C_OBJ.forEach(k=>{if(k in c&&!isMap(c[k]))delete c[k]});C_ARR.forEach(k=>{if(k in c&&!Array.isArray(c[k]))delete c[k];else if(c[k])c[k]=c[k].filter(x=>x!=null)});if(!c.eq)c.eq={};
+if(c.notes){if(!isMap(c.notes.q))delete c.notes.q;['p','x'].forEach(k=>{if(k in c.notes&&!Array.isArray(c.notes[k]))delete c.notes[k]});if(c.notes.p)c.notes.p=c.notes.p.filter(isMap)}
+if(c.jl)c.jl=c.jl.filter(isMap);if(c._f)for(const k in c._f)if(typeof c._f[k]!=='number')delete c._f[k];return true});
+DB_OBJ.forEach(k=>{if(k in o&&!isMap(o[k]))delete o[k]});if('ent' in o)if(Array.isArray(o.ent))o.ent=o.ent.filter(isMap);else delete o.ent;
+if(!o.list.some(c=>c.id===o.cur))o.cur=o.list[0]?o.list[0].id:null;return o}
+let LASTJS=null;
+let DB=(()=>{let s=null;try{s=localStorage.getItem(KEY)||(PVP&&!QA?localStorage.getItem('wowf2'):null)}catch(e){}
+if(s){let o=null;try{o=JSON.parse(s)}catch(e){}const n0=o&&Array.isArray(o.list)?o.list.length:-1,r=dbFix(o);if(!r||r.list.length<n0)try{localStorage.setItem(KEY+'_bad',s)}catch(e){}if(r){LASTJS=s;return r}}
+return QA?QA_DB():{cur:null,list:[]}})();
+const badRec=()=>{try{return localStorage.getItem(KEY+'_bad')||''}catch(e){return ''}};
+const badBox=k=>badRec()?'<div class="'+(k||'')+'card"><h3>⚠ 읽지 못한 예전 기록이 있어요</h3><p class="note">저장된 기록이 깨져서 다 읽지 못했어요. 원본은 지우지 않고 이 기기에 따로 뒀어요. 기기 연동을 쓰고 있었다면 다른 기기 기록을 다시 가져와요.</p><div class="bkb"><button class="btn sm" data-a="badcp">📋 원본 복사</button><button class="btn sm ghost" data-a="baddel">안내 지우기</button></div></div>':'';
 DB.list.forEach(c=>{if(c&&typeof c.lv!=='number')c.lv=Math.max(1,Math.min(60,parseInt(c.lv)||1))});
 function eqFix(L){(L||[]).forEach(c=>{if(c&&(!c.eq||typeof c.eq!=='object'))c.eq={}})}eqFix(DB.list);
 DB.list.forEach(c=>{if(!c)return;if(c.sess&&!(c.sess.secs<=259200)){delete c.sess;if(c.gold===0)delete c.gold}(c.jl||[]).forEach(e=>{if(e.ss>259200){e.ss=0;e.sx=0}})});
@@ -178,11 +200,33 @@ const LOOKBAR='<div class="pvbar look"><b>👀 둘러보는 중</b><span>바꾼 
 
 
 const LOOKX=/^(imp|impgo|bkin|bkout|bklink|bkpend|sy[a-z]+|fsload|fspick|armlink|armrq)$/;
-let SAVE_ERR=0;const saveRaw=()=>{if(LOOK)return;try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){ SAVE_ERR=Date.now();try{toast('저장 공간이 모자라 저장하지 못했어요')}catch(_){}}};
-addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{const o=JSON.parse(e.newValue);if(!o||!Array.isArray(o.list))return;if(LOOK){if(!o.list.length)return;LOOK=0;ui.sheet=null}eqFix(o.list);const cur=DB.cur;DB=o;
+let SAVE_ERR=0;const saveRaw=()=>{if(LOOK)return;try{const js=JSON.stringify(DB);localStorage.setItem(KEY,js);LASTJS=js}catch(e){ SAVE_ERR=Date.now();try{toast('저장 공간이 모자라 저장하지 못했어요')}catch(_){}}};
+addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{const o=dbFix(JSON.parse(e.newValue));if(!o)return;if(LOOK){if(!o.list.length)return;LOOK=0;ui.sheet=null}const cur=DB.cur;DB=o;LASTJS=e.newValue;
 if(cur&&DB.list.some(x=>x.id===cur))DB.cur=cur;else if(!DB.list.some(x=>x.id===DB.cur))DB.cur=DB.list[0]?DB.list[0].id:null;stRe()}catch(_){}});
 
-const save=()=>{const c=DB.list.find(x=>x.id===DB.cur);if(c)c._t=Date.now();saveRaw();syQueue()};
+const save=()=>{const c=DB.list.find(x=>x.id===DB.cur);if(c)ftStamp(c);saveRaw();syQueue()};
+const FT_NO=new Set('id _t _f jl gl notes fxT fxQ bag bank gold rep repT repSrc ql qp xp sess imported fsT fsName fsRedo realm seenLv arm armAt armG armTs'.split(' ')),FT_SET=new Set(['mq','dq','fq']);
+function ftStamp(c){const t=c._t=Math.max(Date.now(),(c._t||0)+1);let p=null;try{p=(JSON.parse(LASTJS||'null')||{list:[]}).list.find(x=>x&&x.id===c.id)}catch(e){}if(!p)return;
+const F=isMap(c._f)?c._f:{},J=v=>JSON.stringify(v);
+for(const k of new Set([...Object.keys(p),...Object.keys(c)])){if(FT_NO.has(k))continue;const a=p[k],b=c[k];if(a===b)continue;
+if((isMap(a)||a==null)&&(isMap(b)||b==null)&&(a||b)){const A=a||{},B=b||{},D=[...new Set([...Object.keys(A),...Object.keys(B)])].filter(x=>J(A[x])!==J(B[x]));if(!D.length)continue;
+if(FT_SET.has(k)){ const X=D.filter(x=>!hasK(B,x)),N=D.filter(x=>hasK(B,x));
+if(X.length>40){for(const q in F)if(q.startsWith(k+'.'))delete F[q];F[k]=t}else X.forEach(x=>{F[k+'.'+x]=t});N.forEach(x=>{if(N.length<=40||F[k+'.'+x]||F[k])F[k+'.'+x]=t})}
+else if(D.length>40)F[k]=t;else D.forEach(x=>{F[k+'.'+x]=t})}
+else if(J(a)!==J(b))F[k]=t}
+const nq=x=>(x.notes&&x.notes.q)||{},np=x=>new Map(((x.notes&&x.notes.p)||[]).map(n=>[String(n.at),J(n)]));{const A=nq(p),B=nq(c);for(const x of new Set([...Object.keys(A),...Object.keys(B)]))if(A[x]!==B[x])F['nq.'+x]=t;const C=np(p);np(c).forEach((v,x)=>{if(C.has(x)&&C.get(x)!==v)F['np.'+x]=t})}
+const K=Object.keys(F);if(K.length>600)K.filter(x=>x!=='*').sort((x,y)=>F[x]-F[y]).slice(0,K.length-600).forEach(x=>{delete F[x]});if(K.length)c._f=F}
+function ftFold(w,o,W0){const a=isMap(W0._f)?W0._f:{},b=isMap(o._f)?o._f:{},T={};const add=(k,x)=>{if(!FT_NO.has(k)&&k!=='nq'&&k!=='np')(T[k]=T[k]||new Set()).add(x)};
+[a,b].forEach(F=>{for(const q in F)if(q!=='*'){const i=q.indexOf('.');add(i<0?q:q.slice(0,i),i<0?'':q.slice(i+1))}});
+if(a['*']||b['*'])[...Object.keys(W0),...Object.keys(o)].forEach(k=>add(k,''));
+const iw=impT(W0),io=impT(o),cp=v=>JSON.parse(JSON.stringify(v));
+for(const k in T){const g=SY_IMP.includes(k),at=(F,i,x)=>Math.max(F['*']||0,F[k]||0,(x!=null&&F[k+'.'+x])||0,g?i:0),A=W0[k],B=o[k];
+if((isMap(A)||A==null)&&(isMap(B)||B==null)&&(A||B)){const X=T[k];if(X.has('')){Object.keys(A||{}).forEach(x=>X.add(x));Object.keys(B||{}).forEach(x=>X.add(x));X.delete('')}
+for(const x of X){const ta=at(a,iw,x),tb=at(b,io,x);if(ta===tb)continue;const S=ta>tb?A:B,M=w[k]=isMap(w[k])?w[k]:{};if(hasK(S,x))M[x]=cp(S[x]);else delete M[x]}}
+else{const ta=at(a,iw),tb=at(b,io);if(ta===tb)continue;const v=ta>tb?A:B;if(v===undefined)delete w[k];else w[k]=cp(v)}}
+for(const q of new Set([...Object.keys(a),...Object.keys(b)])){const m=/^n([qp])\.(.*)$/.exec(q);if(!m)continue;const ta=a[q]||0,tb=b[q]||0;if(ta===tb)continue;const S=((ta>tb?W0:o).notes)||{},N=w.notes=isMap(w.notes)?w.notes:{};
+if(m[1]==='q'){N.q=N.q||{};if(hasK(S.q,m[2]))N.q[m[2]]=S.q[m[2]];else delete N.q[m[2]]}else{const n=(S.p||[]).find(x=>x&&String(x.at)===m[2]),i=(N.p||[]).findIndex(x=>x&&String(x.at)===m[2]);if(n&&i>=0)N.p[i]=cp(n)}}
+const F=w._f=isMap(w._f)?w._f:{};for(const q in b)if(b[q]>(F[q]||0))F[q]=b[q]}
 const SYNC_K='wfh_sync',SYNC_DESC='wowf-helper sync (와포 도우미 기록)',SYNC_F='wowf-helper.json';
 let SY=(()=>{if(SBX)return {};try{return JSON.parse(localStorage.getItem(SYNC_K))||{}}catch(e){return {}}})();
 const SYC_K='wfh_sc',SYC_P=location.pathname.replace(/[^/]*$/,'');
@@ -220,7 +264,8 @@ if(Object.keys(fo).length)DB.frown=fo}
 return {local,remote}}
 const SY_IMP=['eq','eqv','bag','bank','gold','rep','repT','repSrc','ql','qp','lv','tal','wsk','taxi','sess','xp','profLv','profs','imported','spec','fsT','fsName','realm'];
 const impT=c=>(c&&c.imported&&c.imported.t)||0;
-function syFold(w,o){let ch=false;
+function syFold(w,o){const W0=isMap(w._f)||isMap(o._f)?JSON.parse(JSON.stringify(w)):null;const ch=syFold0(w,o);if(!W0)return ch;ftFold(w,o,W0);return JSON.stringify(w)!==JSON.stringify(W0)}
+function syFold0(w,o){let ch=false;
 if(impT(o)>impT(w)){SY_IMP.forEach(k=>{if(k in o&&JSON.stringify(w[k])!==JSON.stringify(o[k])){w[k]=JSON.parse(JSON.stringify(o[k]));ch=true}})}
 const fw=w.fxT||0,fo=o.fxT||0;
 if(fo>fw){const X=o.fxQ||{};['mq','dq'].forEach(k=>{const A=w[k]||{},B=JSON.parse(JSON.stringify(o[k]||{}));for(const id in A)if(A[id]&&!B[id]&&!X[id])B[id]=A[id];w[k]=B});
@@ -239,7 +284,7 @@ const P=N.p=Array.isArray(N.p)?N.p:[];for(let i=P.length-1;i>=0;i--)if(P[i]&&X.h
 return ch}
 const gameNm=c=>String((c&&(c.fsName||c.name))||'').trim();
 const syNm=c=>{const n=gameNm(c).toLowerCase();return n?n+'|'+((c&&c.cls)||''):''};
-const CF_SKIP=new Set(['id','name','_t','dk','notes','jl','mq','dq','fq','fxT','fxQ']);
+const CF_SKIP=new Set(['id','name','_t','_f','dk','notes','jl','mq','dq','fq','fxT','fxQ']);
 const isObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
 function charFill(w,o){let ch=false;for(const k of Object.keys(o)){if(CF_SKIP.has(k)||SY_IMP.includes(k)||(k==='gl'&&(w.fxT||0)!==(o.fxT||0)))continue;const a=w[k],b=o[k];if(b==null)continue;
 if(a==null||a===''||(Array.isArray(a)&&!a.length&&Array.isArray(b)&&b.length)||(isObj(a)&&!Object.keys(a).length&&isObj(b))){w[k]=JSON.parse(JSON.stringify(b));ch=ch||JSON.stringify(a)!==JSON.stringify(b);continue}
@@ -263,7 +308,7 @@ const del=Object.assign({},DB.del||{});for(const k in R.del||{})del[k]=Math.max(
 const rm={};R.list.forEach(x=>{rm[x.id]=x});const out=[];let local=false,remote=false;const seen=new Set();
 DB.list.forEach(l=>{seen.add(l.id);const r=rm[l.id];
 if(r&&(r._t||0)>(l._t||0)){const w=JSON.parse(JSON.stringify(r));if(syFold(w,l))remote=true;out.push(w);local=true}
-else{const ch=!!r&&syFold(l,r);out.push(l);if(ch)local=true; if(!r||(l._t||0)>(r._t||0)||ch||impT(l)>impT(r))remote=true}});
+else{const ch=!!r&&syFold(l,r);out.push(l);if(ch)local=true; if(!r||(l._t||0)>(r._t||0)||ch||impT(l)>impT(r)||syFold(JSON.parse(JSON.stringify(r)),l) )remote=true}});
 R.list.forEach(r=>{if(!seen.has(r.id)){out.push(r);local=true}});
 out.forEach(c=>{if(c&&typeof c.lv!=='number')c.lv=Math.max(1,Math.min(60,parseInt(c.lv)||1))});
 let list=out.filter(x=>{const dd=del[x.id];if(dd&&dd>=(x._t||0)){if(rm[x.id])remote=true;if(DB.list.some(y=>y.id===x.id))local=true;return false}return true});
@@ -283,7 +328,7 @@ async function syEnc(txt){const iv=crypto.getRandomValues(new Uint8Array(12));co
 const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await syCK(),data);return {v:1,z:z?1:0,iv:b64(iv),d:b64(ct)}}
 async function syDec(o){if(!o||!o.d)return null;const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(o.iv)},await syCK(),unb64(o.d));
 return JSON.parse(o.z?new TextDecoder().decode(await syZip(new Blob([pt]),false)):new TextDecoder().decode(pt))}
-const syWhy=e=>!e?'알 수 없는 오류':e.status?('저장 서비스 응답 '+e.status+(e.status===403||e.status===429?' (요청이 막혔어요)':'')):e.message==='noid'?'저장 번호를 못 받았어요':e.name==='TypeError'?'저장 서비스에 접속하지 못했어요 ('+(e.message||'').slice(0,40)+')':(e.name+': '+(e.message||'')).slice(0,60);
+const syWhy=e=>!e?'알 수 없는 오류':e.name==='AbortError'?'저장 서비스가 답이 없어요':e.status?('저장 서비스 응답 '+e.status+(e.status===403||e.status===429?' (요청이 막혔어요)':'')):e.message==='noid'?'저장 번호를 못 받았어요':e.name==='TypeError'?'저장 서비스에 접속하지 못했어요 ('+(e.message||'').slice(0,40)+')':(e.name+': '+(e.message||'')).slice(0,60);
 const syErr=(e,mode)=>e&&e.name==='OperationError'?'연동 코드가 맞지 않아요 · 다시 넣어 주세요':e&&e.status===404?'연동 기록이 사라졌어요 · 「새 연동 코드」를 만들어 주세요':e&&e.status===401?'토큰이 맞지 않거나 만료됐어요':'인터넷 연결을 확인해 주세요 · '+syWhy(e);
 const TD='https://textdb.dev/api/data/';
 let ARMRQ=(()=>{try{const a=JSON.parse(localStorage.getItem(LSK('wfh_armrq'))||'[]');return (Array.isArray(a)?a:[]).map(x=>typeof x==='string'?{n:x,rg:'kr',t:0,c:1}:x).filter(x=>x&&x.n)}catch(e){return []}})();
@@ -309,11 +354,13 @@ function armRqTidy(gotRes,c1){let ch=0;const now=Date.now();
 ARMRQ=ARMRQ.filter(x=>{const s=armRqSt(x);if(s==='in'){if(x.t)toast('✅ '+x.n+' 친구 칸에 들어갔어요');ch=1;return false}if((s==='nf'||s==='bad')&&now-(x.t||0)>7*864e5){ch=1;return false}return true});
 if(gotRes&&!SBX)for(const x of ARMRQ){if(armRqSt(x)==='wait'&&x.t&&now-x.t>35*60e3&&(x.c||1)<4){x.t=now;x.c=(x.c||1)+1;ch=1;armRegLine(x.rg||'kr',x.n).then(armQPut)}}
 if(ch)armRqSave();const sig=ARMRQ.map(x=>x.n+armRqSt(x)).join(',')+'|'+ARMDQ.map(x=>x.a+x.k+armDqSt(x)).join(',')+'|'+Object.keys(ARMA||{}).join(',')+(ADMCK?ADMCK.s+ADMCK.t:'');if(sig!==ARMRQ_SIG){const had=ARMRQ_SIG!=='';ARMRQ_SIG=sig;if(had||ch||c1)armSoftRender()}}const isTD=()=>/^t/.test(SY.bid||'');
-async function syGet(){if(SBX)throw new Error('sbx');if(SY.bid&&isTD()){const r=await fetch(TD+'wfh-'+SY.bid,{cache:'no-store'});if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e}const t=(await r.text()).trim();if(!t)return null;return await syDec(JSON.parse(t))}
-if(SY.bid){const r=await fetch(JB+'/'+SY.bid,{cache:'no-store',headers:{Accept:'application/json'}});if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e}const ex=r.headers.get('X-jsonblob-expires-at');if(ex)SY.exp=ex;return await syDec(await r.json())}
+const syF=(u,o)=>{if(typeof AbortController==='undefined')return fetch(u,o);const a=new AbortController();setTimeout(()=>a.abort(),25e3);return fetch(u,Object.assign({},o,{signal:a.signal}))};
+let syBad=0;const syGet=async()=>{const R=await syGet0();return R?dbFix(R)||null:null};
+async function syGet0(){if(SBX)throw new Error('sbx');if(SY.bid&&isTD()){const r=await syF(TD+'wfh-'+SY.bid,{cache:'no-store'});if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e}const t=(await r.text()).trim();if(!t)return null; let o;try{o=JSON.parse(t);syBad=0}catch(e){if(++syBad>=4){syBad=0;return null}throw e}return await syDec(o)}
+if(SY.bid){const r=await syF(JB+'/'+SY.bid,{cache:'no-store',headers:{Accept:'application/json'}});if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e}const ex=r.headers.get('X-jsonblob-expires-at');if(ex)SY.exp=ex;return await syDec(await r.json())}
 const g=await syGh('/gists/'+SY.gid);const f=g.files&&g.files[SYNC_F];let txt=f?f.content:'';if(f&&f.truncated)txt=await (await fetch(f.raw_url,{cache:'no-store'})).text();return txt?JSON.parse(txt):null}
-async function syPut(){if(SBX)throw new Error('sbx');if(SY.bid&&isTD()){const r=await fetch(TD+'wfh-'+SY.bid,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(await syEnc(syBody()))});if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e}return}
-if(SY.bid){const r=await fetch(JB+'/'+SY.bid,{method:'PUT',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(await syEnc(syBody()))});if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e}return}
+async function syPut(){if(SBX)throw new Error('sbx');if(SY.bid&&isTD()){const r=await syF(TD+'wfh-'+SY.bid,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(await syEnc(syBody()))});if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e}return}
+if(SY.bid){const r=await syF(JB+'/'+SY.bid,{method:'PUT',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(await syEnc(syBody()))});if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e}return}
 await syGh('/gists/'+SY.gid,{method:'PATCH',body:JSON.stringify({files:{[SYNC_F]:{content:syBody()}}})})}
 async function syPull(quiet,join){if(!syOn()||syBusy)return;syBusy=true;
 try{const R=await syGet();const m=syMerge(R||{list:[]},join);SY.at=SY.dn=Date.now();SY.err=null;sySave();
@@ -332,7 +379,12 @@ const syLink=()=>location.origin+location.pathname+(QA?'?qa':'')+'#sync='+syCode
 const isApp=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
 
 async function syJoin(code){if(SBX){SY={err:SBX_SY};return false} const m=String(code||'').trim().replace(/^.*#sync=/,'').match(/^([A-Za-z0-9]+)-([2-9A-Z]{10})$/);if(!m){toast('코드 모양이 달라요. 처음부터 끝까지 넣어 주세요');return false}
-SY={bid:m[1],key:m[2]};_syK=null;sySave();await syPull(true,true);if(SY.err){const er=SY.err;SY={err:er};sySave();return false}return true}
+clearTimeout(syT);for(let i=0;i<120&&syBusy;i++)await new Promise(z=>setTimeout(z,250));
+const old=SY,had=syOn();SY={bid:m[1],key:m[2]};_syK=null;const back=er=>{SY=had?Object.assign({},old,{err:er+' · 전에 쓰던 연동은 그대로예요'}):{err:er};_syK=null;sySave();return false};
+syBusy=true;let R=null,er='';try{R=await syGet();if(!R)er='이 코드로 올라온 기록이 없어요 · 코드를 다시 보거나, 원래 기기에서 앱을 한 번 연 뒤 다시 해 주세요'}catch(e){er=syErr(e)}syBusy=false;if(er)return back(er);
+sySave();await syPull(true,true);if(SY.err)return back(SY.err);return true}
+function syAskSheet(){const n=DB.list.length;return '<div class="sh"><h2>기기 연동 연결하기</h2><button class="x" data-a="close">✕</button></div><p class="note">연동 링크로 앱을 열었어요. 연결하면'+(n?' 이 기기의 캐릭터 '+n+'명이 그쪽 기록과 합쳐지고,':'')+' 그 코드를 아는 사람은 내 기록을 볼 수 있어요.'+(syOn()?' <b>지금 쓰는 연동은 끊기고 이 코드로 바뀌어요.</b>':'')+'</p><p class="adw">⚠ 내 다른 기기에서 만든 링크일 때만 연결하세요.</p><div class="bkb"><button class="btn" data-a="syaskgo">내 링크예요 · 연결하기</button><button class="btn ghost" data-a="close">그만두기</button></div>'}
+const syGo=code=>{toast('연동 코드로 연결하는 중…');return syJoin(code).then(ok=>{if(ok)ui.onb=null;toast(ok?'연결됐어요! 다른 기기에서 보던 캐릭터를 가져왔어요':(SY.err||'연결하지 못했어요'));render()})};
 
 
 
@@ -770,6 +822,7 @@ const T_IC={'점령':'🚩','처치':'⚔️','수집':'📦','사용':'✋','�
 const T_KO={'점령':'점령하기','처치':'잡기','수집':'모으기','사용':'사용하기','대화':'대화하기','탐험':'찾아가기','획득':'얻기','호위':'호위하기','상호작용':'눌러서 조사','전달':'전달하기','파괴':'부수기','조사':'조사하기'};
 
 const ui={tab:'home',sheet:null,qz:null,qmode:'rec',dg:null,csec:'tal',srch:'',onb:null,isrch:'',ifil:'ok',pf:null};
+const cutAt=(t,re)=>String(t||'').replace(re,'$1\u0001').split('\u0001');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
 function toastUndo(t,fn,allChars){syHold=Date.now()+6000;document.querySelectorAll('.toast.undo').forEach(e=>e.remove());const cid=allChars?null:DB.cur;const e=document.createElement('div');e.className='toast undo';if(cid!=null)e.dataset.cid=cid;e.innerHTML='<span></span><button type="button">되돌리기</button>';e.firstChild.textContent=t;const b=e.querySelector('button');b.onclick=ev=>{ev.stopPropagation();e.remove();syHold=0;if(cid!=null&&DB.cur!==cid){toast('캐릭터가 바뀌어 되돌리지 않았어요');return}fn()};document.body.appendChild(e);setTimeout(()=>e.remove(),6000)}
@@ -1353,6 +1406,7 @@ return '<nav class="tabs"><div class="in">'+TABS.map(t=>'<button class="'+(ui.ta
 function onboard(){const d=ui.onb;const C=d.cls?D_CLS[d.cls]:null;const first=!DB.list.length;
 let h='<div class="hero"><div class="logo">⚔️</div><h1>와포 도우미</h1><p>와우 포에버 얼라이언스 레벨업·장비·퀘스트·던전 도우미</p></div>';
 if(!first)h='<header class="top"><button class="x" data-a="onb-x" aria-label="닫기">✕</button><b style="flex:1">새 캐릭터 만들기</b></header>';
+if(first)h+=badBox('step ');
 if(first)h+='<div class="step card onblk"><b>👀 먼저 둘러볼래요?</b><span>캐릭터를 안 만들어도 돼요</span><div class="lkb">'+Object.keys(LOOKC).map(k=>'<button class="chip" data-a="look" data-k="'+k+'">'+clsIcon(LOOKC[k][1])+'<span>'+LOOKC[k][0]+'<small>레벨 '+LOOKC[k][4]+'</small></span></button>').join('')+'</div></div>';if(first)h+='<details class="step card onbsy" data-tg="onbsy"'+(ui.onbsy?' open':'')+'><summary class="q">📱💻 다른 기기에서 쓰던 기록 가져오기<i class="cv"></i></summary><p class="note">다른 기기의 「내 캐릭터 → 휴대폰·컴퓨터 자동 연동」에서 <b>🔗 링크 복사</b>를 누른 뒤(카톡 「나와의 채팅」으로 받아 복사해도 돼요) 아래 버튼을 누르면 캐릭터·장비·끝낸 퀘스트를 그대로 가져와요.</p><button class="btn full" data-a="sypaste">📋 복사한 코드로 연결</button><input style="margin-top:6px" class="inp" autocomplete="off" autocapitalize="characters" placeholder="또는 연동 코드 직접 넣기 (예: t1234…-7K3Q…)" data-c="syjoin"><button class="btn ghost full" style="margin-top:6px" data-a="syjn">코드로 연결</button></details>';
 if(Object.keys(ARM).some(armOkK)) h+='<details class="step card onbsy" data-tg="onbar"'+(ui.onbar||d.arm?' open':'')+'><summary class="q">⚔️ 내 캐릭터 불러오기<i class="cv"></i></summary><p class="note">친구 칸에 올린 적이 있는 캐릭터면 누르기만 하면 종족·직업·레벨·장비가 채워져요. 전문화만 골라 주세요.</p>'+armPick('onb-arm',d.arm)+'</details>';
 h+='<div class="step"><div class="q"><span>1</span>캐릭터 이름 <small class="mute">(안 써도 돼요)</small></div><input class="inp" maxlength="12" placeholder="예: 용현사제" value="'+esc(d.name)+'" data-c="onb-name"></div>';
@@ -3291,9 +3345,9 @@ const SUBJ=/(?:탱커|치유사|힐러|원거리(?: 딜러)?(?:와 (?:힐러|치
 const endGo=c=>c.replace(/([가-힣])고$/,(m,ch)=>{const code=ch.charCodeAt(0)-0xAC00;return code>=0&&code%28!==0&&code%28!==8?ch+'으세요.':ch+'세요.'});
 const NS=[];const push=x=>{const k=nrm(x);if(k.length<4)return;const j=NS.findIndex(y=>sim(y,k)>=.72);if(j<0){NS.push(k);S.push(x)}else if(/[A-Za-z]{3}/.test(S[j])&&!/[A-Za-z]{3}/.test(x))S[j]=x};
 for(const t of texts){let prev=null;const parts=[];
-for(const s of (t||'').split(/(?<=[.!?])\s+|(?<=(?:니다|어요|아요|세요|해요|워요|져요|돼요|에요|예요))\s+(?=[가-힣「'"])/)){let x=ally(s.trim().replace(/^[—–-]\s*/,''));if(!x)continue;
+for(const s of cutAt(cutAt(t,/([.!?])\s+/g).join('\u0001'),/(니다|어요|아요|세요|해요|워요|져요|돼요|에요|예요)\s+(?=[가-힣「'"])/g)){let x=ally(s.trim().replace(/^[—–-]\s*/,''));if(!x)continue;
 if(/^(?:그 뒤로|그 뒤|그동안|그때|그러면|이때|이후|그러니)/.test(x)&&parts.length){parts[parts.length-1]+=' '+x;continue}parts.push(x)}
-for(const x of parts){const cl=x.split(/(?<=[가-힣]고),\s+/);
+for(const x of parts){const cl=cutAt(x,/([가-힣]고),\s+/g);
 if(cl.length>1&&cl.slice(0,-1).every(c=>SUBJ.test(c)&&!/있고$|(?:가|이) [^ ]+ (?:걸|주|하|쓰)고$/.test(c))&&cl.every(c=>c.length>=12)){cl.forEach((c,i)=>push(i<cl.length-1?endGo(c):c))}else push(x)}}
 for(const t of S){if(HOW.test(t)&&!/^(?:잡으면|잡은 뒤|처치하면)/.test(t)){R.how.push(t);continue}let hit=0;const add=k=>{if(!R[k].includes(t))R[k].push(t);hit=1};
 const it=/끊(?:으세요|으면|어 ?주|습니다|고 |기|으며 ?(?:네|잡))|반드시 끊|꼭 끊/.test(t)&&!/(?:가|이) [^ ]*(?:시전을|주문을) 끊/.test(t);
@@ -3305,7 +3359,7 @@ if(healDo)add('hl');if(it)add('dp')}
 else{
 if(/탱커|탱이|어그로|위협 수준|위협을|도발|정면|등지|벽을|벽 쪽|밀쳐|날려버리|방어도를 깎|방어구 가르기|생존기|방향을|돌려 세|회전베기|앞쪽(?:에|을|으로)|앞을 (?:치|베)|끌어|끌고 |데려오/.test(t))add('tk');
 if(it||/딜을|근접 공격을 하지|쫄|먼저 잡|부터 잡|부터 정리|점사|광역기로|광역으로|빨리 잡|먼저 마무리|몰아 |부수세요|부숴|근접 공격하는|먼저 처리|부터 처리|부터 치우|바로 정리|정리하세요|나오는 대로 잡|바로 잡/.test(t))add('dp');
-if(/(?<!무장 )해제(?!될)|해독|정화|저주|질병|(?<![가-힣])독(?:을| 피해| 공격|이 )|지속 피해|광역 피해|크게 (?:쳐|아파)|아픕|치유 효과를|출혈/.test(t)&&!(/치유|회복/.test(t)&&it&&!/해제/.test(t)))add('hl')}
+if((/해제(?!될)/.test(t.replace(/무장 해제/g,''))||/해독|정화|저주|질병|(?:^|[^가-힣])독(?:을| 피해| 공격|이 )|지속 피해|광역 피해|크게 (?:쳐|아파)|아픕|치유 효과를|출혈/.test(t))&&!(/치유|회복/.test(t)&&it&&!/해제/.test(t)))add('hl')}
 if(!hit){if(/(?:[^수] 있|서 있|돌아다닙|만납)(?:습니다|어요)\.?$|에 있어요|곳에 있습니다/.test(t)&&!/수 있/.test(t)&&t.length<60)R.loc.push(t);else add('al')}}
 const roleK=[...R.tk,...R.dp,...R.hl].map(nrm);
 R.al=R.al.filter(t=>!((t.match(/\([A-Za-z][^)]*\)/g)||[]).length>=2)&&!/^[^.]*(?:을|를) 씁니다\.?$/.test(t.replace(/\([^)]*\)/g,'').length<40?t:'x')&&(/흩어|피하|벗어나|떨어져|비키/.test(t)||!roleK.some(k=>sim(k,nrm(t))>=.5)));
@@ -3328,7 +3382,7 @@ const RNONE={tk:'공략에 따로 적힌 건 없어요. 보스를 잡고 파티 
 function stepFlags(st,fb){if(!/우두머리|희귀/.test(st.type||''))return [];const t=[st.note,st.tip,fb&&fb.tac,...(fb&&fb.sp||[]).map(x=>x[0]+' '+x[1]+' '+(x[2]||''))].join(' ');const F=[];
 if(roleSplit([fb&&fb.tac,st.note],[]).how.length)F.push(['how','🔑','만나는 법 있음']);
 if(/끊(?:으세요|으면|어 ?주|습니다|기|고 )|반드시 끊|꼭 끊|interrupt/.test(t))F.push(['it','⚡','끊기']);
-if(/(?<!무장 )해제(?!될)|해독|dispel|(?<![가-힣])독 |저주|질병/.test(t))F.push(['hl','💚','해제']);
+if(/해제(?!될)/.test(t.replace(/무장 해제/g,''))||/해독|dispel|(?:^|[^가-힣])독 |저주|질병/.test(t))F.push(['hl','💚','해제']);
 if(/탱커|기절|정면|어그로|방어도|무장 해제/.test(t))F.push(['tk','🛡️','탱커 주의']);
 if(/쫄|불러(?! 일으)|소환(?!사)|합류|호위병/.test(t)&&!/퀘스트로 불러/.test(t))F.push(['ad','👥','쫄 나옴']);
 if(/피하|바닥 ?(?:불|의 불|에 남|웅덩이|장판)|흩어(?:져|지)|떨어져 서|avoid|spread/.test(t))F.push(['mv','🏃','피하기']);
@@ -4272,10 +4326,10 @@ const GSTAT={STRENGTH:'str',AGILITY:'agi',STAMINA:'sta',INTELLECT:'int',SPIRIT:'
 const INV_SLOT={1:'head',2:'neck',3:'shoulder',15:'back',5:'chest',9:'wrist',10:'hands',6:'waist',7:'legs',8:'feet',11:'ring1',12:'ring2',13:'trink1',14:'trink2',16:'main',17:'off',18:'ranged'};
 function wskCs(n){n=String(n||'');const two=/양손|Two-?Handed/i.test(n);const R=[[/석궁|Crossbow/i,18],[/마법봉|Wand/i,19],[/투척|Thrown/i,16],[/단검|Dagger/i,15],[/장착|Fist/i,13],[/지팡이|Stav|Staff/i,10],[/장창|Polearm/i,6],[/총|Gun/i,3],[/활|Bow/i,2],[/도끼|Axe/i,two?1:0],[/둔기|Mace/i,two?5:4],[/검|Sword/i,two?8:7]];
 for(const [r,v] of R)if(r.test(n))return v;return null}
-function impParse(txt){ const all=[...(txt||'').matchAll(/WFH([12]);/g)];const m=all[all.length-1];if(!m)return null;const ver=+m[1];
+function impParse(txt){txt=txC(String(txt||'')); const all=[...(txt||'').matchAll(/WFH([12]);/g)];const m=all[all.length-1];if(!m)return null;const ver=+m[1];
 const f=txt.slice(m.index).split(';').map(x=>x.trim());if(f.length<9)return null;if(!f[1]&&!(+f[4]>0))return null;
 const sec={};let lastK='';f.slice(7).forEach(x=>{const y=x.replace(/\s+/g,'');const k=y.match(/^([A-Z]):/);if(!k)return;lastK=k[1];let v=y.slice(2);if('DLEKBTXSGU'.includes(k[1]))v=v.replace(/[^0-9a-zA-Z.*:,~\-].*$/,'');sec[k[1]]=v});
-const d=[];let cur=0;(sec.D||'').split('.').filter(Boolean).forEach(x=>{if(x[0]==='~'){const n=parseInt(x.slice(1),36)||0;for(let k=0;k<n;k++){cur+=1;d.push(cur)}return}const v=parseInt(x,36);if(!isNaN(v)){cur+=v;d.push(cur)}});
+const d=[];let cur=0;(sec.D||'').split('.').filter(Boolean).forEach(x=>{if(x[0]==='~'){const n=Math.min(parseInt(x.slice(1),36)||0,3e4-d.length) ;for(let k=0;k<n;k++){cur+=1;d.push(cur)}return}const v=parseInt(x,36);if(!isNaN(v)){cur+=v;d.push(cur)}});
 const l=(sec.L||'').split('.').filter(Boolean).map(x=>{const [a,ob]=x.split(':');const id=parseInt(a.replace('*',''),36);
 return {id,done:a.endsWith('*'),obj:ob?ob.split(',').map(o=>o.split('-').map(Number)).filter(o=>o.length===2&&!isNaN(o[1])):[]}}).filter(x=>!isNaN(x.id));
 const eq=(sec.E||'').split('.').filter(Boolean).map(x=>{const [sl,id]=x.split('-');return [INV_SLOT[+sl],parseInt(id,36)]}).filter(x=>x[0]&&x[1]>0);
@@ -4417,6 +4471,15 @@ function fsNeedBar(){return FSA&&ui.fsNeed==='stuck'&&fsAutoOn()?'<button class=
 
 
 
+const bkUndoAt=()=>{try{return +(JSON.parse(localStorage.getItem(KEY+'_undo'))||{}).t||0}catch(e){return 0}};
+function bkUndo(){let o=null;try{o=JSON.parse(JSON.parse(localStorage.getItem(KEY+'_undo')).js)}catch(e){}if(!o){toast('되돌릴 기록이 없어요');return}bkPut(o,'replace','되돌렸어요')}
+function bkPut(o,mode,msg){try{if(!o||!Array.isArray(o.list))throw new Error('캐릭터 자료가 없어요');
+const n0=o.list.length;dbFix(o);if(n0&&!o.list.length)throw new Error('캐릭터 자료가 없어요');
+if(mode==='replace'){ if(DB.list.length)try{localStorage.setItem(KEY+'_undo',JSON.stringify({t:Date.now(),js:JSON.stringify(DB)}))}catch(e){}const t=Math.max(Date.now(),...DB.list.concat(o.list).map(x=>((x&&x._t)||0)+1));const keep=new Set(o.list.map(x=>x.id));DB.del=DB.del||{};for(const y of DB.list)if(y&&y.id&&!keep.has(y.id))DB.del[y.id]=t;o.list.forEach(x=>{x._t=t;x._f={'*':t}});DB.list=o.list;DB.cur=o.cur||(o.list[0]||{}).id}else{for(const x of o.list){const i=DB.list.findIndex(y=>y.id===x.id);
+if(i>=0){const y=DB.list[i];if((x._t||0)>(y._t||0)){const w=JSON.parse(JSON.stringify(x));syFold(w,y);DB.list[i]=w}else syFold(y,x)}else DB.list.push(x)}if(!DB.cur)DB.cur=o.cur}
+if(DB.del)for(const x of o.list)if(DB.del[x.id]){delete DB.del[x.id];const z=DB.list.find(y=>y.id===x.id);if(z)z._t=Date.now()}
+if(!DB.list.some(x=>x.id===DB.cur))DB.cur=(DB.list[0]||{}).id||null;
+if(mode==='replace'){saveRaw();syQueue()}else save();ui.bkcode='';ui.onb=null;toast((msg||'기록을 불러왔어요')+' ('+o.list.length+'명)');render();return true}catch(e){toast('불러오지 못했어요. 코드를 처음부터 끝까지 다 복사했는지 확인해 주세요');return false}}
 const bkHash=()=>{if(!location.hash.startsWith('#bk='))return;const code=location.hash.slice(1);history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{ui.bkpend=code;ui.sheet='bkask';render()},300)};
 onMore(bkHash);addEventListener('hashchange',bkHash);
 
@@ -4438,12 +4501,17 @@ if(ui.gfull){ui.gfull=false;rerender(true);return}
 if(ui.gsFrom&&ui.gsFrom===ui.sheet){ui.sheet='srch';ui.gsFrom=null;rerender(true);const sh=document.querySelector('.sheet');if(sh)sh.scrollTop=ui.gsY||0;return}
 noteClean(c);ui.sheet=null;ui.gsFrom=null;ui.delAsk=0;try{history.scrollRestoration='auto'}catch(e){}rerender(true)}
 else setTimeout(bkSync,0)});
-function render(){if(MORE)return render_(); try{render_()}catch(e){if(!(e instanceof ReferenceError))throw e;app.innerHTML='<p class="boot">불러오는 중…</p>';if(!MOREW){MOREW=1;onMore(()=>{MOREW=0;render()})}}}
+function render(){ try{render_()}catch(e){if(MORE)return rescue(e);document.getElementById('app').innerHTML='<p class="boot">불러오는 중…</p>';if(!MOREW){MOREW=1;onMore(()=>{MOREW=0;render()})}}}
+function rescue(e){setTimeout(()=>{throw e});try{sessionStorage.removeItem(LSK('wfh_view'))}catch(_){}NAVV=null;const app=document.getElementById('app');app.className='t-home';
+app.innerHTML='<div class="card" style="margin:calc(var(--sat,0px) + 24px) 12px 12px"><h3>🛟 화면을 그리다 멈췄어요</h3><p class="note">기록은 그대로 있어요. 「홈으로」를 눌러 보고, 그래도 안 되면 「다시 열기」를 눌러 주세요.</p><div class="bkb"><button class="btn sm" onclick="rscHome()">홈으로</button>'+(DB.list.length>1?'<button class="btn sm ghost" onclick="rscNext()">다른 캐릭터로</button>':'')+'<button class="btn sm ghost" onclick="location.reload()">다시 열기</button><button class="btn sm ghost" onclick="rscCopy()">📤 기록 복사</button></div></div>'}
+function rscHome(){ui.sheet=null;ui.dg=null;ui.side=null;ui.amfull=false;ui.dfs=false;ui.onb=null;ui.gsub=null;ui.htab=null;ui.tab='home';render()}
+function rscNext(){const i=DB.list.findIndex(c=>c.id===DB.cur);DB.cur=DB.list[(i+1)%DB.list.length].id;saveRaw();rscHome()}
+function rscCopy(){bkEncode({v:1,cur:DB.cur,list:DB.list}).then(t=>navigator.clipboard.writeText(t)).then(()=>toast('백업 코드를 복사했어요')).catch(()=>toast('복사하지 못했어요'))}
 function render_(){{const c1=me(); if(ui._ptab==='dungeon'&&ui.tab!=='dungeon'&&c1)ui.dg=dgRunOf(c1);ui._ptab=ui.tab}if(ui.sheet!=='chars')ui.delAsk=0;if(ui.tab!=='quest')ui.amForce=0; {const c0=me();if(c0&&ui._ifc!==c0.id){ if(ui._ifc!=null){ui.dsp=null;ui.tlv=null;ui.tsel=null;ui.cmpsp=null;ui.gslot=null;ui.upf=null;ui.pz=null;ui.am=null;ui.amq=null;ui.amstep=0;ui.amseq=null;ui.amsel=null;ui.amzone=null;ui.amhub=null; ui.amForce=0; ui.rz=null;ui.hall=false;ui.hopen={};ui.hfocus=null;ui.dmD=null;ui.mdSel=null;ui.dpMenu=null;{let n=0;document.querySelectorAll('.toast.undo[data-cid]').forEach(e=>{e.remove();n=1});if(n)syHold=0}}ui._ifc=c0.id;ui.ifil=c0.ifil||'ok'} if(c0){const k=c0.id+':'+c0.lv+':'+c0.race+':'+c0.cls;if(ui._stk!==k){ui._stk=k;ui._st=null}}} ui._dcx=(e=>e?e.scrollLeft:null)(document.querySelector('.dchips'));ui._qcs=document.querySelector('#app.t-quest')?[...document.querySelectorAll('#app.t-quest .chips')].map(e=>e.scrollLeft):null;const app=$('#app');{const t=document.querySelector('.ttip');if(t)t.style.display='none'}const c=me();app.className='t-'+(c&&!ui.onb?ui.tab:'onb')+(ui.tab==='quest'?' q-'+(ui.qmode||'route'):'');if(ui._tin){app.className+=' tin-'+ui._tin;ui._tin=null}
-if(ui.onb||!c){if(!ui.onb)ui.onb={name:'',race:'',cls:'',spec:'',lv:1};setTabs(false);app.innerHTML=hIco((QA?QABAR:'')+onboard()+(ui.sheet==='bkask'?'<div class="sheet-bg" data-a="bg"><div class="sheet"><div class="grab"></div>'+bkAskSheet()+'</div></div>':''));bkSync();return}
+if(ui.onb||!c){if(!ui.onb)ui.onb={name:'',race:'',cls:'',spec:'',lv:1};setTabs(false);app.innerHTML=hIco((QA?QABAR:'')+onboard()+(ui.sheet==='bkask'||ui.sheet==='syask'?'<div class="sheet-bg" data-a="bg"><div class="sheet"><div class="grab"></div>'+(ui.sheet==='syask'?syAskSheet():bkAskSheet())+'</div></div>':''));bkSync();return}
 dRetry();let v='';if(ui.tab==='home')v=home(c);else if(ui.tab==='gear')v=gear(dspView(c));else if(ui.tab==='quest')v=quest(c);else if(ui.tab==='dungeon')v=dungeon(c);else if(ui.tab==='ah')v=ahPage(c);else if(ui.tab==='prof')v=profPage(c);else v=klass(c);
 app.innerHTML=hIco(topBar(c)+(PVP&&!QA?'<div class="pvbar"><b>🧪 새 화면 미리보기</b><span>여기서 바꾼 건 실제 앱에 안 들어가요</span><button class="lnk" data-a="pvreset">실제 기록 다시 가져오기</button><a href="./">실제 앱 ›</a></div>':QA&&!LOOK?QABAR:'')+(LOOK?LOOKBAR:'')+fsNeedBar()+v+fBtns()+'<p class="foot">자료: <a href="https://forg.gg/forever" target="_blank" rel="noopener">forg.gg</a> (와우헤드 포에버·Questie 정리) · '+(LOOK?'둘러보는 중이라 저장되지 않아요':syOn()?'입력한 내용은 연동한 내 기기끼리 맞춰져요':'입력한 내용은 이 기기에만 저장돼요')+'<br><span class="bld">사이트 업데이트 '+BUILD+'</span></p>'
-+(ui.sheet?'<div class="sheet-bg" data-a="bg"><div class="sheet'+(ui.sheet==='srch'?' gsheet':'')+'"><div class="grab"></div>'+gsBackBtn()+(ui.sheet==='srch'?gsSheet(c):ui.sheet.startsWith('matw:')?matSheet(c,+ui.sheet.slice(5)):ui.sheet==='jb'?jbSheet(c):ui.sheet==='jbbox'?jbBoxSheet(c):ui.sheet==='chars'?charsSheet():ui.sheet==='stuck'?stuckSheet(c):ui.sheet==='imp'?impSheet(c):ui.sheet==='wfr'?wfrSheet(c):ui.sheet.startsWith('note:')?noteSheet(c,ui.sheet.slice(5)):ui.sheet==='bkask'?bkAskSheet():ui.sheet.startsWith('info:')?infoSheet(c,ui.sheet.slice(5)):ui.sheet.startsWith('q:')?questSheet(c,ui.sheet.slice(2)):ui.sheet.startsWith('dgend:')?dgEndSheet(c,ui.sheet.slice(6)):ui.sheet.startsWith('gs:')?tipSheet(ui.tab==='gear'?dspView(c):c,ui.sheet.slice(3)):ui.sheet.startsWith('cmp:')?cmpSheet(c,ui.sheet.split(':')[1],ui.sheet.split(':')[2]):slotSheet(ui.tab==='gear'?dspView(c):c,ui.sheet.slice(5)))+jbTail(c,ui.sheet)+'</div></div>':''))
++(ui.sheet?'<div class="sheet-bg" data-a="bg"><div class="sheet'+(ui.sheet==='srch'?' gsheet':'')+'"><div class="grab"></div>'+gsBackBtn()+(ui.sheet==='srch'?gsSheet(c):ui.sheet.startsWith('matw:')?matSheet(c,+ui.sheet.slice(5)):ui.sheet==='jb'?jbSheet(c):ui.sheet==='jbbox'?jbBoxSheet(c):ui.sheet==='chars'?charsSheet():ui.sheet==='stuck'?stuckSheet(c):ui.sheet==='imp'?impSheet(c):ui.sheet==='wfr'?wfrSheet(c):ui.sheet.startsWith('note:')?noteSheet(c,ui.sheet.slice(5)):ui.sheet==='bkask'?bkAskSheet():ui.sheet==='syask'?syAskSheet():ui.sheet.startsWith('info:')?infoSheet(c,ui.sheet.slice(5)):ui.sheet.startsWith('q:')?questSheet(c,ui.sheet.slice(2)):ui.sheet.startsWith('dgend:')?dgEndSheet(c,ui.sheet.slice(6)):ui.sheet.startsWith('gs:')?tipSheet(ui.tab==='gear'?dspView(c):c,ui.sheet.slice(3)):ui.sheet.startsWith('cmp:')?cmpSheet(c,ui.sheet.split(':')[1],ui.sheet.split(':')[2]):slotSheet(ui.tab==='gear'?dspView(c):c,ui.sheet.slice(5)))+jbTail(c,ui.sheet)+'</div></div>':''))
 setTabs(true);
 if(ui.side&&c)app.insertAdjacentHTML('beforeend',emI('<div class="sidev">'+sideView(c)+'</div>'));
 if(ui.tab==='quest'&&ui.qmode==='atlas')amInit();if(me()&&!ui.onb)navLog();fitsCheck();mmFix();pvtbFade();qChipsFix();dcFix();topH();bkSync()}
@@ -4545,6 +4613,10 @@ if(a==='look'){lookGo(k);render();window.scrollTo(0,0);return}
 if(a==='lookend'||(LOOK&&a==='add')){lookOff();ui.onb=null;render();window.scrollTo(0,0);return}
 if(LOOK&&LOOKX.test(a)){toast('둘러보는 중이에요 · 내 캐릭터를 만든 뒤에 할 수 있어요');return}
 if(a==='sypaste'){syPaste();return}
+if(a==='syaskgo'){const code=ui.sycode;ui.sycode=null;ui.sheet=null;rerender(true);if(code)syGo(code);return}
+if(a==='badcp'){const t=badRec();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('원본을 복사했어요')).catch(()=>toast('복사하지 못했어요'));return}
+if(a==='baddel'){try{localStorage.removeItem(KEY+'_bad')}catch(e){}rerender(true);return}
+if(a==='bkundo'){bkUndo();return}
 if(a==='syjn'){const t=document.querySelector('[data-c=syjoin]');const v=t&&t.value.trim();if(!v){toast('연동 코드를 먼저 넣어 주세요');return}toast('연결하는 중…');syJoin(v).then(ok=>{if(ok)ui.onb=null;toast(ok?'연결됐어요! 기록을 맞췄어요':(SY.err||'연결하지 못했어요'));render()});return}
 if(a==='fsload'){fsLoad(k==='re'||k==='reauto',k==='auto'||k==='reauto');return}
 if(a==='fspick'){fsPick(+k);return}
@@ -4692,7 +4764,7 @@ const {n,extra}=impApply(T,P);if(ui.fsPickCode&&ui.impraw===ui.fsPickCode){T.fsT
 ui.impExtra=extra.join(' · ');ui.imp=null;ui.impraw='';ui.sheet=null;if(P.log.length){ui.tab='quest';ui.qmode='log'}const t0=Date.now();save();if(SAVE_ERR>=t0)toast('⚠ 저장 공간이 모자라 불러온 기록을 저장하지 못했어요 · 새로고침하면 사라져요');else toast((T!==c?'「'+(gameNm(T)||T.name)+'」 캐릭터에 넣었어요 · ':'')+'✓ 끝낸 퀘스트 '+P.done.length+'개를 불러왔어요 (새로 '+n+'개)'+(ui.impExtra?' · '+ui.impExtra:''));ui.impEq=null;ui.impSp=null; ui.impAlt=null;ui.impTl=null;rerender(true);return}
 if(a==='pick'){DB.cur=k;save();ui.sheet=null;ui.dg=dgRunOf(me()) ;ui.qz=null;render();window.scrollTo(0,0);toast('캐릭터를 바꿨어요');return}
 if(a==='add'){ui.sheet=null;ui.onb={name:'',race:c.race,cls:'',spec:'',lv:1};render();window.scrollTo(0,0);return}
-if(a==='del'){ if(ui.delAsk!==c.id){ui.delAsk=c.id;rerender(true);return}DB.del=DB.del||{};DB.del[c.id]=Date.now();DB.list=DB.list.filter(x=>x.id!==c.id);DB.cur=DB.list[0]?DB.list[0].id:null;save();ui.delAsk=0;ui.sheet=null;dgRunSet(c,null); ui.dg=dgRunOf(me());render();toast('지웠어요');return}
+if(a==='del'){ if(ui.delAsk!==c.id){ui.delAsk=c.id;rerender(true);return}DB.del=DB.del||{};DB.del[c.id]=Math.max(Date.now(),(c._t||0)+1);DB.list=DB.list.filter(x=>x.id!==c.id);DB.cur=DB.list[0]?DB.list[0].id:null;save();ui.delAsk=0;ui.sheet=null;dgRunSet(c,null); ui.dg=dgRunOf(me());render();toast('지웠어요');return}
 const rcNo=(r,cl)=>{if(!RACE_CLS[r]||!cl||RACE_CLS[r].includes(cl))return false;toast(((RACES.find(x=>x[0]===r)||[])[1]||r)+' '+((CINFO[cl]||[])[0]||cl)+' 조합은 게임에서 만들 수 없어요');return true};
 if(a==='crace'){if(rcNo(k,c.cls))return;c.race=k;save();rerender(true);return}
 if(a==='armlink'){c.arm=k;if(armHasFull(k)){armApply(c,false,true);rerender(true);return}save();rerender(true);toast('장비 불러오는 중…');armNeed(k).then(ok=>{if(c.arm!==k)return;if(ok)armApply(c,false,true);else toast('장비를 아직 못 받았어요 · 잠시 뒤 자동으로 맞춰요');rerender(true)});return}
@@ -5051,7 +5123,7 @@ const L=[1,1.6,2.5,4];const z=ui.dz||1;let j;if(+k>0){j=L.findIndex(x=>x>z+.01);
 const v2=document.querySelector('.mapv');if(v2){v2.scrollLeft=fx*v2.scrollWidth-v2.clientWidth/2;v2.scrollTop=fy*v2.scrollHeight-v2.clientHeight/2}return}
 if(a==='fvs'){ui.fvs=k;rerender(true);return}
 if(a==='legg'){ui.legg=k;rerender(true);return}
-if(a==='legck'){ const on=DB.list.some(ch=>(ch.legC||{})[k]);if(on){DB.list.forEach(ch=>{if(ch.legC&&ch.legC[k]){delete ch.legC[k];ch._t=Date.now()}})}else{c.legC=c.legC||{};c.legC[k]=1}save();rerender(true);return}
+if(a==='legck'){ const on=DB.list.some(ch=>(ch.legC||{})[k]);if(on){DB.list.forEach(ch=>{if(ch.legC&&ch.legC[k]){delete ch.legC[k];ftStamp(ch)}})}else{c.legC=c.legC||{};c.legC[k]=1}save();rerender(true);return}
 if(a==='legclr'){c.legP={};save();rerender(true);return}
 if(a==='legrec'||a==='legset'){const b=(D_LEG.builds||[]).find(x=>x.k===(a==='legrec'?'lv':k));if(!b)return;c.legP={};b.p.forEach(([x,v])=>{c.legP[x]=v});c.legB=b.k;save();toast(b.nm+' 빌드로 채웠어요 · 게임 유산 창(Y)에서 이 순서로 찍어요');rerender(true);return}
 if(a==='legb'){c.legB=k;save();rerender(true);return}
@@ -5146,9 +5218,9 @@ charFix(); charDedupNow();
 render();
 {let go=0;const f=()=>{if(!go){go=1;moreLoad()}};requestAnimationFrame(()=>setTimeout(f,0));setTimeout(f,300)}
 onMore(()=>{
-const syHash=()=>{const hm=decodeURIComponent(location.hash||'').match(/#sync=([A-Za-z0-9]+-[2-9A-Z]{10})/);if(!hm)return;history.replaceState(null,'',location.pathname+location.search);if(SBX){toast(SBX_SY);return}
+const syHash=()=>{const hm=(h=>{try{return decodeURIComponent(h)}catch(e){return h}})(location.hash||'').match(/#sync=([A-Za-z0-9]+-[2-9A-Z]{10})/);if(!hm)return;history.replaceState(null,'',location.pathname+location.search);if(SBX){toast(SBX_SY);return}
 if(SY.bid&&SY.key&&syCode()===hm[1]){toast('이미 연결된 코드예요 · 기록을 맞추는 중…');syPull(true).then(()=>{toast(SY.err||'맞췄어요');render()});return}
-toast('연동 코드로 연결하는 중…');syJoin(hm[1]).then(ok=>{toast(ok?'연결됐어요! 다른 기기에서 보던 캐릭터를 가져왔어요':(SY.err||'연결하지 못했어요'));render()})};
+if(!LOOK&&(DB.list.length||syOn())){ui.sycode=hm[1];ui.sheet='syask';render();return}syGo(hm[1])};
 syHash();window.addEventListener('hashchange',syHash);
 if(!SBX&&!(SY.bid&&SY.key)&&!SY.tok&&!location.hash){ const ck=syCookieGet();let tried='';try{tried=localStorage.getItem('wfh_sc_try')||''}catch(e){}
 if(ck&&/^[A-Za-z0-9]+-[2-9A-Z]{10}$/.test(ck)&&tried!==ck){try{localStorage.setItem('wfh_sc_try',ck)}catch(e){}toast('사파리에서 쓰던 기록을 가져오는 중…');
@@ -5192,6 +5264,7 @@ document.addEventListener('mouseover',e=>{if(!isPC())return;const r=e.target.clo
 document.addEventListener('mouseout',e=>{if(!isPC())return;const r=e.target.closest&&e.target.closest('.nxr3[data-st]');if(r&&!(e.relatedTarget&&r.contains(e.relatedTarget)))stGlow(ui._stsel||0,ui._stsel?'hover':false)});
 function fBtns(){const b=[jbBtn(),jbBoxBtn()].filter(Boolean);return b.length?'<div class="fbtns">'+b.join('')+'</div>':''}
 try{localStorage.removeItem(LSK('wfh_news'))}catch(e){}
+window.WFH_OK=1;
 const UPK=LSK('wfh_up'),upSig=h=>['code.js','more.js','style.css'].map(n=>(String(h).match(new RegExp('app-'+n.replace('.','\\.')+'\\?v=(\\w+)'))||[])[1]||'').join('.');
 let upT=Date.now(),upNew='';const upMine=upSig(document.documentElement.innerHTML.slice(0,20000)+[...document.scripts].map(x=>x.src).join(' ')+[...document.querySelectorAll('link[href]')].map(x=>x.href).join(' '));
 const upBusy=()=>{const a=document.activeElement;return !!(ui.sheet||ui.onb||ui.side||LOOK||!me()||document.querySelector('.mapbox.fs')||a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))};
@@ -5339,3 +5412,4 @@ document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.datas
 if(/[?&]inbox(=|&|$)/.test(q)||hs){localStorage.setItem(LSK('wfh_repadm'),'1');try{history.replaceState(null,'',location.pathname+q.replace(/([?&])inbox(=[^&#]*)?&?/,'$1').replace(/[?&]$/,'')+(hs?'':location.hash))}catch(e){}
 if(me()&&!ui.onb){jbOpenBox();return}}
 if(jbAdm())setTimeout(()=>jbBoxLoad().then(()=>{jbBadge();const n=jbNewN();if(n&&ui.sheet!=='jbbox')toast('📮 새 제보 '+n+'개 · 맨 아래 제보함에서 봐요')}),2500)}catch(e){}})();
+/*wfh:6e4c25b1*/

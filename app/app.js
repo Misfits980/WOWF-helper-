@@ -249,7 +249,33 @@ const PV=true;
 const KEY=QA?'wowf2_qa':PVP?'wowf2_pv':'wowf2';
 const QABAR='<div class="pvbar qa"><b>🧪 시험용 칸</b><span>실제 기록·기기 연동과 따로 저장돼요</span><button class="lnk" data-a="qareset">처음 상태로</button><a href="./">실제 앱 ›</a></div>';/* 시험용 칸 막대 — 캐릭터를 다 지운 처음 화면에도 */
 const QA_DB=()=>({cur:'qa1',list:[{id:'qa1',name:'시험 캐릭터',race:'human',cls:'warrior',spec:'protection',lv:30,eq:{},fq:{},dq:{}}]});
-let DB=(()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||(PVP&&!QA?localStorage.getItem('wowf2'):null));if(o&&o.list)return o}catch(e){}return QA?QA_DB():{cur:null,list:[]}})();
+/* 🛟 기록 바로잡기 (2026-12-24 「치명적 오류들 찾아서 고쳐줘」): 어디서 온 기록이든(이 기기 저장·다른 탭·기기 연동·백업 코드/링크) 여기를 지나감.
+   · 캐릭터 한 칸만 모양이 틀려도(빈 캐릭터·모르는 직업·목록 자리에 글자) 앱이 「불러오는 중…」에서 영영 멈췄음 → 그 칸만 비움
+   · 남이 만든 링크·코드에 숨긴 HTML이 그대로 실행될 수 있었음 → 글자의 < > " 를 비슷한 글자로 (내가 쓴 메모 글은 그릴 때 esc로 막으므로 그대로 둠) */
+const C_OBJ='eq eqv mq dq fq ql qp bag bank profLv pfSk notes dk fxQ rpbd dgpOld dgp dgrs qc stChk ahtm ahw ahbuy rwPick fpk unkL rsSkip t1q legDg legC legP ms rprep repOn prepOff frsp lib gcIn setPick bisPick imported sess xp wsk tal tal2 _f'.split(' '),
+  C_ARR='jl gl pdg wish dgRuns profs cmp nogo rep rsBack taxi'.split(' '),DB_OBJ='del gq gobs gql gjp frsp frpin frown'.split(' ');
+const isMap=v=>!!v&&typeof v==='object'&&!Array.isArray(v),hasK=(o,k)=>!!o&&Object.prototype.hasOwnProperty.call(o,k);
+const txC=t=>t.replace(/</g,'‹').replace(/>/g,'›').replace(/"/g,'”');
+function txFix(v){if(typeof v==='string')return txC(v);if(Array.isArray(v)){for(let i=0;i<v.length;i++)v[i]=txFix(v[i]);return v}
+  if(v&&typeof v==='object')for(const k of Object.keys(v)){const n=txC(k),x=txFix(v[k]);if(n!==k)delete v[k];v[n]=x}return v}
+function dbFix(o){if(!isMap(o)||!Array.isArray(o.list))return null;
+  if(/[<>]|\\"/.test(JSON.stringify(o))){const K=o.list.map(c=>{const n=isMap(c)&&isMap(c.notes)?c.notes:null;return n?[isMap(n.q)?{...n.q}:null,Array.isArray(n.p)?n.p.map(x=>x&&x.t):null]:null});txFix(o);
+    o.list.forEach((c,i)=>{const k=K[i];if(!k)return;const n=c.notes;if(k[0])for(const id in k[0])if(typeof k[0][id]==='string'&&hasK(n.q,id))n.q[id]=k[0][id];if(k[1])n.p.forEach((x,j)=>{if(x&&typeof k[1][j]==='string')x.t=k[1][j]})})}
+  o.list=o.list.filter(c=>{if(!isMap(c)||!c.id||!hasK(CINFO,c.cls))return false;
+    c.id=String(c.id);if(c.name!=null&&typeof c.name!=='string')c.name=typeof c.name==='object'?'':String(c.name);if(!RACES.some(r=>r[0]===c.race))c.race='human';
+    if(typeof c.lv!=='number'||!(c.lv>=1&&c.lv<=60))c.lv=Math.max(1,Math.min(60,parseInt(c.lv)||1));if(typeof c._t!=='number')delete c._t;
+    C_OBJ.forEach(k=>{if(k in c&&!isMap(c[k]))delete c[k]});C_ARR.forEach(k=>{if(k in c&&!Array.isArray(c[k]))delete c[k];else if(c[k])c[k]=c[k].filter(x=>x!=null)});if(!c.eq)c.eq={};
+    if(c.notes){if(!isMap(c.notes.q))delete c.notes.q;['p','x'].forEach(k=>{if(k in c.notes&&!Array.isArray(c.notes[k]))delete c.notes[k]});if(c.notes.p)c.notes.p=c.notes.p.filter(isMap)}
+    if(c.jl)c.jl=c.jl.filter(isMap);if(c._f)for(const k in c._f)if(typeof c._f[k]!=='number')delete c._f[k];return true});
+  DB_OBJ.forEach(k=>{if(k in o&&!isMap(o[k]))delete o[k]});if('ent' in o)if(Array.isArray(o.ent))o.ent=o.ent.filter(isMap);else delete o.ent;
+  if(!o.list.some(c=>c.id===o.cur))o.cur=o.list[0]?o.list[0].id:null;return o}
+/* LASTJS: 마지막으로 저장된 글(고친 칸 찾기·되돌리기용) · 못 읽은 기록은 KEY+'_bad'에 원본 그대로 둠 — 예전엔 빈 기록이 그 위에 저장돼 영영 사라졌음 */
+let LASTJS=null;
+let DB=(()=>{let s=null;try{s=localStorage.getItem(KEY)||(PVP&&!QA?localStorage.getItem('wowf2'):null)}catch(e){}
+  if(s){let o=null;try{o=JSON.parse(s)}catch(e){}const n0=o&&Array.isArray(o.list)?o.list.length:-1,r=dbFix(o);if(!r||r.list.length<n0)try{localStorage.setItem(KEY+'_bad',s)}catch(e){}if(r){LASTJS=s;return r}}
+  return QA?QA_DB():{cur:null,list:[]}})();
+const badRec=()=>{try{return localStorage.getItem(KEY+'_bad')||''}catch(e){return ''}};
+const badBox=k=>badRec()?'<div class="'+(k||'')+'card"><h3>⚠ 읽지 못한 예전 기록이 있어요</h3><p class="note">저장된 기록이 깨져서 다 읽지 못했어요. 원본은 지우지 않고 이 기기에 따로 뒀어요. 기기 연동을 쓰고 있었다면 다른 기기 기록을 다시 가져와요.</p><div class="bkb"><button class="btn sm" data-a="badcp">📋 원본 복사</button><button class="btn sm ghost" data-a="baddel">안내 지우기</button></div></div>':'';
 /* 예전 전투정보실 연결로 레벨이 글자('38')로 저장된 캐릭터 → 숫자로 (레벨+3 같은 계산이 '383'이 되던 문제) */
 DB.list.forEach(c=>{if(c&&typeof c.lv!=='number')c.lv=Math.max(1,Math.min(60,parseInt(c.lv)||1))});
 /* 장비 칸(eq)이 없는 캐릭터 기록 → 빈 장비 칸으로 (없으면 첫 화면이 「불러오는 중…」에서 멈췄음) */function eqFix(L){(L||[]).forEach(c=>{if(c&&(!c.eq||typeof c.eq!=='object'))c.eq={}})}eqFix(DB.list);
@@ -262,14 +288,41 @@ function lookGo(k){const x=LOOKC[k]||LOOKC.mid;LOOK=1;DB.list=[{id:'look',name:'
 function lookOff(){if(!LOOK)return;LOOK=0;DB.list=[];DB.cur=null;ui.sheet=null;ui.dg=null}
 /* 저장·연동·불러오기는 둘러보기에서 막음 (안 저장되는데 된 척하지 않게) */
 const LOOKX=/^(imp|impgo|bkin|bkout|bklink|bkpend|sy[a-z]+|fsload|fspick|armlink|armrq)$/;
-let SAVE_ERR=0;const saveRaw=()=>{if(LOOK)return;try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){/* 저장 공간이 모자라면 조용히 실패해 새로고침하면 사라졌음 */SAVE_ERR=Date.now();try{toast('저장 공간이 모자라 저장하지 못했어요')}catch(_){}}};
+let SAVE_ERR=0;const saveRaw=()=>{if(LOOK)return;try{const js=JSON.stringify(DB);localStorage.setItem(KEY,js);LASTJS=js}catch(e){/* 저장 공간이 모자라면 조용히 실패해 새로고침하면 사라졌음 */SAVE_ERR=Date.now();try{toast('저장 공간이 모자라 저장하지 못했어요')}catch(_){}}};
 /* 다른 탭·창에서 저장하면 이 탭 기록도 그걸로 바꿈 — 예전엔 먼저 열려 있던 탭이 저장하면서 다른 탭에서 바꾼 레벨·찜을 덮고 지운 캐릭터를 되살림 · 보고 있던 캐릭터는 그대로 */
-addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{const o=JSON.parse(e.newValue);if(!o||!Array.isArray(o.list))return;if(LOOK){if(!o.list.length)return;LOOK=0;ui.sheet=null}eqFix(o.list);const cur=DB.cur;DB=o;
+addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{const o=dbFix(JSON.parse(e.newValue));if(!o)return;if(LOOK){if(!o.list.length)return;LOOK=0;ui.sheet=null}const cur=DB.cur;DB=o;LASTJS=e.newValue;
   if(cur&&DB.list.some(x=>x.id===cur))DB.cur=cur;else if(!DB.list.some(x=>x.id===DB.cur))DB.cur=DB.list[0]?DB.list[0].id:null;stRe()}catch(_){}});
 /* 입력 중(이름·백업 코드·메모 등)이면 칸에서 나온 뒤에 다시 그림 — 쓰던 글이 지워지지 않게 */
 function stRe(){if(document.querySelector('input:focus,textarea:focus')){if(!stRe.w){stRe.w=1;document.addEventListener('focusout',()=>setTimeout(()=>{stRe.w=0;stRe()},0),{once:true})}return}rerender(true)}
 /* 저장할 때 지금 캐릭터에 고친 시각을 남기고(기기 연동 합치기용), 연동 중이면 몇 초 뒤 올림 */
-const save=()=>{const c=DB.list.find(x=>x.id===DB.cur);if(c)c._t=Date.now();saveRaw();syQueue()};
+const save=()=>{const c=DB.list.find(x=>x.id===DB.cur);if(c)ftStamp(c);saveRaw();syQueue()};
+/* 🕘 칸마다 언제 고쳤는지 c._f {칸:시각 · '칸.자리':시각 · '*':통째로} (2026-12-24)
+   예전엔 캐릭터를 통째로 비교해 늦게 고친 기기가 이겼음 → 폰에서 퀘스트 하나만 눌러도 그 사이 PC에서 바꾼 장비가 옛것으로 돌아갔고,
+   끝낸 퀘스트는 두 기기 것을 더하기만 해서 「끝냄」을 빼도 되살아났음. 이제 고친 칸만 시각을 적어 두고 합칠 때 칸마다 늦은 쪽을 씀(ftFold).
+   바뀐 칸은 마지막으로 저장한 글(LASTJS)과 견줘 찾음 · 시각은 늘 앞으로만(시계가 빠른 기기가 고친 뒤에 고쳐도 이기게) */
+const FT_NO=new Set('id _t _f jl gl notes fxT fxQ bag bank gold rep repT repSrc ql qp xp sess imported fsT fsName fsRedo realm seenLv arm armAt armG armTs'.split(' ')),FT_SET=new Set(['mq','dq','fq']);
+function ftStamp(c){const t=c._t=Math.max(Date.now(),(c._t||0)+1);let p=null;try{p=(JSON.parse(LASTJS||'null')||{list:[]}).list.find(x=>x&&x.id===c.id)}catch(e){}if(!p)return;
+  const F=isMap(c._f)?c._f:{},J=v=>JSON.stringify(v);
+  for(const k of new Set([...Object.keys(p),...Object.keys(c)])){if(FT_NO.has(k))continue;const a=p[k],b=c[k];if(a===b)continue;
+    if((isMap(a)||a==null)&&(isMap(b)||b==null)&&(a||b)){const A=a||{},B=b||{},D=[...new Set([...Object.keys(A),...Object.keys(B)])].filter(x=>J(A[x])!==J(B[x]));if(!D.length)continue;
+      if(FT_SET.has(k)){/* 끝냄 표시: 뺀 것은 꼭 적음 · 한꺼번에 많이 더한 것(게임에서 불러오기)은 예전에 적은 자리만 */const X=D.filter(x=>!hasK(B,x)),N=D.filter(x=>hasK(B,x));
+        if(X.length>40){for(const q in F)if(q.startsWith(k+'.'))delete F[q];F[k]=t}else X.forEach(x=>{F[k+'.'+x]=t});N.forEach(x=>{if(N.length<=40||F[k+'.'+x]||F[k])F[k+'.'+x]=t})}
+      else if(D.length>40)F[k]=t;else D.forEach(x=>{F[k+'.'+x]=t})}
+    else if(J(a)!==J(b))F[k]=t}
+  /* 메모 글(nq.퀘스트 번호)·지도 핀(np.만든 시각)도 */const nq=x=>(x.notes&&x.notes.q)||{},np=x=>new Map(((x.notes&&x.notes.p)||[]).map(n=>[String(n.at),J(n)]));{const A=nq(p),B=nq(c);for(const x of new Set([...Object.keys(A),...Object.keys(B)]))if(A[x]!==B[x])F['nq.'+x]=t;const C=np(p);np(c).forEach((v,x)=>{if(C.has(x)&&C.get(x)!==v)F['np.'+x]=t})}
+  const K=Object.keys(F);if(K.length>600)K.filter(x=>x!=='*').sort((x,y)=>F[x]-F[y]).slice(0,K.length-600).forEach(x=>{delete F[x]});if(K.length)c._f=F}
+/* w: 통째로 견줘 이긴 쪽(이미 합친 것) · W0: 합치기 전 w · o: 진 쪽 → 칸마다 더 늦게 고친 쪽 값으로. 게임에서 불러오는 칸은 불러온 시각도 같이 봄 */
+function ftFold(w,o,W0){const a=isMap(W0._f)?W0._f:{},b=isMap(o._f)?o._f:{},T={};const add=(k,x)=>{if(!FT_NO.has(k)&&k!=='nq'&&k!=='np')(T[k]=T[k]||new Set()).add(x)};
+  [a,b].forEach(F=>{for(const q in F)if(q!=='*'){const i=q.indexOf('.');add(i<0?q:q.slice(0,i),i<0?'':q.slice(i+1))}});
+  if(a['*']||b['*'])[...Object.keys(W0),...Object.keys(o)].forEach(k=>add(k,''));
+  const iw=impT(W0),io=impT(o),cp=v=>JSON.parse(JSON.stringify(v));
+  for(const k in T){const g=SY_IMP.includes(k),at=(F,i,x)=>Math.max(F['*']||0,F[k]||0,(x!=null&&F[k+'.'+x])||0,g?i:0),A=W0[k],B=o[k];
+    if((isMap(A)||A==null)&&(isMap(B)||B==null)&&(A||B)){const X=T[k];if(X.has('')){Object.keys(A||{}).forEach(x=>X.add(x));Object.keys(B||{}).forEach(x=>X.add(x));X.delete('')}
+      for(const x of X){const ta=at(a,iw,x),tb=at(b,io,x);if(ta===tb)continue;const S=ta>tb?A:B,M=w[k]=isMap(w[k])?w[k]:{};if(hasK(S,x))M[x]=cp(S[x]);else delete M[x]}}
+    else{const ta=at(a,iw),tb=at(b,io);if(ta===tb)continue;const v=ta>tb?A:B;if(v===undefined)delete w[k];else w[k]=cp(v)}}
+  for(const q of new Set([...Object.keys(a),...Object.keys(b)])){const m=/^n([qp])\.(.*)$/.exec(q);if(!m)continue;const ta=a[q]||0,tb=b[q]||0;if(ta===tb)continue;const S=((ta>tb?W0:o).notes)||{},N=w.notes=isMap(w.notes)?w.notes:{};
+    if(m[1]==='q'){N.q=N.q||{};if(hasK(S.q,m[2]))N.q[m[2]]=S.q[m[2]];else delete N.q[m[2]]}else{const n=(S.p||[]).find(x=>x&&String(x.at)===m[2]),i=(N.p||[]).findIndex(x=>x&&String(x.at)===m[2]);if(n&&i>=0)N.p[i]=cp(n)}}
+  const F=w._f=isMap(w._f)?w._f:{};for(const q in b)if(b[q]>(F[q]||0))F[q]=b[q]}
 /* ===== 📱💻 휴대폰·컴퓨터 자동 연동: 내 GitHub 비공개 Gist 한 개에 기록을 두고 서로 맞춤 =====
    토큰(gist 권한만)은 이 기기 브라우저에만 저장. 캐릭터마다 더 늦게 고친 쪽이 이김. 지운 캐릭터는 지운 시각을 같이 남김 */
 const SYNC_K='wfh_sync',SYNC_DESC='wowf-helper sync (와포 도우미 기록)',SYNC_F='wowf-helper.json';
@@ -320,7 +373,8 @@ function syMergeGame(R){let local=false,remote=false;
 const SY_IMP=['eq','eqv','bag','bank','gold','rep','repT','repSrc','ql','qp','lv','tal','wsk','taxi','sess','xp','profLv','profs','imported','spec','fsT','fsName','realm'];
 const impT=c=>(c&&c.imported&&c.imported.t)||0;
 /* 둘 중 이긴 쪽(w)에 진 쪽(o)의 더 새 불러오기와 끝낸 퀘스트 표시를 합침. 바뀌면 true */
-function syFold(w,o){let ch=false;
+function syFold(w,o){const W0=isMap(w._f)||isMap(o._f)?JSON.parse(JSON.stringify(w)):null;const ch=syFold0(w,o);if(!W0)return ch;ftFold(w,o,W0);return JSON.stringify(w)!==JSON.stringify(W0)}
+function syFold0(w,o){let ch=false;
   if(impT(o)>impT(w)){SY_IMP.forEach(k=>{if(k in o&&JSON.stringify(w[k])!==JSON.stringify(o[k])){w[k]=JSON.parse(JSON.stringify(o[k]));ch=true}})}
   /* PC가 게임 파일로 다시 맞춘 기록(fxT: 그 시각 · fxQ: 그때 뺀 다른 캐릭터 퀘스트)이 더 새것이면 끝낸 퀘스트·일지·골드 기록은 그쪽을 따름 —
      예전 기록에 섞여 있던 다른 캐릭터 것이 합칠 때 되살아나지 않게(사용자 2026-12-18 「모든 기록이 돌아온 게 아니구나」). 그 뒤 이 기기에서 더한 것만 얹음 */
@@ -346,7 +400,7 @@ function syFold(w,o){let ch=false;
 const gameNm=c=>String((c&&(c.fsName||c.name))||'').trim();
 const syNm=c=>{const n=gameNm(c).toLowerCase();return n?n+'|'+((c&&c.cls)||''):''};
 /* 합칠 때 남는 쪽(w)에 없는 기기 저장 자료를 지워지는 쪽(o)에서 채움 — 메모·퀘스트 체크 등은 syFold, 그 밖의 칸(종족·찜·계획 등)은 비었거나 없는 것만 */
-const CF_SKIP=new Set(['id','name','_t','dk','notes','jl','mq','dq','fq','fxT','fxQ']);
+const CF_SKIP=new Set(['id','name','_t','_f','dk','notes','jl','mq','dq','fq','fxT','fxQ']);
 const isObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
 function charFill(w,o){let ch=false;for(const k of Object.keys(o)){if(CF_SKIP.has(k)||SY_IMP.includes(k)||(k==='gl'&&(w.fxT||0)!==(o.fxT||0)))continue;const a=w[k],b=o[k];if(b==null)continue;
     if(a==null||a===''||(Array.isArray(a)&&!a.length&&Array.isArray(b)&&b.length)||(isObj(a)&&!Object.keys(a).length&&isObj(b))){w[k]=JSON.parse(JSON.stringify(b));ch=ch||JSON.stringify(a)!==JSON.stringify(b);continue}
@@ -374,7 +428,7 @@ function syMerge(R,join){if(!R||!Array.isArray(R.list))return {local:false,remot
   const rm={};R.list.forEach(x=>{rm[x.id]=x});const out=[];let local=false,remote=false;const seen=new Set();
   DB.list.forEach(l=>{seen.add(l.id);const r=rm[l.id];
     if(r&&(r._t||0)>(l._t||0)){const w=JSON.parse(JSON.stringify(r));if(syFold(w,l))remote=true;out.push(w);local=true}
-    else{const ch=!!r&&syFold(l,r);out.push(l);if(ch)local=true;/* 부캐는 PC 자동 맞춤으로 가방·골드가 바뀌어도 _t 가 그대로라, 게임에서 더 늦게 불러왔으면(impT) 그것도 올릴 것 */if(!r||(l._t||0)>(r._t||0)||ch||impT(l)>impT(r))remote=true}});
+    else{const ch=!!r&&syFold(l,r);out.push(l);if(ch)local=true;/* 부캐는 PC 자동 맞춤으로 가방·골드가 바뀌어도 _t 가 그대로라, 게임에서 더 늦게 불러왔으면(impT) 그것도 올릴 것 */if(!r||(l._t||0)>(r._t||0)||ch||impT(l)>impT(r)||syFold(JSON.parse(JSON.stringify(r)),l)/* 지난번에 합친 것을 못 올렸으면 다시 */)remote=true}});
   R.list.forEach(r=>{if(!seen.has(r.id)){out.push(r);local=true}});
   out.forEach(c=>{if(c&&typeof c.lv!=='number')c.lv=Math.max(1,Math.min(60,parseInt(c.lv)||1))});
   let list=out.filter(x=>{const dd=del[x.id];if(dd&&dd>=(x._t||0)){if(rm[x.id])remote=true;if(DB.list.some(y=>y.id===x.id))local=true;return false}return true});
@@ -398,7 +452,7 @@ async function syEnc(txt){const iv=crypto.getRandomValues(new Uint8Array(12));co
 async function syDec(o){if(!o||!o.d)return null;const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(o.iv)},await syCK(),unb64(o.d));
   return JSON.parse(o.z?new TextDecoder().decode(await syZip(new Blob([pt]),false)):new TextDecoder().decode(pt))}
 /* 오류 원인을 짧게 (화면에 그대로 보여 줘서 캡처로 알 수 있게) */
-const syWhy=e=>!e?'알 수 없는 오류':e.status?('저장 서비스 응답 '+e.status+(e.status===403||e.status===429?' (요청이 막혔어요)':'')):e.message==='noid'?'저장 번호를 못 받았어요':e.name==='TypeError'?'저장 서비스에 접속하지 못했어요 ('+(e.message||'').slice(0,40)+')':(e.name+': '+(e.message||'')).slice(0,60);
+const syWhy=e=>!e?'알 수 없는 오류':e.name==='AbortError'?'저장 서비스가 답이 없어요':e.status?('저장 서비스 응답 '+e.status+(e.status===403||e.status===429?' (요청이 막혔어요)':'')):e.message==='noid'?'저장 번호를 못 받았어요':e.name==='TypeError'?'저장 서비스에 접속하지 못했어요 ('+(e.message||'').slice(0,40)+')':(e.name+': '+(e.message||'')).slice(0,60);
 const syErr=(e,mode)=>e&&e.name==='OperationError'?'연동 코드가 맞지 않아요 · 다시 넣어 주세요':e&&e.status===404?'연동 기록이 사라졌어요 · 「새 연동 코드」를 만들어 주세요':e&&e.status===401?'토큰이 맞지 않거나 만료됐어요':'인터넷 연결을 확인해 주세요 · '+syWhy(e);
 /* 저장 서비스: textdb.dev (번호를 앱이 정함, t로 시작) · 예전 jsonblob(숫자 번호)도 읽기 */
 const TD='https://textdb.dev/api/data/';
@@ -441,11 +495,14 @@ function armRqTidy(gotRes,c1){let ch=0;const now=Date.now();
   ARMRQ=ARMRQ.filter(x=>{const s=armRqSt(x);if(s==='in'){if(x.t)toast('✅ '+x.n+' 친구 칸에 들어갔어요');ch=1;return false}if((s==='nf'||s==='bad')&&now-(x.t||0)>7*864e5){ch=1;return false}return true});
   if(gotRes&&!SBX)for(const x of ARMRQ){if(armRqSt(x)==='wait'&&x.t&&now-x.t>35*60e3&&(x.c||1)<4){x.t=now;x.c=(x.c||1)+1;ch=1;armRegLine(x.rg||'kr',x.n).then(armQPut)}}
   if(ch)armRqSave();const sig=ARMRQ.map(x=>x.n+armRqSt(x)).join(',')+'|'+ARMDQ.map(x=>x.a+x.k+armDqSt(x)).join(',')+'|'+Object.keys(ARMA||{}).join(',')+(ADMCK?ADMCK.s+ADMCK.t:'');if(sig!==ARMRQ_SIG){const had=ARMRQ_SIG!=='';ARMRQ_SIG=sig;if(had||ch||c1)armSoftRender()}}const isTD=()=>/^t/.test(SY.bid||'');
-async function syGet(){if(SBX)throw new Error('sbx');if(SY.bid&&isTD()){const r=await fetch(TD+'wfh-'+SY.bid,{cache:'no-store'});if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e}const t=(await r.text()).trim();if(!t)return null;return await syDec(JSON.parse(t))}
-  if(SY.bid){const r=await fetch(JB+'/'+SY.bid,{cache:'no-store',headers:{Accept:'application/json'}});if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e}const ex=r.headers.get('X-jsonblob-expires-at');if(ex)SY.exp=ex;return await syDec(await r.json())}
+/* 답이 안 오는 채로 멈추면 「맞추는 중」 표시가 안 풀려 그 뒤 연동이 조용히 멈췄음 → 25초 뒤 포기하고 다음에 다시 */
+const syF=(u,o)=>{if(typeof AbortController==='undefined')return fetch(u,o);const a=new AbortController();setTimeout(()=>a.abort(),25e3);return fetch(u,Object.assign({},o,{signal:a.signal}))};
+let syBad=0;const syGet=async()=>{const R=await syGet0();return R?dbFix(R)||null:null};
+async function syGet0(){if(SBX)throw new Error('sbx');if(SY.bid&&isTD()){const r=await syF(TD+'wfh-'+SY.bid,{cache:'no-store'});if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e}const t=(await r.text()).trim();if(!t)return null;/* 서버 글이 깨져 못 읽는 게 이어지면(4번) 빈 칸으로 보고 이 기기 기록으로 다시 채움 — 예전엔 한 번 깨지면 연동이 영영 멈췄음 */let o;try{o=JSON.parse(t);syBad=0}catch(e){if(++syBad>=4){syBad=0;return null}throw e}return await syDec(o)}
+  if(SY.bid){const r=await syF(JB+'/'+SY.bid,{cache:'no-store',headers:{Accept:'application/json'}});if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e}const ex=r.headers.get('X-jsonblob-expires-at');if(ex)SY.exp=ex;return await syDec(await r.json())}
   const g=await syGh('/gists/'+SY.gid);const f=g.files&&g.files[SYNC_F];let txt=f?f.content:'';if(f&&f.truncated)txt=await (await fetch(f.raw_url,{cache:'no-store'})).text();return txt?JSON.parse(txt):null}
-async function syPut(){if(SBX)throw new Error('sbx');if(SY.bid&&isTD()){const r=await fetch(TD+'wfh-'+SY.bid,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(await syEnc(syBody()))});if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e}return}
-  if(SY.bid){const r=await fetch(JB+'/'+SY.bid,{method:'PUT',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(await syEnc(syBody()))});if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e}return}
+async function syPut(){if(SBX)throw new Error('sbx');if(SY.bid&&isTD()){const r=await syF(TD+'wfh-'+SY.bid,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(await syEnc(syBody()))});if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e}return}
+  if(SY.bid){const r=await syF(JB+'/'+SY.bid,{method:'PUT',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(await syEnc(syBody()))});if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e}return}
   await syGh('/gists/'+SY.gid,{method:'PATCH',body:JSON.stringify({files:{[SYNC_F]:{content:syBody()}}})})}
 async function syPull(quiet,join){if(!syOn()||syBusy)return;syBusy=true;
   try{const R=await syGet();const m=syMerge(R||{list:[]},join);SY.at=SY.dn=Date.now();SY.err=null;sySave();
@@ -475,7 +532,14 @@ async function syPaste(){if(SBX){toast(SBX_SY);return false}let t='';try{t=await
   toast('연결하는 중…');const ok=await syJoin(t.match(/([A-Za-z0-9]+-[2-9A-Z]{10})\s*$/)[1]);toast(ok?'연결됐어요! 다른 기기에서 보던 캐릭터를 가져왔어요':(SY.err||'연결하지 못했어요'));if(ok){ui.onb=null}render();return ok}
 /* 다른 기기에서 받은 코드로 연결 */
 async function syJoin(code){if(SBX){SY={err:SBX_SY};return false}/* 시험용 칸: 연결한 척(「연결됐어요」)하지 않게 */const m=String(code||'').trim().replace(/^.*#sync=/,'').match(/^([A-Za-z0-9]+)-([2-9A-Z]{10})$/);if(!m){toast('코드 모양이 달라요. 처음부터 끝까지 넣어 주세요');return false}
-  SY={bid:m[1],key:m[2]};_syK=null;sySave();await syPull(true,true);if(SY.err){const er=SY.err;SY={err:er};sySave();return false}return true}
+  /* 먼저 새 코드로 기록이 정말 읽히는지 보고 바꿈 — 예전엔 코드가 틀리면 잘 되던 연결까지 끊겼고, 없는 코드인데도 「연결됐어요」라고 했음. 하던 올리기·받기가 끝난 뒤에(새 칸을 이 기기 기록으로 덮지 않게) */
+  clearTimeout(syT);for(let i=0;i<120&&syBusy;i++)await new Promise(z=>setTimeout(z,250));
+  const old=SY,had=syOn();SY={bid:m[1],key:m[2]};_syK=null;const back=er=>{SY=had?Object.assign({},old,{err:er+' · 전에 쓰던 연동은 그대로예요'}):{err:er};_syK=null;sySave();return false};
+  syBusy=true;let R=null,er='';try{R=await syGet();if(!R)er='이 코드로 올라온 기록이 없어요 · 코드를 다시 보거나, 원래 기기에서 앱을 한 번 연 뒤 다시 해 주세요'}catch(e){er=syErr(e)}syBusy=false;if(er)return back(er);
+  sySave();await syPull(true,true);if(SY.err)return back(SY.err);return true}
+/* 🔗 연동 링크: 이 기기에 캐릭터나 다른 연동이 있으면 먼저 물어봄 — 예전엔 남이 보낸 링크를 누르기만 해도 내 기록이 그 사람 칸으로 올라가고 합쳐졌음 */
+function syAskSheet(){const n=DB.list.length;return '<div class="sh"><h2>기기 연동 연결하기</h2><button class="x" data-a="close">✕</button></div><p class="note">연동 링크로 앱을 열었어요. 연결하면'+(n?' 이 기기의 캐릭터 '+n+'명이 그쪽 기록과 합쳐지고,':'')+' 그 코드를 아는 사람은 내 기록을 볼 수 있어요.'+(syOn()?' <b>지금 쓰는 연동은 끊기고 이 코드로 바뀌어요.</b>':'')+'</p><p class="adw">⚠ 내 다른 기기에서 만든 링크일 때만 연결하세요.</p><div class="bkb"><button class="btn" data-a="syaskgo">내 링크예요 · 연결하기</button><button class="btn ghost" data-a="close">그만두기</button></div>'}
+const syGo=code=>{toast('연동 코드로 연결하는 중…');return syJoin(code).then(ok=>{if(ok)ui.onb=null;toast(ok?'연결됐어요! 다른 기기에서 보던 캐릭터를 가져왔어요':(SY.err||'연결하지 못했어요'));render()})};
 async function syConnect(tok){if(SBX){SY={err:SBX_SY};return false}SY={tok:tok.trim()};
   try{const L=await syGh('/gists?per_page=100');let g=(L||[]).find(x=>x.description===SYNC_DESC);
     if(!g)g=await syGh('/gists',{method:'POST',body:JSON.stringify({description:SYNC_DESC,public:false,files:{[SYNC_F]:{content:syBody()}}})});
@@ -1388,6 +1452,8 @@ function chainTag(id,q){const ch=typeof chainOf==='function'?chainOf(id):null;co
 
 /* ===================== 화면 상태 ===================== */
 const ui={tab:'home',sheet:null,qz:null,qmode:'rec',dg:null,csec:'tal',srch:'',onb:null,isrch:'',ifil:'ok',pf:null};
+/* 글 자르기: re 첫 묶음 뒤에서 자름. 정규식 뒤돌아보기((?<= · (?<!)는 iOS 16.3 이하가 못 읽어 앱이 「불러오는 중…」에서 멈추므로 쓰지 말 것(build.py가 막음) */
+const cutAt=(t,re)=>String(t||'').replace(re,'$1\u0001').split('\u0001');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
 /* 되돌리기는 만든 때의 캐릭터에만(allChars = 기록 전체 되돌리기는 빼고) — 예전엔 캐릭터를 바꾼 뒤 누르면 지금 캐릭터(me())에 앞 캐릭터 값을 써서 끝낸 퀘스트·특성이 지워졌음.
@@ -2430,6 +2496,7 @@ function tabs(){let wh=0;try{wh=ahWHits(me()).length+ahTmReady(me()).length}catc
 function onboard(){const d=ui.onb;const C=d.cls?D_CLS[d.cls]:null;const first=!DB.list.length;
   let h='<div class="hero"><div class="logo">⚔️</div><h1>와포 도우미</h1><p>와우 포에버 얼라이언스 레벨업·장비·퀘스트·던전 도우미</p></div>';
   if(!first)h='<header class="top"><button class="x" data-a="onb-x" aria-label="닫기">✕</button><b style="flex:1">새 캐릭터 만들기</b></header>';
+  if(first)h+=badBox('step ');
   /* 처음 여는 기기(특히 홈 화면에 깐 앱): 다른 기기 기록을 한 번에 가져오기 */
   /* 처음 오는 사람이 더 많아 한 줄로 접어 둠 — 예전엔 연동 코드 칸이 첫 화면 절반을 차지해 종족·직업 고르기가 화면 밖에 있었음 (2026-12-22) */if(first)h+='<div class="step card onblk"><b>👀 먼저 둘러볼래요?</b><span>캐릭터를 안 만들어도 돼요</span><div class="lkb">'+Object.keys(LOOKC).map(k=>'<button class="chip" data-a="look" data-k="'+k+'">'+clsIcon(LOOKC[k][1])+'<span>'+LOOKC[k][0]+'<small>레벨 '+LOOKC[k][4]+'</small></span></button>').join('')+'</div></div>';if(first)h+='<details class="step card onbsy" data-tg="onbsy"'+(ui.onbsy?' open':'')+'><summary class="q">📱💻 다른 기기에서 쓰던 기록 가져오기<i class="cv"></i></summary><p class="note">다른 기기의 「내 캐릭터 → 휴대폰·컴퓨터 자동 연동」에서 <b>🔗 링크 복사</b>를 누른 뒤(카톡 「나와의 채팅」으로 받아 복사해도 돼요) 아래 버튼을 누르면 캐릭터·장비·끝낸 퀘스트를 그대로 가져와요.</p><button class="btn full" data-a="sypaste">📋 복사한 코드로 연결</button><input style="margin-top:6px" class="inp" autocomplete="off" autocapitalize="characters" placeholder="또는 연동 코드 직접 넣기 (예: t1234…-7K3Q…)" data-c="syjoin"><button class="btn ghost full" style="margin-top:6px" data-a="syjn">코드로 연결</button></details>';
   /* 공개용: 명단이 길면 이름 찾기 + 맞는 것만 (armPick) */
@@ -7481,9 +7548,9 @@ function roleSplit(texts,sp){/* 공략 문장을 역할별로: tk 탱커 · dp �
   const endGo=c=>c.replace(/([가-힣])고$/,(m,ch)=>{const code=ch.charCodeAt(0)-0xAC00;return code>=0&&code%28!==0&&code%28!==8?ch+'으세요.':ch+'세요.'});
   const NS=[];const push=x=>{const k=nrm(x);if(k.length<4)return;const j=NS.findIndex(y=>sim(y,k)>=.72);if(j<0){NS.push(k);S.push(x)}else if(/[A-Za-z]{3}/.test(S[j])&&!/[A-Za-z]{3}/.test(x))S[j]=x};
   for(const t of texts){let prev=null;const parts=[];
-    for(const s of (t||'').split(/(?<=[.!?])\s+|(?<=(?:니다|어요|아요|세요|해요|워요|져요|돼요|에요|예요))\s+(?=[가-힣「'"])/)){let x=ally(s.trim().replace(/^[—–-]\s*/,''));if(!x)continue;
+    for(const s of cutAt(cutAt(t,/([.!?])\s+/g).join('\u0001'),/(니다|어요|아요|세요|해요|워요|져요|돼요|에요|예요)\s+(?=[가-힣「'"])/g)){let x=ally(s.trim().replace(/^[—–-]\s*/,''));if(!x)continue;
       if(/^(?:그 뒤로|그 뒤|그동안|그때|그러면|이때|이후|그러니)/.test(x)&&parts.length){parts[parts.length-1]+=' '+x;continue}parts.push(x)}
-    for(const x of parts){const cl=x.split(/(?<=[가-힣]고),\s+/);
+    for(const x of parts){const cl=cutAt(x,/([가-힣]고),\s+/g);
       if(cl.length>1&&cl.slice(0,-1).every(c=>SUBJ.test(c)&&!/있고$|(?:가|이) [^ ]+ (?:걸|주|하|쓰)고$/.test(c))&&cl.every(c=>c.length>=12)){cl.forEach((c,i)=>push(i<cl.length-1?endGo(c):c))}else push(x)}}
   for(const t of S){if(HOW.test(t)&&!/^(?:잡으면|잡은 뒤|처치하면)/.test(t)){R.how.push(t);continue}let hit=0;const add=k=>{if(!R[k].includes(t))R[k].push(t);hit=1};
     const it=/끊(?:으세요|으면|어 ?주|습니다|고 |기|으며 ?(?:네|잡))|반드시 끊|꼭 끊/.test(t)&&!/(?:가|이) [^ ]*(?:시전을|주문을) 끊/.test(t);
@@ -7495,7 +7562,7 @@ function roleSplit(texts,sp){/* 공략 문장을 역할별로: tk 탱커 · dp �
     else{
       if(/탱커|탱이|어그로|위협 수준|위협을|도발|정면|등지|벽을|벽 쪽|밀쳐|날려버리|방어도를 깎|방어구 가르기|생존기|방향을|돌려 세|회전베기|앞쪽(?:에|을|으로)|앞을 (?:치|베)|끌어|끌고 |데려오/.test(t))add('tk');
       if(it||/딜을|근접 공격을 하지|쫄|먼저 잡|부터 잡|부터 정리|점사|광역기로|광역으로|빨리 잡|먼저 마무리|몰아 |부수세요|부숴|근접 공격하는|먼저 처리|부터 처리|부터 치우|바로 정리|정리하세요|나오는 대로 잡|바로 잡/.test(t))add('dp');
-      if(/(?<!무장 )해제(?!될)|해독|정화|저주|질병|(?<![가-힣])독(?:을| 피해| 공격|이 )|지속 피해|광역 피해|크게 (?:쳐|아파)|아픕|치유 효과를|출혈/.test(t)&&!(/치유|회복/.test(t)&&it&&!/해제/.test(t)))add('hl')}
+      if((/해제(?!될)/.test(t.replace(/무장 해제/g,''))||/해독|정화|저주|질병|(?:^|[^가-힣])독(?:을| 피해| 공격|이 )|지속 피해|광역 피해|크게 (?:쳐|아파)|아픕|치유 효과를|출혈/.test(t))&&!(/치유|회복/.test(t)&&it&&!/해제/.test(t)))add('hl')}
     if(!hit){if(/(?:[^수] 있|서 있|돌아다닙|만납)(?:습니다|어요)\.?$|에 있어요|곳에 있습니다/.test(t)&&!/수 있/.test(t)&&t.length<60)R.loc.push(t);else add('al')}}
   /* 모두 칸: 기술 이름만 늘어놓은 문장(아래 기술 칩과 같음)·역할 칸과 겹치는 문장은 뺌 */
   const roleK=[...R.tk,...R.dp,...R.hl].map(nrm);
@@ -7546,7 +7613,7 @@ function roleBox(R,me){/* 내 역할 먼저, 나머지는 한 줄씩 */
   if(R.al.length)h+='<div class="rb-r al">'+ricon('al')+'<div class="rb-t"><b>모두 알아 둘 것</b><ul>'+R.al.slice(0,3).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div></div>';
   return h+'</div>'}
 function roleLines(txt,max){/* 문장마다 역할 표시: 🛡️ 탱커 · 💚 힐러 · ⚡ 끊기 · 나머지는 • */
-  const S=(txt||'').split(/(?<=[.다요])\s+/).map(t=>t.trim()).filter(Boolean);
+  const S=cutAt(txt,/([.다요])\s+/g).map(t=>t.trim()).filter(Boolean);
   const kind=t=>/탱커|어그로|도발|정면/.test(t)?'tk':/끊/.test(t)?'it':/힐러|독 해제|저주 해제|마법 해제|질병|해독/.test(t)?'hl':'';
   const IC={tk:'🛡️',it:'⚡',hl:'💚','':'•'};const rank={tk:0,it:1,hl:2,'':3};
   let L=S.map((t,i)=>({t,k:kind(t),i}));if(max&&L.length>max)L=L.sort((a,b)=>rank[a.k]-rank[b.k]||a.i-b.i).slice(0,max).sort((a,b)=>a.i-b.i);
@@ -7555,7 +7622,7 @@ function roleLines(txt,max){/* 문장마다 역할 표시: 🛡️ 탱커 · �
 function stepFlags(st,fb){if(!/우두머리|희귀/.test(st.type||''))return [];const t=[st.note,st.tip,fb&&fb.tac,...(fb&&fb.sp||[]).map(x=>x[0]+' '+x[1]+' '+(x[2]||''))].join(' ');const F=[];
   if(roleSplit([fb&&fb.tac,st.note],[]).how.length)F.push(['how','🔑','만나는 법 있음']);
   if(/끊(?:으세요|으면|어 ?주|습니다|기|고 )|반드시 끊|꼭 끊|interrupt/.test(t))F.push(['it','⚡','끊기']);
-  if(/(?<!무장 )해제(?!될)|해독|dispel|(?<![가-힣])독 |저주|질병/.test(t))F.push(['hl','💚','해제']);
+  if(/해제(?!될)/.test(t.replace(/무장 해제/g,''))||/해독|dispel|(?:^|[^가-힣])독 |저주|질병/.test(t))F.push(['hl','💚','해제']);
   if(/탱커|기절|정면|어그로|방어도|무장 해제/.test(t))F.push(['tk','🛡️','탱커 주의']);
   if(/쫄|불러(?! 일으)|소환(?!사)|합류|호위병/.test(t)&&!/퀘스트로 불러/.test(t))F.push(['ad','👥','쫄 나옴']);
   if(/피하|바닥 ?(?:불|의 불|에 남|웅덩이|장판)|흩어(?:져|지)|떨어져 서|avoid|spread/.test(t))F.push(['mv','🏃','피하기']);
@@ -8468,7 +8535,7 @@ function dgRoute0(c,d,tg){if(!DGG){dggLoad();return '<p class="note">동선 자�
   h+='</div></div>';
   return h}
 /* ⚠️ 꼭 알아야 할 것: 던전 기믹(진행 순서의 「해야 할 일」) 한 줄씩 — 예전엔 접힌 단계 안에 있어 못 찾았음(사용자 2026-12-01 가라앉은 사원 석상 순서) */
-function mustLine(t){const S=String(t||'').split(/(?<=[다요]\.|\)\.)\s+/).map(x=>x.trim()).filter(Boolean);if(!S.length)return '';
+function mustLine(t){const S=cutAt(t,/([다요]\.|\)\.)\s+/g).map(x=>x.trim()).filter(Boolean);if(!S.length)return '';
   const sc=x=>(/[가-힣]+쪽,\s*[가-힣]+쪽/.test(x)?6:0)+(/순서/.test(x)?3:0)+(/[가-힣]야\s/.test(x)?2:0)+(/열립니다|사라집니다|나타나|깨어납니다|나옵니다|시작합니다|엽니다/.test(x)?2:0)+(/건드리면|함께|한꺼번에|기절|몰려/.test(x)?1:0)-(/^(그러면|그 뒤|이때|그래서)/.test(x)?3:0);
   let a=S.reduce((b,x,i)=>sc(x)+(i?0:.5)>sc(b.x)+(b.i?0:.5)?{x,i}:b,{x:S[0],i:0}).x;
   const m=a.match(/^(.*?)\s*((?:[가-힣]+쪽,\s*)+[가-힣]+쪽)\s*순서로\s*(.+?)\.?$/);
@@ -8807,7 +8874,7 @@ function killOf(c,slug){c.dk=c.dk||{};return c.dk[slug]||{}}
 /* 템 탭 「✓ 잡음」: 공략 탭 ✓는 동선 단계 이름으로 저장(c.dk)되는데 드랍 자료 보스 이름과 다를 때가 있음(스니드 ↔ 스니드의 벌목기, 「희귀 몹 (아즈쉬르 · 타락한 용사 · 무쇠해골)」, 길 잃은 드워프 ↔ 에릭·밸로그·올라프).
    보스 이름이 동선 단계에 없으면 잡은 단계에서 이어 봄 — 단계 이름 조각이 보스 이름에 들었거나, 단계 설명의 「함께」 문장에 보스 이름이 있으면. 저장 값은 그대로 */
 function kdBoss(c,d,nm){const KL=killOf(c,d.slug);if(KL[nm])return true;const g=DGG&&DGG[d.slug];if(!nm||nm==='기타'||!g||!g.steps||g.steps.some(st=>st.nm===nm))return false;
-  return g.steps.some(st=>KL[st.nm]&&(String(st.nm).split(/[()·,]/).map(t=>t.trim()).some(t=>t.length>=2&&(nm.includes(t)||t.includes(nm)))||String(st.note||'').split(/(?<=[.!?])\s+/).some(se=>/함께/.test(se)&&se.includes(nm))))}
+  return g.steps.some(st=>KL[st.nm]&&(String(st.nm).split(/[()·,]/).map(t=>t.trim()).some(t=>t.length>=2&&(nm.includes(t)||t.includes(nm)))||cutAt(st.note,/([.!?])\s+/g).some(se=>/함께/.test(se)&&se.includes(nm))))}
 /* ===================== 직업 ===================== */
 const CSEC=[['tal','','특성'],['rot','inv_misc_pocketwatch_01','운영 순서'],['learn','img/ui-book.png','기술 습득'],['log','inv_misc_spyglass_03','로그 분석']];/* 전문기술은 아래 바 「전문기술」 칸(profPage)으로 옮김 */
 const RLIC={'치유':'hl','탱커':'tk','원거리 딜':'dp','근접 딜':'dp'};
@@ -9665,11 +9732,11 @@ const INV_SLOT={1:'head',2:'neck',3:'shoulder',15:'back',5:'chest',9:'wrist',10:
 /* 애드온 무기 숙련 이름 → 무기 종류 번호 (한글·영어, 띄어쓰기 없이 와요) */
 function wskCs(n){n=String(n||'');const two=/양손|Two-?Handed/i.test(n);const R=[[/석궁|Crossbow/i,18],[/마법봉|Wand/i,19],[/투척|Thrown/i,16],[/단검|Dagger/i,15],[/장착|Fist/i,13],[/지팡이|Stav|Staff/i,10],[/장창|Polearm/i,6],[/총|Gun/i,3],[/활|Bow/i,2],[/도끼|Axe/i,two?1:0],[/둔기|Mace/i,two?5:4],[/검|Sword/i,two?8:7]];
   for(const [r,v] of R)if(r.test(n))return v;return null}
-function impParse(txt){/* 코드를 두 번 붙여 넣었으면 마지막 코드만 — 예전엔 머리는 앞 코드, 칸은 뒤 코드로 섞였음 */const all=[...(txt||'').matchAll(/WFH([12]);/g)];const m=all[all.length-1];if(!m)return null;const ver=+m[1];
+function impParse(txt){txt=txC(String(txt||''));/* 남이 준 코드에 숨긴 HTML이 실행되지 않게 *//* 코드를 두 번 붙여 넣었으면 마지막 코드만 — 예전엔 머리는 앞 코드, 칸은 뒤 코드로 섞였음 */const all=[...(txt||'').matchAll(/WFH([12]);/g)];const m=all[all.length-1];if(!m)return null;const ver=+m[1];
   /* 서버 이름에 띄어쓰기가 있을 수 있어서(예: CAMWOW KR 서버 1 PvE) 칸(;)으로 먼저 나누고, 숫자 부분만 공백·줄바꿈을 지움 */
   const f=txt.slice(m.index).split(';').map(x=>x.trim());if(f.length<9)return null;if(!f[1]&&!(+f[4]>0))return null;/* 이름·레벨이 다 빈 건 깨진 코드 */
   const sec={};let lastK='';f.slice(7).forEach(x=>{const y=x.replace(/\s+/g,'');const k=y.match(/^([A-Z]):/);if(!k)return;lastK=k[1];let v=y.slice(2);if('DLEKBTXSGU'.includes(k[1]))v=v.replace(/[^0-9a-zA-Z.*:,~\-].*$/,'');sec[k[1]]=v});
-  const d=[];let cur=0;(sec.D||'').split('.').filter(Boolean).forEach(x=>{if(x[0]==='~'){const n=parseInt(x.slice(1),36)||0;for(let k=0;k<n;k++){cur+=1;d.push(cur)}return}const v=parseInt(x,36);if(!isNaN(v)){cur+=v;d.push(cur)}});
+  const d=[];let cur=0;(sec.D||'').split('.').filter(Boolean).forEach(x=>{if(x[0]==='~'){const n=Math.min(parseInt(x.slice(1),36)||0,3e4-d.length)/* 깨진 코드의 큰 수에 앱이 멈추지 않게 */;for(let k=0;k<n;k++){cur+=1;d.push(cur)}return}const v=parseInt(x,36);if(!isNaN(v)){cur+=v;d.push(cur)}});
   const l=(sec.L||'').split('.').filter(Boolean).map(x=>{const [a,ob]=x.split(':');const id=parseInt(a.replace('*',''),36);
     return {id,done:a.endsWith('*'),obj:ob?ob.split(',').map(o=>o.split('-').map(Number)).filter(o=>o.length===2&&!isNaN(o[1])):[]}}).filter(x=>!isNaN(x.id));
   const eq=(sec.E||'').split('.').filter(Boolean).map(x=>{const [sl,id]=x.split('-');return [INV_SLOT[+sl],parseInt(id,36)]}).filter(x=>x[0]&&x[1]>0);
@@ -9913,7 +9980,7 @@ function charsSheet(){const c=me();let h='<div class="sh"><h2>내 캐릭터</h2>
     h+='<div class="card bk2"><h3>💾 기록 백업</h3><p class="note">캐릭터·장비·끝낸 퀘스트는 이 휴대폰 브라우저에만 저장돼요. 캐시를 지우거나 폰을 바꾸기 전에 내보내 두세요.</p>'
       +'<div class="bkb"><button class="btn sm" data-a="bkout">📤 내보내기 (코드 복사)</button><button class="btn sm ghost" data-a="bklink">🔗 링크로 옮기기</button></div>'
       +(ui.bkcode?'<textarea class="inp bkta" readonly rows="3">'+esc(ui.bkcode)+'</textarea>':'')
-      +'<textarea class="inp bkta" rows="2" placeholder="받은 백업 코드를 붙여 넣으세요" data-c="bkin"></textarea><div class="bkb"><button class="btn sm" data-a="bkin" data-k="merge">📥 불러오기 (합치기)</button><button class="btn sm ghost" data-a="bkin" data-k="replace">전부 바꾸기</button></div></div>';
+      +'<textarea class="inp bkta" rows="2" placeholder="받은 백업 코드를 붙여 넣으세요" data-c="bkin"></textarea><div class="bkb"><button class="btn sm" data-a="bkin" data-k="merge">📥 불러오기 (합치기)</button><button class="btn sm ghost" data-a="bkin" data-k="replace">전부 바꾸기</button></div>'+(bkUndoAt()?'<div class="bkb"><button class="btn sm ghost" data-a="bkundo">↩ 바꾸기 전 기록으로 되돌리기 ('+armAgo(bkUndoAt())+')</button></div>':'')+'</div>'+badBox();
     h+='<button class="btn danger full" style="margin-top:14px" data-a="del">'+(ui.delAsk===c.id?'정말 지울까요? 한 번 더 누르면 지워져요':'이 캐릭터 지우기')+'</button>'}
   return h}
 
@@ -9923,15 +9990,19 @@ async function bkEncode(obj){const js=JSON.stringify(obj);try{if(window.Compress
 async function bkDecode(code){code=(code||'').trim().replace(/^.*#?bk=/,'');if(!/^WF1[zj][A-Za-z0-9_-]+$/.test(code))throw new Error('bad');const kind=code.slice(0,4),b=code.slice(4).replace(/-/g,'+').replace(/_/g,'/');const raw=atob(b+'==='.slice((b.length+3)%4));
   if(kind==='WF1z'){const u=new Uint8Array([...raw].map(ch=>ch.charCodeAt(0)));const ds=new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return JSON.parse(await new Response(ds).text())}
   if(kind==='WF1j')return JSON.parse(decodeURIComponent(escape(raw)));throw new Error('코드 모양이 달라요')}
-async function bkImport(code,mode){try{const o=await bkDecode(code);if(!o||!Array.isArray(o.list))throw new Error('캐릭터 자료가 없어요');
-    /* 앱이 모르는 직업(예: 다른 버전 자료)은 빼고 — 넣으면 화면이 「불러오는 중…」에서 멈췄음 */const n0=o.list.length;o.list=o.list.filter(x=>x&&x.id&&CINFO[x.cls]);if(n0&&!o.list.length)throw new Error('캐릭터 자료가 없어요');eqFix(o.list);
-    if(mode==='replace'){/* 전부 바꾸기는 백업이 이김: 모든 캐릭터를 지금 시각(_t)으로, 원래 있었는데 백업에 없는 캐릭터는 지운 기록(del) — 예전엔 연동 합치기 때 다른 캐릭터가 예전 기록으로 돌아오거나 되살아났음 */const t=Date.now();const keep=new Set(o.list.map(x=>x.id));DB.del=DB.del||{};for(const y of DB.list)if(y&&y.id&&!keep.has(y.id))DB.del[y.id]=t;o.list.forEach(x=>{x._t=t});DB.list=o.list;DB.cur=o.cur||(o.list[0]||{}).id}else{for(const x of o.list){const i=DB.list.findIndex(y=>y.id===x.id);
+async function bkImport(code,mode){try{return bkPut(await bkDecode(code),mode)}catch(e){toast('불러오지 못했어요. 코드를 처음부터 끝까지 다 복사했는지 확인해 주세요');return false}}
+/* 「전부 바꾸기」 전 기록은 이 기기에 하나 남김(KEY+'_undo' {t,js}) — 한 번 잘못 누르면 연동된 기기까지 모두 사라지고 되돌릴 길이 없었음 */
+const bkUndoAt=()=>{try{return +(JSON.parse(localStorage.getItem(KEY+'_undo'))||{}).t||0}catch(e){return 0}};
+function bkUndo(){let o=null;try{o=JSON.parse(JSON.parse(localStorage.getItem(KEY+'_undo')).js)}catch(e){}if(!o){toast('되돌릴 기록이 없어요');return}bkPut(o,'replace','되돌렸어요')}
+function bkPut(o,mode,msg){try{if(!o||!Array.isArray(o.list))throw new Error('캐릭터 자료가 없어요');
+    /* 앱이 모르는 직업(예: 다른 버전 자료)은 빼고 — 넣으면 화면이 「불러오는 중…」에서 멈췄음 */const n0=o.list.length;dbFix(o);if(n0&&!o.list.length)throw new Error('캐릭터 자료가 없어요');
+    if(mode==='replace'){/* 전부 바꾸기는 백업이 이김: 모든 캐릭터를 지금 시각(_t)으로, 원래 있었는데 백업에 없는 캐릭터는 지운 기록(del) — 예전엔 연동 합치기 때 다른 캐릭터가 예전 기록으로 돌아오거나 되살아났음 · _f 「*」: 모든 칸을 지금 고친 것으로 */if(DB.list.length)try{localStorage.setItem(KEY+'_undo',JSON.stringify({t:Date.now(),js:JSON.stringify(DB)}))}catch(e){}const t=Math.max(Date.now(),...DB.list.concat(o.list).map(x=>((x&&x._t)||0)+1));const keep=new Set(o.list.map(x=>x.id));DB.del=DB.del||{};for(const y of DB.list)if(y&&y.id&&!keep.has(y.id))DB.del[y.id]=t;o.list.forEach(x=>{x._t=t;x._f={'*':t}});DB.list=o.list;DB.cur=o.cur||(o.list[0]||{}).id}else{for(const x of o.list){const i=DB.list.findIndex(y=>y.id===x.id);
       /* 같은 캐릭터: 더 늦게 고친 쪽을 남기고 다른 쪽 진행(끝낸 퀘스트·일지 등)만 더함 — 연동과 같은 규칙 (예전엔 옛 백업이 지금 레벨·퀘스트 진행을 덮었음) */
       if(i>=0){const y=DB.list[i];if((x._t||0)>(y._t||0)){const w=JSON.parse(JSON.stringify(x));syFold(w,y);DB.list[i]=w}else syFold(y,x)}else DB.list.push(x)}if(!DB.cur)DB.cur=o.cur}
     /* 지웠던 캐릭터를 백업으로 되살리면 지운 기록을 풀고 지금 시각으로 — 연동 때 다시 지워지지 않게 */
     if(DB.del)for(const x of o.list)if(DB.del[x.id]){delete DB.del[x.id];const z=DB.list.find(y=>y.id===x.id);if(z)z._t=Date.now()}
     /* 고르던 캐릭터가 목록에 없으면 첫 캐릭터로 — 「새 캐릭터 만들기」 화면에 갇혔음 */if(!DB.list.some(x=>x.id===DB.cur))DB.cur=(DB.list[0]||{}).id||null;
-    save();ui.bkcode='';ui.onb=null;toast('기록을 불러왔어요 ('+o.list.length+'명)');render();return true}catch(e){toast('불러오지 못했어요. 코드를 처음부터 끝까지 다 복사했는지 확인해 주세요');return false}}
+    if(mode==='replace'){saveRaw();syQueue()}else save();ui.bkcode='';ui.onb=null;toast((msg||'기록을 불러왔어요')+' ('+o.list.length+'명)');render();return true}catch(e){toast('불러오지 못했어요. 코드를 처음부터 끝까지 다 복사했는지 확인해 주세요');return false}}
 /* 백업 링크(#bk=): 처음 열 때 + 앱이 이미 열린 탭에 링크를 붙여 넣었을 때(주소 끝 #만 바뀌어 새로 안 읽음 — 예전엔 아무 일도 안 일어나 「옮겼는데 기록이 없다」) */
 const bkHash=()=>{if(!location.hash.startsWith('#bk='))return;const code=location.hash.slice(1);history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{ui.bkpend=code;ui.sheet='bkask';render()},300)};
 onMore(bkHash);addEventListener('hashchange',bkHash);
@@ -9961,12 +10032,18 @@ window.addEventListener('popstate',()=>{const st=history.state||{};BKX=0;
     /* 검색에서 연 창이면 검색 결과로 */if(ui.gsFrom&&ui.gsFrom===ui.sheet){ui.sheet='srch';ui.gsFrom=null;rerender(true);const sh=document.querySelector('.sheet');if(sh)sh.scrollTop=ui.gsY||0;return}
     noteClean(c);ui.sheet=null;ui.gsFrom=null;ui.delAsk=0;try{history.scrollRestoration='auto'}catch(e){}rerender(true)}
   else setTimeout(bkSync,0)});
-function render(){if(MORE)return render_();/* 나머지 코드가 오기 전: 아직 없는 함수를 만나면 기다렸다가 다시 */try{render_()}catch(e){if(!(e instanceof ReferenceError))throw e;app.innerHTML='<p class="boot">불러오는 중…</p>';if(!MOREW){MOREW=1;onMore(()=>{MOREW=0;render()})}}}
+function render(){/* 나머지 코드가 오기 전: 아직 없는 함수를 만나면 기다렸다가 다시 */try{render_()}catch(e){if(MORE)return rescue(e);document.getElementById('app').innerHTML='<p class="boot">불러오는 중…</p>';if(!MOREW){MOREW=1;onMore(()=>{MOREW=0;render()})}}}
+/* 🛟 그리다 멈췄을 때 나갈 길 — 예전엔 자료 하나가 이상하면 「불러오는 중…」이나 멈춘 화면에 갇혔고, 새로고침해도 같은 탭이 다시 열려 못 빠져나왔음 */
+function rescue(e){setTimeout(()=>{throw e});try{sessionStorage.removeItem(LSK('wfh_view'))}catch(_){}NAVV=null;const app=document.getElementById('app');app.className='t-home';
+  app.innerHTML='<div class="card" style="margin:calc(var(--sat,0px) + 24px) 12px 12px"><h3>🛟 화면을 그리다 멈췄어요</h3><p class="note">기록은 그대로 있어요. 「홈으로」를 눌러 보고, 그래도 안 되면 「다시 열기」를 눌러 주세요.</p><div class="bkb"><button class="btn sm" onclick="rscHome()">홈으로</button>'+(DB.list.length>1?'<button class="btn sm ghost" onclick="rscNext()">다른 캐릭터로</button>':'')+'<button class="btn sm ghost" onclick="location.reload()">다시 열기</button><button class="btn sm ghost" onclick="rscCopy()">📤 기록 복사</button></div></div>'}
+function rscHome(){ui.sheet=null;ui.dg=null;ui.side=null;ui.amfull=false;ui.dfs=false;ui.onb=null;ui.gsub=null;ui.htab=null;ui.tab='home';render()}
+function rscNext(){const i=DB.list.findIndex(c=>c.id===DB.cur);DB.cur=DB.list[(i+1)%DB.list.length].id;saveRaw();rscHome()}
+function rscCopy(){bkEncode({v:1,cur:DB.cur,list:DB.list}).then(t=>navigator.clipboard.writeText(t)).then(()=>toast('백업 코드를 복사했어요')).catch(()=>toast('복사하지 못했어요'))}
 function render_(){{const c1=me();/* 던전 탭을 탭 단추 말고 다른 길(레벨업 계획에 넣기·동선 지도·단축키)로 떠나도 탭 단추와 같게: 이 창에서 도는 던전으로(없으면 비움) */if(ui._ptab==='dungeon'&&ui.tab!=='dungeon'&&c1)ui.dg=dgRunOf(c1);ui._ptab=ui.tab}if(ui.sheet!=='chars')ui.delAsk=0;if(ui.tab!=='quest')ui.amForce=0;/* 지우기 「한 번 더」는 캐릭터 창이 열려 있는 동안만 */{const c0=me();if(c0&&ui._ifc!==c0.id){/* 다른 캐릭터로 바뀌면(첫 그리기는 빼고) 앞 캐릭터가 보던 화면 상태를 비움 — 예전엔 둘째 특성 보기·특성 보기 칩·고른 특성 칸·비교 점수 기준·열린 장비 칸·얻는 곳 칩·여정에서 고른 지역·퀘스트 지도 위치/고른 퀘스트가 다른 캐릭터로 넘어갔음 */if(ui._ifc!=null){ui.dsp=null;ui.tlv=null;ui.tsel=null;ui.cmpsp=null;ui.gslot=null;ui.upf=null;ui.pz=null;ui.am=null;ui.amq=null;ui.amstep=0;ui.amseq=null;ui.amsel=null;ui.amzone=null;ui.amhub=null;/* 메모 줄로 연 「이번만 우리 지도」(amForce)도 앞 캐릭터 것 — 예전엔 게임 지도 모양 캐릭터로 바꿔도 우리 지도가 남았음 */ui.amForce=0;/* 마을별 지역 칩·펼침, 던전 풀 짜기(지금 풀·여러 풀 고르기·풀 메뉴 — dmD를 비워 던전 초기화를 다시 돌림), 앞 캐릭터에 묶인 되돌리기 알림도 */ui.rz=null;ui.hall=false;ui.hopen={};ui.hfocus=null;ui.dmD=null;ui.mdSel=null;ui.dpMenu=null;{let n=0;document.querySelectorAll('.toast.undo[data-cid]').forEach(e=>{e.remove();n=1});if(n)syHold=0}}ui._ifc=c0.id;ui.ifil=c0.ifil||'ok'}/* 캐릭터나 레벨이 바뀌면 지도·옆 화면이 쓰는 동선(ui._st)도 새로 — 예전엔 다른 캐릭터로 바꿔도 지도에 예전 캐릭터 동선이 남았음 */if(c0){const k=c0.id+':'+c0.lv+':'+c0.race+':'+c0.cls;if(ui._stk!==k){ui._stk=k;ui._st=null}}}/* 퀘스트 탭 칩 줄(옆으로 밀기): 다시 그리기 전 밀어 둔 위치 기억 */ui._dcx=(e=>e?e.scrollLeft:null)(document.querySelector('.dchips'));ui._qcs=document.querySelector('#app.t-quest')?[...document.querySelectorAll('#app.t-quest .chips')].map(e=>e.scrollLeft):null;const app=$('#app');{const t=document.querySelector('.ttip');if(t)t.style.display='none'}const c=me();app.className='t-'+(c&&!ui.onb?ui.tab:'onb')+(ui.tab==='quest'?' q-'+(ui.qmode||'route'):'');if(ui._tin){app.className+=' tin-'+ui._tin;ui._tin=null}
-  if(ui.onb||!c){if(!ui.onb)ui.onb={name:'',race:'',cls:'',spec:'',lv:1};setTabs(false);app.innerHTML=hIco((QA?QABAR:'')+onboard()+(ui.sheet==='bkask'?'<div class="sheet-bg" data-a="bg"><div class="sheet"><div class="grab"></div>'+bkAskSheet()+'</div></div>':''));bkSync();return}
+  if(ui.onb||!c){if(!ui.onb)ui.onb={name:'',race:'',cls:'',spec:'',lv:1};setTabs(false);app.innerHTML=hIco((QA?QABAR:'')+onboard()+(ui.sheet==='bkask'||ui.sheet==='syask'?'<div class="sheet-bg" data-a="bg"><div class="sheet"><div class="grab"></div>'+(ui.sheet==='syask'?syAskSheet():bkAskSheet())+'</div></div>':''));bkSync();return}
   dRetry();let v='';if(ui.tab==='home')v=home(c);else if(ui.tab==='gear')v=gear(dspView(c));else if(ui.tab==='quest')v=quest(c);else if(ui.tab==='dungeon')v=dungeon(c);else if(ui.tab==='ah')v=ahPage(c);else if(ui.tab==='prof')v=profPage(c);else v=klass(c);
   app.innerHTML=hIco(topBar(c)+(PVP&&!QA?'<div class="pvbar"><b>🧪 새 화면 미리보기</b><span>여기서 바꾼 건 실제 앱에 안 들어가요</span><button class="lnk" data-a="pvreset">실제 기록 다시 가져오기</button><a href="./">실제 앱 ›</a></div>':QA&&!LOOK?QABAR:'')+(LOOK?LOOKBAR:'')+fsNeedBar()+v+fBtns()+'<p class="foot">자료: <a href="https://forg.gg/forever" target="_blank" rel="noopener">forg.gg</a> (와우헤드 포에버·Questie 정리) · '+(LOOK?'둘러보는 중이라 저장되지 않아요':syOn()?'입력한 내용은 연동한 내 기기끼리 맞춰져요':'입력한 내용은 이 기기에만 저장돼요')+'<br><span class="bld">사이트 업데이트 '+BUILD+'</span></p>'
-    +(ui.sheet?'<div class="sheet-bg" data-a="bg"><div class="sheet'+(ui.sheet==='srch'?' gsheet':'')+'"><div class="grab"></div>'+gsBackBtn()+(ui.sheet==='srch'?gsSheet(c):ui.sheet.startsWith('matw:')?matSheet(c,+ui.sheet.slice(5)):ui.sheet==='jb'?jbSheet(c):ui.sheet==='jbbox'?jbBoxSheet(c):ui.sheet==='chars'?charsSheet():ui.sheet==='stuck'?stuckSheet(c):ui.sheet==='imp'?impSheet(c):ui.sheet==='wfr'?wfrSheet(c):ui.sheet.startsWith('note:')?noteSheet(c,ui.sheet.slice(5)):ui.sheet==='bkask'?bkAskSheet():ui.sheet.startsWith('info:')?infoSheet(c,ui.sheet.slice(5)):ui.sheet.startsWith('q:')?questSheet(c,ui.sheet.slice(2)):ui.sheet.startsWith('dgend:')?dgEndSheet(c,ui.sheet.slice(6)):ui.sheet.startsWith('gs:')?tipSheet(ui.tab==='gear'?dspView(c):c,ui.sheet.slice(3)):ui.sheet.startsWith('cmp:')?cmpSheet(c,ui.sheet.split(':')[1],ui.sheet.split(':')[2]):slotSheet(ui.tab==='gear'?dspView(c):c,ui.sheet.slice(5)))+jbTail(c,ui.sheet)+'</div></div>':''))
+    +(ui.sheet?'<div class="sheet-bg" data-a="bg"><div class="sheet'+(ui.sheet==='srch'?' gsheet':'')+'"><div class="grab"></div>'+gsBackBtn()+(ui.sheet==='srch'?gsSheet(c):ui.sheet.startsWith('matw:')?matSheet(c,+ui.sheet.slice(5)):ui.sheet==='jb'?jbSheet(c):ui.sheet==='jbbox'?jbBoxSheet(c):ui.sheet==='chars'?charsSheet():ui.sheet==='stuck'?stuckSheet(c):ui.sheet==='imp'?impSheet(c):ui.sheet==='wfr'?wfrSheet(c):ui.sheet.startsWith('note:')?noteSheet(c,ui.sheet.slice(5)):ui.sheet==='bkask'?bkAskSheet():ui.sheet==='syask'?syAskSheet():ui.sheet.startsWith('info:')?infoSheet(c,ui.sheet.slice(5)):ui.sheet.startsWith('q:')?questSheet(c,ui.sheet.slice(2)):ui.sheet.startsWith('dgend:')?dgEndSheet(c,ui.sheet.slice(6)):ui.sheet.startsWith('gs:')?tipSheet(ui.tab==='gear'?dspView(c):c,ui.sheet.slice(3)):ui.sheet.startsWith('cmp:')?cmpSheet(c,ui.sheet.split(':')[1],ui.sheet.split(':')[2]):slotSheet(ui.tab==='gear'?dspView(c):c,ui.sheet.slice(5)))+jbTail(c,ui.sheet)+'</div></div>':''))
   setTabs(true);
   if(ui.side&&c)app.insertAdjacentHTML('beforeend',emI('<div class="sidev">'+sideView(c)+'</div>'));
   if(ui.tab==='quest'&&ui.qmode==='atlas')amInit();if(me()&&!ui.onb)navLog();fitsCheck();mmFix();pvtbFade();qChipsFix();dcFix();topH();bkSync()}
@@ -10195,6 +10272,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='lookend'||(LOOK&&a==='add')){lookOff();ui.onb=null;render();window.scrollTo(0,0);return}
   if(LOOK&&LOOKX.test(a)){toast('둘러보는 중이에요 · 내 캐릭터를 만든 뒤에 할 수 있어요');return}
   if(a==='sypaste'){syPaste();return}
+  if(a==='syaskgo'){const code=ui.sycode;ui.sycode=null;ui.sheet=null;rerender(true);if(code)syGo(code);return}
+  if(a==='badcp'){const t=badRec();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('원본을 복사했어요')).catch(()=>toast('복사하지 못했어요'));return}
+  if(a==='baddel'){try{localStorage.removeItem(KEY+'_bad')}catch(e){}rerender(true);return}
+  if(a==='bkundo'){bkUndo();return}
   /* 연동 코드 직접 넣기 — 캐릭터가 아직 없는 첫 화면(홈 화면 앱)에서도 되게 위로 옮김 */
   if(a==='syjn'){const t=document.querySelector('[data-c=syjoin]');const v=t&&t.value.trim();if(!v){toast('연동 코드를 먼저 넣어 주세요');return}toast('연결하는 중…');syJoin(v).then(ok=>{if(ok)ui.onb=null;toast(ok?'연결됐어요! 기록을 맞췄어요':(SY.err||'연결하지 못했어요'));render()});return}
   if(a==='fsload'){fsLoad(k==='re'||k==='reauto',k==='auto'||k==='reauto');return}
@@ -10353,7 +10434,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
     ui.impExtra=extra.join(' · ');ui.imp=null;ui.impraw='';ui.sheet=null;if(P.log.length){ui.tab='quest';ui.qmode='log'}const t0=Date.now();save();if(SAVE_ERR>=t0)toast('⚠ 저장 공간이 모자라 불러온 기록을 저장하지 못했어요 · 새로고침하면 사라져요');else toast((T!==c?'「'+(gameNm(T)||T.name)+'」 캐릭터에 넣었어요 · ':'')+'✓ 끝낸 퀘스트 '+P.done.length+'개를 불러왔어요 (새로 '+n+'개)'+(ui.impExtra?' · '+ui.impExtra:''));ui.impEq=null;ui.impSp=null;/* 부캐·찍은 특성 체크도 다음 불러오기엔 다시 켜짐(네 칸 같게) */ui.impAlt=null;ui.impTl=null;rerender(true);return}
   if(a==='pick'){DB.cur=k;save();ui.sheet=null;ui.dg=dgRunOf(me())/* 그 캐릭터가 이 창에서 돌던 던전 */;ui.qz=null;render();window.scrollTo(0,0);toast('캐릭터를 바꿨어요');return}
   if(a==='add'){ui.sheet=null;ui.onb={name:'',race:c.race,cls:'',spec:'',lv:1};render();window.scrollTo(0,0);return}
-  if(a==='del'){/* 한 번 더 누르기는 같은 캐릭터에서만 (창 안에서 다른 캐릭터로 바꾸면 처음부터) */if(ui.delAsk!==c.id){ui.delAsk=c.id;rerender(true);return}DB.del=DB.del||{};DB.del[c.id]=Date.now();DB.list=DB.list.filter(x=>x.id!==c.id);DB.cur=DB.list[0]?DB.list[0].id:null;save();ui.delAsk=0;ui.sheet=null;dgRunSet(c,null);/* 다음 캐릭터가 이 창에서 돌던 던전(pick과 같음) — 예전엔 지운 캐릭터가 보던 던전이 남았음 */ui.dg=dgRunOf(me());render();toast('지웠어요');return}
+  if(a==='del'){/* 한 번 더 누르기는 같은 캐릭터에서만 (창 안에서 다른 캐릭터로 바꾸면 처음부터) */if(ui.delAsk!==c.id){ui.delAsk=c.id;rerender(true);return}DB.del=DB.del||{};DB.del[c.id]=Math.max(Date.now(),(c._t||0)+1);DB.list=DB.list.filter(x=>x.id!==c.id);DB.cur=DB.list[0]?DB.list[0].id:null;save();ui.delAsk=0;ui.sheet=null;dgRunSet(c,null);/* 다음 캐릭터가 이 창에서 돌던 던전(pick과 같음) — 예전엔 지운 캐릭터가 보던 던전이 남았음 */ui.dg=dgRunOf(me());render();toast('지웠어요');return}
   /* 게임에 없는 종족·직업 조합(RACE_CLS)은 알림으로 막고 저장 안 함 — 예전엔 처음 화면만 막고 캐릭터 창에선 노움 주술사 등이 저장됐음 (상대 쪽은 저절로 안 바꿈) */
   const rcNo=(r,cl)=>{if(!RACE_CLS[r]||!cl||RACE_CLS[r].includes(cl))return false;toast(((RACES.find(x=>x[0]===r)||[])[1]||r)+' '+((CINFO[cl]||[])[0]||cl)+' 조합은 게임에서 만들 수 없어요');return true};
   if(a==='crace'){if(rcNo(k,c.cls))return;c.race=k;save();rerender(true);return}
@@ -10730,7 +10811,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
     const v2=document.querySelector('.mapv');if(v2){v2.scrollLeft=fx*v2.scrollWidth-v2.clientWidth/2;v2.scrollTop=fy*v2.scrollHeight-v2.clientHeight/2}return}
   if(a==='fvs'){ui.fvs=k;rerender(true);return}
   if(a==='legg'){ui.legg=k;rerender(true);return}
-  if(a==='legck'){/* 계정 도전: 어느 캐릭터에서 했어도 ✓라서, 풀 때는 모든 캐릭터에서 풂(고친 시각도 올려 연동에서 이기게) */const on=DB.list.some(ch=>(ch.legC||{})[k]);if(on){DB.list.forEach(ch=>{if(ch.legC&&ch.legC[k]){delete ch.legC[k];ch._t=Date.now()}})}else{c.legC=c.legC||{};c.legC[k]=1}save();rerender(true);return}
+  if(a==='legck'){/* 계정 도전: 어느 캐릭터에서 했어도 ✓라서, 풀 때는 모든 캐릭터에서 풂(고친 시각도 올려 연동에서 이기게) */const on=DB.list.some(ch=>(ch.legC||{})[k]);if(on){DB.list.forEach(ch=>{if(ch.legC&&ch.legC[k]){delete ch.legC[k];ftStamp(ch)}})}else{c.legC=c.legC||{};c.legC[k]=1}save();rerender(true);return}
   if(a==='legclr'){c.legP={};save();rerender(true);return}
   if(a==='legrec'||a==='legset'){const b=(D_LEG.builds||[]).find(x=>x.k===(a==='legrec'?'lv':k));if(!b)return;c.legP={};b.p.forEach(([x,v])=>{c.legP[x]=v});c.legB=b.k;save();toast(b.nm+' 빌드로 채웠어요 · 게임 유산 창(Y)에서 이 순서로 찍어요');rerender(true);return}
   if(a==='legb'){c.legB=k;save();rerender(true);return}
@@ -10832,9 +10913,9 @@ render();
 /* 기기 연동: 열 때 · 다시 돌아올 때 · 켜 둔 동안 2분마다 다른 기기 기록 가져오기 */
 onMore(()=>{/* 받은 연동 링크(#sync=코드)로 열면 바로 연결 */
   /* 앱이 이미 열려 있는 탭으로 링크가 들어오면 새로 읽지 않고 주소 끝(#)만 바뀜 → hashchange도 봄 */
-  const syHash=()=>{const hm=decodeURIComponent(location.hash||'').match(/#sync=([A-Za-z0-9]+-[2-9A-Z]{10})/);if(!hm)return;history.replaceState(null,'',location.pathname+location.search);if(SBX){toast(SBX_SY);return}
+  const syHash=()=>{const hm=(h=>{try{return decodeURIComponent(h)}catch(e){return h}})(location.hash||'').match(/#sync=([A-Za-z0-9]+-[2-9A-Z]{10})/);if(!hm)return;history.replaceState(null,'',location.pathname+location.search);if(SBX){toast(SBX_SY);return}
     if(SY.bid&&SY.key&&syCode()===hm[1]){toast('이미 연결된 코드예요 · 기록을 맞추는 중…');syPull(true).then(()=>{toast(SY.err||'맞췄어요');render()});return}
-    toast('연동 코드로 연결하는 중…');syJoin(hm[1]).then(ok=>{toast(ok?'연결됐어요! 다른 기기에서 보던 캐릭터를 가져왔어요':(SY.err||'연결하지 못했어요'));render()})};
+    if(!LOOK&&(DB.list.length||syOn())){ui.sycode=hm[1];ui.sheet='syask';render();return}syGo(hm[1])};
   syHash();window.addEventListener('hashchange',syHash);
   /* 홈 화면 앱을 처음 열었는데 연동이 안 돼 있으면: 사파리에서 넘어온 쿠키의 연동 코드로 연결 (한 번만 시도) */
   if(!SBX&&!(SY.bid&&SY.key)&&!SY.tok&&!location.hash){/* 시험용 칸은 쿠키를 읽지도 wfh_sc_try를 쓰지도 않음 */const ck=syCookieGet();let tried='';try{tried=localStorage.getItem('wfh_sc_try')||''}catch(e){}
@@ -10902,6 +10983,7 @@ document.addEventListener('mouseout',e=>{if(!isPC())return;const r=e.target.clos
    (12/18 「🆕 새 소식」 칸은 사용자 「새소식 없애자」로 뺌 — 이 기기에 남은 본 기록도 지움) */
 function fBtns(){const b=[jbBtn(),jbBoxBtn()].filter(Boolean);return b.length?'<div class="fbtns">'+b.join('')+'</div>':''}
 try{localStorage.removeItem(LSK('wfh_news'))}catch(e){}
+window.WFH_OK=1;/* 여기까지 왔으면 열린 것(index.html이 봄) */
 /* ===== 새 버전으로 저절로 바꾸기 (2026-12-22 사용자 「뭔가 크게 변한 게 안 보이는데?」) =====
    아이폰 홈 화면 앱은 나갔다 돌아와도 페이지를 다시 안 받아서, 완전히 끄기 전에는 예전 화면이 남았음.
    돌아왔을 때(그리고 5분마다) 첫 화면 파일만 확인 → 코드·모양이 바뀌었으면 보던 탭·자리 그대로 다시 열기.
