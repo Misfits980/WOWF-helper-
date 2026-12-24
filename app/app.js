@@ -9258,7 +9258,7 @@ function pfShop(P,sk,to){const R=pfRem(P,sk,to).filter(x=>x.n);const need=new Ma
   return {R,need,inter,n:R.reduce((a,x)=>a+x.n,0)}}
 /* 좌표가 지도 밖(던전 안 NPC는 자료에 -1,-1)이면 /way도 좌표 글자도 안 냄 */
 const pfWay=(z,xy)=>{const [x,y]=String(xy||'').split(',').map(Number);return isFinite(x)&&isFinite(y)&&x>0&&y>0&&x<100&&y<100?'/way '+z+' '+x.toFixed(1)+' '+y.toFixed(1):''};
-function pfNpc(r,cls){const w=pfWay(r[1],r[2]);return '<button class="pfnp'+(cls?' '+cls:'')+'"'+(w?' data-a="waycp" data-k="'+esc(w)+'"':'')+'><b>'+esc(r[0])+'</b><small>'+esc(r[1])+(r[4]&&r[4]!==r[1]?' · '+esc(r[4]):'')+(w?' · '+esc(String(r[2]).replace(',',', ')):'')+'</small></button>'}
+function pfNpc(r,cls){const w=pfWay(r[1],r[2]);/* 좌표가 없으면(던전 안 교관) 눌러도 할 일이 없으므로 단추가 아닌 글 칸으로 — 눌리는 것처럼 보이는데 아무 일도 없었음 (2026-12-24) */const tg=w?'button':'span';return '<'+tg+' class="pfnp'+(cls?' '+cls:'')+'"'+(w?' data-a="waycp" data-k="'+esc(w)+'"':' style="cursor:default"')+'><b>'+esc(r[0])+'</b><small>'+esc(r[1])+(r[4]&&r[4]!==r[1]?' · '+esc(r[4]):'')+(w?' · '+esc(String(r[2]).replace(',',', ')):'')+'</small></'+tg+'>'}
 /* 등급 rank(1~4)을 가르치는 교관 — 지금 지역 → 내 종족 수도 → 다른 대도시 순 */
 const PF_HOME={human:'스톰윈드',dwarf:'아이언포지',gnome:'아이언포지',nightelf:'다르나서스'};
 function pfTr(c,P,rank){const L=((typeof D_PTR!=='undefined'&&D_PTR.tr)||{})[P.id]||[];const here=c.lpos&&c.lpos.z;const BIG=['스톰윈드','아이언포지','다르나서스'];
@@ -9960,7 +9960,7 @@ function impSheet(c){let h='<div class="sh"><h2>🧩 게임에서 불러오기</
   h+=fsBox();
   h+=addonOffHtml();
   h+='<textarea class="inp impta" rows="4" placeholder="여기에 붙여 넣기 (WFH2; 로 시작)" data-c="impta">'+esc(ui.impraw||'')+'</textarea><div id="impres">'+impPreview(c)+'</div>';
-  if(c.imported)h+='<p class="note">마지막으로 불러온 때: '+new Date(c.imported.t).toLocaleString('ko-KR')+' · 끝낸 퀘스트 '+c.imported.n+'개</p>';
+  if(c.imported)h+='<p class="note">마지막으로 불러온 때: '+new Date(c.imported.t).toLocaleString('ko-KR')+' · 끝낸 퀘스트 '+(c.imported.n||0)+'개</p>';
   return h}
 /* 캐릭터마다 가진 돈 · 가방·은행 몇 종 · 언제 게임에서 받았는지 — 부캐 것도(PC 자동 맞춤이 캐릭터마다 자기 파일을 읽음, 사용자 2026-12-12) */
 function invLine(x){const nb=Object.keys(x.bag||{}).length,nk=Object.keys(x.bank||{}).length;const t=x.fsT||impT(x);if(!nb&&!nk&&x.gold==null)return '';
@@ -10033,7 +10033,7 @@ window.addEventListener('popstate',()=>{const st=history.state||{};BKX=0;
     /* 검색에서 연 창이면 검색 결과로 */if(ui.gsFrom&&ui.gsFrom===ui.sheet){ui.sheet='srch';ui.gsFrom=null;rerender(true);const sh=document.querySelector('.sheet');if(sh)sh.scrollTop=ui.gsY||0;return}
     noteClean(c);ui.sheet=null;ui.gsFrom=null;ui.delAsk=0;try{history.scrollRestoration='auto'}catch(e){}rerender(true)}
   else setTimeout(bkSync,0)});
-function render(){/* 나머지 코드가 오기 전: 아직 없는 함수를 만나면 기다렸다가 다시 */try{render_()}catch(e){if(MORE)return rescue(e);document.getElementById('app').innerHTML='<p class="boot">불러오는 중…</p>';if(!MOREW){MOREW=1;onMore(()=>{MOREW=0;render()})}}}
+function render(){/* PC 장비 탭 왼쪽 칸은 안에서 스크롤될 수 있음(preview.css .g2 .gL) → 다시 그려도 보던 자리 그대로 */const gl=document.querySelector('.g2 .gL'),gy=gl?gl.scrollTop:0;/* 나머지 코드가 오기 전: 아직 없는 함수를 만나면 기다렸다가 다시 */try{render_();if(gy){const g2=document.querySelector('.g2 .gL');if(g2)g2.scrollTop=gy}}catch(e){if(MORE)return rescue(e);document.getElementById('app').innerHTML='<p class="boot">불러오는 중…</p>';if(!MOREW){MOREW=1;onMore(()=>{MOREW=0;render()})}}}
 /* 🛟 그리다 멈췄을 때 나갈 길 — 예전엔 자료 하나가 이상하면 「불러오는 중…」이나 멈춘 화면에 갇혔고, 새로고침해도 같은 탭이 다시 열려 못 빠져나왔음 */
 function rescue(e){setTimeout(()=>{throw e});try{sessionStorage.removeItem(LSK('wfh_view'))}catch(_){}NAVV=null;const app=document.getElementById('app');app.className='t-home';
   app.innerHTML='<div class="card" style="margin:calc(var(--sat,0px) + 24px) 12px 12px"><h3>🛟 화면을 그리다 멈췄어요</h3><p class="note">기록은 그대로 있어요. 「홈으로」를 눌러 보고, 그래도 안 되면 「다시 열기」를 눌러 주세요.</p><div class="bkb"><button class="btn sm" onclick="rscHome()">홈으로</button>'+(DB.list.length>1?'<button class="btn sm ghost" onclick="rscNext()">다른 캐릭터로</button>':'')+'<button class="btn sm ghost" onclick="location.reload()">다시 열기</button><button class="btn sm ghost" onclick="rscCopy()">📤 기록 복사</button></div></div>'}

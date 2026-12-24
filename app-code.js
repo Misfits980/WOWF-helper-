@@ -1,4 +1,4 @@
-/* v2d95d7 @12/24 11:54 */
+/* vc1b87c @12/24 15:08 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -11,7 +11,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/24 11:54';
+const BUILD='12/24 15:08';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -4502,7 +4502,7 @@ if(ui.gfull){ui.gfull=false;rerender(true);return}
 if(ui.gsFrom&&ui.gsFrom===ui.sheet){ui.sheet='srch';ui.gsFrom=null;rerender(true);const sh=document.querySelector('.sheet');if(sh)sh.scrollTop=ui.gsY||0;return}
 noteClean(c);ui.sheet=null;ui.gsFrom=null;ui.delAsk=0;try{history.scrollRestoration='auto'}catch(e){}rerender(true)}
 else setTimeout(bkSync,0)});
-function render(){ try{render_()}catch(e){if(MORE)return rescue(e);document.getElementById('app').innerHTML='<p class="boot">불러오는 중…</p>';if(!MOREW){MOREW=1;onMore(()=>{MOREW=0;render()})}}}
+function render(){ const gl=document.querySelector('.g2 .gL'),gy=gl?gl.scrollTop:0; try{render_();if(gy){const g2=document.querySelector('.g2 .gL');if(g2)g2.scrollTop=gy}}catch(e){if(MORE)return rescue(e);document.getElementById('app').innerHTML='<p class="boot">불러오는 중…</p>';if(!MOREW){MOREW=1;onMore(()=>{MOREW=0;render()})}}}
 function rescue(e){setTimeout(()=>{throw e});try{sessionStorage.removeItem(LSK('wfh_view'))}catch(_){}NAVV=null;const app=document.getElementById('app');app.className='t-home';
 app.innerHTML='<div class="card" style="margin:calc(var(--sat,0px) + 24px) 12px 12px"><h3>🛟 화면을 그리다 멈췄어요</h3><p class="note">기록은 그대로 있어요. 「홈으로」를 눌러 보고, 그래도 안 되면 「다시 열기」를 눌러 주세요.</p><div class="bkb"><button class="btn sm" onclick="rscHome()">홈으로</button>'+(DB.list.length>1?'<button class="btn sm ghost" onclick="rscNext()">다른 캐릭터로</button>':'')+'<button class="btn sm ghost" onclick="location.reload()">다시 열기</button><button class="btn sm ghost" onclick="rscCopy()">📤 기록 복사</button></div></div>'}
 function rscHome(){ui.sheet=null;ui.dg=null;ui.side=null;ui.amfull=false;ui.dfs=false;ui.onb=null;ui.gsub=null;ui.htab=null;ui.tab='home';render()}
@@ -5413,4 +5413,4 @@ document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.datas
 if(/[?&]inbox(=|&|$)/.test(q)||hs){localStorage.setItem(LSK('wfh_repadm'),'1');try{history.replaceState(null,'',location.pathname+q.replace(/([?&])inbox(=[^&#]*)?&?/,'$1').replace(/[?&]$/,'')+(hs?'':location.hash))}catch(e){}
 if(me()&&!ui.onb){jbOpenBox();return}}
 if(jbAdm())setTimeout(()=>jbBoxLoad().then(()=>{jbBadge();const n=jbNewN();if(n&&ui.sheet!=='jbbox')toast('📮 새 제보 '+n+'개 · 맨 아래 제보함에서 봐요')}),2500)}catch(e){}})();
-/*wfh:4d492c8a*/
+/*wfh:776fff8e*/

@@ -2778,3 +2778,5 @@ details[class="fold"][open]>summary::after,details[class="mfold"][open]>summary:
 @media (max-width:360px){.wrap .med.n6 button>span:not(.gic),.wrap .med.n7 button>span:not(.gic),.wrap .ahgrp.med button>span:not(.gic){font-size:min(calc(12px*var(--fs,1)),12px)}}
 @media (max-width:699.98px){.ahwq.ahgq{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(54px*var(--fs,1)*var(--fs,1)),1fr))}}
 .bgv{color:var(--gold);font-weight:700}
+/* PC 장비 탭 왼쪽 칸(.gL, 따라오는 칸)이 창보다 길면(전사·도적·냥꾼 등: 명중 칸까지 980px) 아래쪽이 페이지를 맨 끝까지 내려야만 보였음 → 창 높이를 넘으면 그 칸 안에서 스크롤 (전문기술 .pfwl 과 같은 방식 · 2026-12-24) */
+@media (min-width:1000px){.g2 .gL{max-height:calc(100vh - var(--toph,76px) - 12px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;overscroll-behavior:auto}}

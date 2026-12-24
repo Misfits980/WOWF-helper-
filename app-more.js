@@ -4086,7 +4086,7 @@ const REC=Object.assign({},PF_SUB[P.id]||{});(P.steps||[]).forEach(s=>{if(!REC[s
 const inter=new Map();for(let g=0;g<5;g++){let ch=false;for(const [nm,q] of [...need]){const rc=REC[nm];if(!rc||PF_OTHER[nm]&&PF_OTHER[nm]!==P.ko)continue;const mk=made.get(nm)||0;const ex=Math.max(0,q-mk);
 const o=inter.get(nm)||{need:0,made:mk,ex:0};o.need+=q;o.ex+=ex;inter.set(nm,o);need.delete(nm);if(ex>0)rc.forEach(([m,k])=>add(m,k*ex));ch=true}if(!ch)break}
 return {R,need,inter,n:R.reduce((a,x)=>a+x.n,0)}}
-function pfNpc(r,cls){const w=pfWay(r[1],r[2]);return '<button class="pfnp'+(cls?' '+cls:'')+'"'+(w?' data-a="waycp" data-k="'+esc(w)+'"':'')+'><b>'+esc(r[0])+'</b><small>'+esc(r[1])+(r[4]&&r[4]!==r[1]?' · '+esc(r[4]):'')+(w?' · '+esc(String(r[2]).replace(',',', ')):'')+'</small></button>'}
+function pfNpc(r,cls){const w=pfWay(r[1],r[2]); const tg=w?'button':'span';return '<'+tg+' class="pfnp'+(cls?' '+cls:'')+'"'+(w?' data-a="waycp" data-k="'+esc(w)+'"':' style="cursor:default"')+'><b>'+esc(r[0])+'</b><small>'+esc(r[1])+(r[4]&&r[4]!==r[1]?' · '+esc(r[4]):'')+(w?' · '+esc(String(r[2]).replace(',',', ')):'')+'</small></'+tg+'>'}
 function pfTr(c,P,rank){const L=((typeof D_PTR!=='undefined'&&D_PTR.tr)||{})[P.id]||[];const here=c.lpos&&c.lpos.z;const BIG=['스톰윈드','아이언포지','다르나서스'];
 const home=PF_HOME[c.race];const o=r=>(r[1]===here?0:r[1]===home?1:BIG.includes(r[1])?2+BIG.indexOf(r[1]):9);return L.filter(r=>(P.k==='g'?4:r[3])>=rank).slice().sort((a,b)=>o(a)-o(b))}
 function pfBook(P,rank){return (((typeof D_PTR!=='undefined'&&D_PTR.book)||{})[P.id]||[]).find(b=>b[0]===rank)}
@@ -4465,7 +4465,7 @@ h+='<ol class="imps"><li><b>애드온 받기</b> <a class="btn sm" href="addon/W
 h+=fsBox();
 h+=addonOffHtml();
 h+='<textarea class="inp impta" rows="4" placeholder="여기에 붙여 넣기 (WFH2; 로 시작)" data-c="impta">'+esc(ui.impraw||'')+'</textarea><div id="impres">'+impPreview(c)+'</div>';
-if(c.imported)h+='<p class="note">마지막으로 불러온 때: '+new Date(c.imported.t).toLocaleString('ko-KR')+' · 끝낸 퀘스트 '+c.imported.n+'개</p>';
+if(c.imported)h+='<p class="note">마지막으로 불러온 때: '+new Date(c.imported.t).toLocaleString('ko-KR')+' · 끝낸 퀘스트 '+(c.imported.n||0)+'개</p>';
 return h}
 function invLine(x){const nb=Object.keys(x.bag||{}).length,nk=Object.keys(x.bank||{}).length;const t=x.fsT||impT(x);if(!nb&&!nk&&x.gold==null)return '';
 return '<span class="sub inv">'+[x.gold!=null?'💰 '+goldTxt(x.gold).trim():'',nb?'🎒 가방 '+nb+'종':'',nk?'🏦 은행 '+nk+'종':(nb?'🏦 은행은 게임에서 한 번 열면 담겨요':''),t?'게임 '+armAgo(t):''].filter(Boolean).join(' · ')+'</span>'}
@@ -4934,4 +4934,4 @@ h+='<div class="jbbf"><a href="https://github.com/Misfits980/WOWF-helper-/blob/m
 return h+'<p class="note jbbn">✓ 끝냄·숨기기 표시는 이 기기에만 남아요</p></div>'}
 function jbFind(i){return jbAll().find(x=>x.i===i)}
 MORE_OK();
-/*wfh:6c179d78*/
+/*wfh:4e57c80b*/
