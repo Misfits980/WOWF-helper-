@@ -66,7 +66,7 @@
    "raid",
    "1페이즈 레이드 전리품",
    "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair",
-   "2026-12-14"
+   "2026-12-19"
   ],
   [
    "t1",
@@ -84,7 +84,7 @@
    "rep/2765",
    "하이잘의 수호자 평판",
    "https://www.method.gg/wow-forever/guardians-of-hyjal-reputation-guide-and-all-item-rewards-in-wow-forever",
-   "2026-12-10"
+   "2026-12-17"
   ],
   [
    "dglv",
@@ -222,7 +222,7 @@
    "bis/paladin/protection",
    "paladin/protection 능력치·BiS",
    "https://www.method.gg/wow-forever/class-guides/protection-paladin/bis-gear-and-stats",
-   "2026-12-01"
+   "2026-12-19"
   ],
   [
    "bis/paladin/retribution",
@@ -240,7 +240,7 @@
    "bis/druid/balance",
    "druid/balance 능력치·BiS",
    "https://www.method.gg/wow-forever/class-guides/balance-druid/bis-gear-and-stats",
-   "2026-11-30"
+   "2026-12-23"
   ],
   [
    "bis/druid/feral-cat",
@@ -360,19 +360,13 @@
    "bis/priest/holy",
    "priest/holy 능력치·BiS",
    "https://www.method.gg/wow-forever/class-guides/holy-priest/bis-gear-and-stats",
-   "2026-12-02"
+   "2026-12-16"
   ],
   [
    "bis/priest/discipline",
-   "priest/discipline BiS (Icy Veins — Method 대신)",
-   "https://www.icy-veins.com/wow-forever/discipline-priest-healer-pve-gear-best-in-slot",
-   "2026-12-12"
-  ],
-  [
-   "bis/priest/discipline/stat",
-   "priest/discipline 능력치 (Icy Veins)",
-   "https://www.icy-veins.com/wow-forever/discipline-priest-healer-pve-stat-priority",
-   "2026-11-22"
+   "priest/discipline 능력치·BiS",
+   "https://www.method.gg/wow-forever/class-guides/discipline-priest/bis-gear-and-stats",
+   "2026-12-16"
   ],
   [
    "eff/dg",
@@ -1367,8 +1361,8 @@
  },
  "raid": {
   "u": "https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair",
-  "d": "2026-12-14",
-  "note": "Method 12/14 글: 하이잘 정상 13·지하굴 9·오닉시아 1 우두머리와 일반 몹 전리품 · 지하굴 마지막 3 우두머리(파편 퀘스트로 열림 · 로드맵 3단계)는 Method 가 아직 찾는 중 · 한글 이름이 없는 새 템은 영어로 둬요",
+  "d": "2026-12-19",
+  "note": "Method 12/19 글: 하이잘 정상 13·지하굴 9·오닉시아 1 우두머리와 일반 몹 전리품 · 지하굴 마지막 3 우두머리(파편 퀘스트로 열림 · 로드맵 3단계) 전리품도 채워졌어요 · 하이잘 우두머리는 모두 「Undying Leaf」(전설 치유 지팡이 재료)를 떨궈요 · 한글 이름이 없는 새 템은 영어로 둬요",
   "r": [
    {
     "n": "하이잘 정상",
@@ -1472,6 +1466,11 @@
         18202,
         "Eskhandar's Left Claw",
         "장착 무기 보조장비"
+       ],
+       [
+        266436,
+        "Undying Leaf",
+        ""
        ]
       ]
      },
@@ -1578,6 +1577,11 @@
         278216,
         "Bulwark of Lost Seasons",
         "방패"
+       ],
+       [
+        266436,
+        "Undying Leaf",
+        ""
        ]
       ]
      },
@@ -1679,6 +1683,11 @@
         278260,
         "Wraithfang Knives",
         "투척"
+       ],
+       [
+        266436,
+        "Undying Leaf",
+        ""
        ]
       ]
      },
@@ -1780,6 +1789,11 @@
         278278,
         "Libram of the Wild Sky",
         "성서"
+       ],
+       [
+        266436,
+        "Undying Leaf",
+        ""
        ]
       ]
      },
@@ -1876,6 +1890,11 @@
         278226,
         "Wand of Forgotten Wails",
         "마법봉"
+       ],
+       [
+        266436,
+        "Undying Leaf",
+        ""
        ]
       ]
      },
@@ -1972,6 +1991,11 @@
         278440,
         "Totem of The Undergrove",
         "토템"
+       ],
+       [
+        266436,
+        "Undying Leaf",
+        ""
        ]
       ]
      },
@@ -2036,6 +2060,11 @@
         278229,
         "Soulrip Staff",
         "양손 지팡이"
+       ],
+       [
+        266436,
+        "Undying Leaf",
+        ""
        ]
       ]
      },
@@ -2129,9 +2158,19 @@
         "주장비 검"
        ],
        [
+        278540,
+        "Starlight Throwing Knives",
+        "투척"
+       ],
+       [
         278305,
         "Wand of Pale Light",
         "마법봉"
+       ],
+       [
+        266436,
+        "Undying Leaf",
+        ""
        ]
       ]
      },
@@ -2228,6 +2267,16 @@
         278222,
         "Beastbreaker",
         "한손"
+       ],
+       [
+        278223,
+        "Fang of the Forlorn",
+        "주장비"
+       ],
+       [
+        266436,
+        "Undying Leaf",
+        ""
        ]
       ]
      },
@@ -2279,14 +2328,14 @@
         "손 가죽"
        ],
        [
+        278393,
+        "Primeval Beast Girdle",
+        "허리 판금"
+       ],
+       [
         278389,
         "Wildweave Pants",
         "다리 천"
-       ],
-       [
-        278411,
-        "Legplates of Predatory Instinct",
-        "다리 판금"
        ],
        [
         278224,
@@ -2297,6 +2346,11 @@
         16665,
         "Tome of Tranquilizing Shot",
         "책"
+       ],
+       [
+        266436,
+        "Undying Leaf",
+        ""
        ]
       ]
      },
@@ -2315,6 +2369,11 @@
         "머리 판금"
        ],
        [
+        278446,
+        "Cloak of the Verdant Conclave",
+        "등"
+       ],
+       [
         278458,
         "Bracers of Natural Order",
         "손목 사슬"
@@ -2323,6 +2382,11 @@
         278407,
         "Gloves of Flourishing Grace",
         "손 천"
+       ],
+       [
+        278392,
+        "Grovemender's Cinch",
+        "허리 사슬"
        ],
        [
         278408,
@@ -2340,6 +2404,11 @@
         "다리 사슬"
        ],
        [
+        278411,
+        "Legplates of Predatory Instinct",
+        "다리 판금"
+       ],
+       [
         278455,
         "Footwraps of Serenity",
         "발 천"
@@ -2350,9 +2419,19 @@
         "발 가죽"
        ],
        [
+        278522,
+        "Footpads of the Sisterhood",
+        "발 가죽"
+       ],
+       [
         278456,
         "Rootbinder's Boots",
         "발 가죽"
+       ],
+       [
+        278459,
+        "Direclaw Greaves",
+        "발 판금"
        ],
        [
         278506,
@@ -2368,6 +2447,16 @@
         278447,
         "Sacred Glade Talwar",
         "한손"
+       ],
+       [
+        278460,
+        "Idol of the Wild Court",
+        ""
+       ],
+       [
+        266436,
+        "Undying Leaf",
+        ""
        ]
       ]
      },
@@ -2396,6 +2485,11 @@
         "가슴 가죽"
        ],
        [
+        278452,
+        "Warplate of Burden",
+        "가슴"
+       ],
+       [
         278473,
         "Sky-Shorn Bracers",
         "손목 사슬"
@@ -2416,9 +2510,24 @@
         "다리 천"
        ],
        [
+        278444,
+        "Boots of Emerald Lightning",
+        "발 사슬"
+       ],
+       [
         278395,
         "Band of the Bound Wyrm",
         "반지"
+       ],
+       [
+        278476,
+        "Bark of the Scale",
+        "장신구"
+       ],
+       [
+        266152,
+        "Bough of the World Tree",
+        "양손"
        ],
        [
         278461,
@@ -2434,6 +2543,11 @@
         278405,
         "Despair's End",
         "보조장비"
+       ],
+       [
+        266436,
+        "Undying Leaf",
+        ""
        ]
       ]
      },
@@ -2465,6 +2579,11 @@
         "머리 가죽"
        ],
        [
+        278495,
+        "King's Covenant",
+        "목"
+       ],
+       [
         279482,
         "Mantle of Malignant Ascension",
         "어깨 가죽"
@@ -2485,6 +2604,11 @@
         "가슴 사슬"
        ],
        [
+        280208,
+        "Bracers of the Unmade King",
+        "손목 천"
+       ],
+       [
         280211,
         "Bracers of Borrowed Power",
         "손목 판금"
@@ -2498,6 +2622,11 @@
         278486,
         "Mortal King Legguards",
         "다리 판금"
+       ],
+       [
+        280212,
+        "Band of Fallen Ambition",
+        "반지"
        ],
        [
         280213,
@@ -2525,9 +2654,24 @@
         "양손"
        ],
        [
+        278478,
+        "Temerabor, Greatsword of Reckoning",
+        "양손"
+       ],
+       [
         278427,
         "Worldspine Maul",
         "양손"
+       ],
+       [
+        280603,
+        "Mossmane Groverunner",
+        ""
+       ],
+       [
+        266436,
+        "Undying Leaf",
+        ""
        ]
       ]
      },
@@ -2564,6 +2708,11 @@
         279513,
         "Dream's Divide",
         "주장비"
+       ],
+       [
+        279519,
+        "Gift of Cenarius",
+        ""
        ]
       ],
       "note": "우두머리가 아닌 레이드 일반 몹이 떨궈요"
@@ -2884,73 +3033,339 @@
       "en": "Del'lynar Songwood",
       "i": [
        [
+        278940,
+        "Circlet of Preserved Moments",
+        "머리 천"
+       ],
+       [
+        278943,
+        "Bracers of Elsewhere",
+        "손목 사슬"
+       ],
+       [
+        278971,
+        "Gloves of Distant Self",
+        "손 천"
+       ],
+       [
+        278941,
+        "Songwood Grasps",
+        "손 가죽"
+       ],
+       [
         278937,
         "Flickerstep Treads",
-        ""
+        "발 사슬"
+       ],
+       [
+        279499,
+        "Paradox Band",
+        "반지"
+       ],
+       [
+        278945,
+        "The Uncertain Circle",
+        "반지"
        ],
        [
         278975,
         "Inverted Stopwatch",
-        ""
+        "장신구"
+       ],
+       [
+        278671,
+        "Parallax",
+        "양손"
+       ],
+       [
+        278665,
+        "Riftbite",
+        "한손"
        ]
       ],
-      "note": "Method 가 부위를 아직 안 적었어요 · 지하굴 마지막 3 우두머리는 파편 다섯 개로 하는 퀘스트(「Brooch of the Wardens」)로 열고, 전리품은 찾는 대로 더한대요"
+      "note": "지하굴 마지막 3 우두머리는 파편 다섯 개로 하는 퀘스트(「Brooch of the Wardens」)로 열어요"
      },
      {
       "n": "Ravus and Darlissa",
       "en": "Ravus and Darlissa",
       "i": [
        [
+        279036,
+        "Corrupted Gloves of the Harbinger",
+        "손 T1 증표",
+        "h"
+       ],
+       [
+        279035,
+        "Corrupted Gloves of the Sentinel",
+        "손 T1 증표",
+        "s"
+       ],
+       [
+        279034,
+        "Corrupted Gloves of the Warden",
+        "손 T1 증표",
+        "w"
+       ],
+       [
+        279498,
+        "Locket of Forbidden Love",
+        "목"
+       ],
+       [
+        278968,
+        "Mantle of Desire",
+        "어깨 판금"
+       ],
+       [
         278964,
         "Darlissa's Embrace",
-        ""
+        "가슴 천"
+       ],
+       [
+        278965,
+        "Lover's Guile",
+        "허리 가죽"
+       ],
+       [
+        278916,
+        "Waistguard of Hidden Splendor",
+        "허리 판금"
+       ],
+       [
+        278967,
+        "Kilt of Eternal Devotion",
+        "다리 사슬"
+       ],
+       [
+        278556,
+        "Sayaadstep Sandals",
+        "발 천"
+       ],
+       [
+        278966,
+        "Footpads of Secret Trysts",
+        "발 가죽"
+       ],
+       [
+        278670,
+        "Edge of Obsession",
+        "한손"
        ],
        [
         278969,
         "Idol of Primal Attraction",
         ""
-       ],
-       [
-        278916,
-        "Waistguard of Hidden Splendor",
-        ""
        ]
       ],
-      "note": "Method 가 부위를 아직 안 적었어요 · 지하굴 마지막 3 우두머리는 파편 다섯 개로 하는 퀘스트(「Brooch of the Wardens」)로 열고, 전리품은 찾는 대로 더한대요"
+      "note": "지하굴 마지막 3 우두머리는 파편 다섯 개로 하는 퀘스트(「Brooch of the Wardens」)로 열어요"
      },
      {
       "n": "Sonya Darkhallow",
       "en": "Sonya Darkhallow",
       "i": [
        [
+        279039,
+        "Corrupted Leggings of the Harbinger",
+        "다리 T1 증표",
+        "h"
+       ],
+       [
+        279038,
+        "Corrupted Leggings of the Sentinel",
+        "다리 T1 증표",
+        "s"
+       ],
+       [
+        279037,
+        "Corrupted Leggings of the Warden",
+        "다리 T1 증표",
+        "w"
+       ],
+       [
+        278980,
+        "Hunter's Trophy",
+        "목"
+       ],
+       [
+        278987,
+        "Doomwarden Spaulders",
+        "어깨"
+       ],
+       [
+        278979,
+        "Warden's Resolve",
+        "가슴 판금"
+       ],
+       [
         278977,
         "Nightwarden Bindings",
+        "손목 가죽"
+       ],
+       [
+        278978,
+        "Bracers of Unending Watch",
+        "손목 사슬"
+       ],
+       [
+        279503,
+        "Talons of the Iron Raven",
+        "손 가죽"
+       ],
+       [
+        278944,
+        "Waistguard of the Inexorable",
+        "허리 판금"
+       ],
+       [
+        278976,
+        "Footpads of Final Judgment",
+        "발 천"
+       ],
+       [
+        278981,
+        "Signet of Darkhallow",
+        "반지"
+       ],
+       [
+        276786,
+        "Quel'Shalla, the Perfect Darkness",
+        "한손"
+       ],
+       [
+        269027,
+        "Sonya's Darkened Glaive",
+        "한손"
+       ],
+       [
+        278957,
+        "Buriza-Do Kyanon",
         ""
        ]
       ],
-      "note": "Method 가 부위를 아직 안 적었어요 · 지하굴 마지막 3 우두머리는 파편 다섯 개로 하는 퀘스트(「Brooch of the Wardens」)로 열고, 전리품은 찾는 대로 더한대요"
+      "note": "지하굴 마지막 3 우두머리는 파편 다섯 개로 하는 퀘스트(「Brooch of the Wardens」)로 열어요"
      },
      {
       "n": "Umbrinoth",
       "en": "Umbrinoth",
       "i": [
        [
+        278913,
+        "Umbrinoth's Heart",
+        "목"
+       ],
+       [
         278946,
         "Deepburn Mantle",
-        ""
+        "어깨 천"
+       ],
+       [
+        278922,
+        "Legion Commander Mantle",
+        "어깨 천"
+       ],
+       [
+        278925,
+        "Skullforged Pauldrons",
+        "어깨 사슬"
+       ],
+       [
+        278613,
+        "Pit Lord Pauldrons",
+        "어깨 판금"
+       ],
+       [
+        278915,
+        "Pauldrons of Shattered Summits",
+        "어깨"
+       ],
+       [
+        278917,
+        "Drape of the Black March",
+        "등"
+       ],
+       [
+        278608,
+        "Demonhide Harness",
+        "가슴 가죽"
+       ],
+       [
+        278956,
+        "Doomseer Breastplate",
+        "가슴 판금"
+       ],
+       [
+        278973,
+        "Warhide Vest",
+        "가슴"
+       ],
+       [
+        278923,
+        "Grips of Tortured Worlds",
+        "손 천"
+       ],
+       [
+        278924,
+        "Mooncrusher Handguards",
+        "손 가죽"
+       ],
+       [
+        278655,
+        "Felclaw Gauntlets",
+        "손 사슬"
        ],
        [
         278988,
         "Legionmaster's Handgrips",
-        ""
+        "손 사슬"
        ],
        [
-        278913,
-        "Umbrinoth's Heart",
-        ""
+        278986,
+        "Defiance Waistcord",
+        "허리 천"
+       ],
+       [
+        278951,
+        "Darklash Girdle",
+        "허리 사슬"
+       ],
+       [
+        278926,
+        "Fallen World Girdle",
+        "허리 판금"
+       ],
+       [
+        278989,
+        "Worldbreaker Belt",
+        "허리"
+       ],
+       [
+        278970,
+        "Legwraps of Gathering Flame",
+        "다리 천"
+       ],
+       [
+        278990,
+        "Left Tusk of Umbrinoth",
+        "장신구"
+       ],
+       [
+        280573,
+        "Right Tusk of Umbrinoth",
+        "장신구"
+       ],
+       [
+        278678,
+        "Drazhuul, Harvester of Empires",
+        "양손"
+       ],
+       [
+        278985,
+        "Felbrand",
+        "주장비"
        ]
       ],
-      "note": "Method 가 부위를 아직 안 적었어요 · 지하굴 마지막 3 우두머리는 파편 다섯 개로 하는 퀘스트(「Brooch of the Wardens」)로 열고, 전리품은 찾는 대로 더한대요"
+      "note": "지하굴 마지막 3 우두머리는 파편 다섯 개로 하는 퀘스트(「Brooch of the Wardens」)로 열어요"
      },
      {
       "n": "일반 몹",
@@ -2965,6 +3380,11 @@
         279512,
         "Ring of Feral Hunger",
         "반지"
+       ],
+       [
+        278991,
+        "Ancient Verdict",
+        "양손"
        ],
        [
         278992,
@@ -5683,13 +6103,13 @@
    ],
    [
     "손",
-    "아직 모름",
+    "Ravus and Darlissa (지하굴)",
     "혈투의 전장: 서쪽",
     "Blood Pact"
    ],
    [
     "다리",
-    "아직 모름",
+    "Sonya Darkhallow (지하굴)",
     "혈투의 전장: 북쪽",
     "A Kingly Tribute"
    ]
@@ -6012,8 +6432,12 @@
    [
     "손",
     "Corrupted Gloves",
-    "",
-    {},
+    "Ravus and Darlissa (지하굴)",
+    {
+     "w": 279034,
+     "s": 279035,
+     "h": 279036
+    },
     "Blood Pact",
     "혈투의 전장: 서쪽",
     [
@@ -6024,8 +6448,12 @@
    [
     "다리",
     "Corrupted Leggings",
-    "",
-    {},
+    "Sonya Darkhallow (지하굴)",
+    {
+     "w": 279037,
+     "s": 279038,
+     "h": 279039
+    },
     "A Kingly Tribute",
     "혈투의 전장: 북쪽",
     [
@@ -6754,14 +7182,15 @@
    "d": "2026-12-11"
   },
   "2765": {
-   "how": "하이잘 산 평판 퀘스트(대부분 150) · 60레벨 레이드 하이잘 정상 우두머리마다 275 · 보급관 릴린 스톤쏜·아이사라 나이트메도우(하이잘 산 70.9, 51.2)",
+   "how": "하이잘 산 평판 퀘스트 8개 합 1,250(대부분 150) · 60레벨 레이드 하이잘 정상 우두머리 13명마다 275(한 바퀴 3,575) · 레이드 일반 몹은 우호적까지 · 보급관 릴린 스톤쏜·아이사라 나이트메도우(하이잘 산 영원의 정상 70.9, 51.2)",
    "rw": [
+    "우호적: 제작 T1 다리 도안 (아이사라 나이트메도우) · 어깨·손·발 도안 단계는 Method에도 아직 「?」",
     "매우 존경: Rousing Seed Pod (10골드)",
     "확고한 동맹: 휘장 (25골드)",
-    "제작 T1(어깨·손·다리·발) 만들 때 이 평판이 필요해요"
+    "유산 재능 「외교관」이 있으면 10% 더 받아요"
    ],
    "u": "https://www.method.gg/wow-forever/guardians-of-hyjal-reputation-guide-and-all-item-rewards-in-wow-forever",
-   "d": "2026-12-10"
+   "d": "2026-12-17"
   }
  },
  "src": {
@@ -7367,7 +7796,7 @@
    },
    "paladin/protection": {
     "u": "https://www.method.gg/wow-forever/class-guides/protection-paladin/bis-gear-and-stats",
-    "d": "2026-12-01",
+    "d": "2026-12-19",
     "by": "Method",
     "p": "방어 숙련 440(치명타 안 맞기) > 체력 > 근접 적중 8% > 숙련 > 주문력 > 방패 막기 > 치명타 > 방패 피해 흡수량",
     "g": {
@@ -7467,9 +7896,9 @@
      ],
      [
       "한손",
-      871,
-      "Flurry Axe",
-      "월드 드랍 (경매장)"
+      22383,
+      "Sageblade",
+      "대장기술 · 귀속 착용 시(경매장)"
      ],
      [
       "방패",
@@ -7488,7 +7917,112 @@
      "회피+무기 막기+방패 막기 합이 102.4%면 강타(크러싱)를 안 맞아요"
     ],
     "tb": "레이드 전 BiS",
-    "wip": 1
+    "wip": 0,
+    "rb": [
+     [
+      "머리",
+      280937,
+      "Justice Greathelm",
+      "오닉시아의 둥지 · 오닉시아"
+     ],
+     [
+      "목",
+      278323,
+      "Great Bear's Mark",
+      "하이잘 정상 · 장로 민데렐"
+     ],
+     [
+      "어깨",
+      280929,
+      "Justice Spaulders",
+      "하이잘 정상 · 귀신 들린 카스리스"
+     ],
+     [
+      "등",
+      278446,
+      "Cloak of the Verdant Conclave",
+      "하이잘 정상 · 가시 의회"
+     ],
+     [
+      "가슴",
+      280928,
+      "Justice Breastplate",
+      "하이잘 정상 · 야생왕"
+     ],
+     [
+      "손목",
+      278507,
+      "Dream Prison Shackles",
+      "하이잘 정상 · 꿈결속자 니투스"
+     ],
+     [
+      "손",
+      280938,
+      "Justice Handguards",
+      "지하굴 · 라부스와 달리사"
+     ],
+     [
+      "허리",
+      278240,
+      "Rootbound Girdle",
+      "하이잘 정상 · 부패의 고대정령"
+     ],
+     [
+      "다리",
+      280940,
+      "Justice Legguards",
+      "지하굴 · 소냐 다크할로우"
+     ],
+     [
+      "발",
+      280939,
+      "Justice Sabatons",
+      "하이잘 정상 · 추적자 스틸윈드"
+     ],
+     [
+      "반지",
+      275984,
+      "Warden's Signet of Vigilance",
+      "감시자 확고한 동맹"
+     ],
+     [
+      "반지",
+      278927,
+      "Purified Loop",
+      "지하굴 · 슬픔의 샘"
+     ],
+     [
+      "장신구",
+      272440,
+      "Defender's Grip Stabilizer",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 125개"
+     ],
+     [
+      "장신구",
+      20512,
+      "Sanctified Orb",
+      "퀘스트 · 서부 역병지대"
+     ],
+     [
+      "한손",
+      22383,
+      "Sageblade",
+      "대장기술 · 귀속 착용 시(경매장)"
+     ],
+     [
+      "방패",
+      278216,
+      "Bulwark of Lost Seasons",
+      "하이잘 정상 · 부패의 고대정령"
+     ],
+     [
+      "성서",
+      272435,
+      "Libram of Law",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 50개"
+     ]
+    ],
+    "rbt": "Phase 1 Raid BiS — Method 12/19 (작성 중 표시) · T1 칸은 Justice 세트(증표로 바꿈)"
    },
    "paladin/retribution": {
     "u": "https://www.method.gg/wow-forever/class-guides/retribution-paladin/bis-gear-and-stats",
@@ -7731,7 +8265,7 @@
    },
    "druid/balance": {
     "u": "https://www.method.gg/wow-forever/class-guides/balance-druid/bis-gear-and-stats",
-    "d": "2026-11-30",
+    "d": "2026-12-23",
     "by": "Method",
     "p": "주문 관통 > 적중 17%까지 > 가속 > 주문력 > 치명타 > 비전 주문력 > 자연 주문력 > 지능 > 5초당 마나 > 정신력",
     "g": {
@@ -7770,9 +8304,9 @@
      ],
      [
       "손목",
-      10147,
-      "Mighty Armsplints of Magic",
-      "월드 드랍 (경매장)"
+      19595,
+      "Dryad's Wrist Bindings",
+      "은빛날개 파수대 확고한 동맹"
      ],
      [
       "손",
@@ -7806,9 +8340,10 @@
      ],
      [
       "반지",
-      272406,
-      "Channeler's Ring",
-      "픽스 시직스 상인 · 녹슨 언더마인 레알 75개"
+      12543,
+      "Songstone Of Ironforge",
+      "퀘스트 「The Princess's Surprise」 · 검은바위 나락",
+      "얼라이언스용으로 바꿈 (Method 표는 호드용)"
      ],
      [
       "장신구",
@@ -7825,9 +8360,9 @@
      ],
      [
       "양손",
-      13937,
-      "Headmaster's Charge",
-      "스칼로맨스 · 암흑스승 간들링"
+      20069,
+      "Ironbark Staff",
+      "아라소르 연맹 확고한 동맹"
      ],
      [
       "우상",
@@ -7837,10 +8372,111 @@
      ]
     ],
     "n": [
-     "주문 관통은 처음 5까지는 효과가 없어요 — 6 이상부터"
+     "주문 관통은 처음 5까지는 효과가 없어요 — 6 이상부터",
+     "Feralheart 머리·가슴·손·허리·어깨는 T0.5 여섯 부위를 다 낄 때만 BiS예요 · 없으면 손목은 Feralheart Wraps, 허리는 대마법사의 허리띠",
+     "양손 Ironbark Staff는 Method 표에 호드 평판 번호라 얼라이언스 아라소르 연맹 번호로 넣었어요"
     ],
     "tb": "T0.5 세트",
-    "wip": 1
+    "wip": 0,
+    "rb": [
+     [
+      "머리",
+      278457,
+      "Starsong Circlet",
+      "하이잘 정상 · 가시 의회"
+     ],
+     [
+      "목",
+      278495,
+      "King's Covenant",
+      "하이잘 정상 · 야생왕"
+     ],
+     [
+      "어깨",
+      278946,
+      "Deepburn Mantle",
+      "지하굴 · 움브리노스"
+     ],
+     [
+      "등",
+      278270,
+      "Decayer's Drape",
+      "하이잘 정상 · 부패의 고대정령"
+     ],
+     [
+      "가슴",
+      278307,
+      "Starshaper Vestments",
+      "하이잘 정상 · 아나라 칠윈드"
+     ],
+     [
+      "손목",
+      280208,
+      "Bracers of the Unmade King",
+      "하이잘 정상 · 야생왕"
+     ],
+     [
+      "손",
+      278941,
+      "Songwood Grasps",
+      "지하굴 · 델리나르 송우드"
+     ],
+     [
+      "허리",
+      18405,
+      "Belt of the Archmage",
+      "재봉술"
+     ],
+     [
+      "다리",
+      278414,
+      "Miststalker Leggings",
+      "하이잘 정상 · 늙은 암울잠복자"
+     ],
+     [
+      "발",
+      278274,
+      "Summitrider Footpads",
+      "하이잘 정상 · 실베스트리스 더스크송"
+     ],
+     [
+      "반지",
+      278395,
+      "Band of the Bound Wyrm",
+      "하이잘 정상 · 꿈결속자 니투스"
+     ],
+     [
+      "반지",
+      278981,
+      "Signet of Darkhallow",
+      "지하굴 · 소냐 다크할로우"
+     ],
+     [
+      "장신구",
+      278304,
+      "Prism of Duality",
+      "하이잘 정상 · 아나라 칠윈드"
+     ],
+     [
+      "장신구",
+      272438,
+      "Weakness Analyzer",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 125개"
+     ],
+     [
+      "양손",
+      278229,
+      "Soulrip Staff",
+      "하이잘 정상 · 귀신 들린 카스리스"
+     ],
+     [
+      "우상",
+      272430,
+      "Swarming Idol",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 50개"
+     ]
+    ],
+    "rbt": "Phase 1 Raid BiS — Method 12/23"
    },
    "druid/feral-cat": {
     "u": "https://www.method.gg/wow-forever/class-guides/feral-dps-druid/bis-gear-and-stats",
@@ -8250,7 +8886,8 @@
       "발",
       278522,
       "Footpads Of The Sisterhood",
-      "Method 표엔 아직 출처 없음"
+      "하이잘 정상 · 가시 의회",
+      "Method BiS 표엔 출처가 비어 있어 레이드 전리품 글에서 찾음"
      ],
      [
       "반지",
@@ -10068,7 +10705,7 @@
    },
    "priest/holy": {
     "u": "https://www.method.gg/wow-forever/class-guides/holy-priest/bis-gear-and-stats",
-    "d": "2026-12-02",
+    "d": "2026-12-16",
     "by": "Method",
     "p": "치유량 ≥ 정신력 > 5초당 마나 > 지능 > 체력 > 치명타",
     "g": {},
@@ -10183,120 +10820,7 @@
      ]
     ],
     "n": [
-     "Method 글의 「능력치 우선순위」 칸은 아직 작성 중이라 표 위 설명을 따랐어요"
-    ],
-    "tb": "레이드 전 BiS",
-    "wip": 1
-   },
-   "priest/discipline": {
-    "u": "https://www.icy-veins.com/wow-forever/discipline-priest-healer-pve-gear-best-in-slot",
-    "d": "2026-12-12",
-    "by": "Icy Veins",
-    "p": "치유량 > 5초당 마나 > 지능 > 정신력 > 치명타",
-    "g": {},
-    "r": [
-     [
-      "머리",
-      226947,
-      "Virtuous Crown",
-      "T0.5 퀘스트"
-     ],
-     [
-      "목",
-      1443,
-      "Jeweled Amulet of Cainwyn",
-      "월드 드랍 (경매장)"
-     ],
-     [
-      "어깨",
-      14139,
-      "Mooncloth Shoulders",
-      "재봉술"
-     ],
-     [
-      "등",
-      18510,
-      "Hide of the Wild",
-      "가죽세공"
-     ],
-     [
-      "가슴",
-      226945,
-      "Virtuous Robe",
-      "T0.5 퀘스트"
-     ],
-     [
-      "손목",
-      226949,
-      "Virtuous Bracers",
-      "T0.5 퀘스트"
-     ],
-     [
-      "손",
-      226950,
-      "Virtuous Mitts",
-      "T0.5 퀘스트"
-     ],
-     [
-      "허리",
-      272394,
-      "Penitent's Cinch",
-      "픽스 시직스 상인 (녹슨 언더마인 레알)"
-     ],
-     [
-      "다리",
-      226946,
-      "Virtuous Skirt",
-      "T0.5 퀘스트"
-     ],
-     [
-      "발",
-      226952,
-      "Virtuous Sandals",
-      "T0.5 퀘스트"
-     ],
-     [
-      "반지",
-      22334,
-      "Band of Mending",
-      "스트라솔름 정문 · 다스로한 / 소토스와 자리엔 상자"
-     ],
-     [
-      "반지",
-      16058,
-      "Fordring's Seal",
-      "퀘스트 「In Dreams」"
-     ],
-     [
-      "장신구",
-      18469,
-      "Royal Seal of Eldre'Thalas",
-      "혈투의 전장 퀘스트"
-     ],
-     [
-      "장신구",
-      272439,
-      "Serenity Field",
-      "픽스 시직스 상인 (녹슨 언더마인 레알)"
-     ],
-     [
-      "양손",
-      812,
-      "Glowing Brightwood Staff",
-      "월드 드랍 (경매장)"
-     ],
-     [
-      "마법봉",
-      22254,
-      "Wand of Eternal Light",
-      "검은바위 나락"
-     ]
-    ],
-    "u2": "https://www.icy-veins.com/wow-forever/discipline-priest-healer-pve-stat-priority",
-    "d2": "2026-11-22",
-    "n": [
-     "정신력은 긴 전투에서만 지능보다 나아요",
-     "치유 치명타로 터지는 특성을 쓰면 치명타 값이 올라요"
+     "표에 두 템이 함께 적힌 칸(한손·마법봉)은 첫 템만 넣었어요"
     ],
     "tb": "레이드 전 BiS",
     "wip": 0,
@@ -10311,7 +10835,7 @@
       "목",
       18723,
       "Animated Chain Necklace",
-      "스트라솔름 뒷문(언데드 쪽) · 먹보 람스타인"
+      "스트라솔름 · 먹보 람스타인"
      ],
      [
       "어깨",
@@ -10321,15 +10845,15 @@
      ],
      [
       "등",
-      278317,
-      "Shroud of Vitality",
-      "하이잘 정상 · 장로 민데렐"
+      18510,
+      "Hide of the Wild",
+      "가죽세공 · 귀속 착용 시(경매장)"
      ],
      [
       "가슴",
-      280912,
-      "Robes of Conviction",
-      "하이잘 정상 · 늙은 암울잠복자"
+      14154,
+      "Truefaith Vestments",
+      "재봉술 · 직접 만들기(획득 시 귀속)"
      ],
      [
       "손목",
@@ -10341,7 +10865,7 @@
       "손",
       280913,
       "Handguards of Conviction",
-      "하이잘 정상 · 늙은 암울잠복자"
+      "지하굴 · 라부스와 달리사"
      ],
      [
       "허리",
@@ -10351,15 +10875,15 @@
      ],
      [
       "다리",
-      278448,
-      "Lucid Slumber Leggings",
-      "하이잘 정상 · 꿈결속자 니투스"
+      280915,
+      "Leggings of Conviction",
+      "지하굴 · 소냐 다크할로우"
      ],
      [
       "발",
-      280914,
-      "Boots of Conviction",
-      "재봉술"
+      278501,
+      "Blackthorne Boots",
+      "하이잘 정상 · 장로 민데렐"
      ],
      [
       "반지",
@@ -10369,46 +10893,294 @@
      ],
      [
       "반지",
-      278519,
-      "Votive Ring",
-      "하이잘 정상 · 반달라"
+      275983,
+      "Warden's Signet of Resolve",
+      "감시자 확고한 동맹"
      ],
      [
       "장신구",
-      18371,
-      "Mindtap Talisman",
-      "혈투의 전장 서쪽 · 마술사 칼렌드리스"
+      19288,
+      "Darkmoon Card: Blue Dragon",
+      "다크문 축제 · 카드 묶음 반납"
      ],
      [
       "장신구",
-      272439,
-      "Serenity Field",
-      "픽스 시직스 상인 (녹슨 언더마인 레알)"
+      18469,
+      "Royal Seal of Eldre'Thalas",
+      "퀘스트 「Holy Bologna」 · 혈투의 전장"
      ],
      [
-      "주장비",
-      278664,
-      "Gallowsbough",
-      "지하굴 · 공포직공 칼리스"
+      "양손",
+      266153,
+      "Taldramir, the Whispering Wood",
+      "하이잘 정상 전설 퀘스트 (Undying Leaf 25개)"
      ],
      [
-      "원거리",
-      278667,
-      "Sorrow's Reflection",
-      "지하굴 · 슬픔의 샘"
+      "한손",
+      278551,
+      "Matron's Call",
+      "오닉시아의 둥지 · 오닉시아"
+     ],
+     [
+      "보조장비",
+      19312,
+      "Lei of the Lifegiver",
+      "스톰파이크 경비대 확고한 동맹"
+     ],
+     [
+      "마법봉",
+      278305,
+      "Wand of Pale Light",
+      "하이잘 정상 · 아나라 칠윈드"
      ]
     ],
-    "rbt": "Full Raid Best in Slot — Icy Veins 12/12 추가·12/14 갱신"
+    "rbt": "Phase 1 Raid BiS — Method 12/16"
+   },
+   "priest/discipline": {
+    "u": "https://www.method.gg/wow-forever/class-guides/discipline-priest/bis-gear-and-stats",
+    "d": "2026-12-16",
+    "by": "Method",
+    "p": "치유량 > 지능 ≥ 정신력 ≥ 5초당 마나 > 치명타 > 체력",
+    "g": {},
+    "r": [
+     [
+      "머리",
+      14140,
+      "Mooncloth Circlet",
+      "재봉술 · 귀속 착용 시(경매장)"
+     ],
+     [
+      "목",
+      18723,
+      "Animated Chain Necklace",
+      "스트라솔름 · 먹보 람스타인"
+     ],
+     [
+      "어깨",
+      14139,
+      "Mooncloth Shoulders",
+      "재봉술 · 귀속 착용 시(경매장)"
+     ],
+     [
+      "등",
+      18510,
+      "Hide of the Wild",
+      "가죽세공 · 귀속 착용 시(경매장)"
+     ],
+     [
+      "가슴",
+      14154,
+      "Truefaith Vestments",
+      "재봉술 · 직접 만들기(획득 시 귀속)"
+     ],
+     [
+      "손목",
+      19595,
+      "Dryad's Wrist Bindings",
+      "은빛날개 파수대 확고한 동맹"
+     ],
+     [
+      "손",
+      12554,
+      "Hands of the Exalted Herald",
+      "검은바위 나락 · 공주 모이라 브론즈비어드"
+     ],
+     [
+      "허리",
+      272394,
+      "Penitent's Cinch",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 100개"
+     ],
+     [
+      "다리",
+      18386,
+      "Padre's Trousers",
+      "혈투의 전장 서쪽 · 일샨나 레이븐오크"
+     ],
+     [
+      "발",
+      275609,
+      "Swarmtender's Footpads",
+      "재봉술 · 세나리온 의회 우호 필요, 귀속 착용 시"
+     ],
+     [
+      "반지",
+      275983,
+      "Warden's Signet of Resolve",
+      "감시자 확고한 동맹"
+     ],
+     [
+      "반지",
+      16058,
+      "Fordring's Seal",
+      "퀘스트 「In Dreams」 · 서부 역병지대"
+     ],
+     [
+      "장신구",
+      19288,
+      "Darkmoon Card: Blue Dragon",
+      "다크문 축제 · 카드 묶음 반납"
+     ],
+     [
+      "장신구",
+      18469,
+      "Royal Seal of Eldre'Thalas",
+      "퀘스트 「Holy Bologna」 · 혈투의 전장"
+     ],
+     [
+      "한손",
+      13360,
+      "Gift of the Elven Magi",
+      "스트라솔름 정문 · 십자군사령관 다스로한"
+     ],
+     [
+      "보조장비",
+      19312,
+      "Lei of the Lifegiver",
+      "스톰파이크 경비대 확고한 동맹"
+     ],
+     [
+      "양손",
+      812,
+      "Glowing Brightwood Staff",
+      "월드 드랍 (경매장)"
+     ],
+     [
+      "마법봉",
+      13938,
+      "Bonecreeper Stylus",
+      "스칼로맨스 · 암흑스승 간들링"
+     ]
+    ],
+    "n": [
+     "12/24부터 Method 수양 사제 가이드로 바꿨어요 (그 전엔 Icy Veins)",
+     "「Divine Aegis」 흡수는 60레벨에 1200까지예요",
+     "표에 두 템이 함께 적힌 칸은 첫 템만 넣었어요 — 손목·장신구·한손·마법봉은 다른 템도 비슷해요"
+    ],
+    "tb": "레이드 전 BiS",
+    "wip": 0,
+    "rb": [
+     [
+      "머리",
+      280918,
+      "Halo of Conviction",
+      "오닉시아의 둥지 · 오닉시아"
+     ],
+     [
+      "목",
+      18723,
+      "Animated Chain Necklace",
+      "스트라솔름 · 먹보 람스타인"
+     ],
+     [
+      "어깨",
+      280917,
+      "Pauldrons of Conviction",
+      "하이잘 정상 · 귀신 들린 카스리스"
+     ],
+     [
+      "등",
+      18510,
+      "Hide of the Wild",
+      "가죽세공 · 귀속 착용 시(경매장)"
+     ],
+     [
+      "가슴",
+      14154,
+      "Truefaith Vestments",
+      "재봉술 · 직접 만들기(획득 시 귀속)"
+     ],
+     [
+      "손목",
+      278505,
+      "Shackles of Lost Sisters",
+      "하이잘 정상 · 귀신 들린 카스리스"
+     ],
+     [
+      "손",
+      280913,
+      "Handguards of Conviction",
+      "지하굴 · 라부스와 달리사"
+     ],
+     [
+      "허리",
+      278272,
+      "Belt of Restorative Gales",
+      "하이잘 정상 · 실베스트리스 더스크송"
+     ],
+     [
+      "다리",
+      280915,
+      "Leggings of Conviction",
+      "지하굴 · 소냐 다크할로우"
+     ],
+     [
+      "발",
+      280914,
+      "Boots of Conviction",
+      "하이잘 정상 · 추적자 스틸윈드"
+     ],
+     [
+      "반지",
+      278498,
+      "Astraea's Promise",
+      "하이잘 정상 · 잃어버린 시간의 대대"
+     ],
+     [
+      "반지",
+      275983,
+      "Warden's Signet of Resolve",
+      "감시자 확고한 동맹"
+     ],
+     [
+      "장신구",
+      19288,
+      "Darkmoon Card: Blue Dragon",
+      "다크문 축제 · 카드 묶음 반납"
+     ],
+     [
+      "장신구",
+      18469,
+      "Royal Seal of Eldre'Thalas",
+      "퀘스트 「Holy Bologna」 · 혈투의 전장"
+     ],
+     [
+      "양손",
+      266153,
+      "Taldramir, the Whispering Wood",
+      "하이잘 정상 전설 퀘스트 (Undying Leaf 25개)"
+     ],
+     [
+      "한손",
+      278551,
+      "Matron's Call",
+      "오닉시아의 둥지 · 오닉시아"
+     ],
+     [
+      "보조장비",
+      19312,
+      "Lei of the Lifegiver",
+      "스톰파이크 경비대 확고한 동맹"
+     ],
+     [
+      "마법봉",
+      278305,
+      "Wand of Pale Light",
+      "하이잘 정상 · 아나라 칠윈드"
+     ]
+    ],
+    "rbt": "Phase 1 Raid BiS — Method 12/16"
    }
   },
   "ko": {
+   "21997": "무용의 흉갑",
+   "22084": "고결의 덧신",
    "20214": "의식의 송곳니",
    "22097": "우레의 코이프",
    "22101": "우레의 어깨갑옷",
    "22102": "우레의 조끼",
    "22095": "우레의 손목띠",
    "22099": "우레의 건틀릿",
-   "227019": "우레의 어깨덮개",
    "227808": "단단한 나무구렁 어깨덧옷",
    "22747": "수색병의 비단 다리보호구"
   },

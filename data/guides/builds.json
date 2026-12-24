@@ -981,7 +981,7 @@
   }
  },
  "priest/discipline": {
-  "src": "Icy Veins 수양 사제 「The Mitigation Machine」 31/20/0 (icy-veins.com, 2026-12-22 확인) — 레벨 순서는 forg를 두고 바꿔 찍음",
+  "src": "Method 수양 사제 「Deep Disc Priest」 31/20/0 (method.gg, 2026-12-16 글, 12/24 읽음) — 신성 20점은 글대로, 수양 쪽 「내면의 집중」·「명상」은 글이 이름을 안 적어 그 전 Icy Veins 빌드대로 둠 · 레벨 순서는 forg를 두고 바꿔 찍음",
   "final": {
    "discipline-twin-disciplines": 5,
    "discipline-mental-strength": 5,
@@ -994,13 +994,12 @@
    "discipline-renewed-hope": 5,
    "discipline-divine-aegis": 3,
    "discipline-power-infusion": 1,
-   "holy-twilight-focus": 3,
    "holy-holy-specialization": 5,
    "holy-divine-fury": 5,
-   "holy-holy-nova": 1,
    "holy-inspiration": 3,
-   "holy-holy-reach": 1,
-   "holy-searing-light": 2
+   "holy-improved-healing": 3,
+   "holy-improved-renew": 3,
+   "holy-holy-binding": 1
   }
  },
  "priest/holy": {
