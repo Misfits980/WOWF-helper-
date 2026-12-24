@@ -263,8 +263,9 @@ function dbFix(o){if(!isMap(o)||!Array.isArray(o.list))return null;
     o.list.forEach((c,i)=>{const k=K[i];if(!k)return;const n=c.notes;if(k[0])for(const id in k[0])if(typeof k[0][id]==='string'&&hasK(n.q,id))n.q[id]=k[0][id];if(k[1])n.p.forEach((x,j)=>{if(x&&typeof k[1][j]==='string')x.t=k[1][j]})})}
   o.list=o.list.filter(c=>{if(!isMap(c)||!c.id||!hasK(CINFO,c.cls))return false;
     c.id=String(c.id);if(c.name!=null&&typeof c.name!=='string')c.name=typeof c.name==='object'?'':String(c.name);if(!RACES.some(r=>r[0]===c.race))c.race='human';
-    if(typeof c.lv!=='number'||!(c.lv>=1&&c.lv<=60))c.lv=Math.max(1,Math.min(60,parseInt(c.lv)||1));if(typeof c._t!=='number')delete c._t;
-    C_OBJ.forEach(k=>{if(k in c&&!isMap(c[k]))delete c[k]});C_ARR.forEach(k=>{if(k in c&&!Array.isArray(c[k]))delete c[k];else if(c[k])c[k]=c[k].filter(x=>x!=null)});if(!c.eq)c.eq={};
+    if(typeof c.lv!=='number'||!(c.lv>=1&&c.lv<=60))c.lv=Math.max(1,Math.min(60,parseInt(c.lv)||1));if(typeof c._t!=='number')delete c._t;if(typeof c.armTs==='string')c.armTs=c.armTs.replace(/”/g,'"');/* 전투정보실 특성 견줄 글(그리지 않음)은 따옴표가 든 채로 — 바뀌면 직접 고친 특성이 다시 덮임 */
+    /* 모양이 틀린 칸은 비우고 그 칸의 고친 시각도 지움 · _cut: 다음에 맞출 때 다른 기기의 멀쩡한 기록이 이기게(비운 칸이 이겨서 다른 기기 것까지 지우지 않게) */const cut=k=>{if(c[k]!=null){c._cut=1;if(isMap(c._f))for(const q in c._f)if(q==='*'||q===k||q.startsWith(k+'.'))delete c._f[q]}delete c[k]};
+    C_OBJ.forEach(k=>{if(k in c&&!isMap(c[k])&&!(c[k]===null&&k.startsWith('tal')))cut(k)});C_ARR.forEach(k=>{if(k in c&&!Array.isArray(c[k]))cut(k);else if(c[k])c[k]=c[k].filter(x=>x!=null)});if(!c.eq)c.eq={};
     if(c.notes){if(!isMap(c.notes.q))delete c.notes.q;['p','x'].forEach(k=>{if(k in c.notes&&!Array.isArray(c.notes[k]))delete c.notes[k]});if(c.notes.p)c.notes.p=c.notes.p.filter(isMap)}
     if(c.jl)c.jl=c.jl.filter(isMap);if(c._f)for(const k in c._f)if(typeof c._f[k]!=='number')delete c._f[k];return true});
   DB_OBJ.forEach(k=>{if(k in o&&!isMap(o[k]))delete o[k]});if('ent' in o)if(Array.isArray(o.ent))o.ent=o.ent.filter(isMap);else delete o.ent;
@@ -272,7 +273,7 @@ function dbFix(o){if(!isMap(o)||!Array.isArray(o.list))return null;
 /* LASTJS: 마지막으로 저장된 글(고친 칸 찾기·되돌리기용) · 못 읽은 기록은 KEY+'_bad'에 원본 그대로 둠 — 예전엔 빈 기록이 그 위에 저장돼 영영 사라졌음 */
 let LASTJS=null;
 let DB=(()=>{let s=null;try{s=localStorage.getItem(KEY)||(PVP&&!QA?localStorage.getItem('wowf2'):null)}catch(e){}
-  if(s){let o=null;try{o=JSON.parse(s)}catch(e){}const n0=o&&Array.isArray(o.list)?o.list.length:-1,r=dbFix(o);if(!r||r.list.length<n0)try{localStorage.setItem(KEY+'_bad',s)}catch(e){}if(r){LASTJS=s;return r}}
+  if(s){let o=null;try{o=JSON.parse(s)}catch(e){}const n0=o&&Array.isArray(o.list)?o.list.length:-1,r=dbFix(o);if(!r||r.list.length<n0)try{localStorage.setItem(KEY+'_bad',s)}catch(e){}if(r){LASTJS=JSON.stringify(r);return r}}
   return QA?QA_DB():{cur:null,list:[]}})();
 const badRec=()=>{try{return localStorage.getItem(KEY+'_bad')||''}catch(e){return ''}};
 const badBox=k=>badRec()?'<div class="'+(k||'')+'card"><h3>⚠ 읽지 못한 예전 기록이 있어요</h3><p class="note">저장된 기록이 깨져서 다 읽지 못했어요. 원본은 지우지 않고 이 기기에 따로 뒀어요. 기기 연동을 쓰고 있었다면 다른 기기 기록을 다시 가져와요.</p><div class="bkb"><button class="btn sm" data-a="badcp">📋 원본 복사</button><button class="btn sm ghost" data-a="baddel">안내 지우기</button></div></div>':'';
@@ -290,7 +291,7 @@ function lookOff(){if(!LOOK)return;LOOK=0;DB.list=[];DB.cur=null;ui.sheet=null;u
 const LOOKX=/^(imp|impgo|bkin|bkout|bklink|bkpend|sy[a-z]+|fsload|fspick|armlink|armrq)$/;
 let SAVE_ERR=0;const saveRaw=()=>{if(LOOK)return;try{const js=JSON.stringify(DB);localStorage.setItem(KEY,js);LASTJS=js}catch(e){/* 저장 공간이 모자라면 조용히 실패해 새로고침하면 사라졌음 */SAVE_ERR=Date.now();try{toast('저장 공간이 모자라 저장하지 못했어요')}catch(_){}}};
 /* 다른 탭·창에서 저장하면 이 탭 기록도 그걸로 바꿈 — 예전엔 먼저 열려 있던 탭이 저장하면서 다른 탭에서 바꾼 레벨·찜을 덮고 지운 캐릭터를 되살림 · 보고 있던 캐릭터는 그대로 */
-addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{const o=dbFix(JSON.parse(e.newValue));if(!o)return;if(LOOK){if(!o.list.length)return;LOOK=0;ui.sheet=null}const cur=DB.cur;DB=o;LASTJS=e.newValue;
+addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{const o=dbFix(JSON.parse(e.newValue));if(!o)return;if(LOOK){if(!o.list.length)return;LOOK=0;ui.sheet=null}const cur=DB.cur;DB=o;LASTJS=JSON.stringify(o);
   if(cur&&DB.list.some(x=>x.id===cur))DB.cur=cur;else if(!DB.list.some(x=>x.id===DB.cur))DB.cur=DB.list[0]?DB.list[0].id:null;stRe()}catch(_){}});
 /* 입력 중(이름·백업 코드·메모 등)이면 칸에서 나온 뒤에 다시 그림 — 쓰던 글이 지워지지 않게 */
 function stRe(){if(document.querySelector('input:focus,textarea:focus')){if(!stRe.w){stRe.w=1;document.addEventListener('focusout',()=>setTimeout(()=>{stRe.w=0;stRe()},0),{once:true})}return}rerender(true)}
@@ -300,7 +301,7 @@ const save=()=>{const c=DB.list.find(x=>x.id===DB.cur);if(c)ftStamp(c);saveRaw()
    예전엔 캐릭터를 통째로 비교해 늦게 고친 기기가 이겼음 → 폰에서 퀘스트 하나만 눌러도 그 사이 PC에서 바꾼 장비가 옛것으로 돌아갔고,
    끝낸 퀘스트는 두 기기 것을 더하기만 해서 「끝냄」을 빼도 되살아났음. 이제 고친 칸만 시각을 적어 두고 합칠 때 칸마다 늦은 쪽을 씀(ftFold).
    바뀐 칸은 마지막으로 저장한 글(LASTJS)과 견줘 찾음 · 시각은 늘 앞으로만(시계가 빠른 기기가 고친 뒤에 고쳐도 이기게) */
-const FT_NO=new Set('id _t _f jl gl notes fxT fxQ bag bank gold rep repT repSrc ql qp xp sess imported fsT fsName fsRedo realm seenLv arm armAt armG armTs'.split(' ')),FT_SET=new Set(['mq','dq','fq']);
+const FT_NO=new Set('id _t _f _cut jl gl notes fxT fxQ bag bank gold rep repT repSrc ql qp xp sess imported fsT fsName fsRedo realm seenLv arm armAt armG armTs'.split(' ')),FT_SET=new Set(['mq','dq','fq']);
 function ftStamp(c){const t=c._t=Math.max(Date.now(),(c._t||0)+1);let p=null;try{p=(JSON.parse(LASTJS||'null')||{list:[]}).list.find(x=>x&&x.id===c.id)}catch(e){}if(!p)return;
   const F=isMap(c._f)?c._f:{},J=v=>JSON.stringify(v);
   for(const k of new Set([...Object.keys(p),...Object.keys(c)])){if(FT_NO.has(k))continue;const a=p[k],b=c[k];if(a===b)continue;
@@ -400,7 +401,7 @@ function syFold0(w,o){let ch=false;
 const gameNm=c=>String((c&&(c.fsName||c.name))||'').trim();
 const syNm=c=>{const n=gameNm(c).toLowerCase();return n?n+'|'+((c&&c.cls)||''):''};
 /* 합칠 때 남는 쪽(w)에 없는 기기 저장 자료를 지워지는 쪽(o)에서 채움 — 메모·퀘스트 체크 등은 syFold, 그 밖의 칸(종족·찜·계획 등)은 비었거나 없는 것만 */
-const CF_SKIP=new Set(['id','name','_t','_f','dk','notes','jl','mq','dq','fq','fxT','fxQ']);
+const CF_SKIP=new Set(['id','name','_t','_f','_cut','dk','notes','jl','mq','dq','fq','fxT','fxQ']);
 const isObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
 function charFill(w,o){let ch=false;for(const k of Object.keys(o)){if(CF_SKIP.has(k)||SY_IMP.includes(k)||(k==='gl'&&(w.fxT||0)!==(o.fxT||0)))continue;const a=w[k],b=o[k];if(b==null)continue;
     if(a==null||a===''||(Array.isArray(a)&&!a.length&&Array.isArray(b)&&b.length)||(isObj(a)&&!Object.keys(a).length&&isObj(b))){w[k]=JSON.parse(JSON.stringify(b));ch=ch||JSON.stringify(a)!==JSON.stringify(b);continue}
@@ -425,11 +426,11 @@ function charDedupNow(){if(!Array.isArray(DB.list))return 0;DB.del=DB.del||{};co
 function gameChars(){const m=new Map(),out=[];(DB.list||[]).forEach(c=>{if(!c)return;const k=syNm(c);if(!k){out.push(c);return}const k2=k+'|'+(c.realm||'');const o=m.get(k2);if(!o){m.set(k2,c);out.push(c)}else if(impT(c)>impT(o)){out[out.indexOf(o)]=c;m.set(k2,c)}});return out}
 function syMerge(R,join){if(!R||!Array.isArray(R.list))return {local:false,remote:false};
   const del=Object.assign({},DB.del||{});for(const k in R.del||{})del[k]=Math.max(del[k]||0,R.del[k]);
-  const rm={};R.list.forEach(x=>{rm[x.id]=x});const out=[];let local=false,remote=false;const seen=new Set();
+  /* 읽다가 칸을 비운 기록(_cut, dbFix)은 더 오래된 것으로 침 */const tt=x=>x._cut?0:x._t||0;const rm={};R.list.forEach(x=>{rm[x.id]=x});const out=[];let local=false,remote=false;const seen=new Set();
   DB.list.forEach(l=>{seen.add(l.id);const r=rm[l.id];
-    if(r&&(r._t||0)>(l._t||0)){const w=JSON.parse(JSON.stringify(r));if(syFold(w,l))remote=true;out.push(w);local=true}
-    else{const ch=!!r&&syFold(l,r);out.push(l);if(ch)local=true;/* 부캐는 PC 자동 맞춤으로 가방·골드가 바뀌어도 _t 가 그대로라, 게임에서 더 늦게 불러왔으면(impT) 그것도 올릴 것 */if(!r||(l._t||0)>(r._t||0)||ch||impT(l)>impT(r)||syFold(JSON.parse(JSON.stringify(r)),l)/* 지난번에 합친 것을 못 올렸으면 다시 */)remote=true}});
-  R.list.forEach(r=>{if(!seen.has(r.id)){out.push(r);local=true}});
+    if(r&&(tt(r)>tt(l)||(l._cut&&!r._cut))){const w=JSON.parse(JSON.stringify(r));if(syFold(w,l))remote=true;out.push(w);local=true}
+    else{const ch=!!r&&syFold(l,r);out.push(l);if(ch)local=true;if(r&&r._cut||l._cut){delete l._cut;local=remote=true}/* 부캐는 PC 자동 맞춤으로 가방·골드가 바뀌어도 _t 가 그대로라, 게임에서 더 늦게 불러왔으면(impT) 그것도 올릴 것 */if(!r||(l._t||0)>(r._t||0)||ch||impT(l)>impT(r)||syFold(JSON.parse(JSON.stringify(r)),l)/* 지난번에 합친 것을 못 올렸으면 다시 */)remote=true}});
+  R.list.forEach(r=>{if(!seen.has(r.id)){delete r._cut;out.push(r);local=true}});
   out.forEach(c=>{if(c&&typeof c.lv!=='number')c.lv=Math.max(1,Math.min(60,parseInt(c.lv)||1))});
   let list=out.filter(x=>{const dd=del[x.id];if(dd&&dd>=(x._t||0)){if(rm[x.id])remote=true;if(DB.list.some(y=>y.id===x.id))local=true;return false}return true});
   /* 같은 게임 캐릭터가 두 기기에서 따로 만들어졌거나, 부캐 알림으로 하나 더 생겼으면 하나로(charDedup) */
