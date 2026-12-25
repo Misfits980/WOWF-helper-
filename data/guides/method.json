@@ -1,6 +1,6 @@
 {
  "_": "Method(method.gg) 와우 포에버 가이드를 우리 말로 정리 — 원문 복사 없이 사실만, 항목마다 Method 링크. 2026-12-11 읽음. 고칠 때는 /mnt/project-files/wowf-method/tools/make_method.py 로 다시 만듦. 매주 확인: pages 의 날짜와 Method 「Last Updated」 비교",
- "read": "2026-12-17",
+ "read": "2026-12-25",
  "pages": [
   [
    "hub",
@@ -7917,13 +7917,14 @@
      "회피+무기 막기+방패 막기 합이 102.4%면 강타(크러싱)를 안 맞아요"
     ],
     "tb": "레이드 전 BiS",
-    "wip": 0,
+    "wip": 1,
     "rb": [
      [
       "머리",
       280937,
       "Justice Greathelm",
-      "오닉시아의 둥지 · 오닉시아"
+      "오닉시아의 둥지 · 오닉시아",
+      "T1 증표 「Corrupted Helm of the Sentinel」로 바꿔요"
      ],
      [
       "목",
@@ -7935,19 +7936,22 @@
       "어깨",
       280929,
       "Justice Spaulders",
-      "하이잘 정상 · 귀신 들린 카스리스"
+      "하이잘 정상 · 귀신 들린 카스리스",
+      "T1 증표 「Corrupted Pauldrons of the Sentinel」로 바꿔요"
      ],
      [
       "등",
       278446,
       "Cloak of the Verdant Conclave",
-      "하이잘 정상 · 가시 의회"
+      "하이잘 정상 · 가시 의회",
+      "Method 장비표엔 녹슨 언더마인 레알 상인으로 적혀 있지만 전리품 글은 가시 의회예요"
      ],
      [
       "가슴",
       280928,
       "Justice Breastplate",
-      "하이잘 정상 · 야생왕"
+      "하이잘 정상 · 야생왕",
+      "T1 증표 「Corrupted Chestguard of the Sentinel」로 바꿔요"
      ],
      [
       "손목",
@@ -7959,7 +7963,8 @@
       "손",
       280938,
       "Justice Handguards",
-      "지하굴 · 라부스와 달리사"
+      "지하굴 · 라부스와 달리사",
+      "T1 증표 「Corrupted Gloves of the Sentinel」로 바꿔요"
      ],
      [
       "허리",
@@ -7971,13 +7976,15 @@
       "다리",
       280940,
       "Justice Legguards",
-      "지하굴 · 소냐 다크할로우"
+      "지하굴 · 소냐 다크할로우",
+      "T1 증표 「Corrupted Leggings of the Sentinel」로 바꿔요"
      ],
      [
       "발",
       280939,
       "Justice Sabatons",
-      "하이잘 정상 · 추적자 스틸윈드"
+      "하이잘 정상 · 추적자 스틸윈드",
+      "T1 증표 「Corrupted Boots of the Sentinel」로 바꿔요"
      ],
      [
       "반지",
@@ -10829,19 +10836,21 @@
       "머리",
       280918,
       "Halo of Conviction",
-      "오닉시아의 둥지 · 오닉시아"
+      "오닉시아의 둥지 · 오닉시아",
+      "T1 증표 「Corrupted Helm of the Sentinel」로 바꿔요"
      ],
      [
       "목",
       18723,
       "Animated Chain Necklace",
-      "스트라솔름 · 먹보 람스타인"
+      "스트라솔름 뒷문(언데드 쪽) · 먹보 람스타인"
      ],
      [
       "어깨",
       280917,
       "Pauldrons of Conviction",
-      "하이잘 정상 · 귀신 들린 카스리스"
+      "하이잘 정상 · 귀신 들린 카스리스",
+      "T1 증표 「Corrupted Pauldrons of the Sentinel」로 바꿔요 · 재봉술로도 만들어요"
      ],
      [
       "등",
@@ -10865,7 +10874,8 @@
       "손",
       280913,
       "Handguards of Conviction",
-      "지하굴 · 라부스와 달리사"
+      "지하굴 · 라부스와 달리사",
+      "T1 증표 「Corrupted Gloves of the Sentinel」로 바꿔요 · 재봉술로도 만들어요"
      ],
      [
       "허리",
@@ -10877,7 +10887,8 @@
       "다리",
       280915,
       "Leggings of Conviction",
-      "지하굴 · 소냐 다크할로우"
+      "지하굴 · 소냐 다크할로우",
+      "T1 증표 「Corrupted Leggings of the Sentinel」로 바꿔요 · 재봉술로도 만들어요"
      ],
      [
       "발",
@@ -10922,6 +10933,12 @@
       "오닉시아의 둥지 · 오닉시아"
      ],
      [
+      "한손",
+      278223,
+      "Fang of the Forlorn",
+      "하이잘 정상 · 장로 민데렐"
+     ],
+     [
       "보조장비",
       19312,
       "Lei of the Lifegiver",
@@ -10932,6 +10949,12 @@
       278305,
       "Wand of Pale Light",
       "하이잘 정상 · 아나라 칠윈드"
+     ],
+     [
+      "마법봉",
+      278667,
+      "Sorrow's Reflection",
+      "지하굴 · 슬픔의 샘"
      ]
     ],
     "rbt": "Phase 1 Raid BiS — Method 12/16"
@@ -11064,19 +11087,21 @@
       "머리",
       280918,
       "Halo of Conviction",
-      "오닉시아의 둥지 · 오닉시아"
+      "오닉시아의 둥지 · 오닉시아",
+      "T1 증표 「Corrupted Helm of the Sentinel」로 바꿔요"
      ],
      [
       "목",
       18723,
       "Animated Chain Necklace",
-      "스트라솔름 · 먹보 람스타인"
+      "스트라솔름 뒷문(언데드 쪽) · 먹보 람스타인"
      ],
      [
       "어깨",
       280917,
       "Pauldrons of Conviction",
-      "하이잘 정상 · 귀신 들린 카스리스"
+      "하이잘 정상 · 귀신 들린 카스리스",
+      "T1 증표 「Corrupted Pauldrons of the Sentinel」로 바꿔요 · 재봉술로도 만들어요"
      ],
      [
       "등",
@@ -11100,7 +11125,8 @@
       "손",
       280913,
       "Handguards of Conviction",
-      "지하굴 · 라부스와 달리사"
+      "지하굴 · 라부스와 달리사",
+      "T1 증표 「Corrupted Gloves of the Sentinel」로 바꿔요 · 재봉술로도 만들어요"
      ],
      [
       "허리",
@@ -11112,13 +11138,15 @@
       "다리",
       280915,
       "Leggings of Conviction",
-      "지하굴 · 소냐 다크할로우"
+      "지하굴 · 소냐 다크할로우",
+      "T1 증표 「Corrupted Leggings of the Sentinel」로 바꿔요 · 재봉술로도 만들어요"
      ],
      [
       "발",
       280914,
       "Boots of Conviction",
-      "하이잘 정상 · 추적자 스틸윈드"
+      "하이잘 정상 · 추적자 스틸윈드",
+      "T1 증표 「Corrupted Boots of the Sentinel」로 바꿔요 · 재봉술로도 만들어요"
      ],
      [
       "반지",
@@ -11157,6 +11185,12 @@
       "오닉시아의 둥지 · 오닉시아"
      ],
      [
+      "한손",
+      278223,
+      "Fang of the Forlorn",
+      "하이잘 정상 · 장로 민데렐"
+     ],
+     [
       "보조장비",
       19312,
       "Lei of the Lifegiver",
@@ -11167,6 +11201,12 @@
       278305,
       "Wand of Pale Light",
       "하이잘 정상 · 아나라 칠윈드"
+     ],
+     [
+      "마법봉",
+      278667,
+      "Sorrow's Reflection",
+      "지하굴 · 슬픔의 샘"
      ]
     ],
     "rbt": "Phase 1 Raid BiS — Method 12/16"

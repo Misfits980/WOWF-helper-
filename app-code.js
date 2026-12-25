@@ -1,4 +1,4 @@
-/* v80a9fa @12/24 20:14 */
+/* v6f81ef @12/25 14:17 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -11,7 +11,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/24 20:14';
+const BUILD='12/25 14:17';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -1923,7 +1923,7 @@ return _RMQ=M}
 
 const rmCls=(u,c)=>!u||!u.cls||!!(u.cls&(CLS_BIT[c.cls]||0));
 let RMP=null;
-const RM_SKIP=new Set(['t1q','bisPick','setPick2','gcIn','ql','mq','dq','fq','lpos','notes','dgp','qp','dk','trn','xp','rsSkip','pdg','dgpOld','rsPlan','taxi','prepOff','repOn','pfSk','enPlan','pfPlan','legDg','dgRuns','unkL','seenLv','qc','legP','legB','fpk','dgrs','sess','rsBack','rpbd','ms','lib','legC','jl','fsT','fsName','fav','ahH','_dsp','tbud','recMap','plan','lgRoute','frsp','miniStyle','mapStyle','dsAct','amst','_t','gearOn','rmgAdd','imported','armAt','armTs','gold','cmp', 'drole']);
+const RM_SKIP=new Set(['bstd','t1q','bisPick','setPick2','gcIn','ql','mq','dq','fq','lpos','notes','dgp','qp','dk','trn','xp','rsSkip','pdg','dgpOld','rsPlan','taxi','prepOff','repOn','pfSk','enPlan','pfPlan','legDg','dgRuns','unkL','seenLv','qc','legP','legB','fpk','dgrs','sess','rsBack','rpbd','ms','lib','legC','jl','fsT','fsName','fav','ahH','_dsp','tbud','recMap','plan','lgRoute','frsp','miniStyle','mapStyle','dsAct','amst','_t','gearOn','rmgAdd','imported','armAt','armTs','gold','cmp', 'drole']);
 const rmKey=(c,mode)=>JSON.stringify([Object.keys(c).filter(k=>!RM_SKIP.has(k)).sort().map(k=>[k,c[k]]),mode,!!QDB,ITEMS.length,RWD.size,QD.size]);
 function rmPlan(c,mode){const key=rmKey(c,mode);if(RMP&&RMP[0]===key)return RMP[1];
 const UQ=rmUpQ();const byNm=new Map();ITEMS.forEach(i=>{if(i.sl&&!byNm.has(i.nm))byNm.set(i.nm,i)});
@@ -3243,6 +3243,76 @@ return '<li'+(hv?' class="own"':no?' class="far"':'')+'>'+lb+'<span class="krbi"
 const G=[['방어구',['head','shoulder','chest','wrist','hands','waist','legs','feet']],['목 · 등 · 반지 · 장신구',['neck','back','ring1','ring2','trink1','trink2']],['무기',['main','off','ranged']]];
 h+=G.map(([t,ks])=>{const R=ks.map(k=>S.e.find(x=>x[0]===k)).filter(Boolean);return R.length?'<h4>'+t+'</h4><ul class="mlist krb simb">'+R.map(row).join('')+'</ul>':''}).join('');
 return h+'<p class="mute src">wowsims 포에버(심스)가 특성마다 넣어 둔 한 벌이에요 · '+esc(SIM.at)+' 기준 · 심스 만든 사람들이 고른 본보기라, 계산기를 돌려 찾은 하나뿐인 정답은 아니에요 · <a href="https://wowsims.com/forever/" target="_blank" rel="noopener">wowsims ↗</a></p>'}
+const BSTG=[['lv','레벨업 중','1~59레벨'],['pre','레이드 전','60 · 프리비스'],['raid','레이드','60 · 1페이즈']];
+const BSRC=[['app','앱 추천'],['method','메소드'],['sim','와우심스'],['wh','와우헤드'],['log','로그 상위권']];
+const BS_MS={'머리':'head','목':'neck','어깨':'shoulder','등':'back','가슴':'chest','손목':'wrist','손':'hands','허리':'waist','다리':'legs','발':'feet','주장비':'main','한손':'main','양손':'main','보조장비':'off','방패':'off','원거리':'ranged','마법봉':'ranged','우상':'ranged','성서':'ranged','토템':'ranged'};
+const BS_WHU={'priest/holy':'https://www.wowhead.com/forever/guide/classes/priest/holy/bis-gear','priest/discipline':'https://www.wowhead.com/forever/guide/classes/priest/discipline/bis-gear'};
+const bsHave=(c,id)=>Object.values(c.eq||{}).map(Number).includes(+id)?'eq':ownedOf(c,+id);
+function bsPick(c){const p=String(c.bstd||'').split('/');let st=BSTG.some(x=>x[0]===p[0])?p[0]:''; if(ui.bslv===c.id&&(c.lv||1)>=60)st='lv';else if(!st||st==='lv'&&(c.lv||1)>=60)st=(c.lv||1)>=58?'pre':'lv';return [st,BSRC.some(x=>x[0]===p[1])?p[1]:'']}
+function bsMeth(rows){const eq={},n={r:0,t:0};(rows||[]).forEach(r=>{let sl=BS_MS[r[0]];if(r[0]==='반지')sl='ring'+Math.min(2,++n.r);else if(r[0]==='장신구')sl='trink'+Math.min(2,++n.t);if(!sl||!r[1])return;(eq[sl]=eq[sl]||[]).push({id:r[1],en:r[2],src:r[3],memo:r[4],k:r[0]})});
+const M=eq.main||[];if(M.some(e=>e.k==='양손')&&M.some(e=>e.k!=='양손')){M.forEach(e=>{e.memo=(e.k==='양손'?'양손 무기':'한손 무기 · 보조 장비와 같이')+(e.memo?' · '+e.memo:'')});if(M[0].k==='양손')(eq.off||[]).forEach(e=>{e.memo='한손 무기와 같이 낄 때'+(e.memo?' · '+e.memo:'')})}return eq}
+function bsSets(c,st,RL,want){const k=c.cls+'/'+c.spec,B=typeof D_METH!=='undefined'&&D_METH.bis,E=B&&B.s&&B.s[k],O={};const ALL=LGL.concat(LGR,['ranged']);
+const one=id=>id&&IT.get(+id)?[{id:+id}]:null,ofEq=q=>{const eq={};ALL.forEach(sl=>{const x=one(q&&q[sl]);if(x)eq[sl]=x});return eq};
+const only60='60레벨 한 벌만 있어요 · 위에서 「레이드 전」을 눌러 보세요';
+if(st==='lv')O.app={ok:1,V:[{n:'',eq:ofEq(RL&&RL.rows.length?recChar(c,RL).eq:c.eq)}],src:'지금 레벨('+(c.lv||1)+')에서 얻을 수 있는 것 가운데 앱 점수가 가장 높은 한 벌이에요 · 「장비」 칸의 추천 장비와 같아요'};
+else if(st==='pre'){const md=ui.ifil||'ok';if(!QDB){qdbLoad();O.app={ok:0,why:'퀘스트 자료를 불러오는 중이에요…'}}else if(want!=='app'&&!(RMP&&RMP[0]===rmKey(c,md))) O.app={ok:1,lazy:1};else{const F=rmPlan(c,md).final;O.app={ok:1,V:[{n:'',eq:ofEq(F)}],src:'앱이 고른 60레벨 목표 한 벌이에요(받기 기준: '+((IFIL.find(x=>x[0]===md)||IFIL[2])[1])+') · 「로드맵」의 60 목표와 같아요'}}}
+else O.app={ok:0,why:'앱 추천은 「레벨업 중」·「레이드 전」에서 봐요 · 레이드 템은 능력치가 아직 다 공개되지 않아 앱이 한 벌을 못 골라요'};
+if(!E)O.method={ok:0,why:'이 특성의 메소드 자료가 아직 없어요'};
+else if(st==='lv')O.method={ok:0,why:'메소드 비스 표는 '+only60};
+else{const by=E.by||'Method',rb=st==='raid';const rows=rb?E.rb:E.r;
+if(!rows||!rows.length)O.method={ok:0,why:by+' 글의 1페이즈 레이드 비스 표가 아직 「작성 중」이에요 · 채워지면 넣을게요',u:E.u,ul:by+' 원문'};
+else O.method={ok:1,V:[{n:'',eq:bsMeth(rows)}],src:by+' 「'+(rb?'1페이즈 레이드 BiS':(E.tb||'레이드 전 BiS'))+'」 표 · '+E.d+' 갱신'+(by==='Method'?'':' (메소드에 글이 없어 대신 씀)'),u:E.u,ul:by+' 원문',wish:['bisw',k+(rb?'|rb':'')]}}
+simLoad();{const L=SIM?simOf(c.cls,c.spec):null;
+if(!SIM)O.sim={ok:0,why:DERR.sim?'심스 자료를 못 받았어요 (인터넷 확인)':'심스 자료를 불러오는 중…'};
+else if(st==='lv')O.sim={ok:0,why:'와우심스는 '+only60};
+else{const W=(L||[]).map((x,i)=>({x,i})).filter(o=>o.x.k===(st==='raid'?'raid':'pre'));
+if(!W.length)O.sim={ok:0,why:!L?'와우심스가 이 특성 계산기를 아직 안 만들었어요':st==='raid'?'와우심스에 이 특성의 레이드 한 벌이 아직 없어요':'와우심스에 이 특성의 레이드 전 한 벌이 없어요'};
+else O.sim={ok:1,V:W.map(o=>{const eq={};o.x.e.forEach(e=>{(eq[e[0]]=eq[e[0]]||[]).push({id:e[1],memo:e[2]?'마부: '+e[2]:''})});return {n:o.x.n,eq,i:o.i}}),src:'wowsims 포에버가 특성마다 넣어 둔 본보기 한 벌 · '+SIM.at+' 기준',u:'https://wowsims.com/forever/',ul:'wowsims',wishF:v=>['simw',k+'|'+v.i]}}}
+{const G=(typeof D_GUIDE!=='undefined'&&D_GUIDE[k])||null;
+if(st!=='lv')O.wh={ok:0,why:'와우헤드 60레벨 비스 표는 아직 앱에 못 넣었어요 · 지금은 「레벨업 중」의 20·30레벨 공략 템만 있어요',u:BS_WHU[k],ul:'와우헤드 비스 글'};
+else if(!G)O.wh={ok:0,why:'이 특성의 와우헤드 레벨업 자료가 없어요'};
+else{const L=c.lv||1,br=L<25&&G['20']?'20':G['30']?'30':'20',w=wOf(c),eq={};const its=(G[br]||[]).map(i=>IT.get(i)).filter(it=>it&&it.ph!=='x'&&usable(it,c,Math.max(L,+br)));
+ALL.forEach(sl=>{const A=its.filter(it=>fits(it,sl,c,Math.max(L,+br))).map(it=>({it,s:sc(it,sl,w,c)})).sort((a,b)=>b.s-a.s).map(x=>({id:x.it.id}));if(A.length)eq[sl]=A});
+['ring','trink'].forEach(p=>{const a=eq[p+'1'];if(a&&a.length>1)eq[p+'2']=a.slice(1).concat(a.slice(0,1));else delete eq[p+'2']});{const m=eq.main&&IT.get(eq.main[0].id);if(m&&m.sl==='2h')delete eq.off}
+O.wh={ok:Object.keys(eq).length>0,why:'와우헤드 공략에 이 특성이 낄 템이 안 적혀 있어요',V:[{n:'',eq}],src:'와우헤드 포에버 직업 공략 「'+br+'레벨 개요」에 나온 템 · 2026-11-13에 모음 · 칸마다 앱 점수 높은 순'+(L>40?' · 와우헤드 레벨업 공략은 30레벨 글까지만 있어요':'')}}}
+wclLoad();{const Q=WCL?wclOf(c.cls,c.spec):null;
+if(!WCL)O.log={ok:0,why:DERR.wcl?'로그 자료를 못 받았어요 (인터넷 확인)':'로그 자료를 불러오는 중…'};
+else if(st!=='raid')O.log={ok:0,why:'로그 상위권은 레이드 기록이라 「레이드」 단계에서 봐요'};
+else if(!Q||!Q.g)O.log={ok:0,why:'이 특성의 로그 자료가 아직 없어요'};
+else{const eq={};ALL.forEach(sl=>{let A=((Q.g||{})[lgWk(sl)]||[]).filter(x=>IT.get(x[0])&&IT.get(x[0]).ph!=='x').map(x=>({id:x[0],pct:x[1]}));if(/2$/.test(sl)&&A.length>1)A=A.slice(1).concat(A.slice(0,1));if(A.length)eq[sl]=A.slice(0,5)});
+O.log={ok:Object.keys(eq).length>0,why:'이 특성의 로그 자료가 아직 없어요',V:[{n:'',eq}],src:'와우로그 레이드 상위권이 칸마다 가장 많이 낀 것(%는 낀 사람 비율) · '+(WCL.at||'')+' 기준 · 자세한 건 특성 탭 「로그 분석」'}}}
+return O}
+function bsNm(id,en){const B=(typeof D_METH!=='undefined'&&D_METH.bis)||{},rk=B.rk&&B.rk[id],r2=typeof D_METH!=='undefined'&&D_METH.raid&&D_METH.raid.ko&&D_METH.raid.ko[id],u=SIM&&SIM.x&&SIM.x[id];
+return {nm:(rk&&rk[0])||(r2&&r2[0])||(B.ko&&B.ko[id])||(u&&u[0])||en||'이름 모르는 템',ic:(rk&&rk[1])||(r2&&r2[1])||'',src:(u&&u[1])||''}}
+function bsRow(c,e,tag){const it=IT.get(+e.id),HV={eq:'✓ 내가 낀 것',bag:'✓ 가방에 있어요',bank:'✓ 은행에 있어요'};
+if(!it){const x=bsNm(e.id,e.en);return '<div class="lgo bsx"><span class="ic q-e" style="background-image:url('+ICO(x.ic||'inv_misc_questionmark')+')"></span>'+'<span class="m"><b>'+esc(x.nm)+'</b><small>'+esc(e.src||x.src||'앱 장비 자료에 아직 없는 템이에요')+'</small></span>'+(tag?'<em class="bst">'+tag+'</em>':'')+'</div>'}
+const hv=bsHave(c,it.id),no=it.ph==='x'?'지금 포에버에선 못 얻어요':isP2(it.id)?'아직 안 열린 2페이즈 템':'';
+return '<button class="lgo" data-a="info" data-k="'+it.id+'">'+itIcon(it)+'<span class="m"><b class="q'+it.q+'">'+esc(it.nm)+'</b><small>'+esc(no||e.src||srcTxt(it,1))+'</small>'+(e.memo?'<small>'+esc(e.memo)+'</small>':'')+(hv?'<small class="up">'+HV[hv]+'</small>':'')+'</span>'+(e.pct?'<em>'+e.pct+'%</em>':tag?'<em class="bst">'+tag+'</em>':'')+'</button>'}
+function bsView(c,RL){const [st,sv]=bsPick(c),O=bsSets(c,st,RL,sv);const sp=specOf(c),cn=(CINFO[c.cls]||[''])[0];
+const def=st==='lv'?['app','wh']:st==='pre'?['method','sim','app']:['method','sim','log'];const src=sv&&O[sv]&&(O[sv].ok||ui.bsx===sv)?sv:(def.find(x=>O[x].ok&&!O[x].lazy)||def[0]);const S=O[src];
+const kk=c.id+'/'+c.spec+'/'+st+'/'+src;if(!ui.bsv||ui.bsv.k!==kk)ui.bsv={k:kk,i:0};const V=S.ok?S.V[Math.min(ui.bsv.i,S.V.length-1)]:null;
+const nOf=o=>o.lazy?'보기':o.ok?Object.keys(o.V[0].eq).length+'칸':/불러오는 중/.test(o.why||'')?'…':'없음';
+let h='<div class="card ktip kmeth krp bsw"><h3>📚 비스 기준 <small class="mute">'+esc((sp?sp.name+' ':'')+cn)+'</small></h3>'
++'<div class="krtab" role="tablist">'+BSTG.map(t=>'<button class="krtb'+(t[0]===st?' on':'')+'" data-a="bsstg" data-k="'+t[0]+'" role="tab" aria-selected="'+(t[0]===st)+'"><span>'+t[2]+'</span><b>'+t[1]+'</b></button>').join('')+'</div>'
++'<div class="chips wr bsc">'+BSRC.map(([id,nm])=>'<button class="chip'+(id===src?' on':'')+(O[id].ok?'':' off')+'" data-a="bssrc" data-k="'+id+'" aria-pressed="'+(id===src)+'">'+nm+' <small>'+nOf(O[id])+'</small></button>').join('')+'</div>'
++'<p class="note bsn">'+{lv:'레벨업 중엔 장비가 금방 바뀌어요. 앱 추천만 따라가도 충분하고, 와우헤드 공략이 짚은 템도 볼 수 있어요.',pre:'60레벨이 되면 레이드 가기 전에 던전·퀘스트·제작으로 맞추는 한 벌(프리비스)이에요. 기준마다 고른 것이 조금씩 달라요.',raid:'레이드에서 얻는 템까지 넣은 한 벌이에요. 새 레이드라 기준마다 자료가 아직 덜 찬 곳이 있어요.'}[st]+' <span class="mute">보기만 하는 칸이라 내 점수·추천은 안 바뀌어요.</span></p>';
+const foot=o=>'<p class="mute src">'+esc(o.src||'')+(o.u?(o.src?' · ':'')+mLink(o.u,(o.ul||'원문')+' ↗'):'')+'</p>';
+if(!V)return h+'<div class="empty-st bse"><b>'+esc(BSRC.find(x=>x[0]===src)[1])+' · '+esc(BSTG.find(x=>x[0]===st)[1])+'</b><br><small>'+esc(S.why||'자료가 없어요')+'</small>'+(S.u?'<br>'+mLink(S.u,(S.ul||'원문')+' ↗'):'')+'</div></div>';
+const ALL=LGL.concat(LGR,['ranged']).filter(sl=>V.eq[sl]);const top=sl=>V.eq[sl]&&V.eq[sl][0];const hvN=ALL.filter(sl=>IT.get(+top(sl).id)&&bsHave(c,top(sl).id)).length;
+const sel=ui.bssl&&V.eq[ui.bssl]?ui.bssl:(ALL.find(sl=>IT.get(+top(sl).id)&&!bsHave(c,top(sl).id))||ALL[0]);
+const cell=sl=>{const e=top(sl);if(!e)return '<span class="lgd none"><span class="ic empty">–</span><small>'+LGKO[sl]+'</small></span>';const it=IT.get(+e.id),x=it?null:bsNm(e.id,e.en),hv=it&&bsHave(c,it.id);
+return '<button class="lgd'+(sel===sl?' on':'')+(hv?' st-same':'')+'" data-a="bsslot" data-k="'+sl+'" aria-pressed="'+(sel===sl)+'" aria-label="'+LGKO[sl]+' '+esc(it?it.nm:x.nm)+(hv?' · 가지고 있어요':'')+'">'+(it?itIcon(it):'<span class="ic q-e" style="background-image:url('+ICO(x.ic||'inv_misc_questionmark')+')"></span>')+(hv?'<i class="ck"></i>':'')+'<small>'+LGKO[sl]+'</small></button>'};
+const snm=BSRC.find(x=>x[0]===src)[1];const me=eqIt(c,sel);
+const oth=BSRC.filter(([id])=>id!==src&&O[id].ok&&!O[id].lazy).map(([id,nm])=>{const o=O[id],v=o.V[id===src?ui.bsv.i:0],e=v.eq[sel]&&v.eq[sel][0];return e?[nm,e]:null}).filter(Boolean);
+const wish=S.wishF?S.wishF(V):S.wish;let wb='';if(wish){const ids=[...new Set(Object.values(V.eq).flat().map(e=>+e.id))] .filter(id=>IT.get(id)&&IT.get(id).ph!=='x'&&!bsHave(c,id)&&!nowBetter(c,IT.get(id),null,1));const allW=ids.length&&ids.every(id=>isWish(c,id));if(ids.length)wb='<button class="btn sm'+(allW?' ghost':'')+' full" data-a="'+wish[0]+'" data-k="'+esc(wish[1])+'">'+(allW?'찜한 '+ids.length+'개 빼기':'⭐ 안 가진 '+ids.length+'개 전부 찜하기')+'</button><p class="note">찜하면 로드맵 「부위별 목표 템」에 들어가요</p>'}
+h+=(S.V.length>1?'<div class="chips wr bsvr">'+S.V.map((v,i)=>'<button class="chip'+(v===V?' on':'')+'" data-a="bsvar" data-k="'+i+'" aria-pressed="'+(v===V)+'">'+esc(v.n)+'</button>').join('')+'</div>':'')
++'<div class="lgc bsd"><div class="lghd"><b class="bsh">'+esc(snm)+' 한 벌'+(V.n?' <small>'+esc(V.n)+'</small>':'')+'</b><span class="lgpill'+(hvN<ALL.length?' go':'')+'">'+(hvN===ALL.length?'다 가졌어요':ALL.length+'칸 중 '+hvN+'칸 가짐')+'</span></div>'
++'<div class="lgdoll"><div class="cl">'+LGL.map(cell).join('')+'</div><div class="md"><h4>'+LGKO[sel]+'</h4><small class="tt">'+esc(snm)+' 기준</small>'+V.eq[sel].slice(0,5).map(e=>bsRow(c,e)).join('')
++(oth.length?'<small class="tt bso">다른 기준은</small>'+oth.map(([nm,e])=>bsRow(c,e,+e.id===+top(sel).id?nm+' · 같아요':nm)).join(''):'')
++'<div class="mine"><small>내가 낀 것</small>'+(me?'<button class="lgo" data-a="info" data-k="'+me.id+'">'+itIcon(me)+'<span class="m"><b class="q'+me.q+'">'+esc(me.nm)+'</b><small>'+esc(srcTxt(me,1))+'</small></span></button>':'<p class="note">비어 있어요</p>')+'</div>'
++'</div><div class="cl">'+LGR.map(cell).join('')+'</div>'+(V.eq.ranged?'<div class="bt">'+cell('ranged')+'</div>':'')+'</div></div>'
++wb+foot(S);
+return h+'</div>'}
 
 const RP_ARM=['천','가죽','사슬','판금'];
 const RP_SLOT8=['머리','어깨','가슴','손목','손','허리','다리','발'];
@@ -4402,17 +4472,26 @@ function idbH(op,val){return new Promise(res=>{try{const r=indexedDB.open(LSK('w
 r.onsuccess=()=>{try{const tx=r.result.transaction('h',op==='get'?'readonly':'readwrite');const st=tx.objectStore('h');const q=op==='get'?st.get('wtf'):op==='del'?st.delete('wtf'):st.put(val,'wtf');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}};r.onerror=()=>res(null)}catch(e){res(null)}})}
 const FS_SKIP=/^(Interface|Data|Cache|Logs|Errors|Screenshots|Fonts|Utils|WebCache|BlizzardBrowser.*|_retail_|_ptr_|_beta_|_xptr_|Textures|Movies|Sounds?)$/i;
 function luaStr(t){return t.replace(/\\(\d{1,3}|.)/g,(m,e)=>/^\d/.test(e)?String.fromCharCode(+e):e==='n'?'\n':e==='t'?'\t':e)}
-async function fsScan(root){const out=[];let seen=0;
-const walk=async(d,path,depth)=>{if(depth>7||seen>30000)return;for await(const [n,e] of d.entries()){seen++;
+async function fsWtf(root){const sub=async(d,n)=>{try{return await d.getDirectoryHandle(n)}catch(e){return null}};
+if(/^WTF$/i.test(root.name||''))return [[root,[root.name]]];
+const out=[];const w=await sub(root,'WTF');if(w)out.push([w,[root.name,'WTF']]);let n0=0;
+for await(const [n,e] of root.entries()){if(++n0>400)break;if(e.kind!=='directory'||FS_SKIP.test(n)||/^WTF$/i.test(n))continue;const x=await sub(e,'WTF');if(x)out.push([x,[root.name,n,'WTF']])}
+return out}
+async function fsScan(root,ab){const out=[];let seen=0;ab=ab||{};
+const walk=async(d,path,depth)=>{if(depth>7||seen>30000||ab.stop)return;for await(const [n,e] of d.entries()){if(ab.stop)return;seen++;
 if(e.kind==='directory'){if(!FS_SKIP.test(n))await walk(e,path.concat(n),depth+1)}
 else if(n==='WowfHelper.lua'&&path[path.length-1]==='SavedVariables'&&path.length>=3&&path[path.length-3]!=='Account'){const f=await e.getFile();const t=await f.text();
 const m=t.match(/\["last"\]\s*=\s*"((?:[^"\\]|\\[\s\S])*)"/);if(m){const code=luaStr(m[1]);if(/^WFH[12];/.test(code)){const F=code.split(';');out.push({name:F[1]||path[path.length-2].split('-')[0],realm:F[2]||'',cls:(F[3]||'').toLowerCase(),code,t:f.lastModified,fh:e})}}}}};
-await walk(root,[root.name],0);return out.sort((a,b)=>b.t-a.t)}
+let W=[];try{W=await fsWtf(root)}catch(e){W=[]}
+if(W.length){for(const [d,p] of W)await walk(d,p,p.length-1)}else await walk(root,[root.name],0);
+return out.sort((a,b)=>b.t-a.t)}
+const fsScanTO=h=>{const ab={};return fsTO(fsScan(h,ab),30000).catch(e=>{ab.stop=true;throw e})};
 
 
 const fsAutoOn=()=>{if(QA)return false;try{return localStorage.getItem('wowf_fsauto')!=='0'}catch(e){return true}};
 
 let fsBusy=false,fsLastChk=0;
+function fsEqT(c){let t=0;const F=c&&c._f;if(F&&typeof F==='object')for(const k in F)if(/^(eq|eqv|tal|tal2|spec|spec2)(\.|$)/.test(k))t=Math.max(t,+F[k]||0);return t}
 function fsNames(c){const A=c&&c.arm&&ARM[c.arm],im=(c&&c.imported)||{};return [...new Set([c.fsName,A&&A.cls===c.cls?A.name:'',im.cls===c.cls?im.nm:'',c.name].map(s=>String(s||'').trim()).filter(Boolean))]}
 function fsFind(c,L,loose){if(!c||!L||!L.length)return null;const okC=y=>!y.cls||!c.cls||y.cls===c.cls;const N=fsNames(c);
 for(const nm of N){const M=L.filter(y=>y.name===nm&&okC(y));const x=M.find(y=>!y.realm||!c.realm||y.realm===c.realm)||(M.length===1?M[0]:null);if(x)return x}
@@ -4440,7 +4519,7 @@ try{let L=ui.fsList;
 if(!L||!L.length||Date.now()-(ui.fsListAt||0)>10*60e3){ const h=await idbH('get');if(!h)return;
 const st=h.queryPermission?await fsTO(h.queryPermission({mode:'read'}),4000):'granted';
 if(st!=='granted'){if(!ui.fsNeed){ui.fsNeed=true;rerender(true)}return}
-L=await fsTO(fsScan(h),30000);ui.fsList=L;ui.fsDir=h.name;ui.fsListAt=Date.now()}
+L=await fsScanTO(h);ui.fsList=L;ui.fsDir=h.name;ui.fsListAt=Date.now()}
 charFix(L);
 const snap=JSON.stringify(DB);const got=[],alt=[],fixed=[];let any=false;const fx=fxDue();
 const ids=[c0.id,...DB.list.filter(y=>y&&y.id!==c0.id).map(y=>y.id)];
@@ -4451,7 +4530,7 @@ if(ft<impT(c)-60e3&&!redo){c.fsT=ft;any=true;continue}
 const t=await fsTO(f.text(),4000);const m=t.match(/\["last"\]\s*=\s*"((?:[^"\\]|\\[\s\S])*)"/);if(!m)continue;
 c=DB.list.find(y=>y.id===id);if(!c)continue;
 const code=luaStr(m[1]);x.code=code;x.t=ft;const P=impParse(code);if(!P||P.name!==nm||impClsBad(P,c)){c.fsT=ft;any=true;continue}
-const cur=id===c0.id,A=ARM[c.arm]; const old=!!(A&&armRepT(A)>ft+10*60e3)||(!cur&&ft<(c._t||0)-60e3);
+const cur=id===c0.id,A=ARM[c.arm]; const old=!!(A&&armRepT(A)>ft+10*60e3)||(!cur&&ft<fsEqT(c)-60e3);
 const S=redo&&!P.cut&&P.done.length?fxSrc(c,P,L,x):[];const mix=!P.cut&&(S.length>0||c.fsRedo===1||(redo&&fxClsQ(c,P)>0));const nq=mix?fxFix(c,P,S):0;
 const lv0=c.lv;const r=impApply(c,P,{eq:!old,sp:false,tl:old?false:undefined,ft});c.fsT=ft;delete c.fsRedo;any=true;if(nm!==c.name)c.fsName=nm;else delete c.fsName;
 if(mix)fixed.push(nm+(nq?'(다른 캐릭터 퀘스트 '+nq+'개 뺌)':''))
@@ -4742,6 +4821,9 @@ if(a==='specfix'){ const two=ui.tab==='gear'&&dspView(c)._dsp===2,key=two?'spec2
 if(a==='specack'){c[ui.tab==='gear'&&dspView(c)._dsp===2?'specAck2':'specAck']=k;save();rerender(true);return}
 if(a==='krsp'){rpKey(c);ui.rp.k=k;rerender(true);return}
 if(a==='krbv'){ui.krbv=k;rerender(true);return}
+if(a==='bsstg'||a==='bssrc'){if(!c)return;const p=bsPick(c);if(a==='bsstg'){p[0]=k;ui.bslv=k==='lv'&&(c.lv||1)>=60?c.id:null}else p[1]=k;ui.bsx=a==='bssrc'?k:null;ui.bssl=null;if(!(a==='bsstg'&&k==='lv'&&(c.lv||1)>=60)){c.bstd=p[0]+'/'+p[1];save()}rerender(true);return}
+if(a==='bsslot'){ui.bssl=k;rerender(true);return}
+if(a==='bsvar'){if(ui.bsv)ui.bsv.i=+k||0;ui.bssl=null;rerender(true);return}
 if(a==='krtb'){ui.krt=k;if(k==='t')try{localStorage.setItem('wfh_t1seen','1')}catch(e){}rerender(true);return}
 if(a==='rlv'){const i=k.indexOf(':');ui.rl=ui.rl||{};ui.rl[k.slice(0,i)]=k.slice(i+1);rerender(true);return}
 if(a==='krcl'){rpKey(c);const S=(D_CLS[k]||{specs:[]}).specs;ui.rp.k=k+'/'+(k===c.cls?c.spec:(S[0]||{}).id);rerender(true);return}
@@ -5211,7 +5293,7 @@ if(t.dataset.c==='gsq'){ui.gsq=t.value;ui.gsf='all';ui.gsn=0;clearTimeout(srchT)
 if(t.dataset.c==='isrch'){ui.isrch=t.value;clearTimeout(srchT);srchT=setTimeout(isrchUpd,250)}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&(e.target.dataset.c==='lv'||e.target.dataset.c==='onb-lv'))e.target.blur()});
 document.addEventListener('keydown',e=>{const t=e.target;if((e.key!=='Enter'&&e.key!==' ')||!t||!t.getAttribute||t.getAttribute('role')!=='button'||!t.dataset||!t.dataset.a||/^(BUTTON|A|INPUT|TEXTAREA|SELECT|SUMMARY)$/.test(t.tagName))return;e.preventDefault();t.click()});
-try{const v=JSON.parse(sessionStorage.getItem(LSK('wfh_view'))||'null');if(v&&['home','gear','quest','dungeon','class','prof','ah'].includes(v.tab)){ui.tab=v.tab;if(v.qmode)ui.qmode=v.qmode;if(typeof v.htab==='string')ui.htab=v.htab;if(typeof v.fvs==='string')ui.fvs=v.fvs;if(v.dr&&typeof v.dr==='object'&&!Array.isArray(v.dr)){const o={};Object.keys(v.dr).forEach(i=>{if(typeof v.dr[i]==='string'&&DG[v.dr[i]])o[i]=v.dr[i]});ui.dgRun=o}if(v.dg&&(v.tab==='dungeon'||(ui.dgRun||{})[(me()||{}).id]===v.dg )){ui.dg=v.dg;if(v.dga)ui.dga=[v.dg,v.dga]}{const c0=me();if(c0&&v.ci===c0.id){if(['up','rm','bag','cmp','fr','raid','ench'].includes(v.gsub))ui.gsub=v.gsub;if(v.dsp==='2')ui.dsp='2';if(['now','60','me'].includes(v.tlv))ui.tlv=v.tlv;if(MC_ORDER.includes(v.mc))ui.mc=v.mc;if(QK.some(x=>x[0]===v.mk))ui.mk=v.mk; if(typeof v.mz==='string'&&v.mz.includes('|'))ui.mz=v.mz;if(['near','now','left','all'].includes(v.mf))ui.mf=v.mf}}NAVW='새로고침 복원';if(v.tab==='quest'||v.tab==='dungeon')qdbLoad();if(v.tab==='dungeon')dggLoad()}}catch(e){}
+try{const v=JSON.parse(sessionStorage.getItem(LSK('wfh_view'))||'null');if(v&&['home','gear','quest','dungeon','class','prof','ah'].includes(v.tab)){ui.tab=v.tab;if(v.qmode)ui.qmode=v.qmode;if(typeof v.htab==='string')ui.htab=v.htab;if(typeof v.fvs==='string')ui.fvs=v.fvs;if(v.dr&&typeof v.dr==='object'&&!Array.isArray(v.dr)){const o={};Object.keys(v.dr).forEach(i=>{if(typeof v.dr[i]==='string'&&DG[v.dr[i]])o[i]=v.dr[i]});ui.dgRun=o}if(v.dg&&(v.tab==='dungeon'||(ui.dgRun||{})[(me()||{}).id]===v.dg )){ui.dg=v.dg;if(v.dga)ui.dga=[v.dg,v.dga]}{const c0=me();if(c0&&v.ci===c0.id){if(['up','rm','bis','bag','cmp','fr','raid','ench'].includes(v.gsub))ui.gsub=v.gsub;if(v.dsp==='2')ui.dsp='2';if(['now','60','me'].includes(v.tlv))ui.tlv=v.tlv;if(MC_ORDER.includes(v.mc))ui.mc=v.mc;if(QK.some(x=>x[0]===v.mk))ui.mk=v.mk; if(typeof v.mz==='string'&&v.mz.includes('|'))ui.mz=v.mz;if(['near','now','left','all'].includes(v.mf))ui.mf=v.mf}}NAVW='새로고침 복원';if(v.tab==='quest'||v.tab==='dungeon')qdbLoad();if(v.tab==='dungeon')dggLoad()}}catch(e){}
 {const go=new URLSearchParams(location.search).get('go');if(go){try{ history.replaceState(null,'',location.pathname+location.search.replace(/([?&])go=[^&#]*&?/,'$1').replace(/[?&]$/,'')+location.hash)}catch(e){}
 if(me()){if(go==='rec'||go==='side'){ui.tab='quest';ui.qmode='rec';ui.sheet=null}else if(go==='gear'){ui.tab='gear';ui.sheet=null}else if(go==='imp'){ui.sheet='imp'}if(ui.tab!=='dungeon')ui.dg=dgRunOf(me())
 if(go==='side')setTimeout(()=>{if(!QDB)qdbLoad();sideOn(true)},400)}}}
@@ -5413,4 +5495,4 @@ document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.datas
 if(/[?&]inbox(=|&|$)/.test(q)||hs){localStorage.setItem(LSK('wfh_repadm'),'1');try{history.replaceState(null,'',location.pathname+q.replace(/([?&])inbox(=[^&#]*)?&?/,'$1').replace(/[?&]$/,'')+(hs?'':location.hash))}catch(e){}
 if(me()&&!ui.onb){jbOpenBox();return}}
 if(jbAdm())setTimeout(()=>jbBoxLoad().then(()=>{jbBadge();const n=jbNewN();if(n&&ui.sheet!=='jbbox')toast('📮 새 제보 '+n+'개 · 맨 아래 제보함에서 봐요')}),2500)}catch(e){}})();
-/*wfh:12c8cbd0*/
+/*wfh:3e0a0228*/
