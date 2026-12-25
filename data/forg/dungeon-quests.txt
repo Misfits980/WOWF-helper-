@@ -21,7 +21,7 @@ Q|ruins-of-lordaeron|95189|alliance|22|15|로데론의 문장||로데론의 문�
 Q|ruins-of-lordaeron|92421|horde|22|15|빛의 정의||모빈 라이트베인 · 언더시티 58.1, 89.5|0|279874,279875||1|
 Q|ruins-of-lordaeron|92401|horde|22|15|두려움에 찬 부탁||타비사 하트위버 · 은빛소나무 숲 44.5, 43.0|0|251485,251486||1|
 Q|ruins-of-lordaeron|95204|horde|22|15|로데론의 문장||로데론의 문장|0|280567|||
-B|wailing-caverns|lord-cobrahn=군주 코브란;lady-anacondra=여군주 아나콘드라;kresh=크레쉬;lord-serpentis=군주 서펜티스;deviate-faerie-dragon=돌연변이 요정용;lord-pythas=군주 피타스;skum=스컴;verdan-the-everliving=영생의 베르단;mutanus-the-devourer=걸신들린 무타누스
+B|wailing-caverns|lord-cobrahn=군주 코브란;kresh=크레쉬;lady-anacondra=여군주 아나콘드라;deviate-faerie-dragon=돌연변이 요정용;lord-pythas=군주 피타스;skum=스컴;lord-serpentis=군주 서펜티스;verdan-the-everliving=영생의 베르단;mutanus-the-devourer=걸신들린 무타누스
 Q|wailing-caverns|914|horde|22|10|송곳니의 드루이드 우두머리||나라 와일드메인 · 썬더 블러프 75.7, 31.6|1|6505,6504,270018||1|item
 Q|wailing-caverns|6981|both|26|15|빛나는 조각||빛나는 조각 · 던전 안|0||||starts
 Q|wailing-caverns|1486|both|17|13|돌연변이 통가죽||날팍 · 입구 앞|0|918,6480|||
@@ -69,13 +69,13 @@ Q|whelgar-excavation|95795|alliance|31|24|습지의 망자||시작 · 던전 안
 Q|whelgar-excavation|98824|alliance|31|24|태고의 분광경||발굴조사단장 웰가르 · 저습지 38.8, 52.4|1|271716,271766,271767||1|
 Q|whelgar-excavation|95737|alliance|31|24|케이틀린을 찾아서||라나 · 잿빛 골짜기 35.0, 48.5|0||||
 Q|whelgar-excavation|95647|alliance|31|24|덤불 속 실종자||케이틀린 그라스만 · 저습지 11.9, 58.8|0||||
-Q|whelgar-excavation|95809|alliance|31|24|갈대로 엮은 마음||시작 · 던전 안|1|280766|||
+Q|whelgar-excavation|95809|alliance|31|24|갈대로 엮은 마음||시작 · 던전 안|1|1710,3827,2459,280766|||
 Q|whelgar-excavation|98815|alliance|28|24|고원 가죽||제임스 할로란 · 저습지 8.6, 55.7|1||||
-Q|whelgar-excavation|95697|horde|31|24|달라지는 입맛||보르스탄 · 오그리마 57.2, 53.3|0|250077,280766,280805||1|
+Q|whelgar-excavation|95697|horde|31|24|달라지는 입맛||보르스탄 · 오그리마 57.2, 53.3|0|280766,280805,250077||1|
 Q|whelgar-excavation|98823|horde|31|24|대지의 메아리||바샤나 룬토템 · 썬더 블러프 71.1, 34.2|1|271719,271766,271767||1|
 Q|whelgar-excavation|95663|horde|31|24|용아귀 소문||자루크 · 아라시 고원 74.5, 35.6|0||||
 Q|whelgar-excavation|95682|horde|31|24|용아귀 열기|발굴 현장 안에 있는 용아귀 군대를 물리친 후, 발견한 것을 가지고 밖에 있는 죽음추적자에게 가야 합니다.|죽음추적자 · 저습지 51.4, 59.2|1|271732,271740||1|
-B|city-of-dalaran|atrexis-the-grave-knight=무덤 기사 아트렉시스;lyn-the-ignored=외면받는 린;arcane-anomaly=비전 변형물;arcanic-enigma=신비한 수수께끼;unstable-sentinel=불안정한 파수꾼;mana-devourer=마나 포식자;fel-ancient=지옥의 고대정령;shade-of-the-archmage=대마법사의 망령
+B|city-of-dalaran|atrexis-the-grave-knight=무덤 기사 아트렉시스;lyn-the-ignored=외면받는 린;arcane-anomaly=비전 변형물;mana-devourer=마나 포식자;fel-ancient=지옥의 고대정령;arcanic-enigma=신비한 수수께끼;unstable-sentinel=불안정한 파수꾼;shade-of-the-archmage=대마법사의 망령
 Q|city-of-dalaran|96986|horde|33|24|무덤 기사||멜리사라 · 힐스브래드 구릉지 62.6, 20.7|0|251963,251965||1|kill
 Q|city-of-dalaran|92489|alliance|33|24|압도적인 힘||고위마술사 안드로매스 · 스톰윈드 48.7, 87.6|0|251962,279849||1|kill
 Q|city-of-dalaran|92458|alliance|33|24|분열의 심장||대마법사 모데라의 환영 · 입구 앞|1|279839,279840,279841||1|item
@@ -104,7 +104,7 @@ Q|gnomeregan|2947|alliance|34|28|반지의 귀환||삐까뻔쩍세척기 5200 ·
 Q|gnomeregan|2949|horde|34|28|반지의 귀환||삐까뻔쩍세척기 5200 · 던전 안|1||||
 Q|gnomeregan|2842|horde|35|20|선임기술자 스쿠티||소빅 · 오그리마 75.5, 25.4|0||||
 Q|gnomeregan|2843|horde|35|20|놈리거어어어언!||스쿠티 · 가시덤불 골짜기 27.6, 77.5|1|9173|||
-B|razorfen-kraul|aggem-thorncurse=저주의가시 아겜;death-speaker-jargba=죽음의예언자 잘그바;roogug=루구그;overlord-ramtusk=대군주 램터스크;razorfen-spearhide=가시덩굴일족 가시근위병;earthcaller-halmgar=대지의주술사 함가르;agathelos-the-raging=흉포한 아가테로스;blind-hunter=눈먼사냥꾼;charlga-razorflank=서슬깃 차를가
+B|razorfen-kraul|roogug=루구그;aggem-thorncurse=저주의가시 아겜;death-speaker-jargba=죽음의예언자 잘그바;overlord-ramtusk=대군주 램터스크;razorfen-spearhide=가시덩굴일족 가시근위병;earthcaller-halmgar=대지의주술사 함가르;agathelos-the-raging=흉포한 아가테로스;blind-hunter=눈먼사냥꾼;charlga-razorflank=서슬깃 차를가
 Q|razorfen-kraul|1101|alliance|34|29|가시덩굴 우리의 대모||팔핀델 웨이워더 · 페랄라스 89.6, 46.6|1|4197,6742,6725||1|item
 Q|razorfen-kraul|1102|horde|34|29|운명의 복수||아울드 스톤스파이어 · 썬더 블러프 36.0, 59.9|0|4197,6742,6725||1|item
 Q|razorfen-kraul|1221|both|26|20|청엽수 줄기||메보크 미지릭스 · 불모의 땅 62.4, 37.6|0|6755|||
@@ -137,7 +137,7 @@ Q|razorfen-downs|6626|both|35|28|악의 무리||미리암 문싱어 · 입구 �
 Q|razorfen-downs|3523|both|37|32|가시덩굴 구릉의 스컬지||벨리스트라즈 · 던전 안|0||||
 Q|razorfen-downs|3525|both|37|32|우상 진화||벨리스트라즈 · 던전 안|1|10710|||
 Q|razorfen-downs|6522|horde|36|28|사악한 동맹||작은 두루마리|0|17039,17042,17043,270054||1|
-B|sm-cathedral|scarlet-commander-mograine=붉은십자군 사령관 모그레인;high-inquisitor-whitemane=종교재판관 화이트메인;high-inquisitor-fairbanks=종교재판관 페어뱅크스
+B|sm-cathedral|high-inquisitor-fairbanks=종교재판관 페어뱅크스;scarlet-commander-mograine=붉은십자군 사령관 모그레인;high-inquisitor-whitemane=종교재판관 화이트메인
 Q|sm-cathedral|1053|alliance|40|34|빛의 이름으로!||경건한 신자 랄레이 · 힐스브래드 구릉지 51.5, 58.4|1|6829,6830,6831,11262||1|kill
 Q|sm-cathedral|1048|horde|42|33|붉은십자군 수도원으로||바리마트라스 · 언더시티 56.3, 92.2|0|6802,6803,10711||1|kill
 B|kroldok-stronghold|slavecrusher-grox=노예파괴자 그록스;twilight-commander-zarmok=황혼의 사령관 자르모크;handler-ashka=전투조련사 아쉬카;nargurk=나르구르크;bossman-toof=두목 투프;overseer-mugg=대군주 머그
@@ -176,7 +176,7 @@ Q|uldaman|2338|horde|42|37|일지 번역||자칼 모스멜드 · 황야의 땅 2
 Q|uldaman|2340|horde|44|37|보석 전달||자칼 모스멜드 · 황야의 땅 2.4, 46.1|1||||
 Q|uldaman|2341|horde|44|37|목걸이 회수 - 3차 시도||드란 드로퍼스 · 오그리마 59.5, 36.6|1|7888|||
 Q|uldaman|2280|horde|47|40|백금 원반||노르간논의 원반 · 던전 안|1||||
-B|zul-farrak|antu-sul=안투술;theka-the-martyr=순교자 데카;witch-doctor-zum-rah=의술사 줌라;nekrum-gutchewer=네크룸 거트츄어;shadowpriest-sezz-ziz=어둠의사제 세즈지즈;sergeant-bly=하사관 블라이;hydromancer-velratha=유체술사 벨라타;gahz-rilla=가즈릴라;chief-ukorz-sandscalp=족장 우코르즈 샌드스칼프;sandarr-dunereaver=산다르 듄리버;zerillis=제릴리스;dustwraith=더스트레이스
+B|zul-farrak|theka-the-martyr=순교자 데카;antu-sul=안투술;witch-doctor-zum-rah=의술사 줌라;nekrum-gutchewer=네크룸 거트츄어;shadowpriest-sezz-ziz=어둠의사제 세즈지즈;sergeant-bly=하사관 블라이;chief-ukorz-sandscalp=족장 우코르즈 샌드스칼프;hydromancer-velratha=유체술사 벨라타;gahz-rilla=가즈릴라;sandarr-dunereaver=산다르 듄리버;zerillis=제릴리스;dustwraith=더스트레이스
 Q|zul-farrak|2991|alliance|47|40|네크룸의 메달||샤디우스 그림섀이드 · 저주받은 땅 66.9, 19.5|1||||item
 Q|zul-farrak|2768|both|47|40|자동 탐사막대||선임기술자 빌지위즐 · 타나리스 52.5, 28.5|0|9533,9534||1|item
 Q|zul-farrak|2846|both|46|40|심연의 티아라||타베사 · 먼지진흙 습지대 46.1, 57.1|0|9527,9531|||item
@@ -187,7 +187,7 @@ Q|zul-farrak|2865|both|45|40|왕쇠똥구리 껍질||트란렉 · 타나리스 5
 Q|zul-farrak|2936|horde|45|40|거미 신||장로 가드린 · 듀로타 56.0, 74.7|1||||
 Q|zul-farrak|3042|both|45|40|트롤 경화제||트렌튼 라이트해머 · 타나리스 51.4, 28.8|0||||
 Q|zul-farrak|2861|both|46|40|타베사의 임무||아나스타샤 하트웰 · 언더시티 85.1, 10.0|0||||
-B|maraudon|noxxion=녹시온;razorlash=칼날채찍;meshlok-the-harvester=정원사 메슬로크;lord-vyletongue=군주 바일텅;celebras-the-cursed=저주받은 셀레브라스;landslide=산사태;tinkerer-gizlock=땜장이 기즐록;rotgrip=썩은아귀;princess-theradras=공주 테라드라스
+B|maraudon|noxxion=녹시온;razorlash=칼날채찍;meshlok-the-harvester=정원사 메슬로크;lord-vyletongue=군주 바일텅;celebras-the-cursed=저주받은 셀레브라스;tinkerer-gizlock=땜장이 기즐록;landslide=산사태;princess-theradras=공주 테라드라스;rotgrip=썩은아귀
 Q|maraudon|7044|both|49|41|마라우돈의 전설||카빈드라 · 잊혀진 땅 31.9, 63.8|0||||item
 Q|maraudon|7046|both|49|41|셀레브라스의 홀||시작 · 던전 안|1|17191|||unlock
 Q|maraudon|7064|horde|51|45|대지와 씨앗의 오염||셀렌드라 · 잊혀진 땅 26.9, 77.7|0|17705,17743,17753||1|kill
@@ -269,7 +269,7 @@ Q|blackrock-depths|4342|alliance|59|50|카란의 이야기||카란 마이트해�
 Q|blackrock-depths|4361|alliance|59|50|나쁜 소식 전달||카란 마이트해머 · 던전 안|1||||
 Q|blackrock-depths|4363|alliance|59|50|브론즈비어드 공주||공주 모이라 브론즈비어드 · 던전 안|1|12543,12548||1|
 Q|blackrock-depths|7604|both|60|60|대장조합 계약서||토륨 대장조합 계약서|0|18592|||
-B|dire-maul-east|pusillin=푸실린;zevrim-thornhoof=제브림 쏜후프;hydrospawn=히드로스폰;lethtendris=레스텐드리스;alzzin-the-wildshaper=칼날바람 알진;isalien=이살리엔
+B|dire-maul-east|pusillin=푸실린;lethtendris=레스텐드리스;hydrospawn=히드로스폰;zevrim-thornhoof=제브림 쏜후프;alzzin-the-wildshaper=칼날바람 알진;isalien=이살리엔
 Q|dire-maul-east|7441|both|58|54|푸실린과 노쇠한 아즈토르딘||아즈토르딘 · 페랄라스 76.9, 37.4|0|18411,18410||1|item
 Q|dire-maul-east|7488|alliance|57|54|레스텐드리스의 그물||라트로니쿠스 문스피어 · 페랄라스 30.4, 46.2|0|18491|||item
 Q|dire-maul-east|7489|horde|57|54|레스텐드리스의 그물||탈로 쏜후프 · 페랄라스 76.2, 43.8|0|18491|||item
@@ -309,13 +309,13 @@ Q|lower-blackrock-spire|4765|alliance|60|57|리지웰에게 가져가기||마야
 Q|lower-blackrock-spire|4769|horde|60|57|비비안 라그레이브와 다크스톤 서판||연금술사 진게 · 언더시티 50.1, 68.0|0||||
 Q|lower-blackrock-spire|4768|horde|60|57|다크스톤 서판||어둠마법사 비비안 라그레이브 · 황야의 땅 2.9, 47.8|0|15860,15861||1|
 Q|lower-blackrock-spire|4866|both|60|55|여왕거미의 독||털보 존 · 불타는 평원 65.0, 23.8|0|15873|||
-B|dire-maul-north|guard-mol-dar=경비병 몰다르;stomper-kreeg=천둥발 크리그;guard-fengus=경비병 펜구스;guard-slip-kik=경비병 슬립킥;captain-kromcrush=대장 크롬크러쉬;king-gordok=왕 고르독;cho-rush-the-observer=정찰병 초루쉬
+B|dire-maul-north|guard-mol-dar=경비병 몰다르;stomper-kreeg=천둥발 크리그;guard-fengus=경비병 펜구스;guard-slip-kik=경비병 슬립킥;captain-kromcrush=대장 크롬크러쉬;cho-rush-the-observer=정찰병 초루쉬;king-gordok=왕 고르독
 Q|dire-maul-north|1193|both|60|56|부서진 함정||부서진 함정 · 던전 안|0||||
 Q|dire-maul-north|5518|both|60|56|고르독 오우거 위장복||노트 팀블잭 · 던전 안|0|18258|||
 Q|dire-maul-north|5525|both|60|56|노트 구출 대작전||노트 팀블잭 · 던전 안|0||||
 Q|dire-maul-north|5528|both|60|56|고르독 술 맛보기||천둥발 크리그 · 던전 안|0|18269,18284|||
 Q|dire-maul-north|7703|both|60|56|고르독 일 마무리||대장 크롬크러쉬 · 던전 안|0|18366,18367,18368,18369||1|
-B|dire-maul-west|tendris-warpwood=굽이나무 텐드리스;illyanna-ravenoak=일샨나 레이븐오크;magister-kalendris=마술사 칼렌드리스;tsu-zee=츄지;immol-thar=이몰타르;lord-hel-nurath=군주 헬누라스;prince-tortheldrin=왕자 토르텔드린
+B|dire-maul-west|magister-kalendris=마술사 칼렌드리스;tsu-zee=츄지;illyanna-ravenoak=일샨나 레이븐오크;tendris-warpwood=굽이나무 텐드리스;immol-thar=이몰타르;lord-hel-nurath=군주 헬누라스;prince-tortheldrin=왕자 토르텔드린
 Q|dire-maul-west|7461|both|60|56|내면의 광기||셴드랄라 고대인 · 던전 안|0||||kill
 Q|dire-maul-west|7877|both|60|56|셴드랄라의 보물||셴드랄라 고대인 · 던전 안|1|18420,18421,18424||1|
 Q|dire-maul-west|7462|alliance|60|56|셴드랄라의 보물||셴드랄라 고대인 · 던전 안|1|18420,18421,18424||1|
@@ -327,7 +327,7 @@ Q|dire-maul-west|7485|both|60|54|보호의 성서||현자 리드로스 · 던전
 Q|dire-maul-west|8948|both|60|58|안시온의 오랜 친구||안시온 하몬 · 동부 역병지대 26.1, 11.3|1||||
 Q|dire-maul-west|8949|both|60|58|팔린의 피의 복수||팔린 트리셰이퍼 · 던전 안|1|22149,22150||1|
 Q|dire-maul-west|8950|both|60|58|주동자의 마법||팔린 트리셰이퍼 · 던전 안|1||||
-B|scholomance|kirtonos-the-herald=사자 키르토노스;jandice-barov=잔다이스 바로브;rattlegore=들창어금니;death-knight-darkreaver=죽음의 기사 다크리버;marduk-blackpool=마르두크 블랙풀;vectus=벡투스;ras-frostwhisper=라스 프로스트위스퍼;kormok=코르모크;instructor-malicia=조교 말리시아;doctor-theolen-krastinov=학자 테올렌 크라스티노브;lorekeeper-polkelt=현자 폴켈트;the-ravenian=라베니안;lord-alexei-barov=군주 알렉세이 바로브;lady-illucia-barov=여군주 일루시아 바로브;darkmaster-gandling=암흑스승 간들링
+B|scholomance|kirtonos-the-herald=사자 키르토노스;jandice-barov=잔다이스 바로브;rattlegore=들창어금니;death-knight-darkreaver=죽음의 기사 다크리버;marduk-blackpool=마르두크 블랙풀;vectus=벡투스;ras-frostwhisper=라스 프로스트위스퍼;kormok=코르모크;lorekeeper-polkelt=현자 폴켈트;doctor-theolen-krastinov=학자 테올렌 크라스티노브;instructor-malicia=조교 말리시아;the-ravenian=라베니안;lord-alexei-barov=군주 알렉세이 바로브;lady-illucia-barov=여군주 일루시아 바로브;darkmaster-gandling=암흑스승 간들링
 Q|scholomance|5384|both|60|55|사자 키르토노스||에바 사크호프 · 입구 앞|1|15805,15806||1|kill
 Q|scholomance|5515|both|60|55|소름끼치는 크라스티노브의 가방||에바 사크호프 · 입구 앞|1||||item
 Q|scholomance|4771|both|60|57|여명의 계략||베티나 비글징크 · 동부 역병지대 71.7, 49.9|1|15853,15854||1|kill
@@ -353,7 +353,7 @@ Q|stratholme-dead|5125|both|60|55|아우리우스의 복수||아우리우스 · 
 Q|stratholme-dead|5213|both|60|55|활성 역병 인자||베티나 비글징크 · 동부 역병지대 71.7, 49.9|1|13209,19812||1|
 Q|stratholme-dead|5463|both|60|57|메네실의 선물||존경받는 리어니드 바돌로매 · 동부 역병지대 71.9, 48.3|1||||
 Q|stratholme-dead|8945|both|60|58|죽은 자의 부탁||안시온 하몬 · 동부 역병지대 26.1, 11.3|1|22137|||
-B|stratholme-live|fras-siabi=에즈라 그림;skul=스컬;hearthsinger-forresten=하스싱어 포레스턴;the-unforgiven=용서받지 못한 자;postmaster-malown=우체국장 말로운;timmy-the-cruel=잔혹한 티미;malor-the-zealous=광신자 말로;crimson-hammersmith=진홍십자군 대장장이;cannon-master-willey=포병대장 윌리;archivist-galford=기록관 갈포드;balnazzar=발나자르;sothos=소도스
+B|stratholme-live|skul=스컬;fras-siabi=에즈라 그림;postmaster-malown=우체국장 말로운;the-unforgiven=용서받지 못한 자;hearthsinger-forresten=하스싱어 포레스턴;timmy-the-cruel=잔혹한 티미;malor-the-zealous=광신자 말로;crimson-hammersmith=진홍십자군 대장장이;cannon-master-willey=포병대장 윌리;archivist-galford=기록관 갈포드;balnazzar=발나자르;sothos=소도스
 Q|stratholme-live|5214|both|60|55|위대한 에즈라 그림||스모키 라루 · 동부 역병지대 70.9, 48.4|0|13171|||item
 Q|stratholme-live|5251|both|60|55|기록관||공작 니콜라스 즈바른호프 · 동부 역병지대 71.6, 50.1|0||||kill
 Q|stratholme-live|5262|both|60|55|밝혀지는 진실||발나자르의 혼 · 던전 안|1||||starts
@@ -364,12 +364,12 @@ Q|stratholme-live|5212|both|60|55|거짓말하지 않는 육체||베티나 비�
 Q|stratholme-live|5243|both|60|55|성스러운 집||존경받는 리어니드 바돌로매 · 동부 역병지대 71.9, 48.3|0|13216,13217,3928,6149||1|
 Q|stratholme-live|5282|both|60|55|잠 못드는 영혼||에간 · 동부 역병지대 11.4, 26.6|1|13315|||
 Q|stratholme-live|5848|both|60|52|가족과 사랑||화가 렌프레이 · 서부 역병지대 65.8, 75.4|1||||
-B|upper-blackrock-spire|pyroguard-emberseer=불의수호자 엠버시어;solakar-flamewreath=화염고리 솔라카르;goraluk-anvilcrack=고랄루크 앤빌크랙;jed-runewatcher=제드 룬와처;gyth=기스;warchief-rend-blackhand=대족장 렌드 블랙핸드;the-beast=괴수;general-drakkisath=사령관 드라키사스;lord-valthalak=군주 발타라크
+B|upper-blackrock-spire|pyroguard-emberseer=불의수호자 엠버시어;solakar-flamewreath=화염고리 솔라카르;goraluk-anvilcrack=고랄루크 앤빌크랙;jed-runewatcher=제드 룬와처;gyth=기스;warchief-rend-blackhand=대족장 렌드 블랙핸드;the-beast=괴수;lord-valthalak=군주 발타라크;general-drakkisath=사령관 드라키사스
 Q|upper-blackrock-spire|4974|horde|60|55|호드를 위하여!||스랄 · 오그리마 31.7, 37.8|1|13966,13968,13965||1|item
+Q|upper-blackrock-spire|8995|both|60|58|군주 발타라크여, 내 탓이오.||시작 · 검은바위 산|1||||kill
 Q|upper-blackrock-spire|5102|alliance|60|55|사령관 드라키사스 처치||치안대장 맥스웰 · 불타는 평원 84.7, 69.0|1|13966,13968,13965||1|kill
 Q|upper-blackrock-spire|6502|alliance|60|50|비룡불꽃 아뮬렛||헬레 · 여명의 설원 54.6, 51.2|1|16309|||item
 Q|upper-blackrock-spire|6602|horde|60|55|검은용 용사의 피||렉사르 · 잊혀진 땅 54.0, 2.0|1|16309|||item
-Q|upper-blackrock-spire|8995|both|60|58|군주 발타라크여, 내 탓이오.||시작 · 검은바위 산|1||||kill
 Q|upper-blackrock-spire|4907|both|60|57|팅키 스팀보일||펠노크 스틸스프링 · 여명의 설원 61.6, 38.6|1||||
 Q|upper-blackrock-spire|4734|both|60|57|알껍질 냉동||팅키 스팀보일 · 불타는 평원 65.2, 24.0|1|12144|||
 Q|upper-blackrock-spire|4735|both|60|57|알 수집||팅키 스팀보일 · 불타는 평원 65.2, 24.0|1||||

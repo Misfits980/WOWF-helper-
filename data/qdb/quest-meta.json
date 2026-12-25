@@ -1,23 +1,19 @@
 {
  "_": "퀘스트 자료 정리 점검 (tools/qdb/quest-meta.py)",
- "date": "2026-12-25",
- "n": 4150,
+ "date": "2026-12-26",
+ "n": 4151,
  "kinds": {
   "zone": 2569,
   "cls": 441,
   "dun": 217,
   "etc": 137,
   "prof": 240,
-  "event": 215,
+  "event": 216,
   "pvp": 75,
   "raid": 256
  },
  "newToday": [
-  7741,
-  96087,
-  97266,
-  97271,
-  99234
+  99145
  ],
  "unsorted": {},
  "noLvOrZone": [],
