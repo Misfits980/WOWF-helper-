@@ -2780,3 +2780,9 @@ details[class="fold"][open]>summary::after,details[class="mfold"][open]>summary:
 .bgv{color:var(--gold);font-weight:700}
 /* PC 장비 탭 왼쪽 칸(.gL, 따라오는 칸)이 창보다 길면(전사·도적·냥꾼 등: 명중 칸까지 980px) 아래쪽이 페이지를 맨 끝까지 내려야만 보였음 → 창 높이를 넘으면 그 칸 안에서 스크롤 (전문기술 .pfwl 과 같은 방식 · 2026-12-24) */
 @media (min-width:1000px){.g2 .gL{max-height:calc(100vh - var(--toph,76px) - 12px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;overscroll-behavior:auto}}
+/* 📚 비스 기준 (2026-12-25) — 장비 탭 로드맵 묶음의 셋째 칸. 로그 분석 장비창(.lgdoll)·레이드 준비 창(.krp) 모양을 그대로 씀 */
+.dsw.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bsw .bsn{margin:2px 0 4px}.bsw .bsc{padding:2px 0 4px}.bsw .bsc .chip small,.bsw .bsvr .chip small{margin-left:3px;font-size:11.5px;opacity:.75}.bsw .bsc .chip.off{opacity:.55;border-style:dashed}.bsw .bsvr{padding:0 0 2px}
+.bsw .bsd{padding:0;margin-top:8px}.bsw .bsd .lghd{margin-bottom:8px}.bsw .bsh{font-size:15.5px;min-width:0}.bsw .bsh small{font-size:12.5px;color:var(--mute);font-weight:400}
+.bsw .lgdoll .mine{margin:10px 0 0}.bsw .lgdoll .tt.bso{margin-top:10px}.bsw .lgo>em.bst{font-size:12px;font-weight:600;color:var(--mute);text-align:right;max-width:76px;line-height:1.25}.bsw .lgo.bsx{border-style:dotted}
+.bsw .bse{padding:22px 10px}.bsw .bse b{color:var(--txt)}.bsw .bse a{display:inline-block;margin-top:8px}.bsw>.btn.full{margin-top:10px}.bsw>.src{margin-top:8px}
