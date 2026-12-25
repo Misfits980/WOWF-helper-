@@ -9942,16 +9942,28 @@ function idbH(op,val){return new Promise(res=>{try{const r=indexedDB.open(LSK('w
   r.onsuccess=()=>{try{const tx=r.result.transaction('h',op==='get'?'readonly':'readwrite');const st=tx.objectStore('h');const q=op==='get'?st.get('wtf'):op==='del'?st.delete('wtf'):st.put(val,'wtf');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}};r.onerror=()=>res(null)}catch(e){res(null)}})}
 const FS_SKIP=/^(Interface|Data|Cache|Logs|Errors|Screenshots|Fonts|Utils|WebCache|BlizzardBrowser.*|_retail_|_ptr_|_beta_|_xptr_|Textures|Movies|Sounds?)$/i;
 function luaStr(t){return t.replace(/\\(\d{1,3}|.)/g,(m,e)=>/^\d/.test(e)?String.fromCharCode(+e):e==='n'?'\n':e==='t'?'\t':e)}
-async function fsScan(root){const out=[];let seen=0;
-  const walk=async(d,path,depth)=>{if(depth>7||seen>30000)return;for await(const [n,e] of d.entries()){seen++;
+/* 게임 저장 파일은 늘 WTF 폴더 아래에만 있음 → 고른 폴더(와우 폴더 · 그 안의 _forever_ 등)에서 WTF부터 찾아 그 안만 훑음.
+   예전엔 고른 폴더를 통째로 훑어, 와우 폴더 안에 파일이 많은 다른 폴더가 있으면(사용자 PC: _export 1만 5천 개 — 재 보니 27초 넘게) 30초 제한에 걸려
+   「자동 맞춤이 멈췄어요」만 뜨고, 폴더를 다시 골라도 똑같이 멈췄음 → 12/13부터 장비·레벨·가방이 안 넘어옴 (2026-12-25 「리로드하면 장비들이 불러와줘야하는데 안불러와줘」).
+   WTF가 안 보이는 폴더(WTF 안쪽이나 더 바깥 폴더를 고른 경우)는 예전처럼 통째로. ab.stop: 제한 시간이 지나면 뒤에서 계속 훑지 않게 */
+async function fsWtf(root){const sub=async(d,n)=>{try{return await d.getDirectoryHandle(n)}catch(e){return null}};
+  if(/^WTF$/i.test(root.name||''))return [[root,[root.name]]];
+  const out=[];const w=await sub(root,'WTF');if(w)out.push([w,[root.name,'WTF']]);let n0=0;
+  for await(const [n,e] of root.entries()){if(++n0>400)break;if(e.kind!=='directory'||FS_SKIP.test(n)||/^WTF$/i.test(n))continue;const x=await sub(e,'WTF');if(x)out.push([x,[root.name,n,'WTF']])}
+  return out}
+async function fsScan(root,ab){const out=[];let seen=0;ab=ab||{};
+  const walk=async(d,path,depth)=>{if(depth>7||seen>30000||ab.stop)return;for await(const [n,e] of d.entries()){if(ab.stop)return;seen++;
       if(e.kind==='directory'){if(!FS_SKIP.test(n))await walk(e,path.concat(n),depth+1)}
       else if(n==='WowfHelper.lua'&&path[path.length-1]==='SavedVariables'&&path.length>=3&&path[path.length-3]!=='Account'){const f=await e.getFile();const t=await f.text();
         const m=t.match(/\["last"\]\s*=\s*"((?:[^"\\]|\\[\s\S])*)"/);if(m){const code=luaStr(m[1]);if(/^WFH[12];/.test(code)){const F=code.split(';');out.push({name:F[1]||path[path.length-2].split('-')[0],realm:F[2]||'',cls:(F[3]||'').toLowerCase(),code,t:f.lastModified,fh:e})}}}}};
-  await walk(root,[root.name],0);return out.sort((a,b)=>b.t-a.t)}
+  let W=[];try{W=await fsWtf(root)}catch(e){W=[]}
+  if(W.length){for(const [d,p] of W)await walk(d,p,p.length-1)}else await walk(root,[root.name],0);
+  return out.sort((a,b)=>b.t-a.t)}
+const fsScanTO=h=>{const ab={};return fsTO(fsScan(h,ab),30000).catch(e=>{ab.stop=true;throw e})};
 async function fsLoad(repick,silent){try{let h=repick?null:await idbH('get');
     if(!h){h=await window.showDirectoryPicker({id:'wfh-wtf',mode:'read'});await idbH('put',h)}
     if(h.queryPermission&&(await fsTO(h.queryPermission({mode:'read'}),4000))!=='granted'&&(await h.requestPermission({mode:'read'}))!=='granted'){toast('폴더를 읽게 허락해 주세요');return}
-    toast('애드온 파일 찾는 중…');const L=await fsTO(fsScan(h),30000);ui.fsList=L;ui.fsDir=h.name;ui.fsListAt=Date.now();
+    toast('애드온 파일 찾는 중…');const L=await fsScanTO(h);ui.fsList=L;ui.fsDir=h.name;ui.fsListAt=Date.now();
     if(!L.length){ui.sheet='imp';ui.fsMsg='「'+h.name+'」 폴더에서 애드온 저장 파일을 못 찾았어요. 내 PC의 와우 설치 폴더(배틀넷 앱 → 와우 → 톱니바퀴 → 「탐색기에서 보기」로 찾을 수 있어요)나 그 안의 WTF 폴더를 골라 주세요. 게임에서 /reload 를 한 번 해야 파일이 생겨요.';rerender(true);return}
     fsAutoSet(true);ui.fsNeed=false;
     const c=me();if(silent){await fsAuto(true);rerender(true);return}/* 지금 캐릭터 파일(이름·직업이 같은 것, fsFind) 먼저, 없으면 같은 직업 파일 — 예전엔 못 찾으면 가장 최근 파일(다른 직업 캐릭터일 수 있음)을 골라 둬서 그대로 적용하기 쉬웠음 */let i=c?L.indexOf(fsFind(c,L)):-1;if(i<0&&c)i=L.findIndex(x=>x.cls===c.cls);fsPick(Math.max(0,i))}
@@ -9961,6 +9973,9 @@ function fsPick(i){const x=(ui.fsList||[])[i];if(!x)return;ui.fsCur=i;ui.fsMsg='
 const fsAutoOn=()=>{if(QA)return false;try{return localStorage.getItem('wowf_fsauto')!=='0'}catch(e){return true}};
 function fsAutoSet(v){if(QA)return;try{localStorage.setItem('wowf_fsauto',v?'1':'0')}catch(e){}}
 let fsBusy=false,fsLastChk=0;
+/* 부캐 장비·특성을 앱에서 마지막으로 고친 때(칸마다 적어 둔 시각 c._f). 예전엔 캐릭터 기록이 어떻게든 바뀐 때(_t)와 견줘서,
+   본캐 파일의 부캐 명단으로 레벨만 올라가도(그때 _t가 지금이 됨) 바로 뒤에 읽는 부캐 자기 파일의 장비를 건너뛰었음 — 그 파일은 읽은 것으로 적혀 다시 안 읽음 (2026-12-25) */
+function fsEqT(c){let t=0;const F=c&&c._f;if(F&&typeof F==='object')for(const k in F)if(/^(eq|eqv|tal|tal2|spec|spec2)(\.|$)/.test(k))t=Math.max(t,+F[k]||0);return t}
 /* 이 캐릭터의 게임 이름 후보: 게임 파일 이름(fsName) · 전투정보실 이름(같은 직업) · 마지막으로 바르게 읽은 파일 이름 · 앱 이름 */
 function fsNames(c){const A=c&&c.arm&&ARM[c.arm],im=(c&&c.imported)||{};return [...new Set([c.fsName,A&&A.cls===c.cls?A.name:'',im.cls===c.cls?im.nm:'',c.name].map(s=>String(s||'').trim()).filter(Boolean))]}
 /* 이 캐릭터의 게임 파일 찾기. 서버 이름은 맞는 게 먼저지만, 다른 캐릭터 파일을 읽어 서버 이름까지 바뀐 기록이 있어(사용자 2026-12-18 사제 ← 드루 파일 —
@@ -10005,7 +10020,7 @@ async function fsAuto(force){if(!FSA||!fsAutoOn()||fsBusy||(ui.fsNeed==='stuck'&
     if(!L||!L.length||Date.now()-(ui.fsListAt||0)>10*60e3){/* 새 캐릭터 파일이 생겼을 수 있어 10분마다 폴더를 다시 훑음 */const h=await idbH('get');if(!h)return;
       const st=h.queryPermission?await fsTO(h.queryPermission({mode:'read'}),4000):'granted';
       if(st!=='granted'){if(!ui.fsNeed){ui.fsNeed=true;rerender(true)}return}
-      L=await fsTO(fsScan(h),30000);ui.fsList=L;ui.fsDir=h.name;ui.fsListAt=Date.now()}
+      L=await fsScanTO(h);ui.fsList=L;ui.fsDir=h.name;ui.fsListAt=Date.now()}
     charFix(L);/* fsName이 다른 직업 캐릭터 파일을 가리키던 기록 먼저 바로잡기(사용자 2026-12-18) */
     const snap=JSON.stringify(DB);const got=[],alt=[],fixed=[];let any=false;const fx=fxDue();
     const ids=[c0.id,...DB.list.filter(y=>y&&y.id!==c0.id).map(y=>y.id)];
@@ -10016,7 +10031,7 @@ async function fsAuto(force){if(!FSA||!fsAutoOn()||fsBusy||(ui.fsNeed==='stuck'&
       const t=await fsTO(f.text(),4000);const m=t.match(/\["last"\]\s*=\s*"((?:[^"\\]|\\[\s\S])*)"/);if(!m)continue;
       /* 읽는 사이 다른 탭이 저장해 기록이 바뀌었을 수 있어 지금 기록의 같은 캐릭터를 다시 잡음 */c=DB.list.find(y=>y.id===id);if(!c)continue;
       const code=luaStr(m[1]);x.code=code;x.t=ft;const P=impParse(code);if(!P||P.name!==nm||impClsBad(P,c)){c.fsT=ft;any=true;continue}/* 다른 직업 파일은 안 넣음 */
-      const cur=id===c0.id,A=ARM[c.arm];/* 전투정보실이 이 파일보다 새것이거나, 부캐를 앱에서 이 파일 뒤에 고쳤으면 장비·특성은 그대로 */const old=!!(A&&armRepT(A)>ft+10*60e3)||(!cur&&ft<(c._t||0)-60e3);
+      const cur=id===c0.id,A=ARM[c.arm];/* 전투정보실이 이 파일보다 새것이거나, 부캐를 앱에서 이 파일 뒤에 고쳤으면 장비·특성은 그대로 */const old=!!(A&&armRepT(A)>ft+10*60e3)||(!cur&&ft<fsEqT(c)-60e3);
       /* 다시 맞출 캐릭터: 다른 캐릭터 파일이 섞였던 흔적(그 파일 퀘스트 · 다른 직업 퀘스트 · 바로잡기 표시)이 있으면 그 기록부터 빼고 내 파일로 */
       const S=redo&&!P.cut&&P.done.length?fxSrc(c,P,L,x):[];const mix=!P.cut&&(S.length>0||c.fsRedo===1||(redo&&fxClsQ(c,P)>0));const nq=mix?fxFix(c,P,S):0;
       const lv0=c.lv;const r=impApply(c,P,{eq:!old,sp:false,tl:old?false:undefined,ft});c.fsT=ft;delete c.fsRedo;any=true;if(nm!==c.name)c.fsName=nm;else delete c.fsName;

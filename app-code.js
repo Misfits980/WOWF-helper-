@@ -1,4 +1,4 @@
-/* vda505c @12/25 11:26 */
+/* v71bdde @12/25 13:56 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -11,7 +11,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/25 11:26';
+const BUILD='12/25 13:56';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -4472,17 +4472,26 @@ function idbH(op,val){return new Promise(res=>{try{const r=indexedDB.open(LSK('w
 r.onsuccess=()=>{try{const tx=r.result.transaction('h',op==='get'?'readonly':'readwrite');const st=tx.objectStore('h');const q=op==='get'?st.get('wtf'):op==='del'?st.delete('wtf'):st.put(val,'wtf');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}};r.onerror=()=>res(null)}catch(e){res(null)}})}
 const FS_SKIP=/^(Interface|Data|Cache|Logs|Errors|Screenshots|Fonts|Utils|WebCache|BlizzardBrowser.*|_retail_|_ptr_|_beta_|_xptr_|Textures|Movies|Sounds?)$/i;
 function luaStr(t){return t.replace(/\\(\d{1,3}|.)/g,(m,e)=>/^\d/.test(e)?String.fromCharCode(+e):e==='n'?'\n':e==='t'?'\t':e)}
-async function fsScan(root){const out=[];let seen=0;
-const walk=async(d,path,depth)=>{if(depth>7||seen>30000)return;for await(const [n,e] of d.entries()){seen++;
+async function fsWtf(root){const sub=async(d,n)=>{try{return await d.getDirectoryHandle(n)}catch(e){return null}};
+if(/^WTF$/i.test(root.name||''))return [[root,[root.name]]];
+const out=[];const w=await sub(root,'WTF');if(w)out.push([w,[root.name,'WTF']]);let n0=0;
+for await(const [n,e] of root.entries()){if(++n0>400)break;if(e.kind!=='directory'||FS_SKIP.test(n)||/^WTF$/i.test(n))continue;const x=await sub(e,'WTF');if(x)out.push([x,[root.name,n,'WTF']])}
+return out}
+async function fsScan(root,ab){const out=[];let seen=0;ab=ab||{};
+const walk=async(d,path,depth)=>{if(depth>7||seen>30000||ab.stop)return;for await(const [n,e] of d.entries()){if(ab.stop)return;seen++;
 if(e.kind==='directory'){if(!FS_SKIP.test(n))await walk(e,path.concat(n),depth+1)}
 else if(n==='WowfHelper.lua'&&path[path.length-1]==='SavedVariables'&&path.length>=3&&path[path.length-3]!=='Account'){const f=await e.getFile();const t=await f.text();
 const m=t.match(/\["last"\]\s*=\s*"((?:[^"\\]|\\[\s\S])*)"/);if(m){const code=luaStr(m[1]);if(/^WFH[12];/.test(code)){const F=code.split(';');out.push({name:F[1]||path[path.length-2].split('-')[0],realm:F[2]||'',cls:(F[3]||'').toLowerCase(),code,t:f.lastModified,fh:e})}}}}};
-await walk(root,[root.name],0);return out.sort((a,b)=>b.t-a.t)}
+let W=[];try{W=await fsWtf(root)}catch(e){W=[]}
+if(W.length){for(const [d,p] of W)await walk(d,p,p.length-1)}else await walk(root,[root.name],0);
+return out.sort((a,b)=>b.t-a.t)}
+const fsScanTO=h=>{const ab={};return fsTO(fsScan(h,ab),30000).catch(e=>{ab.stop=true;throw e})};
 
 
 const fsAutoOn=()=>{if(QA)return false;try{return localStorage.getItem('wowf_fsauto')!=='0'}catch(e){return true}};
 
 let fsBusy=false,fsLastChk=0;
+function fsEqT(c){let t=0;const F=c&&c._f;if(F&&typeof F==='object')for(const k in F)if(/^(eq|eqv|tal|tal2|spec|spec2)(\.|$)/.test(k))t=Math.max(t,+F[k]||0);return t}
 function fsNames(c){const A=c&&c.arm&&ARM[c.arm],im=(c&&c.imported)||{};return [...new Set([c.fsName,A&&A.cls===c.cls?A.name:'',im.cls===c.cls?im.nm:'',c.name].map(s=>String(s||'').trim()).filter(Boolean))]}
 function fsFind(c,L,loose){if(!c||!L||!L.length)return null;const okC=y=>!y.cls||!c.cls||y.cls===c.cls;const N=fsNames(c);
 for(const nm of N){const M=L.filter(y=>y.name===nm&&okC(y));const x=M.find(y=>!y.realm||!c.realm||y.realm===c.realm)||(M.length===1?M[0]:null);if(x)return x}
@@ -4510,7 +4519,7 @@ try{let L=ui.fsList;
 if(!L||!L.length||Date.now()-(ui.fsListAt||0)>10*60e3){ const h=await idbH('get');if(!h)return;
 const st=h.queryPermission?await fsTO(h.queryPermission({mode:'read'}),4000):'granted';
 if(st!=='granted'){if(!ui.fsNeed){ui.fsNeed=true;rerender(true)}return}
-L=await fsTO(fsScan(h),30000);ui.fsList=L;ui.fsDir=h.name;ui.fsListAt=Date.now()}
+L=await fsScanTO(h);ui.fsList=L;ui.fsDir=h.name;ui.fsListAt=Date.now()}
 charFix(L);
 const snap=JSON.stringify(DB);const got=[],alt=[],fixed=[];let any=false;const fx=fxDue();
 const ids=[c0.id,...DB.list.filter(y=>y&&y.id!==c0.id).map(y=>y.id)];
@@ -4521,7 +4530,7 @@ if(ft<impT(c)-60e3&&!redo){c.fsT=ft;any=true;continue}
 const t=await fsTO(f.text(),4000);const m=t.match(/\["last"\]\s*=\s*"((?:[^"\\]|\\[\s\S])*)"/);if(!m)continue;
 c=DB.list.find(y=>y.id===id);if(!c)continue;
 const code=luaStr(m[1]);x.code=code;x.t=ft;const P=impParse(code);if(!P||P.name!==nm||impClsBad(P,c)){c.fsT=ft;any=true;continue}
-const cur=id===c0.id,A=ARM[c.arm]; const old=!!(A&&armRepT(A)>ft+10*60e3)||(!cur&&ft<(c._t||0)-60e3);
+const cur=id===c0.id,A=ARM[c.arm]; const old=!!(A&&armRepT(A)>ft+10*60e3)||(!cur&&ft<fsEqT(c)-60e3);
 const S=redo&&!P.cut&&P.done.length?fxSrc(c,P,L,x):[];const mix=!P.cut&&(S.length>0||c.fsRedo===1||(redo&&fxClsQ(c,P)>0));const nq=mix?fxFix(c,P,S):0;
 const lv0=c.lv;const r=impApply(c,P,{eq:!old,sp:false,tl:old?false:undefined,ft});c.fsT=ft;delete c.fsRedo;any=true;if(nm!==c.name)c.fsName=nm;else delete c.fsName;
 if(mix)fixed.push(nm+(nq?'(다른 캐릭터 퀘스트 '+nq+'개 뺌)':''))
@@ -5486,4 +5495,4 @@ document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.datas
 if(/[?&]inbox(=|&|$)/.test(q)||hs){localStorage.setItem(LSK('wfh_repadm'),'1');try{history.replaceState(null,'',location.pathname+q.replace(/([?&])inbox(=[^&#]*)?&?/,'$1').replace(/[?&]$/,'')+(hs?'':location.hash))}catch(e){}
 if(me()&&!ui.onb){jbOpenBox();return}}
 if(jbAdm())setTimeout(()=>jbBoxLoad().then(()=>{jbBadge();const n=jbNewN();if(n&&ui.sheet!=='jbbox')toast('📮 새 제보 '+n+'개 · 맨 아래 제보함에서 봐요')}),2500)}catch(e){}})();
-/*wfh:42d54dbe*/
+/*wfh:0a8d2486*/
