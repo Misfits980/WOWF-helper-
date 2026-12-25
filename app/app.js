@@ -9988,6 +9988,9 @@ function fsFind(c,L,loose){if(!c||!L||!L.length)return null;const okC=y=>!y.cls|
    다른 캐릭터 파일이 섞여 들어온 캐릭터는 그 파일에서 온 끝낸 퀘스트·평판·전문기술·경험치·골드 기록·일지를 뺌 */
 const FX_K='wfh_fx1218';
 function fxDue(){if(QA)return false;try{return localStorage.getItem(FX_K)!=='1'}catch(e){return false}}
+/* 한 번만(2026-12-25): 예전 부캐 규칙이 장비만 건너뛰고 「읽음」으로 적어 둔 파일을 다시 읽기 — fsAuto의 heal */
+const FX2_K='wfh_fx1225';
+function fx2Due(){if(QA)return false;try{return localStorage.getItem(FX2_K)!=='1'}catch(e){return false}}
 /* 섞여 들어온 파일 찾기: 내 게임엔 없는데 내 기록엔 있는 그 파일 퀘스트가 대부분이면(10개 중 6개 이상, 3개 이상) 그 파일이 섞였던 것 */
 function fxSrc(c,P,L,me){const own=new Set(P.done);const out=[];
   for(const x of L){if(x===me||!x.code||(x.name===me.name&&x.cls===me.cls))continue;let Q;try{Q=impParse(x.code)}catch(e){Q=null}if(!Q||Q.cut||!Q.done.length)continue;
@@ -10022,12 +10025,16 @@ async function fsAuto(force){if(!FSA||!fsAutoOn()||fsBusy||(ui.fsNeed==='stuck'&
       if(st!=='granted'){if(!ui.fsNeed){ui.fsNeed=true;rerender(true)}return}
       L=await fsScanTO(h);ui.fsList=L;ui.fsDir=h.name;ui.fsListAt=Date.now()}
     charFix(L);/* fsName이 다른 직업 캐릭터 파일을 가리키던 기록 먼저 바로잡기(사용자 2026-12-18) */
-    const snap=JSON.stringify(DB);const got=[],alt=[],fixed=[];let any=false;const fx=fxDue();
+    const snap=JSON.stringify(DB);const got=[],alt=[],fixed=[];let any=false;const fx=fxDue(),fx2=fx2Due();
     const ids=[c0.id,...DB.list.filter(y=>y&&y.id!==c0.id).map(y=>y.id)];
     for(const id of ids){let c=DB.list.find(y=>y.id===id);if(!c)continue;const redo=!!c.fsRedo||fx;
       const x=fsFind(c,L,redo&&!!(c.fsT||c.imported||c.fsRedo));if(!x||!x.fh)continue;const nm=x.name;
-      const f=await fsTO(x.fh.getFile(),4000);const ft=f.lastModified;if(ft<=(c.fsT||0)&&!redo)continue;
-      if(ft<impT(c)-60e3&&!redo){c.fsT=ft;any=true;continue}/* 코드를 붙여 넣는 등 이 파일보다 늦게 받은 게 있음 */
+      const f=await fsTO(x.fh.getFile(),4000);const ft=f.lastModified;
+      /* heal: 같은 확인 때 본캐 파일의 부캐 명단으로 레벨이 먼저 바뀌고(_t=그때) 곧바로 자기 파일을 장비 없이 읽은 부캐
+         (읽어 둔 파일 그대로 · 마지막 불러오기가 이 파일 · 고친 때와 불러온 때가 1분 안 · 그 뒤 앱에서 장비를 고친 적 없음) → 그 파일을 한 번 더 읽어 장비까지 */
+      const heal=fx2&&!redo&&id!==c0.id&&ft===c.fsT&&!!c.xp&&c.xp.t===ft&&(c._t||0)>ft+60e3&&Math.abs((c._t||0)-impT(c))<60e3&&ft>=fsEqT(c)-60e3;
+      if(ft<=(c.fsT||0)&&!redo&&!heal)continue;
+      if(ft<impT(c)-60e3&&!redo&&!heal){c.fsT=ft;any=true;continue}/* 코드를 붙여 넣는 등 이 파일보다 늦게 받은 게 있음 */
       const t=await fsTO(f.text(),4000);const m=t.match(/\["last"\]\s*=\s*"((?:[^"\\]|\\[\s\S])*)"/);if(!m)continue;
       /* 읽는 사이 다른 탭이 저장해 기록이 바뀌었을 수 있어 지금 기록의 같은 캐릭터를 다시 잡음 */c=DB.list.find(y=>y.id===id);if(!c)continue;
       const code=luaStr(m[1]);x.code=code;x.t=ft;const P=impParse(code);if(!P||P.name!==nm||impClsBad(P,c)){c.fsT=ft;any=true;continue}/* 다른 직업 파일은 안 넣음 */
@@ -10039,6 +10046,7 @@ async function fsAuto(force){if(!FSA||!fsAutoOn()||fsBusy||(ui.fsNeed==='stuck'&
       if(old&&A&&+A.level>c.lv)c.lv=+A.level;if(!cur&&c.lv<lv0)c.lv=lv0;/* 부캐 레벨은 오래된 파일로 내려가지 않게 */
       if(id===c0.id){if(c.lv>lv0)got.push(c.lv+'레벨');if(r.n)got.push('끝낸 퀘스트 +'+r.n);if(!P.thin||P.log.length)got.push('퀘스트창 '+P.log.length+'개')}else alt.push(c.name)}
     if(fx)try{localStorage.setItem(FX_K,'1')}catch(e){}
+    if(fx2)try{localStorage.setItem(FX2_K,'1')}catch(e){}
     if(!any)return;
     charDedupNow();/* 부캐 알림으로 같은 캐릭터가 하나 더 생겼으면 바로 합침 */
     if(ARM_OK)armAuto();/* 파일이 전투정보실보다 오래됐으면 전투정보실 평판을 다시 얹음 */

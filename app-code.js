@@ -1,4 +1,4 @@
-/* v71bdde @12/25 13:56 */
+/* v31d7a5 @12/25 14:11 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -11,7 +11,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/25 13:56';
+const BUILD='12/25 14:11';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -4498,6 +4498,8 @@ for(const nm of N){const M=L.filter(y=>y.name===nm&&okC(y));const x=M.find(y=>!y
 if(!loose||!c.cls)return null;const mine=L.filter(y=>y.cls===c.cls&&!(DB.list||[]).some(z=>z&&z!==c&&z.cls===c.cls&&fsNames(z).includes(y.name)));return mine.length===1?mine[0]:null}
 const FX_K='wfh_fx1218';
 function fxDue(){if(QA)return false;try{return localStorage.getItem(FX_K)!=='1'}catch(e){return false}}
+const FX2_K='wfh_fx1225';
+function fx2Due(){if(QA)return false;try{return localStorage.getItem(FX2_K)!=='1'}catch(e){return false}}
 function fxSrc(c,P,L,me){const own=new Set(P.done);const out=[];
 for(const x of L){if(x===me||!x.code||(x.name===me.name&&x.cls===me.cls))continue;let Q;try{Q=impParse(x.code)}catch(e){Q=null}if(!Q||Q.cut||!Q.done.length)continue;
 const D=Q.done.filter(id=>!own.has(id));if(D.length<3)continue;const hit=D.filter(id=>c.mq&&c.mq[id]).length;if(hit>=3&&hit>=D.length*.6)out.push({x,Q,D})}
@@ -4521,12 +4523,14 @@ const st=h.queryPermission?await fsTO(h.queryPermission({mode:'read'}),4000):'gr
 if(st!=='granted'){if(!ui.fsNeed){ui.fsNeed=true;rerender(true)}return}
 L=await fsScanTO(h);ui.fsList=L;ui.fsDir=h.name;ui.fsListAt=Date.now()}
 charFix(L);
-const snap=JSON.stringify(DB);const got=[],alt=[],fixed=[];let any=false;const fx=fxDue();
+const snap=JSON.stringify(DB);const got=[],alt=[],fixed=[];let any=false;const fx=fxDue(),fx2=fx2Due();
 const ids=[c0.id,...DB.list.filter(y=>y&&y.id!==c0.id).map(y=>y.id)];
 for(const id of ids){let c=DB.list.find(y=>y.id===id);if(!c)continue;const redo=!!c.fsRedo||fx;
 const x=fsFind(c,L,redo&&!!(c.fsT||c.imported||c.fsRedo));if(!x||!x.fh)continue;const nm=x.name;
-const f=await fsTO(x.fh.getFile(),4000);const ft=f.lastModified;if(ft<=(c.fsT||0)&&!redo)continue;
-if(ft<impT(c)-60e3&&!redo){c.fsT=ft;any=true;continue}
+const f=await fsTO(x.fh.getFile(),4000);const ft=f.lastModified;
+const heal=fx2&&!redo&&id!==c0.id&&ft===c.fsT&&!!c.xp&&c.xp.t===ft&&(c._t||0)>ft+60e3&&Math.abs((c._t||0)-impT(c))<60e3&&ft>=fsEqT(c)-60e3;
+if(ft<=(c.fsT||0)&&!redo&&!heal)continue;
+if(ft<impT(c)-60e3&&!redo&&!heal){c.fsT=ft;any=true;continue}
 const t=await fsTO(f.text(),4000);const m=t.match(/\["last"\]\s*=\s*"((?:[^"\\]|\\[\s\S])*)"/);if(!m)continue;
 c=DB.list.find(y=>y.id===id);if(!c)continue;
 const code=luaStr(m[1]);x.code=code;x.t=ft;const P=impParse(code);if(!P||P.name!==nm||impClsBad(P,c)){c.fsT=ft;any=true;continue}
@@ -4537,6 +4541,7 @@ if(mix)fixed.push(nm+(nq?'(다른 캐릭터 퀘스트 '+nq+'개 뺌)':''))
 if(old&&A&&+A.level>c.lv)c.lv=+A.level;if(!cur&&c.lv<lv0)c.lv=lv0;
 if(id===c0.id){if(c.lv>lv0)got.push(c.lv+'레벨');if(r.n)got.push('끝낸 퀘스트 +'+r.n);if(!P.thin||P.log.length)got.push('퀘스트창 '+P.log.length+'개')}else alt.push(c.name)}
 if(fx)try{localStorage.setItem(FX_K,'1')}catch(e){}
+if(fx2)try{localStorage.setItem(FX2_K,'1')}catch(e){}
 if(!any)return;
 charDedupNow();
 if(ARM_OK)armAuto();
@@ -5495,4 +5500,4 @@ document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.datas
 if(/[?&]inbox(=|&|$)/.test(q)||hs){localStorage.setItem(LSK('wfh_repadm'),'1');try{history.replaceState(null,'',location.pathname+q.replace(/([?&])inbox(=[^&#]*)?&?/,'$1').replace(/[?&]$/,'')+(hs?'':location.hash))}catch(e){}
 if(me()&&!ui.onb){jbOpenBox();return}}
 if(jbAdm())setTimeout(()=>jbBoxLoad().then(()=>{jbBadge();const n=jbNewN();if(n&&ui.sheet!=='jbbox')toast('📮 새 제보 '+n+'개 · 맨 아래 제보함에서 봐요')}),2500)}catch(e){}})();
-/*wfh:0a8d2486*/
+/*wfh:bed9c3c6*/
