@@ -7260,7 +7260,7 @@ function bsSets(c,st,RL,want){const k=c.cls+'/'+c.spec,B=typeof D_METH!=='undefi
 function bsNm(id,en){const B=(typeof D_METH!=='undefined'&&D_METH.bis)||{},rk=B.rk&&B.rk[id],r2=typeof D_METH!=='undefined'&&D_METH.raid&&D_METH.raid.ko&&D_METH.raid.ko[id],u=SIM&&SIM.x&&SIM.x[id];
   return {nm:(rk&&rk[0])||(r2&&r2[0])||(B.ko&&B.ko[id])||(u&&u[0])||en||'이름 모르는 템',ic:(rk&&rk[1])||(r2&&r2[1])||'',src:(u&&u[1])||''}}
 function bsRow(c,e,tag){const it=IT.get(+e.id),HV={eq:'✓ 내가 낀 것',bag:'✓ 가방에 있어요',bank:'✓ 은행에 있어요'};
-  if(!it){const x=bsNm(e.id,e.en);return '<div class="lgo bsx">'+(x.ic?'<span class="ic q-e" style="background-image:url('+ICO(x.ic)+')"></span>':'<span class="ic empty">–</span>')+'<span class="m"><b>'+esc(x.nm)+'</b><small>'+esc(e.src||x.src||'앱 장비 자료에 아직 없는 템이에요')+'</small></span>'+(tag?'<em class="bst">'+tag+'</em>':'')+'</div>'}
+  if(!it){const x=bsNm(e.id,e.en);return '<div class="lgo bsx"><span class="ic q-e" style="background-image:url('+ICO(x.ic||'inv_misc_questionmark')+')"></span>'+'<span class="m"><b>'+esc(x.nm)+'</b><small>'+esc(e.src||x.src||'앱 장비 자료에 아직 없는 템이에요')+'</small></span>'+(tag?'<em class="bst">'+tag+'</em>':'')+'</div>'}
   const hv=bsHave(c,it.id),no=it.ph==='x'?'지금 포에버에선 못 얻어요':isP2(it.id)?'아직 안 열린 2페이즈 템':'';
   return '<button class="lgo" data-a="info" data-k="'+it.id+'">'+itIcon(it)+'<span class="m"><b class="q'+it.q+'">'+esc(it.nm)+'</b><small>'+esc(no||e.src||srcTxt(it,1))+'</small>'+(e.memo?'<small>'+esc(e.memo)+'</small>':'')+(hv?'<small class="up">'+HV[hv]+'</small>':'')+'</span>'+(e.pct?'<em>'+e.pct+'%</em>':tag?'<em class="bst">'+tag+'</em>':'')+'</button>'}
 function bsView(c,RL){const [st,sv]=bsPick(c),O=bsSets(c,st,RL,sv);const sp=specOf(c),cn=(CINFO[c.cls]||[''])[0];
@@ -7276,7 +7276,7 @@ function bsView(c,RL){const [st,sv]=bsPick(c),O=bsSets(c,st,RL,sv);const sp=spec
   const ALL=LGL.concat(LGR,['ranged']).filter(sl=>V.eq[sl]);const top=sl=>V.eq[sl]&&V.eq[sl][0];const hvN=ALL.filter(sl=>IT.get(+top(sl).id)&&bsHave(c,top(sl).id)).length;
   const sel=ui.bssl&&V.eq[ui.bssl]?ui.bssl:(ALL.find(sl=>IT.get(+top(sl).id)&&!bsHave(c,top(sl).id))||ALL[0]);
   const cell=sl=>{const e=top(sl);if(!e)return '<span class="lgd none"><span class="ic empty">–</span><small>'+LGKO[sl]+'</small></span>';const it=IT.get(+e.id),x=it?null:bsNm(e.id,e.en),hv=it&&bsHave(c,it.id);
-    return '<button class="lgd'+(sel===sl?' on':'')+(hv?' st-same':'')+'" data-a="bsslot" data-k="'+sl+'" aria-pressed="'+(sel===sl)+'" aria-label="'+LGKO[sl]+' '+esc(it?it.nm:x.nm)+(hv?' · 가지고 있어요':'')+'">'+(it?itIcon(it):x.ic?'<span class="ic q-e" style="background-image:url('+ICO(x.ic)+')"></span>':'<span class="ic empty">?</span>')+(hv?'<i class="ck"></i>':'')+'<small>'+LGKO[sl]+'</small></button>'};
+    return '<button class="lgd'+(sel===sl?' on':'')+(hv?' st-same':'')+'" data-a="bsslot" data-k="'+sl+'" aria-pressed="'+(sel===sl)+'" aria-label="'+LGKO[sl]+' '+esc(it?it.nm:x.nm)+(hv?' · 가지고 있어요':'')+'">'+(it?itIcon(it):'<span class="ic q-e" style="background-image:url('+ICO(x.ic||'inv_misc_questionmark')+')"></span>')+(hv?'<i class="ck"></i>':'')+'<small>'+LGKO[sl]+'</small></button>'};
   const snm=BSRC.find(x=>x[0]===src)[1];const me=eqIt(c,sel);
   /* 다른 기준이 이 칸에 고른 것 (같은 단계) */
   const oth=BSRC.filter(([id])=>id!==src&&O[id].ok&&!O[id].lazy).map(([id,nm])=>{const o=O[id],v=o.V[id===src?ui.bsv.i:0],e=v.eq[sel]&&v.eq[sel][0];return e?[nm,e]:null}).filter(Boolean);
