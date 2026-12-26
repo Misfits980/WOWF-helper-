@@ -2378,6 +2378,9 @@ if (ROOT / 'data/guides/old-ids.json').exists() and (_METH.get('bis') or {}).get
 if (ROOT / 'data/guides/wh-bis.json').exists() and _METH.get('bis'):
     _METH['bis']['wh'] = json.loads(rd(ROOT / 'data/guides/wh-bis.json'))['s']
     print('와우헤드 비스 표', len(_METH['bis']['wh']), '개 특성')
+# 와우심스 능력치 값으로 앱이 고른 레이드 한 벌 (2026-12-27, 와우심스에 레이드 한 벌이 없는 특성만) — tools/sim-calc.py → D_METH.bis.sc
+if (ROOT / 'data/guides/sim-calc.json').exists() and _METH.get('bis'):
+    _sc = json.loads(rd(ROOT / 'data/guides/sim-calc.json')); _METH['bis']['sc'] = dict(_sc['s'], at=_sc['at'])
 # 레이드 우두머리·증표·전리품 한글 이름 (12/17 용현 「드랍 출처도 안 나와」 — 영어 우두머리·「Sentinel T1」·영어 증표 이름)
 #  data/guides/raid-ko.json(wowf.io 한글 도감 우두머리 페이지) 으로 Method 영어 이름 위에 덮어씀. method.json 은 매주 확인 때 다시 받아도 그대로 둠.
 #  raid.r[].n 한글 레이드 이름(+p 인원·loc 위치) · b.n 한글 우두머리(b.en 영어 그대로) · raid.ko {번호: [한글 이름, 아이콘]} (도감 템 목록에 없는 증표·새 템)

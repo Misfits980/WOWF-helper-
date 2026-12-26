@@ -1,4 +1,4 @@
-/* v5f642f @12/26 14:01 */
+/* v0b3606 @12/27 01:18 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -11,7 +11,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/26 14:01';
+const BUILD='12/27 01:18';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -4795,7 +4795,7 @@ if(a==='krcl'){rpKey(c);const S=(D_CLS[k]||{specs:[]}).specs;ui.rp.k=k+'/'+(k===
 if(a==='simi'){const [k0,i0]=k.split('|');ui.simi={k:k0,i:+i0||0};rerender(true);return}
 if(a==='simw'){const [k0,i0]=k.split('|');const S=SIM&&SIM.s[k0]&&SIM.s[k0][+i0];if(!S)return;const hv=id=>Object.values(c.eq||{}).includes(id)||!!ownedOf(c,id);const need=[...new Set(S.e.map(x=>x[1]).filter(id=>IT.get(id)&&IT.get(id).ph!=='x'&&!hv(id)&&!(k0===c.cls+'/'+c.spec&&nowBetter(c,IT.get(id),null,1))))];c.wish=c.wish||[];
 if(need.every(id=>c.wish.includes(id)))c.wish=c.wish.filter(id=>!need.includes(id));else need.forEach(id=>{if(!c.wish.includes(id))c.wish.push(id)});save();rerender(true);return}
-if(a==='bisw'){const [bk,bw]=k.split('|');const WR=bw&&bw.slice(0,2)==='wh'?((((D_METH.bis||{}).wh||{})[bk]||{})[bw.slice(2)]||[]).filter(r=>r[2]==='BiS'):null;const E=WR||(D_METH.bis&&D_METH.bis.s[bk]);if(!E)return;const hv=id=>Object.values(c.eq||{}).includes(id)||!!ownedOf(c,id);const need=(WR||(bw==='rb'&&E.rb?E.rb:E.r)).filter(r=>!/얼라이언스는 못 받아요/.test(r[4]||'')).map(r=>r[1]).filter(id=>id&&IT.get(id)&&!hv(id)&&!(bk===c.cls+'/'+c.spec&&nowBetter(c,IT.get(id),null,1)));c.wish=c.wish||[];
+if(a==='bisw'){const [bk,bw]=k.split('|');const WR=bw&&bw.slice(0,2)==='sc'?((((D_METH.bis||{}).sc||{})[bk]||[])[+bw.slice(2)]||{e:[]}).e:bw&&bw.slice(0,2)==='wh'?((((D_METH.bis||{}).wh||{})[bk]||{})[bw.slice(2)]||[]).filter(r=>r[2]==='BiS'):null;const E=WR||(D_METH.bis&&D_METH.bis.s[bk]);if(!E)return;const hv=id=>Object.values(c.eq||{}).includes(id)||!!ownedOf(c,id);const need=(WR||(bw==='rb'&&E.rb?E.rb:E.r)).filter(r=>!/얼라이언스는 못 받아요/.test(r[4]||'')).map(r=>r[1]).filter(id=>id&&IT.get(id)&&!hv(id)&&!(bk===c.cls+'/'+c.spec&&nowBetter(c,IT.get(id),null,1)));c.wish=c.wish||[];
 if(need.every(id=>c.wish.includes(id))){c.wish=c.wish.filter(id=>!need.includes(id));toast('BiS 찜 '+need.length+'개를 뺐어요')}else{const add=need.filter(id=>!c.wish.includes(id));c.wish.push(...add);toast('⭐ BiS '+add.length+'개 찜했어요 · 로드맵 「부위별 목표 템」에 들어가요')}save();rerender(true);return}
 if(a==='hitt'){c.hitT=k==='boss'?'boss':'mob';save();rerender(true);return}
 if(a==='unkok'){c.mq=c.mq||{};const id=+k,was=c.mq[id];const X=QDB&&QDB.get(id);c.mq[id]=1;if(c.unkL)delete c.unkL[id];save();toastUndo('「'+((X&&X.n)||'')+'」 끝냄으로 표시 · 이어지는 퀘스트를 단계에 넣었어요',()=>{const cc=me();if(!cc)return;if(was)cc.mq[id]=was;else delete cc.mq[id];save();rerender(true)});rerender(true);return}
@@ -5464,4 +5464,4 @@ document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.datas
 if(/[?&]inbox(=|&|$)/.test(q)||hs){localStorage.setItem(LSK('wfh_repadm'),'1');try{history.replaceState(null,'',location.pathname+q.replace(/([?&])inbox(=[^&#]*)?&?/,'$1').replace(/[?&]$/,'')+(hs?'':location.hash))}catch(e){}
 if(me()&&!ui.onb){jbOpenBox();return}}
 if(jbAdm())setTimeout(()=>jbBoxLoad().then(()=>{jbBadge();const n=jbNewN();if(n&&ui.sheet!=='jbbox')toast('📮 새 제보 '+n+'개 · 맨 아래 제보함에서 봐요')}),2500)}catch(e){}})();
-/*wfh:d360ac4c*/
+/*wfh:5be078ee*/

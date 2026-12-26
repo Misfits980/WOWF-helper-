@@ -7238,7 +7238,10 @@ function bsSets(c,st,RL,want){const k=c.cls+'/'+c.spec,B=typeof D_METH!=='undefi
     if(!SIM)O.sim={ok:0,why:DERR.sim?'심스 자료를 못 받았어요 (인터넷 확인)':'심스 자료를 불러오는 중…'};
     else if(st==='lv')O.sim={ok:0,why:'와우심스는 '+only60};
     else{const W=(L||[]).map((x,i)=>({x,i})).filter(o=>o.x.k===(st==='raid'?'raid':'pre'));
-      if(!W.length)O.sim={ok:0,why:!L?'와우심스가 이 특성 계산기를 아직 안 만들었어요':st==='raid'?'와우심스에 이 특성의 레이드 한 벌이 아직 없어요':'와우심스에 이 특성의 레이드 전 한 벌이 없어요'};
+      /* 와우심스에 레이드 한 벌이 없는 특성(사제 셋·조화·정기·고양): 와우심스 능력치 값으로 앱이 고른 한 벌 (12/27 용현 「와우심스꺼 음..레이드 템은?」, data/guides/sim-calc.json) */
+      const C=st==='raid'&&!W.length&&B&&B.sc&&B.sc[k];
+      if(C)O.sim={ok:1,calc:1,V:C.map((x,i)=>{const eq={};x.e.forEach(([sl,id])=>{eq[sl]=[{id}]});return {n:x.n,eq,i}}),note:'와우심스가 만든 레이드 한 벌은 아직 없어요. 그래서 와우심스 능력치 값으로 앱이 골랐어요. 장신구의 사용·발동 효과는 계산에 없어요.',src:'앱이 '+B.sc.at+'에 계산'+(isHealSp(c.cls,c.spec)?' · 힐러 값은 와우심스가 장비 짜기용으로 적어 둔 값이에요(시뮬로 잰 값 아님)':' · 와우심스 Current EP'),u:'https://wowsims.com/forever/',ul:'wowsims',wishF:v=>['bisw',k+'|sc'+v.i]};
+      else if(!W.length)O.sim={ok:0,why:!L?'와우심스가 이 특성 계산기를 아직 안 만들었어요':st==='raid'?'와우심스에 이 특성의 레이드 한 벌이 아직 없어요':'와우심스에 이 특성의 레이드 전 한 벌이 없어요'};
       else O.sim={ok:1,V:W.map(o=>{const eq={};o.x.e.forEach(e=>{(eq[e[0]]=eq[e[0]]||[]).push({id:e[1],memo:e[2]?'마부: '+e[2]:''})});return {n:o.x.n,eq,i:o.i}}),src:'wowsims 포에버가 특성마다 넣어 둔 본보기 한 벌 · '+SIM.at+' 기준',u:'https://wowsims.com/forever/',ul:'wowsims',wishF:v=>['simw',k+'|'+v.i]}}}
   /* 와우헤드: 60레벨은 직업 글의 비스 표(data/guides/wh-bis.json, build.py가 D_METH.bis.wh 로), 레벨업 중은 20·30레벨 공략 템 */
   {const G=(typeof D_GUIDE!=='undefined'&&D_GUIDE[k])||null;
@@ -7292,11 +7295,12 @@ function bsView(c,RL){const [st,sv]=bsPick(c),O=bsSets(c,st,RL,sv);const sp=spec
   const top=sl=>V.eq[sl]&&V.eq[sl][0],ALL=BSO.filter(top),HV=sl=>bsHave(c,top(sl).id),hvN=ALL.filter(HV).length;
   const sel=ui.bssl&&V.eq[ui.bssl]?ui.bssl:null;
   h+=(S.V.length>1?'<div class="chips wr bsvr">'+S.V.map((v,i)=>'<button class="chip'+(v===V?' on':'')+'" data-a="bsvar" data-k="'+i+'" aria-pressed="'+(v===V)+'">'+esc(v.n)+'</button>').join('')+'</div>':'')
+    +(S.note?'<p class="bsnt">'+gic('inv_misc_note_01','pi')+'<span>'+esc(S.note)+'</span></p>':'')
     +'<div class="bspr"><b>'+ALL.length+'칸 중 '+hvN+'칸 가졌어요</b><span class="bar"><i style="width:'+Math.round(hvN/ALL.length*100)+'%"></i></span></div>';
   /* 펼친 칸 */
   const det=sl=>{const me=eqIt(c,sl),L=V.eq[sl].slice(0,6),seen=new Set(L.map(e=>+e.id));
     /* 다른 기준: 같은 템을 고른 기준끼리 한 줄로 (예전엔 같은 목걸이가 메소드·로그·내가 낀 것으로 세 번 나왔음) */
-    const same=[],dif=new Map();on.filter(([id])=>id!==src&&!O[id].lazy).forEach(([id,nm])=>{const e=(O[id].V[0].eq[sl]||[])[0];if(!e)return;const t=nm+(e.pct?' '+e.pct+'%':'');if(seen.has(+e.id)){if(+e.id===+top(sl).id)same.push(t);return}const g=dif.get(+e.id);if(g)g.t.push(t);else dif.set(+e.id,{e:Object.assign({},e,{pct:0}),t:[t]})});
+    const same=[],dif=new Map();on.filter(([id])=>id!==src&&!O[id].lazy).forEach(([id,nm])=>{const e=(O[id].V[0].eq[sl]||[])[0];if(!e)return;const t=nm+(O[id].calc?' 값':'')+(e.pct?' '+e.pct+'%':'');if(seen.has(+e.id)){if(+e.id===+top(sl).id)same.push(t);return}const g=dif.get(+e.id);if(g)g.t.push(t);else dif.set(+e.id,{e:Object.assign({},e,{pct:0}),t:[t]})});
     const showMe=!me||!seen.has(+me.id)&&!dif.has(+me.id);
     return '<div class="bsdt"><p class="rdsh">'+esc(snm)+' '+LGKO[sl]+(same.length?'<small>'+esc(same.join(' · '))+'도 첫째</small>':'')+'</p>'+L.map(e=>bsRow(c,e,e.rk?BSRK[e.rk]||'':'')).join('')
       +(dif.size?'<p class="rdsh">다른 기준은</p>'+[...dif.values()].map(g=>bsRow(c,g.e,g.t)).join(''):'')
@@ -10579,7 +10583,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='simi'){const [k0,i0]=k.split('|');ui.simi={k:k0,i:+i0||0};rerender(true);return}
   if(a==='simw'){const [k0,i0]=k.split('|');const S=SIM&&SIM.s[k0]&&SIM.s[k0][+i0];if(!S)return;const hv=id=>Object.values(c.eq||{}).includes(id)||!!ownedOf(c,id);const need=[...new Set(S.e.map(x=>x[1]).filter(id=>IT.get(id)&&IT.get(id).ph!=='x'&&!hv(id)&&!(k0===c.cls+'/'+c.spec&&nowBetter(c,IT.get(id),null,1))))];c.wish=c.wish||[];
     if(need.every(id=>c.wish.includes(id)))c.wish=c.wish.filter(id=>!need.includes(id));else need.forEach(id=>{if(!c.wish.includes(id))c.wish.push(id)});save();rerender(true);return}
-  if(a==='bisw'){const [bk,bw]=k.split('|');const WR=bw&&bw.slice(0,2)==='wh'?((((D_METH.bis||{}).wh||{})[bk]||{})[bw.slice(2)]||[]).filter(r=>r[2]==='BiS'):null;const E=WR||(D_METH.bis&&D_METH.bis.s[bk]);if(!E)return;const hv=id=>Object.values(c.eq||{}).includes(id)||!!ownedOf(c,id);const need=(WR||(bw==='rb'&&E.rb?E.rb:E.r)).filter(r=>!/얼라이언스는 못 받아요/.test(r[4]||'')).map(r=>r[1]).filter(id=>id&&IT.get(id)&&!hv(id)&&!(bk===c.cls+'/'+c.spec&&nowBetter(c,IT.get(id),null,1)));c.wish=c.wish||[];
+  if(a==='bisw'){const [bk,bw]=k.split('|');const WR=bw&&bw.slice(0,2)==='sc'?((((D_METH.bis||{}).sc||{})[bk]||[])[+bw.slice(2)]||{e:[]}).e:bw&&bw.slice(0,2)==='wh'?((((D_METH.bis||{}).wh||{})[bk]||{})[bw.slice(2)]||[]).filter(r=>r[2]==='BiS'):null;const E=WR||(D_METH.bis&&D_METH.bis.s[bk]);if(!E)return;const hv=id=>Object.values(c.eq||{}).includes(id)||!!ownedOf(c,id);const need=(WR||(bw==='rb'&&E.rb?E.rb:E.r)).filter(r=>!/얼라이언스는 못 받아요/.test(r[4]||'')).map(r=>r[1]).filter(id=>id&&IT.get(id)&&!hv(id)&&!(bk===c.cls+'/'+c.spec&&nowBetter(c,IT.get(id),null,1)));c.wish=c.wish||[];
     if(need.every(id=>c.wish.includes(id))){c.wish=c.wish.filter(id=>!need.includes(id));toast('BiS 찜 '+need.length+'개를 뺐어요')}else{const add=need.filter(id=>!c.wish.includes(id));c.wish.push(...add);toast('⭐ BiS '+add.length+'개 찜했어요 · 로드맵 「부위별 목표 템」에 들어가요')}save();rerender(true);return}
   if(a==='hitt'){c.hitT=k==='boss'?'boss':'mob';save();rerender(true);return}
   if(a==='unkok'){c.mq=c.mq||{};const id=+k,was=c.mq[id];const X=QDB&&QDB.get(id);c.mq[id]=1;if(c.unkL)delete c.unkL[id];save();toastUndo('「'+((X&&X.n)||'')+'」 끝냄으로 표시 · 이어지는 퀘스트를 단계에 넣었어요',()=>{const cc=me();if(!cc)return;if(was)cc.mq[id]=was;else delete cc.mq[id];save();rerender(true)});rerender(true);return}
