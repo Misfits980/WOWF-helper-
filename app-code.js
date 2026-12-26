@@ -1,4 +1,4 @@
-/* v41ef24 @12/26 13:04 */
+/* v6af96b @12/26 13:20 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -11,7 +11,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/26 13:04';
+const BUILD='12/26 13:20';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -4105,6 +4105,15 @@ const rdDr=id=>{const D=D_METH.raid&&D_METH.raid.dr;return D&&D[id]||null};
 const rdPct=id=>{const w=DRP&&DRP.w[id];if(w)return w[0];const d=rdDr(id);return d&&d[0]!=null?d[0]:-1};
 const rdPf=p=>p>=10?String(Math.round(p)):p.toFixed(1).replace(/\.0$/,'');
 const rdDrTag=id=>{const wt=drpTag(id);if(wt)return wt;const d=rdDr(id);if(!d)return '';if(d[0]!=null){const p=d[0];return '<i class="drp '+(p>=15?'hi':p>=8?'md':'lo')+'">🎲 '+rdPf(p)+'%</i>'}return d[1]==='c'?'<i class="drp c">📦 상자</i>':''};
+const RDS=['T1 증표','머리','목','어깨','등','가슴','손목','손','허리','다리','발','반지','장신구','무기','기타'];
+const RDS_OF={he:'머리',ne:'목',sh:'어깨',ba:'등',ch:'가슴',wr:'손목',ha:'손',wa:'허리',le:'다리',fe:'발',fi:'반지',tr:'장신구'};
+
+const RDST=[['dps','DPS'],['str','힘'],['agi','민첩'],['sta','체력'],['int','지능'],['spi','정신력'],['heal','치유'],['sp','주문력'],['ap','전투력'],['rap','원거리 전투력'],['crit','치명타'],['hit','적중'],['exp','숙련'],['mp5','5초당 마나'],['def','방어 숙련'],['dodge','회피'],['parry','무기 막기'],['blockp','방패 막기'],['block','피해 방어'],['fire','화염'],['frost','냉기'],['shadow','암흑'],['arcane','비전'],['nature','자연'],['holy','신성']];
+const RDPC=new Set(['crit','hit','exp','dodge','parry','blockp']);
+
+
+
+
 
 
 
@@ -4570,7 +4579,7 @@ onMore(bkHash);addEventListener('hashchange',bkHash);
 
 let NAVW='처음',NAVP=null,NAVV=null;
 function navLog(){const k=ui.tab+(ui.tab==='quest'?'/'+(ui.qmode||''):ui.tab==='dungeon'&&ui.dg?'/'+ui.dg:'');
-{const V=JSON.stringify({tab:ui.tab,qmode:ui.qmode,dg:ui.dg,dga:ui.dga&&ui.dga[0]===ui.dg?ui.dga[1]:0,htab:ui.htab||null,fvs:ui.fvs||null,dr:ui.dgRun&&Object.keys(ui.dgRun).length?ui.dgRun:undefined, ci:(me()||{}).id,gsub:ui.gsub||undefined,dsp:ui.dsp==='2'?'2':undefined,tlv:ui.tlv||undefined,mc:ui.qmode==='map'&&ui.mc||undefined,mk:ui.qmode==='map'&&ui.mk||undefined,mz:ui.qmode==='map'&&ui.mz&&!ui.mz.startsWith('?|')?ui.mz:undefined,mf:ui.qmode==='map'&&ui.mz&&ui.mf||undefined}); if(V!==NAVV){NAVV=V;try{sessionStorage.setItem(LSK('wfh_view'),V)}catch(e){}}}
+{const V=JSON.stringify({tab:ui.tab,qmode:ui.qmode,dg:ui.dg,dga:ui.dga&&ui.dga[0]===ui.dg?ui.dga[1]:0,rsel:ui.rsel||undefined,rtab:ui.rsel&&ui.rtab||undefined,rdv:ui.rdv||undefined,rdb:ui.rdb||undefined,rds:ui.rds||undefined,htab:ui.htab||null,fvs:ui.fvs||null,dr:ui.dgRun&&Object.keys(ui.dgRun).length?ui.dgRun:undefined, ci:(me()||{}).id,gsub:ui.gsub||undefined,dsp:ui.dsp==='2'?'2':undefined,tlv:ui.tlv||undefined,mc:ui.qmode==='map'&&ui.mc||undefined,mk:ui.qmode==='map'&&ui.mk||undefined,mz:ui.qmode==='map'&&ui.mz&&!ui.mz.startsWith('?|')?ui.mz:undefined,mf:ui.qmode==='map'&&ui.mz&&ui.mf||undefined}); if(V!==NAVV){NAVV=V;try{sessionStorage.setItem(LSK('wfh_view'),V)}catch(e){}}}
 if(k===NAVP)return;
 try{const L=JSON.parse(sessionStorage.getItem(LSK('wfh_nav'))||'[]');L.push([new Date().toTimeString().slice(0,8),NAVP||'-',k,NAVW]);sessionStorage.setItem(LSK('wfh_nav'),JSON.stringify(L.slice(-30)))}catch(e){}
 NAVP=k;NAVW='?'}
@@ -5009,7 +5018,11 @@ if(a==='mzgo'){ui.tab='quest';ui.qmode='map';ui.mc=k.split('|')[0];ui.mz=k;ui.mf
 if(a==='goz'){ui.tab='quest';ui.qmode='map';ui.mz='?|'+k;ui.mc=null;ui.mf='near';ui.sheet=null;render();window.scrollTo(0,0);return}
 if(a==='rgo'){const fromChip=b.classList.contains('dchip');const sx=fromChip?document.querySelector('.dchips').scrollLeft:0;ui.tab='dungeon';if(ui.rsel!==k)ui.rtab=null;ui.rsel=k;if(b.dataset.t)ui.rtab=b.dataset.t;ui.sheet=null;render();window.scrollTo(0,0);const dc=document.querySelector('.dchips');if(dc){if(fromChip)dc.scrollLeft=sx;else{const on=dc.querySelector('.on');if(on)dc.scrollLeft=dcL(on)}}return}
 if(a==='rtab'){ui.rtab=k;rerender(true);dtabTop();return}
-if(a==='rlf'){ui.rlf=k;rerender(true);return}
+if(a==='rdv'){ui.rdv=k;rerender(true);return}
+if(a==='rdsl'){ui.rds=k;rerender(true);return}
+if(a==='rdmr'){ui.rdmr=k;rerender(true);return}
+if(a==='rdbs'){const j=k.indexOf('|');ui.rdb=ui.rdb||{};ui.rdb[k.slice(0,j)]=k.slice(j+1);rerender(true);
+const e=document.getElementById('rdtb');if(e&&!isPC()){const y=e.getBoundingClientRect().top,t=(topH.h||0)+8;if(y>innerHeight*.45||y<t)window.scrollTo(0,Math.max(0,scrollY+y-t))}return}
 if(a==='dgo'){ui.rsel=null;const fromChip=b.classList.contains('dchip');const sx=fromChip?document.querySelector('.dchips').scrollLeft:0;ui.tab='dungeon';if(ui.dg!==k){ui.stopen={};ui.dfloor=0}ui.dg=k; if(b.dataset.t){ui.dtab=b.dataset.t;const c0=me();if(c0)ui._dgPv=c0.id+'|'+k}ui.dga=null;ui.sheet=null;render();window.scrollTo(0,0);if(b.dataset.t)dtabTop(true);const dc=document.querySelector('.dchips');if(dc){if(fromChip)dc.scrollLeft=sx;else{const on=dc.querySelector('.on');if(on)dc.scrollLeft=dcL(on)}}return}
 if(a==='dgback'){ui.dg=null;ui.rsel=null;render();window.scrollTo(0,0);return}
 if(a==='dgf'){ui.dgf=k;rerender(true);return}
@@ -5298,7 +5311,7 @@ if(t.dataset.c==='gsq'){ui.gsq=t.value;ui.gsf='all';ui.gsn=0;clearTimeout(srchT)
 if(t.dataset.c==='isrch'){ui.isrch=t.value;clearTimeout(srchT);srchT=setTimeout(isrchUpd,250)}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&(e.target.dataset.c==='lv'||e.target.dataset.c==='onb-lv'))e.target.blur()});
 document.addEventListener('keydown',e=>{const t=e.target;if((e.key!=='Enter'&&e.key!==' ')||!t||!t.getAttribute||t.getAttribute('role')!=='button'||!t.dataset||!t.dataset.a||/^(BUTTON|A|INPUT|TEXTAREA|SELECT|SUMMARY)$/.test(t.tagName))return;e.preventDefault();t.click()});
-try{const v=JSON.parse(sessionStorage.getItem(LSK('wfh_view'))||'null');if(v&&['home','gear','quest','dungeon','class','prof','ah'].includes(v.tab)){ui.tab=v.tab;if(v.qmode)ui.qmode=v.qmode;if(typeof v.htab==='string')ui.htab=v.htab;if(typeof v.fvs==='string')ui.fvs=v.fvs;if(v.dr&&typeof v.dr==='object'&&!Array.isArray(v.dr)){const o={};Object.keys(v.dr).forEach(i=>{if(typeof v.dr[i]==='string'&&DG[v.dr[i]])o[i]=v.dr[i]});ui.dgRun=o}if(v.dg&&(v.tab==='dungeon'||(ui.dgRun||{})[(me()||{}).id]===v.dg )){ui.dg=v.dg;if(v.dga)ui.dga=[v.dg,v.dga]}{const c0=me();if(c0&&v.ci===c0.id){if(['up','rm','bis','bag','cmp','fr','raid','ench'].includes(v.gsub))ui.gsub=v.gsub;if(v.dsp==='2')ui.dsp='2';if(['now','60','me'].includes(v.tlv))ui.tlv=v.tlv;if(MC_ORDER.includes(v.mc))ui.mc=v.mc;if(QK.some(x=>x[0]===v.mk))ui.mk=v.mk; if(typeof v.mz==='string'&&v.mz.includes('|'))ui.mz=v.mz;if(['near','now','left','all'].includes(v.mf))ui.mf=v.mf}}NAVW='새로고침 복원';if(v.tab==='quest'||v.tab==='dungeon')qdbLoad();if(v.tab==='dungeon')dggLoad()}}catch(e){}
+try{const v=JSON.parse(sessionStorage.getItem(LSK('wfh_view'))||'null');if(v&&['home','gear','quest','dungeon','class','prof','ah'].includes(v.tab)){ui.tab=v.tab;if(v.qmode)ui.qmode=v.qmode;if(typeof v.htab==='string')ui.htab=v.htab;if(typeof v.fvs==='string')ui.fvs=v.fvs;if(v.dr&&typeof v.dr==='object'&&!Array.isArray(v.dr)){const o={};Object.keys(v.dr).forEach(i=>{if(typeof v.dr[i]==='string'&&DG[v.dr[i]])o[i]=v.dr[i]});ui.dgRun=o}if(v.dg&&(v.tab==='dungeon'||(ui.dgRun||{})[(me()||{}).id]===v.dg )){ui.dg=v.dg;if(v.dga)ui.dga=[v.dg,v.dga]} if(v.tab==='dungeon'&&typeof v.rsel==='string'&&MBRN[v.rsel]){ui.rsel=v.rsel;if(['guide','boss','loot'].includes(v.rtab))ui.rtab=v.rtab}if(v.rdv==='s')ui.rdv='s';if(typeof v.rds==='string')ui.rds=v.rds;if(v.rdb&&typeof v.rdb==='object'&&!Array.isArray(v.rdb))ui.rdb=v.rdb;{const c0=me();if(c0&&v.ci===c0.id){if(['up','rm','bis','bag','cmp','fr','raid','ench'].includes(v.gsub))ui.gsub=v.gsub;if(v.dsp==='2')ui.dsp='2';if(['now','60','me'].includes(v.tlv))ui.tlv=v.tlv;if(MC_ORDER.includes(v.mc))ui.mc=v.mc;if(QK.some(x=>x[0]===v.mk))ui.mk=v.mk; if(typeof v.mz==='string'&&v.mz.includes('|'))ui.mz=v.mz;if(['near','now','left','all'].includes(v.mf))ui.mf=v.mf}}NAVW='새로고침 복원';if(v.tab==='quest'||v.tab==='dungeon')qdbLoad();if(v.tab==='dungeon')dggLoad()}}catch(e){}
 {const go=new URLSearchParams(location.search).get('go');if(go){try{ history.replaceState(null,'',location.pathname+location.search.replace(/([?&])go=[^&#]*&?/,'$1').replace(/[?&]$/,'')+location.hash)}catch(e){}
 if(me()){if(go==='rec'||go==='side'){ui.tab='quest';ui.qmode='rec';ui.sheet=null}else if(go==='gear'){ui.tab='gear';ui.sheet=null}else if(go==='imp'){ui.sheet='imp'}if(ui.tab!=='dungeon')ui.dg=dgRunOf(me())
 if(go==='side')setTimeout(()=>{if(!QDB)qdbLoad();sideOn(true)},400)}}}
@@ -5500,4 +5513,4 @@ document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.datas
 if(/[?&]inbox(=|&|$)/.test(q)||hs){localStorage.setItem(LSK('wfh_repadm'),'1');try{history.replaceState(null,'',location.pathname+q.replace(/([?&])inbox(=[^&#]*)?&?/,'$1').replace(/[?&]$/,'')+(hs?'':location.hash))}catch(e){}
 if(me()&&!ui.onb){jbOpenBox();return}}
 if(jbAdm())setTimeout(()=>jbBoxLoad().then(()=>{jbBadge();const n=jbNewN();if(n&&ui.sheet!=='jbbox')toast('📮 새 제보 '+n+'개 · 맨 아래 제보함에서 봐요')}),2500)}catch(e){}})();
-/*wfh:1eda4de2*/
+/*wfh:7958924d*/

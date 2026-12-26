@@ -567,6 +567,11 @@ rdGuide
 rdImg
 rdKeys
 rdLoot
+rdFx
+rdRow
+rdRows
+rdSecs
+rdSt
 rdLootSum
 rdMine
 rdName

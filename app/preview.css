@@ -2032,19 +2032,12 @@ details.mbx[open]>summary .cv{transform:rotate(180deg)}
 .rdo .go{flex:none;color:var(--mute);font-size:18px}
 .rdlg{margin:6px 2px 0;font-size:11px}
 .rdsm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 8px}.rdsm span{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}.rdsm b{font-size:16px}.rdsm small{font-size:10.5px;color:var(--mute);text-align:center}
-.ci.rdt,.ci.rdu{cursor:default}.ci .ic{display:flex;align-items:center;justify-content:center;background-size:cover;border-radius:7px}
+.ci .ic{display:flex;align-items:center;justify-content:center;background-size:cover;border-radius:7px}
 .bs2 .mbgo2{display:block;margin:0 12px 10px}
 .mfold.rdfo{margin-top:8px}
 /* 🎲 레이드 떨어질 확률 (12/21 「드랍테이블」) — 템 칸 배지 · 우두머리별 드랍 테이블 */
 .drp{display:inline-block;margin-left:6px;padding:0 6px;border-radius:8px;font-style:normal;font-size:10.5px;font-weight:700;line-height:16px;vertical-align:1px;background:var(--panel2);color:var(--mute);white-space:nowrap}
 .drp.hi{background:rgba(95,209,107,.16);color:var(--good)}.drp.md{background:rgba(232,192,106,.15);color:var(--gold)}.drp.c{background:rgba(124,184,255,.14);color:var(--blue)}
-.drt{display:flex;flex-direction:column;gap:4px;margin-top:6px}
-.drr{display:grid;grid-template-columns:30px 1fr 64px 40px;align-items:center;gap:8px;width:100%;padding:5px 8px;border-radius:10px;background:var(--panel);border:1px solid var(--line);color:var(--txt);text-align:left;font:inherit}
-.drr .ic{width:30px;height:30px;font-size:14px}.drr .m{min-width:0;display:flex;flex-direction:column}.drr .m b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.drr .m small{font-size:11px;color:var(--mute)}
-.drr .dbar{height:8px;border-radius:5px;background:var(--panel2);overflow:hidden}.drr .dbar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--gold2),var(--gold))}.drr .dbar.none{background:none}
-.drr .dp{font-size:12px;text-align:right;white-space:nowrap}.drr .dp.mute{font-weight:500;font-size:11px}
-.drr.mk{border-color:rgba(95,209,107,.45)}.drr.mk .dbar i{background:linear-gradient(90deg,#3e9a4a,var(--good))}.drr.no{opacity:.5}
-@media (min-width:900px){.drt{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:6px}}
 /* 🧪 레이드 준비물 체크 (12/21) — 역할 칩 · 줄마다 ✓ · 경매장 최저가 칩 */
 .rprep .rprl{flex-wrap:wrap}.rprep .rprl button{flex:1 1 30%}
 .rpr{display:grid;grid-template-columns:30px 32px 1fr auto;align-items:center;gap:8px;padding:6px 8px;margin:4px 0;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
@@ -2306,7 +2299,6 @@ details[class="fold"][open]>summary::after,details[class="mfold"][open]>summary:
 .amid .gsc{background:none}
 .qwin{border:1px solid #8a6a30;box-shadow:0 0 0 1px #000,0 6px 14px rgba(0,0,0,.45)}
 .dql{border:0;background:none;padding:0;margin-bottom:14px}
-.bs2 .drr{border-color:transparent}
 .rall .zr,.rall .mv{border-color:transparent}
 /* 휴대폰: 왼쪽 묶음(.dgsL)이 칸 고르기 줄에서 끝나 스크롤하면 줄이 같이 사라졌음 → 묶음을 없는 것처럼 */
 @media (max-width:1159.98px){.dgsT,.dgsL,.dgsR,.dgsF{display:contents}}
@@ -2786,3 +2778,40 @@ details[class="fold"][open]>summary::after,details[class="mfold"][open]>summary:
 .bsw .bsd{padding:0;margin-top:8px}.bsw .bsd .lghd{margin-bottom:8px}.bsw .bsh{font-size:15.5px;min-width:0}.bsw .bsh small{font-size:12.5px;color:var(--mute);font-weight:400}
 .bsw .lgdoll .mine{margin:10px 0 0}.bsw .lgdoll .tt.bso{margin-top:10px}.bsw .lgo>em.bst{font-size:12px;font-weight:600;color:var(--mute);text-align:right;max-width:76px;line-height:1.25}.bsw .lgo.bsx{border-style:dotted}
 .bsw .bse{padding:22px 10px}.bsw .bse b{color:var(--txt)}.bsw .bse a{display:inline-block;margin-top:8px}.bsw>.btn.full{margin-top:10px}.bsw>.src{margin-top:8px}
+/* ---- 레이드 「드랍 테이블」 (2026-12-26) : 우두머리 고르기 + 표 하나 · 부위별 ---- */
+.wrdl .rdvw{margin:10px 0 12px}
+.rdj{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.rdbl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.rdbl button{position:relative;display:flex;align-items:center;gap:8px;min-width:0;min-height:48px;padding:4px 8px 4px 5px;border:0;border-radius:6px;background:#17110a;box-shadow:inset 0 0 0 1px #3a2c17;color:var(--txt);font-family:inherit;text-align:left;cursor:pointer}
+.rdbl button.on{background:linear-gradient(90deg,#6d5632,#3d2e18);box-shadow:inset 0 0 0 1px #d2b070}
+.wrdl .por{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--gold2);background:#000 center/cover}
+.rdbl button.on .por{border-color:#ffe08a}
+.rdbl .m{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.rdbl .m b{font-size:13px;font-weight:700;color:#e9d9b0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.rdbl button.on .m b{color:#ffe9a8}.rdbl .m small{font-size:12px;color:var(--mute);white-space:nowrap}.rdbl button.on .m small{color:#d9c79c}
+.rdbl .n{flex:none;min-width:20px;padding:0 5px;border-radius:10px;background:#24361d;box-shadow:inset 0 0 0 1px #4f7a3c;color:var(--good);font:800 12px/20px inherit;font-family:inherit;font-size:12px;line-height:20px;font-style:normal;text-align:center}
+.rdbl .n.t{background:#33224d;box-shadow:inset 0 0 0 1px #7d5bb5;color:#d5b8ff}
+.rdbl .ct{font-style:normal}@media (max-width:359px){.rdbl .ct{display:none}}
+.rdtb{min-width:0}
+.rdth{display:flex;align-items:center;gap:10px;padding:4px 0 10px;border-bottom:1px solid var(--wln)}
+.rdth .por{width:44px;height:44px}.rdth .m{flex:1;min-width:0;display:flex;flex-direction:column}
+.rdth .m b{font:700 18px/1.25 var(--title);color:var(--gold);word-break:keep-all}.rdth .m small{font-size:12px;color:var(--mute);line-height:1.4}
+.rdnb{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:0;border-radius:6px;background:#17110a;box-shadow:inset 0 0 0 1px #6b5126;color:var(--gold);font-family:inherit;font-size:20px;cursor:pointer}.rdnb.off{opacity:.3;cursor:default}
+.rdsh{display:flex;align-items:baseline;gap:6px;margin:14px 0 2px;font-size:14px;font-weight:700;color:#e9d9b0}.rdsh b{color:var(--gold)}.rdsh small{margin-left:auto;font-size:12px;font-weight:400;color:var(--mute)}
+.rdnone{margin:12px 0 4px;font-size:13px;color:var(--mute)}
+.rdrows{display:grid;grid-template-columns:minmax(0,1fr);column-gap:24px}
+.rdrow{display:flex;align-items:flex-start;gap:10px;width:100%;min-width:0;min-height:56px;padding:7px 0;border:0;border-bottom:1px solid var(--wln);background:none;color:var(--txt);font-family:inherit;text-align:left}
+button.rdrow{cursor:pointer}
+.rdrow .ic{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:6px;background-size:cover;font-size:18px}
+.rdrow .m{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.rdrow .m>b{font-size:14px;font-weight:700;overflow-wrap:break-word;word-break:keep-all}.rdrow .m small{font-size:12px;color:var(--mute)}.rdrow .m small u{text-decoration:none;color:#d9c79c}.rwst{display:flex;flex-wrap:wrap;gap:1px 9px;margin-top:2px;font-size:12px;color:#b9a988}.rwst b{font-size:12px;font-weight:700;color:#efe3c4}.rwfx{margin-top:3px;font-size:12px;line-height:1.45;color:#6fd06f;word-break:keep-all;overflow-wrap:break-word}.rwfx i{margin-right:5px;padding:0 5px;border-radius:4px;background:rgba(95,209,107,.16);font-style:normal;font-weight:700;color:#8fe08f}
+.rdrow .rr{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px;border:0!important;min-width:44px}
+.rdrow .g{padding:1px 8px;border-radius:7px;background:#24361d;box-shadow:inset 0 0 0 1px #4f7a3c;color:var(--good);font-size:13px;font-weight:800;font-style:normal;line-height:20px;white-space:nowrap}
+.rdrow .rdp{font-size:12px;font-weight:700;font-style:normal;color:var(--mute);white-space:nowrap}.rdrow .rdp.md{color:var(--gold)}.rdrow .rdp.hi{color:var(--good)}
+.rdrow.no .ic{opacity:.55}.rdrow.no .m>b{opacity:.7}
+.rdgo{margin-top:12px}.rdsc{margin:0 0 6px}
+.wrdl .mfold.rdfo{margin-top:12px}
+@media (min-width:700px){.rdbl{grid-template-columns:repeat(3,minmax(0,1fr))}.rdrows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1160px){.rdj:not(.one){grid-template-columns:236px minmax(0,1fr);gap:24px;align-items:start}.rdbl{grid-template-columns:minmax(0,1fr)}}
+/* 던전·레이드 템 칸: 폰에선 한 줄에 하나 — 반 칸이라 이름이 「초대 여사…」처럼 잘렸음 (2026-12-26) */
+@media (max-width:699.98px){.wsec .bs2 .dgg2{grid-template-columns:minmax(0,1fr);gap:0}.wsec .bs2 .dgg2 .ci{padding:6px 0;border-bottom:1px solid var(--wln)}.wsec .bs2 .dgg2 .ci:last-child{border-bottom:0}.wsec .bs2 .dgg2 .ci b{font-size:14px}}

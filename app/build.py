@@ -1025,6 +1025,44 @@ def _ahwrit():
     return out
 
 
+_RWT = None
+def _rwt():
+    """레이드 템 툴팁 (와우헤드 포에버 한국어, data/qdb/raid-item-tip.jsonl ← tools/raid-item-wh.py) → 게임 툴팁 줄 모양 {번호: {'lines': [...], 'il': 템 레벨}}
+    2026-12-26 용현 「착효나 이런것도 하나 안적혀있고 … 너무 없다 정보가 레이드는」 — 애드온이 게임에서 읽은 기록엔 레이드 템이 거의 없어 효과·템 레벨이 비어 있었음"""
+    global _RWT
+    if _RWT is not None: return _RWT
+    _RWT = {}
+    p_ = Q / 'raid-item-tip.jsonl'
+    if not p_.exists(): return _RWT
+    TY = {'검': '도검', '장창': '장창류', '고서': '성서'}
+    for l_ in rd(p_).splitlines():
+        if not l_.strip(): continue
+        o = json.loads(l_); out = []; il = 0
+        for t in (o.get('l') or [])[1:]:
+            t = str(t).strip('\t ')
+            m = re.match(r'^아이템 레벨 (\d+)$', t)
+            if m: il = int(m.group(1)); continue
+            if t.startswith('내구도 ') or t.startswith('판매 가격') or (t.startswith('"') and not re.search('[가-힣]', t)): continue
+            if '\t' in t:
+                x = [z.strip() for z in t.split('\t') if z.strip()]
+                if len(x) == 2: x[1] = TY.get(x[1], x[1])
+                t = ' '.join(x)
+            if re.match(r'^\[[^\]가-힣]*\]$', t): continue   # 세트 조각의 영어 이름 줄
+            m = re.match(r'^(\d+)초 ?당 \+?(\d+) (마나|생명력) 회복$', t)
+            if m: t = '착용 효과: %s초마다 %s의 %s%s 회복합니다.' % (m.group(1), m.group(2), m.group(3), '를' if m.group(3) == '마나' else '을')
+            t = re.sub(r'^\+방어도 (\d+)$', r'방어도 +\1', t)
+            t = re.sub(r'^피해 방어량 \+(\d+)$', r'착용 효과: 방패의 피해 방어량이 \1만큼 증가합니다.', t)
+            t = t.replace('방패로 공격을 막을 확률이', '방패 막기 확률이')
+            t = re.sub(r'^\((\d+)\) 세트 ?: ', r'(\1) 세트 효과: ', t)
+            t = re.sub(r'^요구 레벨 (\d+)$', r'최소 요구 레벨 \1', t)
+            t = re.sub(r'\s*\(\d+밀리초 재사용 대기시간\)', '', t)
+            t = re.sub(r'\(([\d.]+) ?(시간|분|초)(?: ([\d.]+) ?(분|초))? 재사용 대기시간\)', lambda m: '(' + m.group(1) + m.group(2) + (' ' + m.group(3) + m.group(4) if m.group(3) else '') + ' 후 재사용 가능)', t)
+            t = re.sub(r'(\d) ?에서 (\d)', r'\1~\2', t)
+            if t: out.append(t)
+        if out: _RWT[int(o['id'])] = {'lines': out, 'il': il}
+    return _RWT
+
+
 def _tips():
     """게임 툴팁 줄 그대로(애드온 data/qdb/items-addon.jsonl, 이름 줄 빼고) — 앱 「게임 툴팁처럼」 칸 (data/tip.json, 열 때만 받음)
     숫자를 #로 바꾼 줄 모양(t)을 한 번만 적고, 템마다 [모양 번호, 숫자…] (숫자 없으면 번호만) → 약 1/2 크기"""
@@ -1034,7 +1072,7 @@ def _tips():
     T, out = {}, {}
     WR = globals().get('WREC') or {}
     for i in sorted(have):
-        L = (AD.get(i) or {}).get('lines') or _via_lines(WR.get(i))
+        L = (_rwt().get(i) or {}).get('lines') or (AD.get(i) or {}).get('lines') or _via_lines(WR.get(i))
         if not L:
             continue
         row = []
@@ -1099,7 +1137,8 @@ def _bind():
     out = {}
     for k, w in (('p', '획득 시 귀속'), ('e', '착용 시 귀속')):
         ids = sorted(set(i for i, o in AD.items() if i in have and w in (o.get('lines') or [])[:2])
-                     | set(i for i, o in (globals().get('WREC') or {}).items() if i in have and i not in AD and w in (_via_lines(o) or [])[:1]))
+                     | set(i for i, o in (globals().get('WREC') or {}).items() if i in have and i not in AD and w in (_via_lines(o) or [])[:1])
+                     | set(i for i, o in _rwt().items() if i in have and i not in AD and w in o['lines'][:2]))
         prev, seq = 0, []
         for i in ids:
             seq.append(base36(i - prev)); prev = i
@@ -1129,7 +1168,7 @@ def _efft():
             continue
         i = int(f[0])
         best = []
-        for src in (AD.get(i), WR.get(i)):
+        for src in ((_rwt()[i],) if i in _rwt() else (AD.get(i), WR.get(i))):
             L = special_lines((src or {}).get('lines'))
             if len(L) > len(best):
                 best = L
@@ -2352,7 +2391,60 @@ def _mbs():
     iv = ROOT / 'data/guides/icy-boss.json'   # Method 던전 글이 없는 던전 (2026-12-22)
     if iv.exists():
         M['dg'] = {**(json.loads(rd(iv)).get('dg') or {}), **(M.get('dg') or {})}
-    return {'dg': {k: len(v.get('b') or []) for k, v in (M.get('dg') or {}).items()}, 'raid': {k: [b.get('en') for b in v.get('b') or []] for k, v in (M.get('raid') or {}).items()}}
+    return {'dg': {k: len(v.get('b') or []) for k, v in (M.get('dg') or {}).items()}, 'raid': {k: [b.get('en') for b in v.get('b') or []] for k, v in (M.get('raid') or {}).items()}, 'ro': {k: [x[0] for x in (v.get('ov') or {}).get('o') or []] for k, v in (M.get('raid') or {}).items()}}
+# 레이드 전리품 표에 빠진 것 채움(고분 지하 마지막 우두머리들은 Method 표가 아직 거의 비었음) — data/guides/raid-fill.json (tools/raid-fill-ws.py, wowsims)
+if (ROOT / 'data/guides/raid-fill.json').exists() and _METH.get('raid'):
+    _rf = json.loads(rd(ROOT / 'data/guides/raid-fill.json'))['b']
+    _in = {str(x[0]) for r_ in _METH['raid']['r'] for b_ in r_['b'] for x in b_.get('i') or []}
+    _nf = 0
+    _FS = {'he': '머리', 'ne': '목', 'sh': '어깨', 'ba': '등', 'ch': '가슴', 'wr': '손목', 'ha': '손', 'wa': '허리', 'le': '다리', 'fe': '발', 'fi': '반지', 'tr': '장신구', 'mh': '무기', '1h': '무기', '2h': '무기', 'oh': '보조', 'ho': '보조', 'ra': '원거리'}
+    _FA = {'4.1': ' 천', '4.2': ' 가죽', '4.3': ' 사슬', '4.4': ' 판금'}
+    _fl = {l_.split('|')[0]: l_.split('|') for l_ in rd(Q / 'items-raid-ws.txt').splitlines() if l_ and l_[0] != '#'}
+    for r_ in _METH['raid']['r']:
+        for b_ in r_['b']:
+            for x_ in _rf.get(b_.get('en')) or []:
+                if str(x_[0]) in _in: continue
+                g_ = _fl.get(str(x_[0])) or ['', '', '', '']
+                b_.setdefault('i', []).append([x_[0], x_[1], (_FS.get(g_[2], '') + (_FA.get(g_[3], '') if g_[2] != 'ba' else '')).strip()]); _nf += 1
+            if b_.get('note', '').startswith('Method 가 부위를') and len(b_.get('i') or []) > 5: b_['note'] = 'Method 표가 아직 비어 있어 wowsims 자료로 채웠어요'
+    print('레이드 전리품 표 채움', _nf)
+
+# 와우헤드 포에버 레이드 전리품 글의 우두머리별 표로 맞춤 (2026-12-26 용현 「와우헤드 들어가서 한번 다시정리해봐야할듯」) — data/guides/raid-wh.json
+#  - 다른 우두머리에 들어가 있던 템은 와우헤드 자리로 옮기고, 빠진 것(지하굴 T1 손·다리 증표 6개 등)은 넣음. 와우헤드에 없는 템은 그대로 둠(마지막 우두머리 표는 와우헤드가 더 짧음)
+#  - 한 레이드의 일반 몹 칸에 있는데 와우헤드는 다른 레이드 것으로 적은 템은 뺌
+_RWH_NEW = {279034: ['Corrupted Gloves of the Warden', '손 T1 증표', 'w'], 279035: ['Corrupted Gloves of the Sentinel', '손 T1 증표', 's'], 279036: ['Corrupted Gloves of the Harbinger', '손 T1 증표', 'h'],
+            279037: ['Corrupted Leggings of the Warden', '다리 T1 증표', 'w'], 279038: ['Corrupted Leggings of the Sentinel', '다리 T1 증표', 's'], 279039: ['Corrupted Leggings of the Harbinger', '다리 T1 증표', 'h'],
+            266436: ['Undying Leaf', '재료'], 280603: ['Mossmane Groverunner', '탈것'], 279519: ['Gift of Cenarius', ''], 18291: ['Schematic: Force Reactive Disk', '도안']}
+def _raid_whtab():
+    p_ = ROOT / 'data/guides/raid-wh.json'; R = _METH.get('raid') or {}
+    if not p_.exists() or not R.get('r'): return
+    W = json.loads(rd(p_)); nm = nn = nd = 0
+    allw = {r_['en']: {int(i_) for L_ in (W['raid'].get(r_['en']) or {}).values() for i_ in L_} for r_ in R['r']}
+    for r_ in R['r']:
+        T = W['raid'].get(r_['en'])
+        if not T: continue
+        B = {b_['en']: b_ for b_ in r_['b']}; want = {}
+        for en_, L_ in T.items():
+            for i_ in L_: want.setdefault(int(i_), []).append(en_)
+        pool = {}
+        for b_ in r_['b']:
+            keep = []
+            for x_ in b_.get('i') or []:
+                i_ = int(x_[0]); pool.setdefault(i_, x_)
+                if i_ in want and b_['en'] not in want[i_]: nm += 1; continue
+                if i_ not in want and b_['en'] == 'Raid Trash' and any(i_ in v for k, v in allw.items() if k != r_['en']): nd += 1; continue
+                keep.append(x_)
+            b_['i'] = keep
+        for i_, E in want.items():
+            for en_ in E:
+                b_ = B.get(en_)
+                if not b_ or any(int(x_[0]) == i_ for x_ in b_['i']): continue
+                x_ = pool.get(i_) or ([i_] + _RWH_NEW[i_] if i_ in _RWH_NEW else None)
+                if not x_: print('  와우헤드 레이드 템인데 이름 모름', i_, en_); continue
+                b_['i'].append(list(x_)); nn += i_ not in pool
+    R['wh'] = {k: v for k, v in (W.get('u') or {}).items()}
+    print('와우헤드 레이드 표로 맞춤: 자리 옮김', nm, '· 넣음', nn, '· 다른 레이드 것 뺌', nd)
+_raid_whtab()
 def _raid_ko():
     p_ = ROOT / 'data/guides/raid-ko.json'
     R = _METH.get('raid') or {}
@@ -2387,6 +2479,24 @@ def _raid_ko():
                     KO[i_] = [g_[0], g_[1]]
                 elif IK.get(str(it[1]).lower()):
                     KO[i_] = [IK[str(it[1]).lower()], '']
+    # 게임 가방 자료·도감에 없는 것은 와우헤드 포에버 한국어 툴팁 이름·아이콘 (tools/raid-item-wh.py) — 확률도 표에 없던 것만 보탬
+    wk = gk = 0
+    inn = {int(x_[0]) for r_ in R['r'] for b_ in r_['b'] for x_ in b_.get('i') or []}
+    # 게임 캐시의 공식 한글 이름 (data/qdb/raid-item-ko.txt, 2026-12-26) — 우리가 옮긴 이름·도감 이름보다 먼저
+    if (Q / 'raid-item-ko.txt').exists():
+        for l_ in rd(Q / 'raid-item-ko.txt').splitlines():
+            f_ = l_.split('|')
+            if len(f_) == 2 and f_[0].isdigit() and int(f_[0]) in inn and re.search('[가-힣]', f_[1]):
+                i_ = int(f_[0]); gk += i_ not in KO; KO[i_] = [f_[1], (KO.get(i_) or ['', ''])[1]]
+    if (Q / 'raid-item-wh.txt').exists():
+        for l_ in rd(Q / 'raid-item-wh.txt').splitlines():
+            f_ = l_.split('|')
+            if len(f_) != 5 or not f_[0].isdigit() or int(f_[0]) not in inn: continue
+            i_ = int(f_[0])
+            if i_ not in KO and f_[1]: KO[i_] = [f_[1], f_[2]]; wk += 1
+            elif i_ in KO and not KO[i_][1] and f_[2]: KO[i_][1] = f_[2]
+            elif i_ not in KO and f_[2]: KO[i_] = ['', f_[2]]
+            if f_[3] and str(i_) not in (R.get('dr') or {}): R.setdefault('dr', {})[str(i_)] = [float(f_[3]), '', '']
     R['ko'] = KO
     T = _METH.get('t1') or {}
     for t in T.get('tok') or []:
@@ -2394,7 +2504,7 @@ def _raid_ko():
     # 손·다리 증표: Method 표에 번호가 비어 있음 → 게임 가방 자료의 같은 줄 번호(감시관·파수꾼·선구자 순, 「타락한 … 장갑/다리보호구」)로 채움
     _TN = {'손': (279034, '장갑'), '다리': (279037, '다리보호구')}
     # Method 표에 우두머리가 비어 있던 손·다리: 심스 자료(wowsims 포에버)의 T1 조각 36개가 모두 같은 곳 — 손 라부스(259905)·다리 Cache of the Warden, 둘 다 지하굴. 와우로그 상위권도 이미 끼고 있음(12/23)
-    _TB = {'손': '라부스와 달리사 (지하굴)', '다리': '감시관의 보관함 (지하굴)'}
+    _TB = {'손': '라부스와 달리사 (지하굴)', '다리': '소냐 다크할로우 (지하굴)'}   # 다리: 심스의 Cache of the Warden(소냐를 잡으면 나오는 상자) = 와우헤드 12/21 글의 소냐 다크할로우
     for q in T.get('q') or []:
         if len(q) > 2: q[2] = bko(q[2]) or _TB.get(q[0], '')
         if len(q) > 3 and not q[3] and q[0] in _TN:
@@ -2410,7 +2520,7 @@ def _raid_ko():
     for v in (T.get('sets') or {}).values():
         if v and v[0] in G:
             v.append(v[0]); v[0] = G[v[0]]
-    print('레이드 한글 이름: 우두머리', nb, '· 템', len(KO))
+    print('레이드 한글 이름: 우두머리', nb, '· 템', len(KO), '· 게임 캐시로 새로', gk, '· 와우헤드 툴팁', wk)
 _raid_ko()
 def _meth_src(items, srcs):
     """Method에서 얻는 곳을 확인한 템: 「얻는 곳 미공개」·「월드 드랍」 자리표시 출처를 Method 출처로 바꿔요."""
@@ -2443,23 +2553,6 @@ items, srcs = _meth_src(items, srcs)
 #  ① Method 레이드 표(우두머리 한글)의 템으로 몹 번호 → 우두머리를 정해(번호마다 가장 많이 맞는 우두머리) 그 출처 줄을 「드랍 · 우두머리 (레이드)」 + 레이드 표시(r)로 바꿈
 #     — 같은 번호를 쓰는 표 밖 템(하이잘 16개 등)도 같이 바로잡힘
 #  ② 표에 있는 템은 우두머리 줄을 맨 앞에 넣고, 몹 드랍·월드 드랍 줄(자리표시·포에버에 없는 레이드·같은 우두머리 옛 줄)은 뺌 — 퀘스트·상인·제작 출처는 그대로
-# 레이드 전리품 표에 빠진 것 채움(고분 지하 마지막 우두머리들은 Method 표가 아직 거의 비었음) — data/guides/raid-fill.json (tools/raid-fill-ws.py, wowsims)
-if (ROOT / 'data/guides/raid-fill.json').exists() and _METH.get('raid'):
-    _rf = json.loads(rd(ROOT / 'data/guides/raid-fill.json'))['b']
-    _in = {str(x[0]) for r_ in _METH['raid']['r'] for b_ in r_['b'] for x in b_.get('i') or []}
-    _nf = 0
-    _FS = {'he': '머리', 'ne': '목', 'sh': '어깨', 'ba': '등', 'ch': '가슴', 'wr': '손목', 'ha': '손', 'wa': '허리', 'le': '다리', 'fe': '발', 'fi': '반지', 'tr': '장신구', 'mh': '무기', '1h': '무기', '2h': '무기', 'oh': '보조', 'ho': '보조', 'ra': '원거리'}
-    _FA = {'4.1': ' 천', '4.2': ' 가죽', '4.3': ' 사슬', '4.4': ' 판금'}
-    _fl = {l_.split('|')[0]: l_.split('|') for l_ in rd(Q / 'items-raid-ws.txt').splitlines() if l_ and l_[0] != '#'}
-    for r_ in _METH['raid']['r']:
-        for b_ in r_['b']:
-            for x_ in _rf.get(b_.get('en')) or []:
-                if str(x_[0]) in _in: continue
-                g_ = _fl.get(str(x_[0])) or ['', '', '', '']
-                b_.setdefault('i', []).append([x_[0], x_[1], (_FS.get(g_[2], '') + (_FA.get(g_[3], '') if g_[2] != 'ba' else '')).strip()]); _nf += 1
-            if b_.get('note', '').startswith('Method 가 부위를') and len(b_.get('i') or []) > 5: b_['note'] = 'Method 표가 아직 비어 있어 wowsims 자료로 채웠어요'
-    print('레이드 전리품 표 채움', _nf)
-
 def _raid_src(items, srcs):
     R = _METH.get('raid') or {}
     W = {}
@@ -2562,6 +2655,44 @@ def _raid_wh(items):
     print('Wowhead 레이드 템: 새로 넣음', na, '· 빠진 능력치 키 보탬', nk)
     return items
 items = _raid_wh(items)
+def _raid_nm(items):
+    """도감에 영어 이름으로 남은 레이드 템 → 공식 한글 이름 · 아이콘이 비었으면 채움"""
+    RK_ = (_METH.get('raid') or {}).get('ko') or {}; n = m = 0
+    for k, l in enumerate(items):
+        f = l.split('|')
+        if len(f) < 14 or not f[0].isdigit(): continue
+        x = RK_.get(int(f[0]))
+        if not x: continue
+        if x[0] and lat(f[12]): f[12] = x[0]; n += 1
+        if len(x) > 1 and x[1] and not f[13]: f[13] = x[1]; m += 1
+        items[k] = '|'.join(f)
+    # 효과 글이 있는 레이드 템은 「효과」 표시(1) — _efft 가 글을, _effst 가 점수 재료를 만듦 · 표의 템 레벨
+    from items_wowf import special_lines
+    T_ = _rwt(); e = 0
+    for k, l in enumerate(items):
+        f = l.split('|')
+        if len(f) < 14 or not f[0].isdigit() or int(f[0]) not in T_: continue
+        if f[6] != '1' and special_lines(T_[int(f[0])]['lines']): f[6] = '1'; e += 1; items[k] = '|'.join(f)
+        # 조건 없는 착용 효과(첫 문장)인데 앱 능력치에 아예 없던 것만 보탬 — 뒤 문장 「설원 지역에서는 2배」 때문에 통째로 빠져 있던 것(설원질주자 주문력 21 · 지독한 한기의 다리보호대 치명타 1%)
+        cur = dict(re.findall(r'(?:^|\s)(mp5|[a-z]+)(-?[\d.]+)(?=\s|$)', f[5])); one = []
+        for t in T_[int(f[0])]['lines']:
+            h = re.split(r'(?<=다)\.\s*', t)[0] + '.'
+            if t.startswith('착용 효과: ') and t.count('다.') > 1 and not re.search('지역|미만|에 대한|시전 시|적중 시|때마다|보조 장비|동안', h): one.append(h.replace('모든 마법 주문 및 효과의 공격력과 치유량이', '마법 주문 및 효과로 입히는 피해와 치유량이'))
+        add = [(a_, v_) for a_, v_ in dict(parse_stats(one)).items() if v_ and a_ not in cur and not (a_ in ('scrit', 'shit')) and not (a_ in ('sp', 'heal') and ('sp' in cur or 'heal' in cur))] if one else []
+        if add:
+            f[5] = (f[5] + ' ' if f[5] else '') + ' '.join('%s%g' % (a_, v_) for a_, v_ in add); items[k] = '|'.join(f); print('  능력치 보탬', f[0], f[12], add)
+    if _METH.get('raid'): _METH['raid']['il'] = {str(i_): o_['il'] for i_, o_ in T_.items() if o_['il'] > 1}
+    # 조건이 붙은 착용 효과(지역·밤낮·종족·생명력 …) = 점수에는 안 들어가지만 드랍 표에 글로 보여 줌 — 점수 재료(D_EFFT)와 따로 둠
+    if _METH.get('raid'):
+        X_ = {}
+        for i_, o_ in T_.items():
+            sp_ = set(special_lines(o_['lines']))
+            L_ = [t for t in o_['lines'] if t.startswith('착용 효과: ') and t.strip() not in sp_ and re.search(r'지역에서|시간 동안|에 대한|보조 장비의|미만인|효과가 \d배|계절|때마다|물속', t)]
+            if L_: X_[str(i_)] = '\n'.join(L_)
+        _METH['raid']['fx'] = X_; print('레이드 템 조건부 효과 글', len(X_))
+    print('레이드 템 영어 이름 → 한글', n, '· 아이콘 채움', m, '· 효과 표시', e)
+    return items
+items = _raid_nm(items)
 # Wowhead 포에버 템 능력치로 다시 맞추기 (12/21 용현 「아이템 데이터베이스를 와우헤드로 다시갱신」)
 #  data/qdb/items-wh.txt (app/wh_items.py ← data/qdb/wh-items-raw.tsv, Wowhead 템 XML) — 55레벨 이상 희귀·영웅 중 애드온·핫픽스·레이드 Wowhead 자료가 없던 템
 #  - 능력치 칸을 Wowhead 값으로 바꿈. Wowhead 에 주 능력치·효과가 하나도 없는데 앱엔 있으면 바꾸지 않음(옛 사본 — 하이잘 세트 9/28 사본이 방어도만 있음)
