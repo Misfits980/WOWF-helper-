@@ -3419,7 +3419,7 @@ function dollWin(c,o){const rec=ui.gdm==='rec'&&o.RL.rows.length;const C=CINFO[c
   const S0=k=>{const hi=k==='hit'&&!isTank(c)&&!rec?hitInfo(c):null;return hi&&!hi.cast?hi.hit:v(T,k)};
   const st=o.keys.map(k=>{const a=S0(k),d=rec?Math.round((v(T,k)-v(o.tot,k))*10)/10:0;return '<div><dt>'+nm(k)+'</dt><dd>'+a+(d?'<em class="'+(d>0?'p':'n')+'">'+(d>0?'+':'−')+Math.abs(d)+'</em>':'')+'</dd></div>'}).join('');
   return wwin({c:'cw np'+(rec?' rec':''),t:'<span style="color:'+C[1]+'">'+esc(c.name||C[0])+'</span>',r:'<span class="wsp">'+esc(o.sp?o.sp.name:'')+' '+c.lv+'</span>',
-    b:'<div class="dsw" role="tablist"><button role="tab" class="'+(rec?'':'on')+'" data-a="gdm" data-k="now"><span>지금 장비</span><b>'+o.myS+'</b></button><button role="tab" class="'+(rec?'on':'')+'" data-a="gdm" data-k="rec"'+(o.RL.rows.length?'':' disabled')+'><span>추천 장비</span><b>'+rS+'</b>'+(rG>=1?'<em>+'+rG+'</em>':'')+'</button></div>'
+    b:'<div class="dsw three gdsw" role="tablist"><button role="tab" class="'+(rec?'':'on')+'" data-a="gdm" data-k="now"><span>지금<u> 장비</u></span><b>'+o.myS+'</b></button><button role="tab" class="'+(rec?'on':'')+'" data-a="gdm" data-k="rec"'+(o.RL.rows.length?'':' disabled')+'><span>추천<u> 장비</u></span><b>'+rS+'</b>'+(rG>=1?'<em>+'+rG+'</em>':'')+'</button><button role="tab" class="bs" data-a="gsub" data-k="bis"><span>비스</span>'+(n=>n?'<b>'+n[0]+'<s>/'+n[1]+'</s></b>':'<em>보기 ›</em>')(bsCnt(c))+'</button></div>'
      +'<div class="armory"><div class="acol">'+DOLL_L.map(cell).join('')+'</div><div class="amid"><span class="crest" style="background-image:url('+ICO('classicon_'+c.cls)+')"></span><dl class="sts">'+st+'</dl></div><div class="acol">'+DOLL_R.map(cell).join('')+'</div></div><div class="abot">'+DOLL_B.map(cell).join('')+'</div>'
      +(rec?'<p class="dnt">밝은 칸 '+chg+'개를 바꾼 모습이에요 · 누르면 비교</p>':o.RL.rows.length?'<p class="dnt"><i class="ua"></i> 더 좋은 것이 있는 칸 '+o.RL.rows.length+'개 · 누르면 비교</p>':'<p class="dnt">지금 장비가 제일 좋아요</p>')
      +(o.nEq<o.nAll&&o.nFill?'<button class="btn sm ghost full" data-a="autofill">추천으로 빈 칸 채우기 ('+o.nFill+'칸)</button>':'')+(rec?'':hitCapHtml(c))})}
@@ -3930,7 +3930,7 @@ function gear(c){/* 퀘스트 자료가 있어야 다른 직업·호드·이미 
   const gTabs=[['up','img/ui-shield.png','바꿀 것',RL.rows.length]].concat(PVE?[['rm','inv_misc_map_01','로드맵',''],['bis','inv_misc_book_09','비스 기준','']]:[]).concat(c.bag?[['bag','inv_misc_bag_08','내 가방',bagAll(c).filter(x=>x.ok&&x.g>.5).length||'']]:[]).concat([['cmp','img/ui-target.png','찜·비교',((c.wish||[]).length+cmpN)||''],['fr','spell_holy_prayeroffortitude','친구',frList(c).length||'']]).concat(PVE?[['raid','inv_misc_head_dragon_01','레이드','']]:[]).concat([['ench','trade_engraving','마부','']]);
   /* 여덟 칸 → 여섯 꼬리표: 가방(내 가방·찜) · 로드맵(로드맵·레이드)은 안에서 둘로. 빠진 칸 없음.
      비스는 처음에 로드맵 안에 있었는데 장비 첫 화면에서 안 보여 못 찾음 → 바깥 꼬리표로 (2026-12-26 「bis는 어디있는거야? 나 안보여 장비쪽에서」) */
-  const gT0=Object.fromEntries(gTabs.map(x=>[x[0],x]));const GG=[['up','장비','img/ui-shield.png',['up','me']],...(PVE?[['bis','비스','inv_misc_book_09',['bis']]]:[]),['bag',c.bag?'가방':'찜',c.bag?'inv_misc_bag_08':'img/ui-target.png',c.bag?['bag','cmp']:['cmp']],['rm','로드맵','inv_misc_map_01',['rm','raid']],['ench','마부','trade_engraving',['ench']],['fr','친구','spell_holy_prayeroffortitude',['fr']]];const G1=GG.find(g=>g[3].includes(gs))||GG[0];
+  const gT0=Object.fromEntries(gTabs.map(x=>[x[0],x]));const GG=[['up','장비','img/ui-shield.png',['up','me']],...(PVE?[['bis','비스','inv_crown_02',['bis']]]:[]),['bag',c.bag?'가방':'찜',c.bag?'inv_misc_bag_08':'img/ui-target.png',c.bag?['bag','cmp']:['cmp']],['rm','로드맵','inv_misc_map_01',['rm','raid']],['ench','마부','trade_engraving',['ench']],['fr','친구','spell_holy_prayeroffortitude',['fr']]];const G1=GG.find(g=>g[3].includes(gs))||GG[0];
   const gMenu='<nav class="wtabs" role="tablist">'+GG.map(g=>'<button role="tab" aria-selected="'+(g===G1)+'" class="'+(g===G1?'on':'')+'" data-a="gsub" data-k="'+(g[0]==='bag'&&!c.bag?'cmp':g[0])+'">'+gic(g[2])+'<span>'+g[1]+'</span></button>').join('')+'</nav>'
     +(G1[3].length>1&&G1[0]!=='up'?'<div class="dsw two'+(G1[3].length===3?' three':'')+'">'+G1[3].filter(k=>gT0[k]).map(k=>'<button class="'+(gs===k?'on':'')+'" data-a="gsub" data-k="'+k+'"><span>'+gT0[k][2]+'</span>'+(gT0[k][3]?'<b>'+gT0[k][3]+'</b>':'')+'</button>').join('')+'</div>':'');
   /* 작은 메뉴(바꿀 것·로드맵·친구…)를 맨 위로: 폰에선 인형 아래 718px에 있어 첫 화면에서 안 보였음 (2026-12-22). PC는 오른쪽 칸 위 그대로(.gT)
@@ -7210,15 +7210,13 @@ function simBody(c,cls,sp,own,mine){simLoad();if(!SIM)return '<p class="note">'+
    · 점수·추천·로드맵 계산은 건드리지 않음(보기 전용). 고른 단계·기준만 캐릭터에 저장: c.bstd = '단계/기준'
    · 자료: 메소드 D_METH.bis(레이드 전 r · 1페이즈 rb) · 와우심스 SIM(pre/raid) · 로그 WCL.g · 와우헤드 D_GUIDE(20·30레벨 공략 템만 — 60레벨 비스 글은 아직 못 넣음) · 앱 = 지금 레벨 추천(바꿀 것) / 로드맵 60 목표(rmPlan.final)
    · 칸 = 그 기준의 템, 초록 ✓ = 내가 가진 것. 칸을 누르면 가운데에 그 기준의 템·다른 기준의 템·내가 낀 것 */
-const BSTG=[['lv','레벨업 중','1~59레벨'],['pre','레이드 전','60 · 프리비스'],['raid','레이드','60 · 1페이즈']];
-const BSRC=[['app','앱 추천'],['method','메소드'],['sim','와우심스'],['wh','와우헤드'],['log','로그 상위권']];
+const BSTG=[['lv','레벨업'],['pre','레이드 전'],['raid','레이드']];
+const BSRC=[['method','메소드'],['wh','와우헤드'],['sim','와우심스'],['log','로그 상위권'],['app','앱 추천']];
 const BS_MS={'머리':'head','목':'neck','어깨':'shoulder','등':'back','가슴':'chest','손목':'wrist','손':'hands','허리':'waist','다리':'legs','발':'feet','주장비':'main','한손':'main','양손':'main','보조장비':'off','방패':'off','원거리':'ranged','마법봉':'ranged','우상':'ranged','성서':'ranged','토템':'ranged'};
-/* 와우헤드 60레벨 비스 글 주소 — 직접 확인한 것만 (없는 특성은 링크를 안 보여 줌) */
-const BS_WHU={'priest/holy':'https://www.wowhead.com/forever/guide/classes/priest/holy/bis-gear','priest/discipline':'https://www.wowhead.com/forever/guide/classes/priest/discipline/bis-gear'};
 const bsHave=(c,id)=>Object.values(c.eq||{}).map(Number).includes(+id)?'eq':ownedOf(c,+id);
-function bsPick(c){const p=String(c.bstd||'').split('/');let st=BSTG.some(x=>x[0]===p[0])?p[0]:'';/* 60이 되면 「레벨업 중」으로 저장돼 있어도 「레이드 전」부터 — 60에서 일부러 「레벨업 중」을 누른 건 이번에 보는 동안만(ui.bslv) */if(ui.bslv===c.id&&(c.lv||1)>=60)st='lv';else if(!st||st==='lv'&&(c.lv||1)>=60)st=(c.lv||1)>=58?'pre':'lv';return [st,BSRC.some(x=>x[0]===p[1])?p[1]:'']}
+function bsPick(c){const p=String(c.bstd||'').split('/');let st=BSTG.some(x=>x[0]===p[0])?p[0]:'';/* 60이 되면 「레벨업 중」으로 저장돼 있어도 「레이드 전」부터 — 60에서 일부러 「레벨업 중」을 누른 건 이번에 보는 동안만(ui.bslv) */if(ui.bslv===c.id&&(c.lv||1)>=60)st='lv';else if(!st||st==='lv'&&(c.lv||1)>=60)st=(c.lv||1)>=60&&Object.values(c.eq||{}).some(id=>((D_METH.raid||{}).il||{})[id])?'raid':(c.lv||1)>=58?'pre':'lv';return [st,BSRC.some(x=>x[0]===p[1])?p[1]:'']}
 /* 메소드 표(부위 이름) → 칸 */
-function bsMeth(rows){const eq={},n={r:0,t:0};(rows||[]).forEach(r=>{let sl=BS_MS[r[0]];if(r[0]==='반지')sl='ring'+Math.min(2,++n.r);else if(r[0]==='장신구')sl='trink'+Math.min(2,++n.t);if(!sl||!r[1])return;(eq[sl]=eq[sl]||[]).push({id:r[1],en:r[2],src:r[3],memo:r[4],k:r[0]})});
+function bsMeth(rows){const eq={},n={r:0,t:0};(rows||[]).forEach(r=>{let sl=BS_MS[r[0]];if(r[0]==='반지')sl='ring'+Math.min(2,++n.r);else if(r[0]==='장신구')sl='trink'+Math.min(2,++n.t);if(!sl||!r[1])return;(eq[sl]=eq[sl]||[]).push({id:r[1],en:r[2],src:r[3],memo:r[4],k:r[0],rk:r[5]})});
   /* 표에 양손 무기와 한손+보조가 같이 있으면(신성 사제 등) 어느 쪽인지 적어 둠 — 장비창에 양손 지팡이와 보조 장비가 같이 보여도 헷갈리지 않게 */
   const M=eq.main||[];if(M.some(e=>e.k==='양손')&&M.some(e=>e.k!=='양손')){M.forEach(e=>{e.memo=(e.k==='양손'?'양손 무기':'한손 무기 · 보조 장비와 같이')+(e.memo?' · '+e.memo:'')});if(M[0].k==='양손')(eq.off||[]).forEach(e=>{e.memo='한손 무기와 같이 낄 때'+(e.memo?' · '+e.memo:'')})}return eq}
 /* 단계마다 기준별 한 벌: {기준: {ok, why(없을 때 까닭), V:[{n, eq:{칸:[{id,en,src,memo,pct}]}}], src(출처 글), wish:[동작, 열쇠…]}} */
@@ -7242,9 +7240,9 @@ function bsSets(c,st,RL,want){const k=c.cls+'/'+c.spec,B=typeof D_METH!=='undefi
     else{const W=(L||[]).map((x,i)=>({x,i})).filter(o=>o.x.k===(st==='raid'?'raid':'pre'));
       if(!W.length)O.sim={ok:0,why:!L?'와우심스가 이 특성 계산기를 아직 안 만들었어요':st==='raid'?'와우심스에 이 특성의 레이드 한 벌이 아직 없어요':'와우심스에 이 특성의 레이드 전 한 벌이 없어요'};
       else O.sim={ok:1,V:W.map(o=>{const eq={};o.x.e.forEach(e=>{(eq[e[0]]=eq[e[0]]||[]).push({id:e[1],memo:e[2]?'마부: '+e[2]:''})});return {n:o.x.n,eq,i:o.i}}),src:'wowsims 포에버가 특성마다 넣어 둔 본보기 한 벌 · '+SIM.at+' 기준',u:'https://wowsims.com/forever/',ul:'wowsims',wishF:v=>['simw',k+'|'+v.i]}}}
-  /* 와우헤드: 레벨업 공략 템(20·30레벨)만 있음 */
+  /* 와우헤드: 60레벨은 직업 글의 비스 표(data/guides/wh-bis.json, build.py가 D_METH.bis.wh 로), 레벨업 중은 20·30레벨 공략 템 */
   {const G=(typeof D_GUIDE!=='undefined'&&D_GUIDE[k])||null;
-    if(st!=='lv')O.wh={ok:0,why:'와우헤드 60레벨 비스 표는 아직 앱에 못 넣었어요 · 지금은 「레벨업 중」의 20·30레벨 공략 템만 있어요',u:BS_WHU[k],ul:'와우헤드 비스 글'};
+    if(st!=='lv'){const W=B&&B.wh&&B.wh[k],R=W&&W[st];O.wh=R&&R.length?{ok:1,V:[{n:'',eq:bsMeth(bsWh(R))}],src:'와우헤드 「'+(st==='raid'?'1페이즈 레이드 비스':'레이드 전 비스')+'」 · '+W.d+' 갱신',u:W.u,ul:'와우헤드 원문',wish:['bisw',k+'|wh'+st]}:{ok:0,why:W?'와우헤드 글에 이 특성의 '+(st==='raid'?'레이드':'레이드 전')+' 비스 표가 없어요':'이 특성의 와우헤드 비스 표는 아직 옮기지 못했어요',u:W&&W.u,ul:'와우헤드 원문'}}
     else if(!G)O.wh={ok:0,why:'이 특성의 와우헤드 레벨업 자료가 없어요'};
     else{const L=c.lv||1,br=L<25&&G['20']?'20':G['30']?'30':'20',w=wOf(c),eq={};const its=(G[br]||[]).map(i=>IT.get(i)).filter(it=>it&&it.ph!=='x'&&usable(it,c,Math.max(L,+br)));
       ALL.forEach(sl=>{const A=its.filter(it=>fits(it,sl,c,Math.max(L,+br))).map(it=>({it,s:sc(it,sl,w,c)})).sort((a,b)=>b.s-a.s).map(x=>({id:x.it.id}));if(A.length)eq[sl]=A});
@@ -7260,36 +7258,49 @@ function bsSets(c,st,RL,want){const k=c.cls+'/'+c.spec,B=typeof D_METH!=='undefi
   return O}
 function bsNm(id,en){const B=(typeof D_METH!=='undefined'&&D_METH.bis)||{},rk=B.rk&&B.rk[id],r2=typeof D_METH!=='undefined'&&D_METH.raid&&D_METH.raid.ko&&D_METH.raid.ko[id],u=SIM&&SIM.x&&SIM.x[id];
   return {nm:(rk&&rk[0])||(r2&&r2[0])||(B.ko&&B.ko[id])||(u&&u[0])||en||'이름 모르는 템',ic:(rk&&rk[1])||(r2&&r2[1])||'',src:(u&&u[1])||''}}
-function bsRow(c,e,tag){const it=IT.get(+e.id),HV={eq:'✓ 내가 낀 것',bag:'✓ 가방에 있어요',bank:'✓ 은행에 있어요'};
-  if(!it){const x=bsNm(e.id,e.en);return '<div class="lgo bsx"><span class="ic q-e" style="background-image:url('+ICO(x.ic||'inv_misc_questionmark')+')"></span>'+'<span class="m"><b>'+esc(x.nm)+'</b><small>'+esc(e.src||x.src||'앱 장비 자료에 아직 없는 템이에요')+'</small></span>'+(tag?'<em class="bst">'+tag+'</em>':'')+'</div>'}
-  const hv=bsHave(c,it.id),no=it.ph==='x'?'지금 포에버에선 못 얻어요':isP2(it.id)?'아직 안 열린 2페이즈 템':'';
-  return '<button class="lgo" data-a="info" data-k="'+it.id+'">'+itIcon(it)+'<span class="m"><b class="q'+it.q+'">'+esc(it.nm)+'</b><small>'+esc(no||e.src||srcTxt(it,1))+'</small>'+(e.memo?'<small>'+esc(e.memo)+'</small>':'')+(hv?'<small class="up">'+HV[hv]+'</small>':'')+'</span>'+(e.pct?'<em>'+e.pct+'%</em>':tag?'<em class="bst">'+tag+'</em>':'')+'</button>'}
+/* 비스 창 화면 (2026-12-26 다시 만듦 — 용현 「비스 창이 아직 없더라 그리고 안 보여 더 깔끔하게 맞춰줘」):
+   예전 게임 장비창 모양은 그림만 보여 하나씩 눌러야 이름을 알 수 있었고, 자료 없는 기준이 「없음」으로 줄줄이 나왔음
+   → 칸마다 부위·이름·얻는 곳이 바로 보이는 카드(폰 두 줄, PC 세 줄). 카드를 누르면 그 자리에 능력치·효과·다른 기준·내가 낀 것이 펼쳐짐.
+   자료가 있는 기준만 단추로 나오고, 없는 기준은 맨 아래 한 줄(접힘)에 까닭과 같이 */
+const BSO=['head','neck','shoulder','back','chest','wrist','hands','waist','legs','feet','ring1','ring2','trink1','trink2','main','off','ranged'];
+const BSRK={BiS:'비스',Alt:'대체',Legend:'전설',Great:'아주 좋음',Good:'좋음',Option:'쓸 만함'};
+/* 이 특성의 레이드 비스 번호 모음 (와우헤드 비스·대체·전설 + 메소드 1페이즈 표) → 레이드 드랍 테이블의 「비스」 표시 */
+let BSID=null;
+function bsIds(c){const k=c.cls+'/'+c.spec;if(BSID&&BSID.k===k)return BSID.s;const B=(typeof D_METH!=='undefined'&&D_METH.bis)||{},s=new Set();((((B.wh||{})[k]||{}).raid)||[]).forEach(r=>{if(r[2]==='BiS'||r[2]==='Alt'||r[2]==='Legend')s.add(+r[1])});((((B.s||{})[k]||{}).rb)||[]).forEach(r=>{if(r[1])s.add(+r[1])});BSID={k,s};return s}
+/* 장비 탭 첫 화면 「비스 2/17」: 비스 창을 열면 나오는 한 벌에서 가진 칸 수 */
+function bsCnt(c){if((c.lv||1)<58)return null;const [st,sv]=bsPick(c);if(st==='lv')return null;const k=c.cls+'/'+c.spec,B=(typeof D_METH!=='undefined'&&D_METH.bis)||{},E=(B.s||{})[k]||{},W=((B.wh||{})[k]||{})[st],M=st==='raid'?E.rb:E.r;const rows=sv==='wh'&&W?bsWh(W):M&&M.length?M:W?bsWh(W):null;if(!rows)return null;const V=bsMeth(rows),A=BSO.filter(sl=>V[sl]);return [A.filter(sl=>bsHave(c,V[sl][0].id)).length,A.length]}
+const bsSrc=t=>String(t||'').replace(/ \d+인 레이드(?= · )/,'');/* 「하이잘 정상 20인 레이드 · 장로 민데렐」 → 「하이잘 정상 · 장로 민데렐」 */
+const bsWh=R=>R.map(r=>[r[0],r[1],r[3]||'',null,'',r[2]]);
+/* 펼친 칸의 한 줄: 드랍 테이블과 같은 모양(이름 · 얻는 곳·템렙 · 능력치 · 효과 | 꼬리표 · 오르는 점수) */
+function bsRow(c,e,tag){const it=IT.get(+e.id),HV={eq:'✓ 내가 낀 것',bag:'✓ 가방에 있어요',bank:'✓ 은행에 있어요'};const rr=t=>'<span class="rr">'+t+(e.pct?'<i class="rdp hi">'+e.pct+'%</i>':'')+(Array.isArray(tag)?tag:tag?[tag]:[]).map(x=>'<i class="bst'+(x==='비스'?' b':'')+'">'+esc(x)+'</i>').join('')+'</span>';
+  if(!it){const x=bsNm(e.id,e.en);return '<div class="rdrow"><span class="ic q-e" style="background-image:url('+ICO(x.ic||'inv_misc_questionmark')+')"></span><span class="m"><b class="qe">'+esc(x.nm)+'</b><small>'+esc(e.src||x.src||'앱 장비 자료에 아직 없는 템이에요')+'</small></span>'+rr('')+'</div>'}
+  const hv=bsHave(c,it.id),no=it.ph==='x'?'지금 포에버에선 못 얻어요':isP2(it.id)?'아직 안 열린 2페이즈 템':'',il=((D_METH.raid||{}).il||{})[it.id],st=rdSt(it),b=!hv&&!no?bestSlot(it,c):null,g=b&&b.g>=1?b.g:0;
+  return '<button class="rdrow" data-a="info" data-k="'+it.id+'">'+itIcon(it)+'<span class="m"><b class="q'+it.q+'">'+esc(it.nm)+'</b><small>'+esc(no||e.src||bsSrc(srcTxt(it,1)))+(il?' · 템렙\u00a0'+il:'')+'</small>'+(e.memo?'<small>'+esc(e.memo)+'</small>':'')+(hv?'<small class="up">'+HV[hv]+'</small>':'')+(st?'<span class="rwst">'+st+'</span>':'')+rdFx(it)+'</span>'+rr(g?'<em class="g">+'+gNum(g)+'</em>':'')+'</button>'}
 function bsView(c,RL){const [st,sv]=bsPick(c),O=bsSets(c,st,RL,sv);const sp=specOf(c),cn=(CINFO[c.cls]||[''])[0];
-  const def=st==='lv'?['app','wh']:st==='pre'?['method','sim','app']:['method','sim','log'];const src=sv&&O[sv]&&(O[sv].ok||ui.bsx===sv)?sv:(def.find(x=>O[x].ok&&!O[x].lazy)||def[0]);const S=O[src];
-  const kk=c.id+'/'+c.spec+'/'+st+'/'+src;if(!ui.bsv||ui.bsv.k!==kk)ui.bsv={k:kk,i:0};const V=S.ok?S.V[Math.min(ui.bsv.i,S.V.length-1)]:null;
-  const nOf=o=>o.lazy?'보기':o.ok?Object.keys(o.V[0].eq).length+'칸':/불러오는 중/.test(o.why||'')?'…':'없음';
-  let h='<div class="card ktip kmeth krp bsw"><h3>📚 비스 기준 <small class="mute">'+esc((sp?sp.name+' ':'')+cn)+'</small></h3>'
-    +'<div class="krtab" role="tablist">'+BSTG.map(t=>'<button class="krtb'+(t[0]===st?' on':'')+'" data-a="bsstg" data-k="'+t[0]+'" role="tab" aria-selected="'+(t[0]===st)+'"><span>'+t[2]+'</span><b>'+t[1]+'</b></button>').join('')+'</div>'
-    +'<div class="chips wr bsc">'+BSRC.map(([id,nm])=>'<button class="chip'+(id===src?' on':'')+(O[id].ok?'':' off')+'" data-a="bssrc" data-k="'+id+'" aria-pressed="'+(id===src)+'">'+nm+' <small>'+nOf(O[id])+'</small></button>').join('')+'</div>'
-    +'<p class="note bsn">'+{lv:'레벨업 중엔 장비가 금방 바뀌어요. 앱 추천만 따라가도 충분하고, 와우헤드 공략이 짚은 템도 볼 수 있어요.',pre:'60레벨이 되면 레이드 가기 전에 던전·퀘스트·제작으로 맞추는 한 벌(프리비스)이에요. 기준마다 고른 것이 조금씩 달라요.',raid:'레이드에서 얻는 템까지 넣은 한 벌이에요. 새 레이드라 기준마다 자료가 아직 덜 찬 곳이 있어요.'}[st]+' <span class="mute">보기만 하는 칸이라 내 점수·추천은 안 바뀌어요.</span></p>';
-  const foot=o=>'<p class="mute src">'+esc(o.src||'')+(o.u?(o.src?' · ':'')+mLink(o.u,(o.ul||'원문')+' ↗'):'')+'</p>';
-  if(!V)return h+'<div class="empty-st bse"><b>'+esc(BSRC.find(x=>x[0]===src)[1])+' · '+esc(BSTG.find(x=>x[0]===st)[1])+'</b><br><small>'+esc(S.why||'자료가 없어요')+'</small>'+(S.u?'<br>'+mLink(S.u,(S.ul||'원문')+' ↗'):'')+'</div></div>';
-  const ALL=LGL.concat(LGR,['ranged']).filter(sl=>V.eq[sl]);const top=sl=>V.eq[sl]&&V.eq[sl][0];const hvN=ALL.filter(sl=>IT.get(+top(sl).id)&&bsHave(c,top(sl).id)).length;
-  const sel=ui.bssl&&V.eq[ui.bssl]?ui.bssl:(ALL.find(sl=>IT.get(+top(sl).id)&&!bsHave(c,top(sl).id))||ALL[0]);
-  const cell=sl=>{const e=top(sl);if(!e)return '<span class="lgd none"><span class="ic empty">–</span><small>'+LGKO[sl]+'</small></span>';const it=IT.get(+e.id),x=it?null:bsNm(e.id,e.en),hv=it&&bsHave(c,it.id);
-    return '<button class="lgd'+(sel===sl?' on':'')+(hv?' st-same':'')+'" data-a="bsslot" data-k="'+sl+'" aria-pressed="'+(sel===sl)+'" aria-label="'+LGKO[sl]+' '+esc(it?it.nm:x.nm)+(hv?' · 가지고 있어요':'')+'">'+(it?itIcon(it):'<span class="ic q-e" style="background-image:url('+ICO(x.ic||'inv_misc_questionmark')+')"></span>')+(hv?'<i class="ck"></i>':'')+'<small>'+LGKO[sl]+'</small></button>'};
-  const snm=BSRC.find(x=>x[0]===src)[1];const me=eqIt(c,sel);
-  /* 다른 기준이 이 칸에 고른 것 (같은 단계) */
-  const oth=BSRC.filter(([id])=>id!==src&&O[id].ok&&!O[id].lazy).map(([id,nm])=>{const o=O[id],v=o.V[id===src?ui.bsv.i:0],e=v.eq[sel]&&v.eq[sel][0];return e?[nm,e]:null}).filter(Boolean);
-  const wish=S.wishF?S.wishF(V):S.wish;let wb='';if(wish){const ids=[...new Set(Object.values(V.eq).flat().map(e=>+e.id))]/* 찜하기 동작(bisw·simw)과 같은 목록: 표의 모든 줄 */.filter(id=>IT.get(id)&&IT.get(id).ph!=='x'&&!bsHave(c,id)&&!nowBetter(c,IT.get(id),null,1));const allW=ids.length&&ids.every(id=>isWish(c,id));if(ids.length)wb='<button class="btn sm'+(allW?' ghost':'')+' full" data-a="'+wish[0]+'" data-k="'+esc(wish[1])+'">'+(allW?'찜한 '+ids.length+'개 빼기':'⭐ 안 가진 '+ids.length+'개 전부 찜하기')+'</button><p class="note">찜하면 로드맵 「부위별 목표 템」에 들어가요</p>'}
+  const def=st==='lv'?['app','wh']:['method','wh','sim','log','app'];const src=sv&&O[sv]&&O[sv].ok?sv:(def.find(x=>O[x].ok&&!O[x].lazy)||def.find(x=>O[x].ok)||def[0]);const S=O[src];
+  const kk=c.id+'/'+c.spec+'/'+st+'/'+src;if(!ui.bsv||ui.bsv.k!==kk)ui.bsv={k:kk,i:0};const V=S.ok&&S.V?S.V[Math.min(ui.bsv.i,S.V.length-1)]:null;
+  const snm=(BSRC.find(x=>x[0]===src)||BSRC[0])[1],on=BSRC.filter(([id])=>O[id].ok),off=BSRC.filter(([id])=>!O[id].ok);
+  let h='<div class="wsec wrdl wbis"><div class="tlh"><b>비스</b><small>'+esc((sp?sp.name+' ':'')+cn)+'</small></div>'
+    +'<div class="dsw two three rdvw">'+BSTG.map(t=>'<button class="'+(t[0]===st?'on':'')+'" data-a="bsstg" data-k="'+t[0]+'" aria-pressed="'+(t[0]===st)+'"><span>'+t[1]+'</span></button>').join('')+'</div>'
+    +(on.length?'<div class="chips wr bsc">'+on.map(([id,nm])=>'<button class="chip'+(id===src?' on':'')+'" data-a="bssrc" data-k="'+id+'" aria-pressed="'+(id===src)+'">'+nm+'</button>').join('')+'</div>':'');
+  const none=off.length?mFold('bsno','<b>자료가 없는 기준</b> <small class="mute">'+off.map(x=>x[1]).join(' · ')+'</small>','<ul class="bsno">'+off.map(([id,nm])=>'<li><b>'+nm+'</b>'+esc(O[id].why||'자료가 없어요')+(O[id].u?' · '+mLink(O[id].u,(O[id].ul||'원문')+' ↗'):'')+'</li>').join('')+'</ul>','rdfo'):'';
+  if(!V)return h+'<div class="empty-st bse"><b>'+esc(snm)+' · '+esc(BSTG.find(x=>x[0]===st)[1])+'</b><br><small>'+esc(S.why||'자료를 불러오는 중…')+'</small></div>'+none+'</div>';
+  const top=sl=>V.eq[sl]&&V.eq[sl][0],ALL=BSO.filter(top),HV=sl=>bsHave(c,top(sl).id),hvN=ALL.filter(HV).length;
+  const sel=ui.bssl&&V.eq[ui.bssl]?ui.bssl:null;
   h+=(S.V.length>1?'<div class="chips wr bsvr">'+S.V.map((v,i)=>'<button class="chip'+(v===V?' on':'')+'" data-a="bsvar" data-k="'+i+'" aria-pressed="'+(v===V)+'">'+esc(v.n)+'</button>').join('')+'</div>':'')
-    +'<div class="lgc bsd"><div class="lghd"><b class="bsh">'+esc(snm)+' 한 벌'+(V.n?' <small>'+esc(V.n)+'</small>':'')+'</b><span class="lgpill'+(hvN<ALL.length?' go':'')+'">'+(hvN===ALL.length?'다 가졌어요':ALL.length+'칸 중 '+hvN+'칸 가짐')+'</span></div>'
-    +'<div class="lgdoll"><div class="cl">'+LGL.map(cell).join('')+'</div><div class="md"><h4>'+LGKO[sel]+'</h4><small class="tt">'+esc(snm)+' 기준</small>'+V.eq[sel].slice(0,5).map(e=>bsRow(c,e)).join('')
-    +(oth.length?'<small class="tt bso">다른 기준은</small>'+oth.map(([nm,e])=>bsRow(c,e,+e.id===+top(sel).id?nm+' · 같아요':nm)).join(''):'')
-    +'<div class="mine"><small>내가 낀 것</small>'+(me?'<button class="lgo" data-a="info" data-k="'+me.id+'">'+itIcon(me)+'<span class="m"><b class="q'+me.q+'">'+esc(me.nm)+'</b><small>'+esc(srcTxt(me,1))+'</small></span></button>':'<p class="note">비어 있어요</p>')+'</div>'
-    +'</div><div class="cl">'+LGR.map(cell).join('')+'</div>'+(V.eq.ranged?'<div class="bt">'+cell('ranged')+'</div>':'')+'</div></div>'
-    +wb+foot(S);
-  return h+'</div>'}
+    +'<div class="bspr"><b>'+ALL.length+'칸 중 '+hvN+'칸 가졌어요</b><span class="bar"><i style="width:'+Math.round(hvN/ALL.length*100)+'%"></i></span></div>';
+  /* 펼친 칸 */
+  const det=sl=>{const me=eqIt(c,sl),L=V.eq[sl].slice(0,6),seen=new Set(L.map(e=>+e.id));
+    /* 다른 기준: 같은 템을 고른 기준끼리 한 줄로 (예전엔 같은 목걸이가 메소드·로그·내가 낀 것으로 세 번 나왔음) */
+    const same=[],dif=new Map();on.filter(([id])=>id!==src&&!O[id].lazy).forEach(([id,nm])=>{const e=(O[id].V[0].eq[sl]||[])[0];if(!e)return;const t=nm+(e.pct?' '+e.pct+'%':'');if(seen.has(+e.id)){if(+e.id===+top(sl).id)same.push(t);return}const g=dif.get(+e.id);if(g)g.t.push(t);else dif.set(+e.id,{e:Object.assign({},e,{pct:0}),t:[t]})});
+    const showMe=!me||!seen.has(+me.id)&&!dif.has(+me.id);
+    return '<div class="bsdt"><p class="rdsh">'+esc(snm)+' '+LGKO[sl]+(same.length?'<small>'+esc(same.join(' · '))+'도 첫째</small>':'')+'</p>'+L.map(e=>bsRow(c,e,e.rk?BSRK[e.rk]||'':'')).join('')
+      +(dif.size?'<p class="rdsh">다른 기준은</p>'+[...dif.values()].map(g=>bsRow(c,g.e,g.t)).join(''):'')
+      +(showMe?'<p class="rdsh">내가 낀 것</p>'+(me?bsRow(c,{id:me.id}):'<p class="rdnone">비어 있어요</p>'):'')+'</div>'};
+  h+='<div class="bsg">'+ALL.map(sl=>{const e=top(sl),it=IT.get(+e.id),x=it?null:bsNm(e.id,e.en),hv=HV(sl);
+    return '<button class="bsq'+(hv?' bhv':'')+(sel===sl?' on':'')+'" data-a="bsslot" data-k="'+sl+'" aria-expanded="'+(sel===sl)+'">'+(it?itIcon(it):'<span class="ic q-e" style="background-image:url('+ICO(x.ic||'inv_misc_questionmark')+')"></span>')+'<span class="m"><small>'+LGKO[sl]+(hv?'<i class="bck">가짐</i>':'')+(e.pct?'<i class="pc">'+e.pct+'%</i>':'')+'</small><b class="'+(it?'q'+it.q:'qe')+'">'+esc(it?it.nm:x.nm)+'</b><em>'+esc(bsSrc(e.src&&!it?e.src:it?srcTxt(it,1):x.src||''))+'</em></span></button>'+(sel===sl?det(sl):'')}).join('')+'</div>';
+  const wish=S.wishF?S.wishF(V):S.wish;if(wish){const ids=[...new Set(Object.values(V.eq).flat().filter(e=>!e.rk||e.rk==='BiS').map(e=>+e.id))]/* 찜하기 동작(bisw·simw)과 같은 목록 — 와우헤드는 등급이 「비스」인 것만 */.filter(id=>IT.get(id)&&IT.get(id).ph!=='x'&&!bsHave(c,id)&&!nowBetter(c,IT.get(id),null,1));const allW=ids.length&&ids.every(id=>isWish(c,id));if(ids.length)h+='<button class="btn sm ghost full bswb" data-a="'+wish[0]+'" data-k="'+esc(wish[1])+'">'+(allW?'찜한 '+ids.length+'개 빼기':'⭐ 지금 것보다 좋은 '+ids.length+'개 전부 찜하기')+'</button>'}
+  return h+none+'<p class="mute src">'+esc(S.src||'')+(S.u?(S.src?' · ':'')+mLink(S.u,(S.ul||'원문')+' ↗'):'')+' · 보기만 하는 칸이라 내 점수와 추천은 안 바뀌어요</p></div>'}
 function rpKey(c){if(!ui.rp||ui.rp.id!==c.id||ui.rp.s!==c.spec)ui.rp={id:c.id,s:c.spec,k:c.cls+'/'+c.spec};return ui.rp.k}
 const RP_ARM=['천','가죽','사슬','판금'];
 const RP_SLOT8=['머리','어깨','가슴','손목','손','허리','다리','발'];
@@ -8869,7 +8880,7 @@ function rdRow(c,C2,e,boss){const it=e.IT,id=e.x[0],two=e.gp==='s',cc=two?C2:c,b
   const ic=it&&it.ic?itIcon(it):'<span class="ic q-e"'+(e.ic?' style="background-image:url('+e.ic+')"':'')+'>'+(e.ic?'':e.tk?'🎟':'❔')+'</span>';
   const pc=p>=0?'<i class="rdp '+(p>=15?'hi':p>=8?'md':'lo')+'">'+rdPf(p)+'%</i>':d&&d[1]==='c'?'<i class="rdp">상자</i>':'';
   const st=it?rdSt(it):'',fx=it?rdFx(it):'',il=(D_METH.raid.il||{})[id];const sc=e.tk&&e.tk.mine?'<em class="g">내 T1</em>':b?'<em class="g">+'+Math.max(1,Math.round(b.g))+'</em>':'';
-  const inner=ic+'<span class="m"><b class="'+(it?'q'+it.q:'qe')+'">'+(it?wishMark(c,it.id):'')+esc(e.nm)+'</b><small>'+(boss?'<u>'+esc(e.bn)+'</u> · ':'')+esc(e.sub)+(il?' · 템렙 '+il:'')+'</small>'+(st?'<span class="rwst">'+st+'</span>':'')+fx+'</span><span class="rr">'+sc+pc+'</span>';
+  const inner=ic+'<span class="m"><b class="'+(it?'q'+it.q:'qe')+'">'+(it?wishMark(c,it.id):'')+esc(e.nm)+(e.gp!=='x'&&bsIds(cc).has(+id)?'<i class="bst b">비스</i>':'')+'</b><small>'+(boss?'<u>'+esc(e.bn)+'</u> · ':'')+esc(e.sub)+(il?' · 템렙 '+il:'')+'</small>'+(st?'<span class="rwst">'+st+'</span>':'')+fx+'</span><span class="rr">'+sc+pc+'</span>';
   const cls='rdrow'+(e.gp==='x'?' no':'')+(e.gp==='g'?' gd':'');
   if(it)return '<button class="'+cls+'" data-a="'+(b?'cmpq':'info')+'" data-k="'+(b?b.s+':'+it.id+(C2?':'+cc.spec:''):it.id)+'">'+inner+'</button>';
   return e.tk&&e.tk.mine?'<button class="'+cls+'" data-a="t1go" data-k="'+esc(c.cls)+'">'+inner+'</button>':'<div class="'+cls+'">'+inner+'</div>'}
@@ -10554,8 +10565,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='krsp'){rpKey(c);ui.rp.k=k;rerender(true);return}
   if(a==='krbv'){ui.krbv=k;rerender(true);return}
   /* 📚 비스 기준: 단계·기준은 캐릭터에 저장(c.bstd) · 칸·한 벌 고르기는 화면에만 */
-  if(a==='bsstg'||a==='bssrc'){if(!c)return;const p=bsPick(c);if(a==='bsstg'){p[0]=k;ui.bslv=k==='lv'&&(c.lv||1)>=60?c.id:null}else p[1]=k;ui.bsx=a==='bssrc'?k:null;ui.bssl=null;if(!(a==='bsstg'&&k==='lv'&&(c.lv||1)>=60)){c.bstd=p[0]+'/'+p[1];save()}rerender(true);return}
-  if(a==='bsslot'){ui.bssl=k;rerender(true);return}
+  if(a==='bsstg'||a==='bssrc'){if(!c)return;const p=bsPick(c);if(a==='bsstg'){p[0]=k;ui.bslv=k==='lv'&&(c.lv||1)>=60?c.id:null}else p[1]=k;ui.bssl=null;if(!(a==='bsstg'&&k==='lv'&&(c.lv||1)>=60)){c.bstd=p[0]+'/'+p[1];save()}rerender(true);return}
+  if(a==='bsslot'){ui.bssl=ui.bssl===k?null:k;rerender(true);return}
   if(a==='bsvar'){if(ui.bsv)ui.bsv.i=+k||0;ui.bssl=null;rerender(true);return}
   if(a==='krtb'){ui.krt=k;if(k==='t')try{localStorage.setItem('wfh_t1seen','1')}catch(e){}rerender(true);return}
   if(a==='rlv'){const i=k.indexOf(':');ui.rl=ui.rl||{};ui.rl[k.slice(0,i)]=k.slice(i+1);rerender(true);return}
@@ -10563,7 +10574,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='simi'){const [k0,i0]=k.split('|');ui.simi={k:k0,i:+i0||0};rerender(true);return}
   if(a==='simw'){const [k0,i0]=k.split('|');const S=SIM&&SIM.s[k0]&&SIM.s[k0][+i0];if(!S)return;const hv=id=>Object.values(c.eq||{}).includes(id)||!!ownedOf(c,id);const need=[...new Set(S.e.map(x=>x[1]).filter(id=>IT.get(id)&&IT.get(id).ph!=='x'&&!hv(id)&&!(k0===c.cls+'/'+c.spec&&nowBetter(c,IT.get(id),null,1))))];c.wish=c.wish||[];
     if(need.every(id=>c.wish.includes(id)))c.wish=c.wish.filter(id=>!need.includes(id));else need.forEach(id=>{if(!c.wish.includes(id))c.wish.push(id)});save();rerender(true);return}
-  if(a==='bisw'){const [bk,bw]=k.split('|');const E=D_METH.bis&&D_METH.bis.s[bk];if(!E)return;const hv=id=>Object.values(c.eq||{}).includes(id)||!!ownedOf(c,id);const need=(bw==='rb'&&E.rb?E.rb:E.r).filter(r=>!/얼라이언스는 못 받아요/.test(r[4]||'')).map(r=>r[1]).filter(id=>id&&IT.get(id)&&!hv(id)&&!(bk===c.cls+'/'+c.spec&&nowBetter(c,IT.get(id),null,1)));c.wish=c.wish||[];
+  if(a==='bisw'){const [bk,bw]=k.split('|');const WR=bw&&bw.slice(0,2)==='wh'?((((D_METH.bis||{}).wh||{})[bk]||{})[bw.slice(2)]||[]).filter(r=>r[2]==='BiS'):null;const E=WR||(D_METH.bis&&D_METH.bis.s[bk]);if(!E)return;const hv=id=>Object.values(c.eq||{}).includes(id)||!!ownedOf(c,id);const need=(WR||(bw==='rb'&&E.rb?E.rb:E.r)).filter(r=>!/얼라이언스는 못 받아요/.test(r[4]||'')).map(r=>r[1]).filter(id=>id&&IT.get(id)&&!hv(id)&&!(bk===c.cls+'/'+c.spec&&nowBetter(c,IT.get(id),null,1)));c.wish=c.wish||[];
     if(need.every(id=>c.wish.includes(id))){c.wish=c.wish.filter(id=>!need.includes(id));toast('BiS 찜 '+need.length+'개를 뺐어요')}else{const add=need.filter(id=>!c.wish.includes(id));c.wish.push(...add);toast('⭐ BiS '+add.length+'개 찜했어요 · 로드맵 「부위별 목표 템」에 들어가요')}save();rerender(true);return}
   if(a==='hitt'){c.hitT=k==='boss'?'boss':'mob';save();rerender(true);return}
   if(a==='unkok'){c.mq=c.mq||{};const id=+k,was=c.mq[id];const X=QDB&&QDB.get(id);c.mq[id]=1;if(c.unkL)delete c.unkL[id];save();toastUndo('「'+((X&&X.n)||'')+'」 끝냄으로 표시 · 이어지는 퀘스트를 단계에 넣었어요',()=>{const cc=me();if(!cc)return;if(was)cc.mq[id]=was;else delete cc.mq[id];save();rerender(true)});rerender(true);return}

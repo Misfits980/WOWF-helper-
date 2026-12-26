@@ -2774,10 +2774,24 @@ details[class="fold"][open]>summary::after,details[class="mfold"][open]>summary:
 @media (min-width:1000px){.g2 .gL{max-height:calc(100vh - var(--toph,76px) - 12px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;overscroll-behavior:auto}}
 /* 📚 비스 기준 (2026-12-25) — 장비 탭 로드맵 묶음의 셋째 칸. 로그 분석 장비창(.lgdoll)·레이드 준비 창(.krp) 모양을 그대로 씀 */
 .dsw.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.bsw .bsn{margin:2px 0 4px}.bsw .bsc{padding:2px 0 4px}.bsw .bsc .chip small,.bsw .bsvr .chip small{margin-left:3px;font-size:11.5px;opacity:.75}.bsw .bsc .chip.off{opacity:.55;border-style:dashed}.bsw .bsvr{padding:0 0 2px}
-.bsw .bsd{padding:0;margin-top:8px}.bsw .bsd .lghd{margin-bottom:8px}.bsw .bsh{font-size:15.5px;min-width:0}.bsw .bsh small{font-size:12.5px;color:var(--mute);font-weight:400}
-.bsw .lgdoll .mine{margin:10px 0 0}.bsw .lgdoll .tt.bso{margin-top:10px}.bsw .lgo>em.bst{font-size:12px;font-weight:600;color:var(--mute);text-align:right;max-width:76px;line-height:1.25}.bsw .lgo.bsx{border-style:dotted}
-.bsw .bse{padding:22px 10px}.bsw .bse b{color:var(--txt)}.bsw .bse a{display:inline-block;margin-top:8px}.bsw>.btn.full{margin-top:10px}.bsw>.src{margin-top:8px}
+/* ---- 장비 탭 「비스」 (2026-12-26 다시 만듦): 칸마다 이름이 바로 보이는 카드 ---- */
+.gdsw u{text-decoration:none}.gdsw s{text-decoration:none;font-size:.7em;color:var(--mute)}.gdsw .bs{box-shadow:inset 1px 0 0 #5d4622;color:var(--gold)}.gdsw .bs em{color:var(--gold)}
+@media (max-width:699.98px){.gdsw u{display:none}.gdsw button{gap:5px;padding:0 3px}.gdsw button em{font-size:12px}}
+@media (max-width:349px){.gdsw button b{font-size:17px}.gdsw button em{display:none}}
+.wbis .bsc{padding:0 0 10px}.wbis .bsvr{padding:0 0 10px}
+.bspr{display:flex;align-items:center;gap:12px;margin:0 0 10px;font-size:13px;color:#e9d9b0}.bspr .bar{flex:1;height:6px;border-radius:3px;background:#0a0704;box-shadow:0 0 0 1px #3a2c17;overflow:hidden}.bspr .bar i{display:block;height:100%;background:linear-gradient(90deg,#8a6a1f,#e6c15a)}
+.bsg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense;gap:6px}
+.bsq{display:flex;align-items:flex-start;gap:8px;min-width:0;min-height:74px;padding:7px 8px 7px 7px;border:0;border-radius:6px;background:#17110a;box-shadow:inset 0 0 0 1px #3a2c17;color:var(--txt);font-family:inherit;text-align:left;cursor:pointer}
+.bsq .ic{flex:none;width:38px;height:38px;border-radius:6px;background-size:cover}
+.bsq .m{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.bsq small{display:flex;gap:6px;font-size:12px;color:var(--mute)}.bsq small i{margin-left:auto;font-style:normal;font-weight:700}.bsq .bck{color:var(--good)}.bsq .pc{color:var(--gold)}
+.bsq b{font-size:13px;font-weight:700;word-break:keep-all;overflow-wrap:anywhere}.bsq em{margin-top:2px;font-size:12px;font-style:normal;color:var(--mute);word-break:keep-all;overflow-wrap:anywhere}
+.bsq.bhv{background:#141b0e;box-shadow:inset 0 0 0 1px #3f5c2e}.bsq.on{background:linear-gradient(90deg,#4a3a20,#2a1f10);box-shadow:inset 0 0 0 1px #d2b070}
+.bsdt{grid-column:1/-1;min-width:0;padding:2px 12px 8px;border-radius:6px;background:#0f0b06;box-shadow:inset 0 0 0 1px #6b5126}.bsdt .rdrow:last-child{border-bottom:0}
+.bst{padding:0 6px;border-radius:4px;background:rgba(255,255,255,.07);font-size:12px;font-weight:700;font-style:normal;line-height:18px;color:#cdbd97;white-space:nowrap}.bst.b{background:#5a4212;color:#ffe08a}.rdrow .m>b .bst{margin-left:6px;vertical-align:1px}
+.bsno{margin:0;padding:0;list-style:none;font-size:13px;color:var(--mute)}.bsno li{padding:6px 0;border-top:1px solid var(--wln)}.bsno b{display:block;color:#d9c79c}
+.wbis .bse{padding:22px 10px}.wbis .bse b{color:var(--txt)}.bswb{margin-top:12px}.wbis>.src{margin-top:12px}
+@media (min-width:700px){.bsg{grid-template-columns:repeat(3,minmax(0,1fr))}.bsq{min-height:70px}}
 /* ---- 레이드 「드랍 테이블」 (2026-12-26) : 우두머리 고르기 + 표 하나 · 부위별 ---- */
 .wrdl .rdvw{margin:10px 0 12px}
 .rdj{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}

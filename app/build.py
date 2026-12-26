@@ -2374,6 +2374,10 @@ if (ROOT / 'data/guides/old-ids.json').exists() and (_METH.get('bis') or {}).get
         for _r in _v.get('r') or []:
             if isinstance(_r, list) and len(_r) > 1 and str(_r[1]) in _oid: _r[1] = _oid[str(_r[1])]; _no += 1
     print('Method 표 옛 번호 → 포에버 번호', _no)
+# 와우헤드 60레벨 비스 표 (2026-12-26) — data/guides/wh-bis.json → D_METH.bis.wh = {특성: {u, d, raid:[[부위, 번호, 등급, 영어(앱에 없는 템만)]], pre:[…]}}
+if (ROOT / 'data/guides/wh-bis.json').exists() and _METH.get('bis'):
+    _METH['bis']['wh'] = json.loads(rd(ROOT / 'data/guides/wh-bis.json'))['s']
+    print('와우헤드 비스 표', len(_METH['bis']['wh']), '개 특성')
 # 레이드 우두머리·증표·전리품 한글 이름 (12/17 용현 「드랍 출처도 안 나와」 — 영어 우두머리·「Sentinel T1」·영어 증표 이름)
 #  data/guides/raid-ko.json(wowf.io 한글 도감 우두머리 페이지) 으로 Method 영어 이름 위에 덮어씀. method.json 은 매주 확인 때 다시 받아도 그대로 둠.
 #  raid.r[].n 한글 레이드 이름(+p 인원·loc 위치) · b.n 한글 우두머리(b.en 영어 그대로) · raid.ko {번호: [한글 이름, 아이콘]} (도감 템 목록에 없는 증표·새 템)
@@ -2658,10 +2662,11 @@ items = _raid_wh(items)
 def _raid_nm(items):
     """도감에 영어 이름으로 남은 레이드 템 → 공식 한글 이름 · 아이콘이 비었으면 채움"""
     RK_ = (_METH.get('raid') or {}).get('ko') or {}; n = m = 0
+    GK_ = dict(l_.split('|')[:2] for l_ in rd(Q / 'raid-item-ko.txt').splitlines() if l_[:1].isdigit() and l_.count('|') >= 1)
     for k, l in enumerate(items):
         f = l.split('|')
         if len(f) < 14 or not f[0].isdigit(): continue
-        x = RK_.get(int(f[0]))
+        x = RK_.get(int(f[0])) or RK_.get(f[0]) or ([GK_[f[0]], ''] if f[0] in GK_ else None)   # 레이드 표에 없는 템도 게임 안 한글 이름(raid-item-ko.txt)이 있으면
         if not x: continue
         if x[0] and lat(f[12]): f[12] = x[0]; n += 1
         if len(x) > 1 and x[1] and not f[13]: f[13] = x[1]; m += 1

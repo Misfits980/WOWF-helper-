@@ -137,6 +137,9 @@ bkImport
 bossBody
 bossNo
 bossTacOnly
+bsRow
+bsSets
+bsView
 campCard
 chInfo
 chMine
