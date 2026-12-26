@@ -3172,13 +3172,16 @@ function bsRow(c,e,tag){const it=IT.get(+e.id),HV={eq:'✓ 내가 낀 것',bag:'
 if(!it){const x=bsNm(e.id,e.en);return '<div class="rdrow"><span class="ic q-e" style="background-image:url('+ICO(x.ic||'inv_misc_questionmark')+')"></span><span class="m"><b class="qe">'+esc(x.nm)+'</b><small>'+esc(e.src||x.src||'앱 장비 자료에 아직 없는 템이에요')+'</small></span>'+rr('')+'</div>'}
 const hv=bsHave(c,it.id),no=it.ph==='x'?'지금 포에버에선 못 얻어요':isP2(it.id)?'아직 안 열린 2페이즈 템':'',il=((D_METH.raid||{}).il||{})[it.id],st=rdSt(it),b=!hv&&!no?bestSlot(it,c):null,g=b&&b.g>=1?b.g:0;
 return '<button class="rdrow" data-a="info" data-k="'+it.id+'">'+itIcon(it)+'<span class="m"><b class="q'+it.q+'">'+esc(it.nm)+'</b><small>'+esc(no||e.src||bsSrc(srcTxt(it,1)))+(il?' · 템렙\u00a0'+il:'')+'</small>'+(e.memo?'<small>'+esc(e.memo)+'</small>':'')+(hv?'<small class="up">'+HV[hv]+'</small>':'')+(st?'<span class="rwst">'+st+'</span>':'')+rdFx(it)+'</span>'+rr(g?'<em class="g">+'+gNum(g)+'</em>':'')+'</button>'}
+function bsElse(c,st,id){if(st==='lv')return '';const to=st==='raid'?'pre':'raid',k=c.cls+'/'+c.spec,B=(typeof D_METH!=='undefined'&&D_METH.bis)||{};
+if(id==='app')return to==='pre'?to:'';if(id==='sim')return SIM&&(simOf(c.cls,c.spec)||[]).some(x=>x.k===to)?to:'';if(id==='log'){const Q=to==='raid'&&WCL?wclOf(c.cls,c.spec):null;return Q&&Q.g?to:''}
+if(id==='wh')return (((B.wh||{})[k]||{})[to]||[]).length?to:'';const E=(B.s||{})[k]||{};return ((to==='raid'?E.rb:E.r)||[]).length?to:''}
 function bsView(c,RL){const [st,sv]=bsPick(c),O=bsSets(c,st,RL,sv);const sp=specOf(c),cn=(CINFO[c.cls]||[''])[0];
 const def=st==='lv'?['app','wh']:['method','wh','sim','log','app'];const src=sv&&O[sv]&&O[sv].ok?sv:(def.find(x=>O[x].ok&&!O[x].lazy)||def.find(x=>O[x].ok)||def[0]);const S=O[src];
 const kk=c.id+'/'+c.spec+'/'+st+'/'+src;if(!ui.bsv||ui.bsv.k!==kk)ui.bsv={k:kk,i:0};const V=S.ok&&S.V?S.V[Math.min(ui.bsv.i,S.V.length-1)]:null;
-const snm=(BSRC.find(x=>x[0]===src)||BSRC[0])[1],on=BSRC.filter(([id])=>O[id].ok),off=BSRC.filter(([id])=>!O[id].ok);
+const snm=(BSRC.find(x=>x[0]===src)||BSRC[0])[1],on=BSRC.filter(([id])=>O[id].ok),els=Object.fromEntries(BSRC.filter(([id])=>!O[id].ok).map(([id])=>[id,bsElse(c,st,id)])),off=BSRC.filter(([id])=>!O[id].ok&&!els[id]),tn=t=>BSTG.find(x=>x[0]===t)[1];
 let h='<div class="wsec wrdl wbis"><div class="tlh"><b>비스</b><small>'+esc((sp?sp.name+' ':'')+cn)+'</small></div>'
 +'<div class="dsw two three rdvw">'+BSTG.map(t=>'<button class="'+(t[0]===st?'on':'')+'" data-a="bsstg" data-k="'+t[0]+'" aria-pressed="'+(t[0]===st)+'"><span>'+t[1]+'</span></button>').join('')+'</div>'
-+(on.length?'<div class="chips wr bsc">'+on.map(([id,nm])=>'<button class="chip'+(id===src?' on':'')+'" data-a="bssrc" data-k="'+id+'" aria-pressed="'+(id===src)+'">'+nm+'</button>').join('')+'</div>':'');
++(on.length?'<div class="chips wr bsc">'+BSRC.filter(([id])=>O[id].ok||els[id]).sort((a,b)=>!O[a[0]].ok-!O[b[0]].ok).map(([id,nm])=>els[id]?'<button class="chip off" data-a="bsjmp" data-k="'+els[id]+'/'+id+'">'+nm+' <small>'+tn(els[id])+' ›</small></button>':'<button class="chip'+(id===src?' on':'')+'" data-a="bssrc" data-k="'+id+'" aria-pressed="'+(id===src)+'">'+nm+'</button>').join('')+'</div>':'');
 const none=off.length?mFold('bsno','<b>자료가 없는 기준</b> <small class="mute">'+off.map(x=>x[1]).join(' · ')+'</small>','<ul class="bsno">'+off.map(([id,nm])=>'<li><b>'+nm+'</b>'+esc(O[id].why||'자료가 없어요')+(O[id].u?' · '+mLink(O[id].u,(O[id].ul||'원문')+' ↗'):'')+'</li>').join('')+'</ul>','rdfo'):'';
 if(!V)return h+'<div class="empty-st bse"><b>'+esc(snm)+' · '+esc(BSTG.find(x=>x[0]===st)[1])+'</b><br><small>'+esc(S.why||'자료를 불러오는 중…')+'</small></div>'+none+'</div>';
 const top=sl=>V.eq[sl]&&V.eq[sl][0],ALL=BSO.filter(top),HV=sl=>bsHave(c,top(sl).id),hvN=ALL.filter(HV).length;
@@ -5012,4 +5015,4 @@ h+='<div class="jbbf"><a href="https://github.com/Misfits980/WOWF-helper-/blob/m
 return h+'<p class="note jbbn">✓ 끝냄·숨기기 표시는 이 기기에만 남아요</p></div>'}
 function jbFind(i){return jbAll().find(x=>x.i===i)}
 MORE_OK();
-/*wfh:81de3c02*/
+/*wfh:440feae6*/

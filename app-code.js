@@ -1,4 +1,4 @@
-/* v12a7c8 @12/26 13:47 */
+/* v5f642f @12/26 14:01 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -11,7 +11,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/26 13:47';
+const BUILD='12/26 14:01';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -3263,6 +3263,7 @@ const bsWh=R=>R.map(r=>[r[0],r[1],r[3]||'',null,'',r[2]]);
 
 
 
+
 const RP_ARM=['천','가죽','사슬','판금'];
 const RP_SLOT8=['머리','어깨','가슴','손목','손','허리','다리','발'];
 
@@ -4784,6 +4785,7 @@ if(a==='specfix'){ const two=ui.tab==='gear'&&dspView(c)._dsp===2,key=two?'spec2
 if(a==='specack'){c[ui.tab==='gear'&&dspView(c)._dsp===2?'specAck2':'specAck']=k;save();rerender(true);return}
 if(a==='krsp'){rpKey(c);ui.rp.k=k;rerender(true);return}
 if(a==='krbv'){ui.krbv=k;rerender(true);return}
+if(a==='bsjmp'){if(!c)return;ui.bslv=null;ui.bssl=null;c.bstd=k;save();const [t,id]=k.split('/');toast('「'+(BSTG.find(x=>x[0]===t)||['',''])[1]+'」의 '+(BSRC.find(x=>x[0]===id)||['',''])[1]+' 한 벌이에요');rerender(true);return}
 if(a==='bsstg'||a==='bssrc'){if(!c)return;const p=bsPick(c);if(a==='bsstg'){p[0]=k;ui.bslv=k==='lv'&&(c.lv||1)>=60?c.id:null}else p[1]=k;ui.bssl=null;if(!(a==='bsstg'&&k==='lv'&&(c.lv||1)>=60)){c.bstd=p[0]+'/'+p[1];save()}rerender(true);return}
 if(a==='bsslot'){ui.bssl=ui.bssl===k?null:k;rerender(true);return}
 if(a==='bsvar'){if(ui.bsv)ui.bsv.i=+k||0;ui.bssl=null;rerender(true);return}
@@ -5462,4 +5464,4 @@ document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.datas
 if(/[?&]inbox(=|&|$)/.test(q)||hs){localStorage.setItem(LSK('wfh_repadm'),'1');try{history.replaceState(null,'',location.pathname+q.replace(/([?&])inbox(=[^&#]*)?&?/,'$1').replace(/[?&]$/,'')+(hs?'':location.hash))}catch(e){}
 if(me()&&!ui.onb){jbOpenBox();return}}
 if(jbAdm())setTimeout(()=>jbBoxLoad().then(()=>{jbBadge();const n=jbNewN();if(n&&ui.sheet!=='jbbox')toast('📮 새 제보 '+n+'개 · 맨 아래 제보함에서 봐요')}),2500)}catch(e){}})();
-/*wfh:265ab411*/
+/*wfh:d360ac4c*/
