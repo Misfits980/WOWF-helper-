@@ -2681,6 +2681,15 @@ def _raid_nm(items):
         add = [(a_, v_) for a_, v_ in dict(parse_stats(one)).items() if v_ and a_ not in cur and not (a_ in ('scrit', 'shit')) and not (a_ in ('sp', 'heal') and ('sp' in cur or 'heal' in cur))] if one else []
         if add:
             f[5] = (f[5] + ' ' if f[5] else '') + ' '.join('%s%g' % (a_, v_) for a_, v_ in add); items[k] = '|'.join(f); print('  능력치 보탬', f[0], f[12], add)
+    # 늘 붙는 주문력·치유량·전투력이 툴팁과 다르면 툴팁(Wowhead, raid-item-wh.py) 값으로 — wowsims 가 「5초 안 움직이면 2배」를 옛 값으로 늘 켜 둔 다리싸개(278970) 등
+    for k, l in enumerate(items):
+        f = l.split('|')
+        if len(f) < 14 or not f[0].isdigit() or int(f[0]) not in T_: continue
+        base = dict(parse_stats([re.split(r'(?<=다)\.\s*', t)[0].replace('만큼, 공격력이', '만큼, 주문 공격력이') + '.' for t in T_[int(f[0])]['lines'] if t.startswith('착용 효과: ') and not re.search('지역에서|에 대한|미만인|초 동안|적중 시|시전 시|확률로|때마다', re.split(r'(?<=다)\.\s*', t)[0])]))
+        for a_ in ('sp', 'heal', 'ap'):
+            m = re.search(r'(^|\s)%s(-?[\d.]+)(?=\s|$)' % a_, f[5])
+            if m and base.get(a_) and abs(float(m.group(2)) - base[a_]) > .6:
+                print('  툴팁 값으로', f[0], f[12], a_, m.group(2), '→', '%g' % base[a_]); f[5] = f[5][:m.start()] + m.group(1) + a_ + '%g' % base[a_] + f[5][m.end():]; items[k] = '|'.join(f)
     if _METH.get('raid'): _METH['raid']['il'] = {str(i_): o_['il'] for i_, o_ in T_.items() if o_['il'] > 1}
     # 조건이 붙은 착용 효과(지역·밤낮·종족·생명력 …) = 점수에는 안 들어가지만 드랍 표에 글로 보여 줌 — 점수 재료(D_EFFT)와 따로 둠
     if _METH.get('raid'):
