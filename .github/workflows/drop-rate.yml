@@ -2,6 +2,7 @@ name: 드랍 확률 (와우헤드 툴팁)
 on:
   schedule: [{cron: '37 18 * * 1'}]
   workflow_dispatch:
+    inputs: {only: {description: 'raid = 레이드 템 이름·툴팁만', required: false, default: ''}}
 permissions: {contents: write}
 concurrency: {group: drop-rate, cancel-in-progress: false}
 jobs:
@@ -11,18 +12,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/raid-item-wh.py
-      - run: python3 tools/drop-rate.py
+      - if: github.event.inputs.only != 'raid'
+        run: python3 tools/drop-rate.py
       - name: 올리기
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/qdb/drop-rate.txt data/qdb/raid-item-wh.txt
+          git add data/qdb/drop-rate.txt data/qdb/raid-item-wh.txt data/qdb/raid-item-tip.jsonl
           git diff --cached --quiet && exit 0
           git commit -q -m "드랍 확률 갱신"
           for i in 1 2 3 4 5; do
             git pull -q --rebase -X theirs || { git rebase --abort; sleep $((i*15)); continue; }
             D=$(git rev-parse HEAD)
             python3 app/build.py
-            git add index.html app-code.js app-more.js app-style.css app-data.js addon data/search-en.txt data/drop.json
+            git add index.html app-code.js app-more.js app-style.css app-data.js addon data/search-en.txt data/drop.json data/tip.json
             git diff --cached --quiet || git commit -q -m "rebuild"
             git push -q && exit 0
             git reset -q --hard "$D"; sleep $((i*15))
