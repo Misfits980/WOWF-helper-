@@ -1382,7 +1382,7 @@ const fk=PV&&nEq<nAll?JSON.stringify([c,ui.dsp,ui.ifil,!!QDB,RWD.size,QD.size,IT
 const cmpN=(c.cmp||[]).length;
 if(ui.gsub==='soon'||ui.gsub==='stat'||ui.gsub==='bag'&&!c.bag)ui.gsub='up';const gs=ui.gslot&&!offLocked(c,ui.gslot)?'me':(ui.gsub||'up');
 const gTabs=[['up','img/ui-shield.png','바꿀 것',RL.rows.length]].concat(PVE?[['rm','inv_misc_map_01','로드맵',''],['bis','inv_misc_book_09','비스 기준','']]:[]).concat(c.bag?[['bag','inv_misc_bag_08','내 가방',bagAll(c).filter(x=>x.ok&&x.g>.5).length||'']]:[]).concat([['cmp','img/ui-target.png','찜·비교',((c.wish||[]).length+cmpN)||''],['fr','spell_holy_prayeroffortitude','친구',frList(c).length||'']]).concat(PVE?[['raid','inv_misc_head_dragon_01','레이드','']]:[]).concat([['ench','trade_engraving','마부','']]);
-const gT0=Object.fromEntries(gTabs.map(x=>[x[0],x]));const GG=[['up','장비','img/ui-shield.png',['up','me']],['bag',c.bag?'가방':'찜',c.bag?'inv_misc_bag_08':'img/ui-target.png',c.bag?['bag','cmp']:['cmp']],['rm','로드맵','inv_misc_map_01',PVE?['rm','bis','raid']:['rm','raid']],['ench','마부','trade_engraving',['ench']],['fr','친구','spell_holy_prayeroffortitude',['fr']]];const G1=GG.find(g=>g[3].includes(gs))||GG[0];
+const gT0=Object.fromEntries(gTabs.map(x=>[x[0],x]));const GG=[['up','장비','img/ui-shield.png',['up','me']],...(PVE?[['bis','비스','inv_misc_book_09',['bis']]]:[]),['bag',c.bag?'가방':'찜',c.bag?'inv_misc_bag_08':'img/ui-target.png',c.bag?['bag','cmp']:['cmp']],['rm','로드맵','inv_misc_map_01',['rm','raid']],['ench','마부','trade_engraving',['ench']],['fr','친구','spell_holy_prayeroffortitude',['fr']]];const G1=GG.find(g=>g[3].includes(gs))||GG[0];
 const gMenu='<nav class="wtabs" role="tablist">'+GG.map(g=>'<button role="tab" aria-selected="'+(g===G1)+'" class="'+(g===G1?'on':'')+'" data-a="gsub" data-k="'+(g[0]==='bag'&&!c.bag?'cmp':g[0])+'">'+gic(g[2])+'<span>'+g[1]+'</span></button>').join('')+'</nav>'
 +(G1[3].length>1&&G1[0]!=='up'?'<div class="dsw two'+(G1[3].length===3?' three':'')+'">'+G1[3].filter(k=>gT0[k]).map(k=>'<button class="'+(gs===k?'on':'')+'" data-a="gsub" data-k="'+k+'"><span>'+gT0[k][2]+'</span>'+(gT0[k][3]?'<b>'+gT0[k][3]+'</b>':'')+'</button>').join('')+'</div>':'');
 const gDoll=gs==='up'||gs==='me';let h='<div class="wrap g2 gg gw"><div class="gT">'+gMenu+'</div><div class="gL">'+(gDoll||isPC()?dollWin(c,{RL,bb,tot,keys,myS,upS,nFill,nEq,nAll,sp}):'');
@@ -4935,4 +4935,4 @@ h+='<div class="jbbf"><a href="https://github.com/Misfits980/WOWF-helper-/blob/m
 return h+'<p class="note jbbn">✓ 끝냄·숨기기 표시는 이 기기에만 남아요</p></div>'}
 function jbFind(i){return jbAll().find(x=>x.i===i)}
 MORE_OK();
-/*wfh:5bd28514*/
+/*wfh:fc368dc1*/

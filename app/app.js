@@ -3928,8 +3928,9 @@ function gear(c){/* 퀘스트 자료가 있어야 다른 직업·호드·이미 
   const cmpN=(c.cmp||[]).length;
   /* 가방 자료가 없는 캐릭터의 「내 가방」(가방 있는 캐릭터에서 바꾸고 왔거나 새로고침으로 이어 볼 때)은 「바꿀 것」으로 — 예전엔 아무 칸도 안 켜진 채 가져오기 카드만 보였음 */if(ui.gsub==='soon'||ui.gsub==='stat'||ui.gsub==='bag'&&!c.bag)ui.gsub='up';const gs=ui.gslot&&!offLocked(c,ui.gslot)?'me':(ui.gsub||'up');
   const gTabs=[['up','img/ui-shield.png','바꿀 것',RL.rows.length]].concat(PVE?[['rm','inv_misc_map_01','로드맵',''],['bis','inv_misc_book_09','비스 기준','']]:[]).concat(c.bag?[['bag','inv_misc_bag_08','내 가방',bagAll(c).filter(x=>x.ok&&x.g>.5).length||'']]:[]).concat([['cmp','img/ui-target.png','찜·비교',((c.wish||[]).length+cmpN)||''],['fr','spell_holy_prayeroffortitude','친구',frList(c).length||'']]).concat(PVE?[['raid','inv_misc_head_dragon_01','레이드','']]:[]).concat([['ench','trade_engraving','마부','']]);
-  /* 일곱 칸 → 다섯 꼬리표: 가방(내 가방·찜) · 로드맵(로드맵·레이드)은 안에서 둘로. 빠진 칸 없음 */
-  const gT0=Object.fromEntries(gTabs.map(x=>[x[0],x]));const GG=[['up','장비','img/ui-shield.png',['up','me']],['bag',c.bag?'가방':'찜',c.bag?'inv_misc_bag_08':'img/ui-target.png',c.bag?['bag','cmp']:['cmp']],['rm','로드맵','inv_misc_map_01',PVE?['rm','bis','raid']:['rm','raid']],['ench','마부','trade_engraving',['ench']],['fr','친구','spell_holy_prayeroffortitude',['fr']]];const G1=GG.find(g=>g[3].includes(gs))||GG[0];
+  /* 여덟 칸 → 여섯 꼬리표: 가방(내 가방·찜) · 로드맵(로드맵·레이드)은 안에서 둘로. 빠진 칸 없음.
+     비스는 처음에 로드맵 안에 있었는데 장비 첫 화면에서 안 보여 못 찾음 → 바깥 꼬리표로 (2026-12-26 「bis는 어디있는거야? 나 안보여 장비쪽에서」) */
+  const gT0=Object.fromEntries(gTabs.map(x=>[x[0],x]));const GG=[['up','장비','img/ui-shield.png',['up','me']],...(PVE?[['bis','비스','inv_misc_book_09',['bis']]]:[]),['bag',c.bag?'가방':'찜',c.bag?'inv_misc_bag_08':'img/ui-target.png',c.bag?['bag','cmp']:['cmp']],['rm','로드맵','inv_misc_map_01',['rm','raid']],['ench','마부','trade_engraving',['ench']],['fr','친구','spell_holy_prayeroffortitude',['fr']]];const G1=GG.find(g=>g[3].includes(gs))||GG[0];
   const gMenu='<nav class="wtabs" role="tablist">'+GG.map(g=>'<button role="tab" aria-selected="'+(g===G1)+'" class="'+(g===G1?'on':'')+'" data-a="gsub" data-k="'+(g[0]==='bag'&&!c.bag?'cmp':g[0])+'">'+gic(g[2])+'<span>'+g[1]+'</span></button>').join('')+'</nav>'
     +(G1[3].length>1&&G1[0]!=='up'?'<div class="dsw two'+(G1[3].length===3?' three':'')+'">'+G1[3].filter(k=>gT0[k]).map(k=>'<button class="'+(gs===k?'on':'')+'" data-a="gsub" data-k="'+k+'"><span>'+gT0[k][2]+'</span>'+(gT0[k][3]?'<b>'+gT0[k][3]+'</b>':'')+'</button>').join('')+'</div>':'');
   /* 작은 메뉴(바꿀 것·로드맵·친구…)를 맨 위로: 폰에선 인형 아래 718px에 있어 첫 화면에서 안 보였음 (2026-12-22). PC는 오른쪽 칸 위 그대로(.gT)
@@ -7205,7 +7206,7 @@ function simBody(c,cls,sp,own,mine){simLoad();if(!SIM)return '<p class="note">'+
   h+=G.map(([t,ks])=>{const R=ks.map(k=>S.e.find(x=>x[0]===k)).filter(Boolean);return R.length?'<h4>'+t+'</h4><ul class="mlist krb simb">'+R.map(row).join('')+'</ul>':''}).join('');
   return h+'<p class="mute src">wowsims 포에버(심스)가 특성마다 넣어 둔 한 벌이에요 · '+esc(SIM.at)+' 기준 · 심스 만든 사람들이 고른 본보기라, 계산기를 돌려 찾은 하나뿐인 정답은 아니에요 · <a href="https://wowsims.com/forever/" target="_blank" rel="noopener">wowsims ↗</a></p>'}
 /* 📚 비스 기준 (2026-12-25 용현 「처음 쓰는 사람들이 쓰는 것부터 … 익숙해진 60렙이 쓸 수 있는 상황 프리비스·와우헤드 비스·메소드 비스·와우심스 비스에 따라 설정할 수 있는 장비 창 … 나오게만 해 주면 될 것 같아 그냥 정리한 것처럼」)
-   장비 탭 → 로드맵 → 「비스 기준」. 단계(레벨업 중 → 레이드 전 → 레이드) × 기준(앱 추천·메소드·와우심스·와우헤드·로그 상위권)을 골라 그 기준의 한 벌을 게임 장비창 모양으로 보여 주기만 함.
+   장비 탭 → 「비스」(12/26부터 바깥 꼬리표). 단계(레벨업 중 → 레이드 전 → 레이드) × 기준(앱 추천·메소드·와우심스·와우헤드·로그 상위권)을 골라 그 기준의 한 벌을 게임 장비창 모양으로 보여 주기만 함.
    · 점수·추천·로드맵 계산은 건드리지 않음(보기 전용). 고른 단계·기준만 캐릭터에 저장: c.bstd = '단계/기준'
    · 자료: 메소드 D_METH.bis(레이드 전 r · 1페이즈 rb) · 와우심스 SIM(pre/raid) · 로그 WCL.g · 와우헤드 D_GUIDE(20·30레벨 공략 템만 — 60레벨 비스 글은 아직 못 넣음) · 앱 = 지금 레벨 추천(바꿀 것) / 로드맵 60 목표(rmPlan.final)
    · 칸 = 그 기준의 템, 초록 ✓ = 내가 가진 것. 칸을 누르면 가운데에 그 기준의 템·다른 기준의 템·내가 낀 것 */
