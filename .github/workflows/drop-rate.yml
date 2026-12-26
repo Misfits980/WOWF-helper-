@@ -10,11 +10,12 @@ jobs:
     timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
+      - run: python3 tools/raid-item-wh.py
       - run: python3 tools/drop-rate.py
       - name: 올리기
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/qdb/drop-rate.txt
+          git add data/qdb/drop-rate.txt data/qdb/raid-item-wh.txt
           git diff --cached --quiet && exit 0
           git commit -q -m "드랍 확률 갱신"
           for i in 1 2 3 4 5; do
