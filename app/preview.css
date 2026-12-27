@@ -2771,7 +2771,7 @@ details[class="fold"][open]>summary::after,details[class="mfold"][open]>summary:
 @media (max-width:699.98px){.ahwq.ahgq{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(54px*var(--fs,1)*var(--fs,1)),1fr))}}
 .bgv{color:var(--gold);font-weight:700}
 /* PC 장비 탭 왼쪽 칸(.gL, 따라오는 칸)이 창보다 길면(전사·도적·냥꾼 등: 명중 칸까지 980px) 아래쪽이 페이지를 맨 끝까지 내려야만 보였음 → 창 높이를 넘으면 그 칸 안에서 스크롤 (전문기술 .pfwl 과 같은 방식 · 2026-12-24) */
-@media (min-width:1000px){.g2 .gL{max-height:calc(100vh - var(--toph,76px) - 12px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;overscroll-behavior:auto}}
+@media (min-width:1000px){.g2 .gL{max-height:calc(100vh - var(--toph,76px) - 12px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#5d4622 transparent;overscroll-behavior:auto}}
 /* 📚 비스 기준 (2026-12-25) — 장비 탭 로드맵 묶음의 셋째 칸. 로그 분석 장비창(.lgdoll)·레이드 준비 창(.krp) 모양을 그대로 씀 */
 .dsw.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 /* ---- 장비 탭 「비스」 (2026-12-26 다시 만듦): 칸마다 이름이 바로 보이는 카드 ---- */
@@ -2780,6 +2780,9 @@ details[class="fold"][open]>summary::after,details[class="mfold"][open]>summary:
 .hfseg button{flex:1;min-width:0;min-height:44px;padding:4px 6px;border:0;border-radius:6px;background:#17110a;box-shadow:inset 0 0 0 1px #3a2c17;color:var(--txt);font-family:inherit;line-height:1.25;cursor:pointer}.hfseg button b{display:block;font-size:13px;white-space:nowrap}.hfseg button small{display:block;font-size:12px;color:var(--mute);white-space:nowrap}
 .hfseg button.on{background:linear-gradient(180deg,#4a3a20,#2a1f10);box-shadow:inset 0 0 0 1px #d2b070}.hfseg button.on b{color:#ffe7ae}
 @media (max-width:349px){.hfseg>span{display:none}}
+/* PC: 왼쪽 칸이 화면보다 길어져 스크롤 막대가 생기던 것 — 한 줄로 낮춤 */
+@media (min-width:1000px){.hfseg{margin:6px 0 8px}.hfseg button{min-height:32px;padding:2px 6px}.hfseg button b,.hfseg button small{display:inline}.hfseg button small{margin-left:6px}
+.cw .hfseg+.armory{grid-template-columns:49px minmax(0,1fr) 49px}.cw .hfseg+.armory .dc,.cw .hfseg+.armory .dc .ic.lg{width:49px;height:49px}}
 @media (max-width:699.98px){.gdsw u{display:none}.gdsw button{gap:5px;padding:0 3px}.gdsw button em{font-size:12px}}
 @media (max-width:349px){.gdsw button b{font-size:17px}.gdsw button em{display:none}}
 .wbis .bsc{padding:0 0 10px}.wbis .bsc .chip.off{color:#cdbd97;border-style:dashed}.wbis .bsc .chip.off small{margin-left:3px;font-size:12px;color:var(--gold)}.wbis .bsvr{padding:0 0 10px}
