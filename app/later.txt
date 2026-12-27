@@ -137,6 +137,10 @@ bkImport
 bossBody
 bossNo
 bossTacOnly
+bsElse
+bsRow
+bsSets
+bsView
 campCard
 chInfo
 chMine
@@ -567,6 +571,11 @@ rdGuide
 rdImg
 rdKeys
 rdLoot
+rdFx
+rdRow
+rdRows
+rdSecs
+rdSt
 rdLootSum
 rdMine
 rdName

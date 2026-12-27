@@ -9522,16 +9522,12 @@ i|273892|Grovekeeper Legguards
 i|273893|Grovekeeper Handguards
 i|273894|Grovekeeper Pauldrons
 i|273895|Grovekeeper Boots
-i|273896|Grovekeeper Leggings
 i|273897|Grovekeeper Gauntlets
 i|273898|Grovekeeper Spaulders
 i|273899|Grovekeeper Treads
-i|273900|Wildstalker's Legguards
 i|273901|Wildstalker's Gauntlets
-i|273902|Wildstalker's Spaulders
 i|273903|Wildstalker's Greaves
 i|273905|Manaflare Gloves
-i|273906|Manaflare Mantle
 i|273907|Manaflare Boots
 i|273908|Justice Leggings
 i|273909|Justice Gauntlets
@@ -9563,7 +9559,6 @@ i|273937|Spiritcaller Gauntlets
 i|273938|Spiritcaller Epaulets
 i|273939|Spiritcaller Greaves
 i|273941|Demonheart Gloves
-i|273942|Demonheart Spaulders
 i|273943|Demonheart Boots
 i|273946|Shoulders of Glory
 i|273947|Greaves of Glory
