@@ -2052,7 +2052,6 @@ Glyx Brewright|글릭스 브루라이트
 Qixdi Goodstitch|킥스디 굿스티치
 Broken Tooth|부러진 송곳니
 Urda|우르다
-Enslaved Druid of the Talon|풀려난 갈퀴발톱의 드루이드
 Freed Druid of the Talon|풀려난 갈퀴발톱의 드루이드
 Snang|스낭
 Angrun|앵그런
@@ -2654,7 +2653,8 @@ Pyrewood Armorer|장작나무 마을 무기 제작자
 Moonrage Armorer|달의분노일족 대장장이
 Pyrewood Tailor|장작나무 마을 재봉사
 Moonrage Tailor|달의분노일족 재봉사
-Moonrage Leatherworker|장작나무 마을 가죽세공업자
+Pyrewood Leatherworker|장작나무 마을 가죽세공업자
+Moonrage Leatherworker|달의분노일족 가죽세공사
 Wallace the Blind|장님 왈레스
 Blackmoss the Fetid|악취나는 검은이끼괴물
 Kris Legace|크리스 리게이스
@@ -4234,11 +4234,11 @@ Apothecary Katrina|연금술사 카트리나
 Apothecary Lycanus|연금술사 라이카누스
 Apothecary Keever|연금술사 키버
 Caged Human Female|우리에 갇힌 인간 여자
-Caged Squirrel|우리에 갇힌 양
+Caged Sheep|우리에 갇힌 양
 Caged Dwarf Male|우리에 갇힌 드워프 남자
+Caged Squirrel|우리에 갇힌 다람쥐
 Caged Rabbit|우리에 갇힌 토끼
 Caged Toad|우리에 갇힌 개구리
-Caged Sheep|우리에 갇힌 양
 Cedric Stumpel|케드릭 스텀펠
 Hepzibah Sedgewick|헵지바 세지윅
 Killian Sanatha|킬리안 사나타
@@ -9650,6 +9650,7 @@ Overlord Kilgar|대군주 킬가르
 Executioner Morg|집행자 모르그
 Kargra the Blind|눈먼 카르그라
 Chogg'Zac|초그자크
+Farholde Scout|파홀드 정찰병
 Captured Bandit|붙잡힌 산적
 Malduko Cloudcrush|말두코 클라우드크러시
 Twilight Raider|황혼의 약탈병
@@ -9727,7 +9728,6 @@ Eastsea Buccaneer|동쪽바다 해적단원
 Eastsea Musketeer|동쪽바다 총병
 Eastsea Raider|동쪽바다 약탈병
 Eastsea Bombardier|동쪽바다 폭격수
-Farholde Scout|파홀드 정찰병
 Elegael Thornpaw|엘레게일 쏜포우
 Sergeant Riftan|하사관 리프탄
 Neza Bloodsnout|핏빛코 네자
