@@ -2374,6 +2374,16 @@ if (ROOT / 'data/guides/old-ids.json').exists() and (_METH.get('bis') or {}).get
         for _r in _v.get('r') or []:
             if isinstance(_r, list) and len(_r) > 1 and str(_r[1]) in _oid: _r[1] = _oid[str(_r[1])]; _no += 1
     print('Method 표 옛 번호 → 포에버 번호', _no)
+# 와우심스 힐러 값 (2026-12-27 「치유량 중점」 단추) — ep.json raw 의 priest/healer 프리셋. 와우심스가 「장비 짜기」용으로 적어 둔 값(힐러 시뮬은 없음). hst = 가속 1%
+def _ws_heal():
+    p = ROOT / 'data' / 'wowsims' / 'ep.json'
+    if not p.exists(): return {}
+    raw = json.loads(rd(p)).get('raw', {}).get('priest/healer', {}); o = {}
+    for k, n in (('priest/holy', 'Holy Raid Healing'), ('priest/discipline', 'Disc Raid Healing')):
+        e = (raw.get(n) or {}).get('ep') or {}
+        if e.get('Healing Power'):
+            o[k] = {'preset': n, 'w': {'heal': e['Healing Power'], 'int': e['Intellect'], 'spi': e['Spirit'], 'scrit': e['1% Crit'], 'mp5': e['MP5'], 'hst': e['1% Haste']}}
+    return o
 # 와우헤드 60레벨 비스 표 (2026-12-26) — data/guides/wh-bis.json → D_METH.bis.wh = {특성: {u, d, raid:[[부위, 번호, 등급, 영어(앱에 없는 템만)]], pre:[…]}}
 if (ROOT / 'data/guides/wh-bis.json').exists() and _METH.get('bis'):
     _METH['bis']['wh'] = json.loads(rd(ROOT / 'data/guides/wh-bis.json'))['s']
@@ -4538,7 +4548,7 @@ data = '\n'.join([
     'const D_HQ=' + json.dumps([int(x) for x in (rd(Q / 'horde-quests.txt').split() if (Q / 'horde-quests.txt').exists() else [])], separators=(',', ':')) + ';',
     'const D_SIMW=' + (rd(F / 'sim-weights.json') if (F / 'sim-weights.json').exists() else '{}') + ';',
     # wowsims 포에버 Current EP (data/wowsims/ep.json ← app/wowsims_ep.py ← ep.txt, 2026-12-21) — 원본(raw)은 앱에 안 넣음
-    'const D_WSEP=' + (json.dumps({k: v for k, v in json.loads(rd(ROOT / 'data' / 'wowsims' / 'ep.json')).items() if k != 'raw'}, ensure_ascii=False, separators=(',', ':')) if (ROOT / 'data' / 'wowsims' / 'ep.json').exists() else '{}') + ';',
+    'const D_WSEP=' + (json.dumps(dict({k: v for k, v in json.loads(rd(ROOT / 'data' / 'wowsims' / 'ep.json')).items() if k != 'raw'}, heal=_ws_heal()), ensure_ascii=False, separators=(',', ':')) if (ROOT / 'data' / 'wowsims' / 'ep.json').exists() else '{}') + ';',
     'const D_DGL=' + js_str(_dgl()) + ';',
     'const D_DQ=' + js_str(_dq()) + ';',
     'const D_NKT=' + json.dumps(_nkt_used(), ensure_ascii=False, separators=(',', ':')) + ';',

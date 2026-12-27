@@ -1,4 +1,4 @@
-/* v924d46 @12/27 01:41 */
+/* v11937a @12/27 09:08 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -11,7 +11,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/27 01:41';
+const BUILD='12/27 09:08';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -428,7 +428,7 @@ const TADJ={'shaman/enhancement':{conv:[['enhancement-mental-dexterity','int','a
 'priest/shadow-magic':{pct:[['discipline-mental-strength','int',.1]]},'mage/arcane':{pct:[['arcane-arcane-mind','int',.1]]},
 'druid/feral-cat':{pct:[['restoration-heart-of-the-wild','str',.1]]},'priest/holy':{add:TSG},'priest/discipline':{add:TSG}};
 const _wt=new Map();
-function talW(w,c){const A=TADJ[c.cls+'/'+c.spec];if(!A||w.def)return w;const T=(D_CLS[c.cls]||{}).talents||{};const mx=k=>(T[k]&&T[k][2])||1;
+function talW(w,c){const A=TADJ[c.cls+'/'+c.spec];if(!A||w.def||gmEff(c)==='heal+' )return w;const T=(D_CLS[c.cls]||{}).talents||{};const mx=k=>(T[k]&&T[k][2])||1;
 const R=talR(c,c.lv||60);const sp=specOf(c);const G={};(sp&&sp.steps||[]).forEach(s=>{G[s[1]]=Math.max(G[s[1]]||0,s[2])});
 const rk=k=>Math.min(R[k]||0,mx(k))/mx(k),g=k=>Math.min(G[k]||0,mx(k))/mx(k);const all=[...(A.conv||[]),...(A.pct||[]),...(A.add||[])];
 const key=c.cls+'/'+c.spec+'/'+gmEff(c)+'/'+(c.lv||60)+'/'+all.map(x=>rk(x[0])).join(',');const hit=_wt.get(key);if(hit&&hit.b===w)return hit.r;
@@ -463,12 +463,16 @@ const _tw={};function tankW(c){const bear=c.spec==='feral-bear',lo=bear&&(c.lv||
 const WSET=[['dw','쌍수','한손 무기 둘','ability_dualwield'],['2h','양손','양손 무기 하나','inv_axe_09']];
 function isHealSp(cls,sp){return !!((W[cls]||{})[sp]&&W[cls][sp].heal)}
 function gmOther(c){if(!SOLO[c.cls]||!isHealSp(c.cls,c.spec))return null;const s1=c._spec1||c.spec;if(!((c.lv||1)>=40&&c.spec2&&c.spec2!==s1))return null;const o=c.spec===s1?c.spec2:s1;return isHealSp(c.cls,o)?null:o}
-function gmEff(c){if(!SOLO[c.cls]||!isHealSp(c.cls,c.spec))return '';if(gmOther(c))return 'heal';return c.gmode==='solo'?'solo':'heal'}
+function gmEff(c){if(!SOLO[c.cls]||!isHealSp(c.cls,c.spec))return '';if(!gmOther(c)&&c.gmode==='solo')return 'solo';return c.hfoc==='heal'&&hfW(c)?'heal+':'heal'}
+function hfW(c){const H=(typeof D_WSEP!=='undefined'&&D_WSEP.heal)||{};return (c.lv||1)>=58&&H[c.cls+'/'+c.spec]||null}
+function wsrcOf(c){const g=gmEff(c);return g==='heal+'?'와우심스 힐러 값 「'+hfW(c).preset+'」(장비 짜기용으로 적어 둔 값)':g==='solo'?'사냥용 표(forg 기본표 바탕)':(WSRC[c.cls+'/'+c.spec]||'forg 기본표')}
+function hfSeg(c){if(!hfW(c)||gmEff(c)==='solo')return '';const on=gmEff(c)==='heal+';const b=(k,t,s,o)=>'<button class="'+(o?'on':'')+'" data-a="hfoc" data-k="'+k+'" aria-pressed="'+o+'"><b>'+t+'</b><small>'+s+'</small></button>';
+return '<div class="hfseg" role="group" aria-label="추천 기준"><span>추천 기준</span>'+b('mana','마나 중점','오래 버티기',!on)+b('heal','치유량 중점','한 번에 크게',on)+'</div>'}
 function wsetOf(c,lv){if(!c||c.cls!=='warrior'||c.spec!=='fury')return null;if(Math.max(lv||0,c.lv||1)<DWLV.warrior)return null;return c.wset==='2h'?'2h':'dw'}
 function wOf0(c){if(isTank(c))return tankW(c);const w=(W[c.cls]||{})[c.spec]||Object.values(W[c.cls]||{})[0]||{};
 if(wsetOf(c)==='2h'){const k='warrior/fury/2h';return _wc[k]&&_wc[k].b===w?_wc[k].r:(_wc[k]={b:w,r:Object.assign({},w,F2H?F2H.w:{dps2h:w.dpsMain??1.5},{dpsOff:0})}).r}
-if(!w.heal||!SOLO[c.cls])return w;const m=gmEff(c)==='solo'?'solo':'heal';const k=c.cls+'/'+c.spec+'/'+m;if(_wc[k])return _wc[k];
-let r;if(m==='heal'){r=Object.assign({},w,{dpsWand:0,rdps:0})}else{r=Object.assign({},SOLO[c.cls]);r.dps=r.dpsMain??r.dps2h??0;r.rdps=r.dpsWand??0}
+if(!w.heal||!SOLO[c.cls])return w;const m=gmEff(c)||'heal';const k=c.cls+'/'+c.spec+'/'+m;if(_wc[k])return _wc[k];
+let r;if(m==='heal+'){r={};for(const q in w)r[q]=typeof w[q]==='number'?0:w[q];Object.assign(r,{dps:0,rdps:0,dpsWand:0},hfW(c).w)}else if(m==='heal'){r=Object.assign({},w,{dpsWand:0,rdps:0})}else{r=Object.assign({},SOLO[c.cls]);r.dps=r.dpsMain??r.dps2h??0;r.rdps=r.dpsWand??0}
 return _wc[k]=r}
 let ARM={};let ARM_OK=false;
 const ARM_SLOT={HEAD:'head',NECK:'neck',SHOULDER:'shoulder',BACK:'back',CHEST:'chest',WRIST:'wrist',HANDS:'hands',WAIST:'waist',LEGS:'legs',FEET:'feet',FINGER_1:'ring1',FINGER_2:'ring2',TRINKET_1:'trink1',TRINKET_2:'trink2',MAIN_HAND:'main',OFF_HAND:'off',RANGED:'ranged'};
@@ -1194,7 +1198,7 @@ if(tsp)return role==='탱커'?'feral-bear':'feral-cat';
 const S=C.specs.find(x=>ROLE[A.cls+'/'+x.id]===role)||C.specs.find(x=>/딜/.test(role)&&/딜/.test(ROLE[A.cls+'/'+x.id]||''))||C.specs[0];return S.id}
 function frSpOf(k,cls){const ok=x=>!!x&&!!D_CLS[cls]&&D_CLS[cls].specs.some(s=>s.id===x);const d=(DB.frsp||{})[k];if(d&&ok(d.s))return d.s;const c=me();if(c&&c.frsp&&ok(c.frsp[k]))return c.frsp[k];const o=DB.list.find(x=>x&&x.frsp&&ok(x.frsp[k]));return o?o.frsp[k]:null}
 function frChar(k){ const A=ARMF[k]&&ARMF[k].gear?ARMF[k]:ARM[k];const spec=frSpec(k);const eq={},eqv={};Object.values(A.gear||{}).forEach(g=>{const s=ARM_SLOT[g.slot];if(s){const base=IT.get(g.id);armItem(g);eq[s]=g.id;if(base){const gs=armSt(g);if(varDiff(base,g.nm,gs))eqv[s]={id:g.id,nm:g.nm,st:gs}}}});
-return {cls:A.cls,spec,lv:A.level||1,race:(A.race||A.raceName)?armRace(A.race||A.raceName):A.race,eq,eqv,gmode:'heal',name:A.name,key:k}}
+return {cls:A.cls,spec,lv:A.level||1,race:(A.race||A.raceName)?armRace(A.race||A.raceName):A.race,eq,eqv,gmode:'heal',hfoc:(me()||{}).hfoc,name:A.name,key:k}}
 function eqScore(c){const w=wOf(c);const eq={};SLOTS.forEach(([sl])=>{const it=eqIt(c,sl);if(it&&!offLocked(c,sl))eq[sl]=it.id});return SLOTS.reduce((a,[sl])=>a+(offLocked(c,sl)?0:sc(eqIt(c,sl),sl,w)),0)+setScoreEq(eq,w)+hitFix(c,w)}
 function hitFix(c,w){const h=hitInfo(c),f=rateF(c.lv||60);
 let I=0,Ia=0,X=0,Xa=0;SLOTS.forEach(([sl])=>{const it=eqIt(c,sl);if(!it)return;const on=!offLocked(c,sl),v=(it.st.hit||0)+(c.cls==='hunter'?it.st.rhit||0:0),e=it.st.exp||0;Ia+=v;Xa+=e;if(on){I+=v;X+=e}});
@@ -1276,7 +1280,7 @@ h+=pg.map(k=>frCard(c,k)).join('');
 if(K.length>n)h+='<button class="btn ghost full frpg" data-a="frpg">'+(K.length-n)+'명 더 보기</button>';
 armFullSoon(pg.filter(k=>!armHasFull(k)));frBadgeSoon();
 return h}
-const FRM=new Map();const frMKey=k=>k+'|'+((ARMF[k]||{})._t||'')+'|'+frSpec(k)+'|'+SETV ;
+const FRM=new Map();const frMKey=k=>k+'|'+((ARMF[k]||{})._t||'')+'|'+frSpec(k)+'|'+((me()||{}).hfoc||'')+'|'+SETV ;
 function frMemo(k,needU){const key=frMKey(k);let m=FRM.get(key);if(!m){const fc=frChar(k);m={fc,tot:frScore(fc),U:null};if(FRM.size>400)FRM.clear();FRM.set(key,m)}if(needU&&!m.U)m.U=upgrades(m.fc,m.fc.lv,'ok');return m}
 const frBadge=U=>U.length?'<span class="tbg" title="바꾸면 좋은 칸">'+U.length+'</span>':'<span class="tok">✓</span>';
 let FRB_T=0;function frBadgeSoon(){clearTimeout(FRB_T);FRB_T=setTimeout(function step(){const e=[...document.querySelectorAll('.frbq[data-frb]')][0];if(!e)return;const k=e.dataset.frb;if(!armHasFull(k)){e.removeAttribute('data-frb');FRB_T=setTimeout(step,0);return}
@@ -1309,7 +1313,7 @@ function setLive(S){const dead=o=>{const p=o.ps.filter(Boolean);return p.length>
 for(const o of S){if(!o.ps.some(x=>x&&x.ph==='x'))continue;const va=o.ps.map(()=>[]);for(const [id,i] of o.pk){const it=IT.get(+id);if(it&&it.ph!=='x'&&va[i])va[i].push(it)}
 if(!va.some(a=>a.length))continue;o.va=va;va.forEach((A,i)=>{if(A.length){o.ps[i]=A[0];o.parts[i]=A[0].nm}})}
 for(let j=S.length-1;j>=0;j--)if(dead(S[j])&&S.some(o=>o!==S[j]&&o.n===S[j].n&&!dead(o)))S.splice(j,1)}
-function setsFor(c){const X=setsIdx();if(!c||!c.cls)return X;const k=[c.cls,c.spec,c.gmode,c.tmode,SETV].join('/');if(X.vk===k)return X;X.vk=k;const w=wOf(c);
+function setsFor(c){const X=setsIdx();if(!c||!c.cls)return X;const k=[c.cls,c.spec,c.gmode,gmEff(c),c.tmode,SETV].join('/');if(X.vk===k)return X;X.vk=k;const w=wOf(c);
 for(const o of X.S)if(o.va)o.va.forEach((A,i)=>{if(A.length<2||!usable(A[0],Object.assign({},c,{lv:60})))return;let b=null,bv=-1e9;for(const it of A){const v=sc(it,slOf2(it),w,c);if(v>bv){bv=v;b=it}}if(b){o.ps[i]=b;o.parts[i]=b.nm}});
 return X}
 const SET_HID={2098:'sp',2099:'ap',2100:'sp',2101:'ap',2102:'ap',2105:'sp',2106:'ap',2110:'ap',2111:'sp',2114:'sp',2115:'ap'};
@@ -1376,7 +1380,7 @@ const setAllIds=c=>[...setEqIds(c),...Object.keys(c.bag||{}).filter(k=>c.bag[k])
 function setActSt(c){const ids=SLOTS.map(([s])=>(c.eq||{})[s]).filter(Boolean);const st={};const seen=new Set();
 for(const id of ids){const o=setOfIt(IT.get(+id));if(!o||seen.has(o))continue;seen.add(o);const n=setOwnP(o,ids).size;for(const b of o.bon)if(n>=b[0]&&b[2])for(const k in b[2])st[k]=(st[k]||0)+b[2][k]}return st}
 function setEst(t){let m=String(t||'').match(/공격 속도와 시전 속도가 ([\d.]+)%/);if(m)return {haste:+m[1]};m=String(t||'').match(/주문 시전 시 ([\d.]+)%의 확률로 (\d+)의 마나를 회복/);if(m)return {mp5:Math.round(+m[1]*+m[2]*2/10)/10};return null}
-const hasteW=w=>w.crit?w.crit:w.heal&&!w.sp?(w.scrit||0):2*(w.scrit||0);
+const hasteW=w=>w.hst!=null?w.hst:w.crit?w.crit:w.heal&&!w.sp?(w.scrit||0):2*(w.scrit||0);
 const setBonSt=b=>b[2]&&Object.keys(b[2]).length?b[2]:setEst(b[1]);
 function setBonV(b,w){const st=setBonSt(b);if(!st)return 0;const o=Object.assign({},st);let v=0;if(o.haste){v+=o.haste*hasteW(w);delete o.haste}return v+(Object.keys(o).length?sc({st:'crit' in o&&'scrit' in o?o:normST(o) ,sl:'',cs:''},'',w):0)}
 function setScoreEq(eq,w){const cnt=new Map();for(const id of Object.values(eq||{})){const it=IT.get(+id);const o=setOfIt(it);if(!o)continue;if(!cnt.has(o))cnt.set(o,new Set());const i=setPi(o,it);cnt.get(o).add(i>=0?i:it.nm)}
@@ -1869,7 +1873,7 @@ const v=(T,k)=>{const n=T[k]||0;return /%$/.test(STAT_KO[k])?Math.round(n*10)/10
 const S0=k=>{const hi=k==='hit'&&!isTank(c)&&!rec?hitInfo(c):null;return hi&&!hi.cast?hi.hit:v(T,k)};
 const st=o.keys.map(k=>{const a=S0(k),d=rec?Math.round((v(T,k)-v(o.tot,k))*10)/10:0;return '<div><dt>'+nm(k)+'</dt><dd>'+a+(d?'<em class="'+(d>0?'p':'n')+'">'+(d>0?'+':'−')+Math.abs(d)+'</em>':'')+'</dd></div>'}).join('');
 return wwin({c:'cw np'+(rec?' rec':''),t:'<span style="color:'+C[1]+'">'+esc(c.name||C[0])+'</span>',r:'<span class="wsp">'+esc(o.sp?o.sp.name:'')+' '+c.lv+'</span>',
-b:'<div class="dsw three gdsw" role="tablist"><button role="tab" class="'+(rec?'':'on')+'" data-a="gdm" data-k="now"><span>지금<u> 장비</u></span><b>'+o.myS+'</b></button><button role="tab" class="'+(rec?'on':'')+'" data-a="gdm" data-k="rec"'+(o.RL.rows.length?'':' disabled')+'><span>추천<u> 장비</u></span><b>'+rS+'</b>'+(rG>=1?'<em>+'+rG+'</em>':'')+'</button><button role="tab" class="bs" data-a="gsub" data-k="bis"><span>비스</span>'+(n=>n?'<b>'+n[0]+'<s>/'+n[1]+'</s></b>':'<em>보기 ›</em>')(bsCnt(c))+'</button></div>'
+b:'<div class="dsw three gdsw" role="tablist"><button role="tab" class="'+(rec?'':'on')+'" data-a="gdm" data-k="now"><span>지금<u> 장비</u></span><b>'+o.myS+'</b></button><button role="tab" class="'+(rec?'on':'')+'" data-a="gdm" data-k="rec"'+(o.RL.rows.length?'':' disabled')+'><span>추천<u> 장비</u></span><b>'+rS+'</b>'+(rG>=1?'<em>+'+rG+'</em>':'')+'</button><button role="tab" class="bs" data-a="gsub" data-k="bis"><span>비스</span>'+(n=>n?'<b>'+n[0]+'<s>/'+n[1]+'</s></b>':'<em>보기 ›</em>')(bsCnt(c))+'</button></div>'+hfSeg(c)
 +'<div class="armory"><div class="acol">'+DOLL_L.map(cell).join('')+'</div><div class="amid"><span class="crest" style="background-image:url('+ICO('classicon_'+c.cls)+')"></span><dl class="sts">'+st+'</dl></div><div class="acol">'+DOLL_R.map(cell).join('')+'</div></div><div class="abot">'+DOLL_B.map(cell).join('')+'</div>'
 +(rec?'<p class="dnt">밝은 칸 '+chg+'개를 바꾼 모습이에요 · 누르면 비교</p>':o.RL.rows.length?'<p class="dnt"><i class="ua"></i> 더 좋은 것이 있는 칸 '+o.RL.rows.length+'개 · 누르면 비교</p>':'<p class="dnt">지금 장비가 제일 좋아요</p>')
 +(o.nEq<o.nAll&&o.nFill?'<button class="btn sm ghost full" data-a="autofill">추천으로 빈 칸 채우기 ('+o.nFill+'칸)</button>':'')+(rec?'':hitCapHtml(c))})}
@@ -4876,6 +4880,7 @@ if(a==='stall'){const d=DG[ui.dg];const g=DGG&&d&&DGG[d.slug];ui.stopen={};if(k=
 if(a==='dfl'){ui.dfloor=+k;ui.dmsel=null;ui.drg=null;ui.dz=1;rerender(true);return}
 if(a==='tmode'){c.tmode=k;save();rerender(true);toast({def:'생존 위주(덜 맞고 안 죽게)로 추천해요',bal:'생존·위협 균형으로 추천해요',off:'위협(TPS) 위주로 추천해요 — 적중·치명타·힘을 먼저 봐요'}[k]);return}
 if(a==='wset'){c.wset=k;save();rerender(true);toast((k==='2h'?'양손 무기 하나로 추천해요':'한손 무기 둘(쌍수)로 추천해요')+((c.lv||1)<DWLV.warrior?' · 쌍수는 '+DWLV.warrior+'레벨에 배워서 그 전엔 둘 다 봐요':''));return}
+if(a==='hfoc'){const v=k==='heal'?'heal':null;if((c.hfoc||null)===v)return;if(v)c.hfoc=v;else delete c.hfoc;save();rerender(true);toast(v?'치유량이 큰 템부터 추천해요':'마나 회복까지 같이 보고 추천해요');return}
 if(a==='gmode'){c.gmode=k;save();rerender(true);toast(k==='solo'?'사냥용 기준으로 추천해요':'힐 위주 기준으로 추천해요');return}
 if(a==='bkout'||a==='bklink'){bkEncode({v:1,cur:DB.cur,list:DB.list}).then(code=>{const txt=a==='bklink'?location.origin+location.pathname+(QA?'?qa':'')+'#bk='+code:code;ui.bkcode=txt;rerender(true);
 (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast(a==='bklink'?'링크를 복사했어요. 다른 기기에서 열면 돼요':'백업 코드를 복사했어요')).catch(()=>toast('아래 칸을 길게 눌러 복사하세요'))});return}
@@ -5464,4 +5469,4 @@ document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.datas
 if(/[?&]inbox(=|&|$)/.test(q)||hs){localStorage.setItem(LSK('wfh_repadm'),'1');try{history.replaceState(null,'',location.pathname+q.replace(/([?&])inbox(=[^&#]*)?&?/,'$1').replace(/[?&]$/,'')+(hs?'':location.hash))}catch(e){}
 if(me()&&!ui.onb){jbOpenBox();return}}
 if(jbAdm())setTimeout(()=>jbBoxLoad().then(()=>{jbBadge();const n=jbNewN();if(n&&ui.sheet!=='jbbox')toast('📮 새 제보 '+n+'개 · 맨 아래 제보함에서 봐요')}),2500)}catch(e){}})();
-/*wfh:c86444e3*/
+/*wfh:09bcb815*/

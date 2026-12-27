@@ -128,7 +128,7 @@ function dpsW(it,slot,w){if(slot==='ranged')return (it.cs==='2.19'?(w.dpsWand??0
 let _wspdM=null;function wSpdMed(cs){if(!_wspdM){const A={};WDM.forEach((d,id)=>{const it=IT.get(id);if(it&&/^(1h|mh|oh|2h)$/.test(it.sl)&&d.spd>0)(A[it.cs]=A[it.cs]||[]).push(d.spd)});_wspdM={};for(const k in A){const a=A[k].sort((x,y)=>x-y);_wspdM[k]=a[Math.floor(a.length/2)]}}return _wspdM[cs]||0}
 function mhSpd(it){const d=WDM.get(it.id);return d&&d.spd>0?d.spd:wSpdMed(it.cs)}
 function mhSpdF(it,w){const ref=w&&w.mhRef;if(!ref||!it)return 1;const sp=mhSpd(it);if(!(sp>0))return 1;const T=w.mhT||3.5;return (1+sp/T)/(1+ref/T)}
-function whyOf(c){if(gmEff(c)==='solo')return {priest:'사냥용: 마법봉 DPS와 주문력·지능·정신력을 봐요. 힐 템보다 딜 템이 위로 와요.',paladin:'사냥용: 양손 무기 DPS와 힘을 봐요. 신성 성기사도 레벨업은 근접으로 해요.',shaman:'사냥용: 무기 DPS·힘과 주문력을 함께 봐요.',druid:'사냥용: 주문력·지능을 봐요(조화처럼 사냥).'}[c.cls];const v=WHY[c.cls];return typeof v==='string'?v:(v&&v[c.spec])||''}
+function whyOf(c){if(gmEff(c)==='solo')return {priest:'사냥용: 마법봉 DPS와 주문력·지능·정신력을 봐요. 힐 템보다 딜 템이 위로 와요.',paladin:'사냥용: 양손 무기 DPS와 힘을 봐요. 신성 성기사도 레벨업은 근접으로 해요.',shaman:'사냥용: 무기 DPS·힘과 주문력을 함께 봐요.',druid:'사냥용: 주문력·지능을 봐요(조화처럼 사냥).'}[c.cls];if(gmEff(c)==='heal+')return '치유량 중점: 힐 한 번이 크게 들어가는 템을 먼저 골라요. 전투가 끝났을 때 마나가 남으면 이쪽이 좋아요.';const v=WHY[c.cls];return typeof v==='string'?v:(v&&v[c.spec])||''}
 /* Method(method.gg) 포에버 능력치 순서 — 2026-12-01 크롬으로 읽음. 「~」는 그대로 보여 줄 글(가속처럼 앱 점수에 없는 능력치·상한). 근접은 무기 DPS를 맨 앞에 둠(Method 장비 쪽 설명). 야성 드루이드는 Method에 순서가 없어 앱 계산 그대로 */
 const PRIO_G={"rogue/combat": ["dps", "hit=exp", "agi", "crit", "str"], "rogue/assassination": ["dps", "hit=exp", "agi", "crit", "str"], "rogue/subtlety": ["dps", "hit=exp", "agi", "crit", "str"], "shaman/enhancement": ["dps", "hit", "str", "int", "crit=agi"], "shaman/elemental-combat": ["~적중 % (17%까지)", "sp", "~가속", "scrit", "int", "mp5"], "shaman/restoration": ["heal", "scrit", "int", "mp5", "spi"], "druid/balance": ["spen", "~적중 % (17%까지)", "~가속", "sp", "scrit", "arcane=nature"], "druid/restoration": ["heal", "int", "spi", "mp5", "scrit", "~가속"], "hunter/beast-mastery": ["rdps", "agi=int", "str"], "hunter/marksmanship": ["rdps", "agi=int", "str"], "hunter/survival": ["rdps", "agi=int", "str"], "mage/arcane": ["~적중 % (17%까지)", "sp", "scrit", "spen", "~가속", "int"], "mage/fire": ["~적중 % (17%까지)", "sp", "scrit", "~가속", "spen", "int"], "mage/frost": ["~적중 % (17%까지)", "sp", "scrit", "~가속", "int", "spen"], "paladin/holy": ["heal", "int", "scrit", "mp5", "spi", "~가속"], "paladin/protection": ["def", "sta", "hit", "exp", "sp", "blockp"], "paladin/retribution": ["dps", "hit", "exp", "sp", "str=ap", "int"], "priest/holy": ["~치유량 ≥ 정신력", "mp5", "int", "sta", "scrit"], "priest/discipline": ["heal", "mp5", "spi", "int", "scrit"], "priest/shadow-magic": ["~적중 % (17%까지)", "sp", "scrit", "int", "spi"], "warlock/affliction": ["~적중 % (17%까지)", "sp", "shadow", "spen", "scrit", "int"], "warlock/demonology": ["~적중 % (17%까지)", "sp", "fire=shadow", "spen", "scrit", "~가속"], "warlock/destruction": ["~적중 % (17%까지)", "spen", "sp", "~가속", "fire", "shadow"], "warrior/arms": ["dps", "~적중 % (8%까지)", "crit", "~가속", "str", "agi"], "warrior/fury": ["dps", "~적중 % (8%까지)", "crit", "~가속", "str", "agi"], "warrior/protection": ["sta", "~회피·막기 당할 확률 감소 % (6.5%까지)", "~적중 % (8%까지)", "~방어 숙련 (440까지)", "armor", "crit"]};
 /* 아이템 예산 1점당 비용(체력 = 1) — 포에버 희귀·영웅 방어구 1195개에서 맞춘 값(치명타·적중은 1%당). 능력치 순서를 1점이 아니라 「같은 예산」으로 비교할 때 씀 */
@@ -144,7 +144,7 @@ function prioLine(c){const w=wOf(c);const nm=k=>k==='dps'?'무기 DPS':k==='rdps
   /* 계열 주문력(화염·암흑 …)은 일반 주문력과 같은 양으로 — 한 칸에 붙는 양이 더 커서 「화염 주문력 > 주문력」으로 보였음(일반 주문력이 모든 주문에 붙어 더 좋음) */
   /* 가이드 순서가 있으면 그것(Method): 계산 순서는 한 칸에 붙는 양 기준이라 전투력이 민첩보다 앞에 나오는 등 가이드와 달라 보였음 (사용자 2026-12-01 「가이드는 웬만하면 Method」) */
   /* 힐러 「사냥」 기준(gmEff solo)은 힐 가이드 순서가 아니라 아래 사냥 점수표 계산 순서 — 예전엔 사냥인데 칩·「중요한 순서」가 힐 가이드 순서였음 */
-  const G=gmEff(c)!=='solo'&&PRIO_G[c.cls+'/'+c.spec];if(G)return G.map(x=>x[0]==='~'?x.slice(1):x.split('=').map(nm).join(' = '));
+  const G=gmEff(c)!=='solo'&&gmEff(c)!=='heal+'&&PRIO_G[c.cls+'/'+c.spec];if(G)return G.map(x=>x[0]==='~'?x.slice(1):x.split('=').map(nm).join(' = '));
   const typ=prioTyp(c);
   return Object.entries(w).filter(([k,v])=>v>0&&(STAT_KO[k]||k==='rdps')&&k!=='armor'&&!TIPK.has(k)).map(([k,v])=>[k,v*typ(k)]).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k])=>nm(k))}
 function prioTyp(c){const T=statTyp(c);return k=>/^(crit|hit|scrit|shit|dodge|parry|blockp)$/.test(k)?1:k==='dps'||k==='rdps'?4:/^(fire|frost|shadow|arcane|nature|holy)$/.test(k)?(T.sp||5):(T[k]||5)}
@@ -658,7 +658,7 @@ const TADJ={'shaman/enhancement':{conv:[['enhancement-mental-dexterity','int','a
   'priest/shadow-magic':{pct:[['discipline-mental-strength','int',.1]]},'mage/arcane':{pct:[['arcane-arcane-mind','int',.1]]},
   'druid/feral-cat':{pct:[['restoration-heart-of-the-wild','str',.1]]},'priest/holy':{add:TSG},'priest/discipline':{add:TSG}};
 const _wt=new Map();
-function talW(w,c){const A=TADJ[c.cls+'/'+c.spec];if(!A||w.def)return w;const T=(D_CLS[c.cls]||{}).talents||{};const mx=k=>(T[k]&&T[k][2])||1;
+function talW(w,c){const A=TADJ[c.cls+'/'+c.spec];if(!A||w.def||gmEff(c)==='heal+'/* 와우심스 값엔 특성 몫(영혼의 길잡이)이 이미 들어 있음 */)return w;const T=(D_CLS[c.cls]||{}).talents||{};const mx=k=>(T[k]&&T[k][2])||1;
   const R=talR(c,c.lv||60);const sp=specOf(c);const G={};(sp&&sp.steps||[]).forEach(s=>{G[s[1]]=Math.max(G[s[1]]||0,s[2])});
   const rk=k=>Math.min(R[k]||0,mx(k))/mx(k),g=k=>Math.min(G[k]||0,mx(k))/mx(k);const all=[...(A.conv||[]),...(A.pct||[]),...(A.add||[])];
   const key=c.cls+'/'+c.spec+'/'+gmEff(c)+'/'+(c.lv||60)+'/'+all.map(x=>rk(x[0])).join(',');const hit=_wt.get(key);if(hit&&hit.b===w)return hit.r;
@@ -703,12 +703,18 @@ const WSET=[['dw','쌍수','한손 무기 둘','ability_dualwield'],['2h','양�
 /* 이중 특성: 힐 특성 + 딜·탱 특성이면 사냥은 다른 특성이 맡으니 힐 특성은 늘 힐 기준 (예전엔 '사냥'을 고르면 수양·신성도 딜 템 추천) */
 function isHealSp(cls,sp){return !!((W[cls]||{})[sp]&&W[cls][sp].heal)}
 function gmOther(c){if(!SOLO[c.cls]||!isHealSp(c.cls,c.spec))return null;const s1=c._spec1||c.spec;if(!((c.lv||1)>=40&&c.spec2&&c.spec2!==s1))return null;const o=c.spec===s1?c.spec2:s1;return isHealSp(c.cls,o)?null:o}
-function gmEff(c){if(!SOLO[c.cls]||!isHealSp(c.cls,c.spec))return '';if(gmOther(c))return 'heal';return c.gmode==='solo'?'solo':'heal'}
+function gmEff(c){if(!SOLO[c.cls]||!isHealSp(c.cls,c.spec))return '';if(!gmOther(c)&&c.gmode==='solo')return 'solo';return c.hfoc==='heal'&&hfW(c)?'heal+':'heal'}
+/* 힐러 추천 기준 「치유량 중점 / 마나 중점」 (2026-12-27 용현 「그렇게하자」): 마나 중점 = 원래 앱 힐러 표(기본), 치유량 중점 = 와우심스 힐러 값(D_WSEP.heal).
+   와우심스에 값이 있는 신성·수양 사제 60레벨만. c.hfoc 에 저장. gmEff 가 'heal+' 를 돌려줘 점수 캐시가 저절로 갈림 */
+function hfW(c){const H=(typeof D_WSEP!=='undefined'&&D_WSEP.heal)||{};return (c.lv||1)>=58&&H[c.cls+'/'+c.spec]||null}
+function wsrcOf(c){const g=gmEff(c);return g==='heal+'?'와우심스 힐러 값 「'+hfW(c).preset+'」(장비 짜기용으로 적어 둔 값)':g==='solo'?'사냥용 표(forg 기본표 바탕)':(WSRC[c.cls+'/'+c.spec]||'forg 기본표')}
+function hfSeg(c){if(!hfW(c)||gmEff(c)==='solo')return '';const on=gmEff(c)==='heal+';const b=(k,t,s,o)=>'<button class="'+(o?'on':'')+'" data-a="hfoc" data-k="'+k+'" aria-pressed="'+o+'"><b>'+t+'</b><small>'+s+'</small></button>';
+  return '<div class="hfseg" role="group" aria-label="추천 기준"><span>추천 기준</span>'+b('mana','마나 중점','오래 버티기',!on)+b('heal','치유량 중점','한 번에 크게',on)+'</div>'}
 function wsetOf(c,lv){if(!c||c.cls!=='warrior'||c.spec!=='fury')return null;if(Math.max(lv||0,c.lv||1)<DWLV.warrior)return null;return c.wset==='2h'?'2h':'dw'}
 function wOf0(c){if(isTank(c))return tankW(c);const w=(W[c.cls]||{})[c.spec]||Object.values(W[c.cls]||{})[0]||{};
   if(wsetOf(c)==='2h'){const k='warrior/fury/2h';return _wc[k]&&_wc[k].b===w?_wc[k].r:(_wc[k]={b:w,r:Object.assign({},w,F2H?F2H.w:{dps2h:w.dpsMain??1.5},{dpsOff:0})}).r}
-  if(!w.heal||!SOLO[c.cls])return w;const m=gmEff(c)==='solo'?'solo':'heal';const k=c.cls+'/'+c.spec+'/'+m;if(_wc[k])return _wc[k];
-  let r;if(m==='heal'){r=Object.assign({},w,{dpsWand:0,rdps:0})}else{r=Object.assign({},SOLO[c.cls]);r.dps=r.dpsMain??r.dps2h??0;r.rdps=r.dpsWand??0}
+  if(!w.heal||!SOLO[c.cls])return w;const m=gmEff(c)||'heal';const k=c.cls+'/'+c.spec+'/'+m;if(_wc[k])return _wc[k];
+  let r;if(m==='heal+'){r={};for(const q in w)r[q]=typeof w[q]==='number'?0:w[q];Object.assign(r,{dps:0,rdps:0,dpsWand:0},hfW(c).w)}else if(m==='heal'){r=Object.assign({},w,{dpsWand:0,rdps:0})}else{r=Object.assign({},SOLO[c.cls]);r.dps=r.dpsMain??r.dps2h??0;r.rdps=r.dpsWand??0}
   return _wc[k]=r}
 
 /* ===================== 전투정보실 (깃허브가 20분마다 data/armory/chars.json 으로 가져옴 — 레벨·장비·특성·평판, upd = 전투정보실이 마지막으로 새로 적은 때) ===================== */
@@ -2013,7 +2019,7 @@ function frGuess(A){const C=D_CLS[A.cls];let tsp=null;if(A.tal&&A.tal.length){ts
 /* 직접 고른 친구 전문화는 친구마다 기록 전체에 하나(DB.frsp[친구] = {s:전문화, t:고른 시각}) — 내 캐릭터를 바꿔도 그대로. 예전 기록(캐릭터별 c.frsp)도 읽음: 지금 캐릭터 것 → 다른 캐릭터 것 */
 function frSpOf(k,cls){const ok=x=>!!x&&!!D_CLS[cls]&&D_CLS[cls].specs.some(s=>s.id===x);const d=(DB.frsp||{})[k];if(d&&ok(d.s))return d.s;const c=me();if(c&&c.frsp&&ok(c.frsp[k]))return c.frsp[k];const o=DB.list.find(x=>x&&x.frsp&&ok(x.frsp[k]));return o?o.frsp[k]:null}
 function frChar(k){/* 전체 자료(ARMF)는 받았는데 명단(ARM)에 아직 안 합쳐진 짧은 틈에 친구 칸을 다시 그리면 장비가 없어 멈추던 것 — 받은 자료를 바로 봄 */const A=ARMF[k]&&ARMF[k].gear?ARMF[k]:ARM[k];const spec=frSpec(k);const eq={},eqv={};Object.values(A.gear||{}).forEach(g=>{const s=ARM_SLOT[g.slot];if(s){const base=IT.get(g.id);armItem(g);eq[s]=g.id;if(base){const gs=armSt(g);if(varDiff(base,g.nm,gs))eqv[s]={id:g.id,nm:g.nm,st:gs}}}});
-  return {cls:A.cls,spec,lv:A.level||1,race:(A.race||A.raceName)?armRace(A.race||A.raceName):A.race,eq,eqv,gmode:'heal',name:A.name,key:k}}
+  return {cls:A.cls,spec,lv:A.level||1,race:(A.race||A.raceName)?armRace(A.race||A.raceName):A.race,eq,eqv,gmode:'heal',hfoc:(me()||{}).hfoc,name:A.name,key:k}}
 function eqScore(c){const w=wOf(c);const eq={};SLOTS.forEach(([sl])=>{const it=eqIt(c,sl);if(it&&!offLocked(c,sl))eq[sl]=it.id});return SLOTS.reduce((a,[sl])=>a+(offLocked(c,sl)?0:sc(eqIt(c,sl),sl,w)),0)+setScoreEq(eq,w)+hitFix(c,w)}
 /* 적중 상한 구간 맞추기: wOf(c)는 지금 적중 합계 자리의 배수(상한 1% 앞 0.6 · 넘으면 0.15)를 모든 적중에 곱함 — 템 하나를 고를 땐 「다음 1%의 값」이라 맞지만,
    세트 전체 점수(eqScore)에선 상한 아래 적중까지 같이 깎여 적중을 더 끼면 점수가 떨어졌음 (BiS QA 2026-11-25: 분노 전사 손목 +1% 적중 → 전체 −46, 무기 전사 머리 렌드의 눈 −42 → 「채우기」가 적중 템을 피함).
@@ -2231,7 +2237,7 @@ function frListHtml(c){const all=frList(c);const K=frSort(c,frBase(c,all));const
   armFullSoon(pg.filter(k=>!armHasFull(k)));frBadgeSoon();
   return h}
 /* 친구 카드 계산 기억: 「바꾸면 좋은 칸」(upgrades)은 한 명에 0.1초쯤 — 12명이면 화면이 1초 넘게 멈춰서, 점수(빠름)만 바로 그리고 칸 수 표시는 한 명씩 나중에 채움 */
-const FRM=new Map();const frMKey=k=>k+'|'+((ARMF[k]||{})._t||'')+'|'+frSpec(k)+'|'+SETV/* 세트 자료가 늦게 오면 다시 셈 */;
+const FRM=new Map();const frMKey=k=>k+'|'+((ARMF[k]||{})._t||'')+'|'+frSpec(k)+'|'+((me()||{}).hfoc||'')+'|'+SETV/* 세트 자료가 늦게 오면 다시 셈 */;
 function frMemo(k,needU){const key=frMKey(k);let m=FRM.get(key);if(!m){const fc=frChar(k);m={fc,tot:frScore(fc),U:null};if(FRM.size>400)FRM.clear();FRM.set(key,m)}if(needU&&!m.U)m.U=upgrades(m.fc,m.fc.lv,'ok');return m}
 const frBadge=U=>U.length?'<span class="tbg" title="바꾸면 좋은 칸">'+U.length+'</span>':'<span class="tok">✓</span>';
 let FRB_T=0;function frBadgeSoon(){clearTimeout(FRB_T);FRB_T=setTimeout(function step(){const e=[...document.querySelectorAll('.frbq[data-frb]')][0];if(!e)return;const k=e.dataset.frb;if(!armHasFull(k)){e.removeAttribute('data-frb');FRB_T=setTimeout(step,0);return}
@@ -2270,7 +2276,7 @@ function setLive(S){const dead=o=>{const p=o.ps.filter(Boolean);return p.length>
     if(!va.some(a=>a.length))continue;o.va=va;va.forEach((A,i)=>{if(A.length){o.ps[i]=A[0];o.parts[i]=A[0].nm}})}
   for(let j=S.length-1;j>=0;j--)if(dead(S[j])&&S.some(o=>o!==S[j]&&o.n===S[j].n&&!dead(o)))S.splice(j,1)}
 /* 세트 목록을 이 캐릭터 특성에 맞춰: 같은 칸 조각이 역할별로 여럿이면(회복용·딜용 …) 점수가 높은 쪽을 보여 줌 */
-function setsFor(c){const X=setsIdx();if(!c||!c.cls)return X;const k=[c.cls,c.spec,c.gmode,c.tmode,SETV].join('/');if(X.vk===k)return X;X.vk=k;const w=wOf(c);
+function setsFor(c){const X=setsIdx();if(!c||!c.cls)return X;const k=[c.cls,c.spec,c.gmode,gmEff(c),c.tmode,SETV].join('/');if(X.vk===k)return X;X.vk=k;const w=wOf(c);
   for(const o of X.S)if(o.va)o.va.forEach((A,i)=>{if(A.length<2||!usable(A[0],Object.assign({},c,{lv:60})))return;let b=null,bv=-1e9;for(const it of A){const v=sc(it,slOf2(it),w,c);if(v>bv){bv=v;b=it}}if(b){o.ps[i]=b;o.parts[i]=b.nm}});
   return X}
 /* T1 딜 세트 4조각의 두 번째 효과 (사용자 2026-12-21 「넣고 올리기」): 게임 툴팁 글(wowf.io)엔 「인간형에 대한 전투력 36」처럼 몹 종류 효과 한 줄만 있는데,
@@ -2364,14 +2370,14 @@ function setActSt(c){const ids=SLOTS.map(([s])=>(c.eq||{})[s]).filter(Boolean);c
    · 주문 시전 시 p% 확률로 마나 M 회복 → 2.5초에 한 번 시전으로 보고 5초당 마나 p×M×2
    몹 종류·저항·기술 하나 강화·확률 모르는 발동·방어 발동은 그대로 점수 밖 */
 function setEst(t){let m=String(t||'').match(/공격 속도와 시전 속도가 ([\d.]+)%/);if(m)return {haste:+m[1]};m=String(t||'').match(/주문 시전 시 ([\d.]+)%의 확률로 (\d+)의 마나를 회복/);if(m)return {mp5:Math.round(+m[1]*+m[2]*2/10)/10};return null}
-const hasteW=w=>w.crit?w.crit:w.heal&&!w.sp?(w.scrit||0):2*(w.scrit||0);
+const hasteW=w=>w.hst!=null?w.hst:w.crit?w.crit:w.heal&&!w.sp?(w.scrit||0):2*(w.scrit||0);
 const setBonSt=b=>b[2]&&Object.keys(b[2]).length?b[2]:setEst(b[1]);
 function setBonV(b,w){const st=setBonSt(b);if(!st)return 0;const o=Object.assign({},st);let v=0;if(o.haste){v+=o.haste*hasteW(w);delete o.haste}return v+(Object.keys(o).length?sc({st:'crit' in o&&'scrit' in o?o:normST(o)/* 근접만·주문만 오르는 치명타는 한쪽만 */,sl:'',cs:''},'',w):0)}
 function setScoreEq(eq,w){const cnt=new Map();for(const id of Object.values(eq||{})){const it=IT.get(+id);const o=setOfIt(it);if(!o)continue;if(!cnt.has(o))cnt.set(o,new Set());const i=setPi(o,it);cnt.get(o).add(i>=0?i:it.nm)}
   let s=0;cnt.forEach((nms,o)=>{for(const b of o.bon)if(nms.size>=b[0])s+=setBonV(b,w)});return s}
 /* 🧩 세트로 맞추면 (사용자 요청 2026-11-27 「기원셋·야성셋은 왜 없지」): 지금 장비(빈 칸은 「추천으로 빈 칸 채우기」 결과) 기준으로
    세트 조각을 손해 적은 순으로 끼워 2·3·4…조각일 때 전체 점수(세트 효과 포함) 차이. 장인 등급처럼 하나만 끼는 묶음은 「지금은 1개만」 */
-let _scm={k:'',v:null};function setCmpRows(c){const ck=[SETV,c.id,c.lv,c.cls,c.spec,c.race,ui.ifil||'ok',JSON.stringify(c.eq||{}),(c.profs||[]).join(),c.hitT||'',JSON.stringify(c.tal&&c.tal.r||''),Object.keys(c.bag||{}).join(),Object.keys(c.bank||{}).join()].join('|');if(_scm.k===ck)return _scm.v;_scm={k:ck,v:setCmpRows0(c)};return _scm.v}
+let _scm={k:'',v:null};function setCmpRows(c){const ck=[SETV,gmEff(c),c.id,c.lv,c.cls,c.spec,c.race,ui.ifil||'ok',JSON.stringify(c.eq||{}),(c.profs||[]).join(),c.hitT||'',JSON.stringify(c.tal&&c.tal.r||''),Object.keys(c.bag||{}).join(),Object.keys(c.bank||{}).join()].join('|');if(_scm.k===ck)return _scm.v;_scm={k:ck,v:setCmpRows0(c)};return _scm.v}
 function setCmpRows0(c){const L=c.lv||60;const w=wOf(c);const base=Object.assign({},c.eq||{});try{(fillPlan(c,true)||[]).forEach(([s,id])=>{if(!base[s])base[s]=id})}catch(e){}
   const tot=eq=>eqScore(Object.assign({},c,{eq}));const b0=tot(base);const M=ui.ifil||'ok';const R=[];
   /* 부위 이름마다 번호: 지금 장비(빈 칸 채운 것 포함)·가방·은행에 같은 이름 번호가 있으면 그 번호 — 예전엔 늘 세트 자료 번호(고전 번호)라 포에버 번호를 끼고 있으면 그 칸을 「바꾸는」 계산이 섞여 숫자가 달라졌음 */
@@ -3183,7 +3189,7 @@ function fillPlan(c,quick,all){const t=Object.assign({},c,{eq:Object.assign({},c
     if(!done)break}
   return P}
 /* 추천을 끝까지 따라 하면 오르는 점수. 예전엔 칸마다 오르는 점수를 그냥 더해, 적중 상한·세트가 겹치면 실제와 크게 달랐음(고양 주술사 예상 1,269 → 실제 1,150) (2026-12-22) */
-let _RGN=null;function recGain(c){const k=JSON.stringify([c.eq,c.eqv,c.lv,c.cls,c.spec,c.race,c.tal,c.spec2,c.tal2,ui.dsp,ui.ifil,c.nogo,c.rwPick,c.mq,c.dq,c.fq,c.profs,c.profLv,c.gmode,c.hitT,c.bag,c.bank,!!QDB,RWD.size,ITEMS.length,SETV]);if(_RGN&&_RGN[0]===k)return _RGN[1];
+let _RGN=null;function recGain(c){const k=JSON.stringify([c.eq,c.eqv,c.lv,c.cls,c.spec,c.race,c.tal,c.spec2,c.tal2,ui.dsp,ui.ifil,c.nogo,c.rwPick,c.mq,c.dq,c.fq,c.profs,c.profLv,c.gmode,c.hfoc,c.hitT,c.bag,c.bank,!!QDB,RWD.size,ITEMS.length,SETV]);if(_RGN&&_RGN[0]===k)return _RGN[1];
   const e=Object.assign({},c.eq||{});for(const [s,id] of fillPlan(c,false,true)){if(id==null)delete e[s];else e[s]=id}const cv=dspView(c);const g=eqScore(Object.assign({},cv,{eq:e}))-eqScore(cv);_RGN=[k,g];return g}
 /* 채우기 계획을 끝까지 적용했을 때 새로 채워지는 칸 수 (같은 칸을 채운 뒤 바꾼 것은 한 번) */
 function fillN(c,P){const e=Object.assign({},c.eq||{});for(const [s,id] of P){if(id==null)delete e[s];else e[s]=id}return Object.keys(e).filter(s=>e[s]&&!(c.eq||{})[s]).length}
@@ -3419,7 +3425,7 @@ function dollWin(c,o){const rec=ui.gdm==='rec'&&o.RL.rows.length;const C=CINFO[c
   const S0=k=>{const hi=k==='hit'&&!isTank(c)&&!rec?hitInfo(c):null;return hi&&!hi.cast?hi.hit:v(T,k)};
   const st=o.keys.map(k=>{const a=S0(k),d=rec?Math.round((v(T,k)-v(o.tot,k))*10)/10:0;return '<div><dt>'+nm(k)+'</dt><dd>'+a+(d?'<em class="'+(d>0?'p':'n')+'">'+(d>0?'+':'−')+Math.abs(d)+'</em>':'')+'</dd></div>'}).join('');
   return wwin({c:'cw np'+(rec?' rec':''),t:'<span style="color:'+C[1]+'">'+esc(c.name||C[0])+'</span>',r:'<span class="wsp">'+esc(o.sp?o.sp.name:'')+' '+c.lv+'</span>',
-    b:'<div class="dsw three gdsw" role="tablist"><button role="tab" class="'+(rec?'':'on')+'" data-a="gdm" data-k="now"><span>지금<u> 장비</u></span><b>'+o.myS+'</b></button><button role="tab" class="'+(rec?'on':'')+'" data-a="gdm" data-k="rec"'+(o.RL.rows.length?'':' disabled')+'><span>추천<u> 장비</u></span><b>'+rS+'</b>'+(rG>=1?'<em>+'+rG+'</em>':'')+'</button><button role="tab" class="bs" data-a="gsub" data-k="bis"><span>비스</span>'+(n=>n?'<b>'+n[0]+'<s>/'+n[1]+'</s></b>':'<em>보기 ›</em>')(bsCnt(c))+'</button></div>'
+    b:'<div class="dsw three gdsw" role="tablist"><button role="tab" class="'+(rec?'':'on')+'" data-a="gdm" data-k="now"><span>지금<u> 장비</u></span><b>'+o.myS+'</b></button><button role="tab" class="'+(rec?'on':'')+'" data-a="gdm" data-k="rec"'+(o.RL.rows.length?'':' disabled')+'><span>추천<u> 장비</u></span><b>'+rS+'</b>'+(rG>=1?'<em>+'+rG+'</em>':'')+'</button><button role="tab" class="bs" data-a="gsub" data-k="bis"><span>비스</span>'+(n=>n?'<b>'+n[0]+'<s>/'+n[1]+'</s></b>':'<em>보기 ›</em>')(bsCnt(c))+'</button></div>'+hfSeg(c)
      +'<div class="armory"><div class="acol">'+DOLL_L.map(cell).join('')+'</div><div class="amid"><span class="crest" style="background-image:url('+ICO('classicon_'+c.cls)+')"></span><dl class="sts">'+st+'</dl></div><div class="acol">'+DOLL_R.map(cell).join('')+'</div></div><div class="abot">'+DOLL_B.map(cell).join('')+'</div>'
      +(rec?'<p class="dnt">밝은 칸 '+chg+'개를 바꾼 모습이에요 · 누르면 비교</p>':o.RL.rows.length?'<p class="dnt"><i class="ua"></i> 더 좋은 것이 있는 칸 '+o.RL.rows.length+'개 · 누르면 비교</p>':'<p class="dnt">지금 장비가 제일 좋아요</p>')
      +(o.nEq<o.nAll&&o.nFill?'<button class="btn sm ghost full" data-a="autofill">추천으로 빈 칸 채우기 ('+o.nFill+'칸)</button>':'')+(rec?'':hitCapHtml(c))})}
@@ -3953,7 +3959,7 @@ function gear(c){/* 퀘스트 자료가 있어야 다른 직업·호드·이미 
     h+=specMis(c)+(gs==='up'?whereWin(c,RL):'')+'<details class="gopf" data-tg="gopf"'+(op?' open':'')+'><summary><span class="gs1">추천 기준 바꾸기</span>'+now.map(x=>'<b>'+esc(x)+'</b>').join('')+'<i class="gs2"></i></summary><div class="gopt">'+fh+'</div></details>'}
   if(gs==='up'&&ui.dsp==='2'&&!dspOn(me())&&(c.lv||1)>=40){h+=dspPick(c);return h+'</div></div>'}
   if(gs==='me')h+=slotPanel(c,ui.gslot);
-  const prioCard=(()=>{const P=prioLine(c);return '<div class="card prio"><div class="ph2"><b>📊 '+esc((CINFO[c.cls]||[])[0]||'')+' '+esc(sp?sp.name:'')+' 능력치 우선순위</b></div><div class="pl">'+P.map((x,i)=>'<span><i>'+(i+1)+'</i>'+esc(x)+'</span>').join('<em>›</em>')+'</div>'+(whyOf(c)?'<p class="note">'+esc(whyOf(c))+'</p>':'')+(gmEff(c)!=='solo'&&prioGap(c)?'<p class="note pgap">앱 점수로 보면 '+esc(prioGap(c))+' 순이라 가이드 순서와 달라요. 장비 추천은 이 점수(아래 기준)로 골라요.</p>':'')+'<p class="mute src">기준: '+esc(gmEff(c)==='solo'?'사냥용 표(forg 기본표 바탕)':(WSRC[c.cls+'/'+c.spec]||'forg 기본표'))+' · forg.gg와 같은 공식</p></div>'})();
+  const prioCard=(()=>{const P=prioLine(c);return '<div class="card prio"><div class="ph2"><b>📊 '+esc((CINFO[c.cls]||[])[0]||'')+' '+esc(sp?sp.name:'')+' 능력치 우선순위</b></div><div class="pl">'+P.map((x,i)=>'<span><i>'+(i+1)+'</i>'+esc(x)+'</span>').join('<em>›</em>')+'</div>'+(whyOf(c)?'<p class="note">'+esc(whyOf(c))+'</p>':'')+(!/solo|\+/.test(gmEff(c))&&prioGap(c)?'<p class="note pgap">앱 점수로 보면 '+esc(prioGap(c))+' 순이라 가이드 순서와 달라요. 장비 추천은 이 점수(아래 기준)로 골라요.</p>':'')+'<p class="mute src">기준: '+esc(wsrcOf(c))+(gmEff(c)==='heal+'?'':' · forg.gg와 같은 공식')+'</p></div>'})();
   if(gs==='up')h+='<details class="card fold ulf" data-tg="ulf"'+(ui.ulf?' open':'')+'><summary>바꿀 것 이름까지 보기 <b>'+RL.rows.length+'칸</b>'+(RL.later.length?' <small>레벨 오르면 '+RL.later.length+'칸 더</small>':'')+'</summary>'+upAll(c,nowU,soonU,RL)+'</details>';
   if(gs!=='up')return h+'</div></div>';
   h+=(PV?setFold(c):setCard(c))+setCmpCard(c);
@@ -3967,7 +3973,7 @@ function gear(c){/* 퀘스트 자료가 있어야 다른 직업·호드·이미 
    +(w.heal&&HEALER_NOTE[c.cls]?'<p class="note">💡 힐러는 레벨업 동안 방어도보다 <b>치유량·지능</b>이 중요해서 천·가죽 옷도 추천에 많이 나와요. 다른 직업과 겹치지 않게 파티에서 미리 얘기해 두세요.</p>':'')+'</div>';
   {const rows=Object.entries(w).filter(([k,v])=>v>0&&(STAT_KO[k]||k==='rdps')&&k!=='armor').sort((a,b)=>b[1]-a[1]);
    const nm=k=>k==='dps'?'무기 초당 공격력 1':k==='rdps'?'원거리 무기 초당 공격력 1':/crit|hit|dodge|parry|blockp/.test(k)?STAT_KO[k].replace(' %','')+' 1%':STAT_KO[k]+' 1';
-   h+='<details class="card fold sform"><summary>📐 점수는 어떻게 매겨요? ('+esc(sp?sp.name:'')+')</summary><p class="note">점수 = 능력치 × 아래 숫자를 모두 더한 값이에요. 딜러·탱커는 <b>wowsims 포에버 Current EP</b>(12/20 판) 값이에요. wowsims 값이 비어 있는 마법사·흑마법사는 forg가 같은 시뮬로 잰 값, 힐러·보호 성기사는 따로 만든 표(가이드 순서)예요. 지금 기준: <b>'+esc(isTank(c)?tankSrc(c):(WSRC[c.cls+'/'+c.spec]||'forg 기본표'))+'</b></p>'
+   h+='<details class="card fold sform"><summary>📐 점수는 어떻게 매겨요? ('+esc(sp?sp.name:'')+')</summary><p class="note">점수 = 능력치 × 아래 숫자를 모두 더한 값이에요. 딜러·탱커는 <b>wowsims 포에버 Current EP</b>(12/20 판) 값이에요. wowsims 값이 비어 있는 마법사·흑마법사는 forg가 같은 시뮬로 잰 값, 힐러·보호 성기사는 따로 만든 표(가이드 순서)예요. 지금 기준: <b>'+esc(isTank(c)?tankSrc(c):wsrcOf(c))+'</b></p>'
     +'<div class="stats">'+rows.map(([k,v])=>'<div><span>'+nm(k)+'</span><b>'+(v>=1?Math.round(v*10)/10:v.toFixed(2).replace(/0$/,''))+'점</b></div>').join('')+'</div>'
     +'<p class="note">'+(c.cls==='hunter'?(w.avgRanged?'사냥꾼은 wowsims 「근접 섞어 쏘기」 값이라 무기는 한 방 피해(초당 공격력 × 속도)와 속도로 셈해요. 근접 무기는 느릴수록, 원거리 무기도 느린 쪽이 점수가 높아요.':'사냥꾼은 원거리 무기 DPS가 제일 중요해요.'):w.rdps&&w.rdps<.1?'원거리 칸은 당기기용이라 DPS는 거의 안 세고, 힘·민첩 같은 능력치를 봐요. 활·총의 전투력은 원거리 전투력이라 빼요.':'')
     +' 치명타·적중 같은 % 효과는 "착용 효과" 글에서 읽어서 넣어요. 그 밖의 특수 효과(발동 효과 등)는 점수에 안 들어가니 <b>효과</b> 표시 장비는 직접 견줘 보세요.</p></details>'}
@@ -10668,6 +10674,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='dfl'){ui.dfloor=+k;ui.dmsel=null;ui.drg=null;ui.dz=1;rerender(true);return}
   if(a==='tmode'){c.tmode=k;save();rerender(true);toast({def:'생존 위주(덜 맞고 안 죽게)로 추천해요',bal:'생존·위협 균형으로 추천해요',off:'위협(TPS) 위주로 추천해요 — 적중·치명타·힘을 먼저 봐요'}[k]);return}
   if(a==='wset'){c.wset=k;save();rerender(true);toast((k==='2h'?'양손 무기 하나로 추천해요':'한손 무기 둘(쌍수)로 추천해요')+((c.lv||1)<DWLV.warrior?' · 쌍수는 '+DWLV.warrior+'레벨에 배워서 그 전엔 둘 다 봐요':''));return}
+  if(a==='hfoc'){const v=k==='heal'?'heal':null;if((c.hfoc||null)===v)return;if(v)c.hfoc=v;else delete c.hfoc;save();rerender(true);toast(v?'치유량이 큰 템부터 추천해요':'마나 회복까지 같이 보고 추천해요');return}
   if(a==='gmode'){c.gmode=k;save();rerender(true);toast(k==='solo'?'사냥용 기준으로 추천해요':'힐 위주 기준으로 추천해요');return}
   if(a==='bkout'||a==='bklink'){bkEncode({v:1,cur:DB.cur,list:DB.list}).then(code=>{const txt=a==='bklink'?location.origin+location.pathname+(QA?'?qa':'')+'#bk='+code:code;ui.bkcode=txt;rerender(true);
       (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast(a==='bklink'?'링크를 복사했어요. 다른 기기에서 열면 돼요':'백업 코드를 복사했어요')).catch(()=>toast('아래 칸을 길게 눌러 복사하세요'))});return}
