@@ -4606,8 +4606,8 @@ i|10158|Mercurial Guard of Spirit
 i|10192|Crusader's Boots of the Channeler
 i|10194|Crusader's Cloak
 i|10197|Crusader's Belt
-i|10204|Heavy Lamellar Shield of the Owl
-i|10246|Master's Vest of the Channeler
+i|10204|Heavy Lamellar Shield of Stamina
+i|10246|Master's Vest of Fiery Wrath
 i|10249|Master's Cloak
 i|10264|Adventurer's Tunic
 i|10271|Masterwork Shield of the Eagle
@@ -4980,7 +4980,7 @@ i|11997|Greenstone Circle
 i|11998|Jet Loop
 i|11999|Lodestone Hoop
 i|12000|Limb Cleaver
-i|12005|Granite Ring of Frost Protection
+i|12005|Granite Ring of the Wolf
 i|12006|Meadow Ring
 i|12007|Prairie Ring
 i|12008|Savannah Ring
@@ -5566,15 +5566,15 @@ i|14223|Hidden Shoulders (DNT)
 i|14224|Hidden Pants (DNT)
 i|14251|Lunar Cloak
 i|14318|Resplendent Tunic of the Channeler
-i|14322|Resplendent Circlet of the Whale
-i|14325|Resplendent Epaulets of Fire Protection
+i|14322|Resplendent Circlet of Stamina
+i|14325|Resplendent Epaulets of the Owl
 i|14326|Resplendent Robes of Stamina
 i|14328|Eternal Chestguard of the Hierophant
-i|14329|Eternal Boots of the Elder
+i|14329|Eternal Boots of Shadow Protection
 i|14330|Eternal Bindings of the Eagle
 i|14333|Eternal Gloves of the Elder
 i|14336|Eternal Wraps of the Elder
-i|14337|Eternal Cord of Frozen Wrath
+i|14337|Eternal Cord of the Whale
 i|14340|Freezing Lich Robes
 i|14364|Mystic's Slippers
 i|14365|Mystic's Cape
@@ -5915,13 +5915,13 @@ i|14867|Warleader's Leggings
 i|14868|Warleader's Shoulders
 i|14869|Warleader's Bracers
 i|14931|Heroic Armor of Holy Wrath
-i|14936|Heroic Legplates of the Falcon
+i|14936|Heroic Legplates of the Physician
 i|14954|Bloodforged Shield of the Tiger
-i|14970|Glorious Legplates of the Wolf
+i|14970|Glorious Legplates of the Gorilla
 i|14975|Exalted Harness of the Defender
 i|14978|Exalted Sabatons of the Beast
 i|14979|Exalted Helmet of the Boar
-i|14980|Exalted Legplates of the Knight
+i|14980|Exalted Legplates of the Defender
 i|14982|Exalted Shield of the Wolf
 i|15016|Lupine Handwraps
 i|15045|Green Dragonscale Breastplate
@@ -5995,9 +5995,9 @@ i|15205|Owlsight Rifle
 i|15206|Jadefinger Baton
 i|15207|Steelcap Shield
 i|15211|Militant Shortsword
-i|15221|Holy War Sword of Nature Protection
+i|15221|Holy War Sword of the Wolf
 i|15224|Battlesmasher
-i|15258|Divine Warblade of the Owl
+i|15258|Divine Warblade of the Knight
 i|15284|Long Battle Bow
 i|15285|Archer's Longbow
 i|15286|Long Redwood Bow
@@ -6027,8 +6027,8 @@ i|15413|Ornate Adamantium Breastplate
 i|15418|Shimmering Platinum Warhammer
 i|15421|Shroud of the Exile
 i|15424|Axe of Orgrimmar
-i|15433|Peerless Armor of the Beast
-i|15434|Supreme Sash of the Gorilla
+i|15433|Peerless Armor of the Owl
+i|15434|Supreme Sash of Strength
 i|15438|Supreme Gloves of Magic
 i|15439|Supreme Crown of the Beast
 i|15441|Supreme Shoulders of the Beast
@@ -6052,11 +6052,11 @@ i|15615|Bone Ring Helm
 i|15632|Formidable Cape
 i|15633|Formidable Crest of the Hierophant
 i|15652|Merciless Cloak
-i|15658|Impenetrable Sabatons of the Owl
-i|15663|Impenetrable Belt of Intellect
+i|15658|Impenetrable Sabatons of Intellect
+i|15663|Impenetrable Belt of the Gorilla
 i|15667|Impenetrable Wall of Spirit
-i|15676|Magnificent Leggings of Agility
-i|15677|Magnificent Shoulders of the Monkey
+i|15676|Magnificent Leggings of the Sorcerer
+i|15677|Magnificent Shoulders of the Eagle
 i|15678|Triumphant Sabatons of the Sorcerer
 i|15680|Triumphant Chestpiece of the Sorcerer
 i|15682|Triumphant Gauntlets of the Whale
@@ -10021,6 +10021,7 @@ i|279388|Brewer's Bracers
 i|279392|Glimmer
 i|279393|Frostfall
 i|279480|Bigger Rock on Bigger Stick
+i|279495|Leggings of Overwhelming Power
 i|279505|Jagged Orcish Sword
 i|279507|Curved Orcish Dagger
 i|279512|Ring of Feral Hunger

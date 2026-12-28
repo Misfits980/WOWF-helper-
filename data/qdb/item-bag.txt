@@ -18666,7 +18666,7 @@
 249697|위대한 곰의 발톱|1|12|0|inv_misc_monsterclaw_03
 249698|깃털 장식 부적 목걸이|1|12|0|inv_misc_necklace_feather09
 249726|Azerothium Bar|2|7|3000|inv_ingot_livingsteel
-249796|Hyjal Berries|1|0|150|inv_misc_food_40
+249796|하이잘 열매|1|0|150|inv_misc_food_40
 249865|평화의 차|1|0|1|inv_drink_15
 249866|Royal Tea|1|0|1|inv_drink_15
 249867|Root Tea|1|0|1|inv_drink_15

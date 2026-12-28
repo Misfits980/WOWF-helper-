@@ -175,7 +175,7 @@ Staff of Jordan|조던의 지팡이
 Flurry Axe|질풍의 도끼
 Brown Horse Summoning|갈색말 소환
 Staff of Horrors|공포의 지팡이
-Gloom Reaper|고래의 어둠 도끼
+Gloom Reaper|독수리의 어둠 도끼
 Gnoll Casting Gloves|놀 마술사 장갑
 Naga Battle Gloves|나가 전투 장갑
 Black Metal Axe|검은 철제 도끼
@@ -499,7 +499,7 @@ Edge of the People's Militia|백성의 민병대 검
 Soulkeeper|영혼의 수호지팡이
 Long Soft Tail|길고 부드러운 꼬리
 Shrunken Head|쭈그러든 해골
-Skullcrusher Mace|산적의 해골 철퇴
+Skullcrusher Mace|올빼미의 해골 철퇴
 Ghost Hair Thread|유령의 머리 가닥
 Harvester's Robe|풍요의 로브
 Sickle Axe|산사태 도끼
@@ -764,14 +764,14 @@ Trogg Hand Axe|트로그 손도끼
 Skull Hatchet|뼈다귀 손도끼
 Black Bear Hide Vest|흑곰 가죽 조끼
 Darnassian Bleu|다르나서스 블루 치즈
-Dwarven Magestaff|독수리의 드워프족 마법지팡이
+Dwarven Magestaff|산적의 드워프족 마법지팡이
 Frostbit Staff|서리 지팡이
 Dwarven Hatchet|치유의 드워프족 손도끼
 Wizbang's Gunnysack|위즈뱅의 자루
 Precisely Calibrated Boomstick|정밀하게 교정된 붐스틱
 Solid Shortblade|튼튼한 쇼트소드
 Northern Shortsword|마법의 북부인 쇼트소드
-Priest's Mace|방어의 사제 철퇴
+Priest's Mace|성난 신성의 사제 철퇴
 Sergeant's Warhammer|화염 보호의 부대장 전투해머
 Magician Staff|곰의 드워프족 마술사 지팡이
 Darksteel Bastard Sword|검은강철 바스타드소드
@@ -1524,7 +1524,7 @@ Spider's Silk|거미줄
 Partially Digested Meat|반쯤 소화된 고기
 Mangy Claw|썩은 발톱
 Viking Sword|호랑이의 바이킹 검
-Sacrificial Kris|제사장의 희생 크리스
+Sacrificial Kris|독수리의 희생 크리스
 Wood Chopper|벌목용 도끼
 Coral Claymore|산호 클레이모어
 Beatstick|타구봉
@@ -1542,7 +1542,7 @@ Deepwood Bracers|깊은숲 팔보호구
 Burnt Leather Bracers|연마된 가죽 팔보호구
 Edged Bastard Sword|비전 보호의 예리한 바스타드소드
 Battle Slayer|민첩성의 학살 도끼
-Conk Hammer|비전 보호의 부리 망치
+Conk Hammer|방어의 부리 망치
 Hunting Bracers|수렵의 팔보호구
 Inscribed Leather Bracers|마법문자 가죽 팔보호구
 Ancient War Sword|고대 전투검
@@ -1984,7 +1984,7 @@ Orcish War Chain|오크족 전투 사슬 갑옷
 Recipe: Tasty Lion Steak|조리법: 맛있는 사자 스테이크
 Recipe: Hot Lion Chops|조리법: 매운 사자 고기
 Recipe: Soothing Turtle Bisque|조리법: 독특한 거북 비스크
-Decapitating Sword|마법의 참수용 칼
+Decapitating Sword|암흑 보호의 참수용 칼
 Sentry Buckler|보초병 버클러
 Brewing Rod|양조막대
 Bow of Plunder|약탈자의 활
@@ -2657,7 +2657,7 @@ Grunt Axe|그런트 도끼
 Birchwood Maul|정신력의 자작나무 마울
 Merc Sword|멧돼지의 머크 검
 War Knife|방어의 전투 단검
-Medicine Staff|민첩성의 주술 지팡이
+Medicine Staff|야수의 주술 지팡이
 Light Bow|가벼운 활
 Compact Shotgun|견고한 산탄총
 Patch of Fine Fur|고급 모피 조각
@@ -3872,7 +3872,7 @@ Disciple's Vest|정신력의 신도 조끼
 Disciple's Pants|성난 비전의 신도 바지
 Loch Croc Hide Vest|호수악어가죽 조끼
 Pioneer Tunic|자연 보호의 선구자 조끼
-Pioneer Trousers|곰의 선구자 바지
+Pioneer Trousers|냉기 보호의 선구자 바지
 Musty Note|곰팡이 슨 쪽지
 Pattern: Greater Adept's Robe|도안: 상급사제용 로브
 Pattern: Blue Linen Robe|도안: 파란색 리넨 로브
@@ -3939,7 +3939,7 @@ Runed Silver Rod|룬문자 은마법막대
 Grizzled Boots|불곰 장화
 Infantry Tunic|원숭이의 보병 제복
 Silver Rod|은마법막대
-Infantry Leggings|방어의 보병 다리보호구
+Infantry Leggings|힘의 보병 다리보호구
 Eerie Stable Lantern|으스스한 마구간 등불
 Formula: Enchant Bracer - Minor Strength|주문식: 손목보호구 마법부여 - 최하급 힘
 Formula: Enchant Chest - Minor Mana|주문식: 가슴보호구 마법부여 - 최하급 마나
@@ -4129,7 +4129,7 @@ Soldier's Cloak|병사 망토
 Willow Gloves|독수리의 버드나무 장갑
 Willow Boots|마술사의 버드나무 장화
 Willow Cape|독수리의 버드나무 단망토
-Soldier's Armor|성난 신성의 병사 갑옷
+Soldier's Armor|체력의 병사 갑옷
 Willow Bracers|지능의 버드나무 팔보호구
 Willow Pants|체력의 버드나무 바지
 Willow Belt|독수리의 버드나무 허리띠
@@ -4138,7 +4138,7 @@ Soldier's Leggings|멧돼지의 병사 다리보호구
 Soldier's Girdle|곰의 병사 벨트
 Soldier's Wristguards|독수리의 병사 손목보호구
 Soldier's Gauntlets|암흑 보호의 병사 건틀릿
-Soldier's Boots|마법의 병사 장화
+Soldier's Boots|곰의 병사 장화
 Bard's Trousers|전투력의 음유시인 바지
 Bard's Tunic|멧돼지의 음유시인 튜닉
 Bard's Cloak|음유시인 망토
@@ -4147,7 +4147,7 @@ Bard's Bracers|멧돼지의 음유시인 팔보호구
 Bard's Gloves|성난 자연의 음유시인 장갑
 Shimmering Cloak|체력의 미명 망토
 Soldier's Shield|체력의 병사 방패
-Bard's Belt|매의 음유시인 허리띠
+Bard's Belt|정신력의 음유시인 허리띠
 Shimmering Amice|미명 아미스
 Bard's Boots|정신력의 음유시인 장화
 Seer's Padded Armor|예언자의 솜댄 갑옷
@@ -4192,7 +4192,7 @@ Dervish Belt|치유의 수도승 허리띠
 Battleforge Legguards|늑대의 전투철로 다리보호구
 Dervish Gloves|원숭이의 수도승 장갑
 Dervish Cape|고릴라의 수도승 단망토
-Dervish Leggings|호랑이의 수도승 다리보호구
+Dervish Leggings|멧돼지의 수도승 다리보호구
 Bright Armor|광휘의 갑옷
 Sage's Cloth|체력의 현인 제복
 Sage's Boots|마술사의 현인 장화
@@ -4667,12 +4667,12 @@ Infiltrator Gloves|역술사의 첩보원 장갑
 Infiltrator Bracers|지능의 첩보원 팔보호구
 Infiltrator Armor|체력의 첩보원 갑옷
 Infiltrator Cord|산적의 첩보원 장식끈
-Infiltrator Boots|냉기 보호의 첩보원 장화
+Infiltrator Boots|독수리의 첩보원 장화
 Infiltrator Pants|산적의 첩보원 바지
 Dervish Spaulders|산적의 수도승 어깨갑옷
 Phalanx Bracers|방어의 결사단 팔보호구
 Infiltrator Cap|체력의 첩보원 모자
-Phalanx Boots|호랑이의 결사단 장화
+Phalanx Boots|고릴라의 결사단 장화
 Phalanx Cloak|성난 비전의 결사단 망토
 Phalanx Breastplate|매의 결사단 흉갑
 Phalanx Headguard|파수병의 결사단 머리보호구
@@ -4688,7 +4688,7 @@ Twilight Pants|마술사의 황혼 바지
 Twilight Robe|고래의 황혼 로브
 Twilight Cowl|독수리의 황혼 두건
 Twilight Boots|올빼미의 황혼 장화
-Twilight Gloves|체력의 황혼 장갑
+Twilight Gloves|냉기 보호의 황혼 장갑
 Twilight Mantle|역술사의 황혼 어깨보호대
 Twilight Belt|마술사의 황혼 허리띠
 Twilight Cuffs|마술사의 황혼 소매장식
@@ -4713,10 +4713,10 @@ Pattern: Swift Boots|도안: 신속의 장화
 Pattern: Green Whelp Bracers|도안: 새끼 녹색용 팔보호구
 Knight's Headguard|원숭이의 기사 머리보호구
 Knight's Gauntlets|용사의 기사 건틀릿
-Knight's Pauldrons|기사의 기사 어깨갑옷
+Knight's Pauldrons|호랑이의 기사 어깨갑옷
 Knight's Cloak|산적의 기사 망토
 Glyphs of Summoning|소환의 문양
-Sentinel Buckler|파수병의 파수꾼 버클러
+Sentinel Buckler|암흑 보호의 파수꾼 버클러
 Knight's Crest|힘의 기사 문장방패
 Knight's Girdle|화염 보호의 기사 벨트
 Regal Mantle|독수리의 제왕 어깨보호대
@@ -4734,7 +4734,7 @@ Ranger Tunic|산적의 순찰자 튜닉
 Ranger Helm|고릴라의 순찰자 투구
 Captain's Boots|산적의 대장 장화
 Ranger Wristguards|매의 순찰자 손목보호구
-Ranger Shoulders|야수의 순찰자 어깨보호구
+Ranger Shoulders|호랑이의 순찰자 어깨보호구
 Ranger Boots|매의 순찰자 장화
 Ranger Cord|원숭이의 순찰자 장식끈
 Captain's Gauntlets|제사장의 대장 건틀릿
@@ -4769,7 +4769,7 @@ Cabalist Leggings|산적의 밀사 다리보호구
 Gossamer Boots|지능의 명주 장화
 Gossamer Pants|장로의 명주 바지
 Gossamer Gloves|체력의 명주 장갑
-Gossamer Shoulderpads|올빼미의 명주 어깨보호구
+Gossamer Shoulderpads|역술사의 명주 어깨보호구
 Gossamer Bracers|지능의 명주 팔보호구
 Gossamer Cape|역술사의 명주 단망토
 Cabalist Chestpiece|야수의 밀사 흉갑
@@ -4780,13 +4780,13 @@ Cabalist Bracers|산적의 밀사 팔보호구
 Cabalist Spaulders|용사의 밀사 어깨갑옷
 Cabalist Cloak|야수의 밀사 망토
 Cabalist Boots|산적의 밀사 장화
-Cabalist Belt|독수리의 밀사 허리띠
+Cabalist Belt|힘의 밀사 허리띠
 Gothic Shield|예언자의 고딕 방패
 Champion's Armor|힘의 용사 갑옷
 Champion's Wall Shield|고래의 용사 철벽방패
 Champion's Leggings|산적의 용사 다리보호구
 Champion's Girdle|지능의 용사 벨트
-Champion's Greaves|민첩성의 용사 경갑
+Champion's Greaves|산적의 용사 경갑
 Champion's Helmet|고래의 용사 투구
 Champion's Gauntlets|힘의 용사 건틀릿
 Champion's Pauldrons|산적의 용사 어깨갑옷
@@ -5816,7 +5816,7 @@ Gem of Anacondra|아나콘드라의 보석
 Simple Blouse|정신력의 간결한 블라우스
 Gem of Serpentis|서펜티스의 보석
 Gem of Pythas|피타스의 보석
-Gypsy Buckler|전투력의 유목민 버클러
+Gypsy Buckler|힘의 유목민 버클러
 Simple Shoes|간결한 신발
 Simple Bands|간결한 손목띠
 Simple Britches|올빼미의 간결한 반바지
@@ -5828,7 +5828,7 @@ Gypsy Sash|유목민 장식띠
 Gypsy Bands|유목민 손목띠
 Gypsy Tunic|원숭이의 유목민 튜닉
 Cadet Boots|생도 장화
-Gypsy Trousers|호랑이의 유목민 긴바지
+Gypsy Trousers|지능의 유목민 긴바지
 Gypsy Gloves|유목민 장갑
 Cadet Bracers|생도 팔보호구
 Gypsy Cloak|유목민 망토
@@ -5863,17 +5863,17 @@ Raider's Bracers|지능의 공격대 팔보호구
 Raider's Belt|독수리의 공격대 허리띠
 Raider's Shield|성난 신성의 공격대 방패
 Ivycloth Tunic|장로의 담쟁이덩굴 튜닉
-Ivycloth Boots|마술사의 담쟁이덩굴 장화
+Ivycloth Boots|정신력의 담쟁이덩굴 장화
 Ivycloth Cloak|마법의 담쟁이덩굴 망토
 Ivycloth Bracelets|올빼미의 담쟁이덩굴 팔찌
-Ivycloth Gloves|독수리의 담쟁이덩굴 장갑
-Ivycloth Mantle|체력의 담쟁이덩굴 어깨보호대
+Ivycloth Gloves|장로의 담쟁이덩굴 장갑
+Ivycloth Mantle|장로의 담쟁이덩굴 어깨보호대
 Ivycloth Pants|체력의 담쟁이덩굴 바지
 Ivycloth Robe|고래의 담쟁이덩굴 로브
 Ivy Orb|담쟁이덩굴 보주
-Ivycloth Sash|독수리의 담쟁이덩굴 장식띠
+Ivycloth Sash|체력의 담쟁이덩굴 장식띠
 Fortified Boots|매의 강화 장화
-Superior Buckler|제사장의 최고급 버클러
+Superior Buckler|용사의 최고급 버클러
 Superior Cloak|올빼미의 최고급 망토
 Superior Bracers|치유의 최고급 팔보호구
 Superior Tunic|산적의 최고급 튜닉
@@ -5906,7 +5906,7 @@ Scaled Leather Bracers|체력의 비늘가죽 팔보호구
 Scaled Leather Gloves|산적의 비늘가죽 장갑
 Scaled Cloak|고릴라의 비늘 망토
 Scaled Leather Shoulders|멧돼지의 비늘가죽 어깨보호구
-Scaled Leather Leggings|호랑이의 비늘가죽 다리보호구
+Scaled Leather Leggings|산적의 비늘가죽 다리보호구
 Scaled Leather Tunic|원숭이의 비늘가죽 튜닉
 Banded Armor|성난 신성의 띠매듭 갑옷
 Banded Bracers|야수의 띠매듭 팔보호구
@@ -5914,7 +5914,7 @@ Banded Cloak|힘의 띠매듭 망토
 Banded Girdle|고래의 띠매듭 벨트
 Banded Gauntlets|야수의 띠매듭 건틀릿
 Banded Pauldrons|치유의 띠매듭 어깨갑옷
-Banded Leggings|호랑이의 띠매듭 다리보호구
+Banded Leggings|비전 보호의 띠매듭 다리보호구
 Conjurer's Vest|마술사의 요술사 조끼
 Banded Shield|힘의 띠매듭 방패
 Conjurer's Bracers|마술사의 요술사 팔보호구
@@ -5933,7 +5933,7 @@ Archer's Cloak|산적의 궁수 망토
 Archer's Buckler|고래의 궁수 버클러
 Archer's Bracers|예언자의 궁수 팔보호구
 Archer's Cap|전투력의 궁수 모자
-Archer's Gloves|늑대의 궁수 장갑
+Archer's Gloves|올빼미의 궁수 장갑
 Archer's Shoulderpads|호랑이의 궁수 어깨보호구
 Renegade Chestguard|멧돼지의 변절자 흉갑
 Archer's Trousers|지능의 궁수 바지
@@ -5981,7 +5981,7 @@ Jazeraint Pauldrons|화염 보호의 쇠미늘 어깨갑옷
 Royal Bands|올빼미의 왕실 손목띠
 Royal Gloves|지능의 왕실 장갑
 Royal Boots|지능의 왕실 장화
-Royal Sash|역술사의 왕실 장식띠
+Royal Sash|올빼미의 왕실 장식띠
 Royal Amice|의사의 왕실 아미스
 Tracker's Boots|비전 보호의 추적자 장화
 Royal Gown|정신력의 왕실 제복
@@ -5992,7 +5992,7 @@ Brigade Defender|용사의 여단 파수방패
 Tracker's Belt|매의 추적자 허리띠
 Tracker's Cloak|장로의 추적자 망토
 Renegade Gauntlets|파수병의 변절자 건틀릿
-Tracker's Headband|자연 보호의 추적자 머리띠
+Tracker's Headband|정신력의 추적자 머리띠
 Tracker's Leggings|용사의 추적자 다리보호구
 Tracker's Wristguards|야수의 추적자 손목보호구
 Tracker's Shoulderpads|산적의 추적자 어깨보호구
@@ -6094,7 +6094,7 @@ Embossed Plate Helmet|매의 새김무늬 판금 투구
 Mageweave Bag|마법매듭 가방
 Orange Martial Shirt|주황색 무도복
 Red Mageweave Bag|빨간색 마법매듭 가방
-Duskwoven Sandals|독수리의 황혼매듭 장화
+Duskwoven Sandals|장로의 황혼매듭 장화
 Lavender Mageweave Shirt|연보라색 마법매듭 셔츠
 Duskwoven Turban|지능의 황혼매듭 터번
 Pink Mageweave Shirt|분홍색 마법매듭 셔츠
@@ -6162,7 +6162,7 @@ Ornate Legguards|마술사의 장식 다리보호대
 Revenant Bracers|야수의 망령 팔보호구
 Ornate Girdle|비전 보호의 장식 벨트
 Ornate Bracers|장로의 장식 팔보호구
-Revenant Gauntlets|야수의 망령 건틀릿
+Revenant Gauntlets|전투력의 망령 건틀릿
 Revenant Girdle|체력의 망령 벨트
 Revenant Chestplate|전투력의 망령 흉갑
 Ornate Circlet|산적의 장식 머리장식
@@ -6172,7 +6172,7 @@ Revenant Shoulders|의사의 망령 어깨보호구
 Revenant Leggings|늑대의 망령 다리보호구
 Revenant Helmet|지능의 망령 투구
 High Councillor's Circlet|장로의 대의원 머리장식
-High Councillor's Bracers|냉기 보호의 대의원 팔보호구
+High Councillor's Bracers|마술사의 대의원 팔보호구
 High Councillor's Tunic|지능의 대의원 튜닉
 High Councillor's Gloves|고래의 대의원 장갑
 High Councillor's Pants|체력의 대의원 바지
@@ -6188,9 +6188,9 @@ Councillor's Shoulders|역술사의 평의원 어깨보호구
 Mighty Helmet|전투력의 용맹 투구
 Mighty Tunic|산적의 용맹 튜닉
 Mighty Leggings|비전 보호의 용맹 다리보호구
-Mighty Gauntlets|체력의 용맹 건틀릿
+Mighty Gauntlets|야수의 용맹 건틀릿
 Mighty Spaulders|용사의 용맹 어깨갑옷
-Mercurial Girdle|산적의 머큐리 벨트
+Mercurial Girdle|예언자의 머큐리 벨트
 Mercurial Bracers|전투력의 머큐리 팔보호구
 Mercurial Greaves|의사의 머큐리 경갑
 Mercurial Breastplate|호랑이의 머큐리 흉갑
@@ -6198,7 +6198,7 @@ Mercurial Guard|머큐리 수호버클러
 Mercurial Circlet|암흑 보호의 머큐리 머리장식
 Mercurial Cloak|야수의 머큐리 망토
 Mercurial Gauntlets|예언자의 머큐리 건틀릿
-Mercurial Legguards|의사의 머큐리 다리보호대
+Mercurial Legguards|곰의 머큐리 다리보호대
 Templar Chestplate|민첩성의 성기사단 흉갑
 Templar Girdle|파수병의 성기사단 벨트
 Mercurial Pauldrons|지능의 머큐리 어깨갑옷
@@ -6218,7 +6218,7 @@ Mystical Boots|마술사의 신비 장화
 Mystical Gloves|정신력의 신비 장갑
 Swashbuckler's Breastplate|산적의 칼잡이 흉갑
 Swashbuckler's Bracers|용사의 칼잡이 팔보호구
-Mystical Armor|독수리의 신비 갑옷
+Mystical Armor|체력의 신비 갑옷
 Mystical Belt|올빼미의 신비 허리띠
 Swashbuckler's Boots|산적의 칼잡이 장화
 Swashbuckler's Cape|힘의 칼잡이 단망토
@@ -6247,22 +6247,22 @@ Overlord's Spaulders|성난 신성의 대군주 어깨갑옷
 Overlord's Legplates|용사의 대군주 다리갑옷
 Elegant Boots|역술사의 우아한 장화
 Elegant Mantle|독수리의 우아한 어깨보호대
-Elegant Bracers|정신력의 우아한 팔보호구
+Elegant Bracers|체력의 우아한 팔보호구
 Elegant Robes|예언자의 우아한 로브
-Elegant Gloves|정신력의 우아한 장갑
+Elegant Gloves|올빼미의 우아한 장갑
 Elegant Leggings|마술사의 우아한 다리보호구
 Elegant Cloak|곰의 우아한 망토
 Elegant Belt|장로의 우아한 허리띠
 Nightshade Tunic|산적의 밤그늘 튜닉
 Elegant Circlet|지능의 우아한 머리장식
-Nightshade Girdle|민첩성의 밤그늘 벨트
+Nightshade Girdle|체력의 밤그늘 벨트
 Nightshade Boots|민첩성의 밤그늘 장화
 Elegant Tunic|독수리의 우아한 튜닉
 Nightshade Armguards|야수의 밤그늘 손목보호대
-Nightshade Cloak|고래의 밤그늘 망토
+Nightshade Cloak|산적의 밤그늘 망토
 Nightshade Gloves|야수의 밤그늘 장갑
 Nightshade Leggings|힘의 밤그늘 다리보호구
-Nightshade Spaulders|산적의 밤그늘 어깨갑옷
+Nightshade Spaulders|야수의 밤그늘 어깨갑옷
 Engraved Gauntlets|화염 보호의 의장 건틀릿
 Engraved Cape|의사의 의장 단망토
 Engraved Bracers|전투력의 의장 팔보호구
@@ -6273,7 +6273,7 @@ Engraved Boots|산적의 의장 장화
 Engraved Helm|호랑이의 의장 투구
 Heavy Lamellar Vambraces|야수의 강철비늘 완갑
 Engraved Leggings|지능의 의장 다리보호구
-Engraved Pauldrons|암흑 보호의 의장 어깨갑옷
+Engraved Pauldrons|제사장의 의장 어깨갑옷
 Heavy Lamellar Chestpiece|야수의 강철비늘 흉갑
 Heavy Lamellar Boots|체력의 강철비늘 장화
 Heavy Lamellar Leggings|야수의 강철비늘 다리보호구
@@ -6288,7 +6288,7 @@ Master's Cloak|지배자 망토
 Master's Leggings|정신력의 지배자 다리보호구
 Heavy Lamellar Pauldrons|야수의 강철비늘 어깨갑옷
 Master's Mantle|역술사의 지배자 어깨보호대
-Adventurer's Belt|원숭이의 모험가 허리띠
+Adventurer's Belt|용사의 모험가 허리띠
 Master's Hat|역술사의 지배자 모자
 Master's Robe|마술사의 지배자 로브
 Heavy Lamellar Shield|강철비늘 방패
@@ -6314,7 +6314,7 @@ Masterwork Legplates|의사의 명인 다리갑옷
 Emerald Breastplate|체력의 에메랄드 흉갑
 Emerald Sabatons|야수의 에메랄드 발덮개
 Emerald Girdle|냉기 보호의 에메랄드 벨트
-Emerald Helm|야수의 에메랄드 투구
+Emerald Helm|용사의 에메랄드 투구
 Emerald Gauntlets|치유의 에메랄드 건틀릿
 Emerald Legplates|기사의 에메랄드 다리갑옷
 Emerald Vambraces|원숭이의 에메랄드 완갑
@@ -6396,7 +6396,7 @@ Hyperion Helm|올빼미의 히페리온 투구
 Hyperion Armor|히페리온 갑옷
 Hyperion Legplates|원숭이의 히페리온 다리갑옷
 Hyperion Pauldrons|기사의 히페리온 어깨갑옷
-Hyperion Vambraces|고래의 히페리온 완갑
+Hyperion Vambraces|힘의 히페리온 완갑
 Crimson Snake|붉은뱀
 Cockroach|바퀴벌레
 Scaled Leather Headband|기사의 비늘가죽 머리끈
@@ -6409,7 +6409,7 @@ Blackened Defias Gloves|검은 데피아즈단 장갑
 Blackened Defias Leggings|검은 데피아즈단 다리보호구
 Durable Belt|정신력의 내구력 허리띠
 Bandit Shoulders|산적 어깨보호구
-Banded Helm|기사의 띠매듭 투구
+Banded Helm|야수의 띠매듭 투구
 Raider's Shoulderpads|공격대 어깨보호대
 Leggings of the Fang|송곳니의 다리보호구
 Footpads of the Fang|송곳니의 장화
@@ -7065,7 +7065,7 @@ Black Blood of the Tormented|고통받는 자의 검은피
 Eye of Kajal|카잘의 눈
 Black Diamond|검은 다이아몬드
 Verek's Collar|베레크의 목줄
-Flameweave Cuffs|정신력의 화염매듭 소매장식
+Flameweave Cuffs|체력의 화염매듭 소매장식
 Pyremail Wristguards|지능의 장작미늘 손목보호구
 Incendic Bracers|발연 팔보호구
 Stone of the Earth|대지의 비석
@@ -7223,7 +7223,7 @@ Spinel Ring|호랑이의 첨정석 반지
 Hematite Link|전투력의 적철광 고리
 Carnelian Loop|야수의 홍옥수 고리
 Aquamarine Ring|원숭이의 남옥 반지
-Serpentine Loop|원숭이의 뱀 고리
+Serpentine Loop|체력의 뱀 고리
 Jasper Link|화염 보호의 석영 고리
 Topaz Ring|고릴라의 황수정 반지
 Sardonyx Knuckle|곰의 붉은줄마노 반지
@@ -7249,7 +7249,7 @@ Basalt Ring|산적의 현무암 반지
 Greenstone Circle|힘의 녹옥 고리
 Jet Loop|멧돼지의 흑옥 고리
 Granite Ring|화강암 반지
-Lodestone Hoop|용사의 자철광 고리
+Lodestone Hoop|체력의 자철광 고리
 Onyx Ring|올빼미의 마노 반지
 Marble Circle|늑대의 대리석 고리
 Dark Dwarven Lager|검은 드워프 맥주잔
@@ -7264,7 +7264,7 @@ Forest Hoop|야수의 수목 고리
 Desert Ring|산적의 사막 반지
 Marsh Ring|멧돼지의 습지 반지
 Conservator Helm|보호자의 투구
-Fen Ring|마술사의 연못 반지
+Fen Ring|늑대의 연못 반지
 Iridium Chain|힘의 이리듐 사슬
 Cerulean Talisman|야수의 감청석 부적
 Prismatic Band|프리즘 띠
@@ -7286,7 +7286,7 @@ Marble Necklace|멧돼지의 대리석 목걸이
 Obsidian Pendant|산적의 흑요석 펜던트
 Granite Necklace|민첩성의 화강암 목걸이
 Lagrave's Seal|라그레이브의 인장
-Tundra Necklace|회피의 툰드라 목걸이
+Tundra Necklace|장로의 툰드라 목걸이
 Mystery Meat|연한 살점
 Marsh Chain|민첩성의 습지 사슬
 Arctic Pendant|역술사의 북극 펜던트
@@ -8145,7 +8145,7 @@ The Cruel Hand of Timmy|잔혹한 티미의 철퇴
 Vambraces of the Sadist|학대의 완갑
 Mask of the Unforgiven|용서받지 못한 자의 복면
 Grimgore Noose|피투성이의 올가미
-Tearfall Bracers|고래의 눈물바다 팔보호구
+Tearfall Bracers|마술사의 눈물바다 팔보호구
 Timmy's Galoshes|티미의 장화
 Wailing Nightbane Pauldrons|울부짖는 밤의 어깨갑옷
 Elixir of Superior Defense|최상급 방어의 비약
@@ -8422,13 +8422,13 @@ Aboriginal Footwraps|독수리의 원주민 장화
 Aboriginal Cape|원주민 단망토
 Aboriginal Robe|힘의 원주민 로브
 Aboriginal Gloves|성난 신성의 원주민 장갑
-Aboriginal Vest|지능의 원주민 조끼
+Aboriginal Vest|체력의 원주민 조끼
 Aboriginal Loincloth|체력의 원주민 바지
 Ritual Cape|원숭이의 의식 단망토
 Ritual Leggings|지능의 의식 다리보호구
 Ritual Amice|의식 아미스
 Ritual Shroud|호랑이의 의식 수의
-Ritual Gloves|독수리의 의식 장갑
+Ritual Gloves|체력의 의식 장갑
 Ritual Bands|지능의 의식 손목띠
 Wizardweave Robe|마술매듭 로브
 Ritual Sandals|고래의 의식 덧신
@@ -8519,7 +8519,7 @@ Vital Raiment|비전 보호의 정수 의복
 Vital Boots|성난 신성의 정수 장화
 Vital Tunic|성난 화염의 정수 튜닉
 Geomancer's Gloves|지능의 흙점쟁이 장갑
-Geomancer's Boots|장로의 흙점쟁이 장화
+Geomancer's Boots|지능의 흙점쟁이 장화
 Geomancer's Cloak|정신력의 흙점쟁이 망토
 Geomancer's Bracers|냉기 보호의 흙점쟁이 팔보호구
 Geomancer's Cap|마법의 흙점쟁이 모자
@@ -8539,7 +8539,7 @@ Embersilk Cord|장로의 불꽃비단 장식끈
 Embersilk Boots|정신력의 불꽃비단 장화
 Darkmist Boots|독수리의 검은안개 장화
 Darkmist Armor|제사장의 검은안개 갑옷
-Darkmist Cape|냉기 보호의 검은안개 단망토
+Darkmist Cape|용사의 검은안개 단망토
 Darkmist Girdle|고래의 검은안개 벨트
 Darkmist Handguards|마술사의 검은안개 장갑
 Darkmist Mantle|고래의 검은안개 어깨보호대
@@ -9054,7 +9054,7 @@ Saltstone Helm|의사의 소금바위 투구
 Saltstone Girdle|야수의 소금바위 벨트
 Saltstone Legplates|정신력의 소금바위 다리갑옷
 Saltstone Shoulder Pads|용사의 소금바위 어깨보호구
-Brutish Gauntlets|파수병의 야만 건틀릿
+Brutish Gauntlets|야수의 야만 건틀릿
 Saltstone Shield|전투력의 소금바위 방패
 Saltstone Armsplints|곰의 소금바위 팔보호구
 Brutish Belt|민첩성의 야만 허리띠
@@ -9066,7 +9066,7 @@ Brutish Armguards|용사의 야만 손목보호대
 Brutish Boots|매의 야만 장화
 Jade Greaves|기사의 비취 경갑
 Brutish Shield|곰의 야만 방패
-Jade Bracers|냉기 보호의 비취 팔보호구
+Jade Bracers|정신력의 비취 팔보호구
 Jade Deflector|마술사의 비취 굴절방패
 Jade Breastplate|전투력의 비취 흉갑
 Jade Gauntlets|매의 비취 건틀릿
@@ -9217,7 +9217,7 @@ Rigid Belt|고래의 강직 허리띠
 Rigid Moccasins|호랑이의 강직 장화
 Orb of Dar'Orahil|다르오라힐의 수정구
 Rigid Buckler|독수리의 강직 버클러
-Rigid Bracelets|지능의 강직 팔찌
+Rigid Bracelets|정신력의 강직 팔찌
 Rigid Shoulders|방어의 강직 어깨보호구
 Rigid Tunic|체력의 강직 튜닉
 Rigid Leggings|힘의 강직 다리보호구
@@ -9241,7 +9241,7 @@ Cutthroat's Armguards|기사의 자객 손목보호대
 Cutthroat's Buckler|민첩성의 자객 버클러
 Cutthroat's Cape|야수의 자객 단망토
 Onyxia Scale Cloak|오닉시아 비늘 망토
-Cutthroat's Pants|용사의 자객 바지
+Cutthroat's Pants|정신력의 자객 바지
 Cutthroat's Mantle|곰의 자객 어깨보호대
 Cutthroat's Belt|산적의 자객 허리띠
 Ghostwalker Buckler|멧돼지의 유령 버클러
@@ -9252,7 +9252,7 @@ Ghostwalker Cloak|산적의 유령 망토
 Ghostwalker Crown|산적의 유령 왕관
 Ghostwalker Boots|전투력의 유령 장화
 Ghostwalker Belt|산적의 유령 허리띠
-Ghostwalker Gloves|매의 유령 장갑
+Ghostwalker Gloves|의사의 유령 장갑
 Ghostwalker Pads|산적의 유령 어깨보호구
 Ghostwalker Legguards|독수리의 유령 다리보호대
 Nocturnal Cloak|역술사의 야행 망토
@@ -9322,10 +9322,10 @@ Furious Falchion|고래의 섬뜩한 언월도
 Widow Blade|원숭이의 과부검
 Crystal Sword|제사장의 수정검
 Battlefell Sabre|비전 보호의 서슬푸른 사브르
-Dimensional Blade|독수리의 차원검
+Dimensional Blade|지능의 차원검
 Holy War Sword|신성한 전투검
 Barbed Club|암흑 보호의 뾰족 곤봉
-Jagged Star|방어의 표창 망치
+Jagged Star|체력의 표창 망치
 Sequoia Hammer|야수의 삼나무 망치
 Diamond-Tip Bludgeon|장로의 다이아몬드 곤봉
 Giant Club|매의 거대 곤봉
@@ -9333,7 +9333,7 @@ Battlesmasher|전투분쇄기
 Blesswind Hammer|늑대의 은총 망치
 Hacking Cleaver|성난 신성의 난도질 식칼
 Smashing Star|민첩성의 튼튼한 모닝스타
-Ridge Cleaver|올빼미의 마루 도끼
+Ridge Cleaver|마법의 마루 도끼
 Splitting Hatchet|비전 보호의 조각 손도끼
 Greater Scythe|늑대의 거대한 낫
 Savage Axe|체력의 야만 도끼
@@ -9359,7 +9359,7 @@ Headstriker Sword|올빼미의 현무도
 Dark Espadon|힘의 검은 레스빠동
 Gallant Flamberge|성난 신성의 화려한 플랑베르쥬
 Massacre Sword|비전 보호의 학살검
-Shin Blade|힘의 신검
+Shin Blade|기사의 신검
 Hefty Battlehammer|고릴라의 무거운 전투망치
 Divine Warblade|축복받은 전투검
 Greater Maul|고릴라의 거대한 마울
@@ -9383,9 +9383,9 @@ Magus Long Staff|산적의 마도사 지팡이
 Ivory Wand|지능의 상아 마법봉
 Gray Kodo|회색 코도 발굽
 Long Battle Bow|전투 장궁
-Wizard's Hand|독수리의 마도사 손길
+Wizard's Hand|올빼미의 마도사 손길
 Glowstar Rod|정신력의 샛별 마법봉
-Dragon Finger|고래의 용숨결 마법봉
+Dragon Finger|정신력의 용숨결 마법봉
 Lunar Wand|체력의 달 마법봉
 Archer's Longbow|궁수의 장궁
 Crusader Bow|전투력의 십자군 활
@@ -9451,7 +9451,7 @@ Headhunter's Bands|산적의 인간사냥꾼 손목띠
 Headhunter's Armor|산적의 인간사냥꾼 갑옷
 Headhunter's Buckler|파수병의 인간사냥꾼 버클러
 Headhunter's Mitts|힘의 인간사냥꾼 장갑
-Headhunter's Woolies|용사의 인간사냥꾼 다리보호구
+Headhunter's Woolies|곰의 인간사냥꾼 다리보호구
 Trickster's Vest|야수의 요정 조끼
 Headhunter's Cloak|마법의 인간사냥꾼 망토
 Headhunter's Spaulders|산적의 인간사냥꾼 어깨갑옷
@@ -9476,7 +9476,7 @@ Rageclaw Cloak|독수리의 성난발톱 망토
 Rageclaw Helm|야수의 성난발톱 투구
 Rageclaw Chestguard|산적의 성난발톱 흉갑
 Rageclaw Leggings|자연 보호의 성난발톱 다리보호구
-Rageclaw Belt|산적의 성난발톱 허리띠
+Rageclaw Belt|야수의 성난발톱 허리띠
 Rageclaw Shoulder Pads|야수의 성난발톱 어깨보호구
 Rageclaw Gloves|산적의 성난발톱 장갑
 Wolf Rider's Padded Armor|야수의 늑대기수 솜댄갑옷
@@ -9764,7 +9764,7 @@ Magnificent Gauntlets|늑대의 고결 건틀릿
 Magnificent Cloak|힘의 고결 망토
 Magnificent Helmet|기사의 고결 투구
 Magnificent Belt|성난 자연의 고결 허리띠
-Magnificent Greaves|힘의 고결 경갑
+Magnificent Greaves|마술사의 고결 경갑
 Magnificent Guard|민첩성의 고결 수호방패
 Magnificent Leggings|고결 다리보호구
 Magnificent Shoulders|고결 어깨보호구
