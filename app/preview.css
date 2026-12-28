@@ -2837,3 +2837,5 @@ button.rdrow{cursor:pointer}
 @media (min-width:1160px){.rdj:not(.one){grid-template-columns:236px minmax(0,1fr);gap:24px;align-items:start}.rdbl{grid-template-columns:minmax(0,1fr)}}
 /* 던전·레이드 템 칸: 폰에선 한 줄에 하나 — 반 칸이라 이름이 「초대 여사…」처럼 잘렸음 (2026-12-26) */
 @media (max-width:699.98px){.wsec .bs2 .dgg2{grid-template-columns:minmax(0,1fr);gap:0}.wsec .bs2 .dgg2 .ci{padding:6px 0;border-bottom:1px solid var(--wln)}.wsec .bs2 .dgg2 .ci:last-child{border-bottom:0}.wsec .bs2 .dgg2 .ci b{font-size:14px}}
+/* PC: 머리 줄 배경이 가운데 폭까지만 있어, 아래로 내리면 던전 목록 등이 양옆으로 비쳐 보였음 (2026-12-28) — 넘침 없이 양옆 끝까지 깔음 */
+@media (min-width:1000px){.top::before{content:"";position:absolute;inset:0 0 -2px;z-index:-1;pointer-events:none;border-image:linear-gradient(180deg,#261c10,#140f09 calc(100% - 2px),#6b5126 calc(100% - 2px)) fill 0/0/0 100vw}}

@@ -3851,7 +3851,7 @@ const B=r.b.map((b,bi)=>{const E=b.i.map(x=>{const e=rdEv(c,x,my,ST),it=IT.get(+
 e.IT=it;e.bi=bi;e.bn=b.n;e.nm=(it&&/[가-힣]/.test(it.nm)?it.nm:'')||(k&&k[0])||BKO[x[0]]||(it&&it.nm)||x[1]||'#'+x[0];
 e.ic=it&&it.ic?'':k&&k[1]?ICO(k[1]):'';
 e.sk=e.tk?'T1 증표':it?RDS_OF[it.sl]||'무기':o.k==='무기'?'무기':RDS.includes(o.k)?o.k:'기타';
-const arm=RP_ARM.find(q=>String(x[2]||'').split(' ').includes(q))||'';const wt=it&&CS_KO[it.cs]&&!RP_ARM.includes(CS_KO[it.cs])?CS_KO[it.cs]:'';const x2=String(x[2]||'').replace(/^장착 무기 /,'');
+const arm=RP_ARM.find(q=>String(x[2]||'').split(' ').includes(q))||(it&&it.sl!=='ba'&&RP_ARM.includes(CS_KO[it.cs])?CS_KO[it.cs]:'');const wt=it&&CS_KO[it.cs]&&!RP_ARM.includes(CS_KO[it.cs])?CS_KO[it.cs]:'';const x2=String(x[2]||'').replace(/^장착 무기 /,'');
 e.sub=e.tk?(o.t||'')+' 증표'+(ST[x[3]]?' · '+(ST[x[3]][1]||[]).map(z=>(CINFO[z]||[z])[0]).join('·'):''):e.sk==='무기'?(wt?(it.sl==='mh'?'주장비 ':'')+wt:it?(SL_KO[it.sl]||'무기'):x2||'무기'):e.sk==='기타'?(x2||'그 밖'):e.sk+(arm?' · '+arm:'');
 e.b2=null;if(C2&&it&&it.st&&Object.keys(it.st).length&&usable(it,C2)){const q=bestSlot(it,C2);if(q&&q.g>.01)e.b2=q}
 e.v=(e.tk&&e.tk.mine?1e6:0)+(e.b?e.b.g:0);
@@ -5019,4 +5019,4 @@ h+='<div class="jbbf"><a href="https://github.com/Misfits980/WOWF-helper-/blob/m
 return h+'<p class="note jbbn">✓ 끝냄·숨기기 표시는 이 기기에만 남아요</p></div>'}
 function jbFind(i){return jbAll().find(x=>x.i===i)}
 MORE_OK();
-/*wfh:027a1364*/
+/*wfh:dc89181c*/
