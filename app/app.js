@@ -10627,7 +10627,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='tlbc'){const TK=tpgK(c),cc=TK==='tal2'?dspView(c):c;const W=wclOf(c.cls,cc.spec);const B=W&&W.t.top[Math.min(+ui.tlb||0,W.t.top.length-1)];if(!B)return;const o=c[TK];c[TK]={cls:c.cls,r:Object.assign({},B[1])};ui.tlv='me';save();rerender(true);toastUndo('상위권 빌드로 바꿨어요',()=>{if(o)c[TK]=o;else delete c[TK];save();rerender(true)});return}
   if(a==='ttree'){ui.ttree=k;ui.tsel=null;rerender(true);return}
   if(a==='tsel'){ui.tsel=ui.tsel===k?null:k;rerender(true);return}
-  if(a==='tadd'||a==='tsub'){const C=D_CLS[c.cls];const TK=tpgK(c);if(!c[TK]||c[TK].cls!==c.cls)c[TK]={cls:c.cls,r:{}};if(c[TK].src==='game'||c[TK].src==='armory')c[TK].src=c[TK].src+'-edit';ui.tlv='me';const M=c[TK].r;const v=C.talents[k];ui.tsel=k;
+  if(a==='tadd'||a==='tsub'){const C=D_CLS[c.cls];if(!C.talents[k]){/* 다른 직업 화면이 남아 있던 단추 */rerender(true);return}const TK=tpgK(c);if(!c[TK]||c[TK].cls!==c.cls)c[TK]={cls:c.cls,r:{}};if(c[TK].src==='game'||c[TK].src==='armory')c[TK].src=c[TK].src+'-edit';ui.tlv='me';const M=c[TK].r;const v=C.talents[k];ui.tsel=k;
     if(a==='tadd'){if(talCan(C,M,k)){M[k]=(M[k]||0)+1}else{const r=M[k]||0;const low=Object.keys(M).filter(j=>C.talents[j]&&C.talents[j][1]===v[1]&&C.talents[j][5]<v[5]).reduce((x,j)=>x+M[j],0);
         toast(r>=v[2]?'이미 다 찍었어요':Object.values(M).reduce((x,y)=>x+y,0)>=51?'포인트 51개를 다 썼어요':low<(v[5]-1)*5?v[1]+'에 '+((v[5]-1)*5-low)+'포인트 더 찍어야 열려요':v[7]?'먼저 '+C.talents[v[7][0]][0]+' '+v[7][1]+'포인트가 필요해요':'찍을 수 없어요')}}
     else{const r=M[k]||0;if(r){const N=Object.assign({},M);N[k]=r-1;if(!N[k])delete N[k];if(talOk(C,N)){c[TK].r=N}else toast('이 특성이 있어야 하는 다른 특성이 있어서 못 빼요')}}

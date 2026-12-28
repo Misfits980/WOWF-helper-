@@ -1151,6 +1151,8 @@ h3.pht .pic{width:30px;height:30px;border-radius:7px}
 /* 탭 줄: 폰에서 떨어지지 않게 */
 #tabbar .tabs{transform:translateZ(0);-webkit-transform:translateZ(0);will-change:transform}
 /* 페이지·목록 스크롤 막대 숨김 (스크롤은 그대로 됨) */
+/* 앱 안의 스크롤바: PC 크롬에선 확대한 던전 지도·경매장 옆 칸·글 칸에 하얀 기본 막대가 나왔음 → 색은 물려받는 속성이라 여기 한 번, 굵기는 힘 없는 규칙으로(각자 none인 줄은 그대로) (12/28) */
+html{scrollbar-color:#6b5126 transparent}:where(#app,.sheet) :where(*){scrollbar-width:thin}
 html,body{scrollbar-width:none;-ms-overflow-style:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 .sheet,#ampanel,.ttree,.tgr{scrollbar-width:none}

@@ -1040,6 +1040,7 @@ h3.pht .pic{width:30px;height:30px;border-radius:8px}
 .skrk i .ic{width:16px;height:16px;border-radius:4px;background-size:cover}
 .skrk i small{color:var(--mute);font-size:calc(12px*var(--fs,1))}
 #tabbar .tabs{transform:translateZ(0);-webkit-transform:translateZ(0);will-change:transform}
+html{scrollbar-color:#6b5126 transparent}:where(#app,.sheet) :where(*){scrollbar-width:thin}
 html,body{scrollbar-width:none;-ms-overflow-style:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 .sheet,#ampanel,.ttree,.tgr{scrollbar-width:none}
@@ -6076,4 +6077,4 @@ background:#120d08;color:var(--gold);font-size:calc(14px*var(--fs,1));border-rad
 }
 .gsr .t b>span{font-size:inherit;color:inherit;overflow:visible}
 .gsr .t b>.qp{color:var(--q-p)}.gsr .t b>.qc{color:var(--q-c)}.gsr .t b>.qu{color:var(--q-u)}.gsr .t b>.qr{color:var(--q-r)}.gsr .t b>.qe{color:var(--q-e)}.gsr .t b>.ql{color:var(--q-l)}
-/*wfh:20a5c107*/
+/*wfh:fd871db1*/
