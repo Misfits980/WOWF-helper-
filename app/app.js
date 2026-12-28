@@ -7992,7 +7992,7 @@ function mobLayer(f,fi){const RQ=drpOn()&&DGX.rp.fl===fi?DGX.rp:null;if(!(PV&&f.
     sv+='<path class="pl'+(on?' on':'')+'" data-p="'+t[0]+'" d="'+d+'"/>';
     const r=Math.max(W,H)*.0085;let L=0;for(let i=1;i<P.length;i++)L+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);
     const yd=f.sc?L/W*f.sc:L/W*300;const dur=Math.max(6,Math.min(120,yd/2.5*2));
-    sv+='<circle class="rm'+(on?' on':'')+'" style="fill:'+pCol(NO(fi,t[0]))+'" r="'+r.toFixed(1)+'" cx="'+(RM?P[0][0].toFixed(1):0)+'" cy="'+(RM?P[0][1].toFixed(1):0)+'">'+(RM?'':'<animateMotion dur="'+dur.toFixed(0)+'s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear" path="'+d+'"/>')+'</circle>'});
+    sv+='<circle class="rm'+(on?' on':'')+'" style="fill:'+(NO(fi,t[0])?pCol(NO(fi,t[0])):'#8fd3ff'/* 안 묶은 순찰: 회색 큰 동그라미라 그림이 빠진 얼굴처럼 보였음 → 순찰 길과 같은 하늘색 작은 점 (12/28) */)+'" r="'+(NO(fi,t[0])?r:r*.55).toFixed(1)+'" cx="'+(RM?P[0][0].toFixed(1):0)+'" cy="'+(RM?P[0][1].toFixed(1):0)+'">'+(RM?'':'<animateMotion dur="'+dur.toFixed(0)+'s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear" path="'+d+'"/>')+'</circle>'});
   if(!RQ&&DGX&&DGX.P&&DGX.P.o)sv+=drSvg(DGX.P.o,fi,W,H);
   sv+='</svg>';
   let h=sv;const PU={};
