@@ -239,14 +239,14 @@
    "ref": "str",
    "w": {
     "str": 1.0,
-    "agi": 0.8409,
+    "agi": 0.8727,
     "ap": 0.4545,
-    "hit": 15.1455,
-    "crit": 15.1455,
-    "exp": 7.4545,
-    "dps2h": 7.85
+    "hit": 22.1818,
+    "crit": 16.1636,
+    "exp": 8.0909,
+    "dps2h": 7.8364
    },
-   "hitFix": true
+   "hitFix": false
   },
   "warrior/fury": {
    "page": "warrior/dps",
@@ -254,13 +254,13 @@
    "ref": "str",
    "w": {
     "str": 1.0,
-    "agi": 0.7682,
+    "agi": 0.6773,
     "ap": 0.4545,
-    "hit": 9.7273,
-    "crit": 14.0636,
-    "exp": 10.4091,
-    "dpsMain": 4.7364,
-    "dpsOff": 1.8773
+    "hit": 10.9545,
+    "crit": 12.6,
+    "exp": 11.9091,
+    "dpsMain": 4.7818,
+    "dpsOff": 1.9091
    },
    "hitFix": false
   }
@@ -1163,16 +1163,16 @@
     "planner": false,
     "ep": {
      "Strength": 2.2,
-     "Agility": 1.69,
+     "Agility": 1.49,
      "Spirit": 0.0,
      "Attack Power": 1.0,
-     "1% Hit": 21.4,
-     "1% Crit": 30.94,
-     "1% Haste": 20.1,
-     "Armor Penetration": 0.45,
-     "1% Expertise": 22.9,
-     "Main Hand DPS": 10.42,
-     "Off Hand DPS": 4.13,
+     "1% Hit": 24.1,
+     "1% Crit": 27.72,
+     "1% Haste": 21.1,
+     "Armor Penetration": 0.44,
+     "1% Expertise": 26.2,
+     "Main Hand DPS": 10.52,
+     "Off Hand DPS": 4.2,
      "Main Hand Weapon Skill": 0.0,
      "Off Hand Weapon Skill": 0.0
     }
@@ -1199,15 +1199,15 @@
     "planner": false,
     "ep": {
      "Strength": 2.2,
-     "Agility": 1.85,
+     "Agility": 1.92,
      "Spirit": 0.0,
      "Attack Power": 1.0,
-     "1% Hit": 0.9,
-     "1% Crit": 33.32,
-     "1% Haste": 13.6,
+     "1% Hit": 48.8,
+     "1% Crit": 35.56,
+     "1% Haste": 13.2,
      "Armor Penetration": 0.5,
-     "1% Expertise": 16.4,
-     "Main Hand DPS": 17.27,
+     "1% Expertise": 17.8,
+     "Main Hand DPS": 17.24,
      "Off Hand DPS": 0.0,
      "Main Hand Weapon Skill": 0.0,
      "Off Hand Weapon Skill": 0.0

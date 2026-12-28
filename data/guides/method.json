@@ -7460,7 +7460,7 @@
     "u": "https://www.method.gg/wow-forever/class-guides/arms-warrior/bis-gear-and-stats",
     "d": "2026-12-14",
     "by": "Method",
-    "p": "적중 8%까지 > 치명타 > 가속 > 힘 > 민첩 > 체력",
+    "p": "적중 8%까지 > 치명타 > 숙련 > 가속 > 힘 > 민첩 > 체력",
     "g": {
      "m": 8
     },
@@ -7563,7 +7563,107 @@
      ]
     ],
     "tb": "레이드 전 BiS",
-    "wip": 1
+    "wip": 0,
+    "rb": [
+     [
+      "머리",
+      278488,
+      "Thaloruun, Crown of the Wild King",
+      "하이잘 정상 · 야생왕"
+     ],
+     [
+      "목",
+      279498,
+      "Locket of Forbidden Love",
+      "지하굴 · 라부스와 달리사"
+     ],
+     [
+      "어깨",
+      278915,
+      "Pauldrons of Shattered Summits",
+      "지하굴 · 움브리노스"
+     ],
+     [
+      "등",
+      18204,
+      "Eskhandar's Pelt",
+      "지하굴 · 한기포효"
+     ],
+     [
+      "가슴",
+      278452,
+      "Warplate of Burden",
+      "하이잘 정상 · 꿈결속자 니투스"
+     ],
+     [
+      "손목",
+      278948,
+      "Destructive Bindings",
+      "지하굴 · 움브리노스"
+     ],
+     [
+      "손",
+      278239,
+      "Grips of Fading Life",
+      "하이잘 정상 · 부패의 고대정령"
+     ],
+     [
+      "허리",
+      278308,
+      "Moonsplitter Cord",
+      "하이잘 정상 · 아나라 칠윈드"
+     ],
+     [
+      "다리",
+      278486,
+      "Mortal King Legguards",
+      "하이잘 정상 · 야생왕"
+     ],
+     [
+      "발",
+      278459,
+      "Direclaw Greaves",
+      "하이잘 정상 · 가시 의회"
+     ],
+     [
+      "반지",
+      278311,
+      "Ring of Last Light",
+      "하이잘 정상 · 아나라 칠윈드"
+     ],
+     [
+      "반지",
+      280212,
+      "Band of Fallen Ambition",
+      "하이잘 정상 · 야생왕"
+     ],
+     [
+      "장신구",
+      11815,
+      "Hand of Justice",
+      "검은바위 나락 · 제왕 다그란 타우릿산"
+     ],
+     [
+      "장신구",
+      22321,
+      "Heart of Wyrmthalak",
+      "검은바위 첨탑 하층 · 대군주 웜타라크"
+     ],
+     [
+      "양손",
+      272851,
+      "Premier Grand Marshal's Claymore",
+      "명예 계급 장비 (PvP)"
+     ],
+     [
+      "원거리",
+      278666,
+      "Crystalstring Hornbow",
+      "지하굴 · 한기포효"
+     ]
+    ],
+    "rbt": "BIS Gear Loadout (Phase 1 raid) — Method 12/26",
+    "db": "2026-12-26"
    },
    "warrior/protection": {
     "u": "https://www.method.gg/wow-forever/class-guides/protection-warrior/bis-gear-and-stats",

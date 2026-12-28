@@ -7238,7 +7238,7 @@ function bsSets(c,st,RL,want){const k=c.cls+'/'+c.spec,B=typeof D_METH!=='undefi
   else if(st==='lv')O.method={ok:0,why:'메소드 비스 표는 '+only60};
   else{const by=E.by||'Method',rb=st==='raid';const rows=rb?E.rb:E.r;
     if(!rows||!rows.length)O.method={ok:0,why:by+' 글의 1페이즈 레이드 비스 표가 아직 「작성 중」이에요 · 채워지면 넣을게요',u:E.u,ul:by+' 원문'};
-    else O.method={ok:1,V:[{n:'',eq:bsMeth(rows)}],src:by+' 「'+(rb?'1페이즈 레이드 BiS':(E.tb||'레이드 전 BiS'))+'」 표 · '+E.d+' 갱신'+(by==='Method'?'':' (메소드에 글이 없어 대신 씀)'),u:E.u,ul:by+' 원문',wish:['bisw',k+(rb?'|rb':'')]}}
+    else O.method={ok:1,V:[{n:'',eq:bsMeth(rows)}],src:by+' 「'+(rb?'1페이즈 레이드 BiS':(E.tb||'레이드 전 BiS'))+'」 표 · '+(rb&&E.db||E.d)+' 갱신'+(by==='Method'?'':' (메소드에 글이 없어 대신 씀)'),u:E.u,ul:by+' 원문',wish:['bisw',k+(rb?'|rb':'')]}}
   /* 와우심스 */
   simLoad();{const L=SIM?simOf(c.cls,c.spec):null;
     if(!SIM)O.sim={ok:0,why:DERR.sim?'심스 자료를 못 받았어요 (인터넷 확인)':'심스 자료를 불러오는 중…'};
@@ -7248,7 +7248,7 @@ function bsSets(c,st,RL,want){const k=c.cls+'/'+c.spec,B=typeof D_METH!=='undefi
       const C=st==='raid'&&!W.length&&B&&B.sc&&B.sc[k];
       if(C)O.sim={ok:1,calc:1,V:C.map((x,i)=>{const eq={};x.e.forEach(([sl,id])=>{eq[sl]=[{id}]});return {n:x.n,eq,i}}),note:'와우심스가 만든 레이드 한 벌은 아직 없어요. 그래서 와우심스 능력치 값으로 앱이 골랐어요. 장신구의 사용·발동 효과는 계산에 없어요.',src:'앱이 '+B.sc.at+'에 계산'+(isHealSp(c.cls,c.spec)?' · 힐러 값은 와우심스가 장비 짜기용으로 적어 둔 값이에요(시뮬로 잰 값 아님)':' · 와우심스 Current EP'),u:'https://wowsims.com/forever/',ul:'wowsims',wishF:v=>['bisw',k+'|sc'+v.i]};
       else if(!W.length)O.sim={ok:0,why:!L?'와우심스가 이 특성 계산기를 아직 안 만들었어요':st==='raid'?'와우심스에 이 특성의 레이드 한 벌이 아직 없어요':'와우심스에 이 특성의 레이드 전 한 벌이 없어요'};
-      else O.sim={ok:1,V:W.map(o=>{const eq={};o.x.e.forEach(e=>{(eq[e[0]]=eq[e[0]]||[]).push({id:e[1],memo:e[2]?'마부: '+e[2]:''})});return {n:o.x.n,eq,i:o.i}}),src:'wowsims 포에버가 특성마다 넣어 둔 본보기 한 벌 · '+SIM.at+' 기준',u:'https://wowsims.com/forever/',ul:'wowsims',wishF:v=>['simw',k+'|'+v.i]}}}
+      else O.sim={ok:1,V:W.map(o=>{const eq={};o.x.e.forEach(e=>{(eq[e[0]]=eq[e[0]]||[]).push({id:e[1],memo:e[2]?'마부: '+e[2]:''})});return {n:o.x.n,d:o.x.d,eq,i:o.i}}),src:'wowsims 포에버가 특성마다 넣어 둔 본보기 한 벌 · '+SIM.at+' 기준',u:'https://wowsims.com/forever/',ul:'wowsims',wishF:v=>['simw',k+'|'+v.i]}}}
   /* 와우헤드: 60레벨은 직업 글의 비스 표(data/guides/wh-bis.json, build.py가 D_METH.bis.wh 로), 레벨업 중은 20·30레벨 공략 템 */
   {const G=(typeof D_GUIDE!=='undefined'&&D_GUIDE[k])||null;
     if(st!=='lv'){const W=B&&B.wh&&B.wh[k],R=W&&W[st];O.wh=R&&R.length?{ok:1,V:[{n:'',eq:bsMeth(bsWh(R))}],src:'와우헤드 「'+(st==='raid'?'1페이즈 레이드 비스':'레이드 전 비스')+'」 · '+W.d+' 갱신',u:W.u,ul:'와우헤드 원문',wish:['bisw',k+'|wh'+st]}:{ok:0,why:W?'와우헤드 글에 이 특성의 '+(st==='raid'?'레이드':'레이드 전')+' 비스 표가 없어요':'이 특성의 와우헤드 비스 표는 아직 옮기지 못했어요',u:W&&W.u,ul:'와우헤드 원문'}}
@@ -7301,6 +7301,7 @@ function bsView(c,RL){const [st,sv]=bsPick(c),O=bsSets(c,st,RL,sv);const sp=spec
   const top=sl=>V.eq[sl]&&V.eq[sl][0],ALL=BSO.filter(top),HV=sl=>bsHave(c,top(sl).id),hvN=ALL.filter(HV).length;
   const sel=ui.bssl&&V.eq[ui.bssl]?ui.bssl:null;
   h+=(S.V.length>1?'<div class="chips wr bsvr">'+S.V.map((v,i)=>'<button class="chip'+(v===V?' on':'')+'" data-a="bsvar" data-k="'+i+'" aria-pressed="'+(v===V)+'">'+esc(v.n)+'</button>').join('')+'</div>':'')
+    +(V.d?'<p class="bsnt">'+gic('inv_misc_note_01','pi')+'<span>'+esc(V.d)+'</span></p>':'')
     +(S.note?'<p class="bsnt">'+gic('inv_misc_note_01','pi')+'<span>'+esc(S.note)+'</span></p>':'')
     +'<div class="bspr"><b>'+ALL.length+'칸 중 '+hvN+'칸 가졌어요</b><span class="bar"><i style="width:'+Math.round(hvN/ALL.length*100)+'%"></i></span></div>';
   /* 펼친 칸 */

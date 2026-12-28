@@ -7,6 +7,7 @@
 226972|58|le|4.4|r|bar601 str17 sta17 int19 heal11 sp11|||2||paladin||Soulforge Legplates|inv_pants_04|live|
 227019|58|sh|4.3|r|bar286 str10 sta11 int11 heal8 sp8 exp1|||32||shaman||Spaulders of The Five Thunders|inv_shoulder_29|live|
 269027|60|1h|2.7|e|dps51.64 sta-11|||207|barrow-deeps|||Sonya's Darkened Glaive||live|90-168-2.5
+276786|60|1h|2.7|e|dps51.64 sta-11 ap20 crit1|1||207|barrow-deeps|||Quel'Shalla, the Perfect Darkness||live|90-168-2.5
 278223|60|mh|2.15|e|dps34.43 sta14 heal184 sp61 spi13|||509|hyjal-summit|||Fang of the Forlorn|inv_weapon_shortblade_54|live|40-76-1.7
 278392|60|wa|4.3|e|bar251 sta11 int19 heal44 sp15 crit1|||39|hyjal-summit|||Grovemender's Cinch|inv_belt_23|live|
 278393|60|wa|4.4|e|bar445 sta18 int11 holy36 def8|||3|hyjal-summit|||Primeval Beast Girdle|inv_belt_12|live|
