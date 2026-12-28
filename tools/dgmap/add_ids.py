@@ -3,7 +3,7 @@
 python3 tools/dgmap/add_ids.py [/tmp/cmout/packs.json]
 - 무리 몹 이름(한글) → 그 던전 CMaNGOS 무리에 나오는 같은 이름 NPC 번호(없으면 전체 이름표에서)
 - 보스 핀 번호 → 진행 순서(dungeon-guide steps) 이름 → NPC 번호
-- tools/dgmap/thumbs-missing.json 에 든 번호(얼굴 그림 없음)는 넣지 않음 → 앱은 종족 그림
+- 얼굴 그림 번호(모습 번호)는 따로: 이걸 돌린 뒤 tools/dgmap/faces.py
 결과: dungeon-maps3d.json 층마다 mob.id = {이름: 번호}, pid = {핀 번호: 번호}
 """
 import json, os, sys
@@ -14,7 +14,6 @@ M3p = os.path.join(ROOT, 'data/guides/dungeon-maps3d.json')
 M = json.load(open(M3p, encoding='utf-8'))
 C = json.load(open(os.path.join(ROOT, 'tools/dgmap/conf.json'), encoding='utf-8'))
 G = json.load(open(os.path.join(ROOT, 'data/forg/dungeon-guide.json'), encoding='utf-8'))
-MISS = set(json.load(open(os.path.join(ROOT, 'tools/dgmap/thumbs-missing.json')))['miss'])
 allko = {}
 for e, (ko, en, rk) in N.items():
     allko.setdefault(ko, int(e))
@@ -33,7 +32,7 @@ for slug, v in M.items():
         for m in f['mob']['p']:
             for x in m[7]:
                 e = byko.get(x[0]) or allko.get(x[0])
-                if e and e not in MISS:
+                if e:
                     ids[x[0]] = e
         f['mob']['id'] = ids; nm += len(ids)
         pid = {}
@@ -41,7 +40,7 @@ for slug, v in M.items():
             t = p['t'].rstrip('!')
             if t.isdigit() and int(t) in steps:
                 e = byko.get(steps[int(t)]) or allko.get(steps[int(t)])
-                if e and e not in MISS:
+                if e:
                     pid[t] = e
         f['pid'] = pid; np_ += len(pid)
 json.dump(M, open(M3p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

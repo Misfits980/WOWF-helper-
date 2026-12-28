@@ -2839,3 +2839,8 @@ button.rdrow{cursor:pointer}
 @media (max-width:699.98px){.wsec .bs2 .dgg2{grid-template-columns:minmax(0,1fr);gap:0}.wsec .bs2 .dgg2 .ci{padding:6px 0;border-bottom:1px solid var(--wln)}.wsec .bs2 .dgg2 .ci:last-child{border-bottom:0}.wsec .bs2 .dgg2 .ci b{font-size:14px}}
 /* PC: 머리 줄 배경이 가운데 폭까지만 있어, 아래로 내리면 던전 목록 등이 양옆으로 비쳐 보였음 (2026-12-28) — 넘침 없이 양옆 끝까지 깔음 */
 @media (min-width:1000px){.top::before{content:"";position:absolute;inset:0 0 -2px;z-index:-1;pointer-events:none;border-image:linear-gradient(180deg,#261c10,#140f09 calc(100% - 2px),#6b5126 calc(100% - 2px)) fill 0/0/0 100vw}}
+/* 경매장 계약서 요약 네 칸: 창 폭 1000~1300쯤이면 왼쪽 줄이 좁아 「+175~300」이 옆 칸 숫자와 겹쳤음 → 글자 길이만큼 칸을 나누고 숫자를 조금 작게 (2026-12-28) */
+@media (min-width:1000px) and (max-width:1100px){#app.t-ah .ahtl.ahtl4w{grid-template-columns:repeat(4,auto)}#app.t-ah .ahtl.ahtl4w b{font-size:14px/*=*/}#app.t-ah .ahtl.ahtl4w>div{padding-left:2px;padding-right:2px}}
+@media (max-width:345px){#app.t-ah .ahtl.ahtl4w{grid-template-columns:repeat(4,auto);gap:3px}#app.t-ah .ahtl.ahtl4w b{font-size:13px/*=*/}#app.t-ah .ahtl.ahtl4w>div{padding-left:2px;padding-right:2px}#app.t-ah .ahtl.ahtl4w span{font-size:10px/*=*/}}
+/* 아주 좁은 폰(320): 「모든 퀘스트」가 칸 밖으로 나가 옆 칸에 붙었음 */
+@media (max-width:345px){#app .med.n6 button>span:not(.gic){font-size:10px/*=*/;letter-spacing:-.8px}}

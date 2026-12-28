@@ -3092,6 +3092,13 @@ if _ICF.exists():
             _f[12] = _ko; _nk += 1
         items[_i] = '|'.join(_f)
     print('wowhead icons', _ni, 'ko', _nk)
+# 그래도 아이콘 이름이 없는 템(영광·야수왕 세트 조각 등) → 게임이 준 그림 번호(애드온 ic)로 「f번호」 = 공식 전투정보실 그림 주소(app.js ICO). 와우헤드 주소는 번호로는 안 열림(2026-12-28 확인)
+_nf = 0
+for _i, _l in enumerate(items):
+    _f = _l.split('|')
+    if len(_f) > 13 and not _f[13] and _f[0].isdigit() and (globals().get('_AD') or {}).get(int(_f[0]), {}).get('ic'):
+        _f[13] = 'f%d' % _AD[int(_f[0])]['ic']; items[_i] = '|'.join(_f); _nf += 1
+print('게임 그림 번호로 채운 아이콘', _nf)
 ITEMS_TXT = '\n'.join(items) + '\n'
 def _rwnm():
     """던전 퀘스트 보상 중 장비가 아닌 것(가방·물약·도안)의 한글 이름 → 던전 퀘스트 보상 칸에 글로 보여 줌"""
@@ -4555,7 +4562,9 @@ data = '\n'.join([
     'const D_NPCKO=' + json.dumps(_npcko_q(), ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_RWNM=' + json.dumps(_rwnm(), ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_LVL=' + _lvl_pack(_lvl_ok(_lvl_forever(rd(F / 'leveling.txt')))) + ';',
-    'const D_BOSS=' + js_str(rd(F / 'bosses.txt') if (F / 'bosses.txt').exists() else '') + ';',
+    # 5781(불의군주 록코르)은 와우헤드 그림 파일이 깨져 검은 동그라미로 보임 → 주소만 비움(줄은 그대로: 줄 수로 보스 순서를 맞추는 곳이 있음)
+    'const D_BOSS=' + js_str(re.sub(r'https://\S+/149/5781\.webp', '', rd(F / 'bosses.txt')) if (F / 'bosses.txt').exists() else '') + ';',
+    'const D_FACE=' + js_str(rd(ROOT / 'data/guides/npc-face.txt').strip()) + ';',
     'const D_AB=' + js_str('\n'.join(l for l in rd(ROOT / 'data/guides/abilities.txt').split('\n') if l and not l.startswith('# '))) + ';',
     'const D_CLS=' + json.dumps(_cls_lite(slim), ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_CAMP=' + (json.dumps(json.loads(rd(ROOT / 'data/guides/camp.json')), ensure_ascii=False, separators=(',', ':')) if (ROOT / 'data/guides/camp.json').exists() else '{}') + ';',
