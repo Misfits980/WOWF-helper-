@@ -1,0 +1,7 @@
+# 비스 표에 나오는데 앱 장비 자료에 없던 템 (2026-12-29) — 손으로 적음 · 칸은 items-raid-ws.txt 와 같음
+# 얻는 곳 칸: @글 = 그 글로 새로 적음 · =번호 = 그 템과 같은 곳에서 얻음 · 능력치: 와우심스(MIT)·애드온이 게임에서 읽은 툴팁
+266153|60|2h|2.10|l|dps51.73 sta11 int40 heal188 sp62 spi16||@6~하이잘 정상 전설 퀘스트 · 우두머리마다 나오는 잎 25개~~r|304|hyjal-summit|||Taldramir, the Whispering Wood||live|124-186-3
+227808|60|sh|4.1|e|||=19050|511|dungeon|||단단한 나무구렁 어깨덧옷|inv_shoulder_19|live|
+19120|50|tr||u|hit0.7 ap14||@6~호드만 얻는 보상~|511|x|||수호대장의 룬|inv_misc_rune_07|live|
+19121|50|ba|4.1|r|bar37 sta6 int9 sp12 heal12||@6~호드만 얻는 보상~|511|x|||깊은숲속 망토|inv_misc_cape_17|live|
+266152|60|2h|2.10|e|dps49.83 sta11 int39 heal184 sp61 spi16|||304|hyjal-summit|||세계수의 가지|7957679|live|119-180-3

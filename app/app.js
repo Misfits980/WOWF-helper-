@@ -1827,9 +1827,10 @@ function gtCard(c,it,L,o){o=o||{};const H=[],CH=[],TL=[],FX=[],GL=[],SET=[],FT=[
     +Q.map(t=>'<div class="tt-q">'+esc(t)+'</div>').join('')}
 /* 아직 안 열린 2페이즈 템(build.py D_P2 — wowsims 포에버 페이즈) */
 let _P2=null;const isP2=id=>(_P2||(_P2=new Set(typeof D_P2!=='undefined'?D_P2:[]))).has(id);
+let _HO=null;const isHo=id=>(_HO||(_HO=new Set(typeof D_HO!=='undefined'?D_HO:[]))).has(id);/* 호드만 얻는 템 */
 function gameTip(c,it){if(!TIPD)tipLoad();const G=gameLines(it);
   return '<div class="gtip gcard">'+gtCard(c,it,G?gTipGame(G,it,c):gTipLines(it,c))+'</div>'
-   +(it.ph==='x'?'<div class="gtx">'+(isP2(it.id)?'⏳ <b>2페이즈 템</b>이에요 — 아직 안 열려서 추천에서 뺐어요':'🚫 지금 포에버에서 <b>얻을 수 없는 템</b>이라 추천에서 뺐어요')+'</div>':'')
+   +(it.ph==='x'?'<div class="gtx">'+(isP2(it.id)?'⏳ <b>2페이즈 템</b>이에요 — 아직 안 열려서 추천에서 뺐어요':isHo(it.id)?'🚫 <b>호드만</b> 얻을 수 있는 템이라 추천에서 뺐어요':'🚫 지금 포에버에서 <b>얻을 수 없는 템</b>이라 추천에서 뺐어요')+'</div>':'')
    +((it.lv<=1||it.nr)&&it.ob>1||(it.ph==='extra'&&!G)?'<div class="gtn">'+((it.lv<=1||it.nr)&&it.ob>1?'보통 '+it.ob+'레벨쯤 얻어요':'')+(it.ph==='extra'&&!G?' <span class="tag sm" title="클래식 자료로 더한 장비라 능력치가 조금 다를 수 있어요">능력치 대략</span>':'')+'</div>':'')}
 /* 제작: 전문기술 이름 (출처 글 「제작 · 재봉술 · …」) */
 const craftProf=s=>(s&&s.label||'').split(' · ')[1]||'';
@@ -2459,8 +2460,10 @@ function srcParts(c,it){let h=fstOf(it)?'<p class="note">📋 능력치는 다�
 /* 🆕 장비 한 마디 (초보·고수 같이 · 미리보기 먼저 2026-11-30): 껴요 / N레벨에 껴요 / 팔아요 — 점수·능력치 비교는 아래 그대로 */
 function gearVerdict(c,it){if(!it||!it.sl)return null;
   for(const s in c.eq||{})if(c.eq[s]===it.id)return {k:'on',t:'지금 끼고 있어요',s:SLOT_KO[s]||''};
-  const sell=why=>{const A=typeof ahGet==='function'?ahGet(c,it.id):null;const ah=A&&!A.none&&bindOf(it)!=='p';return {k:'sell',t:'팔아요',s:why+(ah?' · 경매장 최저 '+ahG(A.u):' · 상인에게')}};
+  const sell=why=>{if(it.q==='l')return {k:'wear2',t:'지금 것이 더 좋아요',s:'전설 템은 팔지 말고 두세요'};const A=typeof ahGet==='function'?ahGet(c,it.id):null;const ah=A&&!A.none&&bindOf(it)!=='p';return {k:'sell',t:'팔아요',s:why+(ah?' · 경매장 최저 '+ahG(A.u):' · 상인에게')}};
   if(!usable(it,c,60))return sell('내 직업은 못 껴요');
+  /* 못 얻는 템을 안 가졌는데 「껴요」라고 하던 것 (호드 보상·2페이즈 템, 2026-12-29) */
+  if(it.ph==='x'&&!bsHave(c,it.id))return {k:'later',t:'지금은 못 얻어요',s:isP2(it.id)?'아직 안 열린 2페이즈 템이에요':noGetTx(it)};
   const b=bestSlot(it,c);
   if(b&&b.g>.01){const e=eqIt(c,b.s);const why=(SLOT_KO[b.s]||'')+' · '+(e?'「'+e.nm+'」보다 좋아요':'빈 칸');
     if(it.lv>c.lv&&!it.nr)return {k:'later',t:it.lv+'레벨에 껴요',s:why};/* 착용 레벨 제한 없는 템(nr)은 지금 낌 — 가방 탭(bagAll)과 같은 기준 */
@@ -2474,10 +2477,11 @@ function gearVerdict(c,it){if(!it||!it.sl)return null;
   if(b&&setOfIt(it)&&(it.q==='e'||!nowBetter(c,it)))return {k:'wear2',t:'세트로 모을 때 껴요',s:'하나만 보면 지금 것이 좋아요 · 세트 효과까지 보고 정하세요'};
   return sell(b&&eqIt(c,b.s)?'지금 것이 더 좋아요':'쓸 데 없어요')}
 const gvHtml=v=>v?'<div class="gvd '+v.k+'"><b>'+esc(v.t)+'</b><span>'+v.s.split(' · ').map(x=>/^경매장 최저 /.test(x)?x:esc(x)).join(' · ')+'</span></div>':'';
-function infoSheet(c,id){const it=IT.get(+id);if(!it)return '';if(!QDB)qdbLoad();const b=bestSlot(it,c);const cur=b?eqIt(c,b.s):null;
+function infoSheet(c,id){const it=bsHave(c,+id)==='eq'?IT.get(+id):sfxIt(c,IT.get(+id));if(!it)return '';if(!QDB)qdbLoad();const b=bestSlot(it,c);const cur=b?eqIt(c,b.s):null;
   let h='<div class="sh"><h2>'+itName(it)+'</h2><button class="x" data-a="close">✕</button></div>';
   if(PVE)h+=gvHtml(gearVerdict(c,it));
   h+='<div class="row wtip gtw">'+itIcon(it,'lg')+'<span class="m">'+gameTip(c,it)+(usable(it,c)?'':'<span class="sub" style="color:var(--bad)">내 직업은 못 써요</span>')+'</span></div>';
+  if(isRnd(it.id)&&bsHave(c,it.id)!=='eq'){const x=sfxOf(c,it.id);h+='<p class="note">'+(x?'뒤에 붙는 능력치가 매번 달라요. <b>'+esc(x[0])+'</b>('+esc(x[1])+')이 붙은 걸 구하세요. 아래 점수도 그걸로 셌어요.':'뒤에 붙는 능력치가 매번 달라요. 아래 점수는 붙은 능력치를 빼고 셌어요.')+'</p>'}
   if(b&&usable(it,c))h+='<p class="note gtg">'+SLOT_KO[b.s]+' 칸에 끼면 (지금: '+(cur?esc(cur.nm):'비어 있음')+')</p>'+statChange(c,b.s,it);
   h+=itActs(c,it.id).replace('<button class="btn sm ghost" data-a="info" data-k="'+it.id+'">ⓘ 얻는 곳</button>',(c.cmp||[]).length?'<button class="btn sm ghost" data-a="cmpgo">비교 보기 ('+c.cmp.length+')</button>':'');
   /* 특수 효과 글은 위 게임 툴팁에 초록 줄로 나옴 → 점수 밖이라는 것만 짧게 (툴팁에 효과 글이 없을 때만 예전 상자) */
@@ -3735,7 +3739,7 @@ function rmHow(c,it,R,QL,mode){const UQ=rmUpQ();/* 같은 이름 다른 번호(�
 function setShare(it,w){const o=setOfIt(it);if(!o)return 0;const P=o.ps.filter(Boolean);if(!P.length)return 0;return setScoreEq(Object.fromEntries(P.map((p,i)=>['s'+i,p.id])),w)/P.length}
 function nowBetter(c,it,s,any){/* any = 조금이라도 낮으면(한꺼번에 찜하기용) */if(!it||!it.sl||effU(it)&&!setOfIt(it))return 0;const b=s?null:bestSlot(it,c);s=s||(b&&b.s);const me=s&&eqIt(c,s);if(!me)return 0;const w=wOf(c),m=sc(me,s,w,c)+(s==='main'&&it.sl==='2h'?sc(eqIt(c,'off'),'off',w,c):0),v=sc(it,s,w,c),d=m-(setOfIt(it)?Math.max(v,v-setGain(c,it,s,w)+setShare(it,w)):v);return d>=(any?.05:Math.max(1,Math.abs(m)*.03))?d:0}
 /* 목록(BiS 표 등) 줄에 붙이는 견줌 표시: +오르는 점수 · 지금 것이 좋아요 */
-function cmpNow(c,it){const lo=nowBetter(c,it);if(lo)return ' <small class="nowb">지금 것이 +'+gNum(lo)+'점 좋아요</small>';const b=bestSlot(it,c);return b&&eqIt(c,b.s)&&b.g>=1&&!effU(eqIt(c,b.s))?' <small class="up">+'+gNum(b.g)+'</small>':''}
+function cmpNow(c,it){it=sfxIt(c,it);const lo=nowBetter(c,it);if(lo)return ' <small class="nowb">지금 것이 +'+gNum(lo)+'점 좋아요</small>';const b=bestSlot(it,c);return b&&eqIt(c,b.s)&&b.g>=1&&!effU(eqIt(c,b.s))?' <small class="up">+'+gNum(b.g)+'</small>':''}
 function rmGoalSet(c,R,mode){const G=rmGoals(c,R);const have=id=>Object.values(c.eq||{}).includes(id)||!!ownedOf(c,id);
   /* 보상 퀘스트마다(all) — 예전엔 지금 단계가 같은 보상 퀘스트(진지한 제안 → 은혜의 보답·정당한 보상)가 하나만 남아, 빠진 쪽 줄은 연계 단계가 안 나오고 「퀘스트 ›」가 마지막 바꾸기 퀘스트를 열었음 */const QL=new Map();QL.byIt=new Map();rmQuestLine(c,1).forEach(x=>{if(!QL.has(x.last.id))QL.set(x.last.id,x);if(!QL.byIt.has(x.it.id))QL.byIt.set(x.it.id,x)});
   const rows=SLOTS.map(s=>s[0]).filter(s=>G[s]).map(s=>{const it=G[s].it;return {s,it,w:G[s].wish,k:G[s].keep,h:have(it.id),o:rmHow(c,it,R,QL,mode)}});
@@ -7200,14 +7204,14 @@ function simBody(c,cls,sp,own,mine){simLoad();if(!SIM)return '<p class="note">'+
   let h='<div class="chips wr simch">'+L.map((x,j)=>'<button class="chip'+(j===i?' on':'')+'" data-a="simi" data-k="'+cls+'/'+sp+'|'+j+'" aria-pressed="'+(j===i)+'">'+(x.k==='pre'?'⚔️ ':'🐉 ')+esc(x.n)+'</button>').join('')+'</div>';
   if(cc){const me0=eqScore(c),c2=Object.assign({},c,{eq:EQ,eqv:null}),sm=eqScore(c2),mx=Math.max(1,me0,sm),d=sm-me0;
     h+='<div class="simsc"><span><em>내 장비</em><i class="dbar"><i style="width:'+Math.max(3,me0/mx*100).toFixed(0)+'%"></i></i><b>'+Math.round(me0)+'</b></span><span class="s"><em>이 한 벌</em><i class="dbar"><i style="width:'+Math.max(3,sm/mx*100).toFixed(0)+'%"></i></i><b>'+Math.round(sm)+'</b></span><small>'+(d>.5?'이 한 벌로 맞추면 점수 <b class="up">+'+Math.round(d)+'</b>':d<-.5?'지금 내 장비가 <b class="up">'+Math.round(-d)+'점</b> 더 좋아요':'점수가 같아요')+'</small></div>'}
-  const need=S.e.map(x=>x[1]).filter(id=>IT.get(id)&&!have(id)&&IT.get(id).ph!=='x'&&!(cc&&nowBetter(c,IT.get(id),null,1))),allW=need.length&&need.every(id=>isWish(c,id));
+  const need=S.e.map(x=>x[1]).filter(id=>IT.get(id)&&!have(id)&&IT.get(id).ph!=='x'&&!(cc&&nowBetter(c,sfxIt(c,IT.get(id)),null,1))),allW=need.length&&need.every(id=>isWish(c,id));
   if(own&&need.length)h+='<button class="btn sm'+(allW?' ghost':'')+' full" data-a="simw" data-k="'+cls+'/'+sp+'|'+i+'">'+(allW?'찜한 '+need.length+'개 빼기':'⭐ 안 가진 '+need.length+'개 전부 찜하기')+'</button>';
   const w=cc?wOf(c):null;
   const row=x=>{const it=IT.get(x[1]),u=SIM.x&&SIM.x[x[1]];const ench=x[2]?'<small class="ske">✨ '+esc(x[2])+'</small>':'';const lb='<b class="mlv">'+esc((SLOT_KO[x[0]]||'').replace(/ /g,''))+'</b>';
     if(!it)return '<li class="far">'+lb+'<span class="krbi"><span class="men">'+esc(u?u[0]:'이름 모르는 템')+'</span></span><i></i><small class="mute krs">'+esc(u?u[1]:'')+'</small>'+ench+'</li>';
-    const hv=own&&have(it.id),p2=isP2(it.id),no=it.ph==='x';let g='';if(cc&&!hv&&!no){const pr={ring1:'ring2',ring2:'ring1',trink1:'trink2',trink2:'trink1'}[x[0]],d=Math.max(swapG(c,it,x[0],w).g,pr?swapG(c,it,pr,w).g:-1e9);/* 반지·장신구는 두 칸 가운데 더 좋아지는 쪽 */if(Math.abs(d)>.05)g=' <small class="'+(d>0?'up':'dn')+'">'+(d>0?'+':'−')+gNum(Math.abs(d))+'</small>'}
+    const hv=own&&have(it.id),p2=isP2(it.id),no=it.ph==='x';let g='';if(cc&&!hv&&!no){const pr={ring1:'ring2',ring2:'ring1',trink1:'trink2',trink2:'trink1'}[x[0]],i2=sfxIt(c,it),d=Math.max(swapG(c,i2,x[0],w).g,pr?swapG(c,i2,pr,w).g:-1e9);/* 반지·장신구는 두 칸 가운데 더 좋아지는 쪽 */if(Math.abs(d)>.05)g=' <small class="'+(d>0?'up':'dn')+'">'+(d>0?'+':'−')+gNum(Math.abs(d))+'</small>'}
     return '<li'+(hv?' class="own"':no?' class="far"':'')+'>'+lb+'<span class="krbi">'+rpItem(it.id,it.nm)+(hv?' <small class="mtag">'+HV[hv]+'</small>':'')+g+'</span>'+(own&&!hv&&!no?'<button class="krst'+(isWish(c,it.id)?' on':'')+'" data-a="wish" data-k="'+it.id+'" aria-pressed="'+isWish(c,it.id)+'" aria-label="장비 목표로 찜">⭐</button>':'<i></i>')
-      +'<small class="mute krs">'+(p2?'🔒 아직 안 열린 2페이즈 템':no?'지금 포에버에선 못 얻어요':esc(srcTxt(it,1))+drpTag(it.id))+'</small>'+ench+'</li>'};
+      +'<small class="mute krs">'+(p2?'🔒 아직 안 열린 2페이즈 템':no?noGetTx(it):esc(srcTxt(it,1))+drpTag(it.id))+'</small>'+(sx=>sx?'<small class="mute krs">'+sx+'</small>':'')(sfxTx({cls,spec:sp},it.id))+ench+'</li>'};
   const G=[['방어구',['head','shoulder','chest','wrist','hands','waist','legs','feet']],['목 · 등 · 반지 · 장신구',['neck','back','ring1','ring2','trink1','trink2']],['무기',['main','off','ranged']]];
   h+=G.map(([t,ks])=>{const R=ks.map(k=>S.e.find(x=>x[0]===k)).filter(Boolean);return R.length?'<h4>'+t+'</h4><ul class="mlist krb simb">'+R.map(row).join('')+'</ul>':''}).join('');
   return h+'<p class="mute src">wowsims 포에버(심스)가 특성마다 넣어 둔 한 벌이에요 · '+esc(SIM.at)+' 기준 · 심스 만든 사람들이 고른 본보기라, 계산기를 돌려 찾은 하나뿐인 정답은 아니에요 · <a href="https://wowsims.com/forever/" target="_blank" rel="noopener">wowsims ↗</a></p>'}
@@ -7280,11 +7284,20 @@ function bsIds(c){const k=c.cls+'/'+c.spec;if(BSID&&BSID.k===k)return BSID.s;con
 function bsCnt(c){if((c.lv||1)<58)return null;const [st,sv]=bsPick(c);if(st==='lv')return null;const k=c.cls+'/'+c.spec,B=(typeof D_METH!=='undefined'&&D_METH.bis)||{},E=(B.s||{})[k]||{},W=((B.wh||{})[k]||{})[st],M=st==='raid'?E.rb:E.r;const rows=sv==='wh'&&W?bsWh(W):M&&M.length?M:W?bsWh(W):null;if(!rows)return null;const V=bsMeth(rows),A=BSO.filter(sl=>V[sl]);return [A.filter(sl=>bsHave(c,V[sl][0].id)).length,A.length]}
 const bsSrc=t=>String(t||'').replace(/ \d+인 레이드(?= · )/,'');/* 「하이잘 정상 20인 레이드 · 장로 민데렐」 → 「하이잘 정상 · 장로 민데렐」 */
 const bsWh=R=>R.map(r=>[r[0],r[1],r[3]||'',null,'',r[2]]);
+/* 못 얻는 템의 까닭 (12/29: 로그 상위권·심스에 나오는 호드 보상은 「호드만」) */
+const noGetTx=it=>it.ph!=='x'?'':isHo(it.id)?'호드만 얻어요':'지금 포에버에선 못 얻어요';
+/* 뒤에 붙는 능력치가 무작위인 템(지배자 장화 등): 이 특성은 무엇이 붙은 걸 구하나 — tools/bis-suffix.py (12/29 용현 「그냥 글들만 나오는것들은 다시 만들어줘야해」) */
+function sfxTx(c,id){const x=sfxOf(c,id),it=IT.get(+id);
+  return x?'<span class="rwst"><span>'+(x[2]?'<b>'+esc(x[0])+'</b> 붙은 것':'<b>'+esc(x[0])+'</b> 붙은 게 좋아요')+' <small>'+esc(x[1])+'</small></span></span>':isRnd(id)&&it&&!rdSt(it)?'<small>뒤에 붙는 능력치가 매번 달라요</small>':''}
+/* 점수를 견줄 때는 그 능력치가 붙은 것으로 셈 — 예전엔 비스인 지배자 장화가 「나빠져요 −27.9점」으로 나왔음 (2026-12-29). 추천 엔진(후보 고르기)은 그대로 */
+const sfxOf=(c,id)=>(((typeof D_METH!=='undefined'&&D_METH.bis&&D_METH.bis.sx)||{})[c.cls+'/'+c.spec]||{})[id];
+function sfxIt(c,it){const x=it&&!it.gv&&sfxOf(c,it.id);if(!x||!x[3])return it;const st=Object.assign({},it.st);for(const k in x[3])st[k]=(st[k]||0)+x[3][k];return Object.assign({},it,{st,sfx:1})}
+const isRnd=id=>((typeof D_METH!=='undefined'&&D_METH.bis&&D_METH.bis.rnd)||[]).includes(+id);
 /* 펼친 칸의 한 줄: 드랍 테이블과 같은 모양(이름 · 얻는 곳·템렙 · 능력치 · 효과 | 꼬리표 · 오르는 점수) */
 function bsRow(c,e,tag){const it=IT.get(+e.id),HV={eq:'✓ 내가 낀 것',bag:'✓ 가방에 있어요',bank:'✓ 은행에 있어요'};const rr=t=>'<span class="rr">'+t+(e.pct?'<i class="rdp hi">'+e.pct+'%</i>':'')+(Array.isArray(tag)?tag:tag?[tag]:[]).map(x=>'<i class="bst'+(x==='비스'?' b':'')+'">'+esc(x)+'</i>').join('')+'</span>';
   if(!it){const x=bsNm(e.id,e.en);return '<div class="rdrow"><span class="ic q-e" style="background-image:url('+ICO(x.ic||'inv_misc_questionmark')+')"></span><span class="m"><b class="qe">'+esc(x.nm)+'</b><small>'+esc(e.src||x.src||'앱 장비 자료에 아직 없는 템이에요')+'</small></span>'+rr('')+'</div>'}
-  const hv=bsHave(c,it.id),no=it.ph==='x'?'지금 포에버에선 못 얻어요':isP2(it.id)?'아직 안 열린 2페이즈 템':'',il=((D_METH.raid||{}).il||{})[it.id],st=rdSt(it),b=!hv&&!no?bestSlot(it,c):null,g=b&&b.g>=1?b.g:0;
-  return '<button class="rdrow" data-a="info" data-k="'+it.id+'">'+itIcon(it)+'<span class="m"><b class="q'+it.q+'">'+esc(it.nm)+'</b><small>'+esc(no||e.src||bsSrc(srcTxt(it,1)))+(il?' · 템렙\u00a0'+il:'')+'</small>'+(e.memo?'<small>'+esc(e.memo)+'</small>':'')+(hv?'<small class="up">'+HV[hv]+'</small>':'')+(st?'<span class="rwst">'+st+'</span>':'')+rdFx(it)+'</span>'+rr(g?'<em class="g">+'+gNum(g)+'</em>':'')+'</button>'}
+  const hv=bsHave(c,it.id),no=noGetTx(it)||(isP2(it.id)?'아직 안 열린 2페이즈 템':''),il=((D_METH.raid||{}).il||{})[it.id],st=rdSt(it),b=!hv&&!no?bestSlot(sfxIt(c,it),c):null,g=b&&b.g>=1?b.g:0;
+  return '<button class="rdrow" data-a="info" data-k="'+it.id+'">'+itIcon(it)+'<span class="m"><b class="q'+it.q+'">'+esc(it.nm)+'</b><small>'+esc(no||e.src||bsSrc(srcTxt(it,1)))+(il?' · 템렙\u00a0'+il:'')+'</small>'+(e.memo?'<small>'+esc(e.memo)+'</small>':'')+(hv?'<small class="up">'+HV[hv]+'</small>':'')+(st?'<span class="rwst">'+st+'</span>':'')+sfxTx(c,it.id)+rdFx(it)+'</span>'+rr(g?'<em class="g">+'+gNum(g)+'</em>':'')+'</button>'}
 /* 이 단계엔 없지만 다른 단계엔 있는 기준 → 그 단계 이름 (12/26 용현 「와우심스꺼는? 어디간거야?」: 레이드 단계에서 와우심스 단추가 통째로 사라져 없어진 줄 알았음). 레벨업 중엔 60레벨 표를 안 권함 */
 function bsElse(c,st,id){if(st==='lv')return '';const to=st==='raid'?'pre':'raid',k=c.cls+'/'+c.spec,B=(typeof D_METH!=='undefined'&&D_METH.bis)||{};
   if(id==='app')return to==='pre'?to:'';if(id==='sim')return SIM&&(simOf(c.cls,c.spec)||[]).some(x=>x.k===to)?to:'';if(id==='log'){const Q=to==='raid'&&WCL?wclOf(c.cls,c.spec):null;return Q&&Q.g?to:''}
@@ -7313,8 +7326,8 @@ function bsView(c,RL){const [st,sv]=bsPick(c),O=bsSets(c,st,RL,sv);const sp=spec
       +(dif.size?'<p class="rdsh">다른 기준은</p>'+[...dif.values()].map(g=>bsRow(c,g.e,g.t)).join(''):'')
       +(showMe?'<p class="rdsh">내가 낀 것</p>'+(me?bsRow(c,{id:me.id}):'<p class="rdnone">비어 있어요</p>'):'')+'</div>'};
   h+='<div class="bsg">'+ALL.map(sl=>{const e=top(sl),it=IT.get(+e.id),x=it?null:bsNm(e.id,e.en),hv=HV(sl);
-    return '<button class="bsq'+(hv?' bhv':'')+(sel===sl?' on':'')+'" data-a="bsslot" data-k="'+sl+'" aria-expanded="'+(sel===sl)+'">'+(it?itIcon(it):'<span class="ic q-e" style="background-image:url('+ICO(x.ic||'inv_misc_questionmark')+')"></span>')+'<span class="m"><small>'+LGKO[sl]+(hv?'<i class="bck">가짐</i>':'')+(e.pct?'<i class="pc">'+e.pct+'%</i>':'')+'</small><b class="'+(it?'q'+it.q:'qe')+'">'+esc(it?it.nm:x.nm)+'</b><em>'+esc(bsSrc(e.src&&!it?e.src:it?srcTxt(it,1):x.src||''))+'</em></span></button>'+(sel===sl?det(sl):'')}).join('')+'</div>';
-  const wish=S.wishF?S.wishF(V):S.wish;if(wish){const ids=[...new Set(Object.values(V.eq).flat().filter(e=>!e.rk||e.rk==='BiS').map(e=>+e.id))]/* 찜하기 동작(bisw·simw)과 같은 목록 — 와우헤드는 등급이 「비스」인 것만 */.filter(id=>IT.get(id)&&IT.get(id).ph!=='x'&&!bsHave(c,id)&&!nowBetter(c,IT.get(id),null,1));const allW=ids.length&&ids.every(id=>isWish(c,id));if(ids.length)h+='<button class="btn sm ghost full bswb" data-a="'+wish[0]+'" data-k="'+esc(wish[1])+'">'+(allW?'찜한 '+ids.length+'개 빼기':'⭐ 지금 것보다 좋은 '+ids.length+'개 전부 찜하기')+'</button>'}
+    return '<button class="bsq'+(hv?' bhv':'')+(sel===sl?' on':'')+'" data-a="bsslot" data-k="'+sl+'" aria-expanded="'+(sel===sl)+'">'+(it?itIcon(it):'<span class="ic q-e" style="background-image:url('+ICO(x.ic||'inv_misc_questionmark')+')"></span>')+'<span class="m"><small>'+LGKO[sl]+(hv?'<i class="bck">가짐</i>':'')+(e.pct?'<i class="pc">'+e.pct+'%</i>':'')+'</small><b class="'+(it?'q'+it.q:'qe')+'">'+esc(it?it.nm:x.nm)+'</b><em>'+esc(bsSrc(e.src&&!it?e.src:it?srcTxt(it,1):x.src||''))+(it&&sfxOf(c,it.id)?'<b class="bsx">'+esc(sfxOf(c,it.id)[0])+'</b>':'')+'</em></span></button>'+(sel===sl?det(sl):'')}).join('')+'</div>';
+  const wish=S.wishF?S.wishF(V):S.wish;if(wish){const ids=[...new Set(Object.values(V.eq).flat().filter(e=>!e.rk||e.rk==='BiS').map(e=>+e.id))]/* 찜하기 동작(bisw·simw)과 같은 목록 — 와우헤드는 등급이 「비스」인 것만 */.filter(id=>IT.get(id)&&IT.get(id).ph!=='x'&&!bsHave(c,id)&&!nowBetter(c,sfxIt(c,IT.get(id)),null,1));const allW=ids.length&&ids.every(id=>isWish(c,id));if(ids.length)h+='<button class="btn sm ghost full bswb" data-a="'+wish[0]+'" data-k="'+esc(wish[1])+'">'+(allW?'찜한 '+ids.length+'개 빼기':'⭐ 지금 것보다 좋은 '+ids.length+'개 전부 찜하기')+'</button>'}
   return h+none+'<p class="mute src">'+esc(S.src||'')+(S.u?(S.src?' · ':'')+mLink(S.u,(S.ul||'원문')+' ↗'):'')+' · 보기만 하는 칸이라 내 점수와 추천은 안 바뀌어요</p></div>'}
 function rpKey(c){if(!ui.rp||ui.rp.id!==c.id||ui.rp.s!==c.spec)ui.rp={id:c.id,s:c.spec,k:c.cls+'/'+c.spec};return ui.rp.k}
 const RP_ARM=['천','가죽','사슬','판금'];
@@ -7391,7 +7404,7 @@ function raidPrep(c){const B=typeof D_METH!=='undefined'&&D_METH.bis;if(!B||!B.s
   const have=id=>Object.values(c.eq||{}).includes(id)?'eq':ownedOf(c,id);const HV={eq:'✓ 착용',bag:'✓ 가방',bank:'✓ 은행'};
   const NA=r=>/얼라이언스는 못 받아요/.test(r[4]||'');
   /* 1페이즈 레이드 BiS(E.rb, 12/17 Method 최신화 — 회복 드루이드·수양 사제부터): 「레이드 전」/「1페이즈 레이드」 칩으로 바꿔 봄 (ui.krbv) */
-  const hasRb=!!(E.rb&&E.rb.length),vRb=hasRb&&ui.krbv==='rb',ER=vRb?E.rb:E.r;const ids=ER.filter(r=>!NA(r)).map(r=>r[1]).filter(id=>id&&IT.get(id));const need0=own?ids.filter(id=>!have(id)):[],need=mine?need0.filter(id=>!nowBetter(c,IT.get(id),null,1)):need0,lowN=need0.length-need.length;const allW=need.length&&need.every(id=>isWish(c,id));const got=own?ids.length-need0.length:0;
+  const hasRb=!!(E.rb&&E.rb.length),vRb=hasRb&&ui.krbv==='rb',ER=vRb?E.rb:E.r;const ids=ER.filter(r=>!NA(r)).map(r=>r[1]).filter(id=>id&&IT.get(id));const need0=own?ids.filter(id=>!have(id)):[],need=mine?need0.filter(id=>!nowBetter(c,sfxIt(c,IT.get(id)),null,1)):need0,lowN=need0.length-need.length;const allW=need.length&&need.every(id=>isWish(c,id));const got=own?ids.length-need0.length:0;
   const row=r=>{const id=r[1],it=id&&IT.get(id),hv=own&&it&&have(id);
     return '<li'+(hv?' class="own"':'')+'><b class="mlv">'+esc(r[0])+'</b><span class="krbi">'+rpItem(id,r[2])+(hv?' <small class="mtag">'+HV[hv]+'</small>':mine&&it&&!NA(r)?cmpNow(c,it):'')+'</span>'+(own&&it&&!hv&&!NA(r)?'<button class="krst'+(isWish(c,id)?' on':'')+'" data-a="wish" data-k="'+id+'" aria-pressed="'+isWish(c,id)+'" aria-label="장비 목표로 찜">⭐</button>':'<i></i>')
       +'<small class="mute krs">'+esc(r[3])+'</small>'+(r[4]?'<small class="krw">'+esc(r[4])+'</small>':'')+'</li>'};
@@ -10590,9 +10603,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='rlv'){const i=k.indexOf(':');ui.rl=ui.rl||{};ui.rl[k.slice(0,i)]=k.slice(i+1);rerender(true);return}
   if(a==='krcl'){rpKey(c);const S=(D_CLS[k]||{specs:[]}).specs;ui.rp.k=k+'/'+(k===c.cls?c.spec:(S[0]||{}).id);rerender(true);return}
   if(a==='simi'){const [k0,i0]=k.split('|');ui.simi={k:k0,i:+i0||0};rerender(true);return}
-  if(a==='simw'){const [k0,i0]=k.split('|');const S=SIM&&SIM.s[k0]&&SIM.s[k0][+i0];if(!S)return;const hv=id=>Object.values(c.eq||{}).includes(id)||!!ownedOf(c,id);const need=[...new Set(S.e.map(x=>x[1]).filter(id=>IT.get(id)&&IT.get(id).ph!=='x'&&!hv(id)&&!(k0===c.cls+'/'+c.spec&&nowBetter(c,IT.get(id),null,1))))];c.wish=c.wish||[];
+  if(a==='simw'){const [k0,i0]=k.split('|');const S=SIM&&SIM.s[k0]&&SIM.s[k0][+i0];if(!S)return;const hv=id=>Object.values(c.eq||{}).includes(id)||!!ownedOf(c,id);const need=[...new Set(S.e.map(x=>x[1]).filter(id=>IT.get(id)&&IT.get(id).ph!=='x'&&!hv(id)&&!(k0===c.cls+'/'+c.spec&&nowBetter(c,sfxIt(c,IT.get(id)),null,1))))];c.wish=c.wish||[];
     if(need.every(id=>c.wish.includes(id)))c.wish=c.wish.filter(id=>!need.includes(id));else need.forEach(id=>{if(!c.wish.includes(id))c.wish.push(id)});save();rerender(true);return}
-  if(a==='bisw'){const [bk,bw]=k.split('|');const WR=bw&&bw.slice(0,2)==='sc'?((((D_METH.bis||{}).sc||{})[bk]||[])[+bw.slice(2)]||{e:[]}).e:bw&&bw.slice(0,2)==='wh'?((((D_METH.bis||{}).wh||{})[bk]||{})[bw.slice(2)]||[]).filter(r=>r[2]==='BiS'):null;const E=WR||(D_METH.bis&&D_METH.bis.s[bk]);if(!E)return;const hv=id=>Object.values(c.eq||{}).includes(id)||!!ownedOf(c,id);const need=(WR||(bw==='rb'&&E.rb?E.rb:E.r)).filter(r=>!/얼라이언스는 못 받아요/.test(r[4]||'')).map(r=>r[1]).filter(id=>id&&IT.get(id)&&!hv(id)&&!(bk===c.cls+'/'+c.spec&&nowBetter(c,IT.get(id),null,1)));c.wish=c.wish||[];
+  if(a==='bisw'){const [bk,bw]=k.split('|');const WR=bw&&bw.slice(0,2)==='sc'?((((D_METH.bis||{}).sc||{})[bk]||[])[+bw.slice(2)]||{e:[]}).e:bw&&bw.slice(0,2)==='wh'?((((D_METH.bis||{}).wh||{})[bk]||{})[bw.slice(2)]||[]).filter(r=>r[2]==='BiS'):null;const E=WR||(D_METH.bis&&D_METH.bis.s[bk]);if(!E)return;const hv=id=>Object.values(c.eq||{}).includes(id)||!!ownedOf(c,id);const need=(WR||(bw==='rb'&&E.rb?E.rb:E.r)).filter(r=>!/얼라이언스는 못 받아요/.test(r[4]||'')).map(r=>r[1]).filter(id=>id&&IT.get(id)&&!hv(id)&&!(bk===c.cls+'/'+c.spec&&nowBetter(c,sfxIt(c,IT.get(id)),null,1)));c.wish=c.wish||[];
     if(need.every(id=>c.wish.includes(id))){c.wish=c.wish.filter(id=>!need.includes(id));toast('BiS 찜 '+need.length+'개를 뺐어요')}else{const add=need.filter(id=>!c.wish.includes(id));c.wish.push(...add);toast('⭐ BiS '+add.length+'개 찜했어요 · 로드맵 「부위별 목표 템」에 들어가요')}save();rerender(true);return}
   if(a==='hitt'){c.hitT=k==='boss'?'boss':'mob';save();rerender(true);return}
   if(a==='unkok'){c.mq=c.mq||{};const id=+k,was=c.mq[id];const X=QDB&&QDB.get(id);c.mq[id]=1;if(c.unkL)delete c.unkL[id];save();toastUndo('「'+((X&&X.n)||'')+'」 끝냄으로 표시 · 이어지는 퀘스트를 단계에 넣었어요',()=>{const cc=me();if(!cc)return;if(was)cc.mq[id]=was;else delete cc.mq[id];save();rerender(true)});rerender(true);return}

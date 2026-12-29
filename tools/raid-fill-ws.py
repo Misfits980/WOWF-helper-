@@ -76,5 +76,8 @@ for l in (R / 'data/search-en.txt').read_text(encoding='utf-8').splitlines():
     f = l.split('|')
     if f[0] == 'i' and len(f) > 2 and f[1].isdigit() and 21990 <= int(f[1]) <= 22115 and f[2].lower() in N:
         old[f[1]] = N[f[2].lower()]
+# 영어 이름 표에 없던 우레 세트 · 호드판으로 링크된 템(능력치가 같은 얼라이언스 짝) — 비스 표·로그에서 글만 나오던 것 (2026-12-29)
+old.update({'22095': 227001, '22097': 227002, '22101': 227003, '22102': 227004, '22099': 227006, '22747': 22752, '7888': 7673, '20214': 20070, '19527': 19531, '12544': 12548, '12545': 12543,
+            '272596': 272843, '272604': 272851, '272591': 272838})
 (R / 'data/guides/old-ids.json').write_text(json.dumps(old, separators=(',', ':')), encoding='utf-8')
 print('옛 번호 → 포에버 번호', len(old))

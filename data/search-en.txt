@@ -7043,6 +7043,8 @@ i|19110|Cold Forged Blade
 i|19111|Winteraxe Epaulets
 i|19112|Frozen Steel Vambraces
 i|19113|Yeti Hide Bracers
+i|19120|Rune of the Guard Captain
+i|19121|Deep Woodlands Cloak
 i|19123|Everwarm Handwraps
 i|19124|Slagplate Leggings
 i|19125|Seared Mail Girdle
@@ -8622,6 +8624,7 @@ i|227037|Helm of The Five Thunders
 i|227038|Gloves of The Five Thunders
 i|227039|Boots of The Five Thunders
 i|227040|Chest of The Five Thunders
+i|227808|Rugged Mantle of the Timbermaw
 i|227935|Hammer of the Fallen Thane
 i|228162|Deceit
 i|228165|Dragonslayer's Javelin

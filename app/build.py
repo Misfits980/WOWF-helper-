@@ -2371,8 +2371,9 @@ _METH = json.loads(rd(ROOT / 'data/guides/method.json')) if (ROOT / 'data/guides
 if (ROOT / 'data/guides/old-ids.json').exists() and (_METH.get('bis') or {}).get('s'):
     _oid = json.loads(rd(ROOT / 'data/guides/old-ids.json')); _no = 0
     for _v in _METH['bis']['s'].values():
-        for _r in _v.get('r') or []:
+        for _r in (_v.get('r') or []) + (_v.get('rb') or []):
             if isinstance(_r, list) and len(_r) > 1 and str(_r[1]) in _oid: _r[1] = _oid[str(_r[1])]; _no += 1
+            if isinstance(_r, list) and len(_r) > 3 and _r[3]: _r[3] = _r[3].replace('Undying Leaf 25개', '우두머리마다 나오는 잎 25개')
     print('Method 표 옛 번호 → 포에버 번호', _no)
 # 와우심스 힐러 값 (2026-12-27 「치유량 중점」 단추) — ep.json raw 의 priest/healer 프리셋. 와우심스가 「장비 짜기」용으로 적어 둔 값(힐러 시뮬은 없음). hst = 가속 1%
 def _ws_heal():
@@ -2387,10 +2388,16 @@ def _ws_heal():
 # 와우헤드 60레벨 비스 표 (2026-12-26) — data/guides/wh-bis.json → D_METH.bis.wh = {특성: {u, d, raid:[[부위, 번호, 등급, 영어(앱에 없는 템만)]], pre:[…]}}
 if (ROOT / 'data/guides/wh-bis.json').exists() and _METH.get('bis'):
     _METH['bis']['wh'] = json.loads(rd(ROOT / 'data/guides/wh-bis.json'))['s']
+    _oid = json.loads(rd(ROOT / 'data/guides/old-ids.json')) if (ROOT / 'data/guides/old-ids.json').exists() else {}
+    for _v in _METH['bis']['wh'].values():
+        for _r in (_v.get('pre') or []) + (_v.get('raid') or []): _r[1] = _oid.get(str(_r[1]), _r[1])
     print('와우헤드 비스 표', len(_METH['bis']['wh']), '개 특성')
 # 와우심스 능력치 값으로 앱이 고른 레이드 한 벌 (2026-12-27, 와우심스에 레이드 한 벌이 없는 특성만) — tools/sim-calc.py → D_METH.bis.sc
 if (ROOT / 'data/guides/sim-calc.json').exists() and _METH.get('bis'):
     _sc = json.loads(rd(ROOT / 'data/guides/sim-calc.json')); _METH['bis']['sc'] = dict(_sc['s'], at=_sc['at'])
+# 뒤에 능력치가 무작위로 붙는 템 → 특성마다 무엇이 붙은 걸 구하나 (tools/bis-suffix.py, 2026-12-29)
+if (ROOT / 'data/guides/bis-suffix.json').exists() and _METH.get('bis'):
+    _sx = json.loads(rd(ROOT / 'data/guides/bis-suffix.json')); _METH['bis']['sx'] = _sx['s']; _METH['bis']['rnd'] = _sx['r']
 # 레이드 우두머리·증표·전리품 한글 이름 (12/17 용현 「드랍 출처도 안 나와」 — 영어 우두머리·「Sentinel T1」·영어 증표 이름)
 #  data/guides/raid-ko.json(wowf.io 한글 도감 우두머리 페이지) 으로 Method 영어 이름 위에 덮어씀. method.json 은 매주 확인 때 다시 받아도 그대로 둠.
 #  raid.r[].n 한글 레이드 이름(+p 인원·loc 위치) · b.n 한글 우두머리(b.en 영어 그대로) · raid.ko {번호: [한글 이름, 아이콘]} (도감 템 목록에 없는 증표·새 템)
@@ -2643,10 +2650,17 @@ def _raid_wh(items):
         g_ = l_.split('|')
         if len(g_) > 13 and g_[13] and g_[4] == 'e':
             icd_.setdefault((g_[2], g_[3]), {}).setdefault(g_[13], 0); icd_[(g_[2], g_[3])][g_[13]] += 1
-    for l_ in rd(p_).splitlines() + (rd(p2_).splitlines() if p2_.exists() else []):
+    p3_ = Q / 'items-bis-add.txt'   # 비스 표에 나오는데 어디에도 없던 템 (2026-12-29)
+    WK_ = {x[0]: x for x in (l.split('|') for l in rd(Q / 'raid-item-wh.txt').splitlines()) if len(x) == 5 and x[0].isdigit()} if (Q / 'raid-item-wh.txt').exists() else {}   # 와우헤드 툴팁의 한글 이름·아이콘
+    for l_ in rd(p_).splitlines() + (rd(p2_).splitlines() if p2_.exists() else []) + (rd(p3_).splitlines() if p3_.exists() else []):
         if not l_ or l_.startswith('#'):
             continue
         f = l_.split('|')
+        if len(f) > 13 and f[0] in WK_:
+            if WK_[f[0]][1] and lat(f[12]): f[12] = WK_[f[0]][1]
+            if not f[13]: f[13] = WK_[f[0]][2]
+        if len(f) > 13 and not f[5] and _rwt().get(int(f[0])):   # 능력치가 안 나와 있던 템의 툴팁이 들어오면 저절로 채움
+            f[5] = ' '.join('%s%g' % (a_, v_) for a_, v_ in dict(parse_stats(_rwt()[int(f[0])]['lines'])).items() if v_)
         if len(f) > 13 and not f[13] and icd_.get((f[2], f[3])):
             f[13] = max(icd_[(f[2], f[3])].items(), key=lambda z: z[1])[0]
         got = f[14] if len(f) > 14 else ''
@@ -2708,7 +2722,15 @@ def _raid_nm(items):
             m = re.search(r'(^|\s)%s(-?[\d.]+)(?=\s|$)' % a_, f[5])
             if m and base.get(a_) and abs(float(m.group(2)) - base[a_]) > .6:
                 print('  툴팁 값으로', f[0], f[12], a_, m.group(2), '→', '%g' % base[a_]); f[5] = f[5][:m.start()] + m.group(1) + a_ + '%g' % base[a_] + f[5][m.end():]; items[k] = '|'.join(f)
-    if _METH.get('raid'): _METH['raid']['il'] = {str(i_): o_['il'] for i_, o_ in T_.items() if o_['il'] > 1}
+    # 템 레벨은 레이드 템만 — 앱은 「템 레벨이 있는 템을 끼면 레이드 단계」로 봄(bsPick). 12/29부터 툴팁을 던전 템까지 받아서 나눔
+    if _METH.get('raid'):
+        RP_ = {l.split('|', 1)[0] for l in items if l.count('|') > 9 and l.split('|')[9] in ('hyjal-summit', 'barrow-deeps', 'onyxias-lair')} | {str(x_[0]) for r_ in _METH['raid'].get('r') or [] for b_ in r_['b'] for x_ in b_.get('i') or []}
+        _METH['raid']['il'] = {str(i_): o_['il'] for i_, o_ in T_.items() if o_['il'] > 1 and str(i_) in RP_}
+        il_ = (json.loads(rd(ROOT / 'data/guides/bis-suffix.json')).get('il') or {}) if (ROOT / 'data/guides/bis-suffix.json').exists() else {}
+        k0 = len(_METH['raid']['il'])
+        for i_, v_ in il_.items():
+            if i_ in RP_: _METH['raid']['il'].setdefault(i_, v_)
+        print('레이드 템 레벨', k0, '· 와우심스로 보탬', len(_METH['raid']['il']) - k0)
     # 조건이 붙은 착용 효과(지역·밤낮·종족·생명력 …) = 점수에는 안 들어가지만 드랍 표에 글로 보여 줌 — 점수 재료(D_EFFT)와 따로 둠
     if _METH.get('raid'):
         X_ = {}
@@ -2773,6 +2795,19 @@ for _i, _l in enumerate(items):
         _f[5] = ' '.join(_q + ['%s%g' % kv for kv in _x.items() if kv[1]]); items[_i] = '|'.join(_f); _nx += 1
 print('조건 효과 바로잡음', _nx)
 items, srcs = _raid_src(items, srcs)
+def _bis_src(items, srcs):
+    """items-bis-add.txt 의 얻는 곳(@글 · =번호) → 출처 번호"""
+    SL = srcs.split('\n'); by = {l.split('|', 1)[0]: l.split('|')[7] for l in items if l.count('|') > 7}
+    for k, l in enumerate(items):
+        f = l.split('|')
+        if len(f) < 8 or f[7][:1] not in ('@', '='): continue
+        if f[7][0] == '=': f[7] = by.get(f[7][1:], '')
+        else:
+            if f[7][1:] not in SL: SL.append(f[7][1:])
+            f[7] = str(SL.index(f[7][1:]))
+        items[k] = '|'.join(f)
+    return items, '\n'.join(SL)
+items, srcs = _bis_src(items, srcs)
 
 # 🛡 레이드 준비 「BiS」 표 한글로 (12/17 장비 탭 다시 점검 — 「Blackmaw Hold · Blackmaw Behemoth」, 퀘스트 「In Dreams」, 「Virtuous Robe」처럼 영어로 남아 있었음)
 #  ① 퀘스트 「영어 이름」 → 그 템을 주는 퀘스트의 한글 이름: 템 출처 「퀘스트 · 이름」, 퀘스트 번호(출처 주소 /quest/번호 · item-equip.txt 끝 칸 · dungeon-quest-rewards.txt) → quests.jsonl
@@ -3099,6 +3134,17 @@ for _i, _l in enumerate(items):
     if len(_f) > 13 and not _f[13] and _f[0].isdigit() and (globals().get('_AD') or {}).get(int(_f[0]), {}).get('ic'):
         _f[13] = 'f%d' % _AD[int(_f[0])]['ic']; items[_i] = '|'.join(_f); _nf += 1
 print('게임 그림 번호로 채운 아이콘', _nf)
+# 그래도 비면 와우헤드 툴팁의 아이콘 → 같은 부위·재질에서 가장 흔한 아이콘 (2026-12-29 수액 수색장갑 하나가 빈칸이었음)
+_wk = {x[0]: x[2] for x in (l.split('|') for l in rd(Q / 'raid-item-wh.txt').splitlines()) if len(x) == 5 and x[2]} if (Q / 'raid-item-wh.txt').exists() else {}
+_ic = {}
+for _l in items:
+    _f = _l.split('|')
+    if len(_f) > 13 and _f[13]: _ic.setdefault((_f[2], _f[3]), {}).setdefault(_f[13], 0); _ic[(_f[2], _f[3])][_f[13]] += 1
+for _i, _l in enumerate(items):
+    _f = _l.split('|')
+    if len(_f) > 13 and not _f[13] and _f[0].isdigit():
+        _f[13] = _wk.get(_f[0]) or (max(_ic[(_f[2], _f[3])].items(), key=lambda z: z[1])[0] if _ic.get((_f[2], _f[3])) else '')
+        if _f[13]: items[_i] = '|'.join(_f); print('  아이콘 채움', _f[0], _f[12], _f[13])
 ITEMS_TXT = '\n'.join(items) + '\n'
 def _rwnm():
     """던전 퀘스트 보상 중 장비가 아닌 것(가방·물약·도안)의 한글 이름 → 던전 퀘스트 보상 칸에 글로 보여 줌"""
@@ -3553,7 +3599,7 @@ for _p in ('app.js', 'profs.js', 'profs_m.js', 'profs_s.js', 'hubs.js', 'gearcal
 _fd = {k: v for k, v in _fn.items() if len(v) > 1}
 if _fd: raise SystemExit('같은 이름 함수: %s' % _fd)
 PHASE = 1
-_P2 = []
+_P2 = []; _HO = [19120, 19121]   # 호드만 얻는 템(뒤의 두 개는 items-bis-add.txt) — 앱이 「호드만 얻어요」로 보여 줌
 if (Q / 'src-ws.txt').exists():
     _sl = srcs.split('\n'); _sx = {l: i for i, l in reversed(list(enumerate(_sl)))}; _fx = {}
     for _l in rd(Q / 'src-ws.txt').splitlines():
@@ -3565,7 +3611,10 @@ if (Q / 'src-ws.txt').exists():
         if _r == 'p2':
             if PHASE < 2: _P2.append(int(_f[0])); _f[9] = 'x'; _nn[0] += 1
         elif [z for z in _f[7].split(';') if z and z not in _WD]: continue
-        elif _r == 'h': _f[9] = 'x'; _nn[1] += 1
+        elif _r == 'h':
+            _f[9] = 'x'; _nn[1] += 1; _HO.append(int(_f[0])); _s = '6~호드만 얻는 보상~'
+            if _s not in _sx: _sx[_s] = len(_sl); _sl.append(_s)
+            _f[7] = str(_sx[_s])   # 예전엔 「월드 드랍 (경매장)」으로 적혀 경매장에 있는 줄 알게 됐음 (2026-12-29)
         else:
             _o = []
             for _s in _r.split('^'):
@@ -3580,6 +3629,11 @@ if (Q / 'drop-src.txt').exists():
     _sl = srcs.split('\n'); _sx = {l: i for i, l in reversed(list(enumerate(_sl)))}; _nn = [0, 0]
     _fx = dict(_l.split('|', 1) for _l in rd(Q / 'drop-src.txt').splitlines() if _l and _l[0] != '#')
     _PH = {str(i) for i, l in enumerate(_sl) if l.startswith('2~월드 드랍') or l.startswith('3~드랍 · 얻는 곳 미공개')}
+    if (Q / 'item-drops.txt').exists():   # QuestieDB 몹·상인을 아는데 「월드 드랍」으로 남은 것 (수액 수색장갑 = 렉스 아쉴 38.7%, 2026-12-29)
+        # 「얻는 곳 미공개」는 그대로 둠 — QuestieDB 에 시험용 몹(Super Hogger → 우레폭풍)·「몹 148종」이 섞여 있어 추천에 들어오면 안 됨
+        _wd = {_l.split('|', 1)[0] for _l in items if _l.count('|') > 7 and _l.split('|')[7] and all(z in _PH and _sl[int(z)].startswith('2~') for z in _l.split('|')[7].split(';') if z)}
+        for _l in rd(Q / 'item-drops.txt').splitlines():
+            if _l and _l[0] != '#' and _l.split('|', 1)[0] in _wd: _fx.setdefault(_l.split('|', 1)[0], _l.split('|', 1)[1].split('^')[0])
     for _i, _l in enumerate(items):
         _f = _l.split('|'); _r = _fx.get(_f[0])
         if not _r or len(_f) < 10: continue
@@ -4127,6 +4181,29 @@ def _cond_eff(txt):
 ITEMS_TXT, _CND = _cond_eff(ITEMS_TXT)
 print('조건 붙은 효과', len(_CND))
 _EFT = _efft()
+def _efbare():
+    """앱 능력치 줄에도 효과 줄에도 아무것도 안 나오는 장비(성서·우상·토템·장신구) → 게임 툴팁의 효과 글을 그대로 보여 줌 (점수 재료 D_EFFT 는 그대로)
+    2026-12-29 용현 「그냥 글들만 나오는것들은 다시 만들어줘야해」 — 달의 우상·주입의 성서처럼 특정 주문만 세게 하는 템은 이름만 나왔음"""
+    SH = set('dps str agi sta int spi heal sp ap rap crit hit exp mp def dodge parry blockp block fire frost shadow arcane nature holy'.split())   # mp = mp5 (숫자를 뗀 모양)
+    HAND = {22345: '착용 효과: 성난 해일의 마나 소모량이 5%만큼 감소합니다.',   # 와우헤드 템 자료(data/qdb/wh-items-raw.tsv) 영어 글
+            22398: '재생의 치유량이 늘어나요. 얼마나 늘어나는지는 아직 공개되지 않았어요.',   # 와우심스에 적힌 버프 이름만 있음
+            10725: '사용하면 함께 싸우는 로봇 닭이 나와요. 30분에 한 번 쓸 수 있어요.',   # 와우심스 재사용 대기시간
+            266153: '특수 효과가 하나 있는데 설명 글은 아직 공개되지 않았어요.',   # 와우심스에 버프 번호만 있음
+            227808: '능력치가 아직 공개되지 않았어요. 메소드는 이 템이 없으면 나무구렁일족 어깨보호대를 쓰라고 해요.'}
+    X = (_METH.get('raid') or {}).setdefault('fx', {}); n = 0
+    for l in ITEMS_TXT.split('\n'):
+        f = l.split('|')
+        if len(f) < 7 or f[0] in _EFT or f[0] in X: continue
+        i = int(f[0])
+        if i in HAND and i not in _rwt(): X[f[0]] = HAND[i]; n += 1; continue
+        if any(re.match('[a-z]+', z).group(0) in SH for z in f[5].split() if re.match('[a-z]+', z)): continue
+        L = []
+        for s_ in (_rwt().get(i), (globals().get('_AD') or {}).get(i), (globals().get('WREC') or {}).get(i)):
+            L = [t.strip() for t in (s_ or {}).get('lines') or [] if re.match(r'(착용|사용|발동) 효과: |방어도 \+\d', t.strip())]
+            if L: break
+        if L: X[f[0]] = '\n'.join(_qfix(t)[:240] for t in L[:4]); n += 1
+    print('능력치·효과 줄이 비어 있던 템에 툴팁 효과 글', n)
+_efbare()
 _EFS = _effst(_EFT)
 _EFS = (_EFS[0], _EFS[1] - _CND)
 for _k in _CND:   # 점수에 못 넣은 효과가 있다고 표시
@@ -4182,7 +4259,7 @@ def _wcl():
         for i, (n, L) in x['gear'].items():
             if i not in GS: continue
             d = g.setdefault(GS[i], {})
-            for id_, pc in L: d[id_] = d.get(id_, 0) + pc
+            for id_, pc in L: id_ = _oid.get(str(id_), id_); d[id_] = d.get(id_, 0) + pc
         o['g'] = {k: sorted(([i, c] for i, c in d.items()), key=lambda z: -z[1])[:8] for k, d in g.items()}
         e = {}
         for i, (n, L) in x['en'].items():
@@ -4291,7 +4368,25 @@ def _sim():
                 e_.append([sl, i] + ([n, sp, it] if n else []))
                 if str(i) not in have: no[str(i)] = 1
             s['e'] = e_
-    S['x'] = {i: [{'19527': '전투 치유사의 망토', '19120': '경비대장의 룬', '12545': '오그리마의 눈'}.get(i, '이름 모르는 템'), '호드만 얻어요'] for i in no}
+    S['x'] = {i: ['이름 모르는 템', '앱 자료에 아직 없어요'] for i in no}
+    # 비스 표 셋에 있는데 앱 장비 자료에 없는 번호 = 화면에 글만 나옴 → 빌드할 때 알림 (2026-12-29)
+    B_ = _METH.get('bis') or {}; mi = {}
+    for k_, v_ in (B_.get('s') or {}).items(): [mi.setdefault((r[1], r[2]), []).append('메소드 ' + k_) for r in (v_.get('r') or []) + (v_.get('rb') or []) if r[1] and str(r[1]) not in have]
+    for k_, v_ in (B_.get('wh') or {}).items(): [mi.setdefault((r[1], (r + ['', ''])[3]), []).append('와우헤드 ' + k_) for r in (v_.get('pre') or []) + (v_.get('raid') or []) if r[1] and str(r[1]) not in have]
+    for i in no: mi.setdefault((i, ''), []).append('와우심스')
+    if B_.get('rnd'): B_['rnd'] = [i for i in B_['rnd'] if str(i) in have]
+    # 메소드 레벨업 장비: 호드 짝 → 얼라이언스 번호 · 호드 퀘스트로만 얻는 것(능력치 자료에서 이미 뺀 것)은 목록에서 뺌
+    eq_ = {l.split('|')[0]: l.split('|')[5] for l in rd(Q / 'item-equip.txt').splitlines() if l.count('|') >= 5}; hq_ = set(rd(Q / 'horde-quests.txt').split())
+    for k_, v_ in (_METH.get('lv') or {}).items():
+        g_ = []
+        for r in v_.get('gear') or []:
+            r[1] = _oid.get(str(r[1]), r[1])
+            if str(r[1]) not in have:
+                if eq_.get(str(r[1])) in hq_: print('  메소드 레벨업 장비에서 뺌(호드 퀘스트)', k_, r[1], r[3:]); continue
+                mi.setdefault((r[1], ''), []).append('메소드 레벨업 ' + k_)
+            g_.append(r)
+        if v_.get('gear'): v_['gear'] = g_
+    print('⚠ 비스 표에 있는데 앱에 없는 템 — data/guides/old-ids.json(번호 바꿈)이나 data/qdb/items-bis-add.txt(새 템)에 넣기:' if mi else '비스 표의 템이 모두 앱에 있음', mi or '')
     S.pop('_', None)
     (ROOT / 'data/sim.json').write_text(json.dumps(S, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print('심스 한 벌', sum(len(L) for L in S['s'].values()), '· 앱에 없는 템', list(no), '· 이름 모르는 마부', list(un))
@@ -4504,7 +4599,7 @@ def _wdmg():
             lo, hi, sp = g[5].split('-')
             got[int(g[0])] = (int(lo), int(hi), float(sp), 'h')
     if (Q / 'items-raid-ws.txt').exists():  # wowsims 값(끝 칸 「최소-최대-속도」)
-        for l in rd(Q / 'items-raid-ws.txt').splitlines():
+        for l in rd(Q / 'items-raid-ws.txt').splitlines() + rd(Q / 'items-bis-add.txt').splitlines():
             g = l.split('|')
             if not l.startswith('#') and len(g) > 15 and g[15] and int(g[0]) in wid and int(g[0]) not in got:
                 lo, hi, sp = g[15].split('-')
@@ -4533,7 +4628,7 @@ print('평판 아이템', sum(len(v) for v in REP_ITEMS.values()), '세력', len
 data = '\n'.join([
     'const D_VER=' + json.dumps(DVER) + ';',
     'const D_SRCREP=' + json.dumps(SRC_REP, ensure_ascii=False, separators=(',', ':')) + ';',
-    'const D_P2=' + json.dumps(_P2, separators=(',', ':')) + ';',
+    'const D_P2=' + json.dumps(_P2, separators=(',', ':')) + ',D_HO=' + json.dumps(sorted(set(_HO)), separators=(',', ':')) + ';',
     'const D_IREP=' + json.dumps(ITEM_REP, ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_FST=' + json.dumps(sorted(set(globals().get('_FST', []))), separators=(',', ':')) + ';',
     'const D_UNIQ=' + json.dumps(ITEM_UNIQ, ensure_ascii=False, separators=(',', ':')) + ';',

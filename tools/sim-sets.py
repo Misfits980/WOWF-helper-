@@ -20,7 +20,7 @@ for e in db['enchants']:
 ALIAS = {'horn_of_veho': 275736}   # 심스 세트 글에 옛 이름으로 남은 목걸이(자료에는 Horn of Ve'han)
 SL = ['head', 'neck', 'shoulder', 'back', 'chest', 'wrist', 'hands', 'waist', 'legs', 'feet', 'finger1', 'finger2', 'trinket1', 'trinket2', 'main_hand', 'off_hand', 'ranged']
 AP = dict(zip(SL, ['head', 'neck', 'shoulder', 'back', 'chest', 'wrist', 'hands', 'waist', 'legs', 'feet', 'ring1', 'ring2', 'trink1', 'trink2', 'main', 'off', 'ranged']))
-miss = collections.Counter()
+miss = collections.Counter(); SFX = {}
 
 
 def find(t):
@@ -46,6 +46,8 @@ def read(p):
                 i = find(f[1]); e = f[f.index('+') + 1] if '+' in f[:-1] else ''
                 if e and e not in EN: miss['+' + e] += 1
                 if i: out.append([AP[f[0]], i, EN.get(e, 0)])
+                x = next((z for z in f[2:] if z.startswith('of_')), '')   # 무작위로 붙는 능력치 「of_shadow_wrath」
+                if i and x: SFX.setdefault(p, {})[str(i)] = re.sub(r'_\d+$', '', x)
     return out
 
 
@@ -75,7 +77,7 @@ F += [('rogue/assassination', RG + 'muti/muti_preraid', '레이드 전', 'pre'),
 DSC = {'sinister/sinister_preraid': '느린 한손 무기로 사악한 일격을 쓰는 전투 도적이에요.', 'backstab/backstab_preraid': '주무기에 단검을 끼고 보스 뒤에서 기습을 쓰는 전투 도적이에요.'}
 DSC.update({'sinister/sinister_ar': DSC['sinister/sinister_preraid'], 'backstab/backstab': DSC['backstab/backstab_preraid']})
 # 호드만 얻는 템 → 같은 능력치의 얼라이언스 템 (앱은 얼라이언스만 다룸)
-ALLY = {272596: 272843, 272604: 272851, 272591: 272838, 12545: 12543}
+ALLY = {int(a): b for a, b in json.loads((R / 'data/guides/old-ids.json').read_text(encoding='utf-8')).items()}   # 옛 번호·호드판 → 앱이 쓰는 번호
 WL = 'warlock/dps/gear_sets/'
 F += [('warlock/affliction', WL + 'aff_wrack_preraid', '레이드 전', 'pre'), ('warlock/affliction', WL + 'aff_wrack', '레이드', 'raid'), ('warlock/demonology', WL + 'demo_shadow_brand_preraid', '레이드 전 · 암흑', 'pre'), ('warlock/demonology', WL + 'demo_shadow_brand', '레이드 · 암흑', 'raid'),
       ('warlock/demonology', WL + 'demo_fire_brand_preraid', '레이드 전 · 화염', 'pre'), ('warlock/demonology', WL + 'demo_fire_brand', '레이드 · 화염', 'raid'), ('warlock/destruction', WL + 'destro_preraid', '레이드 전', 'pre'), ('warlock/destruction', WL + 'destro', '레이드', 'raid')]
@@ -92,7 +94,7 @@ for sp, p, n, k in F:
     used.add(f); e = [[x[0], ALLY.get(x[1], x[1]), x[2]] for x in read(f)]
     if len(e) < 12: print('칸이 적음', p, len(e)); continue
     if any(z['e'] == e for z in S.get(sp, [])): continue
-    d = DSC.get(p.split('gear_sets/')[-1]); S.setdefault(sp, []).append(dict({'n': n, 'k': k, 'e': e}, **({'d': d} if d else {})))
+    d = DSC.get(p.split('gear_sets/')[-1]); S.setdefault(sp, []).append(dict({'n': n, 'k': k, 'e': e}, **({'d': d} if d else {}), **({'sx': SFX[f]} if SFX.get(f) else {})))
 # 와우심스 화면이 불러오지 않는 파일(import 가 없거나 주석)인데 우리가 쓰고 있으면 알림
 TS = {}
 for f in sorted(used):
