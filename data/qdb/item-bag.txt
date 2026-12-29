@@ -19130,7 +19130,7 @@
 251520|Last Scrawlings of Edward Heartweaver|1|12|0|trade_archaeology_orc_bloodtext
 251522|피로 얼룩진 편지|1|12|0|inv_letter_15
 251523|The Friends We Made Along the Way|0|15|0|spell_holy_prayerofspirit
-251524|Whimsyfin|1|7|4|inv_misc_fish_68
+251524|엉뚱지느러미|1|7|4|inv_misc_fish_68
 251525|Savory Whimsyfin Delight|1|0|5|inv_misc_fish_69
 251526|조리법: 맵싸한 엉뚱지느러미 별미|2|9|115|inv_scroll_03
 251533|포세이큰 거대도끼|3|2|30|inv_axe_18
@@ -19835,7 +19835,7 @@
 254135|Ghostweave Hood|2|4|13637
 254136|도안: 유령매듭 두건|2|9|7500|inv_scroll_03
 254137|Earthenweave Crown|2|4|12426
-254138|Pattern: Earthenweave Crown|2|9|7500|inv_scroll_03
+254138|도안: 토양매듭 왕관|2|9|7500|inv_scroll_03
 254139|Bottomless Reagent Bag|1|1|200|inv_misc_bag_01
 254140|도안: 끝없는 재료 가방|2|9|7500|inv_scroll_03
 254378|괴성조 갈퀴발톱|1|12|0|inv_misc_raptortalon
@@ -21027,9 +21027,9 @@
 272020|Felvine Seed|3|12|0|spell_shadow_seedofdestruction
 272021|Ancient Memento|3|12|0|inv_jewelry_talisman_09
 272022|Earthstone Diamond Pinky Ring|3|12|0|inv_misc_diamondring1
-272023|Headmaster's Records|3|12|0|inv_misc_book_01
-272024|Grain Shipment Records|3|12|0|inv_misc_book_09
-272025|Dathrohan's Correspondance|3|12|0|inv_misc_book_09
+272023|교장의 기록|3|12|0|inv_misc_book_01
+272024|곡물 운송 기록|3|12|0|inv_misc_book_09
+272025|다스로한의 서신|3|12|0|inv_misc_book_09
 272026|이세라의 눈물|3|12|0|inv_jewelcrafting_seasprayemerald_02
 272027|자비우스의 징표|3|12|0|spell_shadow_demonicfortitude
 272028|프레이야의 인장|3|12|0|inv_sigil_freya
@@ -22099,7 +22099,7 @@
 274027|Placeholder|4|4|0|inv_boots_03
 274028|핏빛 붉은 복면|1|12|0|inv_misc_bandana_03
 274029|화려한 족쇄 열쇠|1|12|0|inv_misc_key_15
-274030|Malleable Essence of Nature|4|7|0|ability_druid_cyclone
+274030|유연한 자연의 정수|4|7|0|ability_druid_cyclone
 274035|수사슴가죽 망토|2|4|11142|inv_misc_cape_10
 274041|Document Box|1|15|250000|inv_misc_treasurechest01b
 274042|협잡의 허리띠|3|4|1987|inv_belt_12
@@ -23277,7 +23277,7 @@
 279303|Pattern: Elderwild Pants|4|9|125000|inv_scroll_06
 279304|Pattern: Eternity Pauldrons|4|9|125000|inv_scroll_06
 279305|Pattern: Tranquil Wristguards|4|9|125000|inv_scroll_06
-279306|Pattern: Mourning Handguards|4|9|125000|inv_scroll_06
+279306|도안: 애도의 손보호대|4|9|125000|inv_scroll_06
 279307|Pattern: Wild Leather Armor Kit|4|9|125000|inv_scroll_05
 279308|도면: 강철나무 칼날|4|9|125000|inv_scroll_06
 279309|Plans: Forest Defender's Axe|4|9|125000|inv_scroll_06
@@ -24119,14 +24119,14 @@
 285366|휠리기그의 보급품 보관함|1|0|0|inv_misc_bag_10
 285808|블랙핸드의 눈|1|12|0|inv_misc_eye_02
 285868|드라키사스의 눈|1|12|0|ability_evoker_discerningeye
-285872|Mantle of the Grand Crusader|1|12|0|inv_shoulder_23
-285873|Shattered Pauldron of Rivendare|1|12|0|inv_shoulder_plate_pvpdeathknight_c_01
-285949|Blood of Immol'thar|1|12|0|inv_misc_food_legion_goobloodgel_bottle
+285872|십자군 사령관의 어깨덧옷|1|12|0|inv_shoulder_23
+285873|리븐데어의 부서진 어깨갑옷|1|12|0|inv_shoulder_plate_pvpdeathknight_c_01
+285949|이몰타르의 피|1|12|0|inv_misc_food_legion_goobloodgel_bottle
 285951|Direhorn Matriarch's Heart|1|12|0|inv_misc_organ_01
 285952|Stone Heart of the Watcher|1|12|0|inv_alchemy_83_alchemiststone01
 285953|Crown Jewels of Eldre'Thalas|1|12|0|inv_jewelcrafting_cut standart gem hybrid_color5_1
-285960|Everfrost Sample|1|12|0|spell_frost_ring of frost
-285962|Gandling's Signet Ring|1|12|0|inv_ventureco_ring02_color4
+285960|영원의 서리 표본|1|12|0|spell_frost_ring of frost
+285962|간들링의 인장 반지|1|12|0|inv_ventureco_ring02_color4
 285963|Mote of Corruption|1|12|0|inv_misc_herb_orbinid_corrupted
 286008|나가 가시지느러미|1|12|0|item_aquaticfin_15
 286009|아고르의 허리띠|1|12|0|inv_misc_rope_01

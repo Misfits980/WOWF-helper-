@@ -1177,7 +1177,7 @@ Caledra Dawnbreeze|칼레드라 다운브리즈
 Maggot Eye|구더기눈
 Lord Gregor Lescovar|그레골 라스코발 경
 Marzon the Silent Blade|소리없는검객 마르존
-Stormwind Royal Guard|오닉시아의 정예경비병
+Stormwind Royal Guard|스톰윈드 왕실근위병
 Gilnid|길니드
 Greater Feral Spirit|상급 야수 정령
 Worg|검은늑대
@@ -2052,7 +2052,7 @@ Glyx Brewright|글릭스 브루라이트
 Qixdi Goodstitch|킥스디 굿스티치
 Broken Tooth|부러진 송곳니
 Urda|우르다
-Freed Druid of the Talon|풀려난 갈퀴발톱의 드루이드
+Freed Druid of the Talon|사로잡힌 갈퀴발톱의 드루이드
 Snang|스낭
 Angrun|앵그런
 Thund|선드
@@ -2650,7 +2650,6 @@ Bowen Brisboise|보웬 브리스부아즈
 Spirit Wolf|늑대 정령
 Healing Stream Totem|치유의 토템
 Pyrewood Armorer|장작나무 마을 무기 제작자
-Moonrage Armorer|달의분노일족 대장장이
 Pyrewood Tailor|장작나무 마을 재봉사
 Moonrage Tailor|달의분노일족 재봉사
 Pyrewood Leatherworker|장작나무 마을 가죽세공업자
@@ -3388,7 +3387,6 @@ Blackrock Summoner|검은바위부족 소환사
 Blackrock Gladiator|검은바위부족 검투사
 Vilebranch Warrior|썩은가지부족 전사
 Vilebranch Scalper|썩은가지부족 무두장이
-Vilebranch Soothsayer|썩은가지부족 예언자
 Jade Sludge|비취 녹괴물
 Emerald Ooze|에메랄드 수액괴물
 Haunting Vision|오싹한 환영
@@ -3596,7 +3594,7 @@ Scorpashi Snapper|스콜파시 집게전갈
 Scorpashi Lasher|스콜파시 꼬리전갈
 Scorpashi Venomlash|스콜파시 맹독전갈
 Aged Kodo|늙은 코도
-Dying Kodo|길들인 코도
+Tamed Kodo|길들인 코도
 Ancient Kodo|고대의 코도
 Burning Blade Invoker|불타는 칼날단 기원사
 Razzeric|래저릭
@@ -4234,11 +4232,12 @@ Apothecary Katrina|연금술사 카트리나
 Apothecary Lycanus|연금술사 라이카누스
 Apothecary Keever|연금술사 키버
 Caged Human Female|우리에 갇힌 인간 여자
-Caged Sheep|우리에 갇힌 양
+Caged Human Male|우리에 갇힌 인간 남자
 Caged Dwarf Male|우리에 갇힌 드워프 남자
 Caged Squirrel|우리에 갇힌 다람쥐
 Caged Rabbit|우리에 갇힌 토끼
 Caged Toad|우리에 갇힌 개구리
+Caged Sheep|우리에 갇힌 양
 Cedric Stumpel|케드릭 스텀펠
 Hepzibah Sedgewick|헵지바 세지윅
 Killian Sanatha|킬리안 사나타
@@ -6724,7 +6723,6 @@ Scourge Summoning Crystal|스컬지 소환 수정
 Taiga Wisemane|타이가 와이즈메인
 Cork Gizelton|코르크 기젤톤
 Rigger Gizelton|리거 기젤톤
-Tamed Kodo|길들인 코도
 Decaying Corpse|부패한 시체
 Jessica Redpath|제시카 레드패스
 Servant of Weldon Barov|웰던 바로브의 하인
@@ -7052,7 +7050,7 @@ Lord Vyletongue|군주 바일텅
 Meshlok the Harvester|정원사 메슬로크
 Zaetar's Spirit|재타르의 영혼
 Spirit of Gelk|겔크
-Spirit of Kolk|콜크의 영혼
+Spirit of Kolk|콜크
 Spirit of Magra|마그라
 Spirit of Maraudos|마라우도스의 영혼
 Spirit of Veng|벵의 영혼
@@ -9029,6 +9027,7 @@ Seiren|세이렌
 Alfred Copperworth|알프레드 코퍼워스
 Colin|콜린
 Darthalia Ebonscorch|다르살리아 에본스코치
+Kitz Proudbreeze|키츠 프라우드브리즈
 Archmage Tenaj|대마법사 테나즈
 Illusionist Karina|환영술사 카리나
 Alchemist Burroughs|연금술사 버로스
@@ -9524,6 +9523,9 @@ Swarming Imp|몰려드는 임프
 Legashi Slayer|레가쉬 학살자
 Liranne|리란
 Blackmaw Champion|검은아귀 용사
+Outland Imp|아웃랜드 임프
+Outland Hound|아웃랜드 사냥개
+Outland Infernal|아웃랜드 지옥불정령
 Historian Biraxas|역사가 비락사스
 "Badwind" Bennic|"사악한 바람" 베닉
 Magram Guardian|마그람 수호자
@@ -10161,6 +10163,7 @@ Kagil|카길
 Norzsh|노르즈쉬
 Zor'la|조를라
 Nawka Wildsong|나우카 와일드송
+Vartha Rockmane|바르타 록메인
 Garan Sunstrider|가란 선스트라이더
 Terunne Bearshaper|테룬 베어셰이퍼
 Fanorran Stilloak|파노란 스틸오크
@@ -10412,6 +10415,7 @@ Pallwick Boneset|폴윅 본셋
 Barrelmaker Ishtar|통 제작자 이슈타르
 Poe|포
 Relogrim Goreaxe|렐로그림 고어액스
+Kihea Ragetotem|키헤아 레이지토템
 Gabbel Shattergale|개블 섀터게일
 Rosie|로지
 Battlesmith Vaelgrim|전투대장장이 밸그림
@@ -10440,6 +10444,7 @@ Rayla|레일라
 Bob McNaught|밥 맥노트
 Zeth Darkleaf|제스 다크리프
 Cordy|코디
+Sammi|새미
 Xaya|자야
 Elderwild Alliance Defender|세월숲 얼라이언스 파수병
 Enraged Orgrimmar Grunt|격노한 오그리마 그런트
@@ -10457,12 +10462,14 @@ Archivist Delv Fortuz|기록관 델브 포르투즈
 Dalaran Adept|달라란 숙련마법사
 Furious Brave|분노한 용사
 Furious Dolanaar Sentinel|분노한 돌라나르 파수꾼
+Everlook Enforcer|눈망루 마을 집행자
 Gadgetzan Enforcer|가젯잔 집행자
 Grom'gol Ravager|그롬골 약탈자
 Lakeshire Protector|레이크샤이어 수호병
 Ratchet Enforcer|톱니항 집행자
 Revantusk Hunter|레반터스크 사냥꾼
 Enraged Rog'mar Grunt|격노한 로그마 그런트
+Southshore Defender|사우스쇼어 파수병
 Enraged Stonard Grunt|격노한 스토나드 그런트
 Tarren Mill Elite|타렌 밀농장 정예병
 Theramore Defender|테라모어 파수병
@@ -10493,6 +10500,7 @@ Tomas Riogain|토마스 리오게인
 Dorothy Egan|도로시 에간
 Arcane Familiar|비전 전령
 Arcanist Braedin|신비술사 브래딘
+Investigator Silva|조사관 실바
 Dark Enforcer|어둠의 집행자
 Randal Emerson|랜들 에머슨
 Rafael Langrom|라파엘 랭롬
@@ -10569,6 +10577,7 @@ Ahab Wheathoof|아합 윗후프
 SI:7 Agent|SI:7 요원
 Jamis Nulink|제이미스 널링크
 Dwyer|드위어
+Farmer Bessey|농부 베시
 Haggard-Looking Man|초췌한 남자
 Gevreka|게브레카
 Brenth Arder|브렌스 아더
@@ -10613,6 +10622,7 @@ Cyriden Farseeker|시리든 파시커
 Relathor Moonsong|렐라토르 문송
 Doomed Naturalist|파멸의 식물학자
 Forlorn Sentinel|버려진 파수꾼
+Fallen Warden|쓰러진 감시관
 Kroog (크롤도크 보루)|크루그
 Old Rusthowl (하이잘 산)|늙은 녹슨울음
 Strashaz Enchantress (알카즈 감옥)|스트라샤즈 요술사
