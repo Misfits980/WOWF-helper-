@@ -4829,7 +4829,7 @@ html = f'''<!DOCTYPE html>
 <link rel="preload" href="app-data.js?v={ver}" as="script"><link rel="preload" href="app-code.js?v={cver}" as="script">
 <style>html,body{{margin:0;background:#15130f;color:#ece6d8}}.boot{{padding:40px;text-align:center;color:#a59d8c}}</style>
 <link rel="stylesheet" href="app-style.css?v={sver}">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap" media="print" onload="this.media='all'">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" media="print" onload="this.media='all'">
 </head>
 <body><div id="app"><p class="boot">불러오는 중…</p></div>
 <script>/* 앱이 못 열렸을 때 나갈 길: 폰에 저장해 둔 앱 파일만 지우고(기록은 그대로) 새로 받아 다시 엶 */

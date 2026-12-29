@@ -1556,12 +1556,12 @@ button.amfp.go{pointer-events:auto;cursor:pointer;background:#fff3c4;font-family
 .mr2row>summary{display:flex;align-items:center;gap:10px;padding:10px 0;cursor:pointer;list-style:none}
 .mr2row>summary::-webkit-details-marker{display:none}
 .mr2row>summary .m{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.mr2row>summary b{font-size:14.5px;line-height:1.3;color:#3b2a14;font-family:"Noto Serif KR","AppleMyungjo",serif}
+.mr2row>summary b{font-size:14.5px;line-height:1.3;color:#3b2a14;font-family:var(--title)}
 .mr2row>summary small{font-size:11.5px;line-height:1.35;color:#7a6440}
 .mr2p{flex:none;font-style:normal;min-width:38px;padding:3px 8px;border-radius:11px;background:#4a3416;color:#f2d38a;font-size:12px;font-weight:800;text-align:center}
 .mr2p.ok{background:#3f7a2a;color:#fff}
-.mr2row>summary::after{content:'⌄';flex:none;color:#8a6a34;font-size:16px;transition:transform .15s}
-.mr2row[open]>summary::after{transform:rotate(180deg)}
+.mr2row>summary::after{content:'';flex:none;width:7px;height:7px;margin:-3px 5px 0 4px;border:solid #8a6a34;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}
+.mr2row[open]>summary::after{transform:rotate(225deg);margin-top:4px}
 .mr2row.dn>summary b{color:#3d6a2a}
 .mr2row[open]{padding-bottom:10px}
 .mr2bar{display:block;height:5px;margin-top:3px;border-radius:3px;background:rgba(90,60,20,.18);overflow:hidden}
@@ -2963,3 +2963,6 @@ textarea[readonly]{font:12.5px/1.5 ui-monospace,monospace}
 .t1hd .t1wr{display:block;text-align:right;white-space:nowrap}.t1hd .t1wr b{font-size:18px}
 .simsc .dbar>i{background:linear-gradient(90deg,#7d6a45,#b9a276)!important}.simsc>span:nth-child(2) .dbar>i{background:linear-gradient(90deg,#a87c2c,#f0d57a)!important}
 .kmeth .rlgo{font-size:14px;line-height:1.5}
+/* 접는 화살표: 글자 「⌄」가 윈도우에서는 알파벳 v처럼 보여서 그려 넣은 꺾쇠로 (emI에서 바꿈) */
+x-i.chv{display:inline-block!important;flex:none!important;width:6px!important;height:6px!important;min-width:0!important;padding:0!important;margin:0 3px 3px!important;border:solid currentColor!important;border-width:0 2px 2px 0!important;border-radius:0!important;background:none!important;box-shadow:none!important;box-sizing:content-box!important;transform:rotate(45deg);vertical-align:middle;font-size:0;line-height:0}
+x-i.chv.up{transform:rotate(-135deg);margin-bottom:-2px!important}

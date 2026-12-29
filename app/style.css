@@ -246,7 +246,7 @@ details.qf summary{list-style:none;display:flex;align-items:center;gap:8px;paddi
 details.qf summary::-webkit-details-marker{display:none}
 .qf .qi{flex:none;width:18px;text-align:center;font-weight:900;color:#ffd200;font-size:17px;text-shadow:0 0 4px rgba(255,210,0,.5)}
 .qf.done .qi{color:var(--good);text-shadow:none}
-.qf .qn{flex:1;min-width:0;font-weight:800;color:#f1c34a;font-size:15.5px;line-height:1.3;font-family:Georgia,"Apple SD Gothic Neo","Noto Serif KR",serif}
+.qf .qn{flex:1;min-width:0;font-weight:800;color:#f1c34a;font-size:15.5px;line-height:1.3;font-family:var(--title)}
 .qf.done .qn{color:var(--mute);text-decoration:line-through}
 .qf.lock .qn{color:#b19a64}
 .qf .qs{flex:none;font-size:12px;color:#7cb8ff;font-weight:700}
@@ -263,7 +263,7 @@ details.qf summary::-webkit-details-marker{display:none}
 .qdone input{width:20px;height:20px;accent-color:var(--gold)}
 
 /* 양피지 퀘스트 상세 */
-.parch{margin:0 8px 10px;padding:16px 16px 14px;border-radius:6px;color:#2b1d0e;background:radial-gradient(ellipse at 30% 20%,#f1dfb4 0%,#e3c78f 55%,#cfae6c 100%);box-shadow:inset 0 0 22px rgba(90,60,20,.45),inset 0 0 0 2px #7a5a2a,0 2px 6px rgba(0,0,0,.5);font-family:"AppleMyungjo","Noto Serif KR","Nanum Myeongjo",Georgia,serif}
+.parch{margin:0 8px 10px;padding:16px 16px 14px;border-radius:6px;color:#2b1d0e;background:radial-gradient(ellipse at 30% 20%,#f1dfb4 0%,#e3c78f 55%,#cfae6c 100%);box-shadow:inset 0 0 22px rgba(90,60,20,.45),inset 0 0 0 2px #7a5a2a,0 2px 6px rgba(0,0,0,.5);font-family:var(--title)}
 .sheet .parch{margin:6px 0 10px}
 .parch h4{margin:0;font-size:21px;font-weight:900;color:#24170a;line-height:1.25}
 .parch .ph{display:flex;flex-direction:column;gap:8px;padding-bottom:10px;border-bottom:1px solid rgba(90,60,20,.35)}
@@ -1544,9 +1544,9 @@ h2.hh small{font-size:13px;color:var(--mute);font-weight:600}
 .qa2>*{flex:none;display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 11px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font-size:12px;color:#cfc6b3;font-family:inherit;cursor:pointer;white-space:nowrap}.qa2 b{color:var(--gold)}
 .scroll2{position:relative;margin:14px 0 0;padding:14px 14px 12px;border-radius:6px 6px 14px 14px;background:linear-gradient(180deg,#f2e2bd,#e3cc98);color:#3b2a14;box-shadow:inset 0 0 0 1px #b8913e,inset 0 0 26px rgba(120,80,20,.35),0 10px 24px rgba(0,0,0,.45)}
 .scroll2::before{content:'';position:absolute;left:-4px;right:-4px;top:-5px;height:8px;border-radius:4px;background:linear-gradient(#8a6a34,#5a4120)}
-.scroll2 .k{font-size:11.5px;font-weight:800;color:#8a4b10}.scroll2 h3{margin:2px 0 0;font-size:21px;font-weight:800;font-family:"Noto Serif KR","AppleMyungjo","Nanum Myeongjo",serif;color:#3b2a14}
+.scroll2 .k{font-size:11.5px;font-weight:800;color:#8a4b10}.scroll2 h3{margin:2px 0 0;font-size:21px;font-weight:800;font-family:var(--title);color:#3b2a14}
 .scroll2 .wh{font-size:12px;color:#6b5330;margin-top:2px}
-.ob4{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;font-family:"Noto Serif KR","AppleMyungjo",serif}
+.ob4{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;font-family:var(--title)}
 .ob4 .m{flex:1;min-width:0;line-height:1.3}.ob4 small{display:block;font-size:11px;color:#7a6440;font-family:-apple-system,"Apple SD Gothic Neo",sans-serif}
 .ob4 .xp{flex:none;font-size:12px;font-weight:800;color:#5c3f9e;font-family:-apple-system,sans-serif}
 .ob4 .cn{flex:none;display:flex;align-items:center;gap:5px}.ob4 .cn button{width:30px;height:30px;border-radius:8px;border:1px solid #a8864a;background:rgba(255,255,255,.35);font-size:16px;color:#5a4120;cursor:pointer}.ob4 .cn b{min-width:44px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums;font-family:-apple-system,sans-serif}
@@ -1981,10 +1981,10 @@ html.fits,html.fits body{overscroll-behavior-y:none}
 .amstl small{color:#bfb39a;font-size:11px}
 .amctl button{border-color:#6b5326;background:linear-gradient(180deg,rgba(38,30,16,.95),rgba(18,14,8,.95));box-shadow:0 2px 8px rgba(0,0,0,.55);transition:transform .12s}
 .amctl button:active{transform:scale(.94)}
-.amctl .amlegb{font:700 17px/1 Georgia,serif}
+.amctl .amlegb{font:700 17px/1 Georgia,var(--title)}
 .amctl .amlegb.on{background:#e0b85a;color:#1a1206}
 /* 지역 이름 */
-.amzn{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;cursor:pointer;z-index:1;color:#f3d58a;font-family:"Gowun Batang","Noto Serif KR","AppleMyungjo",serif;font-weight:700;letter-spacing:.06em;white-space:nowrap;line-height:1.05;
+.amzn{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;cursor:pointer;z-index:1;color:#f3d58a;font-family:var(--title);font-weight:700;letter-spacing:.06em;white-space:nowrap;line-height:1.05;
   text-shadow:0 0 2px #000,0 0 4px #000,0 1px 3px #000,0 0 12px rgba(0,0,0,.8)}
 .amzn span{transition:color .15s}
 .amzn:hover span{color:#fff3c4}
@@ -2025,13 +2025,13 @@ html.fits,html.fits body{overscroll-behavior-y:none}
 .amk.k-mr{border:2px solid #ffd257;box-shadow:0 0 0 2px rgba(0,0,0,.5),0 0 10px rgba(255,210,87,.45)}
 .amk.k-mrd{border:2px solid #7fdc98;background:rgba(14,36,22,.92);box-shadow:0 0 0 2px rgba(0,0,0,.5),0 0 14px rgba(127,220,152,.65)}
 /* 동선 번호: 금화 */
-.amh{background:radial-gradient(circle at 35% 30%,#fff2b3,#ffcf4a 55%,#b47d14);border:2px solid #3a2608;box-shadow:0 0 0 2px rgba(255,210,87,.55),0 3px 8px rgba(0,0,0,.75);font-family:Georgia,serif}
+.amh{background:radial-gradient(circle at 35% 30%,#fff2b3,#ffcf4a 55%,#b47d14);border:2px solid #3a2608;box-shadow:0 0 0 2px rgba(255,210,87,.55),0 3px 8px rgba(0,0,0,.75);font-family:Georgia,var(--title)}
 .amh.sel{background:radial-gradient(circle at 35% 30%,#fff,#ffe9a8);box-shadow:0 0 0 3px #fff,0 0 16px rgba(255,233,168,.9)}
 .amrt{stroke:#ffd257;stroke-width:3.2;stroke-dasharray:2 7;filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 1px #000)}
 /* 범례 */
 .amleg{position:absolute;right:58px;top:auto;bottom:12px;z-index:6;display:none;min-width:220px;padding:10px 12px;border-radius:12px;border:1px solid #6b5326;background:rgba(14,11,6,.94);box-shadow:0 8px 24px rgba(0,0,0,.6)}
 .amleg.on{display:block}
-.amleg b{display:block;font-family:"Gowun Batang","Noto Serif KR",serif;color:#f3d58a;font-size:13.5px;margin-bottom:6px;letter-spacing:.04em}
+.amleg b{display:block;font-family:var(--title);color:#f3d58a;font-size:13.5px;margin-bottom:6px;letter-spacing:.04em}
 .amleg ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .amleg li{display:flex;align-items:center;gap:9px;font-size:12px;color:#e6dcc6}
 .amleg .lgi{position:relative;width:30px;height:30px;flex:none}
@@ -2318,7 +2318,7 @@ button.amh.nx{opacity:.7}
 .rt2.pk{padding:0;gap:0}
 .rt2.pk .rpb{display:flex;align-items:center;gap:8px;flex:1;min-width:0;min-height:52px;height:auto;overflow:visible/* 같은 이름의 진행 막대(.rpb) 규칙이 섞여 긴 템 이름 끝줄이 잘렸음 */;padding:6px 8px;background:none;border:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
 .rt2.pk.on{border-color:#c47a12;background:rgba(255,226,150,.8);box-shadow:0 0 0 2px rgba(196,122,18,.35)}
-.rt2 .rinf{flex:none;width:30px;height:30px;margin-right:8px;border-radius:50%;border:1.5px solid #9a7a45;background:rgba(255,255,255,.55);color:#6b4e1f;font:italic 800 15px Georgia,serif;cursor:pointer}
+.rt2 .rinf{flex:none;width:30px;height:30px;margin-right:8px;border-radius:50%;border:1.5px solid #9a7a45;background:rgba(255,255,255,.55);color:#6b4e1f;font:italic 800 15px Georgia,var(--title);cursor:pointer}
 .rt2 .rb.pk{background:#c47a12}
 /* 「고를 템·추천·못 씀」 표가 템 이름을 덮지 않게 위에 자리 비움 */
 .rt2.pk:has(>.rb) .rpb{padding-top:calc(6px + .8em)}
@@ -2516,7 +2516,7 @@ details.rcpd .src.craft{margin:4px 0}
 .kpb button .pfn{font-style:normal;font-size:11px;font-weight:800;color:#ffd65a;margin-left:3px;font-variant-numeric:tabular-nums}
 .pfw{margin-top:8px}
 .pfh{display:flex;align-items:center;gap:10px}.pfh .pic{width:38px;height:38px;border-radius:8px;border-color:#b8913e}.pfh .m{flex:1;min-width:0;display:flex;flex-direction:column}
-.pfh .m b{font-size:19px;font-weight:800;color:#ffd75a;font-family:"Noto Serif KR","AppleMyungjo","Nanum Myeongjo",serif}.pfh .m small{font-size:12px;color:#a59d8c}
+.pfh .m b{font-size:19px;font-weight:800;color:#ffd75a;font-family:var(--title)}.pfh .m small{font-size:12px;color:#a59d8c}
 .pfbar{position:relative;height:12px;margin:12px 2px 4px;border-radius:7px;background:#0d0b07;box-shadow:inset 0 0 0 1px #4d3c1e}
 .pfbar i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:linear-gradient(#e8c06a,#a8772a);box-shadow:inset 0 1px 0 #fff6}
 .pfbar u{position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:#7a5d27}
@@ -3016,7 +3016,7 @@ h3 .ahx{font-size:11px;font-family:var(--body,inherit)}
 .efsc{padding-left:66px;min-height:120px}
 .efm{position:absolute;left:13px;top:16px;width:42px;height:42px;border-radius:50%;background:#000 center/cover;box-shadow:0 0 0 2px #b8913e,0 2px 6px rgba(60,40,10,.35)}
 .efwhy{margin-top:7px;font-size:12.5px;line-height:1.45;color:#4a3618}.efwhy b{color:#8a4b10}
-.efjq{width:100%;border:0;border-top:1px dashed rgba(90,60,20,.3);background:none;color:inherit;text-align:left;cursor:pointer;font-family:"Noto Serif KR","AppleMyungjo",serif}
+.efjq{width:100%;border:0;border-top:1px dashed rgba(90,60,20,.3);background:none;color:inherit;text-align:left;cursor:pointer;font-family:var(--title)}
 .efjq .efgo{flex:none;align-self:center;font-size:20px;color:#8a6a34;padding-left:4px}
 .efjq.nx .qnm{color:#7a2e08}.efnx{color:#b04a10;font-weight:800}
 .efdn .qnm{font-size:14px;color:#3d6a2a}

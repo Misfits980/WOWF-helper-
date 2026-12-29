@@ -9,7 +9,7 @@
   --gold:#ffd100;--gold2:#c79a3a;--bronze:#8a6a30;--bronze-hi:#e5c47a;--parch:#ecdcb2;--ink:#3b2914;
   --wred:#8f2214;--wred2:#4d0d06;--xp:#9446d6;
   --r:8px;--r2:6px;
-  --title:"Gowun Batang","Apple SD Gothic Neo",serif;
+  --title:"Gowun Batang","Apple SD Gothic Neo","Noto Serif KR","Malgun Gothic",serif;
 }
 html,body{background:#120e09}
 body{
