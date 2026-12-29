@@ -3047,3 +3047,5 @@ x-i.chv.up{transform:rotate(-135deg);margin-bottom:-2px!important}
 @media (min-width:1400px){.dqc2:not(.one){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;align-items:start}
   .wdq .dqz.again{display:flex}.dqc2.one{max-width:none}}
 @media (min-width:1160px){.dgsL>.dqtop{margin:14px 0 0}}
+.dqtop .dpp>summary{position:relative;padding-right:26px}.dqtop .dpp>summary .dqoc{position:absolute;right:4px;top:8px;margin:0}
+@media (max-width:360px){.dqgv>i.ok{display:none}}
