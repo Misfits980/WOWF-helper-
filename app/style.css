@@ -117,7 +117,7 @@ button.row:active{background:var(--panel2)}
 .sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:4px auto 6px}
 .sheet .sh{display:flex;align-items:center;justify-content:space-between;position:sticky;top:-6px;background:var(--bg);padding:6px 0;z-index:2}
 .sheet .sh h2{margin:0;font-size:17px}
-.x{background:var(--panel);border:1px solid var(--line);border-radius:10px;width:36px;height:36px;font-size:18px}
+button.x{background:var(--panel);border:1px solid var(--line);border-radius:10px;width:36px;height:36px;font-size:18px}
 
 /* 퀘스트 */
 .qrow{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
