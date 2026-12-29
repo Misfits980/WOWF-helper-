@@ -61,3 +61,11 @@ Q|shapers-terrace|95925|alliance|60|55|나아갈 길을 그리다||도서관장 
 Q|blackmaw-hold|97173|alliance|59|52|검은아귀 마법||대마법사 티미어 · 알터랙 산맥 15.4, 74.1|0|||0||0
 Q|blackmaw-hold|92344|alliance|55|45|뿌리를 찾아서||마스렌길 베어워커 · 다르나서스 35.4, 8.4|1|||0||0
 Q|blackmaw-hold|97327|alliance|60|55|검은아귀 주머니||에칼 · 아즈샤라 42.0, 38.9|0|||0||0
+Q|sm-library|78676|alliance|35|25|보스카의 눈||비밀 접선 지점 · 은빛소나무 숲 47.1, 71.0|1|277246||0||8
+Q|scholomance|97169|alliance|60|58|다크리버의 위협||엘드룬 스톰브레이커 · 아이언포지 47.1, 13.8|1|||0||64
+Q|dire-maul-west|7507|alliance|60|60|노스트로의 용사냥 개론||노스트로의 용사냥 개론 · 던전 안|0|||0||3
+Q|dire-maul-west|7508|alliance|60|60|쿠엘세라 검 만들기||납작하고 무딘 엘프 검 · 던전 안|1|||0||3
+Q|dire-maul-west|98685|alliance|60|54|결속의 성서||현자 리드로스 · 던전 안|1|||0||0
+Q|stratholme-dead|5464|alliance|60|57|메네실의 선물||메네실의 선물 · 던전 안|1|||0||0
+Q|stratholme-dead|8946|alliance|60|58|생존의 증거||이시다 하몬 · 던전 안|1|||0||0
+Q|upper-blackrock-spire|8996|alliance|60|58|보들리에게 돌아가기||군주 발타라크의 영혼 · 던전 안|1|||0||0

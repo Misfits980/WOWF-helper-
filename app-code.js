@@ -1,4 +1,4 @@
-/* vfd62ca @12/29 13:19 */
+/* vc0c0da @12/29 20:15 */
 const SIM_KO={Moonkin:'조화 · 달빛야수',Bear:'야성 · 곰',Cat:'야성 · 표범',BM:'야수',"MM Weave":'사격',"SV Weave":'생존',Arcane:'비전',Fire:'화염',Default:'보호',"Shadow Testing":'암흑',"Asn Muti":'암살',"Combat SS":'전투',"Subtlety Hemo":'잠행',Testing:'정기',"SM/Ruin":'고통',"Demo (Shadow Brand)":'악마',Destro:'파괴',Arms:'무기',Fury:'분노',Protection:'방어'};
 const PVP=typeof WFH_PV!=='undefined'&&!!WFH_PV;const PVE=true;
 const QA=typeof location!=='undefined'&&/[?&]qa(=|&|$)/.test(location.search);
@@ -11,7 +11,7 @@ const UI2=typeof location!=='undefined'&&/[?&]v2(=|&|$)/.test(location.search);i
 const LSK=k=>QA?'qa_'+k:k;
 const FS_KEY=LSK('wowf_fs'),FS_OPT=[[0.92,'작게'],[1,'보통'],[1.12,'크게'],[1.25,'아주 크게']];function fsGet(){try{return +localStorage.getItem(FS_KEY)||1}catch(e){return 1}}function fsApply(v){document.documentElement.style.setProperty('--fs',String(v));document.documentElement.classList.toggle('fsbig',v>1)}fsApply(fsGet());
 {const m=typeof location!=='undefined'&&/[?&]sat=(\d{1,3})/.exec(location.search);if(m)document.documentElement.style.setProperty('--sat',m[1]+'px')}
-const BUILD='12/29 13:19';
+const BUILD='12/29 20:15';
 'use strict';
 const CL=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
 const CINFO={warrior:['전사','#C79C6E'],paladin:['성기사','#F58CBA'],hunter:['사냥꾼','#ABD473'],rogue:['도적','#FFF569'],priest:['사제','#FFFFFF'],shaman:['주술사','#2a8cff'],mage:['마법사','#69CCF0'],warlock:['흑마법사','#9482C9'],druid:['드루이드','#FF7D0A']};
@@ -133,7 +133,7 @@ const DG=Object.fromEntries(DGS.map(d=>[d.slug,d]));
 D_DQ.split('\n').filter(Boolean).forEach(l=>{const f=l.split('|');const d=DG[f[1]];if(!d)return;
 if(f[0]==='B'){d.bosses=(f[2]||'').split(';').filter(Boolean).map(x=>{const i=x.indexOf('=');return {slug:x.slice(0,i),nm:x.slice(i+1)}});return}
 if(f[3]==='horde')return;
-d.q.push({id:+f[2],side:f[3],lv:+f[4],min:+f[5],nm:f[6],obj:f[7],start:f[8],pre:+f[9]||0,rw:(f[10]||'').split(',').filter(Boolean).map(Number),boss:(f[11]||'').split(';').filter(Boolean),choose:f[12]==='1',kind:f[13],cls:+f[14]||0,ind:f[15]==='1',sin:f[16]||'',xpre:f[17]?f[17].split(',').map(Number):[]})});
+d.q.push({id:+f[2],side:f[3],lv:+f[4],min:+f[5],nm:f[6],obj:f[7],start:f[8],pre:+f[9]||0,rw:(f[10]||'').split(',').filter(Boolean).map(Number),boss:(f[11]||'').split(';').filter(Boolean),choose:f[12]==='1',kind:f[13],cls:+f[14]||0,ind:f[15]==='1',sin:f[16]||'',xpre:f[17]?f[17].split(',').map(Number):[],wg:f[18]||'' })});
 DGS.forEach(d=>d.q.sort((a,b)=>a.lv-b.lv));
 const QGM={};if(typeof D_QGAME!=='undefined')for(const [id,lv,m] of D_QGAME)if(m>0)QGM[id]=m;
 const ROUTE={};{let cur=null,sec=null;for(const l of D_LVL.split('\n')){if(!l)continue;
@@ -904,7 +904,7 @@ const g=sc(it,s,w,c)-base;const empty=!eqIt(c,s);
 if(!best||g>best.g)best={s,g,base,empty}}
 return best}
 const srcSure=s=>!!s&&!(s.k===0&&DG[s.dg]&&DG[s.dg].soon)&&(s.k===0||s.k===1||s.k===5||(s.k===3&&!/미공개/.test(s.label||'')));
-const IT_Q={};DGS.forEach(d=>d.q.forEach(q=>q.rw.forEach(id=>{(IT_Q[id]=IT_Q[id]||[]).push(q.id)})));
+const IT_Q={};DGS.forEach(d=>d.q.forEach(q=>!q.wg&&q.rw.forEach(id=>{(IT_Q[id]=IT_Q[id]||[]).push(q.id)})));
 const srcQid=s=>{const m=(s.href||'').match(/(?:quest=|\/quest\/)(\d+)/);if(m)return +m[1]; const n=QDB&&s.qn?qByName(s.qn):null;if(n&&n.length)return n[0]; if(!QDB&&s.qn&&typeof D_QN!=='undefined'){const i=D_QN[nkey(s.qn)];if(i)return i}return 0};
 let _HQ=null;const hordeQ=q=>(_HQ||(_HQ=new Set(typeof D_HQ!=='undefined'?D_HQ:[]))).has(q);
 let _QX=null;const nolistQ=q=>(_QX||(_QX=new Set(typeof D_QX!=='undefined'?D_QX:[]))).has(q);
@@ -2396,7 +2396,8 @@ const DGLOC={'hall-of-thanes':['아이언포지','40,55'],'ruins-of-lordaeron':[
 'blackmaw-hold':['아즈샤라','38.7,33.4'],'shapers-terrace':['운고로 분화구','48.1,6.1'],'kroldok-stronghold':['강물터','37.5,37.2']};
 
 
-const dqIsDone=(c,q)=>!!((c.dq||{})[q.id]||(c.mq||{})[q.id]);
+const DQ_SAME={7877:7462};
+const dqIsDone=(c,q)=>{const f=i=>(c.dq||{})[i]||(c.mq||{})[i];return !!(f(q.id)||(DQ_SAME[q.id]&&f(DQ_SAME[q.id])))};
 const dgGroupName=ds=>{if(ds.length<2)return ds[0].ko;const a=ds.map(d=>d.ko.split(/[:：(（]/)[0].trim());return a.every(x=>x===a[0])?a[0]:ds[0].ko.replace(/\s*(하층|상층|동쪽|서쪽|북쪽)$/,'')}
 const dqOf=(c,d)=>d.q.filter(q=>q.side!=='horde'&&(!q.cls||(q.cls&(CLS_BIT[c.cls]||0))));
 function dgState(c,d){ const Q=dqOf(c,d).filter(q=>{if(dqIsDone(c,q)||(c.ql||{})[q.id]||!qGone(c,+q.id))return true; const X=QDB&&QDB.get(+q.id);return !!(X&&skOut(c,X)&&!exOut(c,Object.assign({},X,{sk:null})))}); const done=Q.filter(q=>dqIsDone(c,q));const inLog=Q.filter(q=>(c.ql||{})[q.id]&&!dqIsDone(c,q));
@@ -2406,7 +2407,7 @@ const ups=dgUps(c,d).filter(x=>!ownedOf(c,x.it.id)).sort((a,b)=>b.b.g-a.b.g);ret
 const gItemNote=g=>g&&g[3]==='item'?(g[4]&&g[4]!==g[0]?' · '+g[4]+'에게서 얻음':' · 아이템을 주우면 시작'):'';
 const BIGZ=/^(동부 왕국|칼림도어)$/;
 let _ZCT=null;let _ZS=null;
-let _DGQ=null;const dgOfQ=id=>(_DGQ||(_DGQ=new Map(DGS.flatMap(d=>d.q.map(q=>[q.id,d])))) ).get(id);
+let _DGQ=null;const dgOfQ=id=>(_DGQ||(_DGQ=new Map(DGS.flatMap(d=>d.q.filter(q=>!q.wg).map(q=>[q.id,d])))) ).get(id);
 
 
 
@@ -2644,7 +2645,7 @@ if(!o&&!talk&&qt&&qObjAct(qt)){const pl=qTextPlace(qt,zq);o={nm:pl?pl.nm:'퀘스
 return {id,nm:(q&&q.n)||'',lv:(q&&q.lv)||0,z:zq,g:[G[0],G[1]||zq,gxy],r:[R[0],R[1]||zq,rxy],o, rep:repUp&&!o,cnt:wf.filter(x=>x[1]>0)}}
 function mTxt(q){return ((q&&q.m)||1)+'레벨부터'+(q&&q.mEst?' (추정)':'')}
 function preFirst(c,id){const X=QDB&&QDB.get(id);if(!X)return null;const dn=p=>{const P=QDB.get(p);return !P||!qdbOk(c,P)||mqDone(c,P)};
-for(const g0 of [...(X.pre||[]).map(p=>[p]),...(X.pre1&&X.pre1.length?[X.pre1]:[]),...(QPAR[id]!=null&&!(X.pre||[]).includes(QPAR[id])?[[QPAR[id]]]:[])]){ const g=g0.length>1?g0.filter(p=>{const P=QDB.get(p);return !P||qdbOk(c,P)}):g0;if(!g.length||g.some(dn))continue;const P=QDB.get(g.find(p=>QDB.has(p)));if(P)return P}return null}
+for(const g0 of [...(X.pre||[]).map(p=>[p]),...(X.pre1&&X.pre1.length?[X.pre1]:[]),...(QPAR[id]!=null&&!(X.pre||[]).includes(QPAR[id])&&!(qLead(QPAR[id])&&+(QDB.get(QPAR[id])||{}).bc===+id)?[[QPAR[id]]]:[])]){ const g=g0.length>1?g0.filter(p=>{const P=QDB.get(p);return !P||qdbOk(c,P)}):g0;if(!g.length||g.some(dn))continue;const P=QDB.get(g.find(p=>QDB.has(p)));if(P)return P}return null}
 function preHint(c,id){if(!QDB)return '';const D=QDB.get(id);if(!D)return '';const ql=c.ql||{};
 const par=QPAR[id]!=null&&!((QDB.get(QPAR[id])||{}).bc===id&&!(D.pre||[]).length&&!(D.pre1||[]).length)?QPAR[id]:null;
 const P=[...new Set([...(D.pre||[]),...((D.pre1&&D.pre1.length===1)?D.pre1:[]),...(par!=null?[par]:[])])].filter(p=>p!==id);
@@ -3169,8 +3170,9 @@ const efLate=q=>{if((q.lv||0)<58)return false;const i=q.id,z=q.z||'';if(z==='동
 
 
 
-
-function preChain(id,c){if(c)return preChain(id).filter(i=>{const P=QDB&&QDB.get(i);return P&&qdbOk(c,P)});const ch=chainOf(id);if(ch){const i=ch.findIndex(r=>r[6]===id);if(i>0)return ch.slice(0,i).map(r=>r[6]).filter(i=>QDB&&QDB.get(i))}const out=[];let x=id,k=0;while(QPAR[x]!=null&&k++<30){x=QPAR[x];out.unshift(x)}
+function qLead(i){const Y=QDB&&QDB.get(+i);if(!Y||!Y.bc)return false;const N=QDB.get(+Y.bc);return !!(N&&![...(N.pre||[]),...(N.pre1||[])].includes(Y.id))}
+function qOpt(L){const o=new Set();L.forEach((i,n)=>{if(n===L.length-1||!qLead(i)||+QDB.get(+i).bc!==+L[n+1])return;const N=QDB.get(+L[n+1]);if((N.pre||[]).length||(N.pre1||[]).length)o.add(+i);else for(let k=0;k<=n;k++)o.add(+L[k])});return o}
+function preChain(id,c){if(c){const P=preChain(id),o=qOpt([...P,id]);return P.filter(i=>{const X=QDB&&QDB.get(i);return X&&!o.has(+i)&&qdbOk(c,X)})}const ch=chainOf(id);if(ch){const i=ch.findIndex(r=>r[6]===id);if(i>0)return ch.slice(0,i).map(r=>r[6]).filter(i=>QDB&&QDB.get(i))}const out=[];let x=id,k=0;while(QPAR[x]!=null&&k++<30){x=QPAR[x];out.unshift(x)}
 if(!out.length){const X=QDB&&QDB.get(id);const p=X&&((X.pre&&X.pre.length===1&&X.pre[0])||(X.pre1&&X.pre1.length===1&&X.pre1[0]));if(p){out.push(p);let y=p,j=0;while(QPAR[y]!=null&&j++<30){y=QPAR[y];out.unshift(y)}}}
 return out.filter(i=>QDB&&QDB.get(i))}
 
@@ -3178,7 +3180,7 @@ function dqIn(q){return q.sin==='i'||/던전 안|던전 곳곳|\d층/.test(q.sta
 function dqAnc(id){const seen=new Set([id]),out=[];const pc=preChain(id).slice().reverse();let Qd=[];const X=QDB&&QDB.get(id);if(X)Qd=[...(X.pre||[]),...(X.pre1||[])];
 const push=i=>{i=+i;if(!seen.has(i)){seen.add(i);out.push(i);return true}return false};pc.forEach(push);let fr=Qd.filter(push);
 for(let k=0;k<10&&fr.length;k++){const nx=[];fr.forEach(i=>{const Y=QDB&&QDB.get(i);if(Y)[...(Y.pre||[]),...(Y.pre1||[])].forEach(j=>{if(push(j))nx.push(+j)})});fr=nx}return out}
-function dqAfter(d,q,c){if(!q.start||dqIn(q))return null;const by=new Map((c?dqOf(c,d):d.q).map(z=>[+z.id,z]));return [...(q.xpre||[]),...dqAnc(+q.id)].map(i=>by.get(i)).find(z=>z&&z.ind&&+z.id!==+q.id)||null}
+function dqAfter(d,q,c){if(!q.start||dqIn(q))return null;const by=new Map((c?dqOf(c,d):d.q).map(z=>[+z.id,z]));return [...(q.xpre||[]),...dqAnc(+q.id)].map(i=>by.get(i)).find(z=>z&&z.ind&&+z.id!==+q.id&&!qLead(z.id))||null}
 function dqAfDone(c,af){if(!af||dqIsDone(c,af))return true;const X=QDB&&QDB.get(+af.id);return !!(X&&X.ex&&X.ex.some(i=>{const Y=QDB.get(i);return Y&&mqDone(c,Y)}))}
 function dqAft(c,d,q){const af=dqAfter(d,q,c);return af&&!dqAfDone(c,af)?af:null}
 function dqPick(c,d,q){if(dqIsDone(c,q)||(c.ql||{})[q.id]||!q.start||dqIn(q)||qGone(c,+q.id))return false;const X=QDB&&QDB.get(+q.id);if(Math.max(q.min||0,X&&!X.mEst?X.m||0:0)>c.lv)return false;return !dqAft(c,d,q)}
@@ -3187,6 +3189,20 @@ function dqPick(c,d,q){if(dqIsDone(c,q)||(c.ql||{})[q.id]||!q.start||dqIn(q)||qG
 
 
 
+
+
+
+
+
+
+
+
+
+const DQ_SHT={s:['ok','공유돼요'],p:['ok','같이 받기'],n:['no','각자 받기'],u:['','']};
+const DQ_WK=[[96075,'급구: 검은바위 법률 문서',{'upper-blackrock-spire':['사령관 드라키사스','네파리온의 위임장'],'lower-blackrock-spire':['대군주 웜타라크','감독관의 면허증'],'blackrock-depths':['제왕 다그란 타우릿산','브론즈비어드 결혼 계약서']}],
+[96076,'급구: 고대 엘프 골동품',{'dire-maul-east':['칼날바람 알진','지옥덩굴 씨앗'],'dire-maul-west':['왕자 토르텔드린','고대 기념품'],'dire-maul-north':['왕 고르독','대지석 다이아몬드 새끼손가락 반지']}],
+[96087,'급구: 역병 기록',{'scholomance':['암흑스승 간들링','교장의 기록'],'stratholme-dead':['남작 리븐데어','곡물 운송 명령서'],'stratholme-live':['십자군 사령관 다스로한','다스로한의 서신']}],
+[96088,'급구: 티탄 유물',{'temple-of-atal-hakkar':['에라니쿠스의 사령','이세라의 눈물'],'blackmaw-hold':['바록스 블릭후프','자비우스의 징표'],'shapers-terrace':['나나야','프레이야의 인장']}]];
 
 
 
@@ -4904,7 +4920,7 @@ if(a==='dtab'){ui.dtab=k;rerender(true);dtabTop();return}
 if(a==='ddgo'){ ui.dtab='loot';rerender(true);const el=document.getElementById('dd2')||document.querySelector('.ddqi');if(el)window.scrollTo(0,Math.max(0,el.getBoundingClientRect().top+window.scrollY-(topH.h||0)-12));else dtabTop(true);return}
 if(a==='ddx'){ui.ddx=ui.ddx||{};ui.ddx[k]=!ui.ddx[k];rerender(true);return}
 if(a==='ddo'){ui.ddo=ui.ddo||{};ui.ddo[k]=!b.parentElement.classList.contains('on');rerender(true);return}
-if(a==='dqf'){ui.dqf=k;rerender(true);dtabTop();return}
+if(a==='dqf'){ui.dqf=k;rerender(true); const e=document.querySelector('.dqflt');if(e){const t=e.getBoundingClientRect().top,h=(topH.h||0)+8;if(t<h)window.scrollBy(0,t-h)}return}
 if(a==='dqcopy'){const d0=DG[k];if(!c||!d0)return;const t=dqPrepTxt(c,d0);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('복사했어요 · 디스코드·카톡에 붙여 넣으세요')).catch(()=>{prompt('복사해서 쓰세요',t)});return}
 if(a==='lf'){ui.lf=k;rerender(true);return}
 if(a==='legdg'){c.legDg=c.legDg||{};if(c.legDg[k])delete c.legDg[k];else c.legDg[k]=Date.now();save();toast(c.legDg[k]?'✓ 깼음으로 표시했어요':'표시를 지웠어요');rerender(true);return}
@@ -5235,7 +5251,7 @@ if(a==='gcsp'){ui.gcsp=k;ui.gcrk=null;rerender(true);return}
 if(a==='gcrk'){if(k)ui.gcrk=+k;rerender(true);return}
 if(a==='unequip'){delete c.eq[k];save();rerender(true);return}
 });
-document.addEventListener('toggle',e=>{const t=e.target;if(t.classList&&t.classList.contains('qf')){if(t.open)ui.qopen=t.dataset.k;else if(ui.qopen===t.dataset.k)ui.qopen=null}},true);
+document.addEventListener('toggle',e=>{const t=e.target;if(t.classList&&t.classList.contains('qf')){if(t.open){ui.qopen=t.dataset.k;ui.qfin=t.closest('.dqdn')?1:0}else if(ui.qopen===t.dataset.k)ui.qopen=null}},true);
 document.addEventListener('change',e=>{const t=e.target;const f=t.dataset.c;if(!f)return;const c=me();
 if(f==='frsv'||f==='frso'){ui[f]=t.value;ui.frn=12;rerender(true);return}
 if(f==='gcin'&&c){const k=t.dataset.k;const v=String(t.value||'').trim();c.gcIn=c.gcIn||{};if(v==='')delete c.gcIn[k];else if(k==='def')c.gcIn[k]=v.replace(/[^\d.,\s]/g,'');else{ const s2=v.replace(/[,\s]/g,''),n=s2===''?NaN:+s2;if(isFinite(n))c.gcIn[k]=n;else{delete c.gcIn[k];toast('숫자만 넣어 주세요')}}save();rerender(true);return}
@@ -5477,4 +5493,4 @@ document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.datas
 if(/[?&]inbox(=|&|$)/.test(q)||hs){localStorage.setItem(LSK('wfh_repadm'),'1');try{history.replaceState(null,'',location.pathname+q.replace(/([?&])inbox(=[^&#]*)?&?/,'$1').replace(/[?&]$/,'')+(hs?'':location.hash))}catch(e){}
 if(me()&&!ui.onb){jbOpenBox();return}}
 if(jbAdm())setTimeout(()=>jbBoxLoad().then(()=>{jbBadge();const n=jbNewN();if(n&&ui.sheet!=='jbbox')toast('📮 새 제보 '+n+'개 · 맨 아래 제보함에서 봐요')}),2500)}catch(e){}})();
-/*wfh:cb2809ea*/
+/*wfh:cb621309*/

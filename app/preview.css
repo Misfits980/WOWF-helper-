@@ -2968,3 +2968,82 @@ x-i.chv{display:inline-block!important;flex:none!important;width:6px!important;h
 x-i.chv.up{transform:rotate(-135deg);margin-bottom:-2px!important}
 /* PC 던전 지도도: 확대 전에는 한 마리짜리는 점으로 (숫자 1이 지도를 덮었음) */
 @media (min-width:700px){.mapv:not(.zm) .mapw .mgp.n1{min-width:11px;width:11px;height:11px;padding:0;font-size:0;border-radius:50%}}
+/* ===== 던전 퀘스트 목록 (2026-12-29) ===== */
+/* 요약 카드 */
+.dqtop{box-sizing:border-box;margin:0 0 12px;padding:10px 12px;border:6px solid transparent;border-radius:10px;background:var(--wbd) padding-box,var(--wfr) border-box;box-shadow:var(--wsh)}
+.dqth{display:flex;align-items:center;gap:10px}.dqth .ic{width:36px;height:36px;flex:none}
+.dqth .m{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.dqth b{font:700 17px/1.25 var(--title);color:var(--gold)}.dqth small{font-size:12.5px;color:#cdbf9f}
+.dqbar{height:7px;margin:9px 0 0;border-radius:4px;background:#0a0704;box-shadow:inset 0 1px 2px #000,0 0 0 1px #3d2f19;overflow:hidden}
+.dqbar i{display:block;height:100%;background:linear-gradient(180deg,#8fd06a,#4c8a35);border-radius:4px}
+.dqcells{display:flex;gap:0;margin:9px 0 0;border:1px solid #3d2f19;border-radius:6px;background:rgba(0,0,0,.25)}
+.dqcells>span{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px 7px;text-align:center}
+.dqcells>span+span{border-left:1px solid #3d2f19}
+.dqcells b{font:700 20px/1.1 var(--title);color:#e9dcc0}.dqcells small{font-size:12px;line-height:1.25;color:#b8ab8d;word-break:keep-all}
+.dqcells .rdy b{color:#ffe28a}.dqcells .now b{color:#ffd75a}.dqcells .in b{color:#8fc7ff}.dqcells .log b{color:#8fdc8a}.dqcells .aft b{color:#c9b6ff}.dqcells .lv b{color:#ff9e8e}
+.dqret{margin:8px 0 0;font-size:12.5px;color:#9fd0ff}
+.dqtop .dpp{margin:9px 0 0;padding:4px 0 0;border:0;border-top:1px solid #3d2f19;border-radius:0;background:none;box-shadow:none}
+.dqtop .dpp:before,.dqtop .dpp:after{display:none}
+.dqtop .dqsync{margin:7px 0 0;font-size:12px;color:#94b98c}
+/* 거르기 */
+.wsec .dqflt{flex-wrap:wrap;margin:10px 0 0}
+/* 묶음 머리(들어가기 전에 · 던전 안에서) */
+.wdq .dql{margin-bottom:0}
+.wdq .dqlh,.wdq .dql:first-child .dqlh{margin:12px -10px 0}
+.wdq .dqlh b{font:700 15.5px/1.25 var(--title);color:#ffe3a0}.wdq .dqlh small{font-size:12.5px;color:#c3b594}
+.wdq .dql-i .dqlh{background:linear-gradient(90deg,rgba(52,84,122,.5),rgba(52,84,122,.06))}.wdq .dql-i .dqlh b{color:#b5dbff}
+.wdq .dql-a .dqlh{background:linear-gradient(90deg,rgba(84,66,122,.5),rgba(84,66,122,.06))}.wdq .dql-a .dqlh b{color:#d6c8ff}
+.wdq .dqz{margin:12px 2px 6px;padding:0;border:0;align-items:center}.wdq .dqz b{font-size:14px;color:#f0cf74}.wdq .dqz small{font-size:12.5px}
+.wdq .dqz:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(201,160,74,.4),transparent)}
+.wdq .dqz.again{display:none}
+/* 카드 */
+.dqu{margin:0 0 8px;border:1px solid #4a3920;border-radius:7px;background:linear-gradient(180deg,rgba(70,52,26,.34),rgba(38,28,15,.34));box-shadow:0 0 0 1px #000,inset 0 1px 0 rgba(255,220,150,.06);overflow:hidden}
+.dqc2>div>.dqu:first-child{margin-top:10px}
+.dquh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:6px 10px 5px;background:rgba(0,0,0,.28);border-bottom:1px solid #3d2f19}
+.dquh b{font-size:13px;color:#d9c08a}.dquh small{flex:none;font-size:12px;color:#a99c80}
+.dqpre{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;min-height:44px;margin:0;padding:6px 12px 6px 10px;border:0;border-bottom:1px solid #4a3920;background:rgba(214,140,40,.13);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.dqpre .m{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.dqpre b{font-size:13.5px;line-height:1.35;color:#ffc46b;font-weight:700}.dqpre small{display:flex;gap:8px;font-size:12.5px;line-height:1.35;color:#c9b48c}.dqpre small span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dqpre small i{flex:none;margin-left:auto;font-style:normal;color:#e0b368}
+.dqpre .cv,.dqwk .cv{flex:none;width:7px;height:7px;border:solid #d8b46a;border-width:2px 2px 0 0;transform:rotate(45deg)}
+/* 줄 */
+.wdq .dqu details.dqr{margin:0;border:0;border-radius:0;background:none;box-shadow:none;opacity:1}
+.wdq .dqu details.dqr+details.dqr{border-top:1px solid rgba(110,86,46,.45)}
+.wdq .dqu details.dqr[open]{background:rgba(255,210,120,.05)}
+.wdq .dqu details.dqr>summary{display:flex;align-items:flex-start;gap:9px;padding:9px 10px 9px 9px}
+.dqn{position:relative;flex:none;box-sizing:border-box;width:22px;height:22px;margin-top:2px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 13px/1 var(--title);color:#cbb27a;background:#1a130a;border:1px solid #6b5126}
+.dqn.sg{border:0;background:none;border-radius:0}.dqn.sg img.qmk{width:17px;height:17px;margin:0}
+.dqr.nx .dqn:not(.sg){color:#1c1204;background:linear-gradient(180deg,#ffdf7e,#d79a2c);border-color:#ffe9a8}
+.dqr.done .dqn{color:#7fd67a;background:#13200f;border-color:#3c6a33;font-family:inherit}
+.dqr.s-pre .dqn.sg,.dqr.s-aft .dqn.sg,.dqr.s-lv .dqn.sg,.dqr.s-gone .dqn.sg,.dqr.s-sk .dqn.sg{filter:grayscale(1);opacity:.55}
+.dqu.ch .dqr:not(:last-child) .dqn:after{content:"";position:absolute;left:50%;top:22px;width:2px;height:200px;margin-left:-1px;background:#4a3920;z-index:0}
+.dqu.ch .dqr{position:relative;overflow:hidden}.dqu.ch .dqr>.parch{position:relative}
+.wdq .dqr .qn{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0;font:400 13px/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#d8cdb2;text-decoration:none}
+.dqt1{display:flex;align-items:center;gap:2px 7px;min-height:26px}.dqt1>b{flex:0 1 auto;min-width:0;font:700 15.5px/1.35 var(--title);color:#ffd879;overflow-wrap:anywhere}
+.dqt1>b small{display:inline-block;margin-right:6px;font:600 12.5px/1 -apple-system,"Apple SD Gothic Neo",sans-serif;color:#b9a57a}
+.dqr.s-pre .dqt1>b,.dqr.s-aft .dqt1>b,.dqr.s-lv .dqt1>b,.dqr.s-sk .dqt1>b{color:#d0b479}
+.dqr.s-gone .dqt1>b{color:#a5987b}
+.dqr.done .dqt1>b{color:#a5987b;text-decoration:line-through;font-size:14px}
+.dqtd{font-size:13px;line-height:1.42;color:#e4dac2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+.dqtd em{font-style:normal;color:#ffb27a;white-space:nowrap}
+.dqgv{display:flex;align-items:baseline;gap:8px;font-size:12.5px;color:#a99d83;min-width:0}
+.dqgv>span{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dqgv .in{font-weight:600;color:#8fc0ee}
+.dqgv>i{flex:none;font-style:normal;font-size:12px}.dqgv>i.ok{color:#8cc98a}.dqgv>i.no{color:#ff9e8e;font-weight:700}
+.dqs{flex:none;font:600 12px/1.5 -apple-system,"Apple SD Gothic Neo",sans-serif;padding:0 7px;border-radius:4px;color:#cbbd9c;border:1px solid #5a4a2e;background:rgba(0,0,0,.25);white-space:nowrap}
+.dqs.log{color:#9be39b;border-color:#3f7a45;background:rgba(80,180,90,.12)}.dqs.rdy{color:#ffe28a;border-color:#a8802c;background:rgba(255,200,60,.14)}.dqs.lv{color:#ffab9c;border-color:#7a4438}.dqs.ok{color:#8cc98a;border-color:#3c6a33}
+.dqrw{flex:none;display:flex;align-items:center;gap:4px;margin-left:auto}.dqrw .ic{width:24px;height:24px;border-radius:4px;flex:none}
+.dqrw .ic.gd{box-shadow:0 0 0 2px #7ee06f,0 0 7px rgba(120,230,110,.6)}
+.dqrw i{font-style:normal;font-size:12px;color:#a99d83}
+.dqgv>em{flex:none;margin-left:auto;font-style:normal;font-size:12.5px;color:#c7a6ff;white-space:nowrap}
+.dqr.done .dqrw{opacity:.5}
+@media (max-width:480px){.dqs~.dqrw .ic:nth-child(n+3),.dqs~.dqrw i{display:none}}
+.wdq .dqoth>summary{flex-wrap:nowrap}.wdq .dqoth>summary b{flex:none}.wdq .dqoth>summary small{flex:1 1 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wdq .dqr .chev{align-self:center}
+.dqr>.parch{margin:2px 8px 10px}
+.wdq .dqoth .qf{opacity:1}.wdq .dqoth .dqu{opacity:.82}
+/* 매주 의뢰 · 다른 구역 */
+.dqwk{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin:12px 0 0;padding:9px 12px;border:1px solid #57466f;border-radius:8px;background:linear-gradient(180deg,rgba(74,56,104,.4),rgba(34,26,48,.5));box-shadow:0 0 0 1px #000;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.dqwk .ic{width:36px;height:36px;flex:none}.dqwk .m{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;font-size:13px;color:#e6dcf5}
+.dqwk small{font-size:12.5px;color:#b5a8ca}.dqwk b{font:700 15.5px/1.3 var(--title);color:#e2cfff}.dqwk em{font:600 12px/1.4 -apple-system,"Apple SD Gothic Neo",sans-serif;color:#9be39b}
+.dqwg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0}.dqwg small{font-size:12.5px;color:#b8ab8d;margin-right:2px}
+.dqwg button{min-height:36px;padding:0 12px;border:1px solid #6b5126;border-radius:6px;background:linear-gradient(180deg,#2b2115,#1a130b);box-shadow:0 0 0 1px #000,inset 0 1px 0 rgba(255,214,140,.14);color:#e9dcc0;font:600 13px/1 inherit;font-family:inherit;cursor:pointer}.dqwg button b{color:var(--gold);margin-left:3px}
+@media (min-width:1400px){.dqc2:not(.one){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;align-items:start}
+  .wdq .dqz.again{display:flex}.dqc2.one{max-width:none}}
+@media (min-width:1160px){.dgsL>.dqtop{margin:14px 0 0}}

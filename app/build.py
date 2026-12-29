@@ -1501,9 +1501,27 @@ def _dq():
                     and not re.search('[A-Za-z]{3}', g[0]):
                 x, y = (float(v) for v in g[2].split(','))
                 QG[str(o['id'])] = (g[0], g[1], x, y)
+    QL = {}  # 퀘스트 자료의 이름·레벨 — 던전 목록과 퀘스트 탭이 다르게 보이던 것(「검은무쇠 유물」↔「검은무쇠단 유물」, 잃어버린 기념품 57↔55)을 한쪽으로
+    if (Q / 'quests.jsonl').exists():
+        for line in rd(Q / 'quests.jsonl').splitlines():
+            o = json.loads(line)
+            QL[str(o['id'])] = (o.get('n') or '', o.get('lv') or 0, o.get('m') or 0)
     out = []
     for l in base.split('\n'):
         f = l.split('|')
+        if f[0] == 'Q' and f[2] in DQ_FIX['drop']:
+            continue
+        if f[0] == 'Q' and len(f) > 7 and f[2] in QL:
+            n_, lv_, m_ = QL[f[2]]
+            if n_ and not re.search('[A-Za-z]{3}', n_) and f[6] != n_:
+                f[6] = n_
+            if lv_ and lv_ >= m_:
+                f[4] = str(lv_)
+            elif m_ and int(f[4] or 0) < m_:  # 자료 레벨이 최소 레벨보다 낮은 것(락노트의 에일 맥주 1 · 42부터)은 최소 레벨로
+                f[4] = str(m_)
+            l = '|'.join(f)
+        if f[0] == 'Q' and len(f) > 7 and not f[7].strip() and f[2] in DQ_FIX['obj']:
+            f[7] = DQ_FIX['obj'][f[2]]; l = '|'.join(f)
         if f[0] == 'Q' and len(f) > 12 and f[2] in DQ_FIX['choose']:
             f[12] = '1'; l = '|'.join(f)
         if f[0] == 'Q' and len(f) > 8 and f[2] in DQ_FIX['start']:
@@ -1526,6 +1544,10 @@ def _dq():
                     f[12] = '1'
                 l = '|'.join(f)
         out.append(l)
+        if f[0] == 'Q' and f[2] in DQ_FIX['wing']:
+            for sl_ in DQ_FIX['wing'][f[2]]:
+                g_ = f + [''] * (19 - len(f)); g_[1] = sl_; g_[11] = ''; g_[18] = f[1]
+                out.append('|'.join(g_))
     return _dq_inside(_dq_boss('\n'.join(out)))
 
 
@@ -1541,6 +1563,7 @@ def _dq_boss(base):
             g = l.split('|')
             if len(g) > 2:
                 BQ[(g[0], g[1])] = g[2].split(';')
+    BQ.update({k: v.split(';') for k, v in DQ_FIX['boss'].items()})
     BO = {}
     for l in base.split('\n'):
         if l.startswith('B|'):
@@ -1658,7 +1681,6 @@ def _dq_inside(base):
 DQ_FIX = {
     # f[17] 자료에 빠진 앞 단계(쉼표로 여러 개)
     'pre': {
-        '95264': '95262',  # 쇼가 알아야 할 일: 앞 단계 95263이 퀘스트 자료에 없음 — 「비밀 감옥」(알카즈 감옥 안에서 알아내기) 다음, 같은 설리가 줌
     },
     'sin': {},
     # 직업마다 다른 퀘스트(f[14] 직업 비트 = 앱 CLS_BIT: 전사1 성기사2 사냥꾼4 도적8 사제16 주술사64 마법사128 흑마법사256 드루이드1024).
@@ -1677,7 +1699,33 @@ DQ_FIX = {
     # 신규 던전 목록(dungeons-new.txt)에 있지만 받는 곳·종류를 몰라 칸을 정할 수 없어 아직 안 넣는 퀘스트
     'skip': {
         '92067': 1,  # Feeding Time!(검은아귀 요새): 받는 NPC·물건 자료가 어디에도 없음 — 넣으면 「던전 안에서 시작」으로 잘못 보임
-        '95263': 1,  # Somber News(알카즈 감옥): 퀘스트 자료 없음 · 다음 단계 95264는 'pre'로 이미 이어 둠
+    },
+    # 임무 글이 게임 자료에도 비어 있는 퀘스트(f[7]) — 자료의 모을 물건·주는 NPC로 할 일만 짧게(2026-12-29 「던전퀘스트들 다시 정리해줄래?」: 11개가 빈칸이었음)
+    'obj': {
+        '95250': '남작을 처치하고 머리를 얻어 던전 안에 있는 대장에게 가져가세요.',  # Abominable Creatures (warcraft.wiki.gg: Head of the Baron → Captain Truman, 던전 안) — 대장 이름의 한글은 자료에 없음
+        '4295': '검은무쇠 에일 맥주잔을 병사 락노트에게 주세요. 여러 번 줄 수 있어요.',
+        '4083': '별루비·금괴·진은 주괴를 유령의 성배에 바치세요.',
+        '96246': '검은아귀 주머니를 모아 에칼에게 가져가세요.',
+        '1193': '토륨 부품과 냉기 오일로 부서진 함정을 고치세요.',
+        '5525': '고르독 족쇄 열쇠를 찾아 노트 팀블잭을 풀어 주세요.',
+        '7429': '고르독 족쇄 열쇠를 찾아 노트 팀블잭을 풀어 주세요. 여러 번 할 수 있어요.',
+        '5528': '천둥발 크리그에게 말을 걸어 고르독 술을 받으세요.',
+        '5519': '룬무늬 두루마리·튼튼한 가죽·룬문자 실타래·오우거 타닌을 모아 노트 팀블잭에게 주세요.',
+        '5125': '「신념의 메달」을 끝낸 뒤 남작 리븐데어를 처치하고 아우리우스에게 돌아가세요.',
+        '5122': '말로의 금고에서 신념의 메달을 찾아 아우리우스에게 주세요.',
+    },
+    # 여러 던전을 도는 퀘스트: 한 던전에만 올라 있어 다른 날개·던전에선 「이 던전 퀘스트가 없어요」로 보였음 → 목표가 있는 던전마다 같은 줄(f[18] = 원래 던전)
+    #  근거: 퀘스트 자료 목표 몹(1053 록시·헤로드·모그레인·화이트메인 / 1654 고블린 목공 = 죽음의 폐광, 툰드리스 윈드위버 = 어둠의 해안이라 심연은 뺌 / 1740 황혼의망치단 수행사제 = 검은심연의 나락)
+    'boss': {  # 보스 이음표(dungeon-quest-boss.txt)는 도구가 다시 만들어 손으로 더한 줄이 지워지므로 여기에
+        ('95250', 'ruins-of-lordaeron'): 'the-baron', ('1053', 'sm-library'): 'houndmaster-loksey', ('1053', 'sm-armory'): 'herod',
+        ('97169', 'scholomance'): 'death-knight-darkreaver',
+    },
+    # 같은 퀘스트가 번호 둘로 들어 있어 두 번 나오던 것 — 뺀 번호를 끝냈어도 남은 쪽을 끝냄으로(app.js DQ_SAME)
+    'drop': {'7462': 1},  # 셴드랄라의 보물 = 7877(앞 퀘스트 「내면의 광기」의 다음 퀘스트로 적힌 쪽). 임무·주는 NPC·보상이 같음
+    'wing': {
+        '1053': ['sm-library', 'sm-armory'],
+        '1654': ['deadmines'],
+        '1740': ['blackfathom-deeps'],
     },
     'ind': {
         '1139': True,  # 잃어버린 결의의 서판: 결의의 서판은 울다만 안 물건(자료엔 좌표·몹 없음)

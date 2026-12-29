@@ -199,7 +199,6 @@ dpMobToggle
 dpRoutesW
 dpSwitch
 dpTidy
-dqCard
 dqExOther
 dqFirstStep
 dqFlt
@@ -207,7 +206,17 @@ dqFold
 dqFsShort
 dqFsTxt
 dqGuide
+dqNx
 dqList
+dqRow
+dqUnit
+dqUnits
+dqRwIc
+dqTodo
+dqSt
+dqTop
+dqWeek
+dqWings
 dqNow
 dqNpc
 dqOrd
@@ -219,7 +228,6 @@ dqSh
 dqStat
 dqWhere
 dqZoneOf
-dqZones
 drErase
 drStart
 dropLine
