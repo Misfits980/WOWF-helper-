@@ -4711,7 +4711,7 @@ data = '\n'.join([
     'const D_AB=' + js_str('\n'.join(l for l in rd(ROOT / 'data/guides/abilities.txt').split('\n') if l and not l.startswith('# '))) + ';',
     'const D_CLS=' + json.dumps(_cls_lite(slim), ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_CAMP=' + (json.dumps(json.loads(rd(ROOT / 'data/guides/camp.json')), ensure_ascii=False, separators=(',', ':')) if (ROOT / 'data/guides/camp.json').exists() else '{}') + ';',
-    'const D_METH=' + json.dumps({k: v for k, v in _METH.items() if k not in ('src', 'pages')}, ensure_ascii=False, separators=(',', ':')).replace('Brooch of the Wardens', '감시자의 브로치').replace('Secret of the Barrow Deeps', '지하굴의 비밀').replace('Thera Duskwhisper', '테라 더스크위스퍼').replace("Vord'anaar Prison", '보르다나르 감옥') + ';',
+    'const D_METH=' + json.dumps({k: v for k, v in _METH.items() if k not in ('src', 'pages')}, ensure_ascii=False, separators=(',', ':')).replace('Brooch of the Wardens', '감시자의 브로치').replace('「Secret of the Barrow Deeps」를', '「지하굴의 비밀」을').replace('Secret of the Barrow Deeps', '지하굴의 비밀').replace('Thera Duskwhisper', '테라 더스크위스퍼').replace("Vord'anaar Prison", '보르다나르 감옥') + ';',
     # 📘 Method 우두머리 공략(data/guides/method-boss.json, 만드는 곳 /mnt/project-files/wowf-method/tools/method_boss.py) — 자료는 던전 탭에서 따로 받고, 여기엔 어느 던전·레이드에 공략이 있는지(우두머리 수)만 (2026-12-19)
     'const D_MBS=' + json.dumps(_mbs(), ensure_ascii=False, separators=(',', ':')) + ';',
     'const D_DLV=' + (json.dumps(json.loads(rd(ROOT / 'data/guides/deliver.json')), ensure_ascii=False, separators=(',', ':')) if (ROOT / 'data/guides/deliver.json').exists() else '{}') + ';',
@@ -4793,7 +4793,9 @@ if (A / 'preview.css').exists():
     pcss = _norm_css(pcss)
     pcss = re.sub(r'font-size:\s*([\d.]+)px', r'font-size:calc(\1px*var(--fs,1))', pcss)
     pcss = re.sub(r'(font:\s*(?:(?:italic|normal|bold|[1-9]00)\s+)*)([\d.]+)px', r'\1calc(\2px*var(--fs,1))', pcss)
-aver = hashlib.md5((app + css + ver).encode()).hexdigest()[:6]
+# 손으로 고치는 비스 자료(app-more.js로 나감)도 넣음 — 예전엔 비스만 바꾸면 「사이트 업데이트」 시각이 그대로였고, 켜 둔 앱도 새것을 안 받았음 (2026-12-31)
+gver = ''.join(hashlib.md5(rd(ROOT / 'data/guides' / f).encode()).hexdigest() for f in ('method.json', 'wh-bis.json', 'sim-sets.json'))
+aver = hashlib.md5((app + css + ver + gver).encode()).hexdigest()[:6]
 if pcss:
     css = css + '\n' + pcss
 # 화면 아래에 「사이트 업데이트 날짜」를 보여 줌. 내용이 그대로면 예전 날짜를 그대로 둠(자동 갱신 때 괜히 바뀌지 않게)

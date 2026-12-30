@@ -3049,3 +3049,9 @@ x-i.chv.up{transform:rotate(-135deg);margin-bottom:-2px!important}
 @media (min-width:1160px){.dgsL>.dqtop{margin:14px 0 0}}
 .dqtop .dpp>summary{position:relative;padding-right:26px}.dqtop .dpp>summary .dqoc{position:absolute;right:4px;top:8px;margin:0}
 @media (max-width:360px){.dqgv>i.ok{display:none}}
+/* 자잘한 것 (2026-12-31) */
+.nw,.rrh .t span .nw{white-space:nowrap;display:inline}
+.nextln .lvb{padding:0 8px;white-space:nowrap}
+.legend .qlg{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--mute)}
+.sdc h1,.scroll2 h3,.nxr3 b,.hdw b{text-wrap:balance}/* 「근처 (44, / 35)」처럼 좌표 가운데서 끊기던 것 */
+.amP .amhl{z-index:9;pointer-events:none}/* 지금 단계 이름표가 다음 단계 번호에 가려지던 것 */
