@@ -7264,7 +7264,7 @@ function methRaid(c){const R=typeof D_METH!=='undefined'&&D_METH.raid;if(!R||!R.
    특성을 고르면 ① 레이드 우두머리 기준 목표(적중·주문 적중·숙련·방어 숙련 등)와 능력치 순서 = 프리셋, 내 특성이면 지금 값과 「레이드 우두머리 기준 켜기」(c.hitT, 바꿀 것 점수에 씀)
    ② 레이드 전 BiS 부위별 + 얻는 곳 (⭐ 찜 = 로드맵 「부위별 목표 템」, 눌러서 어디서 얻는지) ③ 1페이즈 레이드 템(내 방어구 종류·장신구·무기 · 능력치 미공개가 많아 순위 없음) · T1 증표.
    화면(사용자 2026-12-12 「레이드 보기에 가시성이 불편하네 정리가 안된느낌이야」): 위에 칸 3개(🎯 프리셋 = 적중 지금/목표 · 🛡 BiS = 가진 개수 · 🐉 레이드 템 = 내 것 개수)를 눌러 하나씩 봄(ui.krt).
-   자료: D_METH.bis (Method 직업 가이드 「Stats & BIS Gear」 · 수양 사제·복원 주술사는 Icy Veins) — 만드는 곳 /mnt/project-files/wowf-method/tools/method_bis.py. 다른 직업(친구 것)도 골라 볼 수 있음(ui.rp) */
+   자료: D_METH.bis (Method 직업 가이드 「Stats & BIS Gear」 · 복원 주술사 레이드 표만 Icy Veins) — 만드는 곳 /mnt/project-files/wowf-method/tools/method_bis.py. 다른 직업(친구 것)도 골라 볼 수 있음(ui.rp) */
 /* 캐릭터나 그 캐릭터의 특성이 바뀌면 내 특성으로 돌아감 (2026-12-12 실제 화면 점검) */
 function simBody(c,cls,sp,own,mine){simLoad();if(!SIM)return '<p class="note">'+(DERR.sim?'심스 자료를 못 받았어요 (인터넷 확인)':'심스 자료를 불러오는 중…')+'</p>';
   const L=simOf(cls,sp);if(!L)return '<div class="empty-st"><b>심스에 이 특성 한 벌이 아직 없어요</b><br><small>wowsims 포에버가 회복 드루이드·회복 주술사 계산기를 아직 안 만들었어요. 대신 옆 「BiS」와 「로그 상위권」을 보세요.</small></div>';
@@ -7309,9 +7309,9 @@ function bsSets(c,st,RL,want){const k=c.cls+'/'+c.spec,B=typeof D_METH!=='undefi
   /* 메소드 */
   if(!E)O.method={ok:0,why:'이 특성의 메소드 자료가 아직 없어요'};
   else if(st==='lv')O.method={ok:0,why:'메소드 비스 표는 '+only60};
-  else{const by=E.by||'Method',rb=st==='raid';const rows=rb?E.rb:E.r;
+  else{/* 회복 주술사: 메소드 글의 레이드 표가 비어 있어 레이드만 Icy Veins(E.rbb·rbu), 레이드 전은 메소드 + 둘째 보기(E.x) — 2026-12-31 */const rb=st==='raid',sub=rb&&E.rbb,by=sub||E.by||'Method',u=sub?E.rbu:E.u,X=!rb&&E.x||[];const rows=rb?E.rb:E.r;
     if(!rows||!rows.length)O.method={ok:0,why:by+' 글의 1페이즈 레이드 비스 표가 아직 「작성 중」이에요 · 채워지면 넣을게요',u:E.u,ul:by+' 원문'};
-    else O.method={ok:1,V:[{n:'',eq:bsMeth(rows)}],src:by+' 「'+(rb?'1페이즈 레이드 BiS':(E.tb||'레이드 전 BiS'))+'」 표 · '+(rb&&E.db||E.d)+' 갱신'+(by==='Method'?'':' (메소드에 글이 없어 대신 씀)'),u:E.u,ul:by+' 원문',wish:['bisw',k+(rb?'|rb':'')]}}
+    else O.method={ok:1,V:[{n:X.length?'메소드':'',eq:bsMeth(rows)}].concat(X.map((x,i)=>({n:x.n,eq:bsMeth(x.r),w:'|x'+i,src:x.n+' 「레이드 전 BiS」 표 · '+x.d+' 갱신',u:x.u,ul:x.n+' 원문'}))),note:sub?'메소드 글의 레이드 표가 아직 비어 있어서 '+sub+' 한 벌을 보여 줘요.':'',src:by+' 「'+(rb?'1페이즈 레이드 BiS':(E.tb||'레이드 전 BiS'))+'」 표 · '+(rb&&E.db||E.d)+' 갱신'+(sub||by==='Method'?'':' (메소드에 글이 없어 대신 씀)'),u,ul:by+' 원문',wishF:v=>['bisw',k+(v.w||(rb?'|rb':''))]}}
   /* 와우심스 */
   simLoad();{const L=SIM?simOf(c.cls,c.spec):null;
     if(!SIM)O.sim={ok:0,why:DERR.sim?'심스 자료를 못 받았어요 (인터넷 확인)':'심스 자료를 불러오는 중…'};
@@ -7352,7 +7352,7 @@ function bsIds(c){const k=c.cls+'/'+c.spec;if(BSID&&BSID.k===k)return BSID.s;con
 /* 장비 탭 첫 화면 「비스 2/17」: 비스 창을 열면 나오는 한 벌에서 가진 칸 수 */
 function bsCnt(c){if((c.lv||1)<58)return null;const [st,sv]=bsPick(c);if(st==='lv')return null;const k=c.cls+'/'+c.spec,B=(typeof D_METH!=='undefined'&&D_METH.bis)||{},E=(B.s||{})[k]||{},W=((B.wh||{})[k]||{})[st],M=st==='raid'?E.rb:E.r;const rows=sv==='wh'&&W?bsWh(W):M&&M.length?M:W?bsWh(W):null;if(!rows)return null;const V=bsMeth(rows),A=BSO.filter(sl=>V[sl]);return [A.filter(sl=>bsHave(c,V[sl][0].id)).length,A.length]}
 const bsSrc=t=>String(t||'').replace(/ \d+인 레이드(?= · )/,'');/* 「하이잘 정상 20인 레이드 · 장로 민데렐」 → 「하이잘 정상 · 장로 민데렐」 */
-const bsWh=R=>R.map(r=>[r[0],r[1],r[3]||'',null,'',r[2]]);
+const bsWh=R=>R.map(r=>[r[0],r[1],r[3]||'',null,r[4]||'',r[2]]);
 /* 못 얻는 템의 까닭 (12/29: 로그 상위권·심스에 나오는 호드 보상은 「호드만」) */
 const noGetTx=it=>it.ph!=='x'?'':isHo(it.id)?'호드만 얻어요':'지금 포에버에선 못 얻어요';
 /* 뒤에 붙는 능력치가 무작위인 템(지배자 장화 등): 이 특성은 무엇이 붙은 걸 구하나 — tools/bis-suffix.py (12/29 용현 「그냥 글들만 나오는것들은 다시 만들어줘야해」) */
@@ -7396,8 +7396,8 @@ function bsView(c,RL){const [st,sv]=bsPick(c),O=bsSets(c,st,RL,sv);const sp=spec
       +(showMe?'<p class="rdsh">내가 낀 것</p>'+(me?bsRow(c,{id:me.id}):'<p class="rdnone">비어 있어요</p>'):'')+'</div>'};
   h+='<div class="bsg">'+ALL.map(sl=>{const e=top(sl),it=IT.get(+e.id),x=it?null:bsNm(e.id,e.en),hv=HV(sl);
     return '<button class="bsq'+(hv?' bhv':'')+(sel===sl?' on':'')+'" data-a="bsslot" data-k="'+sl+'" aria-expanded="'+(sel===sl)+'">'+(it?itIcon(it):'<span class="ic q-e" style="background-image:url('+ICO(x.ic||'inv_misc_questionmark')+')"></span>')+'<span class="m"><small>'+LGKO[sl]+(hv?'<i class="bck">가짐</i>':'')+(e.pct?'<i class="pc">'+e.pct+'%</i>':'')+'</small><b class="'+(it?'q'+it.q:'qe')+'">'+esc(it?it.nm:x.nm)+'</b><em>'+esc(bsSrc(e.src&&!it?e.src:it?srcTxt(it,1):x.src||''))+(it&&sfxOf(c,it.id)?'<b class="bsx">'+esc(sfxOf(c,it.id)[0])+'</b>':'')+'</em></span></button>'+(sel===sl?det(sl):'')}).join('')+'</div>';
-  const wish=S.wishF?S.wishF(V):S.wish;if(wish){const ids=[...new Set(Object.values(V.eq).flat().filter(e=>!e.rk||e.rk==='BiS').map(e=>+e.id))]/* 찜하기 동작(bisw·simw)과 같은 목록 — 와우헤드는 등급이 「비스」인 것만 */.filter(id=>IT.get(id)&&IT.get(id).ph!=='x'&&!bsHave(c,id)&&!nowBetter(c,sfxIt(c,IT.get(id)),null,1));const allW=ids.length&&ids.every(id=>isWish(c,id));if(ids.length)h+='<button class="btn sm ghost full bswb" data-a="'+wish[0]+'" data-k="'+esc(wish[1])+'">'+(allW?'찜한 '+ids.length+'개 빼기':'⭐ 지금 것보다 좋은 '+ids.length+'개 전부 찜하기')+'</button>'}
-  return h+none+'<p class="mute src">'+esc(S.src||'')+(S.u?(S.src?' · ':'')+mLink(S.u,(S.ul||'원문')+' ↗'):'')+' · 보기만 하는 칸이라 내 점수와 추천은 안 바뀌어요</p></div>'}
+  const wish=S.wishF?S.wishF(V):S.wish;if(wish){const ids=[...new Set(Object.values(V.eq).flat().filter(e=>(!e.rk||e.rk==='BiS')&&!/얼라이언스는 못 받아요/.test(e.memo||'')).map(e=>+e.id))]/* 찜하기 동작(bisw·simw)과 같은 목록 — 와우헤드는 등급이 「비스」인 것만 */.filter(id=>IT.get(id)&&IT.get(id).ph!=='x'&&!bsHave(c,id)&&!nowBetter(c,sfxIt(c,IT.get(id)),null,1));const allW=ids.length&&ids.every(id=>isWish(c,id));if(ids.length)h+='<button class="btn sm ghost full bswb" data-a="'+wish[0]+'" data-k="'+esc(wish[1])+'">'+(allW?'찜한 '+ids.length+'개 빼기':'⭐ 지금 것보다 좋은 '+ids.length+'개 전부 찜하기')+'</button>'}
+  const F=V.src?V:S;return h+none+'<p class="mute src">'+esc(F.src||'')+(F.u?(F.src?' · ':'')+mLink(F.u,(F.ul||'원문')+' ↗'):'')+' · 보기만 하는 칸이라 내 점수와 추천은 안 바뀌어요</p></div>'}
 function rpKey(c){if(!ui.rp||ui.rp.id!==c.id||ui.rp.s!==c.spec)ui.rp={id:c.id,s:c.spec,k:c.cls+'/'+c.spec};return ui.rp.k}
 const RP_ARM=['천','가죽','사슬','판금'];
 const RP_SLOT8=['머리','어깨','가슴','손목','손','허리','다리','발'];
@@ -7482,7 +7482,7 @@ function raidPrep(c){const B=typeof D_METH!=='undefined'&&D_METH.bis;if(!B||!B.s
     +(own&&need.length?'<button class="btn sm'+(allW?' ghost':'')+' full" data-a="bisw" data-k="'+esc(k)+(vRb?'|rb':'')+'">'+(allW?'BiS 찜 '+need.length+'개 빼기':'⭐ 안 가진 BiS '+need.length+'개 전부 찜하기')+'</button>':own&&ids.length?'<p class="kron">✓ '+(lowN?'이 표에서 지금 것보다 좋은 것이 없어요':'이 표의 BiS를 다 가졌어요')+'</p>':'')+(lowN&&need.length?'<p class="note">지금 낀 것이 더 좋은 '+lowN+'개는 찜하기에서 뺐어요</p>':'')
     +'<p class="note">'+(own?'⭐ 찜하면 로드맵 「부위별 목표 템」에 들어가요 · ':'')+'템을 누르면 어디서 얻는지 나와요</p>'
     +['방어구','목 · 등 · 반지 · 장신구','무기'].map((t,gi)=>{const rs=ER.filter(r=>GI(r[0])===gi);return rs.length?'<h4>'+t+'</h4><ul class="mlist krb">'+rs.map(row).join('')+'</ul>':''}).join('')
-    +'<p class="mute src">'+(vRb?esc(E.by)+' 「1페이즈 레이드 BiS」 표('+esc(String(E.rbt||'').replace(/^.*— */,''))+')':esc(E.by)+' 「'+esc(E.tb||'레이드 전 BiS')+'」 표'+(hasRb?'':' · 1페이즈 레이드 BiS는 글에 아직 「작성 중」이라 채워지면 매주 확인 때 넣어요'))+' · 영어 이름은 아직 한글 이름을 못 찾은 것 · '+mLink(E.u,E.by+' 원문')+'</p>';
+    +'<p class="mute src">'+(vRb?esc(E.rbb||E.by)+' 「1페이즈 레이드 BiS」 표('+esc(String(E.rbt||'').replace(/^.*— */,''))+')':esc(E.by)+' 「'+esc(E.tb||'레이드 전 BiS')+'」 표'+(hasRb?'':' · 1페이즈 레이드 BiS는 글에 아직 「작성 중」이라 채워지면 매주 확인 때 넣어요'))+' · 영어 이름은 아직 한글 이름을 못 찾은 것 · '+(vRb&&E.rbu?mLink(E.rbu,E.rbb+' 원문'):mLink(E.u,E.by+' 원문'))+'</p>';
   const bv=own?got+' / '+ids.length+' 가짐':ER.length+'칸';
   const tb0=['p','b','l','t','s'].includes(ui.krt)?ui.krt:'p';
   /* ③ 1페이즈 레이드 템 — 던전 탭과 같은 보기(raidLoot) */
@@ -10671,7 +10671,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='simi'){const [k0,i0]=k.split('|');ui.simi={k:k0,i:+i0||0};rerender(true);return}
   if(a==='simw'){const [k0,i0]=k.split('|');const S=SIM&&SIM.s[k0]&&SIM.s[k0][+i0];if(!S)return;const hv=id=>Object.values(c.eq||{}).includes(id)||!!ownedOf(c,id);const need=[...new Set(S.e.map(x=>x[1]).filter(id=>IT.get(id)&&IT.get(id).ph!=='x'&&!hv(id)&&!(k0===c.cls+'/'+c.spec&&nowBetter(c,sfxIt(c,IT.get(id)),null,1))))];c.wish=c.wish||[];
     if(need.every(id=>c.wish.includes(id)))c.wish=c.wish.filter(id=>!need.includes(id));else need.forEach(id=>{if(!c.wish.includes(id))c.wish.push(id)});save();rerender(true);return}
-  if(a==='bisw'){const [bk,bw]=k.split('|');const WR=bw&&bw.slice(0,2)==='sc'?((((D_METH.bis||{}).sc||{})[bk]||[])[+bw.slice(2)]||{e:[]}).e:bw&&bw.slice(0,2)==='wh'?((((D_METH.bis||{}).wh||{})[bk]||{})[bw.slice(2)]||[]).filter(r=>r[2]==='BiS'):null;const E=WR||(D_METH.bis&&D_METH.bis.s[bk]);if(!E)return;const hv=id=>Object.values(c.eq||{}).includes(id)||!!ownedOf(c,id);const need=(WR||(bw==='rb'&&E.rb?E.rb:E.r)).filter(r=>!/얼라이언스는 못 받아요/.test(r[4]||'')).map(r=>r[1]).filter(id=>id&&IT.get(id)&&!hv(id)&&!(bk===c.cls+'/'+c.spec&&nowBetter(c,sfxIt(c,IT.get(id)),null,1)));c.wish=c.wish||[];
+  if(a==='bisw'){const [bk,bw]=k.split('|');const WR=bw&&bw.slice(0,2)==='sc'?((((D_METH.bis||{}).sc||{})[bk]||[])[+bw.slice(2)]||{e:[]}).e:bw&&bw.slice(0,2)==='wh'?((((D_METH.bis||{}).wh||{})[bk]||{})[bw.slice(2)]||[]).filter(r=>r[2]==='BiS'):null;const E=WR||(D_METH.bis&&D_METH.bis.s[bk]);if(!E)return;const hv=id=>Object.values(c.eq||{}).includes(id)||!!ownedOf(c,id);const need=(WR||(bw==='rb'&&E.rb?E.rb:bw&&bw[0]==='x'&&(E.x||[])[+bw.slice(1)]?E.x[+bw.slice(1)].r:E.r)).filter(r=>!/얼라이언스는 못 받아요/.test(r[4]||'')).map(r=>r[1]).filter(id=>id&&IT.get(id)&&!hv(id)&&!(bk===c.cls+'/'+c.spec&&nowBetter(c,sfxIt(c,IT.get(id)),null,1)));c.wish=c.wish||[];
     if(need.every(id=>c.wish.includes(id))){c.wish=c.wish.filter(id=>!need.includes(id));toast('BiS 찜 '+need.length+'개를 뺐어요')}else{const add=need.filter(id=>!c.wish.includes(id));c.wish.push(...add);toast('⭐ BiS '+add.length+'개 찜했어요 · 로드맵 「부위별 목표 템」에 들어가요')}save();rerender(true);return}
   if(a==='hitt'){c.hitT=k==='boss'?'boss':'mob';save();rerender(true);return}
   if(a==='unkok'){c.mq=c.mq||{};const id=+k,was=c.mq[id];const X=QDB&&QDB.get(id);c.mq[id]=1;if(c.unkL)delete c.unkL[id];save();toastUndo('「'+((X&&X.n)||'')+'」 끝냄으로 표시 · 이어지는 퀘스트를 단계에 넣었어요',()=>{const cc=me();if(!cc)return;if(was)cc.mq[id]=was;else delete cc.mq[id];save();rerender(true)});rerender(true);return}

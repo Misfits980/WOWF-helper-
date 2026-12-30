@@ -3622,7 +3622,7 @@ if (Q / 'item-src-fix.txt').exists():
         _f = _l.split('|')
         _r = _fx.get(int(_f[0])) if _f[0].isdigit() else None
         if not _r or len(_f) < 10: continue
-        if _r[1] and not _f[7]:
+        if _r[1] and (not _f[7] or all(z.isdigit() and '얻는 곳 미공개' in _sl[int(z)] for z in _f[7].split(';'))):   # 「얻는 곳 미공개」도 빈 것으로 침 (2026-12-31)
             if _r[1] not in _sl: _sl.append(_r[1])
             _f[7] = str(_sl.index(_r[1])); _nf += 1
         if _r[0]: _f[9] = 'x'

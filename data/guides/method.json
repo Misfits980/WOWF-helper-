@@ -1,6 +1,6 @@
 {
  "_": "Method(method.gg) 와우 포에버 가이드를 우리 말로 정리 — 원문 복사 없이 사실만, 항목마다 Method 링크. 2026-12-11 읽음. 고칠 때는 /mnt/project-files/wowf-method/tools/make_method.py 로 다시 만듦. 매주 확인: pages 의 날짜와 Method 「Last Updated」 비교",
- "read": "2026-12-30",
+ "read": "2026-12-31",
  "pages": [
   [
    "hub",
@@ -306,13 +306,13 @@
    "bis/rogue/assassination",
    "rogue/assassination 능력치·BiS",
    "https://www.method.gg/wow-forever/class-guides/assassination-rogue/bis-gear-and-stats",
-   "2026-12-10"
+   "2026-12-30"
   ],
   [
    "bis/rogue/combat",
    "rogue/combat 능력치·BiS",
    "https://www.method.gg/wow-forever/class-guides/combat-rogue/bis-gear-and-stats",
-   "2026-12-10"
+   "2026-12-30"
   ],
   [
    "bis/rogue/subtlety",
@@ -334,15 +334,15 @@
   ],
   [
    "bis/shaman/restoration",
-   "shaman/restoration BiS (Icy Veins — Method 대신)",
-   "https://www.icy-veins.com/wow-forever/restoration-shaman-healer-pve-gear-best-in-slot",
-   "2026-11-23"
+   "shaman/restoration 능력치·BiS",
+   "https://www.method.gg/wow-forever/class-guides/restoration-shaman/bis-gear-and-stats",
+   "2026-12-03"
   ],
   [
-   "bis/shaman/restoration/stat",
-   "shaman/restoration 능력치 (Icy Veins)",
-   "https://www.icy-veins.com/wow-forever/restoration-shaman-healer-pve-stat-priority",
-   "2026-11-04"
+   "bis/shaman/restoration/icy",
+   "shaman/restoration 레이드·레이드 전 BiS (Icy Veins, 둘째 보기)",
+   "https://www.icy-veins.com/wow-forever/restoration-shaman-healer-pve-gear-best-in-slot",
+   "2026-12-28"
   ],
   [
    "bis/warlock/affliction",
@@ -9972,7 +9972,7 @@
    },
    "rogue/assassination": {
     "u": "https://www.method.gg/wow-forever/class-guides/assassination-rogue/bis-gear-and-stats",
-    "d": "2026-12-10",
+    "d": "2026-12-30",
     "by": "Method",
     "p": "무기 공격력 > 적중·숙련 > 민첩 > 치명타 > 힘 > 체력",
     "g": {
@@ -10090,11 +10090,122 @@
      "Method 글엔 적중·숙련 숫자가 없어요 — 앱 기준 적중 8%, 숙련 6.5%"
     ],
     "tb": "레이드 전 BiS",
-    "wip": 1
+    "wip": 0,
+    "rb": [
+     [
+      "머리",
+      278488,
+      "Thaloruun, Crown of the Wild King",
+      "하이잘 정상 · 야생왕"
+     ],
+     [
+      "목",
+      279498,
+      "Locket of Forbidden Love",
+      "지하굴 · 라부스와 달리사"
+     ],
+     [
+      "어깨",
+      280876,
+      "Grimstitch Spaulders",
+      "하이잘 정상 · 귀신 들린 카스리스",
+      "T1 증표 「Corrupted Pauldrons of the Sentinel」로 바꿔요"
+     ],
+     [
+      "등",
+      18204,
+      "Eskhandar's Pelt",
+      "지하굴 · 한기포효"
+     ],
+     [
+      "가슴",
+      280879,
+      "Grimstitch Chestpiece",
+      "하이잘 정상 · 야생왕",
+      "T1 증표 「Corrupted Chestguard of the Sentinel」로 바꿔요"
+     ],
+     [
+      "손목",
+      278977,
+      "Nightwarden Bindings",
+      "지하굴 · 소냐 다크할로우"
+     ],
+     [
+      "손",
+      280875,
+      "Grimstitch Gloves",
+      "지하굴 · 라부스와 달리사",
+      "T1 증표 「Corrupted Gloves of the Sentinel」로 바꿔요"
+     ],
+     [
+      "허리",
+      278308,
+      "Moonsplitter Cord",
+      "하이잘 정상 · 아나라 칠윈드"
+     ],
+     [
+      "다리",
+      280872,
+      "Grimstitch Pants",
+      "지하굴 · 소냐 다크할로우",
+      "T1 증표 「Corrupted Leggings of the Sentinel」로 바꿔요"
+     ],
+     [
+      "발",
+      280878,
+      "Grimstitch Boots",
+      "하이잘 정상 · 추적자 스틸윈드",
+      "T1 증표 「Corrupted Boots of the Sentinel」로 바꿔요"
+     ],
+     [
+      "반지",
+      280212,
+      "Band of Fallen Ambition",
+      "하이잘 정상 · 야생왕"
+     ],
+     [
+      "반지",
+      278945,
+      "The Uncertain Circle",
+      "지하굴 · 델리나르 송우드"
+     ],
+     [
+      "장신구",
+      19289,
+      "Darkmoon Card: Maelstrom",
+      "다크문 축제 · 정령 카드 묶음"
+     ],
+     [
+      "장신구",
+      22321,
+      "Heart of Wyrmthalak",
+      "검은바위 첨탑 하층 · 대군주 웜타라크"
+     ],
+     [
+      "주장비",
+      278461,
+      "Secare'alas, Edge of Shattering Skies",
+      "하이잘 정상 · 꿈결속자 니투스"
+     ],
+     [
+      "보조장비",
+      12590,
+      "Felstriker",
+      "검은바위 첨탑 상층 · 대족장 렌드 블랙핸드"
+     ],
+     [
+      "원거리",
+      278260,
+      "Wraithfang Knives",
+      "하이잘 정상 · 잃어버린 시간의 대대"
+     ]
+    ],
+    "rbt": "Raid BIS Gear Loadout (Phase 1 raid) — Method 12/30",
+    "db": "2026-12-30"
    },
    "rogue/combat": {
     "u": "https://www.method.gg/wow-forever/class-guides/combat-rogue/bis-gear-and-stats",
-    "d": "2026-12-10",
+    "d": "2026-12-30",
     "by": "Method",
     "p": "무기 공격력 > 적중·숙련 > 민첩 > 치명타 > 힘 > 체력",
     "g": {
@@ -10212,7 +10323,118 @@
      "Method 글엔 적중·숙련 숫자가 없어요 — 앱 기준 적중 8%, 숙련 6.5%"
     ],
     "tb": "레이드 전 BiS",
-    "wip": 1
+    "wip": 0,
+    "rb": [
+     [
+      "머리",
+      278488,
+      "Thaloruun, Crown of the Wild King",
+      "하이잘 정상 · 야생왕"
+     ],
+     [
+      "목",
+      279498,
+      "Locket of Forbidden Love",
+      "지하굴 · 라부스와 달리사"
+     ],
+     [
+      "어깨",
+      280876,
+      "Grimstitch Spaulders",
+      "하이잘 정상 · 귀신 들린 카스리스",
+      "T1 증표 「Corrupted Pauldrons of the Sentinel」로 바꿔요"
+     ],
+     [
+      "등",
+      18204,
+      "Eskhandar's Pelt",
+      "지하굴 · 한기포효"
+     ],
+     [
+      "가슴",
+      280879,
+      "Grimstitch Chestpiece",
+      "하이잘 정상 · 야생왕",
+      "T1 증표 「Corrupted Chestguard of the Sentinel」로 바꿔요"
+     ],
+     [
+      "손목",
+      278977,
+      "Nightwarden Bindings",
+      "지하굴 · 소냐 다크할로우"
+     ],
+     [
+      "손",
+      280875,
+      "Grimstitch Gloves",
+      "지하굴 · 라부스와 달리사",
+      "T1 증표 「Corrupted Gloves of the Sentinel」로 바꿔요"
+     ],
+     [
+      "허리",
+      278308,
+      "Moonsplitter Cord",
+      "하이잘 정상 · 아나라 칠윈드"
+     ],
+     [
+      "다리",
+      280872,
+      "Grimstitch Pants",
+      "지하굴 · 소냐 다크할로우",
+      "T1 증표 「Corrupted Leggings of the Sentinel」로 바꿔요"
+     ],
+     [
+      "발",
+      280878,
+      "Grimstitch Boots",
+      "하이잘 정상 · 추적자 스틸윈드",
+      "T1 증표 「Corrupted Boots of the Sentinel」로 바꿔요"
+     ],
+     [
+      "반지",
+      280212,
+      "Band of Fallen Ambition",
+      "하이잘 정상 · 야생왕"
+     ],
+     [
+      "반지",
+      278945,
+      "The Uncertain Circle",
+      "지하굴 · 델리나르 송우드"
+     ],
+     [
+      "장신구",
+      22321,
+      "Heart of Wyrmthalak",
+      "검은바위 첨탑 하층 · 대군주 웜타라크"
+     ],
+     [
+      "장신구",
+      19289,
+      "Darkmoon Card: Maelstrom",
+      "다크문 축제 · 정령 카드 묶음"
+     ],
+     [
+      "주장비",
+      17068,
+      "Deathbringer",
+      "오닉시아의 둥지 · 오닉시아"
+     ],
+     [
+      "보조장비",
+      278218,
+      "Rumination",
+      "하이잘 정상 · 잃어버린 시간의 대대"
+     ],
+     [
+      "원거리",
+      278260,
+      "Wraithfang Knives",
+      "하이잘 정상 · 잃어버린 시간의 대대"
+     ]
+    ],
+    "rbt": "Raid BIS Gear Loadout (Phase 1 raid) — Method 12/30",
+    "db": "2026-12-30"
    },
    "rogue/subtlety": {
     "u": "https://www.method.gg/wow-forever/class-guides/subtlety-rogue/bis-gear-and-stats",
@@ -10566,10 +10788,10 @@
     "wip": 1
    },
    "shaman/restoration": {
-    "u": "https://www.icy-veins.com/wow-forever/restoration-shaman-healer-pve-gear-best-in-slot",
-    "d": "2026-11-23",
-    "by": "Icy Veins",
-    "p": "치유량 > 치명타 > 지능 > 정신력 > 5초당 마나",
+    "u": "https://www.method.gg/wow-forever/class-guides/restoration-shaman/bis-gear-and-stats",
+    "d": "2026-12-03",
+    "by": "Method",
+    "p": "치유량 > 치명타 > 지능 > 5초당 마나 > 정신력",
     "g": {},
     "r": [
      [
@@ -10579,34 +10801,16 @@
       "가죽세공"
      ],
      [
-      "어깨",
-      274222,
-      "Premier Linkmail Pauldrons",
-      "PvP 명예 계급 장비"
-     ],
-     [
-      "손",
-      12554,
-      "Hands of the Exalted Herald",
-      "검은바위 나락 · 제왕 다그란 타우릿산"
-     ],
-     [
       "목",
-      18723,
-      "Animated Chain Necklace",
-      "스트라솔름 · 먹보 람스타인"
-     ],
-     [
-      "허리",
-      14553,
-      "Sash of Mercy",
+      1443,
+      "Jeweled Amulet of Cainwyn",
       "월드 드랍 (경매장)"
      ],
      [
-      "다리",
-      18386,
-      "Padre's Trousers",
-      "혈투의 전장 서쪽 · 일샨나 레이븐오크"
+      "어깨",
+      227011,
+      "Mantle of the Five Thunders",
+      "T0.5 퀘스트"
      ],
      [
       "등",
@@ -10615,22 +10819,40 @@
       "가죽세공"
      ],
      [
-      "발",
-      274217,
-      "Premier Linkmail Walkers",
-      "PvP 명예 계급 장비"
-     ],
-     [
       "가슴",
-      13346,
-      "Robes of the Exalted",
-      "스트라솔름 · 남작 리븐데어"
+      227016,
+      "Tunic of the Five Thunders",
+      "T0.5 퀘스트"
      ],
      [
-      "반지",
-      16058,
-      "Fordring's Seal",
-      "퀘스트 「In Dreams」 · 서부 역병지대"
+      "손목",
+      227009,
+      "Bracers of the Five Thunders",
+      "T0.5 퀘스트"
+     ],
+     [
+      "손",
+      227014,
+      "Grasp of the Five Thunders",
+      "T0.5 퀘스트"
+     ],
+     [
+      "허리",
+      227010,
+      "Sash of the Five Thunders",
+      "T0.5 퀘스트"
+     ],
+     [
+      "다리",
+      12945,
+      "Legplates of the Chromatic Defier",
+      "퀘스트"
+     ],
+     [
+      "발",
+      227015,
+      "Greaves of the Five Thunders",
+      "T0.5 퀘스트"
      ],
      [
       "반지",
@@ -10639,22 +10861,22 @@
       "스트라솔름 · 십자군사령관 다스로한"
      ],
      [
+      "반지",
+      16058,
+      "Fordring's Seal",
+      "퀘스트 「In Dreams」 · 서부 역병지대"
+     ],
+     [
+      "장신구",
+      11832,
+      "Burst of Knowledge",
+      "검은바위 나락 · 사자 화염채찍"
+     ],
+     [
       "장신구",
       272439,
       "Serenity Field",
-      "픽스 시직스 상인 (녹슨 언더마인 레알)"
-     ],
-     [
-      "손목",
-      13969,
-      "Loomguard Armbraces",
-      "스칼로맨스 · 사자 키르토노스"
-     ],
-     [
-      "장신구",
-      11819,
-      "Second Wind",
-      "검은바위 나락 · 골렘 군주 아젤마크"
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 125개"
      ],
      [
       "주장비",
@@ -10666,7 +10888,107 @@
       "보조장비",
       19312,
       "Lei of the Lifegiver",
-      "스톰파이크 경비대 확고한 동맹"
+      "알터랙 계곡 평판(스톰파이크 경비대) 확고한 동맹"
+     ],
+     [
+      "토템",
+      22345,
+      "Totem of Tides",
+      "혈투의 전장 동쪽 · 이살리엔"
+     ]
+    ],
+    "tb": "레이드 전 BiS",
+    "wip": 1,
+    "rb": [
+     [
+      "머리",
+      278940,
+      "Circlet of Preserved Moments",
+      "지하굴 · 델리나르 송우드"
+     ],
+     [
+      "목",
+      278913,
+      "Umbrinoth's Heart",
+      "지하굴 · 움브리노스"
+     ],
+     [
+      "어깨",
+      278481,
+      "Final Bloom Spaulders",
+      "하이잘 정상 · 야생왕"
+     ],
+     [
+      "등",
+      278317,
+      "Shroud of Vitality",
+      "하이잘 정상 · 장로 민데렐"
+     ],
+     [
+      "가슴",
+      278422,
+      "Gloomhide Chestguard",
+      "하이잘 정상 · 늙은 암울잠복자"
+     ],
+     [
+      "손목",
+      278505,
+      "Shackles of Lost Sisters",
+      "하이잘 정상 · 귀신 들린 카스리스"
+     ],
+     [
+      "손",
+      278947,
+      "Hands of the Ancestors",
+      "지하굴 · 장로 얽힌발톱"
+     ],
+     [
+      "허리",
+      278272,
+      "Belt of Restorative Gales",
+      "하이잘 정상 · 실베스트리스 더스크송"
+     ],
+     [
+      "다리",
+      278408,
+      "Chaps of Faded Reverie",
+      "하이잘 정상 · 가시 의회"
+     ],
+     [
+      "발",
+      278522,
+      "Footpads of the Sisterhood",
+      "하이잘 정상 · 가시 의회"
+     ],
+     [
+      "반지",
+      278498,
+      "Astraea's Promise",
+      "하이잘 정상 · 잃어버린 시간의 대대"
+     ],
+     [
+      "반지",
+      275983,
+      "Warden's Signet of Resolve",
+      "감시자 확고한 동맹"
+     ],
+     [
+      "장신구",
+      272439,
+      "Serenity Field",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 125개"
+     ],
+     [
+      "장신구",
+      11819,
+      "Second Wind",
+      "검은바위 나락 · 골렘 군주 아젤마크"
+     ],
+     [
+      "양손",
+      278664,
+      "Gallowsbough",
+      "지하굴 · 공포직공 칼리스"
      ],
      [
       "토템",
@@ -10675,13 +10997,121 @@
       "마법부여"
      ]
     ],
-    "u2": "https://www.icy-veins.com/wow-forever/restoration-shaman-healer-pve-stat-priority",
-    "d2": "2026-11-04",
-    "n": [
-     "Icy Veins 글은 순위를 따로 매기지 않아요 — 글에 적힌 순서예요"
-    ],
-    "tb": "레이드 전 BiS",
-    "wip": 1
+    "rbt": "Full Raid Best in Slot — Icy Veins 12/28",
+    "db": "2026-12-28",
+    "rbb": "Icy Veins",
+    "rbu": "https://www.icy-veins.com/wow-forever/restoration-shaman-healer-pve-gear-best-in-slot",
+    "x": [
+     {
+      "n": "Icy Veins",
+      "u": "https://www.icy-veins.com/wow-forever/restoration-shaman-healer-pve-gear-best-in-slot",
+      "d": "2026-12-28",
+      "r": [
+       [
+        "머리",
+        252561,
+        "Living Crown",
+        "가죽세공"
+       ],
+       [
+        "어깨",
+        274222,
+        "Premier Linkmail Pauldrons",
+        "PvP 명예 계급 장비"
+       ],
+       [
+        "손",
+        12554,
+        "Hands of the Exalted Herald",
+        "검은바위 나락 · 제왕 다그란 타우릿산"
+       ],
+       [
+        "목",
+        18723,
+        "Animated Chain Necklace",
+        "스트라솔름 · 먹보 람스타인"
+       ],
+       [
+        "허리",
+        14553,
+        "Sash of Mercy",
+        "월드 드랍 (경매장)"
+       ],
+       [
+        "다리",
+        18386,
+        "Padre's Trousers",
+        "혈투의 전장 서쪽 · 일샨나 레이븐오크"
+       ],
+       [
+        "등",
+        18510,
+        "Hide of the Wild",
+        "가죽세공"
+       ],
+       [
+        "발",
+        274217,
+        "Premier Linkmail Walkers",
+        "PvP 명예 계급 장비"
+       ],
+       [
+        "가슴",
+        13346,
+        "Robes of the Exalted",
+        "스트라솔름 · 남작 리븐데어"
+       ],
+       [
+        "반지",
+        16058,
+        "Fordring's Seal",
+        "퀘스트 「In Dreams」 · 서부 역병지대"
+       ],
+       [
+        "반지",
+        22334,
+        "Band of Mending",
+        "스트라솔름 · 십자군사령관 다스로한"
+       ],
+       [
+        "장신구",
+        272439,
+        "Serenity Field",
+        "픽스 시직스 상인 (녹슨 언더마인 레알)"
+       ],
+       [
+        "손목",
+        13969,
+        "Loomguard Armbraces",
+        "스칼로맨스 · 사자 키르토노스"
+       ],
+       [
+        "장신구",
+        11819,
+        "Second Wind",
+        "검은바위 나락 · 골렘 군주 아젤마크"
+       ],
+       [
+        "주장비",
+        13360,
+        "Gift of the Elven Magi",
+        "스트라솔름 · 십자군사령관 다스로한"
+       ],
+       [
+        "보조장비",
+        19312,
+        "Lei of the Lifegiver",
+        "스톰파이크 경비대 확고한 동맹"
+       ],
+       [
+        "토템",
+        249398,
+        "Polished Driftwood Icon",
+        "마법부여"
+       ]
+      ]
+     }
+    ]
    },
    "warlock/affliction": {
     "u": "https://www.method.gg/wow-forever/class-guides/affliction-warlock/bis-gear-and-stats",
