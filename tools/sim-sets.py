@@ -86,6 +86,10 @@ WR = 'warrior/dps/gear_sets/'; WP = 'warrior/protection/gear_sets/'
 F += [('warrior/arms', WR + 'prebis_arms', '레이드 전', 'pre'), ('warrior/arms', WR + 'bis_arms', '레이드', 'raid'), ('warrior/fury', WR + 'prebis_fury', '레이드 전', 'pre'), ('warrior/fury', WR + 'bis_fury', '레이드', 'raid'),
       ('warrior/fury', WR + 'prebis_fury_2h', '레이드 전 · 양손', 'pre'), ('warrior/fury', WR + 'bis_fury_2h', '레이드 · 양손', 'raid'), ('warrior/protection', WP + 'prebis_balanced', '레이드 전 · 균형', 'pre'), ('warrior/protection', WP + 'prebis_offensive', '레이드 전 · 위협', 'pre'),
       ('warrior/protection', WP + 'bis_balanced', '레이드 · 균형', 'raid'), ('warrior/protection', WP + 'bis_offensive', '레이드 · 위협', 'raid')]
+# 와우심스 12/29: 징벌 「P1 Realistic」 두 벌 — 심판 T1 5조각 + 아이템 레벨 72까지 + 우두머리마다 많아야 두 개
+RP = 'paladin/retribution/gear_sets/p1_realistic_'
+F += [('paladin/retribution', RP + 'unsealed_wrath', '레이드 · 구하기 쉬운 것', 'raid'), ('paladin/retribution', RP + 'holy_shock', '레이드 · 신성 충격 · 구하기 쉬운 것', 'raid')]
+DSC['p1_realistic_unsealed_wrath'] = DSC['p1_realistic_holy_shock'] = '심판 세트 5조각에, 한 우두머리에서 많아야 두 개만 고른 한 벌이에요. 아이템 레벨 72까지만 넣었어요.'
 DSC['prebis_fury_2h'] = DSC['bis_fury_2h'] = '와우심스가 12월 26일에 목록에서 내린 양손 세트예요. 그 뒤로는 고쳐지지 않아요.'
 ALL = git('ls-tree', '-r', '--name-only', 'HEAD', 'ui/specs').splitlines(); used = set(); S = collections.OrderedDict()
 for sp, p, n, k in F:

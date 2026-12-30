@@ -1,6 +1,6 @@
 {
  "_": "Method(method.gg) 와우 포에버 가이드를 우리 말로 정리 — 원문 복사 없이 사실만, 항목마다 Method 링크. 2026-12-11 읽음. 고칠 때는 /mnt/project-files/wowf-method/tools/make_method.py 로 다시 만듦. 매주 확인: pages 의 날짜와 Method 「Last Updated」 비교",
- "read": "2026-12-25",
+ "read": "2026-12-30",
  "pages": [
   [
    "hub",
@@ -123,6 +123,12 @@
    "2026-12-16"
   ],
   [
+   "seal",
+   "혈투의 전장 직업 책 · 엘드레탈라스 옥새",
+   "https://www.method.gg/wow-forever/wow-forever-dire-maul-class-quests-royal-seal-of-eldrethalas-trinkets",
+   "2026-12-24"
+  ],
+  [
    "prof/alch",
    "연금술 전문기술 루트",
    "https://www.method.gg/wow-forever/alchemy-in-wow-forever-leveling-guide-and-trainers",
@@ -198,19 +204,19 @@
    "bis/warrior/fury",
    "warrior/fury 능력치·BiS",
    "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
-   "2026-12-14"
+   "2026-12-26"
   ],
   [
    "bis/warrior/arms",
    "warrior/arms 능력치·BiS",
    "https://www.method.gg/wow-forever/class-guides/arms-warrior/bis-gear-and-stats",
-   "2026-12-14"
+   "2026-12-26"
   ],
   [
    "bis/warrior/protection",
    "warrior/protection 능력치·BiS",
    "https://www.method.gg/wow-forever/class-guides/protection-warrior/bis-gear-and-stats",
-   "2026-12-14"
+   "2026-12-26"
   ],
   [
    "bis/paladin/holy",
@@ -7340,7 +7346,7 @@
   "s": {
    "warrior/fury": {
     "u": "https://www.method.gg/wow-forever/class-guides/fury-warrior/bis-gear-and-stats",
-    "d": "2026-12-14",
+    "d": "2026-12-26",
     "by": "Method",
     "p": "적중 8%까지 > 치명타 > 가속 > 힘 > 민첩 > 8% 넘는 적중 > 체력",
     "g": {
@@ -7405,7 +7411,7 @@
       "발",
       287033,
       "Furbolg Berserker's Boots",
-      "Blackmaw Hold · 일반 몹"
+      "검은아귀 요새 · 일반 몹"
      ],
      [
       "반지",
@@ -7427,9 +7433,9 @@
      ],
      [
       "장신구",
-      13965,
-      "Blackhand's Breadth",
-      "검은바위 첨탑 퀘스트"
+      19289,
+      "Darkmoon Card: Maelstrom",
+      "다크문 축제 · 정령 카드 묶음"
      ],
      [
       "주장비",
@@ -7445,20 +7451,126 @@
      ],
      [
       "원거리",
-      19107,
-      "Bloodseeker",
-      "알터랙 계곡 승리 보상"
+      18323,
+      "Satyr's Bow",
+      "혈투의 전장 동쪽 · 제브림 쏜후프"
      ]
     ],
     "n": [
      "적중 8%(적중도 80)가 첫 목표 — 넘으면 효율이 뚝 떨어져요"
     ],
     "tb": "레이드 전 BiS",
-    "wip": 1
+    "wip": 0,
+    "rb": [
+     [
+      "머리",
+      278488,
+      "Thaloruun, Crown of the Wild King",
+      "하이잘 정상 · 야생왕"
+     ],
+     [
+      "목",
+      279498,
+      "Locket of Forbidden Love",
+      "지하굴 · 라부스와 달리사"
+     ],
+     [
+      "어깨",
+      278915,
+      "Pauldrons of Shattered Summits",
+      "지하굴 · 움브리노스"
+     ],
+     [
+      "등",
+      18204,
+      "Eskhandar's Pelt",
+      "지하굴 · 한기포효"
+     ],
+     [
+      "가슴",
+      278452,
+      "Warplate of Burden",
+      "하이잘 정상 · 꿈결속자 니투스"
+     ],
+     [
+      "손목",
+      278948,
+      "Destructive Bindings",
+      "지하굴 · 움브리노스"
+     ],
+     [
+      "손",
+      278537,
+      "Great-Horn Gauntlets",
+      "하이잘 정상 · 실베스트리스 더스크송"
+     ],
+     [
+      "허리",
+      278308,
+      "Moonsplitter Cord",
+      "하이잘 정상 · 아나라 칠윈드"
+     ],
+     [
+      "다리",
+      278486,
+      "Mortal King Legguards",
+      "하이잘 정상 · 야생왕"
+     ],
+     [
+      "발",
+      278459,
+      "Direclaw Greaves",
+      "하이잘 정상 · 가시 의회"
+     ],
+     [
+      "반지",
+      280212,
+      "Band of Fallen Ambition",
+      "하이잘 정상 · 야생왕"
+     ],
+     [
+      "반지",
+      278311,
+      "Ring of Last Light",
+      "하이잘 정상 · 아나라 칠윈드"
+     ],
+     [
+      "장신구",
+      22321,
+      "Heart of Wyrmthalak",
+      "검은바위 첨탑 하층 · 대군주 웜타라크"
+     ],
+     [
+      "장신구",
+      19289,
+      "Darkmoon Card: Maelstrom",
+      "다크문 축제 · 정령 카드 묶음"
+     ],
+     [
+      "주장비",
+      17068,
+      "Deathbringer",
+      "오닉시아의 둥지 · 오닉시아"
+     ],
+     [
+      "보조장비",
+      276786,
+      "Quel'Shalla, the Perfect Darkness",
+      "지하굴 · 소냐 다크할로우"
+     ],
+     [
+      "원거리",
+      278666,
+      "Crystalstring Hornbow",
+      "지하굴 · 한기포효"
+     ]
+    ],
+    "rbt": "BIS Gear Loadout (Phase 1 raid) — Method 12/26",
+    "db": "2026-12-26"
    },
    "warrior/arms": {
     "u": "https://www.method.gg/wow-forever/class-guides/arms-warrior/bis-gear-and-stats",
-    "d": "2026-12-14",
+    "d": "2026-12-26",
     "by": "Method",
     "p": "적중 8%까지 > 치명타 > 숙련 > 가속 > 힘 > 민첩 > 체력",
     "g": {
@@ -7545,9 +7657,9 @@
      ],
      [
       "장신구",
-      13965,
-      "Blackhand's Breadth",
-      "검은바위 첨탑 퀘스트"
+      11815,
+      "Hand of Justice",
+      "검은바위 나락 · 제왕 다그란 타우릿산"
      ],
      [
       "양손",
@@ -7667,7 +7779,7 @@
    },
    "warrior/protection": {
     "u": "https://www.method.gg/wow-forever/class-guides/protection-warrior/bis-gear-and-stats",
-    "d": "2026-12-14",
+    "d": "2026-12-26",
     "by": "Method",
     "p": "체력 > 숙련 6.5%까지 > 적중 8%까지 > 방어 숙련 440까지 > 방어도 > 치명타 > 민첩 > 힘 > 그 위 숙련·방어 숙련 > 무기 막기 > 회피",
     "g": {
@@ -7734,9 +7846,9 @@
      ],
      [
       "발",
-      226871,
-      "Sabatons Of Heroism",
-      "T0.5 퀘스트 3단계"
+      287033,
+      "Furbolg Berserker's Boots",
+      "검은아귀 요새 · 일반 몹"
      ],
      [
       "반지",
@@ -7776,13 +7888,123 @@
      ],
      [
       "원거리",
-      18738,
-      "Carapace Spine Crossbow",
-      "스트라솔름 · 네룹엔칸"
+      12651,
+      "Blackcrow",
+      "검은바위 첨탑 하층 · 어둠사냥꾼 보쉬가진"
      ]
     ],
     "tb": "레이드 전 BiS",
-    "wip": 1
+    "wip": 0,
+    "rb": [
+     [
+      "머리",
+      280904,
+      "Helm of Glory",
+      "오닉시아의 둥지 · 오닉시아",
+      "T1 증표 「Corrupted Helm of the Harbinger」로 바꿔요"
+     ],
+     [
+      "목",
+      278475,
+      "Gorget of Remorse",
+      "하이잘 정상 · 꿈결속자 니투스"
+     ],
+     [
+      "어깨",
+      278297,
+      "Thundercrest Pauldrons",
+      "하이잘 정상 · 실베스트리스 더스크송"
+     ],
+     [
+      "등",
+      278550,
+      "Regent's Veil",
+      "오닉시아의 둥지 · 오닉시아"
+     ],
+     [
+      "가슴",
+      280902,
+      "Breastplate of Glory",
+      "하이잘 정상 · 야생왕",
+      "T1 증표 「Corrupted Chestguard of the Harbinger」로 바꿔요"
+     ],
+     [
+      "손목",
+      278549,
+      "Bracers of Royal Authority",
+      "오닉시아의 둥지 · 오닉시아"
+     ],
+     [
+      "손",
+      280899,
+      "Gauntlets of Glory",
+      "지하굴 · 라부스와 달리사",
+      "T1 증표 「Corrupted Gloves of the Harbinger」로 바꿔요"
+     ],
+     [
+      "허리",
+      278303,
+      "Shattering Star Girdle",
+      "하이잘 정상 · 아나라 칠윈드"
+     ],
+     [
+      "다리",
+      278486,
+      "Mortal King Legguards",
+      "하이잘 정상 · 야생왕"
+     ],
+     [
+      "발",
+      280906,
+      "Sabatons of Glory",
+      "하이잘 정상 · 추적자 스틸윈드",
+      "T1 증표 「Corrupted Boots of the Harbinger」로 바꿔요"
+     ],
+     [
+      "반지",
+      275981,
+      "Warden's Signet of Ferocity",
+      "감시자 확고한 동맹"
+     ],
+     [
+      "반지",
+      278311,
+      "Ring of Last Light",
+      "하이잘 정상 · 아나라 칠윈드"
+     ],
+     [
+      "장신구",
+      18466,
+      "Royal Seal of Eldre'Thalas",
+      "퀘스트 「방어의 고서」 · 혈투의 전장"
+     ],
+     [
+      "장신구",
+      272437,
+      "Adaptive Combat Assistant",
+      "픽스 시직스 상인 · 녹슨 언더마인 레알 125개"
+     ],
+     [
+      "한손",
+      280207,
+      "Amalgamation Splitter",
+      "하이잘 정상 · 야생왕"
+     ],
+     [
+      "방패",
+      272838,
+      "Premier Grand Marshal's Aegis",
+      "명예 계급 장비 (PvP)"
+     ],
+     [
+      "원거리",
+      278666,
+      "Crystalstring Hornbow",
+      "지하굴 · 한기포효"
+     ]
+    ],
+    "rbt": "BIS Gear Loadout (Phase 1 raid) — Method 12/26",
+    "db": "2026-12-26"
    },
    "paladin/holy": {
     "u": "https://www.method.gg/wow-forever/class-guides/holy-paladin/bis-gear-and-stats",
