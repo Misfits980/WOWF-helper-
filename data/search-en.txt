@@ -3711,7 +3711,6 @@ i|5606|Gardening Gloves
 i|5608|Living Cowl
 i|5609|Steadfast Cinch
 i|5610|Gustweald Cloak
-i|5611|Tear of Grief
 i|5612|Ivy Cuffs
 i|5613|Staff of the Purifier
 i|5614|Seraph's Strike
@@ -4602,14 +4601,14 @@ i|10071|Righteous Cloak
 i|10079|Lord's Cape
 i|10108|Wanderer's Cloak
 i|10143|High Councillor's Robe
-i|10158|Mercurial Guard of the Hierophant
-i|10192|Crusader's Boots of Power
+i|10158|Mercurial Guard of the Champion
+i|10192|Crusader's Boots of Nature's Wrath
 i|10194|Crusader's Cloak
 i|10197|Crusader's Belt
-i|10246|Master's Vest of the Elder
+i|10246|Master's Vest of Stamina
 i|10249|Master's Cloak
 i|10264|Adventurer's Tunic
-i|10271|Masterwork Shield of the Eagle
+i|10271|Masterwork Shield of Defense
 i|10298|Gnomeregan Band
 i|10299|Gnomeregan Amulet
 i|10328|Scarlet Chestpiece
@@ -4963,7 +4962,6 @@ i|11972|Carnelian Loop
 i|11973|Hematite Link
 i|11974|Aquamarine Ring
 i|11976|Sardonyx Knuckle
-i|11980|Opal Ring of the Falcon
 i|11981|Lead Band
 i|11982|Viridian Band
 i|11983|Chrome Ring
@@ -4984,7 +4982,7 @@ i|12008|Savannah Ring
 i|12009|Tundra Ring
 i|12010|Fen Ring
 i|12011|Forest Hoop
-i|12017|Prismatic Band of the Hierophant
+i|12017|Prismatic Band of the Boar
 i|12018|Conservator Helm
 i|12019|Cerulean Talisman
 i|12020|Thallium Choker
@@ -5562,11 +5560,11 @@ i|14223|Hidden Shoulders (DNT)
 i|14224|Hidden Pants (DNT)
 i|14251|Lunar Cloak
 i|14318|Resplendent Tunic of the Eagle
-i|14322|Resplendent Circlet of the Hierophant
-i|14325|Resplendent Epaulets of the Eagle
-i|14326|Resplendent Robes of Intellect
+i|14322|Resplendent Circlet of Intellect
+i|14325|Resplendent Epaulets of Intellect
+i|14326|Resplendent Robes of the Whale
 i|14336|Eternal Wraps of the Owl
-i|14337|Eternal Cord of Intellect
+i|14337|Eternal Cord of the Eagle
 i|14340|Freezing Lich Robes
 i|14364|Mystic's Slippers
 i|14365|Mystic's Cape
@@ -5906,14 +5904,12 @@ i|14866|Warleader's Crown
 i|14867|Warleader's Leggings
 i|14868|Warleader's Shoulders
 i|14869|Warleader's Bracers
-i|14931|Heroic Armor of Strength
-i|14936|Heroic Legplates of the Beast
-i|14954|Bloodforged Shield of Spirit
+i|14931|Heroic Armor of the Eagle
+i|14954|Bloodforged Shield of the Bear
 i|14975|Exalted Harness of the Defender
-i|14978|Exalted Sabatons of the Eagle
-i|14979|Exalted Helmet of the Knight
-i|14980|Exalted Legplates of the Champion
-i|14982|Exalted Shield of the Sorcerer
+i|14978|Exalted Sabatons of Intellect
+i|14980|Exalted Legplates of the Falcon
+i|14982|Exalted Shield of the Wolf
 i|15016|Lupine Handwraps
 i|15045|Green Dragonscale Breastplate
 i|15046|Green Dragonscale Leggings
@@ -5986,9 +5982,9 @@ i|15205|Owlsight Rifle
 i|15206|Jadefinger Baton
 i|15207|Steelcap Shield
 i|15211|Militant Shortsword
-i|15221|Holy War Sword of the Bandit
+i|15221|Holy War Sword of Power
 i|15224|Battlesmasher
-i|15258|Divine Warblade of the Bandit
+i|15258|Divine Warblade of Agility
 i|15284|Long Battle Bow
 i|15285|Archer's Longbow
 i|15286|Long Redwood Bow
@@ -6019,10 +6015,8 @@ i|15418|Shimmering Platinum Warhammer
 i|15421|Shroud of the Exile
 i|15424|Axe of Orgrimmar
 i|15433|Peerless Armor of the Eagle
-i|15434|Supreme Sash of the Wolf
-i|15438|Supreme Gloves of the Physician
-i|15439|Supreme Crown of the Monkey
-i|15441|Supreme Shoulders of Fire Protection
+i|15438|Supreme Gloves of the Tiger
+i|15439|Supreme Crown of the Bandit
 i|15443|Kris of Orgrimmar
 i|15444|Staff of Orgrimmar
 i|15445|Hammer of Orgrimmar
@@ -6041,14 +6035,10 @@ i|15568|Marauder's Cloak
 i|15615|Bone Ring Helm
 i|15632|Formidable Cape
 i|15652|Merciless Cloak
-i|15658|Impenetrable Sabatons of the Bear
-i|15667|Impenetrable Wall of Power
-i|15676|Magnificent Leggings of the Owl
-i|15677|Magnificent Shoulders of the Bandit
-i|15678|Triumphant Sabatons of the Bandit
-i|15680|Triumphant Chestpiece of the Physician
-i|15682|Triumphant Gauntlets of the Wolf
-i|15685|Triumphant Legplates of the Gorilla
+i|15667|Impenetrable Wall of the Defender
+i|15677|Magnificent Shoulders of the Bear
+i|15680|Triumphant Chestpiece of the Hierophant
+i|15685|Triumphant Legplates of the Whale
 i|15686|Triumphant Shoulder Pads of the Gorilla
 i|15687|Triumphant Shield of Nature's Wrath
 i|15689|Trader's Ring
@@ -9947,6 +9937,7 @@ i|278157|Premier Grand Marshal's Tome of Restoration
 i|278158|Premier Grand Marshal's Tome of Power
 i|278202|Dreampiercer
 i|278203|Moonwoven Leggings
+i|278204|Wildkeeper's Cord
 i|278206|Dreamcaller's Visage
 i|278207|Ironoak Breastplate
 i|278208|Seed of Eternity
@@ -9954,11 +9945,15 @@ i|278209|Bandalar's Grasp
 i|278210|Moonwake Bands
 i|278213|Stormroot Bindings
 i|278215|Drape of the Black Thorn
+i|278216|Bulwark of Lost Seasons
 i|278217|Wyr'raendor, the Rotcleaver
 i|278218|Rumination
 i|278219|Featherstorm Longbow
 i|278220|Stormwraith's Talon
+i|278226|Wand of Forgotten Wails
+i|278227|Dreadmire Hatchet
 i|278228|Halberd of Regret
+i|278236|Robe of Withered Boughs
 i|278237|Mask of Festering Madness
 i|278238|Thornrot Treads
 i|278240|Rootbound Girdle
@@ -9975,13 +9970,17 @@ i|278271|Seed of Unreason
 i|278272|Belt of Restorative Gales
 i|278274|Summitrider Footpads
 i|278296|Aerieguard Breastplate
+i|278298|Skywarden Pendant
 i|278300|Astral Bindings
+i|278302|Crown of the Crescent Hunt
 i|278304|Prism of Duality
 i|278306|Moonstep Slippers
 i|278307|Starshaper Vestments
+i|278310|Gauntlets of Lunar Resolve
 i|278315|Indomitable Headdress
 i|278320|Waistband of Ala'ro
 i|278321|Snowdrift Bindings
+i|278322|Bearclaw Bracers
 i|278389|Wildweave Pants
 i|278390|Godhunter Grips
 i|278394|Drake Root Pauldrons
@@ -9990,18 +9989,26 @@ i|278413|Mirewoven Mitts
 i|278414|Miststalker Leggings
 i|278417|Helm of the Murkwatch
 i|278419|Old Gloomlurker Eye
+i|278420|Robe of Unseen Whispers
 i|278421|Spaulders of Lost Paths
+i|278424|Girdle of the Drowned
+i|278427|Worldspine Maul
 i|278431|Pauldrons of the Hollow God
+i|278432|Helm of the Empty Vessel
 i|278438|Soulwake Gauntlets
 i|278443|Leggings of Ancient Council
 i|278445|Vambraces of Bound Spirit
 i|278447|Sacred Glade Talwar
 i|278453|Whisperchain Amulet
+i|278456|Rootbinder's Boots
 i|278468|Premier Grand Marshal's Barricade
 i|278469|Premier High Warlord's Barricade
 i|278475|Gorget of Remorse
+i|278481|Final Bloom Spaulders
+i|278487|Wild God's Favor
 i|278496|Starbreaker Gauntlets
 i|278497|Cord of Ancient Burden
+i|278506|Ring of Root and Star
 i|278508|Last Seer's Handwraps
 i|278509|Vest of the Lightless Sky
 i|278513|Belt of Fallen Kingdoms
@@ -10010,13 +10017,17 @@ i|278519|Votive Ring
 i|278524|Moon Guard Warhelm
 i|278537|Great-Horn Gauntlets
 i|278542|Dreamsap Wristguards
+i|278544|Wildfang Chainmail
 i|278545|Dawnbloom Bracers
 i|278546|Shockseed Amulet
+i|278547|Nighthunt Signet
 i|278548|Sash of the Broodmother
 i|278550|Regent's Veil
 i|278551|Matron's Call
 i|278555|Deepscar Knucklebreaker
 i|278567|Stromgarde Hood
+i|278611|Legguards of Bitter Cold
+i|278614|Strataspike
 i|278615|Crown of the Hollow Queen
 i|278616|Winterhide Cinch
 i|278656|Snowrunners
@@ -10025,9 +10036,12 @@ i|278659|Webwoven Sash
 i|278662|Garb of Endless Gleam
 i|278664|Gallowsbough
 i|278668|The Tangleclaw
+i|278669|Blackmaw Chopper
+i|278918|Gemcutter's Grips
 i|278919|Pulsewalker Boots
 i|278920|Talusguard Legplates
 i|278921|Ring of Violet Diamonds
+i|278927|Purified Loop
 i|278928|Manaflow Bracers
 i|278930|Stillwater Striders
 i|278932|Undertow Legplates
@@ -10086,6 +10100,7 @@ i|279505|Jagged Orcish Sword
 i|279507|Curved Orcish Dagger
 i|279511|Rootsilk Cuffs
 i|279512|Ring of Feral Hunger
+i|279514|Springtide Sash
 i|279515|Howling Peak Helm
 i|279516|Overgrowth Leggings
 i|279517|Frost Giant Belt
