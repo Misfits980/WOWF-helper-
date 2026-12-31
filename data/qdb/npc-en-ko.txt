@@ -2650,6 +2650,7 @@ Bowen Brisboise|보웬 브리스부아즈
 Spirit Wolf|늑대 정령
 Healing Stream Totem|치유의 토템
 Pyrewood Armorer|장작나무 마을 무기 제작자
+Moonrage Armorer|달의분노일족 대장장이
 Pyrewood Tailor|장작나무 마을 재봉사
 Moonrage Tailor|달의분노일족 재봉사
 Pyrewood Leatherworker|장작나무 마을 가죽세공업자
@@ -3387,6 +3388,7 @@ Blackrock Summoner|검은바위부족 소환사
 Blackrock Gladiator|검은바위부족 검투사
 Vilebranch Warrior|썩은가지부족 전사
 Vilebranch Scalper|썩은가지부족 무두장이
+Vilebranch Soothsayer|썩은가지부족 예언자
 Jade Sludge|비취 녹괴물
 Emerald Ooze|에메랄드 수액괴물
 Haunting Vision|오싹한 환영
@@ -3594,7 +3596,7 @@ Scorpashi Snapper|스콜파시 집게전갈
 Scorpashi Lasher|스콜파시 꼬리전갈
 Scorpashi Venomlash|스콜파시 맹독전갈
 Aged Kodo|늙은 코도
-Tamed Kodo|길들인 코도
+Dying Kodo|길들인 코도
 Ancient Kodo|고대의 코도
 Burning Blade Invoker|불타는 칼날단 기원사
 Razzeric|래저릭
@@ -5317,7 +5319,7 @@ Sharpbeak|뾰족부리
 Sharpbeak's Father|뾰족부리 아빠
 Sharpbeak's Mother|뾰족부리 엄마
 Thyn'tel Bladeweaver|신텔 블레이드위버
-Dark Iron Land Mine|검은무쇠단 지뢰
+Dark Iron Land Mine|검은무쇠 지뢰
 Thelsamar Mountaineer|텔사마 산악경비대
 Edana Hatetalon|에다나 헤이트탈론
 Sul'lithuz Sandcrawler|모래집게 술리투즈
@@ -5625,7 +5627,7 @@ Emerald Dragon Whelp|새끼 에메랄드 용
 Deathly Usher|죽음의 안내인
 Battle Chicken|쌈닭
 Muck Splash|그을린 오염물
-Tyrion's Spybot|티리온의 첩보로봇
+Tyrion's Spybot|여사제 티리오나
 Sandfury Acolyte|성난모래부족 수행사제
 Sandfury Zealot|성난모래부족 광신도
 Muuran|무란
@@ -6723,6 +6725,7 @@ Scourge Summoning Crystal|스컬지 소환 수정
 Taiga Wisemane|타이가 와이즈메인
 Cork Gizelton|코르크 기젤톤
 Rigger Gizelton|리거 기젤톤
+Tamed Kodo|길들인 코도
 Decaying Corpse|부패한 시체
 Jessica Redpath|제시카 레드패스
 Servant of Weldon Barov|웰던 바로브의 하인
@@ -10312,7 +10315,7 @@ Golm|골름
 Falfaan Halfwind|팔판 하프윈드
 Elaria Anvilwind|엘라리아 앤빌윈드
 Taliaa Brightsky|탈리아 브라이트스카이
-Renegade Fire Elemental|사로잡힌 불의 정령
+Captive Fire Elemental|사로잡힌 불의 정령
 Ergaan Eastwind|에르간 이스트윈드
 Wendigo Shaman|웬디고 주술사
 Elder Wendigo|장로 웬디고
@@ -10460,6 +10463,7 @@ Furious Auberdine Sentinel|분노한 아우버다인 파수꾼
 Furious Darnassus Sentinel|분노한 다르나서스 파수꾼
 Archivist Delv Fortuz|기록관 델브 포르투즈
 Dalaran Adept|달라란 숙련마법사
+Bluffbruiser|썬더 블러프 투사
 Furious Brave|분노한 용사
 Furious Dolanaar Sentinel|분노한 돌라나르 파수꾼
 Everlook Enforcer|눈망루 마을 집행자
@@ -10481,6 +10485,7 @@ Blackthorne Priest|검은가시 사제
 Teller Rames|출납원 람스
 Teller Hanners|출납원 한너스
 Teller Althiellis|출납원 알시엘리스
+Teller Almeida|출납원 아메이다
 Teller Gee|출납원 지
 Paymaster Chang|경리 창
 Paymaster Amadi|경리 아마디

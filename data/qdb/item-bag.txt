@@ -20402,7 +20402,7 @@
 264501|고대 스카이본 검|2|2|0|inv_sword_1h_skybornec60_b_01
 264671|(DNT) Sylvestris' Bow|0|2|2|inv_bow_1h_warfrontsnightelf_d_01
 264693|붉은십자군 공격 계획서|1|12|0|inv_letter_16
-264908|Ancient Heirloom|1|4|0|inv_jewelry_ring_118
+264908|고대의 가보|1|4|0|inv_jewelry_ring_118
 265065|Stolen Feed|1|12|0|inv_misc_bag_07
 265066|Hearty Stew|1|12|0|inv_misc_food_117_heartysoup
 265105|여신의 눈물 이끼|1|12|0|inv_misc_herb_azsharasveil
@@ -22619,7 +22619,7 @@
 275927|햇빛에 표백된 뼈|1|12|0|inv_misc_bone_01
 275929|Acid-Etched Blade|4|12|0|inv_sword_63
 275939|비전 조각|0|15|1853|inv_misc_gem_diamond_03
-275940|Solidified Mana Shard|0|15|2758|inv_misc_gem_diamond_02
+275940|응고된 마나 조각|0|15|2758|inv_misc_gem_diamond_02
 275957|Tuft of Fox Fur|1|15|0|inv_misc_monstertail_01
 275958|버려진 보급품|1|12|0|inv_engineering_90_toolbox_orange
 275968|흉포함의 수습생 인장|3|4|0|inv_jewelry_ring_25
@@ -24122,8 +24122,8 @@
 285872|십자군 사령관의 어깨덧옷|1|12|0|inv_shoulder_23
 285873|리븐데어의 부서진 어깨갑옷|1|12|0|inv_shoulder_plate_pvpdeathknight_c_01
 285949|이몰타르의 피|1|12|0|inv_misc_food_legion_goobloodgel_bottle
-285951|Direhorn Matriarch's Heart|1|12|0|inv_misc_organ_01
-285952|Stone Heart of the Watcher|1|12|0|inv_alchemy_83_alchemiststone01
+285951|암컷 공포뿔의 심장|1|12|0|inv_misc_organ_01
+285952|감시자의 돌 심장|1|12|0|inv_alchemy_83_alchemiststone01
 285953|Crown Jewels of Eldre'Thalas|1|12|0|inv_jewelcrafting_cut standart gem hybrid_color5_1
 285960|영원의 서리 표본|1|12|0|spell_frost_ring of frost
 285962|간들링의 인장 반지|1|12|0|inv_ventureco_ring02_color4

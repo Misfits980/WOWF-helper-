@@ -1,21 +1,26 @@
 {
  "_": "퀘스트 자료 정리 점검 (tools/qdb/quest-meta.py)",
- "date": "2026-12-30",
- "n": 4153,
+ "date": "2026-12-31",
+ "n": 4157,
  "kinds": {
-  "zone": 2573,
+  "zone": 2576,
   "cls": 441,
   "dun": 215,
-  "etc": 137,
+  "etc": 138,
   "prof": 240,
   "event": 216,
   "pvp": 75,
   "raid": 256
  },
- "newToday": [],
+ "newToday": [
+  96366,
+  96405,
+  96415,
+  96423
+ ],
  "unsorted": {},
  "noLvOrZone": [],
- "latinNames": 5,
+ "latinNames": 8,
  "pendingNowIn": [],
  "pendingLeft": [
   "The Eyes Of The Spire",
