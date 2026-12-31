@@ -318,7 +318,7 @@
    "bis/rogue/subtlety",
    "rogue/subtlety 능력치·BiS",
    "https://www.method.gg/wow-forever/class-guides/subtlety-rogue/bis-gear-and-stats",
-   "2026-12-10"
+   "2026-12-30"
   ],
   [
    "bis/shaman/elemental-combat",
@@ -384,7 +384,7 @@
    "eff/bag",
    "포근한 침낭 얻는 법 (앱 퀘스트 탭 「추천·효율」)",
    "https://www.method.gg/wow-forever/how-to-unlock-the-cozy-sleeping-bag-in-wow-forever",
-   "2026-10-06"
+   "2026-11-12"
   ],
   [
    "eff/camp",
@@ -7250,7 +7250,7 @@
    "bag": [
     "Method 포근한 침낭",
     "https://www.method.gg/wow-forever/how-to-unlock-the-cozy-sleeping-bag-in-wow-forever",
-    "2026-10-06"
+    "2026-11-12"
    ],
    "camp": [
     "Method 야영(캠핑)",
@@ -7326,7 +7326,7 @@
    ],
    [
     "포근한 침낭",
-    "옆에 서 있으면 1분마다 경험치 +1%, 최대 +3%(2시간)예요. 1시간마다 쓸 수 있고, 얼라이언스는 서부 몰락지대 알렉스톤 농장에서 연계가 시작돼요.",
+    "옆에 서 있으면 1분마다 경험치 +1%, 최대 +3%(2시간)예요. 버프가 끝나기 전에 다시 쓰면 1분 만에 다시 꽉 차고, 퀘스트 경험치에도 붙어요. 1시간마다 쓸 수 있고, 얼라이언스는 서부 몰락지대 알렉스톤 농장(37.1, 50.1)에서 시작해 불모의 땅 → 돌발톱 산맥 두 곳 → 모단 호수 둑 아래 → 힐스브래드 구릉지 벽 위까지 약 90분이에요. 돌발톱 산맥에서 12칸 가방(Old Toolbox)도 받아요.",
     "bag"
    ],
    [
@@ -10438,7 +10438,7 @@
    },
    "rogue/subtlety": {
     "u": "https://www.method.gg/wow-forever/class-guides/subtlety-rogue/bis-gear-and-stats",
-    "d": "2026-12-10",
+    "d": "2026-12-30",
     "by": "Method",
     "p": "무기 공격력 > 적중·숙련 > 민첩 > 치명타 > 힘 > 체력",
     "g": {
@@ -10554,7 +10554,7 @@
     "a": "m",
     "n": [
      "Method 글엔 적중·숙련 숫자가 없어요 — 앱 기준 적중 8%, 숙련 6.5%",
-     "BiS 목록은 암살과 같아요"
+     "레이드 전 BiS는 암살과 같아요 · 은신 레이드 표는 Method도 아직 작성 중이에요"
     ],
     "tb": "레이드 전 BiS",
     "wip": 1
