@@ -10631,3 +10631,4 @@ Fallen Warden|쓰러진 감시관
 Kroog (크롤도크 보루)|크루그
 Old Rusthowl (하이잘 산)|늙은 녹슨울음
 Strashaz Enchantress (알카즈 감옥)|스트라샤즈 요술사
+Mopes (검은아귀 요새)|모페스
