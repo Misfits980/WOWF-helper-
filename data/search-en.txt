@@ -9498,14 +9498,12 @@ i|273886|Grovekeeper Shoulderpads
 i|273887|Grovekeeper Stompers
 i|273888|Grovekeeper Kilt
 i|273889|Grovekeeper Mitts
-i|273890|Grovekeeper Mantle
 i|273891|Grovekeeper Sandals
 i|273892|Grovekeeper Legguards
 i|273893|Grovekeeper Handguards
 i|273894|Grovekeeper Pauldrons
 i|273895|Grovekeeper Boots
 i|273897|Grovekeeper Gauntlets
-i|273898|Grovekeeper Spaulders
 i|273899|Grovekeeper Treads
 i|273901|Wildstalker's Gauntlets
 i|273903|Wildstalker's Greaves
@@ -9513,7 +9511,6 @@ i|273905|Manaflare Gloves
 i|273907|Manaflare Boots
 i|273908|Justice Leggings
 i|273909|Justice Gauntlets
-i|273911|Justice Greaves
 i|273912|Justice Legplates
 i|273913|Justice Gloves
 i|273914|Justice Epaulets
@@ -9526,15 +9523,12 @@ i|273920|Pants of Conviction
 i|273921|Gloves of Conviction
 i|273922|Mantle of Conviction
 i|273923|Treads of Conviction
-i|273924|Leggings of Conviction
+i|273924|Leggings of Faith
 i|273925|Handguards of Conviction
-i|273926|Pauldrons of Conviction
 i|273927|Boots of Conviction
 i|273929|Grimstitch Gloves
 i|273930|Grimstitch Spaulders
-i|273931|Grimstitch Boots
 i|273933|Spiritcaller Grips
-i|273934|Spiritcaller Spaulders
 i|273935|Spiritcaller Treads
 i|273936|Spiritcaller Pants
 i|273937|Spiritcaller Gauntlets
@@ -9546,7 +9540,6 @@ i|273946|Shoulders of Glory
 i|273947|Greaves of Glory
 i|273948|Legguards of Glory
 i|273949|Handguards of Glory
-i|273951|Sabatons of Glory
 i|274021|Barrens Headband
 i|274022|Tough Guy's Eyepatch
 i|274023|Stolen Wastewander Cowl
